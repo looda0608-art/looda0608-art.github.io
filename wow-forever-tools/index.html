@@ -667,6 +667,11 @@ footer a{color:#e3c07a;text-decoration:none}
   });
 
   renderClasses(); loadInputs(); renderEp(); renderTab();
+  // 주소 해시(#writ, #crate 등)가 바뀌면 그 탭으로 바로 이동
+  window.addEventListener("hashchange", function(){
+    var h=(location.hash||"").replace("#","");
+    if(h && ["ep","writ","crate","info"].indexOf(h)>=0 && h!==TAB){ TAB=h; renderTab(); window.scrollTo({top:0,behavior:"smooth"}); }
+  });
 })();
 </script>
 </body>
