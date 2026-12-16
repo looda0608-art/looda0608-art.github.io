@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 포맷 일괄 변환 — WebP·AVIF·PNG·JPG 상호 변환 (여러 장 ZIP) | LoodaTools</title>
+<meta name="description" content="WebP·AVIF·PNG·JPG 사진을 여러 장 끌어다 놓으면 원하는 형식·품질·최대 크기로 한 번에 변환합니다. 투명 PNG를 JPG로 바꿀 때 배경색 지정, 개별 저장 또는 ZIP 일괄 다운로드. 업로드 없이 브라우저에서만.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/image-tools/format-converter/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/image-tools/format-converter/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/image-tools/format-converter/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/image-tools/format-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="이미지 포맷 일괄 변환 — WebP·AVIF·PNG·JPG 상호 변환">
+<meta property="og:description" content="여러 장을 한 번에 원하는 형식으로. 품질·최대 크기·배경색 지정, ZIP 일괄 다운로드. 업로드 없이 브라우저에서.">
+<meta property="og:url" content="https://loodatools.com/image-tools/format-converter/">
+<meta property="og:image" content="https://loodatools.com/image-tools/og-format.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지 포맷 일괄 변환 — WebP·AVIF·PNG·JPG">
+<meta name="twitter:description" content="여러 장 한 번에 변환 + 품질·크기·배경색 지정 + ZIP. 업로드 없음.">
+<meta name="twitter:image" content="https://loodatools.com/image-tools/og-format.png">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "이미지 포맷 일괄 변환기 (Bulk Image Format Converter)",
+      "url": "https://loodatools.com/image-tools/format-converter/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": ["ko", "en"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "WebP·AVIF·PNG·JPG·HEIC 이미지를 여러 장 한 번에 원하는 출력 형식(JPG·PNG·WebP)으로 변환합니다. 품질·최대 크기·배경색 옵션, 개별 저장 또는 ZIP 일괄 다운로드. 서버 업로드 없음."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "WebP와 JPG 중 무엇을 골라야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "같은 화질이면 WebP가 JPG보다 25~35% 작습니다. 다만 아주 오래된 프로그램은 WebP를 열지 못하므로, 카페·관공서·이력서 제출용이라면 JPG가 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "AVIF도 변환할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AVIF 파일은 입력으로 읽어 JPG·PNG·WebP로 바꿀 수 있습니다. 출력 AVIF는 브라우저가 인코딩을 지원할 때만 선택지에 나타나며, 지원하지 않는 브라우저에서는 목록에 표시되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "투명 배경은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PNG의 투명 부분은 JPG로 바꾸면 채워야 합니다. 흰색·검정 또는 원하는 색을 고를 수 있고, PNG·WebP로 내보낼 때는 투명도가 그대로 유지됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사진이 서버로 올라가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 디코딩·리사이즈·인코딩이 모두 이 탭의 캔버스에서 일어나며 이미지 데이터는 전송되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../"><span class="mark">✂</span><span data-i18n="brand">이미지 유틸</span></a>
+    <nav class="nav">
+      <a href="../" data-i18n="nav-home">허브</a>
+      <a href="../bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="../id-photo/" data-i18n="nav-id">증명사진</a>
+      <a href="../compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="../heic-converter/" data-i18n="nav-heic">HEIC</a>
+      <a href="./" aria-current="page" data-i18n="nav-format">포맷 변환</a>
+      <a href="../exif-stripper/" data-i18n="nav-exif">EXIF</a>
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+    </nav>
+    <span class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">포맷 변환 · 여러 장 한 번에</span>
+    <h1 data-i18n-html="h1">WebP·AVIF·PNG·JPG, <em>한 번에</em> 원하는 형식으로</h1>
+    <p class="lede" data-i18n="lede">형식이 제각각인 사진을 한 폴더로 정리할 때 씁니다. 끌어다 놓고 출력 형식·품질·최대 크기만 고르면 전부 같은 형식으로 바뀝니다. 투명 PNG를 JPG로 바꿀 때 채울 배경색도 지정할 수 있습니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chip1">JPG · PNG · WebP 출력</span>
+      <span class="chip" data-i18n="chip2">AVIF·HEIC도 읽기</span>
+      <span class="chip" data-i18n="chip3">품질 · 리사이즈 · 배경색</span>
+      <span class="chip" data-i18n="chip4">일괄 ZIP · 업로드 없음</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-h">
+    <h2 id="t-h" class="sr-only" data-i18n="tool-h">포맷 변환기</h2>
+
+    <div id="dropWrap">
+      <label class="drop" id="drop" for="file">
+        <strong data-i18n="drop-t">사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)</strong>
+        <span data-i18n="drop-s">JPG · PNG · WebP · AVIF · HEIC · GIF · 장당 60MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다</span>
+        <span class="btn btn-primary pick" data-i18n="drop-b">사진 고르기</span>
+      </label>
+      <input type="file" id="file" accept="image/*,.heic,.heif" multiple class="hidden">
+      <div class="row" style="margin-top:14px">
+        <span class="small muted" data-i18n="sample-label">샘플로 먼저 확인해 보세요</span>
+        <button type="button" class="btn btn-sm" id="sampleBtn" data-i18n="sample-btn">샘플 2장 넣기</button>
+      </div>
+    </div>
+
+    <div id="work" class="hidden">
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="row" style="gap:18px;align-items:flex-start">
+          <div class="field" style="margin:0">
+            <label data-i18n="format-label">출력 형식</label>
+            <div class="seg" id="formatSeg"></div>
+          </div>
+          <div class="field" id="qWrap" style="margin:0;min-width:190px">
+            <label for="quality" data-i18n="quality-label">품질 <b id="qVal">90</b></label>
+            <input type="range" id="quality" min="40" max="100" step="1" value="90">
+          </div>
+          <div class="field" style="margin:0">
+            <label data-i18n="size-label">최대 크기 (긴 변)</label>
+            <div class="seg" id="sizeSeg">
+              <button type="button" data-dim="0" aria-pressed="true" data-i18n="opt-orig">원본 유지</button>
+              <button type="button" data-dim="3840" aria-pressed="false">3840</button>
+              <button type="button" data-dim="2560" aria-pressed="false">2560</button>
+              <button type="button" data-dim="1920" aria-pressed="false">1920</button>
+              <button type="button" data-dim="1280" aria-pressed="false">1280</button>
+            </div>
+          </div>
+          <div class="field" style="margin:0;max-width:150px">
+            <label for="customDim" data-i18n="custom-label">직접 입력 (px)</label>
+            <input class="input" type="number" id="customDim" min="16" max="12000" step="10" placeholder="1920">
+          </div>
+          <div class="field" id="bgWrap" style="margin:0">
+            <label data-i18n="bg-label">투명 → JPG 배경</label>
+            <div class="row" style="gap:6px">
+              <div class="seg" id="bgSeg">
+                <button type="button" data-bg="#ffffff" aria-pressed="true" data-i18n="bg-white">흰색</button>
+                <button type="button" data-bg="#000000" aria-pressed="false" data-i18n="bg-black">검정</button>
+              </div>
+              <input type="color" id="bgColor" value="#ffffff" aria-label="Background colour">
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="run" data-i18n="run">모두 변환</button>
+          <button type="button" class="btn" id="zip" disabled data-i18n="dl-zip">ZIP으로 저장</button>
+          <button type="button" class="btn btn-ghost" id="clear" data-i18n="clear">비우기</button>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="progress"><i id="bar"></i></div>
+
+        <div id="summary" class="stats hidden">
+          <div class="stat"><b id="smN">—</b><span data-i18n="sm-n">변환</span></div>
+          <div class="stat"><b id="smBefore">—</b><span data-i18n="sm-before">원본 합계</span></div>
+          <div class="stat"><b id="smAfter">—</b><span data-i18n="sm-after">결과 합계</span></div>
+          <div class="stat"><b id="smTime">—</b><span data-i18n="sm-time">걸린 시간</span></div>
+        </div>
+
+        <div class="filelist" id="list"></div>
+      </div>
+    </div>
+
+    <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
+    <div class="note small" id="avifNote" style="margin-top:12px" data-i18n="avif-note">이 브라우저는 AVIF 인코딩을 지원하지 않아 출력은 JPG·PNG·WebP입니다. AVIF 파일은 그대로 읽어 변환할 수 있습니다.</div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h" data-i18n="how-h">형식 선택이 어려울 때</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="how1-h">JPG — 가장 안전</h3>
+        <p class="small muted" data-i18n="how1-p">어디서나 열립니다. 관공서·이력서·카페 첨부처럼 상대 프로그램을 모를 때 고르세요. 투명 배경은 지정한 색으로 채워집니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="how2-h">WebP — 가장 작게</h3>
+        <p class="small muted" data-i18n="how2-p">같은 화질에서 JPG보다 25~35% 작습니다. 웹·블로그 업로드용으로 좋고, 투명 배경도 유지됩니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="how3-h">PNG — 무손실</h3>
+        <p class="small muted" data-i18n="how3-p">화면 캡처·로고·글자가 많은 이미지에 맞습니다. 사진에는 용량이 너무 커지니 JPG나 WebP를 쓰세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <details open>
+      <summary data-i18n="q1">WebP와 JPG 중 무엇을 골라야 하나요?</summary>
+      <div class="a"><p data-i18n="a1">같은 화질이면 WebP가 JPG보다 25~35% 작습니다. 다만 아주 오래된 프로그램은 WebP를 열지 못하므로, 카페·관공서·이력서 제출용이라면 JPG가 안전합니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q2">AVIF도 변환할 수 있나요?</summary>
+      <div class="a"><p data-i18n="a2">AVIF 파일은 입력으로 읽어 JPG·PNG·WebP로 바꿀 수 있습니다. 출력 AVIF는 브라우저가 인코딩을 지원할 때만 선택지에 나타나며, 지원하지 않는 브라우저에서는 목록에 표시되지 않습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q3">투명 배경은 어떻게 되나요?</summary>
+      <div class="a"><p data-i18n="a3">PNG의 투명 부분은 JPG로 바꾸면 채워야 합니다. 흰색·검정 또는 원하는 색을 고를 수 있고, PNG·WebP로 내보낼 때는 투명도가 그대로 유지됩니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q4">여러 장을 한 번에 처리할 수 있나요?</summary>
+      <div class="a"><p data-i18n="a4">됩니다. 파일을 여러 개 넣으면 순서대로 변환하고, 결과를 ZIP 하나로 묶어 받을 수 있습니다. 파일명은 그대로 두고 확장자만 바뀝니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q5">사진이 서버로 올라가나요?</summary>
+      <div class="a"><p data-i18n="a5">아닙니다. 디코딩·리사이즈·인코딩이 모두 이 탭의 캔버스에서 일어나며 이미지 데이터는 전송되지 않습니다.</p></div>
+    </details>
+  </section>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+        <p class="kmc-t">이 사진 작업, 매번 손으로 반복하고 있나요?</p>
+        <p class="kmc-d">상품컷·썸네일 규격 맞춤과 이름·번호 정리를 대신해 드립니다 · 엑셀·구글시트 자동화 15,000원부터 · 원본은 그대로 두고 작업본으로</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">크몽에서 보기 <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">전체 서비스 보기</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1120px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#0f172a;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#64748b;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#64748b;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+    @media (prefers-color-scheme: dark){.kmc{background:#111c2e;border-color:#22304a}.kmc-t{color:#f1f5f9}.kmc-d{color:#94a3b8}.kmc-tag{color:#7dd3fc;background:rgba(125,211,252,.12)}.kmc-btn{background:#f8fafc;color:#0b1220}.kmc-lnk{color:#94a3b8}}
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+<!-- ideabox:start -->
+<aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+  <div class="idb-in">
+    <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+    <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+    <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+  </div>
+  <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+    <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+    <div class="idb-row">
+      <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
+      <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+    </div>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+    </div>
+  </form>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{max-width:1120px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
+.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
+.idb-e{opacity:.85}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{color:inherit;opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var f=document.getElementById('idb-f');if(!f)return;
+  var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+      b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+      sk=document.getElementById('idb-sink');
+  var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+  f.addEventListener('submit',function(e){
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    pg.value=location.href;
+    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+  });
+  if(sk)sk.addEventListener('load',function(){
+    if(!b.disabled)return;
+    b.disabled=false;b.textContent=T.send;
+    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    try{f.reset();}catch(_){}
+    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+  });
+})();
+</script>
+<!-- ideabox:end -->
+  <footer class="foot">
+    <div class="links">
+      <a href="../" data-i18n="f-hub">이미지 유틸 허브</a>
+      <a href="../heic-converter/" data-i18n="nav-heic">HEIC</a>
+      <a href="../exif-stripper/" data-i18n="nav-exif">EXIF</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    "meta-title": "이미지 포맷 일괄 변환 — WebP·AVIF·PNG·JPG 상호 변환 (여러 장 ZIP) | LoodaTools",
+    "meta-desc": "WebP·AVIF·PNG·JPG 사진을 여러 장 끌어다 놓으면 원하는 형식·품질·최대 크기로 한 번에 변환합니다. 투명 PNG를 JPG로 바꿀 때 배경색 지정, 개별 저장 또는 ZIP 일괄 다운로드. 업로드 없이 브라우저에서만.",
+    "brand": "이미지 유틸",
+    "nav-home": "허브", "nav-bg": "배경 제거", "nav-id": "증명사진", "nav-compress": "용량 압축",
+    "nav-heic": "HEIC", "nav-format": "포맷 변환", "nav-exif": "EXIF", "nav-all": "전체 도구",
+    "eyebrow": "포맷 변환 · 여러 장 한 번에",
+    "h1": "WebP·AVIF·PNG·JPG, <em>한 번에</em> 원하는 형식으로",
+    "lede": "형식이 제각각인 사진을 한 폴더로 정리할 때 씁니다. 끌어다 놓고 출력 형식·품질·최대 크기만 고르면 전부 같은 형식으로 바뀝니다. 투명 PNG를 JPG로 바꿀 때 채울 배경색도 지정할 수 있습니다.",
+    "chip1": "JPG · PNG · WebP 출력", "chip2": "AVIF·HEIC도 읽기",
+    "chip3": "품질 · 리사이즈 · 배경색", "chip4": "일괄 ZIP · 업로드 없음",
+    "tool-h": "포맷 변환기",
+    "drop-t": "사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)",
+    "drop-s": "JPG · PNG · WebP · AVIF · HEIC · GIF · 장당 60MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다",
+    "drop-b": "사진 고르기",
+    "sample-label": "샘플로 먼저 확인해 보세요", "sample-btn": "샘플 2장 넣기",
+    "format-label": "출력 형식", "quality-label": "품질", "size-label": "최대 크기 (긴 변)", "custom-label": "직접 입력 (px)",
+    "opt-orig": "원본 유지", "bg-label": "투명 → JPG 배경", "bg-white": "흰색", "bg-black": "검정",
+    "run": "모두 변환", "dl-zip": "ZIP으로 저장", "clear": "비우기",
+    "sm-n": "변환", "sm-before": "원본 합계", "sm-after": "결과 합계", "sm-time": "인코딩 시간",
+    "avif-note": "이 브라우저는 AVIF 인코딩을 지원하지 않아 출력은 JPG·PNG·WebP입니다. AVIF 파일은 그대로 읽어 변환할 수 있습니다.",
+    "how-h": "형식 선택이 어려울 때",
+    "how1-h": "JPG — 가장 안전", "how1-p": "어디서나 열립니다. 관공서·이력서·카페 첨부처럼 상대 프로그램을 모를 때 고르세요. 투명 배경은 지정한 색으로 채워집니다.",
+    "how2-h": "WebP — 가장 작게", "how2-p": "같은 화질에서 JPG보다 25~35% 작습니다. 웹·블로그 업로드용으로 좋고, 투명 배경도 유지됩니다.",
+    "how3-h": "PNG — 무손실", "how3-p": "화면 캡처·로고·글자가 많은 이미지에 맞습니다. 사진에는 용량이 너무 커지니 JPG나 WebP를 쓰세요.",
+    "faq-h": "자주 묻는 질문",
+    "q1": "WebP와 JPG 중 무엇을 골라야 하나요?",
+    "a1": "같은 화질이면 WebP가 JPG보다 25~35% 작습니다. 다만 아주 오래된 프로그램은 WebP를 열지 못하므로, 카페·관공서·이력서 제출용이라면 JPG가 안전합니다.",
+    "q2": "AVIF도 변환할 수 있나요?",
+    "a2": "AVIF 파일은 입력으로 읽어 JPG·PNG·WebP로 바꿀 수 있습니다. 출력 AVIF는 브라우저가 인코딩을 지원할 때만 선택지에 나타나며, 지원하지 않는 브라우저에서는 목록에 표시되지 않습니다.",
+    "q3": "투명 배경은 어떻게 되나요?",
+    "a3": "PNG의 투명 부분은 JPG로 바꾸면 채워야 합니다. 흰색·검정 또는 원하는 색을 고를 수 있고, PNG·WebP로 내보낼 때는 투명도가 그대로 유지됩니다.",
+    "q4": "여러 장을 한 번에 처리할 수 있나요?",
+    "a4": "됩니다. 파일을 여러 개 넣으면 순서대로 변환하고, 결과를 ZIP 하나로 묶어 받을 수 있습니다. 파일명은 그대로 두고 확장자만 바뀝니다.",
+    "q5": "사진이 서버로 올라가나요?",
+    "a5": "아닙니다. 디코딩·리사이즈·인코딩이 모두 이 탭의 캔버스에서 일어나며 이미지 데이터는 전송되지 않습니다.",
+    "f-hub": "이미지 유틸 허브", "f-privacy": "개인정보처리방침", "f-contact": "문의",
+    "f-line": "LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다",
+    "s-reading": "파일을 읽는 중… {i}/{n}", "s-working": "변환 중… {i}/{n} · {name}",
+    "s-done": "완료 — {ok}장 변환, {fail}장 실패",
+    "s-none": "먼저 사진을 넣어 주세요", "s-decoding": "읽는 중…",
+    "s-fail-big": "60MB를 넘습니다",
+    "s-fail-heic": "이 HEIC는 해독하지 못했습니다 — 아이폰 설정 › 카메라 › 포맷 › ‘호환성 우선’으로 다시 저장해 보세요",
+    "s-fail-decode": "이 형식은 브라우저가 열지 못합니다",
+    "btn-dl": "내려받기", "zip-none": "먼저 변환하세요"
+  },
+  en: {
+    "meta-title": "Bulk Image Format Converter — WebP, AVIF, PNG, JPG (one ZIP) | LoodaTools",
+    "meta-desc": "Drop a batch of WebP, AVIF, PNG or JPG images and convert them all to the format, quality and max size you want. Pick a background colour when flattening transparency to JPG. Per-file or one ZIP download, no upload.",
+    "brand": "Image tools",
+    "nav-home": "Hub", "nav-bg": "Background", "nav-id": "ID photo", "nav-compress": "Compress",
+    "nav-heic": "HEIC", "nav-format": "Format", "nav-exif": "EXIF", "nav-all": "All tools",
+    "eyebrow": "Format conversion · in bulk",
+    "h1": "WebP, AVIF, PNG, JPG — <em>all of them</em> in one format",
+    "lede": "For when your photos are a mix of formats and you need one folder of the same thing. Drop them in, choose output format, quality and max size, and everything comes back converted. Flattened PNGs get the background colour you pick.",
+    "chip1": "JPG · PNG · WebP output", "chip2": "Reads AVIF & HEIC",
+    "chip3": "Quality · resize · background", "chip4": "Batch ZIP · no upload",
+    "tool-h": "Format converter",
+    "drop-t": "Drop images here, or click to choose (multiple files allowed)",
+    "drop-s": "JPG · PNG · WebP · AVIF · HEIC · GIF · up to 60 MB each · files never leave this tab",
+    "drop-b": "Choose images",
+    "sample-label": "Try a sample first", "sample-btn": "Add 2 samples",
+    "format-label": "Output format", "quality-label": "Quality", "size-label": "Max size (long edge)", "custom-label": "Custom (px)",
+    "opt-orig": "Keep original", "bg-label": "Transparent → JPG fill", "bg-white": "White", "bg-black": "Black",
+    "run": "Convert all", "dl-zip": "Save as ZIP", "clear": "Clear",
+    "sm-n": "Converted", "sm-before": "Original total", "sm-after": "Result total", "sm-time": "Encode time",
+    "avif-note": "This browser cannot encode AVIF, so the output options are JPG, PNG and WebP. AVIF files are still read and converted.",
+    "how-h": "Which format to pick",
+    "how1-h": "JPG — safest", "how1-p": "Opens everywhere. Use it for government forms, résumés and forum attachments where you do not know what the other side runs. Transparency is filled with the colour you choose.",
+    "how2-h": "WebP — smallest", "how2-p": "25–35% smaller than JPG at the same look. Good for the web and blogs, and it keeps transparency.",
+    "how3-h": "PNG — lossless", "how3-p": "Right for screenshots, logos and text-heavy graphics. Too large for photos — use JPG or WebP there.",
+    "faq-h": "Questions",
+    "q1": "WebP or JPG?",
+    "a1": "At the same quality WebP is 25–35% smaller. Very old software cannot open WebP, so for forums, government portals and résumés JPG is the safe choice.",
+    "q2": "Can it convert AVIF?",
+    "a2": "AVIF files can be read and converted to JPG, PNG or WebP. AVIF output only appears when the browser can encode it; otherwise it is not offered.",
+    "q3": "What happens to transparency?",
+    "a3": "Transparent areas have to be filled when you convert to JPG — pick white, black or any colour. PNG and WebP keep transparency.",
+    "q4": "Can I convert several files at once?",
+    "a4": "Yes. Add multiple files, they are converted in order, and you can download everything as one ZIP. File names stay the same; only the extension changes.",
+    "q5": "Is my photo uploaded?",
+    "a5": "No. Decoding, resizing and encoding all happen on a canvas in this tab; no image data is transmitted.",
+    "f-hub": "Image tools hub", "f-privacy": "Privacy", "f-contact": "Contact",
+    "f-line": "LoodaTools · free · your photo never leaves the browser",
+    "s-reading": "Reading files… {i}/{n}", "s-working": "Converting… {i}/{n} · {name}",
+    "s-done": "Done — {ok} converted, {fail} failed",
+    "s-none": "Add an image first", "s-decoding": "reading…",
+    "s-fail-big": "Larger than 60 MB",
+    "s-fail-heic": "This HEIC could not be decoded — re-save it with iPhone Settings › Camera › Formats › Most Compatible",
+    "s-fail-decode": "This format cannot be opened by the browser",
+    "btn-dl": "Download", "zip-none": "Convert first"
+  }
+};
+</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/imgutil.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

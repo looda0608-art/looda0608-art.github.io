@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 EXIF 삭제 — GPS 위치·기기·촬영일시 완전 제거 (분석 후 원클릭) | LoodaTools</title>
+<meta name="description" content="중고거래·커뮤니티 업로드 전 사진에 숨은 GPS 위치, 카메라 기종, 촬영일시를 먼저 분석해 보여 주고, 클릭 한 번으로 메타데이터를 전부 지운 사진을 내려받습니다. 삭제 후 결과 파일에서 EXIF 0건을 화면에서 검증. 업로드 없이 브라우저에서만.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/image-tools/exif-stripper/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/image-tools/exif-stripper/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/image-tools/exif-stripper/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/image-tools/exif-stripper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="사진 EXIF 삭제 — GPS 위치·기기·촬영일시 완전 제거">
+<meta property="og:description" content="업로드 전에 사진에 뭐가 들어 있는지 먼저 보여 주고, 클릭 한 번으로 전부 지웁니다. 삭제 결과는 EXIF 0건으로 검증.">
+<meta property="og:url" content="https://loodatools.com/image-tools/exif-stripper/">
+<meta property="og:image" content="https://loodatools.com/image-tools/og-exif.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사진 EXIF 삭제 — GPS·기기·촬영일시 완전 제거">
+<meta name="twitter:description" content="사진에 숨은 위치 정보를 먼저 분석해 보여 주고, 원클릭으로 삭제. 결과는 EXIF 0건 검증.">
+<meta name="twitter:image" content="https://loodatools.com/image-tools/og-exif.png">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "사진 EXIF 메타데이터 삭제기 (EXIF Stripper)",
+      "url": "https://loodatools.com/image-tools/exif-stripper/",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": ["ko", "en"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "사진에 들어 있는 EXIF(GPS 위치·카메라 기종·촬영일시·렌즈·소프트웨어·XMP·IPTC)를 브라우저에서 먼저 분석해 보여 주고, 클릭 한 번으로 메타데이터를 완전히 제거한 JPG·PNG를 만듭니다. 결과 파일을 다시 읽어 EXIF 태그 0건을 검증합니다. 서버 업로드 없음."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "사진에서 어떤 정보가 지워지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "GPS 위도·경도·고도, 카메라 제조사와 기종, 렌즈, 촬영일시, 소프트웨어, 시리얼·소유자 이름, MakerNote, XMP, IPTC, 주석까지 전부 지워집니다. 해상도와 색 정보만 남습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "정말 지워졌는지 어떻게 확인할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "도구가 내려받을 파일을 다시 읽어 EXIF 세그먼트 수와 태그 수를 세고, 0건일 때만 ‘검증 완료’ 표시를 붙입니다. 화면에 남은 EXIF·태그 개수를 직접 확인할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "화질이 떨어지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "JPG로 다시 저장하므로 품질 92에서 한 번 재압축됩니다. 눈으로 구분하기는 어렵지만 원본 바이트가 그대로인 것은 아닙니다. 완전 무손실을 원하면 PNG를 고르세요(용량이 커집니다)." }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰 HEIC 사진도 지울 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. HEIC 안의 EXIF도 읽어서 보여 주고, 결과는 JPG 또는 PNG로 저장됩니다. HEIC 원본은 브라우저가 열지 못하는 경우가 많아 출력 형식은 JPG·PNG만 제공합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../"><span class="mark">✂</span><span data-i18n="brand">이미지 유틸</span></a>
+    <nav class="nav">
+      <a href="../" data-i18n="nav-home">허브</a>
+      <a href="../bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="../id-photo/" data-i18n="nav-id">증명사진</a>
+      <a href="../compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="../heic-converter/" data-i18n="nav-heic">HEIC</a>
+      <a href="../format-converter/" data-i18n="nav-format">포맷 변환</a>
+      <a href="./" aria-current="page" data-i18n="nav-exif">EXIF</a>
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+    </nav>
+    <span class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">EXIF 삭제 · 먼저 보여 주고 지웁니다</span>
+    <h1 data-i18n-html="h1">이 사진, <em>어디서 찍었는지</em> 남아 있습니다</h1>
+    <p class="lede" data-i18n="lede">중고거래·커뮤니티에 올리기 전, 사진에 어떤 정보가 숨어 있는지 먼저 보여 드립니다. GPS 좌표·카메라 기종·촬영일시까지 확인한 뒤, 클릭 한 번으로 전부 지운 사진을 받으세요. 지운 결과는 다시 읽어 EXIF 0건인지 화면에서 검증합니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chip1">GPS · 기기 · 촬영일시 분석</span>
+      <span class="chip" data-i18n="chip2">삭제 후 0건 재검증</span>
+      <span class="chip" data-i18n="chip3">JPG · PNG · HEIC 읽기</span>
+      <span class="chip" data-i18n="chip4">업로드 0건 · 무료</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-h">
+    <h2 id="t-h" class="sr-only" data-i18n="tool-h">EXIF 삭제기</h2>
+
+    <div id="dropWrap">
+      <label class="drop" id="drop" for="file">
+        <strong data-i18n="drop-t">사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)</strong>
+        <span data-i18n="drop-s">JPG · PNG · WebP · HEIC · 장당 60MB 이하 · 넣으면 먼저 어떤 정보가 있는지 보여 드립니다</span>
+        <span class="btn btn-primary pick" data-i18n="drop-b">사진 고르기</span>
+      </label>
+      <input type="file" id="file" accept="image/*,.heic,.heif" multiple class="hidden">
+      <div class="row" style="margin-top:14px">
+        <span class="small muted" data-i18n="sample-label">샘플 사진에는 위치·기기 정보가 들어 있습니다</span>
+        <button type="button" class="btn btn-sm" id="sampleBtn" data-i18n="sample-btn">샘플 2장 넣기</button>
+      </div>
+    </div>
+
+    <div id="work" class="hidden">
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="row" style="gap:18px;align-items:flex-start">
+          <div class="field" style="margin:0">
+            <label data-i18n="format-label">출력 형식</label>
+            <div class="seg" id="formatSeg">
+              <button type="button" data-type="image/jpeg" aria-pressed="true">JPG</button>
+              <button type="button" data-type="image/png" aria-pressed="false">PNG</button>
+            </div>
+          </div>
+          <div class="field" id="qWrap" style="margin:0;min-width:190px">
+            <label for="quality" data-i18n="quality-label">JPG 다시 저장 품질 <b id="qVal">92</b></label>
+            <input type="range" id="quality" min="60" max="100" step="1" value="92">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="run" data-i18n="run">메타데이터 모두 삭제</button>
+          <button type="button" class="btn" id="zip" disabled data-i18n="dl-zip">ZIP으로 저장</button>
+          <button type="button" class="btn btn-ghost" id="clear" data-i18n="clear">비우기</button>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="progress"><i id="bar"></i></div>
+
+        <div id="summary" class="stats">
+          <div class="stat"><b id="smN">0</b><span data-i18n="sm-n">정리한 사진</span></div>
+          <div class="stat"><b id="smFound">0/0</b><span data-i18n="sm-found">정보가 있던 사진</span></div>
+          <div class="stat"><b id="smClean">—</b><span data-i18n="sm-clean">EXIF 0건 검증</span></div>
+          <div class="stat"><b id="smSaved">—</b><span data-i18n="sm-saved">용량 변화</span></div>
+        </div>
+
+        <div class="filelist" id="list"></div>
+      </div>
+    </div>
+
+    <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h" data-i18n="why-h">사진 한 장에 들어 있는 것</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="why1-h">집 주소가 될 수 있는 좌표</h3>
+        <p class="small muted" data-i18n="why1-p">아이폰·안드로이드 기본 카메라는 촬영 위치를 GPS로 함께 저장합니다. 소수점 여섯 자리면 건물 단위까지 특정됩니다. 당근·중고거래 사진이라면 판매자 집 위치가 그대로 노출됩니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="why2-h">기종·시리얼·촬영 패턴</h3>
+        <p class="small muted" data-i18n="why2-p">카메라 기종, 렌즈, 소프트웨어 버전, 때로는 기기 시리얼과 소유자 이름까지 남습니다. 여러 글의 촬영일시를 모으면 같은 사람의 활동 시간대를 추정할 수도 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="why3-h">지운 뒤 다시 읽어 확인</h3>
+        <p class="small muted" data-i18n="why3-p">삭제는 캔버스에 새로 그려 저장하는 방식이라 EXIF를 넣을 자리 자체가 없습니다. 그래도 믿기 어려우니, 결과 파일을 다시 뜯어 EXIF 세그먼트와 태그 수를 세어 0건인지 화면에 표시합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <details open>
+      <summary data-i18n="q1">사진에서 어떤 정보가 지워지나요?</summary>
+      <div class="a"><p data-i18n="a1">GPS 위도·경도·고도, 카메라 제조사와 기종, 렌즈, 촬영일시, 소프트웨어, 시리얼·소유자 이름, MakerNote, XMP, IPTC, 주석까지 전부 지워집니다. 해상도와 색 정보만 남습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q2">정말 지워졌는지 어떻게 확인할 수 있나요?</summary>
+      <div class="a"><p data-i18n="a2">도구가 내려받을 파일을 다시 읽어 EXIF 세그먼트 수와 태그 수를 세고, 0건일 때만 ‘검증 완료’ 표시를 붙입니다. 화면에 남은 태그 개수가 그대로 나오니 직접 확인할 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q3">화질이 떨어지나요?</summary>
+      <div class="a"><p data-i18n="a3">JPG로 다시 저장하므로 품질 92에서 한 번 재압축됩니다. 눈으로 구분하기는 어렵지만 원본 바이트와 똑같지는 않습니다. 완전 무손실을 원하면 PNG를 고르세요(용량이 커집니다).</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q4">아이폰 HEIC 사진도 지울 수 있나요?</summary>
+      <div class="a"><p data-i18n="a4">됩니다. HEIC 안의 EXIF도 읽어서 보여 주고, 결과는 JPG 또는 PNG로 저장됩니다. HEIC 원본은 브라우저가 직접 열지 못하는 경우가 많아 출력 형식은 JPG·PNG만 제공합니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q5">사진이 서버로 올라가나요?</summary>
+      <div class="a"><p data-i18n="a5">아닙니다. 파일을 읽고, 분석하고, 다시 저장하는 전 과정이 브라우저 안에서 끝납니다. 사진 데이터가 전송되는 일은 없고 처리 기록도 남기지 않습니다.</p></div>
+    </details>
+  </section>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+        <p class="kmc-t">이 사진 작업, 매번 손으로 반복하고 있나요?</p>
+        <p class="kmc-d">상품컷·썸네일 규격 맞춤과 이름·번호 정리를 대신해 드립니다 · 엑셀·구글시트 자동화 15,000원부터 · 원본은 그대로 두고 작업본으로</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">크몽에서 보기 <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">전체 서비스 보기</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1120px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#0f172a;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#64748b;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#64748b;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+    @media (prefers-color-scheme: dark){.kmc{background:#111c2e;border-color:#22304a}.kmc-t{color:#f1f5f9}.kmc-d{color:#94a3b8}.kmc-tag{color:#7dd3fc;background:rgba(125,211,252,.12)}.kmc-btn{background:#f8fafc;color:#0b1220}.kmc-lnk{color:#94a3b8}}
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+<!-- ideabox:start -->
+<aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+  <div class="idb-in">
+    <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+    <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+    <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+  </div>
+  <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+    <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+    <div class="idb-row">
+      <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
+      <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+    </div>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+    </div>
+  </form>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{max-width:1120px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
+.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
+.idb-e{opacity:.85}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{color:inherit;opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var f=document.getElementById('idb-f');if(!f)return;
+  var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+      b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+      sk=document.getElementById('idb-sink');
+  var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+  f.addEventListener('submit',function(e){
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    pg.value=location.href;
+    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+  });
+  if(sk)sk.addEventListener('load',function(){
+    if(!b.disabled)return;
+    b.disabled=false;b.textContent=T.send;
+    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    try{f.reset();}catch(_){}
+    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+  });
+})();
+</script>
+<!-- ideabox:end -->
+  <footer class="foot">
+    <div class="links">
+      <a href="../" data-i18n="f-hub">이미지 유틸 허브</a>
+      <a href="../heic-converter/" data-i18n="nav-heic">HEIC</a>
+      <a href="../format-converter/" data-i18n="nav-format">포맷 변환</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    "meta-title": "사진 EXIF 삭제 — GPS 위치·기기·촬영일시 완전 제거 (분석 후 원클릭) | LoodaTools",
+    "meta-desc": "중고거래·커뮤니티 업로드 전 사진에 숨은 GPS 위치, 카메라 기종, 촬영일시를 먼저 분석해 보여 주고, 클릭 한 번으로 메타데이터를 전부 지운 사진을 내려받습니다. 삭제 후 결과 파일에서 EXIF 0건을 화면에서 검증. 업로드 없이 브라우저에서만.",
+    "brand": "이미지 유틸",
+    "nav-home": "허브", "nav-bg": "배경 제거", "nav-id": "증명사진", "nav-compress": "용량 압축",
+    "nav-heic": "HEIC", "nav-format": "포맷 변환", "nav-exif": "EXIF", "nav-all": "전체 도구",
+    "eyebrow": "EXIF 삭제 · 먼저 보여 주고 지웁니다",
+    "h1": "이 사진, <em>어디서 찍었는지</em> 남아 있습니다",
+    "lede": "중고거래·커뮤니티에 올리기 전, 사진에 어떤 정보가 숨어 있는지 먼저 보여 드립니다. GPS 좌표·카메라 기종·촬영일시까지 확인한 뒤, 클릭 한 번으로 전부 지운 사진을 받으세요. 지운 결과는 다시 읽어 EXIF 0건인지 화면에서 검증합니다.",
+    "chip1": "GPS · 기기 · 촬영일시 분석", "chip2": "삭제 후 0건 재검증",
+    "chip3": "JPG · PNG · HEIC 읽기", "chip4": "업로드 0건 · 무료",
+    "tool-h": "EXIF 삭제기",
+    "drop-t": "사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)",
+    "drop-s": "JPG · PNG · WebP · HEIC · 장당 60MB 이하 · 넣으면 먼저 어떤 정보가 있는지 보여 드립니다",
+    "drop-b": "사진 고르기",
+    "sample-label": "샘플 사진에는 위치·기기 정보가 들어 있습니다", "sample-btn": "샘플 2장 넣기",
+    "format-label": "출력 형식", "quality-label": "JPG 다시 저장 품질",
+    "run": "메타데이터 모두 삭제", "dl-zip": "ZIP으로 저장", "clear": "비우기",
+    "sm-n": "정리한 사진", "sm-found": "정보가 있던 사진", "sm-clean": "EXIF 0건 검증", "sm-saved": "용량 변화",
+    "why-h": "사진 한 장에 들어 있는 것",
+    "why1-h": "집 주소가 될 수 있는 좌표", "why1-p": "아이폰·안드로이드 기본 카메라는 촬영 위치를 GPS로 함께 저장합니다. 소수점 여섯 자리면 건물 단위까지 특정됩니다. 당근·중고거래 사진이라면 판매자 집 위치가 그대로 노출됩니다.",
+    "why2-h": "기종·시리얼·촬영 패턴", "why2-p": "카메라 기종, 렌즈, 소프트웨어 버전, 때로는 기기 시리얼과 소유자 이름까지 남습니다. 여러 글의 촬영일시를 모으면 같은 사람의 활동 시간대를 추정할 수도 있습니다.",
+    "why3-h": "지운 뒤 다시 읽어 확인", "why3-p": "삭제는 캔버스에 새로 그려 저장하는 방식이라 EXIF를 넣을 자리 자체가 없습니다. 그래도 믿기 어려우니, 결과 파일을 다시 뜯어 EXIF 세그먼트와 태그 수를 세어 0건인지 화면에 표시합니다.",
+    "faq-h": "자주 묻는 질문",
+    "q1": "사진에서 어떤 정보가 지워지나요?",
+    "a1": "GPS 위도·경도·고도, 카메라 제조사와 기종, 렌즈, 촬영일시, 소프트웨어, 시리얼·소유자 이름, MakerNote, XMP, IPTC, 주석까지 전부 지워집니다. 해상도와 색 정보만 남습니다.",
+    "q2": "정말 지워졌는지 어떻게 확인할 수 있나요?",
+    "a2": "도구가 내려받을 파일을 다시 읽어 EXIF 세그먼트 수와 태그 수를 세고, 0건일 때만 ‘검증 완료’ 표시를 붙입니다. 화면에 남은 태그 개수가 그대로 나오니 직접 확인할 수 있습니다.",
+    "q3": "화질이 떨어지나요?",
+    "a3": "JPG로 다시 저장하므로 품질 92에서 한 번 재압축됩니다. 눈으로 구분하기는 어렵지만 원본 바이트와 똑같지는 않습니다. 완전 무손실을 원하면 PNG를 고르세요(용량이 커집니다).",
+    "q4": "아이폰 HEIC 사진도 지울 수 있나요?",
+    "a4": "됩니다. HEIC 안의 EXIF도 읽어서 보여 주고, 결과는 JPG 또는 PNG로 저장됩니다. HEIC 원본은 브라우저가 직접 열지 못하는 경우가 많아 출력 형식은 JPG·PNG만 제공합니다.",
+    "q5": "사진이 서버로 올라가나요?",
+    "a5": "아닙니다. 파일을 읽고, 분석하고, 다시 저장하는 전 과정이 브라우저 안에서 끝납니다. 사진 데이터가 전송되는 일은 없고 처리 기록도 남기지 않습니다.",
+    "f-hub": "이미지 유틸 허브", "f-privacy": "개인정보처리방침", "f-contact": "문의",
+    "f-line": "LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다",
+    "s-reading": "파일을 읽는 중… {i}/{n}", "s-working": "정리 중… {i}/{n} · {name}",
+    "s-done": "완료 — {ok}장 정리, {fail}장 실패",
+    "s-one": "정리 중… {name}", "s-one-done": "정리하고 검증했습니다",
+    "s-none": "먼저 사진을 넣어 주세요", "s-decoding": "읽는 중…",
+    "s-fail-big": "60MB를 넘습니다",
+    "s-fail-heic": "이 HEIC는 해독하지 못했습니다 — 아이폰 설정 › 카메라 › 포맷 › ‘호환성 우선’으로 다시 저장해 보세요",
+    "s-fail-decode": "이 형식은 브라우저가 열지 못합니다",
+    "meta-found": "개인정보 있음", "meta-removed": "삭제된 정보", "meta-none": "메타데이터 없음",
+    "meta-none-hint": "이 사진에는 지울 EXIF가 없습니다", "meta-unknown": "메타데이터를 읽지 못했습니다",
+    "tag-count": "EXIF 태그 {n}개",
+    "m-gps": "위치 (GPS)", "m-alt": "고도 {a}", "m-device": "기기", "m-shot": "촬영일시",
+    "m-lens": "렌즈", "m-exposure": "노출", "m-software": "소프트웨어",
+    "m-owner": "소유자", "m-serial": "시리얼", "m-orient": "회전 정보", "m-comment": "메모",
+    "m-other": "그 밖에", "m-comments": "주석 {n}건", "m-text": "텍스트 청크 {n}개",
+    "v-ok": "검증 완료 — EXIF 0건", "v-fail": "검증 실패 — 메타데이터가 남았습니다",
+    "v-detail": "결과 파일 재검사: EXIF 세그먼트 {exif}개 · 태그 {tags}개 · 형식·색 정보를 뺀 남은 메타데이터 {blocks}",
+    "v-none": "없음",
+    "btn-clean": "이 사진만 삭제", "btn-again": "다시 삭제", "btn-dl": "내려받기", "zip-none": "먼저 삭제하세요"
+  },
+  en: {
+    "meta-title": "Photo EXIF Stripper — remove GPS, camera and date data (inspect first) | LoodaTools",
+    "meta-desc": "Before you post a photo to a marketplace or forum, see exactly what is hidden in it — GPS position, camera model, capture time — then remove all of it in one click. The output is re-read and shown with zero EXIF tags. No upload.",
+    "brand": "Image tools",
+    "nav-home": "Hub", "nav-bg": "Background", "nav-id": "ID photo", "nav-compress": "Compress",
+    "nav-heic": "HEIC", "nav-format": "Format", "nav-exif": "EXIF", "nav-all": "All tools",
+    "eyebrow": "EXIF stripper · inspected, then removed",
+    "h1": "This photo still says <em>where you took it</em>",
+    "lede": "Before listing something for sale or posting to a forum, see what the file carries: GPS coordinates, camera model, capture time. Then remove it all in one click. The result is read back and checked in the page for zero EXIF tags.",
+    "chip1": "GPS · device · time", "chip2": "Re-checked for zero",
+    "chip3": "JPG · PNG · HEIC", "chip4": "Zero upload · free",
+    "tool-h": "EXIF stripper",
+    "drop-t": "Drop photos here, or click to choose (multiple files allowed)",
+    "drop-s": "JPG · PNG · WebP · HEIC · up to 60 MB each · you see what is inside before anything is removed",
+    "drop-b": "Choose photos",
+    "sample-label": "The sample photos do carry location and device data", "sample-btn": "Add 2 samples",
+    "format-label": "Output format", "quality-label": "JPG re-save quality",
+    "run": "Remove all metadata", "dl-zip": "Save as ZIP", "clear": "Clear",
+    "sm-n": "Cleaned", "sm-found": "Had metadata", "sm-clean": "Zero-EXIF verified", "sm-saved": "Size change",
+    "why-h": "What a single photo can carry",
+    "why1-h": "Coordinates that reach your door", "why1-p": "iPhone and Android cameras store the capture position with the photo. Six decimals pin it to a building, so a marketplace photo can reveal where the seller lives.",
+    "why2-h": "Device, serial, shooting pattern", "why2-p": "Camera make and model, lens, software version, sometimes body serial and owner name. Capture times across posts can even reveal when someone is usually active.",
+    "why3-h": "Read back after removal", "why3-p": "Stripping means drawing the photo again on a canvas, so there is no place for EXIF to survive. Still, the tool re-reads the output and counts EXIF segments and tags, showing zero when it is zero.",
+    "faq-h": "Questions",
+    "q1": "What exactly gets removed?",
+    "a1": "GPS latitude, longitude and altitude, camera make and model, lens, capture time, software, serial and owner name, MakerNote, XMP, IPTC and comments. Only resolution and colour information remain.",
+    "q2": "How do I know it really worked?",
+    "a2": "The tool re-reads the file it is about to give you, counts EXIF segments and tags, and only shows “verified” when both are zero. The remaining counts are printed next to each file.",
+    "q3": "Does quality drop?",
+    "a3": "JPG is re-encoded once at quality 92. That is hard to see, but the bytes are not identical to the original. Choose PNG if you need it lossless — the file gets larger.",
+    "q4": "Does it work on iPhone HEIC photos?",
+    "a4": "Yes. The EXIF inside a HEIC file is read and displayed, and the output is saved as JPG or PNG. Browsers usually cannot re-open HEIC, so those are the two output formats offered.",
+    "q5": "Is my photo uploaded?",
+    "a5": "No. Reading, analysing and re-saving all happen in your browser. No image data is transmitted and no processing log is kept.",
+    "f-hub": "Image tools hub", "f-privacy": "Privacy", "f-contact": "Contact",
+    "f-line": "LoodaTools · free · your photo never leaves the browser",
+    "s-reading": "Reading files… {i}/{n}", "s-working": "Cleaning… {i}/{n} · {name}",
+    "s-done": "Done — {ok} cleaned, {fail} failed",
+    "s-one": "Cleaning… {name}", "s-one-done": "Cleaned and verified",
+    "s-none": "Add a photo first", "s-decoding": "reading…",
+    "s-fail-big": "Larger than 60 MB",
+    "s-fail-heic": "This HEIC could not be decoded — re-save it with iPhone Settings › Camera › Formats › Most Compatible",
+    "s-fail-decode": "This format cannot be opened by the browser",
+    "meta-found": "Contains personal data", "meta-removed": "Removed from the file", "meta-none": "No metadata",
+    "meta-none-hint": "nothing to remove in this file", "meta-unknown": "Could not read the metadata",
+    "tag-count": "{n} EXIF tags",
+    "m-gps": "Location (GPS)", "m-alt": "altitude {a}", "m-device": "Device", "m-shot": "Captured",
+    "m-lens": "Lens", "m-exposure": "Exposure", "m-software": "Software",
+    "m-owner": "Owner", "m-serial": "Serial", "m-orient": "Orientation", "m-comment": "Comment",
+    "m-other": "Also", "m-comments": "{n} comment(s)", "m-text": "{n} text chunk(s)",
+    "v-ok": "Verified — zero EXIF", "v-fail": "Verification failed — metadata left",
+    "v-detail": "Re-read of the output: {exif} EXIF segment(s), {tags} tag(s) · metadata left besides format/colour info: {blocks}",
+    "v-none": "none",
+    "btn-clean": "Clean this one", "btn-again": "Clean again", "btn-dl": "Download", "zip-none": "Clean first"
+  }
+};
+</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/imgutil.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

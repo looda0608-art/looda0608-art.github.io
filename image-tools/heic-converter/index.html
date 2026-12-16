@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이폰 HEIC → JPG·PNG·WebP 대량 변환 (여러 장 ZIP, 업로드 없음) | LoodaTools</title>
+<meta name="description" content="아이폰 HEIC 사진을 여러 장 한 번에 JPG·PNG·WebP로 변환합니다. 품질·최대 크기 조절, 개별 저장 또는 ZIP 일괄 다운로드. 사진은 서버로 올라가지 않고 브라우저 안에서만 변환됩니다. 회원가입 없이 무료.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/image-tools/heic-converter/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/image-tools/heic-converter/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/image-tools/heic-converter/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/image-tools/heic-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="아이폰 HEIC → JPG·PNG·WebP 대량 변환 (여러 장 ZIP)">
+<meta property="og:description" content="아이폰 HEIC 사진을 여러 장 한 번에 변환. 품질·크기 조절, ZIP 일괄 다운로드. 사진은 브라우저 안에서만 처리됩니다.">
+<meta property="og:url" content="https://loodatools.com/image-tools/heic-converter/">
+<meta property="og:image" content="https://loodatools.com/image-tools/og-heic.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="아이폰 HEIC → JPG·PNG·WebP 대량 변환">
+<meta name="twitter:description" content="HEIC 여러 장을 한 번에 JPG·PNG·WebP로. ZIP 일괄 다운로드, 업로드 없음.">
+<meta name="twitter:image" content="https://loodatools.com/image-tools/og-heic.png">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "아이폰 HEIC → JPG·PNG·WebP 대량 변환기 (HEIC Converter)",
+      "url": "https://loodatools.com/image-tools/heic-converter/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": ["ko", "en"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "아이폰 HEIC/HEIF 사진을 브라우저 안에서 libheif(WASM)로 디코딩해 JPG·PNG·WebP로 변환합니다. 여러 장 일괄 변환, 품질과 최대 크기 조절, ZIP 다운로드. 서버 업로드 없음."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "HEIC 파일이 윈도우나 갤러리에서 안 열리는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "HEIC는 아이폰이 기본으로 쓰는 HEVC 기반 이미지 형식입니다. 윈도우 사진 앱 구버전·안드로이드 일부 앱·오래된 커뮤니티 게시판은 이 형식을 읽지 못합니다. JPG로 바꿔 두면 어디서나 열립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "사진이 서버로 올라가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. HEIC 해독기는 브라우저에서 도는 WASM(약 1.3MB)이며 최초 1회만 내려받습니다. 사진 데이터는 전송되지 않고, 변환은 지금 열려 있는 탭 안에서 끝납니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "여러 장을 한 번에 바꿀 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. HEIC 파일을 여러 개 끌어다 놓으면 순서대로 변환하고, 결과를 ZIP 하나로 묶어 받을 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "변환하면 사진 정보(위치·기기)도 같이 지워지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 변환 결과는 새로 그린 이미지라 EXIF(GPS 위치, 카메라 기종, 촬영일시)가 들어가지 않습니다. 위치 정보를 지우는 것이 목적이면 EXIF 삭제 도구를 쓰시면 되고, 변환만 해도 위치 정보는 남지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../"><span class="mark">✂</span><span data-i18n="brand">이미지 유틸</span></a>
+    <nav class="nav">
+      <a href="../" data-i18n="nav-home">허브</a>
+      <a href="../bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="../id-photo/" data-i18n="nav-id">증명사진</a>
+      <a href="../compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="./" aria-current="page" data-i18n="nav-heic">HEIC</a>
+      <a href="../format-converter/" data-i18n="nav-format">포맷 변환</a>
+      <a href="../exif-stripper/" data-i18n="nav-exif">EXIF</a>
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+    </nav>
+    <span class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">HEIC 변환 · 브라우저 안에서</span>
+    <h1 data-i18n-html="h1">아이폰 HEIC 사진, <em>드래그 한 번</em>에 JPG로</h1>
+    <p class="lede" data-i18n="lede">아이폰에서 보낸 사진이 윈도우·갤러리·게시판에서 안 열리나요? HEIC 여러 장을 끌어다 놓으면 JPG·PNG·WebP로 바꿔 드립니다. 품질과 최대 크기를 고르고, ZIP 하나로 받으세요. 사진은 서버로 올라가지 않습니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chip1">HEIC · HEIF · JPG · PNG 동시 지원</span>
+      <span class="chip" data-i18n="chip2">여러 장 일괄 + ZIP</span>
+      <span class="chip" data-i18n="chip3">품질 · 최대 크기 조절</span>
+      <span class="chip" data-i18n="chip4">업로드 0건 · 무료</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-h">
+    <h2 id="t-h" class="sr-only" data-i18n="tool-h">HEIC 변환기</h2>
+
+    <div id="dropWrap">
+      <label class="drop" id="drop" for="file">
+        <strong data-i18n="drop-t">HEIC 사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)</strong>
+        <span data-i18n="drop-s">.heic · .heif · JPG · PNG · WebP · 장당 60MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다</span>
+        <span class="btn btn-primary pick" data-i18n="drop-b">사진 고르기</span>
+      </label>
+      <input type="file" id="file" accept="image/*,.heic,.heif" multiple class="hidden">
+      <div class="row" style="margin-top:14px">
+        <span class="small muted" data-i18n="sample-label">HEIC 파일이 없다면 샘플로 먼저 확인해 보세요</span>
+        <button type="button" class="btn btn-sm" id="sampleBtn" data-i18n="sample-btn">샘플 사진 넣기</button>
+      </div>
+    </div>
+
+    <div id="work" class="hidden">
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="row" style="gap:18px;align-items:flex-start">
+          <div class="field" style="margin:0">
+            <label data-i18n="format-label">출력 형식</label>
+            <div class="seg" id="formatSeg">
+              <button type="button" data-type="image/jpeg" aria-pressed="true">JPG</button>
+              <button type="button" data-type="image/png" aria-pressed="false">PNG</button>
+              <button type="button" data-type="image/webp" aria-pressed="false">WebP</button>
+            </div>
+          </div>
+          <div class="field" id="qWrap" style="margin:0;min-width:190px">
+            <label for="quality" data-i18n="quality-label">JPG·WebP 품질 <b id="qVal">90</b></label>
+            <input type="range" id="quality" min="40" max="100" step="1" value="90">
+          </div>
+          <div class="field" style="margin:0">
+            <label data-i18n="size-label">최대 크기 (긴 변)</label>
+            <div class="seg" id="sizeSeg">
+              <button type="button" data-dim="0" aria-pressed="true" data-i18n="opt-orig">원본 유지</button>
+              <button type="button" data-dim="4096" aria-pressed="false">4096</button>
+              <button type="button" data-dim="2560" aria-pressed="false">2560</button>
+              <button type="button" data-dim="1920" aria-pressed="false">1920</button>
+              <button type="button" data-dim="1280" aria-pressed="false">1280</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="run" data-i18n="run">모두 변환</button>
+          <button type="button" class="btn" id="zip" disabled data-i18n="dl-zip">ZIP으로 저장</button>
+          <button type="button" class="btn btn-ghost" id="clear" data-i18n="clear">비우기</button>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="progress"><i id="bar"></i></div>
+        <div class="note hidden" id="libNote" style="margin-top:6px"></div>
+
+        <div id="summary" class="stats hidden">
+          <div class="stat"><b id="smN">—</b><span data-i18n="sm-n">변환</span></div>
+          <div class="stat"><b id="smBefore">—</b><span data-i18n="sm-before">HEIC 합계</span></div>
+          <div class="stat"><b id="smAfter">—</b><span data-i18n="sm-after">결과 합계</span></div>
+          <div class="stat"><b id="smTime">—</b><span data-i18n="sm-time">걸린 시간</span></div>
+        </div>
+
+        <div class="filelist" id="list"></div>
+      </div>
+    </div>
+
+    <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h" data-i18n="why-h">HEIC가 안 열리는 이유와 이 도구가 하는 일</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="why1-h">HEIC는 아이폰 기본 형식</h3>
+        <p class="small muted" data-i18n="why1-p">같은 화질에서 JPG의 절반 크기라 아이폰·아이패드는 기본으로 HEIC로 저장합니다. 대신 윈도우 사진 앱 구버전, 안드로이드 일부 앱, 오래된 게시판은 이 파일을 열지 못합니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="why2-h">브라우저 안 WASM 해독</h3>
+        <p class="small muted" data-i18n="why2-p">HEVC 해독기(libheif)를 WebAssembly로 내려받아 이 탭에서 직접 뜯어냅니다. 최초 1회 약 1.3MB만 받고, 그 뒤로는 캐시에서 불러와 바로 시작합니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="why3-h">EXIF는 자동으로 빠집니다</h3>
+        <p class="small muted" data-i18n="why3-p">결과는 캔버스에 새로 그린 이미지라 GPS 위치·기기 정보가 들어가지 않습니다. 위치 정보가 걱정된다면 EXIF 삭제 도구로 한 번 더 확인하고 올리세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <details open>
+      <summary data-i18n="q1">HEIC 파일이 윈도우나 갤러리에서 안 열리는 이유는 무엇인가요?</summary>
+      <div class="a"><p data-i18n="a1">HEIC는 아이폰이 기본으로 쓰는 HEVC 기반 이미지 형식입니다. 윈도우 사진 앱 구버전·안드로이드 일부 앱·오래된 게시판은 이 형식을 읽지 못합니다. JPG로 바꿔 두면 어디서나 열립니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q2">사진이 서버로 올라가나요?</summary>
+      <div class="a"><p data-i18n="a2">아닙니다. HEIC 해독기는 브라우저에서 도는 WASM(약 1.3MB)이며 최초 1회만 내려받습니다. 사진 데이터는 전송되지 않고 변환은 지금 열려 있는 탭 안에서 끝납니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q3">여러 장을 한 번에 바꿀 수 있나요?</summary>
+      <div class="a"><p data-i18n="a3">됩니다. HEIC 파일을 여러 개 끌어다 놓으면 순서대로 변환하고, 결과를 ZIP 하나로 묶어 받을 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q4">화질은 떨어지나요?</summary>
+      <div class="a"><p data-i18n="a4">JPG는 품질 90이면 눈으로 구분하기 어렵고, 원본 크기를 유지하면 해상도 손실도 없습니다. 같은 화질에서 더 작게 만들고 싶으면 WebP를 고르세요. PNG는 무손실이지만 파일이 커집니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q5">변환하면 사진 정보(위치·기기)도 같이 지워지나요?</summary>
+      <div class="a"><p data-i18n="a5">네. 결과는 새로 그린 이미지라 EXIF(GPS 위치, 카메라 기종, 촬영일시)가 들어가지 않습니다. 위치 정보를 지우는 것이 목적이라면 EXIF 삭제 도구에서 원본에 어떤 정보가 들어 있는지 먼저 확인해 보세요.</p></div>
+    </details>
+  </section>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+        <p class="kmc-t">이 사진 작업, 매번 손으로 반복하고 있나요?</p>
+        <p class="kmc-d">상품컷·썸네일 규격 맞춤과 이름·번호 정리를 대신해 드립니다 · 엑셀·구글시트 자동화 15,000원부터 · 원본은 그대로 두고 작업본으로</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">크몽에서 보기 <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">전체 서비스 보기</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1120px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#0f172a;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#64748b;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#64748b;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+    @media (prefers-color-scheme: dark){.kmc{background:#111c2e;border-color:#22304a}.kmc-t{color:#f1f5f9}.kmc-d{color:#94a3b8}.kmc-tag{color:#7dd3fc;background:rgba(125,211,252,.12)}.kmc-btn{background:#f8fafc;color:#0b1220}.kmc-lnk{color:#94a3b8}}
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+<!-- ideabox:start -->
+<aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+  <div class="idb-in">
+    <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+    <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+    <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+  </div>
+  <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+    <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+    <div class="idb-row">
+      <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
+      <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+    </div>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+    </div>
+  </form>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{max-width:1120px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
+.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
+.idb-e{opacity:.85}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{color:inherit;opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var f=document.getElementById('idb-f');if(!f)return;
+  var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+      b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+      sk=document.getElementById('idb-sink');
+  var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+  f.addEventListener('submit',function(e){
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    pg.value=location.href;
+    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+  });
+  if(sk)sk.addEventListener('load',function(){
+    if(!b.disabled)return;
+    b.disabled=false;b.textContent=T.send;
+    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    try{f.reset();}catch(_){}
+    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+  });
+})();
+</script>
+<!-- ideabox:end -->
+  <footer class="foot">
+    <div class="links">
+      <a href="../" data-i18n="f-hub">이미지 유틸 허브</a>
+      <a href="../format-converter/" data-i18n="nav-format">포맷 변환</a>
+      <a href="../exif-stripper/" data-i18n="nav-exif">EXIF</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    "meta-title": "아이폰 HEIC → JPG·PNG·WebP 대량 변환 (여러 장 ZIP, 업로드 없음) | LoodaTools",
+    "meta-desc": "아이폰 HEIC 사진을 여러 장 한 번에 JPG·PNG·WebP로 변환합니다. 품질·최대 크기 조절, 개별 저장 또는 ZIP 일괄 다운로드. 사진은 브라우저 안에서만 변환됩니다.",
+    "brand": "이미지 유틸",
+    "nav-home": "허브", "nav-bg": "배경 제거", "nav-id": "증명사진", "nav-compress": "용량 압축",
+    "nav-heic": "HEIC", "nav-format": "포맷 변환", "nav-exif": "EXIF", "nav-all": "전체 도구",
+    "eyebrow": "HEIC 변환 · 브라우저 안에서",
+    "h1": "아이폰 HEIC 사진, <em>드래그 한 번</em>에 JPG로",
+    "lede": "아이폰에서 보낸 사진이 윈도우·갤러리·게시판에서 안 열리나요? HEIC 여러 장을 끌어다 놓으면 JPG·PNG·WebP로 바꿔 드립니다. 품질과 최대 크기를 고르고, ZIP 하나로 받으세요. 사진은 서버로 올라가지 않습니다.",
+    "chip1": "HEIC · HEIF · JPG · PNG 동시 지원", "chip2": "여러 장 일괄 + ZIP",
+    "chip3": "품질 · 최대 크기 조절", "chip4": "업로드 0건 · 무료",
+    "tool-h": "HEIC 변환기",
+    "drop-t": "HEIC 사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)",
+    "drop-s": ".heic · .heif · JPG · PNG · WebP · 장당 60MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다",
+    "drop-b": "사진 고르기",
+    "sample-label": "HEIC 파일이 없다면 샘플로 먼저 확인해 보세요", "sample-btn": "샘플 사진 넣기",
+    "format-label": "출력 형식", "quality-label": "JPG·WebP 품질", "size-label": "최대 크기 (긴 변)", "opt-orig": "원본 유지",
+    "run": "모두 변환", "dl-zip": "ZIP으로 저장", "clear": "비우기",
+    "sm-n": "변환", "sm-before": "HEIC 합계", "sm-after": "결과 합계", "sm-time": "인코딩 시간",
+    "why-h": "HEIC가 안 열리는 이유와 이 도구가 하는 일",
+    "why1-h": "HEIC는 아이폰 기본 형식", "why1-p": "같은 화질에서 JPG의 절반 크기라 아이폰·아이패드는 기본으로 HEIC로 저장합니다. 대신 윈도우 사진 앱 구버전, 안드로이드 일부 앱, 오래된 게시판은 이 파일을 열지 못합니다.",
+    "why2-h": "브라우저 안 WASM 해독", "why2-p": "HEVC 해독기(libheif)를 WebAssembly로 내려받아 이 탭에서 직접 뜯어냅니다. 최초 1회 약 1.3MB만 받고, 그 뒤로는 캐시에서 불러와 바로 시작합니다.",
+    "why3-h": "EXIF는 자동으로 빠집니다", "why3-p": "결과는 캔버스에 새로 그린 이미지라 GPS 위치·기기 정보가 들어가지 않습니다. 위치 정보가 걱정된다면 EXIF 삭제 도구로 한 번 더 확인하고 올리세요.",
+    "faq-h": "자주 묻는 질문",
+    "q1": "HEIC 파일이 윈도우나 갤러리에서 안 열리는 이유는 무엇인가요?",
+    "a1": "HEIC는 아이폰이 기본으로 쓰는 HEVC 기반 이미지 형식입니다. 윈도우 사진 앱 구버전·안드로이드 일부 앱·오래된 게시판은 이 형식을 읽지 못합니다. JPG로 바꿔 두면 어디서나 열립니다.",
+    "q2": "사진이 서버로 올라가나요?",
+    "a2": "아닙니다. HEIC 해독기는 브라우저에서 도는 WASM(약 1.3MB)이며 최초 1회만 내려받습니다. 사진 데이터는 전송되지 않고 변환은 지금 열려 있는 탭 안에서 끝납니다.",
+    "q3": "여러 장을 한 번에 바꿀 수 있나요?",
+    "a3": "됩니다. HEIC 파일을 여러 개 끌어다 놓으면 순서대로 변환하고, 결과를 ZIP 하나로 묶어 받을 수 있습니다.",
+    "q4": "화질은 떨어지나요?",
+    "a4": "JPG는 품질 90이면 눈으로 구분하기 어렵고, 원본 크기를 유지하면 해상도 손실도 없습니다. 같은 화질에서 더 작게 만들고 싶으면 WebP를 고르세요. PNG는 무손실이지만 파일이 커집니다.",
+    "q5": "변환하면 사진 정보(위치·기기)도 같이 지워지나요?",
+    "a5": "네. 결과는 새로 그린 이미지라 EXIF(GPS 위치, 카메라 기종, 촬영일시)가 들어가지 않습니다. 위치 정보를 지우는 것이 목적이라면 EXIF 삭제 도구에서 원본에 어떤 정보가 들어 있는지 먼저 확인해 보세요.",
+    "f-hub": "이미지 유틸 허브", "f-privacy": "개인정보처리방침", "f-contact": "문의",
+    "f-line": "LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다",
+    "s-reading": "파일을 읽는 중… {i}/{n}", "s-working": "변환 중… {i}/{n} · {name}",
+    "s-done": "완료 — {ok}장 변환, {fail}장 실패",
+    "s-none": "먼저 사진을 넣어 주세요", "s-decoding": "읽는 중…",
+    "s-fail-big": "60MB를 넘습니다", "s-fail-heic": "이 HEIC는 해독하지 못했습니다 — 아이폰 설정 › 카메라 › 포맷 › ‘호환성 우선’으로 다시 저장해 보세요",
+    "s-fail-decode": "이 형식은 브라우저가 열지 못합니다",
+    "s-lib-fail": "HEIC 해독기를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.",
+    "lib-loading": "HEIC 해독기를 불러오는 중… (최초 1회, 약 1.3MB)",
+    "btn-dl": "내려받기", "no-exif": "EXIF 없음", "zip-none": "먼저 변환하세요"
+  },
+  en: {
+    "meta-title": "iPhone HEIC → JPG, PNG, WebP in bulk (ZIP, no upload) | LoodaTools",
+    "meta-desc": "Convert iPhone HEIC photos to JPG, PNG or WebP several at a time. Quality and max size control, per-file or one ZIP download. Conversion happens inside your browser.",
+    "brand": "Image tools",
+    "nav-home": "Hub", "nav-bg": "Background", "nav-id": "ID photo", "nav-compress": "Compress",
+    "nav-heic": "HEIC", "nav-format": "Format", "nav-exif": "EXIF", "nav-all": "All tools",
+    "eyebrow": "HEIC conversion · in your browser",
+    "h1": "iPhone HEIC photos to JPG, <em>one drop</em> at a time",
+    "lede": "Photos sent from an iPhone that Windows, your gallery or an old forum will not open? Drop a batch of HEIC files and get JPG, PNG or WebP back. Pick quality and max size, then take everything as one ZIP. Files never leave this tab.",
+    "chip1": "HEIC · HEIF · JPG · PNG", "chip2": "Batch + ZIP",
+    "chip3": "Quality & size control", "chip4": "Zero upload · free",
+    "tool-h": "HEIC converter",
+    "drop-t": "Drop HEIC photos here, or click to choose (multiple files allowed)",
+    "drop-s": ".heic · .heif · JPG · PNG · WebP · up to 60 MB each · files never leave this tab",
+    "drop-b": "Choose photos",
+    "sample-label": "No HEIC file handy? Try a sample first", "sample-btn": "Add a sample photo",
+    "format-label": "Output format", "quality-label": "JPG / WebP quality", "size-label": "Max size (long edge)", "opt-orig": "Keep original",
+    "run": "Convert all", "dl-zip": "Save as ZIP", "clear": "Clear",
+    "sm-n": "Converted", "sm-before": "HEIC total", "sm-after": "Result total", "sm-time": "Encode time",
+    "why-h": "Why HEIC will not open, and what this does",
+    "why1-h": "HEIC is the iPhone default", "why1-p": "It is about half the size of JPG at the same quality, so iPhone and iPad save photos as HEIC. Older Windows Photos, some Android apps and older forums cannot read it.",
+    "why2-h": "Decoded in the tab with WASM", "why2-p": "A HEVC decoder (libheif) runs as WebAssembly inside this tab. It downloads once (about 1.3 MB) and is cached after that.",
+    "why3-h": "EXIF is dropped automatically", "why3-p": "The result is freshly drawn on a canvas, so GPS position and camera details are not included. If location is what worries you, check the original in the EXIF stripper.",
+    "faq-h": "Questions",
+    "q1": "Why will my HEIC file not open in Windows or my gallery?",
+    "a1": "HEIC is the HEVC-based image format iPhones use by default. Older Windows Photos, some Android apps and many older forums cannot read it. Converted to JPG it opens everywhere.",
+    "q2": "Is my photo uploaded?",
+    "a2": "No. The decoder is WebAssembly running in your browser (about 1.3 MB, downloaded once). Image data is never transmitted; the conversion finishes inside this tab.",
+    "q3": "Can I convert several files at once?",
+    "a3": "Yes. Drop multiple HEIC files, they are converted in order, and you can download everything as one ZIP.",
+    "q4": "Does quality drop?",
+    "a4": "JPG at quality 90 is hard to tell apart from the original, and keeping the original size means no resolution loss. WebP gets smaller at the same look. PNG is lossless but larger.",
+    "q5": "Does converting also remove the location and camera data?",
+    "a5": "Yes — the output is freshly drawn, so no EXIF (GPS, camera model, date) is written. If removing hidden metadata is your goal, check the original in the EXIF stripper.",
+    "f-hub": "Image tools hub", "f-privacy": "Privacy", "f-contact": "Contact",
+    "f-line": "LoodaTools · free · your photo never leaves the browser",
+    "s-reading": "Reading files… {i}/{n}", "s-working": "Converting… {i}/{n} · {name}",
+    "s-done": "Done — {ok} converted, {fail} failed",
+    "s-none": "Add a photo first", "s-decoding": "reading…",
+    "s-fail-big": "Larger than 60 MB", "s-fail-heic": "This HEIC could not be decoded — re-save it with iPhone Settings › Camera › Formats › Most Compatible",
+    "s-fail-decode": "This format cannot be opened by the browser",
+    "s-lib-fail": "Could not load the HEIC decoder. Check your connection and reload.",
+    "lib-loading": "Loading the HEIC decoder… (first time only, about 1.3 MB)",
+    "btn-dl": "Download", "no-exif": "No EXIF", "zip-none": "Convert first"
+  }
+};
+</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/imgutil.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
