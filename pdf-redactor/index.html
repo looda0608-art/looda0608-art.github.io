@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free PDF Redactor — Remove SSN, Card &amp; Bank Details in Your Browser (No Upload)</title>
+<meta name="description" content="Free in-browser PDF redactor. Auto-detect SSNs, EINs, credit cards, emails, phone numbers, routing/account numbers, Korean 주민등록번호, 사업자등록번호 and 계좌번호. Masked areas are flattened into the page pixels so the text cannot be copied or recovered. 100% client-side — no file upload, no sign-up.">
+<meta name="keywords" content="PDF redaction, redact PDF free, black out PDF, remove personal information from PDF, SSN redaction, bank statement redaction, no upload PDF editor, 주민등록번호 가리기, PDF 개인정보 삭제, 계좌번호 마스킹, PDF 레닥션">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://looda0608-art.github.io/pdf-redactor/">
+<meta name="theme-color" content="#070d17">
+<meta name="author" content="PDF Redactor">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF Redactor">
+<meta property="og:title" content="PDF Redactor — Really remove personal data from a PDF, in your browser">
+<meta property="og:description" content="Auto-detect SSN, EIN, card, email, phone, routing/account numbers and Korean 주민등록번호·계좌번호, drag extra boxes, then download a flattened PDF whose masked text is truly gone. No upload.">
+<meta property="og:url" content="https://looda0608-art.github.io/pdf-redactor/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://looda0608-art.github.io/pdf-redactor/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDF Redactor — black out personal data in PDFs for real, 100% in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://looda0608-art.github.io/pdf-redactor/og.png">
+<meta name="twitter:title" content="PDF Redactor — truly remove personal data from a PDF, in your browser">
+<meta name="twitter:description" content="Free, no upload, no sign-up. US + Korean ID, card, email, phone and bank-number presets. Masked areas are flattened into pixels so the text is gone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Crect x='7' y='12' width='18' height='12' rx='2' fill='%23f87171'/%3E%3Cpath d='M11 12V9a5 5 0 0 1 10 0v3' fill='none' stroke='%234fd1c5' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216183102">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://looda0608-art.github.io/pdf-redactor/#app",
+      "name": "PDF Redactor — In-Browser PDF Personal Data Masking Tool",
+      "url": "https://looda0608-art.github.io/pdf-redactor/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript (pdf.js + pdf-lib, runs entirely client-side)",
+      "description": "Free browser-only PDF redaction tool. Automatically detects US patterns (SSN, EIN, credit card, email, phone, routing and account numbers) and Korean patterns (주민등록번호, 휴대폰·전화번호, 사업자등록번호, 계좌번호), lets you drag extra black boxes, and downloads a flattened PDF in which every page is rasterized with the masks burned in — so masked text is completely removed rather than merely covered. Files never leave the device.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "100% client-side processing with pdf.js and pdf-lib — no upload, no server",
+        "Automatic detection presets for US and Korean personal data",
+        "Drag-on-page manual black boxes",
+        "Flattened output: pages rasterized with masks painted in, no text layer remains",
+        "Bilingual English / 한국어 interface",
+        "One-click download of the redacted PDF, no sign-up, no watermark"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://looda0608-art.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "PDF Redactor", "item": "https://looda0608-art.github.io/pdf-redactor/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my PDF uploaded to a server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The file is read inside your browser tab by pdf.js and the redacted PDF is assembled in the same tab with pdf-lib. Nothing about the document leaves your device and no copy is stored. You can even disconnect from the network after the page has loaded and the tool still works." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a flattened (rasterized) PDF mean, and why is it safer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A black rectangle drawn on top of a PDF leaves the original text in the file: anyone can select it, copy it, or run a text extractor and read what is hidden. This tool renders each page to a high-resolution image, paints the black boxes directly into those pixels, and writes a brand-new PDF that contains only those images. The original text objects, fonts, bookmarks and metadata are not copied into the output, so nothing under a black box can be copied, searched or extracted." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which personal data patterns are detected automatically?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Common: email addresses and payment card numbers (validated with the Luhn checksum). US patterns: Social Security numbers (XXX-XX-XXXX), EINs (XX-XXXXXXX), US phone numbers, ABA routing numbers shown with a routing/transit label, and account numbers shown after an Account/Acct label. Korean patterns: 주민등록번호 (six digits, hyphen, seven digits), Korean mobile and landline phone numbers, 사업자등록번호 (validated with the official checksum), and bank account numbers shown after 계좌/은행. Everything else can be boxed by dragging on the page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does automatic detection work on scanned PDFs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Automatic detection reads the PDF text layer, so image-only scans have no text to scan. The tool still works on scans: drag a box over any area you want to hide, and the page is flattened with that box burned into the image. You can also run OCR elsewhere first, then load the searchable PDF here." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I hide a Korean 주민등록번호 or 계좌번호 in a PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open the PDF and keep the Korea presets checked: 주민등록번호, Korean phone numbers, 사업자등록번호 and 계좌번호 are highlighted automatically and you can remove any false positive with its × button. Anything not caught — a name, an address, an account that is printed without a label — can be covered by dragging a box across it on the page." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the masked text be recovered from the downloaded PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The downloaded PDF has no text layer at all — each page is one image. Running a text extractor such as pypdf, pdftotext or PyMuPDF returns an empty string, and the original sensitive strings do not appear anywhere in the file's bytes. What remains visible is only the pixels you did not cover, so always check the preview before sharing." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image quality should I choose?",
+          "acceptedAnswer": { "@type": "Answer", "text": "150 DPI is fine for on-screen reading and gives the smallest file. 200 DPI is the default and is sharp enough for printing. Choose 300 DPI when the document has very small text or you plan to print it large. Higher DPI means larger files and a little more processing time in your browser." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free? Is there a page limit or watermark?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is completely free, with no sign-up, no watermark, no page limit and no file-size quota beyond what your browser's memory allows. Large multi-page PDFs at 300 DPI take longer because every page is rendered and encoded on your own device." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/pdf-redactor/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      PDF Redactor
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#tool" data-i18n="nav-tool">Redact</a>
+      <a href="#how" data-i18n="nav-how">How it works</a>
+      <a href="#why" data-i18n="nav-why">Why flatten</a>
+      <a href="#faq" data-i18n="nav-faq">FAQ</a>
+      <a href="/" data-i18n="nav-all">All tools</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ko">KO</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="chip" data-i18n="hero-chip">100% in your browser · No upload · No sign-up</span>
+    <h1 data-i18n-html="hero-h1">Black out personal data in PDFs — <em>for real.</em></h1>
+    <p class="lede" data-i18n="hero-lede">Drop in a bank statement, invoice or form. Presets find SSNs, EINs, card numbers, emails, phones, routing/account numbers and Korean 주민등록번호·계좌번호. Drag extra boxes, click once, and get a flattened PDF where the masked text is truly gone — not just covered by a rectangle.</p>
+    <div class="hero-chips">
+      <span data-i18n="hero-c1">SSN · EIN · Card · Email</span>
+      <span data-i18n="hero-c2">Routing &amp; account numbers</span>
+      <span data-i18n="hero-c3">주민등록번호 · 사업자번호 · 계좌</span>
+      <span data-i18n="hero-c4">Flattened — text removed</span>
+    </div>
+  </section>
+
+  <section id="tool" class="tool" aria-labelledby="toolTitle">
+    <h2 id="toolTitle" class="sr-only" data-i18n="tool-title">Redact a PDF</h2>
+
+    <div id="dropCard" class="drop-card">
+      <label class="dropzone" id="dropzone" for="fileInput" tabindex="0" role="button" aria-describedby="dropSub">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9"/><path d="M18 26h12"/><path d="M18 33h12"/></svg>
+        <strong data-i18n="drop-title">Drop a PDF here, or click to choose</strong>
+        <span id="dropSub" data-i18n="drop-sub">PDF only · stays on your device · nothing is uploaded</span>
+        <span class="btn btn-primary" data-i18n="drop-btn">Choose PDF</span>
+      </label>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+      <div class="sample-row">
+        <span data-i18n="sample-or">No PDF at hand?</span>
+        <button type="button" class="btn btn-ghost" id="sampleEn" data-i18n="sample-en">Try an English sample</button>
+        <button type="button" class="btn btn-ghost" id="sampleKo" data-i18n="sample-ko">한국어 샘플 PDF</button>
+      </div>
+      <p class="privacy-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span data-i18n="privacy-line">Files are processed 100% in this browser tab. Nothing is uploaded or stored.</span>
+      </p>
+    </div>
+
+    <div id="workspace" class="workspace" hidden>
+      <div class="toolbar card">
+        <div class="file-row">
+          <div class="file-info">
+            <span class="file-icon" aria-hidden="true">PDF</span>
+            <div>
+              <strong id="fileName">—</strong>
+              <span id="fileMeta" class="muted">—</span>
+            </div>
+          </div>
+          <div class="file-actions">
+            <button type="button" class="btn btn-ghost" id="redoBtn" data-i18n="redo-btn">Choose another PDF</button>
+            <button type="button" class="btn btn-ghost" id="resetBtn" data-i18n="reset-btn">Start over</button>
+          </div>
+        </div>
+
+        <fieldset class="presets">
+          <legend data-i18n="presets-title">Auto-detect presets</legend>
+          <p class="muted small" data-i18n="presets-note">Ticked presets run immediately. Untick a group if you only need one country.</p>
+          <div class="preset-cols">
+            <div class="preset-col">
+              <span class="preset-head" data-i18n="grp-common">Common</span>
+              <label class="check"><input type="checkbox" data-type="email" checked><span data-i18n="type-email">Email addresses</span></label>
+              <label class="check"><input type="checkbox" data-type="card" checked><span data-i18n="type-card">Card numbers (Luhn)</span></label>
+            </div>
+            <div class="preset-col">
+              <span class="preset-head" data-i18n="grp-us">United States</span>
+              <label class="check"><input type="checkbox" data-type="ssn" checked><span data-i18n="type-ssn">SSN (123-45-6789)</span></label>
+              <label class="check"><input type="checkbox" data-type="ein" checked><span data-i18n="type-ein">EIN (12-3456789)</span></label>
+              <label class="check"><input type="checkbox" data-type="phone" checked><span data-i18n="type-phone">US phone numbers</span></label>
+              <label class="check"><input type="checkbox" data-type="routing" checked><span data-i18n="type-routing">Routing / ABA number</span></label>
+              <label class="check"><input type="checkbox" data-type="account" checked><span data-i18n="type-account">Account number</span></label>
+            </div>
+            <div class="preset-col">
+              <span class="preset-head" data-i18n="grp-ko">Korea</span>
+              <label class="check"><input type="checkbox" data-type="rrn" checked><span data-i18n="type-rrn">주민등록번호</span></label>
+              <label class="check"><input type="checkbox" data-type="phone_kr" checked><span data-i18n="type-phone_kr">Korean phone numbers</span></label>
+              <label class="check"><input type="checkbox" data-type="brn" checked><span data-i18n="type-brn">사업자등록번호</span></label>
+              <label class="check"><input type="checkbox" data-type="account_kr" checked><span data-i18n="type-account_kr">계좌번호 (bank account)</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="action-row">
+          <div class="field-inline">
+            <label for="dpiSelect" data-i18n="dpi-label">Image quality</label>
+            <select id="dpiSelect">
+              <option value="150" data-i18n="dpi-150">150 DPI · screen (smaller)</option>
+              <option value="200" selected data-i18n="dpi-200">200 DPI · recommended</option>
+              <option value="300" data-i18n="dpi-300">300 DPI · print / small text</option>
+            </select>
+          </div>
+          <div class="action-buttons">
+            <button type="button" class="btn btn-ghost" id="clearBtn" data-i18n="clear-btn">Remove all boxes</button>
+            <button type="button" class="btn btn-cta" id="downloadBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              <span id="downloadLabel" data-i18n="download-btn">Redact &amp; Download PDF</span>
+              <span id="downloadCount" class="count-badge" hidden>0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+          <div id="progress" class="progress" hidden><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+        <p class="hint" data-i18n="hint-draw">Tip: drag across any part of a page to add a black box. Press × on a box to remove it (or a false positive).</p>
+      </div>
+
+      <div class="pages-head">
+        <h3 data-i18n="pages-title">Pages</h3>
+        <div class="legend">
+          <span class="legend-item"><i class="lg lg-auto"></i><span data-i18n="legend-auto">Detected</span></span>
+          <span class="legend-item"><i class="lg lg-manual"></i><span data-i18n="legend-manual">Manual box</span></span>
+        </div>
+      </div>
+      <div id="pages" class="pages"></div>
+    </div>
+  </section>
+
+  <section id="how" class="info">
+    <h2 data-i18n="how-title">How it works</h2>
+    <p class="section-sub" data-i18n="how-sub">Three steps, all inside this tab.</p>
+    <div class="step-grid">
+      <div class="step-card">
+        <span class="step-no">1</span>
+        <h3 data-i18n="how-1-t">Load a PDF</h3>
+        <p data-i18n="how-1-b">Pick a bank statement, invoice, contract or form. The file is read in this tab with pdf.js — it never goes to a server.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-no">2</span>
+        <h3 data-i18n="how-2-t">Review the boxes</h3>
+        <p data-i18n="how-2-b">US and Korean ID, card, email, phone and bank-number presets are highlighted automatically. Drag anywhere on a page to add your own black box, or press × to drop a false positive.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-no">3</span>
+        <h3 data-i18n="how-3-t">Download the flattened PDF</h3>
+        <p data-i18n="how-3-b">Every page is rendered to an image, the boxes are painted into the pixels, and a brand-new PDF is assembled with pdf-lib. No text layer, no hidden data — one click to save.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="info">
+    <h2 data-i18n="why-title">Why a black box on top is not redaction</h2>
+    <p class="section-sub" data-i18n="why-sub">A rectangle drawn over a PDF still leaves the original words underneath. Anyone can select them, copy them, or extract the text with a script. This tool removes them instead.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col" data-i18n="cmp-h1">Black rectangle only</th>
+            <th scope="col" data-i18n="cmp-h2">PDF Redactor (flattened)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-i18n="cmp-r1">Text under the box</th>
+            <td data-i18n="cmp-r1a">Still in the file — copy &amp; paste reveals it</td>
+            <td class="good" data-i18n="cmp-r1b">Removed — the page is redrawn as pixels</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp-r2">pdftotext / pypdf extraction</th>
+            <td data-i18n="cmp-r2a">Returns the “hidden” text</td>
+            <td class="good" data-i18n="cmp-r2b">Returns nothing — there is no text layer</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp-r3">Fonts, metadata, bookmarks</th>
+            <td data-i18n="cmp-r3a">Carried over as-is</td>
+            <td class="good" data-i18n="cmp-r3b">Not copied — a fresh image-only PDF is written</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n="cmp-r4">Scanned PDFs (no text layer)</th>
+            <td data-i18n="cmp-r4a">Overlay tool only</td>
+            <td class="good" data-i18n="cmp-r4b">Yes — just drag boxes manually</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" data-i18n="why-note">Trade-off to know: because each page becomes an image, text outside your boxes is no longer selectable or searchable in the output either. That is exactly what makes the redaction permanent.</p>
+  </section>
+
+  <section id="faq" class="info">
+    <h2 data-i18n="faq-title">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details>
+        <summary data-i18n="faq-1-q">Is my PDF uploaded to a server?</summary>
+        <p data-i18n="faq-1-a">No. The file is read inside your browser tab by pdf.js and the redacted PDF is built in the same tab with pdf-lib. Nothing about the document leaves your device and no copy is stored. Once the page has loaded you can even disconnect from the network and it still works. The only network request is a standard page-view analytics tag, which never receives your file.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-2-q">What does a flattened (rasterized) PDF mean?</summary>
+        <p data-i18n="faq-2-a">Each page is rendered to a high-resolution image (150–300 DPI), the black boxes are painted directly into those pixels, and a brand-new PDF is written that contains only those images. The original text objects, fonts, bookmarks and metadata are not copied into the output. That is why hidden text cannot be copied, searched or extracted.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-3-q">Can the masked text be recovered from the downloaded PDF?</summary>
+        <p data-i18n="faq-3-a">No. The output has no text layer at all — running pypdf, pdftotext or PyMuPDF on it returns an empty string, and the original sensitive strings do not appear anywhere in the file bytes. What remains visible is only the pixels you did not cover, so always check the preview before sharing the file.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-4-q">Which patterns are detected automatically?</summary>
+        <p data-i18n="faq-4-a">Common: email addresses and payment card numbers (Luhn-validated). US: SSN, EIN, US phone numbers, routing numbers shown with a routing/transit label, and account numbers printed after an Account/Acct label. Korea: 주민등록번호, Korean mobile and landline numbers, 사업자등록번호 (official checksum) and bank account numbers printed after 계좌/은행. Anything else — names, addresses, dates of birth, unlabeled numbers — can be boxed by dragging.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-5-q">Does auto-detection work on scanned PDFs?</summary>
+        <p data-i18n="faq-5-a">No — automatic detection reads the PDF text layer, and a pure image scan has none. The tool still works on scans: drag a box over anything you want to hide and the page is flattened with the box burned into the image. If you want auto-detection, run OCR somewhere first and load the searchable PDF here.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-6-q">How do I hide a Korean 주민등록번호 or 계좌번호?</summary>
+        <p data-i18n="faq-6-a">Open the PDF with the Korea presets checked. 주민등록번호, mobile/landline numbers, 사업자등록번호 and 계좌번호 are highlighted automatically; remove any false positive with its × button. Names and addresses are not auto-detected — drag a box over them. The interface switches to Korean with the KO button at the top right.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-7-q">Which image quality should I choose?</summary>
+        <p data-i18n="faq-7-a">150 DPI is fine for on-screen reading and gives the smallest file. 200 DPI is the default and is sharp enough for printing. Choose 300 DPI for very small text or large prints. Higher DPI means larger files and a little more processing time on your device.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-8-q">Is it free? Any page limit or watermark?</summary>
+        <p data-i18n="faq-8-a">Completely free — no sign-up, no watermark, no page limit and no upload quota. Very large multi-page PDFs at 300 DPI simply take longer because every page is rendered and encoded locally.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="info ko-guide" lang="ko">
+    <h2>한국어 안내</h2>
+    <p>은행 거래내역서, 급여명세서, 계약서, 청구서 같은 PDF에서 <strong>주민등록번호·휴대폰 번호·사업자등록번호·계좌번호·카드번호·이메일</strong>을 자동으로 찾아 검게 가려 주는 무료 도구입니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리되며, 결과 PDF는 모든 페이지를 고해상도 이미지로 다시 그려 검은 상자를 픽셀에 직접 입히는 방식이라 가려진 글자를 복사하거나 추출할 수 없습니다.</p>
+    <ul>
+      <li>위쪽 <strong>KO</strong> 버튼을 누르면 화면 전체가 한국어로 바뀝니다.</li>
+      <li>자동 탐지가 놓친 이름·주소 등은 페이지 위를 드래그해 직접 검은 상자를 그리면 됩니다.</li>
+      <li>잘못 잡힌 상자는 오른쪽 위 <strong>×</strong> 로 지울 수 있습니다.</li>
+      <li>스캔한 이미지 PDF는 글자층이 없어 자동 탐지가 되지 않으니 직접 상자를 그려 주세요.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-links">
+      <a href="/" data-i18n="footer-all">All tools</a>
+      <a href="/salt-bunching/">SALT Bunching Optimizer</a>
+      <a href="/cliffmap/">CliffMap</a>
+      <a href="/tax-harvest/">Tax-Loss Harvesting</a>
+      <a href="https://looda0608-art.github.io/privacy.html" data-i18n="footer-privacy">Privacy</a>
+    </div>
+    <p class="footer-note" data-i18n="footer-note">PDF Redactor · runs locally in your browser · no upload, no sign-up · not a substitute for legal advice.</p>
+  </div>
+
+  <!-- kmong-cta:start -->
+  <aside class="kmc" aria-label="Kmong services">
+    <div class="kmc-in">
+      <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
+      <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
+      <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
+    </div>
+    <div class="kmc-act">
+      <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
+      <a class="kmc-lnk" href="https://kmong.com/@생활자동화노트" target="_blank" rel="noopener noreferrer">All services</a>
+    </div>
+  </aside>
+  <style>
+  .kmc{max-width:1080px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#111c2e;border:1px solid #22304a;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+  .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+  .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7dd3fc;background:rgba(125,211,252,.12);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#f1f5f9;letter-spacing:-.01em;text-align:left}
+  .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#94a3b8;text-align:left}
+  .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+  .kmc-btn:hover{opacity:.85}
+  .kmc-lnk{font-size:12.5px;color:#94a3b8;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  </style>
+  <!-- kmong-cta:end -->
+</footer>
+
+<script src="vendor/pdf.min.js?v=20261216183102"></script>
+<script src="vendor/pdf-lib.min.js?v=20261216183102"></script>
+<script src="detector.js?v=20261216183102"></script>
+<script src="app.js?v=20261216183102"></script>
+</body>
+</html>

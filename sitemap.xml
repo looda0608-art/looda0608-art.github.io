@@ -121,6 +121,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://looda0608-art.github.io/pdf-redactor/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://looda0608-art.github.io/about.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
