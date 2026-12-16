@@ -48,7 +48,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "경매장 시세는 어디서 가져오나요?", "acceptedAnswer": {"@type": "Answer", "text": "Blizzard Entertainment의 공식 게임 데이터 API(경매장 엔드포인트)에서 받아 옵니다. 상단에 표시된 갱신 시각의 스냅샷이며, 애드온 스캔이나 이용자 업로드가 아니라서 매물이 적은 경매장도 반영됩니다."}},
+        {"@type": "Question", "name": "경매장 시세는 어디서 가져오나요?", "acceptedAnswer": {"@type": "Answer", "text": "Blizzard Entertainment의 공식 게임 데이터 API(경매장 엔드포인트)에서 받아 오며, 1시간마다 자동 갱신 (매시 5분 · 예: 12:05)됩니다. 애드온 스캔이나 이용자 업로드가 아니라서 매물이 적은 경매장도 반영됩니다."}},
         {"@type": "Question", "name": "얼라이언스·호드·검은바다 시세가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 얼라이언스 경매장, 호드 경매장, 중립인 검은바다 경매장은 각각 별도의 시장이라 같은 아이템도 가격이 다릅니다. 이 사이트는 세 곳을 나란히 보여주고 차이를 골드로 계산합니다."}},
         {"@type": "Question", "name": "진영 간 차익 계산은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "싼 진영에서 사서 비싼 진영 가격으로 중립(검은바다) 경매장에 올린다고 가정합니다. 판매 금액에서 중립 경매장 수수료 15%를 뺀 뒤 매입가를 빼서 단위당 순이익을 계산합니다."}},
         {"@type": "Question", "name": "즐겨찾기는 로그인해야 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 브라우저 localStorage에 저장되어 로그인 없이 유지되고, 즐겨찾기 목록은 URL에 담겨 공유할 수 있습니다."}},
@@ -341,7 +341,7 @@ footer a{color:#7dd3fc;text-decoration:none}
 
 <footer>
   <div><a href="/">웹툴 모음</a> · <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></div>
-  <div style="margin-top:6px">경매장 데이터: Blizzard Entertainment 게임 데이터 API · 상단 표시 갱신 시각 기준 · 팬이 만든 무료 도구이며 Blizzard와 제휴·후원 관계가 없습니다.</div>
+  <div style="margin-top:6px">경매장 데이터: Blizzard Entertainment 게임 데이터 API · 1시간마다 자동 갱신 (매시 5분 · 예: 12:05) · 팬이 만든 무료 도구이며 Blizzard와 제휴·후원 관계가 없습니다.</div>
   <div>World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다.</div>
 </footer>
 
@@ -405,7 +405,8 @@ footer a{color:#7dd3fc;text-decoration:none}
     ]).then(function(res){
       S.meta = res[0].meta; S.fac = res[0].factions || {}; S.names = res[1] || {};
       var m = S.meta || {};
-      $("#liveTxt").textContent = "실시간 " + (m.updated_kst || "-") + " 갱신 · 매물 " +
+      var updShort = (m.updated_kst || "-").slice(-5);
+      $("#liveTxt").textContent = "매시 5분 자동 갱신 · 최근 " + updShort + " 갱신 · 매물 " +
         ((m.auction_count||0) + (m.commodity_count||0)).toLocaleString() + "건";
       renderStats();
       readHash();
