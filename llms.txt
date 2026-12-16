@@ -12,7 +12,8 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Site: https://loodatools.com/ — Sitemap: https://loodatools.com/sitemap.xml
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy.html
 - Contact: looda0608@gmail.com
-- 49 live URLs as of 2026-12-17
+- 50 live URLs as of 2026-12-17
+- English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the image and PDF tools on one English page (24 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
 
@@ -30,6 +31,8 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - [라이더 유상운송보험 계산기](https://loodatools.com/life-calc/rider-insurance/): Delivery-rider paid-transport insurance (mandatory since 2026-12-03) — hourly policy (e.g. ₩690/h) vs annual premium break-even, discounts up to 11%, and real hourly income at 3.3% → 2.2% withholding.
 
 ## US tax, finance & compliance checkers (15 tools)
+
+English entry page for this section: https://loodatools.com/en/ (groups: income/payroll/equity, retirement & Medicare, business & classification, deductions & credits, housing & investing, the CliffMap overview, files & images).
 
 - [Roth Conversion & IRMAA Cliff Optimizer](https://loodatools.com/roth-irmaa-optimizer/): How much can be converted to Roth in 2026–2027 — federal bracket headroom, the Medicare IRMAA cliff (single, MFJ, MFS tiers), the senior deduction phase-out and the 3.8% surtax in one screen, on published IRS figures.
 - [RSU / NSO / ESPP Withholding Gap Calculator](https://loodatools.com/rsu-withholding-gap/): What equity income really costs after the flat 22% withholding — the real tax on the vest and the exact IRC §6654 safe-harbor payment that avoids the Form 2210 penalty.
