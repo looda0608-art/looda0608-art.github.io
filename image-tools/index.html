@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 유틸 3종 — 배경 제거·증명사진 규격·목표 용량 압축 (브라우저에서만 처리) | LoodaTools</title>
+<meta name="description" content="배경 제거(투명 PNG), 증명사진·여권·미국 비자 규격 맞춤, 100KB·300KB·1MB 목표 용량 압축까지. 사진 파일은 서버로 올라가지 않고 브라우저 안에서만 처리됩니다. 회원가입 없이 무료.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/image-tools/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/image-tools/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/image-tools/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/image-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="이미지 유틸 3종 — 배경 제거·증명사진·용량 압축 (No Upload)">
+<meta property="og:description" content="사진은 서버로 가지 않습니다. AI 배경 제거, 여권·비자 규격 증명사진, 목표 용량 압축을 브라우저에서만.">
+<meta property="og:url" content="https://loodatools.com/image-tools/">
+<meta property="og:image" content="https://loodatools.com/image-tools/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지 유틸 3종 — 배경 제거·증명사진·용량 압축">
+<meta name="twitter:description" content="AI 배경 제거 · 증명사진 규격 맞춤 · 목표 용량 압축. 100% 브라우저 처리, 업로드 없음.">
+<meta name="twitter:image" content="https://loodatools.com/image-tools/og.png">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "LoodaTools 이미지 유틸",
+      "url": "https://loodatools.com/image-tools/",
+      "inLanguage": ["ko", "en"],
+      "description": "브라우저에서만 동작하는 무료 이미지 도구 — AI 배경 제거, 증명사진·여권·비자 규격 맞춤, 목표 용량 압축."
+    },
+    {
+      "@type": "ItemList",
+      "name": "이미지 유틸 1차 3종",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "AI 배경 제거 (투명 PNG)", "url": "https://loodatools.com/image-tools/bg-remover/" },
+        { "@type": "ListItem", "position": 2, "name": "증명사진·여권·비자 규격 맞춤", "url": "https://loodatools.com/image-tools/id-photo/" },
+        { "@type": "ListItem", "position": 3, "name": "목표 용량 맞춤 압축", "url": "https://loodatools.com/image-tools/compress/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "사진이 서버로 업로드되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 세 도구 모두 파일을 읽고 처리하고 저장하는 전 과정이 사용자의 브라우저 안에서 JavaScript로만 이뤄집니다. 서버로 전송되는 이미지 데이터는 0바이트이며, 처리 기록도 남기지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배경 제거가 처음에 오래 걸리는 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "배경 제거는 브라우저에서 AI 모델(약 50MB)을 내려받아 실행합니다. 최초 1회만 내려받고 이후에는 브라우저 캐시를 쓰기 때문에 두 번째부터는 바로 시작됩니다. 모델 파일은 이미지가 아니며, 사용자의 사진은 어디로도 전송되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "증명사진 규격은 접수처 기준과 같나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "여권 3.5×4.5cm, 미국 비자·여권 2×2인치 등 공개된 규격표를 그대로 프리셋으로 넣었습니다. 다만 접수기관이 요구하는 얼굴 비율·배경색은 나라와 기관마다 조금씩 다르므로, 제출 전 해당 기관 안내를 한 번 더 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "여러 장을 한 번에 압축할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 파일을 여러 개 끌어다 놓으면 각 파일마다 목표 용량 이하에서 가장 높은 화질을 자동으로 찾고, 결과를 ZIP 하나로 묶어 내려받을 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><span class="mark">✂</span><span data-i18n="brand">이미지 유틸</span></a>
+    <nav class="nav">
+      <a href="./" aria-current="page" data-i18n="nav-home">허브</a>
+      <a href="bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="id-photo/" data-i18n="nav-id">증명사진</a>
+      <a href="compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+    </nav>
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">이미지 유틸 · 1차 3종</span>
+    <h1 data-i18n-html="h1">사진 한 장, <em>브라우저 안에서만</em> 손봅니다</h1>
+    <p class="lede" data-i18n="lede">배경 지우기, 증명사진 규격 맞추기, 제출처가 정한 용량까지 줄이기. 파일은 서버로 올라가지 않고 지금 쓰는 탭 안에서만 처리됩니다. 회원가입도, 워터마크도 없습니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chip1">업로드 0건 · 완전 로컬 처리</span>
+      <span class="chip" data-i18n="chip2">무료 · 횟수 제한 없음</span>
+      <span class="chip" data-i18n="chip3">한국어 / English</span>
+      <span class="chip" data-i18n="chip4">모바일 지원</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h" data-i18n="tools-h">지금 바로 쓸 수 있는 도구 3종</h2>
+    <div class="grid grid-3">
+      <a class="tool-card" href="bg-remover/">
+        <span class="ico">✂️</span>
+        <h3 data-i18n="t1-h">AI 배경 제거</h3>
+        <p data-i18n="t1-p">인물·사물 사진의 배경을 투명 PNG로 지웁니다. 흰색·연파랑·원하는 색으로 다시 채워 저장할 수도 있습니다.</p>
+        <div class="tags"><i data-i18n="t1-g1">투명 PNG</i><i data-i18n="t1-g2">단색 배경</i><i data-i18n="t1-g3">드래그&amp;드롭</i></div>
+        <div class="go" data-i18n="start">시작하기 →</div>
+      </a>
+      <a class="tool-card" href="id-photo/">
+        <span class="ico">🪪</span>
+        <h3 data-i18n="t2-h">증명사진 규격 맞춤</h3>
+        <p data-i18n="t2-p">여권 3.5×4.5cm부터 미국 비자 2×2인치까지. 눈높이·정수리 가이드로 자르고 4×6인치 인쇄용 판형까지 한 번에 만듭니다.</p>
+        <div class="tags"><i data-i18n="t2-g1">여권·비자 프리셋</i><i data-i18n="t2-g2">눈높이 가이드</i><i data-i18n="t2-g3">인쇄 판형</i></div>
+        <div class="go" data-i18n="start">시작하기 →</div>
+      </a>
+      <a class="tool-card" href="compress/">
+        <span class="ico">🗜</span>
+        <h3 data-i18n="t3-h">목표 용량 압축</h3>
+        <p data-i18n="t3-p">100KB·300KB·1MB처럼 제출처가 정한 용량에 딱 맞춰, 이분 탐색으로 목표 이하의 최고 화질을 찾아냅니다.</p>
+        <div class="tags"><i data-i18n="t3-g1">이분 탐색</i><i data-i18n="t3-g2">일괄 ZIP</i><i data-i18n="t3-g3">원본 비교</i></div>
+        <div class="go" data-i18n="start">시작하기 →</div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="soon-h">
+    <h2 id="soon-h" data-i18n="soon-h">2~4차 예정</h2>
+    <p class="muted small" data-i18n="soon-p">이미지 유틸은 배치로 늘려 갑니다. 아래 9종이 차례로 열립니다.</p>
+    <div class="grid grid-3">
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag">2차 예정</span>
+        <h3 data-i18n="s1">HEIC → JPG 변환</h3>
+        <p data-i18n="s1p">아이폰 사진을 여러 장 한 번에 변환</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag">2차 예정</span>
+        <h3 data-i18n="s2">포맷 일괄 변환</h3>
+        <p data-i18n="s2p">WebP · AVIF · PNG · JPG 상호 변환</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag">2차 예정</span>
+        <h3 data-i18n="s3">EXIF 위치 정보 삭제</h3>
+        <p data-i18n="s3p">촬영지·기기 정보 완전 제거</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag2">3차 예정</span>
+        <h3 data-i18n="s4">얼굴·번호판 모자이크</h3>
+        <p data-i18n="s4p">드래그 한 번으로 가리고 굽기</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag2">3차 예정</span>
+        <h3 data-i18n="s5">상품컷 1:1 리사이즈</h3>
+        <p data-i18n="s5p">스마트스토어·당근 규격에 맞춰 자르기</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag2">3차 예정</span>
+        <h3 data-i18n="s6">썸네일 안전영역 미리보기</h3>
+        <p data-i18n="s6p">유튜브·쇼츠에서 잘리는 구간 확인</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag3">4차 예정</span>
+        <h3 data-i18n="s7">일괄 워터마크</h3>
+        <p data-i18n="s7p">여러 장에 같은 로고·문구 넣기</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag3">4차 예정</span>
+        <h3 data-i18n="s8">인스타 3×3 분할</h3>
+        <p data-i18n="s8p">한 장을 아홉 컷으로 나누기</p>
+      </div>
+      <div class="tool-card soon">
+        <span class="tag-soon" data-i18n="soon-tag3">4차 예정</span>
+        <h3 data-i18n="s9">QR 코드 생성·스캔</h3>
+        <p data-i18n="s9p">인쇄용 고해상도 QR 만들기</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h" data-i18n="how-h">이렇게 동작합니다</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="how1-h">1. 파일 고르기</h3>
+        <p class="small muted" data-i18n="how1-p">끌어다 놓거나 눌러서 고릅니다. 파일은 그 자리에서 읽히고 어디로도 전송되지 않습니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="how2-h">2. 브라우저에서 처리</h3>
+        <p class="small muted" data-i18n="how2-p">배경 제거는 WebAssembly로 도는 AI 모델이, 자르기와 압축은 캔버스가 이 탭 안에서 계산합니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="how3-h">3. 결과 내려받기</h3>
+        <p class="small muted" data-i18n="how3-p">필요한 형식으로 저장합니다. 서버에 남는 사본은 없으니, 탭을 닫으면 흔적도 남지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-h">
+    <h2 id="privacy-h" data-i18n="privacy-h">사진은 서버로 가지 않습니다</h2>
+    <div class="note ok" data-i18n="privacy-note">세 도구 모두 이미지 데이터를 전송하지 않습니다. 다른 점이 하나 있다면 배경 제거 도구가 AI 모델 파일(약 50MB)을 최초 1회 내려받는다는 것뿐이고, 내려받는 것은 모델이지 사진이 아닙니다. 페이지에는 방문 수 확인용 GA4 스크립트만 붙어 있고, 이미지·파일 내용은 그 어디에도 실리지 않습니다.</div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <details open>
+      <summary data-i18n="q1">사진이 서버로 업로드되나요?</summary>
+      <div class="a"><p data-i18n="a1">아닙니다. 파일을 읽고, 처리하고, 저장하는 전 과정이 브라우저 안에서 JavaScript로만 이뤄집니다. 전송되는 이미지 데이터는 0바이트이고 처리 기록도 남기지 않습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q2">배경 제거가 처음에 오래 걸리는 이유는 무엇인가요?</summary>
+      <div class="a"><p data-i18n="a2">브라우저에서 AI 모델(약 50MB)을 내려받아 실행하기 때문입니다. 최초 1회만 내려받고 이후에는 브라우저 캐시를 쓰므로 두 번째부터는 바로 시작합니다. 모델 파일은 이미지가 아니며 사용자의 사진은 어디로도 전송되지 않습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q3">증명사진 규격은 접수처 기준과 같나요?</summary>
+      <div class="a"><p data-i18n="a3">여권 3.5×4.5cm, 미국 비자·여권 2×2인치처럼 공개된 규격표를 그대로 프리셋으로 넣었습니다. 다만 접수기관이 요구하는 얼굴 비율·배경색은 나라와 기관마다 조금씩 다르니 제출 전 해당 기관 안내를 한 번 더 확인하세요.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q4">여러 장을 한 번에 압축할 수 있나요?</summary>
+      <div class="a"><p data-i18n="a4">가능합니다. 파일을 여러 개 끌어다 놓으면 각 파일마다 목표 용량 이하에서 가장 높은 화질을 자동으로 찾고, 결과를 ZIP 하나로 묶어 내려받을 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q5">모바일에서도 쓸 수 있나요?</summary>
+      <div class="a"><p data-i18n="a5">네. 휴대폰 브라우저에서도 같은 기능이 동작합니다. 사진 앱에서 고른 HEIC 파일은 2차에서 지원할 예정이고, 지금은 JPG·PNG·WebP를 쓰시면 됩니다.</p></div>
+    </details>
+  </section>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+        <p class="kmc-t">이 사진 작업, 매번 손으로 반복하고 있나요?</p>
+        <p class="kmc-d">상품컷·썸네일 규격 맞춤과 이름·번호 정리를 대신해 드립니다 · 엑셀·구글시트 자동화 15,000원부터 · 원본은 그대로 두고 작업본으로</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">크몽에서 보기 <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">전체 서비스 보기</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1120px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#0f172a;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#64748b;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#64748b;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+    @media (prefers-color-scheme: dark){.kmc{background:#111c2e;border-color:#22304a}.kmc-t{color:#f1f5f9}.kmc-d{color:#94a3b8}.kmc-tag{color:#7dd3fc;background:rgba(125,211,252,.12)}.kmc-btn{background:#f8fafc;color:#0b1220}.kmc-lnk{color:#94a3b8}}
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+  <footer class="foot">
+    <div class="links">
+      <a href="/" data-i18n="f-all">전체 도구</a>
+      <a href="bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="id-photo/" data-i18n="nav-id">증명사진</a>
+      <a href="compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools 이미지 유틸 · 무료 · 사진은 브라우저 밖으로 나가지 않습니다</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    "meta-title": "이미지 유틸 3종 — 배경 제거·증명사진 규격·목표 용량 압축 (브라우저에서만 처리) | LoodaTools",
+    "brand": "이미지 유틸",
+    "nav-home": "허브", "nav-bg": "배경 제거", "nav-id": "증명사진", "nav-compress": "용량 압축", "nav-all": "전체 도구",
+    "eyebrow": "이미지 유틸 · 1차 3종",
+    "h1": "사진 한 장, <em>브라우저 안에서만</em> 손봅니다",
+    "lede": "배경 지우기, 증명사진 규격 맞추기, 제출처가 정한 용량까지 줄이기. 파일은 서버로 올라가지 않고 지금 쓰는 탭 안에서만 처리됩니다. 회원가입도, 워터마크도 없습니다.",
+    "chip1": "업로드 0건 · 완전 로컬 처리", "chip2": "무료 · 횟수 제한 없음", "chip3": "한국어 / English", "chip4": "모바일 지원",
+    "tools-h": "지금 바로 쓸 수 있는 도구 3종",
+    "t1-h": "AI 배경 제거", "t1-p": "인물·사물 사진의 배경을 투명 PNG로 지웁니다. 흰색·연파랑·원하는 색으로 다시 채워 저장할 수도 있습니다.",
+    "t1-g1": "투명 PNG", "t1-g2": "단색 배경", "t1-g3": "드래그&드롭",
+    "t2-h": "증명사진 규격 맞춤", "t2-p": "여권 3.5×4.5cm부터 미국 비자 2×2인치까지. 눈높이·정수리 가이드로 자르고 4×6인치 인쇄용 판형까지 한 번에 만듭니다.",
+    "t2-g1": "여권·비자 프리셋", "t2-g2": "눈높이 가이드", "t2-g3": "인쇄 판형",
+    "t3-h": "목표 용량 압축", "t3-p": "100KB·300KB·1MB처럼 제출처가 정한 용량에 딱 맞춰, 이분 탐색으로 목표 이하의 최고 화질을 찾아냅니다.",
+    "t3-g1": "이분 탐색", "t3-g2": "일괄 ZIP", "t3-g3": "원본 비교",
+    "start": "시작하기 →",
+    "soon-h": "2~4차 예정", "soon-p": "이미지 유틸은 배치로 늘려 갑니다. 아래 9종이 차례로 열립니다.",
+    "soon-tag": "2차 예정", "soon-tag2": "3차 예정", "soon-tag3": "4차 예정",
+    "s1": "HEIC → JPG 변환", "s1p": "아이폰 사진을 여러 장 한 번에 변환",
+    "s2": "포맷 일괄 변환", "s2p": "WebP · AVIF · PNG · JPG 상호 변환",
+    "s3": "EXIF 위치 정보 삭제", "s3p": "촬영지·기기 정보 완전 제거",
+    "s4": "얼굴·번호판 모자이크", "s4p": "드래그 한 번으로 가리고 굽기",
+    "s5": "상품컷 1:1 리사이즈", "s5p": "스마트스토어·당근 규격에 맞춰 자르기",
+    "s6": "썸네일 안전영역 미리보기", "s6p": "유튜브·쇼츠에서 잘리는 구간 확인",
+    "s7": "일괄 워터마크", "s7p": "여러 장에 같은 로고·문구 넣기",
+    "s8": "인스타 3×3 분할", "s8p": "한 장을 아홉 컷으로 나누기",
+    "s9": "QR 코드 생성·스캔", "s9p": "인쇄용 고해상도 QR 만들기",
+    "how-h": "이렇게 동작합니다",
+    "how1-h": "1. 파일 고르기", "how1-p": "끌어다 놓거나 눌러서 고릅니다. 파일은 그 자리에서 읽히고 어디로도 전송되지 않습니다.",
+    "how2-h": "2. 브라우저에서 처리", "how2-p": "배경 제거는 WebAssembly로 도는 AI 모델이, 자르기와 압축은 캔버스가 이 탭 안에서 계산합니다.",
+    "how3-h": "3. 결과 내려받기", "how3-p": "필요한 형식으로 저장합니다. 서버에 남는 사본은 없으니 탭을 닫으면 흔적도 남지 않습니다.",
+    "privacy-h": "사진은 서버로 가지 않습니다",
+    "privacy-note": "세 도구 모두 이미지 데이터를 전송하지 않습니다. 다른 점이 하나 있다면 배경 제거 도구가 AI 모델 파일(약 50MB)을 최초 1회 내려받는다는 것뿐이고, 내려받는 것은 모델이지 사진이 아닙니다. 페이지에는 방문 수 확인용 GA4 스크립트만 붙어 있고, 이미지·파일 내용은 그 어디에도 실리지 않습니다.",
+    "faq-h": "자주 묻는 질문",
+    "q1": "사진이 서버로 업로드되나요?", "a1": "아닙니다. 파일을 읽고, 처리하고, 저장하는 전 과정이 브라우저 안에서 JavaScript로만 이뤄집니다. 전송되는 이미지 데이터는 0바이트이고 처리 기록도 남기지 않습니다.",
+    "q2": "배경 제거가 처음에 오래 걸리는 이유는 무엇인가요?", "a2": "브라우저에서 AI 모델(약 50MB)을 내려받아 실행하기 때문입니다. 최초 1회만 내려받고 이후에는 브라우저 캐시를 쓰므로 두 번째부터는 바로 시작합니다. 모델 파일은 이미지가 아니며 사용자의 사진은 어디로도 전송되지 않습니다.",
+    "q3": "증명사진 규격은 접수처 기준과 같나요?", "a3": "여권 3.5×4.5cm, 미국 비자·여권 2×2인치처럼 공개된 규격표를 그대로 프리셋으로 넣었습니다. 다만 접수기관이 요구하는 얼굴 비율·배경색은 나라와 기관마다 조금씩 다르니 제출 전 해당 기관 안내를 한 번 더 확인하세요.",
+    "q4": "여러 장을 한 번에 압축할 수 있나요?", "a4": "가능합니다. 파일을 여러 개 끌어다 놓으면 각 파일마다 목표 용량 이하에서 가장 높은 화질을 자동으로 찾고, 결과를 ZIP 하나로 묶어 내려받을 수 있습니다.",
+    "q5": "모바일에서도 쓸 수 있나요?", "a5": "네. 휴대폰 브라우저에서도 같은 기능이 동작합니다. 사진 앱에서 고른 HEIC 파일은 2차에서 지원할 예정이고, 지금은 JPG·PNG·WebP를 쓰시면 됩니다.",
+    "f-all": "전체 도구", "f-privacy": "개인정보처리방침", "f-contact": "문의",
+    "f-line": "LoodaTools 이미지 유틸 · 무료 · 사진은 브라우저 밖으로 나가지 않습니다"
+  },
+  en: {
+    "meta-title": "Free Image Tools — Background Remover, ID Photo Sizes, Target-Size Compressor (Runs in Your Browser) | LoodaTools",
+    "brand": "Image tools",
+    "nav-home": "Hub", "nav-bg": "Background remover", "nav-id": "ID photo", "nav-compress": "Compress", "nav-all": "All tools",
+    "eyebrow": "Image tools · first 3",
+    "h1": "Fix a photo <em>inside your browser</em>",
+    "lede": "Cut out the background, fit a passport or visa photo size, or squeeze a file under a size limit. Your file never leaves the tab: no upload, no sign-up, no watermark.",
+    "chip1": "Zero upload — fully local", "chip2": "Free, unlimited", "chip3": "English / 한국어", "chip4": "Works on mobile",
+    "tools-h": "Three tools, ready now",
+    "t1-h": "AI background remover", "t1-p": "Turn the background of a portrait or product shot into a transparent PNG — or refill it with white, light blue or any colour you pick.",
+    "t1-g1": "Transparent PNG", "t1-g2": "Solid fill", "t1-g3": "Drag & drop",
+    "t2-h": "ID photo cropper", "t2-p": "From Korean passport 35×45 mm to US visa 2×2 in. Crop with eye-line and crown guides, then build a 4×6 in print sheet.",
+    "t2-g1": "Passport & visa presets", "t2-g2": "Eye-line guides", "t2-g3": "Print sheet",
+    "t3-h": "Target-size compressor", "t3-p": "Give it 100 KB, 300 KB or 1 MB and a binary search finds the highest quality that still fits under the limit.",
+    "t3-g1": "Binary search", "t3-g2": "Batch ZIP", "t3-g3": "Before/after",
+    "start": "Open tool →",
+    "soon-h": "Coming next (batches 2–4)", "soon-p": "The image category grows in batches. Nine more tools follow.",
+    "soon-tag": "Batch 2", "soon-tag2": "Batch 3", "soon-tag3": "Batch 4",
+    "s1": "HEIC → JPG", "s1p": "Convert iPhone photos in bulk",
+    "s2": "Bulk format converter", "s2p": "WebP · AVIF · PNG · JPG",
+    "s3": "EXIF location stripper", "s3p": "Remove GPS and camera data",
+    "s4": "Face & plate blur", "s4p": "Drag to mask, then flatten",
+    "s5": "Square product cropper", "s5p": "Marketplace-ready 1:1 shots",
+    "s6": "Thumbnail safe area", "s6p": "See what YouTube crops out",
+    "s7": "Bulk watermark", "s7p": "Same logo on every image",
+    "s8": "Instagram 3×3 split", "s8p": "Cut one photo into nine",
+    "s9": "QR generator & scanner", "s9p": "High-resolution QR for print",
+    "how-h": "How it works",
+    "how1-h": "1. Choose a file", "how1-p": "Drop it in or pick it. It is read locally and never sent anywhere.",
+    "how2-h": "2. Processed in the tab", "how2-p": "Background removal runs an AI model on WebAssembly; cropping and compression run on canvas.",
+    "how3-h": "3. Download the result", "how3-p": "Save it in the format you need. No copy is kept on a server — close the tab and it is gone.",
+    "privacy-h": "Your photo never reaches a server",
+    "privacy-note": "None of the three tools sends image data. The only exception is that the background remover downloads an AI model file (about 50 MB) once — that is the model, not your photo. The pages carry a GA4 script for visit counts only; image content is never part of it.",
+    "faq-h": "Questions",
+    "q1": "Is my photo uploaded?", "a1": "No. Reading, processing and saving all happen in JavaScript inside your browser. Image bytes sent to a server: zero. No processing log is kept.",
+    "q2": "Why is background removal slow the first time?", "a2": "The browser downloads and runs an AI model of about 50 MB. That happens once; afterwards the browser cache makes it instant. The model file is not your image, and your image is never transmitted.",
+    "q3": "Do these ID photo sizes match what offices require?", "a3": "Presets follow published specs such as 35×45 mm for Korean passports and 2×2 in for US visas and passports. Individual agencies may still differ on head ratio or background colour, so check their guidance once before submitting.",
+    "q4": "Can I compress several files at once?", "a4": "Yes. Drop in multiple files; each one is searched for the highest quality under the target size, and you can download the results as a single ZIP.",
+    "q5": "Does it work on mobile?", "a5": "Yes, the same tools run in mobile browsers. HEIC files from the Photos app are planned for batch 2; for now JPG, PNG and WebP work.",
+    "f-all": "All tools", "f-privacy": "Privacy", "f-contact": "Contact",
+    "f-line": "LoodaTools image tools · free · your photo never leaves the browser"
+  }
+};
+</script>
+<script src="assets/common.js"></script>
+</body>
+</html>

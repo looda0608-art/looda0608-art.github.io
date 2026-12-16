@@ -1,0 +1,176 @@
+/* LoodaTools · shared i18n + small helpers. No dependencies. */
+(function () {
+  'use strict';
+
+  var STORE = 'looda.lang';
+  var dict = window.PAGE_I18N || { ko: {}, en: {} };
+
+  function fromUrl() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'ko' || q === 'en') return q;
+    } catch (e) {}
+    return null;
+  }
+  function fromStore() {
+    try {
+      var s = localStorage.getItem(STORE);
+      if (s === 'ko' || s === 'en') return s;
+    } catch (e) {}
+    return null;
+  }
+  function fromBrowser() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < list.length; i++) {
+      if (/^ko/i.test(String(list[i]))) return 'ko';
+      if (/^en/i.test(String(list[i]))) return 'en';
+    }
+    return 'en';
+  }
+
+  var lang = fromUrl() || fromStore() || fromBrowser();
+  var listeners = [];
+
+  function t(key) {
+    var l = dict[lang] || {};
+    if (l[key] != null) return l[key];
+    if (dict.en && dict.en[key] != null) return dict.en[key];
+    if (dict.ko && dict.ko[key] != null) return dict.ko[key];
+    return key;
+  }
+
+  var KMC_EN = {
+    tag: 'Kmong · automation service',
+    title: 'Doing this photo work by hand every time?',
+    desc: 'Product shots and thumbnails sized to spec, file names and numbers cleaned up — spreadsheet & automation help from ₩15,000, originals untouched.',
+    btn: 'View on Kmong',
+    link: 'All services'
+  };
+
+  function localizeBanner() {
+    var kmc = document.querySelector('.kmc');
+    if (!kmc) return;
+    var tag = kmc.querySelector('.kmc-tag'), ttl = kmc.querySelector('.kmc-t'),
+        d = kmc.querySelector('.kmc-d'), b = kmc.querySelector('.kmc-btn'), l = kmc.querySelector('.kmc-lnk');
+    if (lang === 'en') {
+      if (tag) tag.textContent = KMC_EN.tag;
+      if (ttl) ttl.textContent = KMC_EN.title;
+      if (d) d.textContent = KMC_EN.desc;
+      if (b) b.innerHTML = KMC_EN.btn + ' <span aria-hidden="true">→</span>';
+      if (l) l.textContent = KMC_EN.link;
+      kmc.setAttribute('aria-label', 'Kmong service');
+    }
+  }
+
+  function apply() {
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-i18n');
+      var v = t(k);
+      if (v) nodes[i].textContent = v;
+    }
+    var htmls = document.querySelectorAll('[data-i18n-html]');
+    for (var j = 0; j < htmls.length; j++) {
+      var hk = htmls[j].getAttribute('data-i18n-html');
+      var hv = t(hk);
+      if (hv) htmls[j].innerHTML = hv;
+    }
+    var phs = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var p = 0; p < phs.length; p++) {
+      var pk = phs[p].getAttribute('data-i18n-placeholder');
+      var pv = t(pk);
+      if (pv) phs[p].setAttribute('placeholder', pv);
+    }
+    var ars = document.querySelectorAll('[data-i18n-aria]');
+    for (var a = 0; a < ars.length; a++) {
+      var ak = ars[a].getAttribute('data-i18n-aria');
+      var av = t(ak);
+      if (av) ars[a].setAttribute('aria-label', av);
+    }
+    var tit = document.querySelectorAll('[data-i18n-title]');
+    for (var ti = 0; ti < tit.length; ti++) {
+      var tk = tit[ti].getAttribute('data-i18n-title');
+      var tv = t(tk);
+      if (tv) tit[ti].setAttribute('title', tv);
+    }
+    if (dict[lang] && dict[lang]['meta-title']) document.title = dict[lang]['meta-title'];
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && dict[lang] && dict[lang]['meta-desc']) desc.setAttribute('content', dict[lang]['meta-desc']);
+    var sw = document.querySelectorAll('.lang-btn');
+    for (var s = 0; s < sw.length; s++) {
+      sw[s].setAttribute('aria-pressed', sw[s].getAttribute('data-lang') === lang ? 'true' : 'false');
+    }
+    localizeBanner();
+  }
+
+  function setLang(next) {
+    if (next !== 'ko' && next !== 'en') return;
+    lang = next;
+    try { localStorage.setItem(STORE, next); } catch (e) {}
+    apply();
+    for (var i = 0; i < listeners.length; i++) {
+      try { listeners[i](next); } catch (e) { console.warn(e); }
+    }
+  }
+
+  function onLang(fn) { listeners.push(fn); }
+
+  function fmtBytes(n) {
+    if (n == null || isNaN(n)) return '—';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+
+  function download(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function fileToImage(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { res({ img: img, url: url }); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('IMAGE_DECODE')); };
+      img.src = url;
+    });
+  }
+
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise(function (res, rej) {
+      canvas.toBlob(function (b) { b ? res(b) : rej(new Error('ENCODE_FAIL')); }, type, quality);
+    });
+  }
+
+  function baseName(name) {
+    return String(name || 'image').replace(/\.[^.]+$/, '');
+  }
+
+  function setupLangSwitch() {
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { setLang(this.getAttribute('data-lang')); });
+    }
+    apply();
+  }
+
+  window.Looda = {
+    t: t, lang: function () { return lang; }, setLang: setLang, onLang: onLang,
+    fmtBytes: fmtBytes, download: download, fileToImage: fileToImage,
+    canvasToBlob: canvasToBlob, baseName: baseName
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupLangSwitch);
+  } else {
+    setupLangSwitch();
+  }
+})();

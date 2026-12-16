@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>증명사진 규격 맞춤 — 여권 3.5×4.5cm·미국 비자 2×2인치·반명함 (브라우저 처리) | LoodaTools</title>
+<meta name="description" content="여권(3.5×4.5cm, 413×531px)·반명함(3×4cm)·주민등록·운전면허·미국 비자(2×2인치, 600×600px)·일본·중국·EU 비자 규격 프리셋으로 자르고, 눈높이·정수리 가이드로 맞춘 뒤 4×6인치 인쇄용 판형까지 만듭니다. 업로드 없음.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/image-tools/id-photo/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/image-tools/id-photo/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/image-tools/id-photo/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/image-tools/id-photo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="증명사진 규격 맞춤 — 여권·비자·반명함 프리셋 + 인쇄 판형">
+<meta property="og:description" content="눈높이·정수리 가이드로 자르고 413×531px 여권 사진, 600×600px 미국 비자 사진, 4×6인치 인쇄 판형을 브라우저에서 만듭니다.">
+<meta property="og:url" content="https://loodatools.com/image-tools/id-photo/">
+<meta property="og:image" content="https://loodatools.com/image-tools/og-id-photo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loodatools.com/image-tools/og-id-photo.png">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%F0%9F%AA%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .workspace{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:900px){.workspace{grid-template-columns:370px 1fr;align-items:start}}
+  .stagewrap{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  #preview{display:block;border-radius:6px;box-shadow:0 6px 20px rgba(15,23,42,.18);cursor:grab;touch-action:none;max-width:100%;height:auto;background:#fff}
+  #preview.dragging{cursor:grabbing}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:16px;border-top:2px dashed;margin-right:5px;vertical-align:middle}
+  .legend .l1 i{border-color:#ef4444}
+  .legend .l2 i{border-color:#2563eb}
+  .legend .l3 i{border-color:#10b981}
+  .presetsize{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "증명사진 규격 맞춤 (ID Photo Sizes)",
+  "url": "https://loodatools.com/image-tools/id-photo/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "여권 3.5×4.5cm(413×531px), 반명함 3×4cm, 미국 비자·여권 2×2인치(600×600px), 일본·중국·EU 비자 규격으로 사진을 자르고 눈높이·정수리 가이드로 맞춰 JPG와 4×6인치 인쇄용 판형을 만드는 브라우저 도구. 서버 업로드 없음."
+}
+</script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../"><span class="mark">✂</span><span data-i18n="brand">이미지 유틸</span></a>
+    <nav class="nav">
+      <a href="../" data-i18n="nav-home">허브</a>
+      <a href="../bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="./" aria-current="page" data-i18n="nav-id">증명사진</a>
+      <a href="../compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+    </nav>
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">증명사진 · 여권 · 비자 규격</span>
+    <h1 data-i18n-html="h1">규격에 맞춰 <em>정확한 픽셀</em>로</h1>
+    <p class="lede" data-i18n="lede">여권 3.5×4.5cm부터 미국 비자 2×2인치까지, 접수처가 정한 크기로 잘라 냅니다. 눈높이·정수리 가이드선을 보며 맞추고, 사진관에 가져갈 4×6인치 인쇄용 판형까지 한 번에 만들 수 있습니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="chip1">규격 프리셋 7종</span>
+      <span class="chip" data-i18n="chip2">300dpi 정확 픽셀</span>
+      <span class="chip" data-i18n="chip3">4×6인치 판형</span>
+      <span class="chip" data-i18n="chip4">업로드 없음</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-h">
+    <h2 id="t-h" class="sr-only" data-i18n="tool-h">증명사진 자르기</h2>
+
+    <div id="dropWrap">
+      <label class="drop" id="drop" for="file">
+        <strong data-i18n="drop-t">사진을 끌어다 놓거나 눌러서 고르기</strong>
+        <span data-i18n="drop-s">정면 상반신 · JPG·PNG·WebP · 25MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다</span>
+        <span class="btn btn-primary pick" data-i18n="drop-b">사진 고르기</span>
+      </label>
+      <input type="file" id="file" accept="image/*" class="hidden">
+      <div class="row" style="margin-top:14px">
+        <span class="small muted" data-i18n="sample-label">샘플로 먼저 확인해 보세요</span>
+        <button type="button" class="btn btn-sm" id="samplePortrait" data-i18n="sample-portrait">인물 샘플</button>
+      </div>
+    </div>
+
+    <div id="work" class="hidden">
+      <div class="workspace">
+        <div>
+          <div class="field">
+            <label for="preset" data-i18n="preset-label">규격</label>
+            <select class="input" id="preset"></select>
+            <span class="presetsize" id="presetInfo"></span>
+          </div>
+
+          <div class="field">
+            <label for="zoom" data-i18n="zoom-label">확대·축소</label>
+            <input type="range" id="zoom" min="100" max="320" value="100">
+          </div>
+
+          <div class="field">
+            <label for="tilt" data-i18n="tilt-label">미세 회전</label>
+            <input type="range" id="tilt" min="-12" max="12" step="0.5" value="0">
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px">
+            <button type="button" class="btn btn-sm" id="rotL" title="Rotate 90° left">↺ 90°</button>
+            <button type="button" class="btn btn-sm" id="rotR" title="Rotate 90° right">↻ 90°</button>
+            <button type="button" class="btn btn-sm" id="center" data-i18n="center">가운데 정렬</button>
+          </div>
+
+          <div class="field">
+            <label data-i18n="bg-label">배경색</label>
+            <div class="seg" id="bgSeg">
+              <button type="button" data-bg="#ffffff" aria-pressed="true" data-i18n="bg-white">흰색</button>
+              <button type="button" data-bg="#dceafc" aria-pressed="false" data-i18n="bg-blue">연파랑</button>
+              <button type="button" data-bg="#efefef" aria-pressed="false" data-i18n="bg-gray">회색</button>
+              <button type="button" data-bg="#f3f0e8" aria-pressed="false" data-i18n="bg-ivory">아이보리</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bgColor" data-i18n="bg-custom">직접 선택</label>
+            <input type="color" id="bgColor" value="#ffffff" class="input" style="width:74px;padding:3px;height:38px">
+          </div>
+
+          <label class="row small" style="gap:8px;margin:4px 0 14px;cursor:pointer">
+            <input type="checkbox" id="guides" checked> <span data-i18n="guides-label">가이드선 표시</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="dlPhoto" data-i18n="dl-photo">증명사진 JPG 저장</button>
+            <button type="button" class="btn" id="dlSheet" data-i18n="dl-sheet">4×6인치 판형 저장</button>
+          </div>
+          <div class="note" style="margin-top:12px" id="outInfo" data-i18n="out-info">규격을 고르면 결과 픽셀과 인쇄 판형 장수가 표시됩니다.</div>
+        </div>
+
+        <div>
+          <div class="stagewrap">
+            <canvas id="preview" width="340" height="437" aria-label="증명사진 미리보기"></canvas>
+            <div class="legend">
+              <span class="l1"><i></i><span data-i18n="lg-crown">정수리선</span></span>
+              <span class="l2"><i></i><span data-i18n="lg-eye">눈높이 권장 구간</span></span>
+              <span class="l3"><i></i><span data-i18n="lg-chin">턱선</span></span>
+            </div>
+            <div class="small muted" data-i18n="drag-hint">사진을 끌거나 확대해 얼굴을 선에 맞추세요. 두 손가락 확대도 됩니다.</div>
+          </div>
+          <div id="stats" class="stats">
+            <div class="stat"><b id="stOut">—</b><span data-i18n="st-out">결과 픽셀</span></div>
+            <div class="stat"><b id="stMm">—</b><span data-i18n="st-mm">인쇄 크기</span></div>
+            <div class="stat"><b id="stSheet">—</b><span data-i18n="st-sheet">판형 장수</span></div>
+            <div class="stat"><b id="stSize">—</b><span data-i18n="st-size">예상 용량</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
+    <div id="againRow" class="hidden" style="margin-top:12px">
+      <button type="button" class="btn btn-sm" id="again" data-i18n="again">다른 사진</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="presets-h">
+    <h2 id="presets-h" data-i18n="presets-h">규격 프리셋</h2>
+    <div class="card">
+      <table>
+        <thead><tr>
+          <th data-i18n="th-name">용도</th><th data-i18n="th-mm">크기</th><th class="num" data-i18n="th-px">픽셀 (300dpi)</th><th data-i18n="th-note">메모</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-i18n="p1">한국 여권</td><td>35 × 45 mm</td><td class="num">413 × 531</td><td data-i18n="p1n">머리 길이 32~36mm, 배경 흰색</td></tr>
+          <tr><td data-i18n="p2">주민등록·운전면허</td><td>35 × 45 mm</td><td class="num">413 × 531</td><td data-i18n="p2n">최근 6개월, 배경 흰색</td></tr>
+          <tr><td data-i18n="p3">반명함·이력서</td><td>30 × 40 mm</td><td class="num">354 × 472</td><td data-i18n="p3n">사원증·지원서 첨부</td></tr>
+          <tr><td data-i18n="p4">미국 비자·여권</td><td>2 × 2 in (51 × 51 mm)</td><td class="num">600 × 600</td><td data-i18n="p4n">머리 높이 50~69%, 눈 56~69%</td></tr>
+          <tr><td data-i18n="p5">일본 여권</td><td>35 × 45 mm</td><td class="num">413 × 531</td><td data-i18n="p5n">머리 길이 34mm 기준</td></tr>
+          <tr><td data-i18n="p6">중국 비자</td><td>33 × 48 mm</td><td class="num">390 × 567</td><td data-i18n="p6n">배경 흰색·무모자</td></tr>
+          <tr><td data-i18n="p7">EU 셍겐 비자</td><td>35 × 45 mm</td><td class="num">413 × 531</td><td data-i18n="p7n">머리 70~80%, 최근 6개월</td></tr>
+        </tbody>
+      </table>
+      <div class="note warn" style="margin-top:12px" data-i18n="preset-warn">접수기관마다 얼굴 비율·배경색·재촬영 기간 기준이 조금씩 다릅니다. 제출 전 해당 기관 안내를 한 번 확인하고, 규격 픽셀은 접수 사이트 업로드 한도(예: 500KB)에 맞춰 ‘용량 압축’ 도구로 함께 줄이세요.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <details open><summary data-i18n="q1">왜 300dpi 픽셀인가요?</summary><div class="a"><p data-i18n="a1">사진관 인화와 접수 사이트 대부분이 300dpi를 기준으로 합니다. 35×45mm는 300dpi에서 413×531px이 되고, 2×2인치는 600×600px입니다. 프리셋은 이 값을 그대로 내보냅니다.</p></div></details>
+    <details><summary data-i18n="q2">얼굴 비율이 규격에 맞는지 어떻게 확인하나요?</summary><div class="a"><p data-i18n="a2">미리보기의 빨간 정수리선, 파란 눈높이 구간, 초록 턱선에 얼굴을 맞춰 보세요. 여권 규격은 머리(정수리~턱)가 사진 높이의 70~80%, 미국 비자는 50~69%가 기준입니다.</p></div></details>
+    <details><summary data-i18n="q3">인쇄 판형은 어떻게 쓰나요?</summary><div class="a"><p data-i18n="a3">4×6인치(10×15cm) 판형 파일을 사진관이나 셀프 인화기에 넣고 ‘4×6’ 크기로 인화하면 됩니다. 같은 사진이 여러 장 배치되며, 칸 사이 점선을 따라 자르면 됩니다.</p></div></details>
+    <details><summary data-i18n="q4">세로로 찍힌 사진도 되나요?</summary><div class="a"><p data-i18n="a4">됩니다. ↺ ↻ 버튼으로 90°씩 돌리거나 미세 회전으로 기울기를 맞춘 뒤 확대·이동으로 얼굴을 맞추세요.</p></div></details>
+    <details><summary data-i18n="q5">사진이 서버로 올라가나요?</summary><div class="a"><p data-i18n="a5">아닙니다. 자르기와 저장 모두 브라우저 캔버스에서 이뤄지고 파일은 전송되지 않습니다.</p></div></details>
+  </section>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+        <p class="kmc-t">이 사진 작업, 매번 손으로 반복하고 있나요?</p>
+        <p class="kmc-d">상품컷·썸네일 규격 맞춤과 이름·번호 정리를 대신해 드립니다 · 엑셀·구글시트 자동화 15,000원부터 · 원본은 그대로 두고 작업본으로</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">크몽에서 보기 <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">전체 서비스 보기</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1120px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#0f172a;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#64748b;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#0f172a;color:#ffffff;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#64748b;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+    @media (prefers-color-scheme: dark){.kmc{background:#111c2e;border-color:#22304a}.kmc-t{color:#f1f5f9}.kmc-d{color:#94a3b8}.kmc-tag{color:#7dd3fc;background:rgba(125,211,252,.12)}.kmc-btn{background:#f8fafc;color:#0b1220}.kmc-lnk{color:#94a3b8}}
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+  <footer class="foot">
+    <div class="links">
+      <a href="../" data-i18n="f-hub">이미지 유틸 허브</a>
+      <a href="../bg-remover/" data-i18n="nav-bg">배경 제거</a>
+      <a href="../compress/" data-i18n="nav-compress">용량 압축</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    "meta-title": "증명사진 규격 맞춤 — 여권 3.5×4.5cm·미국 비자 2×2인치·반명함 (브라우저 처리) | LoodaTools",
+    "brand": "이미지 유틸", "nav-home": "허브", "nav-bg": "배경 제거", "nav-id": "증명사진", "nav-compress": "용량 압축", "nav-all": "전체 도구",
+    "eyebrow": "증명사진 · 여권 · 비자 규격",
+    "h1": "규격에 맞춰 <em>정확한 픽셀</em>로",
+    "lede": "여권 3.5×4.5cm부터 미국 비자 2×2인치까지, 접수처가 정한 크기로 잘라 냅니다. 눈높이·정수리 가이드선을 보며 맞추고, 사진관에 가져갈 4×6인치 인쇄용 판형까지 한 번에 만들 수 있습니다.",
+    "chip1": "규격 프리셋 7종", "chip2": "300dpi 정확 픽셀", "chip3": "4×6인치 판형", "chip4": "업로드 없음",
+    "tool-h": "증명사진 자르기",
+    "drop-t": "사진을 끌어다 놓거나 눌러서 고르기",
+    "drop-s": "정면 상반신 · JPG·PNG·WebP · 25MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다",
+    "drop-b": "사진 고르기",
+    "sample-label": "샘플로 먼저 확인해 보세요", "sample-portrait": "인물 샘플",
+    "preset-label": "규격", "zoom-label": "확대·축소", "tilt-label": "미세 회전", "center": "가운데 정렬",
+    "bg-label": "배경색", "bg-white": "흰색", "bg-blue": "연파랑", "bg-gray": "회색", "bg-ivory": "아이보리", "bg-custom": "직접 선택",
+    "guides-label": "가이드선 표시",
+    "dl-photo": "증명사진 JPG 저장", "dl-sheet": "4×6인치 판형 저장",
+    "out-info": "규격을 고르면 결과 픽셀과 인쇄 판형 장수가 표시됩니다.",
+    "lg-crown": "정수리선", "lg-eye": "눈높이 권장 구간", "lg-chin": "턱선",
+    "drag-hint": "사진을 끌거나 확대해 얼굴을 선에 맞추세요. 두 손가락 확대도 됩니다.",
+    "st-out": "결과 픽셀", "st-mm": "인쇄 크기", "st-sheet": "판형 장수", "st-size": "예상 용량",
+    "again": "다른 사진",
+    "presets-h": "규격 프리셋",
+    "th-name": "용도", "th-mm": "크기", "th-px": "픽셀 (300dpi)", "th-note": "메모",
+    "p1": "한국 여권", "p1n": "머리 길이 32~36mm, 배경 흰색",
+    "p2": "주민등록·운전면허", "p2n": "최근 6개월, 배경 흰색",
+    "p3": "반명함·이력서", "p3n": "사원증·지원서 첨부",
+    "p4": "미국 비자·여권", "p4n": "머리 높이 50~69%, 눈 56~69%",
+    "p5": "일본 여권", "p5n": "머리 길이 34mm 기준",
+    "p6": "중국 비자", "p6n": "배경 흰색·무모자",
+    "p7": "EU 셍겐 비자", "p7n": "머리 70~80%, 최근 6개월",
+    "preset-warn": "접수기관마다 얼굴 비율·배경색·재촬영 기간 기준이 조금씩 다릅니다. 제출 전 해당 기관 안내를 한 번 확인하고, 규격 픽셀은 접수 사이트 업로드 한도(예: 500KB)에 맞춰 ‘용량 압축’ 도구로 함께 줄이세요.",
+    "faq-h": "자주 묻는 질문",
+    "q1": "왜 300dpi 픽셀인가요?", "a1": "사진관 인화와 접수 사이트 대부분이 300dpi를 기준으로 합니다. 35×45mm는 300dpi에서 413×531px, 2×2인치는 600×600px입니다. 프리셋은 이 값을 그대로 내보냅니다.",
+    "q2": "얼굴 비율이 규격에 맞는지 어떻게 확인하나요?", "a2": "미리보기의 빨간 정수리선, 파란 눈높이 구간, 초록 턱선에 얼굴을 맞춰 보세요. 여권 규격은 머리(정수리~턱)가 사진 높이의 70~80%, 미국 비자는 50~69%가 기준입니다.",
+    "q3": "인쇄 판형은 어떻게 쓰나요?", "a3": "4×6인치(10×15cm) 판형 파일을 사진관이나 셀프 인화기에 넣고 ‘4×6’ 크기로 인화하면 됩니다. 같은 사진이 여러 장 배치되며, 칸 사이 점선을 따라 자르면 됩니다.",
+    "q4": "세로로 찍힌 사진도 되나요?", "a4": "됩니다. ↺ ↻ 버튼으로 90°씩 돌리거나 미세 회전으로 기울기를 맞춘 뒤 확대·이동으로 얼굴을 맞추세요.",
+    "q5": "사진이 서버로 올라가나요?", "a5": "아닙니다. 자르기와 저장 모두 브라우저 캔버스에서 이뤄지고 파일은 전송되지 않습니다.",
+    "f-hub": "이미지 유틸 허브", "f-privacy": "개인정보처리방침",
+    "f-line": "LoodaTools · 무료 · 사진은 브라우저 밖으로 나가지 않습니다",
+    "o-info": "{px}px · {mm} · 300dpi · 판형 {n}장",
+    "o-fail-type": "이미지 파일(JPG·PNG·WebP)만 처리할 수 있습니다.",
+    "o-fail-big": "25MB 이하 사진만 처리할 수 있습니다.",
+    "o-fail-load": "사진을 불러오지 못했습니다."
+  },
+  en: {
+    "meta-title": "ID Photo Sizes — Passport 35×45 mm, US Visa 2×2 in, Résumé Photo (Browser Only) | LoodaTools",
+    "brand": "Image tools", "nav-home": "Hub", "nav-bg": "Background remover", "nav-id": "ID photo", "nav-compress": "Compress", "nav-all": "All tools",
+    "eyebrow": "ID photo · passport · visa sizes",
+    "h1": "Cut to the exact <em>pixels</em> they ask for",
+    "lede": "From a 35×45 mm passport photo to a 2×2 inch US visa shot: crop to the required size, align the face with crown and eye-line guides, and build a 4×6 inch print sheet to take to any photo shop.",
+    "chip1": "7 size presets", "chip2": "Exact 300 dpi pixels", "chip3": "4×6 in print sheet", "chip4": "No upload",
+    "tool-h": "Crop an ID photo",
+    "drop-t": "Drop a photo here, or click to choose",
+    "drop-s": "Front-facing head and shoulders · JPG, PNG, WebP · up to 25 MB · the file never leaves this tab",
+    "drop-b": "Choose a photo",
+    "sample-label": "Try a sample first", "sample-portrait": "Portrait sample",
+    "preset-label": "Size", "zoom-label": "Zoom", "tilt-label": "Fine rotation", "center": "Centre",
+    "bg-label": "Background", "bg-white": "White", "bg-blue": "Light blue", "bg-gray": "Grey", "bg-ivory": "Ivory", "bg-custom": "Custom",
+    "guides-label": "Show guides",
+    "dl-photo": "Save ID photo JPG", "dl-sheet": "Save 4×6 in sheet",
+    "out-info": "Pick a size to see the output pixels and how many copies fit on the print sheet.",
+    "lg-crown": "Crown line", "lg-eye": "Eye-line range", "lg-chin": "Chin line",
+    "drag-hint": "Drag or zoom the photo to line the face up with the guides. Pinch to zoom also works.",
+    "st-out": "Output pixels", "st-mm": "Print size", "st-sheet": "Copies per sheet", "st-size": "Estimated size",
+    "again": "Another photo",
+    "presets-h": "Size presets",
+    "th-name": "Use", "th-mm": "Size", "th-px": "Pixels (300 dpi)", "th-note": "Notes",
+    "p1": "Korean passport", "p1n": "Head 32–36 mm, white background",
+    "p2": "Korea ID / driving licence", "p2n": "Taken within 6 months, white background",
+    "p3": "Résumé / employee badge", "p3n": "30×40 mm attachment",
+    "p4": "US visa & passport", "p4n": "Head 50–69%, eyes 56–69%",
+    "p5": "Japanese passport", "p5n": "Head about 34 mm",
+    "p6": "Chinese visa", "p6n": "White background, no hat",
+    "p7": "EU Schengen visa", "p7n": "Head 70–80%, within 6 months",
+    "preset-warn": "Agencies differ slightly on head ratio, background colour and photo age. Check their guidance once before you submit, and use the compressor tool to bring the file under an upload limit such as 500 KB.",
+    "faq-h": "Questions",
+    "q1": "Why 300 dpi pixels?", "a1": "Photo labs and most application sites work at 300 dpi. 35×45 mm becomes 413×531 px and 2×2 in becomes 600×600 px, which is exactly what the presets export.",
+    "q2": "How do I check the head ratio?", "a2": "Line the face up with the red crown line, the blue eye-line band and the green chin line. Passport specs put the head (crown to chin) at 70–80% of the photo height; the US visa wants 50–69%.",
+    "q3": "How do I use the print sheet?",
+    "a3": "Take the 4×6 inch (10×15 cm) sheet to a photo lab or self-service printer and print at 4×6. Several copies are laid out with cut lines between them.",
+    "q4": "Does a portrait-orientation photo work?", "a4": "Yes. Rotate in 90° steps with ↺ ↻ or straighten with the fine rotation slider, then zoom and drag the face into place.",
+    "q5": "Is my photo uploaded?", "a5": "No. Cropping and saving happen on the browser canvas; the file is never transmitted.",
+    "f-hub": "Image tools hub", "f-privacy": "Privacy",
+    "f-line": "LoodaTools · free · your photo never leaves the browser",
+    "o-info": "{px} px · {mm} · 300 dpi · {n} per sheet",
+    "o-fail-type": "Only image files (JPG, PNG, WebP) are supported.",
+    "o-fail-big": "Please use a photo of 25 MB or less.",
+    "o-fail-load": "The photo could not be loaded."
+  }
+};
+</script>
+<script src="../assets/common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
