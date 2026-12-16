@@ -322,6 +322,11 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
   .tab{font-size:12px;padding:8px 5px;gap:3px}
   .tab b{font-size:13px}
   .rgrid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+  #panel-craft table.calc{min-width:392px}
+  #panel-craft table.calc th:nth-child(4),
+  #panel-craft table.calc td:nth-child(4){display:none}
+  #panel-craft table.calc th:nth-child(3),
+  #panel-craft table.calc td:nth-child(3){width:84px}
 }
 @media print{.tabs,.ratebar{display:none}.panel{display:block!important}}
 </style>
@@ -923,11 +928,11 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
   /* ---------- 4. 제작 ---------- */
   var PRESETS = {
     flask: {
-      rows: [ {name:'재료 약초 A (3등급)', qty:3, price:250}, {name:'재료 약초 B', qty:2, price:150}, {name:'마법 정수', qty:1, price:350} ],
+      rows: [ {name:'약초 A(3등급)', qty:3, price:250}, {name:'약초 B', qty:2, price:150}, {name:'마법 정수', qty:1, price:350} ],
       qty: 1, sell: 2200
     },
     potion: {
-      rows: [ {name:'재료 약초 A', qty:2, price:90}, {name:'용매', qty:1, price:60} ],
+      rows: [ {name:'약초 A', qty:2, price:90}, {name:'용매', qty:1, price:60} ],
       qty: 2, sell: 320
     },
     food: {
@@ -935,7 +940,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
       qty: 5, sell: 95
     },
     enchant: {
-      rows: [ {name:'마법 부여 재료', qty:4, price:1800}, {name:'정수 가루', qty:1, price:900} ],
+      rows: [ {name:'부여 재료', qty:4, price:1800}, {name:'정수 가루', qty:1, price:900} ],
       qty: 1, sell: 12000
     }
   };
