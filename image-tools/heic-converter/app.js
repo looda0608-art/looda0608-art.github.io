@@ -32,6 +32,25 @@
   function clearFail() { els.errBox.classList.add('hidden'); els.errBox.textContent = ''; }
 
   /* ---------- options ---------- */
+  var FORMATS = [
+    { type: 'image/jpeg', label: 'JPG' },
+    { type: 'image/png', label: 'PNG' },
+    { type: 'image/webp', label: 'WebP' }
+  ].filter(function (f) { return U.canEncode(f.type); });
+
+  function buildFormatSeg() {
+    els.formatSeg.innerHTML = '';
+    FORMATS.forEach(function (f, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-type', f.type);
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.textContent = f.label;
+      els.formatSeg.appendChild(b);
+    });
+    S.type = FORMATS[0].type;
+  }
+
   els.formatSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-type]');
     if (!b) return;
@@ -138,7 +157,7 @@
     if (!it.dec) throw new Error('NO_DECODE');
     var size = U.fitSize(it.w, it.h, S.maxDim);
     var cv = U.drawTo(it.dec.img, size.w, size.h, S.type);
-    var blob = await U.encode(cv, S.type, S.type === 'image/png' ? undefined : S.quality);
+    var blob = await U.encodeAs(cv, S.type, S.type === 'image/png' ? undefined : S.quality);
     return { blob: blob, w: size.w, h: size.h, scaled: size.scaled };
   }
 
@@ -180,7 +199,7 @@
       } catch (e) {
         console.error(e);
         it.state = 'fail';
-        it.reason = String((e && e.message) || e);
+        it.reason = e && e.message === 'ENC_UNSUPPORTED' ? t('s-fail-encode', { f: U.extOfType(S.type).toUpperCase() }) : String((e && e.message) || e);
         bad++;
       }
       renderList();
@@ -289,4 +308,5 @@
 
   /* ---------- language ---------- */
   L.onLang(function () { renderList(); updateSummary(); });
+  buildFormatSeg();
 })();

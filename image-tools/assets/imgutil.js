@@ -553,6 +553,21 @@
     });
   }
 
+  /* Encode and make sure the browser really produced the requested format.
+     Safari silently falls back to PNG for image/webp, which would leave a
+     .webp file that is actually a PNG — so fail loudly instead. */
+  function encodeAs(canvas, type, quality) {
+    return encode(canvas, type, quality).then(function (b) {
+      var got = (b && b.type) || '';
+      if (got && got !== type) {
+        var e = new Error('ENC_UNSUPPORTED');
+        e.actual = got;
+        throw e;
+      }
+      return b;
+    });
+  }
+
   var encodeCache = {};
   function canEncode(type) {
     if (encodeCache[type] != null) return encodeCache[type];
@@ -648,7 +663,7 @@
   window.ImgUtil = {
     readMeta: readMeta, gpsDecimal: gpsDecimal, isHeic: isHeic,
     loadHeicLib: loadHeicLib, decode: decode, release: release,
-    fitSize: fitSize, drawTo: drawTo, encode: encode, canEncode: canEncode,
+    fitSize: fitSize, drawTo: drawTo, encode: encode, encodeAs: encodeAs, canEncode: canEncode,
     extOfType: extOfType, zipStore: zipStore, uniqueName: uniqueName, tick: tick
   };
 })();

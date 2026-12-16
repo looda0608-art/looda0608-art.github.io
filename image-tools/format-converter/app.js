@@ -36,9 +36,9 @@
   var FORMATS = [
     { type: 'image/jpeg', label: 'JPG' },
     { type: 'image/png', label: 'PNG' },
-    { type: 'image/webp', label: 'WebP' }
-  ];
-  if (U.canEncode('image/avif')) FORMATS.push({ type: 'image/avif', label: 'AVIF' });
+    { type: 'image/webp', label: 'WebP' },
+    { type: 'image/avif', label: 'AVIF' }
+  ].filter(function (f) { return U.canEncode(f.type); });
 
   function buildFormatSeg() {
     els.formatSeg.innerHTML = '';
@@ -50,7 +50,8 @@
       b.textContent = f.label;
       els.formatSeg.appendChild(b);
     });
-    if (U.canEncode('image/avif')) els.avifNote.classList.add('hidden');
+    if (FORMATS.some(function (f) { return f.type === 'image/avif'; })) els.avifNote.classList.add('hidden');
+    if (FORMATS.length === 1) els.avifNote.textContent = '';
   }
 
   /* ---------- options ---------- */
@@ -193,7 +194,7 @@
       try {
         var size = U.fitSize(it.w, it.h, S.maxDim);
         var cv = U.drawTo(it.dec.img, size.w, size.h, S.type, S.bg);
-        var blob = await U.encode(cv, S.type, S.type === 'image/png' ? undefined : S.quality);
+        var blob = await U.encodeAs(cv, S.type, S.type === 'image/png' ? undefined : S.quality);
         if (!blob) throw new Error('ENCODE_FAIL');
         if (it.outURL) URL.revokeObjectURL(it.outURL);
         it.outBlob = blob;
@@ -204,7 +205,7 @@
       } catch (e) {
         console.error(e);
         it.state = 'fail';
-        it.reason = String((e && e.message) || e);
+        it.reason = e && e.message === 'ENC_UNSUPPORTED' ? t('s-fail-encode', { f: U.extOfType(S.type).toUpperCase() }) : String((e && e.message) || e);
         bad++;
       }
       renderList();

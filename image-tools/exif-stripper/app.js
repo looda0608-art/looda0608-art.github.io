@@ -125,7 +125,7 @@
   /* ---------- strip + verify ---------- */
   async function stripOne(it) {
     var cv = U.drawTo(it.dec.img, it.w, it.h, S.type);
-    var blob = await U.encode(cv, S.type, S.type === 'image/png' ? undefined : S.quality);
+    var blob = await U.encodeAs(cv, S.type, S.type === 'image/png' ? undefined : S.quality);
     if (!blob) throw new Error('ENCODE_FAIL');
     var check = U.readMeta(await blob.arrayBuffer());
     return { blob: blob, check: check };
@@ -159,7 +159,7 @@
       } catch (e) {
         console.error(e);
         it.state = 'fail';
-        it.reason = String((e && e.message) || e);
+        it.reason = e && e.message === 'ENC_UNSUPPORTED' ? t('s-fail-encode', { f: U.extOfType(S.type).toUpperCase() }) : String((e && e.message) || e);
         bad++;
       }
       renderList();
