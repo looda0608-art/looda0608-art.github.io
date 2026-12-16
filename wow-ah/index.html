@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>포에버 경매장 시세 조회기 | 얼라·호드·검은바다 최저가·진영 차익·계약서 원가</title>
-<meta name="description" content="포에버(1.60.1) KR 경매장 실시간 시세. 얼라이언스·호드·검은바다(중립) 경매장 최저가·중간가·등록수량을 한 화면에서 비교하고, 중립 경매장 15% 수수료를 뺀 진영 간 차익 랭킹과 장인의 계약서 150종 원가·평판 효율까지 자동 계산합니다. 로그인 없이 즐겨찾기 저장·URL 공유, 모바일 최적화, 무료.">
-<meta name="keywords" content="포에버 경매장, 와우 포에버 경매장 시세, 경매장 시세 조회, 얼라이언스 호드 검은바다, 중립 경매장 수수료, 진영 차익, 장인의 계약서, 계약서 원가, 포에버 골드, 제작 마진, 시세 검색, 경매장 API">
+<title>포에버 경매장 시세 조회기 | 얼라·호드·검은바다 최저가·진영 차익·계약서 순비용·보급품 상자 30종</title>
+<meta name="description" content="포에버(1.60.1) KR 경매장 실시간 시세. 얼라이언스·호드·검은바다(중립) 경매장 최저가·중간가·등록수량을 한 화면에서 비교하고, 중립 경매장 15% 수수료를 뺀 진영 간 차익 랭킹, 장인의 계약서 150종의 퀘완 보상 골드를 뺀 순비용·평판 효율, 잘못 놓인 보급품 상자 30종의 상인의 호의 1개당 골드까지 자동 계산합니다. 로그인 없이 즐겨찾기 저장·URL 공유, 모바일 최적화, 무료.">
+<meta name="keywords" content="포에버 경매장, 와우 포에버 경매장 시세, 경매장 시세 조회, 얼라이언스 호드 검은바다, 중립 경매장 수수료, 진영 차익, 장인의 계약서, 계약서 원가, 계약서 순비용, 퀘완 보상, 잘못 놓인 보급품, 보급품 상자, 상인의 호의, Waylaid Crate, 포에버 골드, 제작 마진, 시세 검색, 경매장 API">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#0a0f18">
@@ -35,12 +35,14 @@
       "operatingSystem": "Android, iOS, Windows, macOS",
       "inLanguage": "ko-KR",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-      "description": "얼라이언스·호드·검은바다 경매장의 최저가·중간가·등록수량을 비교하고, 중립 경매장 15% 수수료를 반영한 진영 간 차익과 장인의 계약서 150종 원가·평판 효율을 계산하는 무료 웹 도구.",
+      "description": "얼라이언스·호드·검은바다 경매장의 최저가·중간가·등록수량을 비교하고, 중립 경매장 15% 수수료를 반영한 진영 간 차익, 장인의 계약서 150종의 퀘완 보상 골드를 차감한 순비용·평판 효율, 잘못 놓인 보급품 상자 30종의 상인의 호의 효율을 계산하는 무료 웹 도구.",
       "featureList": [
         "경매장별 최저가·중간가·등록 수량 비교",
         "한국어 아이템 실시간 검색",
         "중립 경매장 15% 수수료 반영 진영 차익 랭킹",
         "장인의 계약서 150종 경매장 원가 자동 계산",
+        "장인의 계약서 퀘완 보상 골드(수습 1골드·숙련 2.5골드·전문 6골드) 차감 순비용·순이익 판정",
+        "잘못 놓인 보급품 상자 30종·묶음 96개의 최저 재료비와 상인의 호의 1개당 골드 비교",
         "로그인 없는 즐겨찾기(localStorage)와 URL 공유",
         "모바일 카드형 UI"
       ]
@@ -52,7 +54,8 @@
         {"@type": "Question", "name": "얼라이언스·호드·검은바다 시세가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 얼라이언스 경매장, 호드 경매장, 중립인 검은바다 경매장은 각각 별도의 시장이라 같은 아이템도 가격이 다릅니다. 이 사이트는 세 곳을 나란히 보여주고 차이를 골드로 계산합니다."}},
         {"@type": "Question", "name": "진영 간 차익 계산은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "싼 진영에서 사서 비싼 진영 가격으로 중립(검은바다) 경매장에 올린다고 가정합니다. 판매 금액에서 중립 경매장 수수료 15%를 뺀 뒤 매입가를 빼서 단위당 순이익을 계산합니다."}},
         {"@type": "Question", "name": "즐겨찾기는 로그인해야 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 브라우저 localStorage에 저장되어 로그인 없이 유지되고, 즐겨찾기 목록은 URL에 담겨 공유할 수 있습니다."}},
-        {"@type": "Question", "name": "장인의 계약서 원가는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 자체의 경매장 최저가와 계약서가 요구하는 제작품의 경매장 최저가를 더해 총 원가를 구하고, 등급별 평판(수습 175·숙련 225·전문 300)으로 나눠 평판 1점당 골드를 비교합니다."}},
+        {"@type": "Question", "name": "장인의 계약서 원가는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 자체의 경매장 최저가와 계약서가 요구하는 제작품의 경매장 최저가를 더해 총 원가를 구하고, 등급별 평판(수습 175·숙련 225·전문 300)으로 나눠 평판 1점당 골드를 비교합니다. 12월 8일 핫픽스 이후에는 퀘스트 완료 보상 골드(수습 최대 1골드·숙련 최대 2골드 50실버·전문 최대 6골드)를 빼는 토글이 기본으로 켜져 있어, 총 원가가 아니라 실제로 나가는 순비용과 순이익으로 판단할 수 있습니다."}},
+        {"@type": "Question", "name": "잘못 놓인 보급품 상자는 무엇이고 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "필드에서 떨어지거나 경매장에 올라오는 빈 상자로, 묶음 목록 중 한 가지 재료 조합만 채우면 봉인된 상자가 되고 교역 담당자에게 납품하면 상인의 호의와 골드를 받습니다. 이 도구는 30종·묶음 96개를 모두 한국어로 보여 주고, 빈 상자 경매장 최저가와 가장 싼 묶음 재료값을 더한 뒤 골드 보상을 뺀 금액을 상인의 호의 1개당 골드로 환산해 싼 순서로 정렬합니다."}},
         {"@type": "Question", "name": "Blizzard와 관련된 사이트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 팬이 만든 무료 도구이며 Blizzard Entertainment와 제휴·후원 관계가 없습니다. 데이터는 Blizzard 공식 API를 사용합니다."}}
       ]
     },
@@ -93,10 +96,10 @@ h1 span{color:var(--gold)}
   font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px}
 .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:p 2s infinite}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--panel2);border:1px solid var(--line);
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:var(--panel2);border:1px solid var(--line);
   border-radius:14px;padding:4px;position:sticky;top:6px;z-index:30;margin:12px 0 12px;backdrop-filter:blur(8px)}
-.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:700;
-  padding:9px 2px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:10.6px;font-weight:700;
+  padding:9px 1px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;letter-spacing:-.02em}
 .tab b{font-size:15px;font-weight:400}
 .tab.on{background:linear-gradient(180deg,#1d2b3f,#16212f);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
@@ -162,6 +165,28 @@ table.w td.num{text-align:right;white-space:nowrap;font-weight:700}
 .big{font-size:22px;font-weight:900;color:var(--gold2);letter-spacing:-.02em}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #16243a;font-size:13px}
 .kv:last-child{border-bottom:0}
+/* 보급품 상자 */
+.cr{border:1px solid var(--line);border-radius:13px;margin-bottom:7px;background:linear-gradient(180deg,#101a28,#0d1622);overflow:hidden}
+.cr>summary{list-style:none;cursor:pointer;padding:10px 11px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.cr>summary::-webkit-details-marker{display:none}
+.cr>summary .nm{flex:1 1 150px;min-width:0;font-size:13.6px;font-weight:800;line-height:1.35;word-break:keep-all}
+.cr>summary .rt{text-align:right;font-size:12.4px;font-weight:800;white-space:nowrap;color:var(--gold2)}
+.cr>summary .rt i{display:block;font-style:normal;font-size:10.4px;color:var(--muted);font-weight:600}
+.cr .bd{padding:0 11px 11px}
+.rk{border-radius:999px;padding:2px 8px;font-size:10.6px;font-weight:800;border:1px solid #24344b;background:#182437;color:#9fb4cc}
+.rk.r0{background:#12241a;border-color:#1c4a33;color:#7ee2a8}
+.rk.r1{background:#1a2312;border-color:#3d4a1c;color:#c3e07e}
+.rk.r2{background:#231a12;border-color:#4a331c;color:#f0c46a}
+.rk.r3{background:#231224;border-color:#4a1c4a;color:#e0a8f0}
+.opt{display:flex;justify-content:space-between;gap:8px;font-size:12.2px;padding:5px 0;border-top:1px dashed #16243a}
+.opt.best{color:#8ff0c4;font-weight:800}
+.opt span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px}
+.cgrid label{font-size:11.4px;color:var(--muted);font-weight:700;display:block}
+.cgrid input{padding:7px 8px;font-size:12.6px;border-radius:8px;margin-top:3px}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.4px;font-weight:700;color:#cfd8e3;background:#0d1622;border:1px solid var(--line2);border-radius:11px;padding:9px 11px;cursor:pointer}
+.chk input{width:auto;margin:0;accent-color:#2563eb}
+@media(min-width:720px){.cgrid{grid-template-columns:repeat(4,1fr)}}
 .kmc{max-width:100%;margin:16px 0 8px;padding:16px 17px;display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
   background:#111c2e;border:1px solid #22304a;border-radius:16px;text-align:left}
 .kmc-in{flex:1 1 260px;min-width:0}
@@ -182,7 +207,7 @@ footer a{color:#7dd3fc;text-decoration:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:720px){
   .stat{grid-template-columns:repeat(4,1fr)}
-  .tabs{grid-template-columns:repeat(5,1fr)}
+  .tabs{grid-template-columns:repeat(6,1fr)}
   .tab{flex-direction:row;gap:6px;font-size:12.5px;padding:10px 4px}
   .tab b{font-size:16px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
@@ -193,7 +218,7 @@ footer a{color:#7dd3fc;text-decoration:none}
 <body>
 <header>
   <h1>💬 포에버 <span>경매장 시세</span> 조회기</h1>
-  <p class="sub">얼라이언스 · 호드 · 검은바다(중립) 최저가 비교 · 진영 차익 · 장인의 계약서 원가</p>
+  <p class="sub">얼라이언스 · 호드 · 검은바다(중립) 최저가 비교 · 진영 차익 · 계약서 순비용 · 보급품 상자 30종</p>
   <div class="live"><i class="dot"></i><span id="liveTxt">시세 불러오는 중…</span></div>
 </header>
 
@@ -203,6 +228,7 @@ footer a{color:#7dd3fc;text-decoration:none}
   <button class="tab" data-tab="arb" role="tab" aria-selected="false"><b>🔀</b>차익</button>
   <button class="tab" data-tab="craft" role="tab" aria-selected="false"><b>🧪</b>제작</button>
   <button class="tab" data-tab="writ" role="tab" aria-selected="false"><b>📜</b>계약서</button>
+  <button class="tab" data-tab="crate" role="tab" aria-selected="false"><b>📦</b>보급품</button>
 </div>
 
 <!-- 검색 -->
@@ -298,7 +324,7 @@ footer a{color:#7dd3fc;text-decoration:none}
 <section id="tab-writ" hidden>
   <div class="panel">
     <h2>📜 장인의 계약서 원가 <span class="mini">(경매장 실시간)</span></h2>
-    <p class="note" style="margin:0 0 10px">계약서 값 + 요구 제작품 값으로 <b>총 원가</b>를 구하고, 등급별 평판(수습 175 · 숙련 225 · 전문 300)으로 나눈 <b>평판 1점당 골드</b>로 어떤 계약서를 깨고 어떤 걸 버릴지 판단합니다. 수량은 게임 목표에 맞게 고치세요.</p>
+    <p class="note" style="margin:0 0 10px">계약서 값 + 요구 제작품 값으로 <b>총 원가</b>를 구하고, 12월 8일 핫픽스로 늘어난 <b>퀘완 보상 골드</b>(수습 최대 1골드 · 숙련 최대 2골드 50실버 · 전문 최대 6골드)를 빼서 <b>실제로 나가는 순비용</b>과 <b>평판 1점당 골드</b>를 냅니다. 순비용이 마이너스면 <b>돈 벌면서 평판 먹는 계약서</b>라 맨 위로 올라옵니다. 수량은 게임 목표에 맞게 고치세요.</p>
     <div class="row">
       <select id="writFac" style="width:auto;flex:1 1 130px">
         <option value="alliance">얼라이언스 시세</option>
@@ -311,12 +337,51 @@ footer a{color:#7dd3fc;text-decoration:none}
         <option value="숙련">숙련 · 평판 225</option>
         <option value="전문">전문 · 평판 300</option>
       </select>
+      <label class="chk" for="writRew"><input type="checkbox" id="writRew" checked> 퀘완 보상 골드 차감</label>
     </div>
     <div id="writStats" class="stat"></div>
   </div>
   <div id="writList"></div>
   <div class="panel" style="text-align:center">
     <a class="btn gold" href="/wow-forever-tools/#writ">📜 계약서 계산기 전체 화면으로 (150종 정렬·수량 편집)</a>
+  </div>
+</section>
+
+<!-- 보급품 상자 -->
+<section id="tab-crate" hidden>
+  <div class="panel">
+    <h2>📦 잘못 놓인 보급품 30종 <span class="mini">(상인의 호의 계산)</span></h2>
+    <p class="note" style="margin:0 0 10px">빈 상자를 사서 <b>묶음 중 가장 싼 재료</b>로 채우면 봉인된 상자가 되고, 교역 담당자(얼라 마시 베이커 · 호드 도키미)에게 납품하면 <b>상인의 호의</b>와 골드를 받습니다. 여기서는 <b>빈 상자 값 + 최저 묶음 값 − 골드 보상</b>을 <b>호의 1개당 골드</b>로 바꿔 싼 것부터 보여 줍니다. 상자 30종·묶음 96개 전부 공식 한국어 이름입니다.</p>
+    <div class="row">
+      <select id="crateFac" style="width:auto;flex:1 1 130px">
+        <option value="alliance">얼라이언스 시세</option>
+        <option value="horde">호드 시세</option>
+        <option value="blackwater">검은바다 시세</option>
+      </select>
+      <select id="crateRank" style="width:auto;flex:1 1 118px">
+        <option value="">전체 등급</option>
+        <option value="초급">초급 (10레벨)</option>
+        <option value="수습">수습 (10레벨)</option>
+        <option value="숙련">숙련 (20레벨)</option>
+        <option value="전문">전문 (35레벨)</option>
+      </select>
+      <select id="crateSort" style="width:auto;flex:1 1 140px">
+        <option value="per">호의 1개당 싼 순</option>
+        <option value="total">총비용 싼 순</option>
+        <option value="empty">빈 상자 싼 순</option>
+        <option value="favor">호의 많이 주는 순</option>
+      </select>
+    </div>
+    <details style="margin-top:10px">
+      <summary class="mini" style="cursor:pointer;padding:4px 0">보상값 직접 수정 (기본＝공개된 베타값 · 전문 등급은 받는 퀘스트가 확인되지 않아 <b>추정</b>)</summary>
+      <div class="cgrid" id="crateRew"></div>
+      <p class="mini" style="margin:6px 0 0">녹색(고급) 상자는 같은 등급 흰색 상자의 <b>2배</b>를 줍니다. 골드 단위는 골드입니다(0.05 = 5실버).</p>
+    </details>
+    <div id="crateStats" class="stat"></div>
+  </div>
+  <div id="crateList"></div>
+  <div class="panel" style="text-align:center">
+    <a class="btn gold" href="/wow-forever-tools/#writ">📜 계약서 퀘완 보상 차감 계산기로 이동</a>
   </div>
 </section>
 
@@ -341,7 +406,7 @@ footer a{color:#7dd3fc;text-decoration:none}
 
 <footer>
   <div><a href="/">웹툴 모음</a> · <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></div>
-  <div style="margin-top:6px">경매장 데이터: Blizzard Entertainment 게임 데이터 API · 1시간마다 자동 갱신 (매시 5분 · 예: 12:05) · 팬이 만든 무료 도구이며 Blizzard와 제휴·후원 관계가 없습니다.</div>
+  <div style="margin-top:6px">경매장 데이터: Blizzard Entertainment 게임 데이터 API · 1시간마다 자동 갱신 (매시 5분 · 예: 12:05) · 보급품 상자·계약서 보상값은 게임 데이터·공개 패치노트 기준 · 팬이 만든 무료 도구이며 Blizzard와 제휴·후원 관계가 없습니다.</div>
   <div>World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다.</div>
 </footer>
 
@@ -350,13 +415,16 @@ footer a{color:#7dd3fc;text-decoration:none}
 <script>
 (function(){
   "use strict";
-  var DATA_URL = "data/forever-kr.json", NAME_URL = "data/items-ko.json", WRIT_URL = "data/writs.json";
+  var DATA_URL = "data/forever-kr.json", NAME_URL = "data/items-ko.json", WRIT_URL = "data/writs.json", CRATE_URL = "data/crates.json";
+  var REW = {수습:10000, 숙련:25000, 전문:60000};
   var S = {
-    meta: null, names: {}, fac: {}, writs: null,
+    meta: null, names: {}, fac: {}, writs: null, crates: null,
     faction: "all", q: "", sort: "count", tab: "search",
     favs: new Set(), limit: 40,
     craftFac: "alliance", recipe: [], recipeName: "내 레시피",
-    writFac: "alliance", writRank: "", writLimit: 30
+    writFac: "alliance", writRank: "", writLimit: 30,
+    crateFac: "alliance", crateRank: "", crateSort: "per",
+    creward: {초급:{favor:5,gold:250}, 수습:{favor:10,gold:500}, 숙련:{favor:15,gold:750}, 전문:{favor:20,gold:1000,est:1}}
   };
   var FAC_KO = {alliance:"얼라이언스", horde:"호드", blackwater:"검은바다"};
   var FAC_CLS = {alliance:"c-ally", horde:"c-horde", blackwater:"c-bw"};
@@ -368,22 +436,22 @@ footer a{color:#7dd3fc;text-decoration:none}
   /* 금액: 코퍼 단위 → 금/은/동 */
   function money(c){
     if(c==null||isNaN(c)) return '<span style="color:#4d6076">—</span>';
-    c = Math.round(c);
+    var neg = c < 0; c = Math.round(Math.abs(c));
     var g = Math.floor(c/10000), s = Math.floor((c%10000)/100), co = c%100;
-    var out = "";
+    var out = neg ? '<span style="color:#fca5a5">−</span>' : "";
     if(g) out += '<span class="g">' + g.toLocaleString() + '</span><span style="font-size:.8em;opacity:.7">g</span> ';
     if(s||g) out += '<span class="s">' + s + '</span><span style="font-size:.8em;opacity:.7">s</span> ';
     out += '<span class="c">' + co + '</span><span style="font-size:.8em;opacity:.7">c</span>';
     return out;
   }
   function moneyText(c){
-    c = Math.round(c||0);
+    var neg = (c||0) < 0; c = Math.round(Math.abs(c||0));
     var g = Math.floor(c/10000), s = Math.floor((c%10000)/100), co = c%100;
     var out = [];
     if(g) out.push(g.toLocaleString()+"g");
     if(s||g) out.push(s+"s");
     out.push(co+"c");
-    return out.join(" ");
+    return (neg?"−":"") + out.join(" ");
   }
   function toast(msg){
     var t = $("#toast"); t.textContent = msg; t.classList.add("on");
@@ -401,9 +469,13 @@ footer a{color:#7dd3fc;text-decoration:none}
     var t0 = Date.now();
     Promise.all([
       fetch(DATA_URL,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch(NAME_URL,{cache:"no-cache"}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; })
+      fetch(NAME_URL,{cache:"no-cache"}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }),
+      fetch(CRATE_URL,{cache:"no-cache"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
     ]).then(function(res){
       S.meta = res[0].meta; S.fac = res[0].factions || {}; S.names = res[1] || {};
+      S.crates = (res[2] && res[2].crates) || null;
+      if(res[2] && res[2].ranks){ for(var k in res[2].ranks){ if(S.creward[k]){ S.creward[k].favor=res[2].ranks[k].favor; S.creward[k].gold=res[2].ranks[k].gold; } } }
+      loadCrateRew(); renderCrateRew();
       var m = S.meta || {};
       var updShort = (m.updated_kst || "-").slice(-5);
       $("#liveTxt").textContent = "매시 5분 자동 갱신 · 최근 " + updShort + " 갱신 · 매물 " +
@@ -522,7 +594,7 @@ footer a{color:#7dd3fc;text-decoration:none}
     if(!h) return;
     h.split("&").forEach(function(kv){
       var p = kv.split("="); var k=p[0], v=decodeURIComponent(p[1]||"");
-      if(k==="tab" && ["search","fav","arb","craft","writ"].indexOf(v)>=0) S.tab=v;
+      if(k==="tab" && ["search","fav","arb","craft","writ","crate"].indexOf(v)>=0) S.tab=v;
       if(k==="fav" && v) v.split(",").forEach(function(x){ if(x) S.favs.add(String(x)); });
       if(k==="q" && v){ S.q=v; $("#q").value=v; }
     });
@@ -633,14 +705,18 @@ footer a{color:#7dd3fc;text-decoration:none}
       S.writs = d.writs || []; S.writNote = d.note || ""; renderWrits();
     }).catch(function(){ $("#writList").innerHTML = '<div class="panel empty">계약서 데이터를 불러오지 못했습니다.</div>'; });
   }
+  function rewOn(){ var el = $("#writRew"); return !el || el.checked; }
   function renderWrits(){
     var bag = S.fac[S.writFac]||{};
+    var on = rewOn();
     var rows = S.writs.filter(function(w){ return !S.writRank || w.rank===S.writRank; }).map(function(w){
       var wp = bag[String(w.writ_id)], ip = bag[String(w.need_id)];
       var cost = null;
       if(wp && ip) cost = wp[0] + ip[0]*w.qty;
       else if(wp && w.qty===0) cost = wp[0];
-      return {w:w, wp:wp, ip:ip, cost:cost, per: cost? cost/w.rep : null};
+      var reward = on ? (REW[w.rank]||0) : 0;
+      var net = cost==null ? null : cost - reward;
+      return {w:w, wp:wp, ip:ip, cost:cost, reward:reward, net:net, per: net==null ? null : net/w.rep};
     });
     rows.sort(function(x,y){
       if(x.per==null && y.per==null) return 0;
@@ -648,25 +724,32 @@ footer a{color:#7dd3fc;text-decoration:none}
       if(y.per==null) return -1;
       return x.per-y.per;
     });
-    var ok = rows.filter(function(r){ return r.cost!=null; });
+    var ok = rows.filter(function(r){ return r.net!=null; });
     var best = ok[0];
+    var prof = ok.filter(function(r){ return r.net<0; });
+    var topProfit = null;
+    prof.forEach(function(r){ if(!topProfit || r.net<topProfit.net) topProfit = r; });
     $("#writStats").innerHTML =
       '<div><b>'+ok.length+'/'+rows.length+'</b><span>원가 계산 가능</span></div>'+
       '<div><b>'+(best?moneyText(best.per):'—')+'</b><span>최저 평판 1점당</span></div>'+
-      '<div><b>'+(best?esc(nameOf(String(best.w.writ_id))):'—')+'</b><span>가장 싼 계약서</span></div>';
+      '<div><b style="color:#8ff0c4">'+prof.length+'종</b><span>돈 버는 계약서(보상 차감)</span></div>'+
+      '<div><b style="color:#8ff0c4">'+(topProfit?moneyText(-topProfit.net):'—')+'</b><span>최고 순이익</span></div>';
     $("#writList").innerHTML = rows.slice(0,S.writLimit).map(function(r){
       var w = r.w, it = S.names[String(w.need_id)]||{}, wi = S.names[String(w.writ_id)]||{};
+      var gain = (r.net!=null && r.net<0);
       return '<div class="item">'+
         '<div class="top"><div class="nm '+qcolor(wi.q)+'">'+esc(nameOf(String(w.writ_id)))+'</div>'+
         '<button class="fav'+(S.favs.has(String(w.writ_id))?" on":"")+'" data-fav="'+w.writ_id+'">'+(S.favs.has(String(w.writ_id))?"★":"☆")+'</button></div>'+
         '<div class="meta"><span class="pill" style="background:#182437;color:#9fb4cc;border-color:#24344b">'+esc(w.rank)+' · 평판 '+w.rep+'</span>'+
+        (gain?'<span class="pill up">💰 이득 '+moneyText(-r.net)+'</span>':'')+
         '<span>'+esc(w.prof)+'</span>'+(w.zone?'<span>'+esc(w.zone)+'</span>':'')+'</div>'+
         '<div class="prices">'+
           '<div class="pr"><i>계약서</i><b>'+(r.wp?money(r.wp[0]):"—")+'</b></div>'+
           '<div class="pr"><i>요구품 ×'+w.qty+'</i><b>'+(r.ip?money(r.ip[0]*w.qty):"—")+'</b></div>'+
-          '<div class="pr"><i>총 원가</i><b>'+(r.cost!=null?money(r.cost):"—")+'</b></div>'+
+          '<div class="pr"><i>'+(on?"순비용(보상 차감)":"총 원가")+'</i><b>'+(r.net!=null?money(r.net):"—")+'</b></div>'+
         '</div>'+
         '<div class="vs">'+(r.per!=null?'<span class="pill '+(r.per<=50?'up':'dn')+'">평판 1점당 '+money(r.per)+'</span>':'<span class="mini">경매장 매물 없음</span>')+
+        (on?'<span class="mini">보상 '+moneyText(r.reward)+' 반영</span>':'')+
         '<span class="mini">'+(r.ip?'요구품: '+esc(itemLabel(w.need_id)):'요구품 매물 없음')+'</span></div>'+
       '</div>';
     }).join("");
@@ -678,6 +761,96 @@ footer a{color:#7dd3fc;text-decoration:none}
   function itemLabel(id){
     var it = S.names[String(id)]||{};
     return it.n || ("아이템 #"+id);
+  }
+
+  /* ---------- 보급품 상자 ---------- */
+  function loadCrateRew(){
+    try{ var v = JSON.parse(localStorage.getItem("wowah_creward")||"null"); if(v){ for(var k in v){ if(S.creward[k] && v[k]){ S.creward[k].favor = v[k].favor; S.creward[k].gold = v[k].gold; } } } }catch(e){}
+  }
+  function saveCrateRew(){ try{ localStorage.setItem("wowah_creward", JSON.stringify(S.creward)); }catch(e){} }
+  function renderCrateRew(){
+    var order = ["초급","수습","숙련","전문"];
+    $("#crateRew").innerHTML = order.map(function(rk){
+      var r = S.creward[rk];
+      return '<div><label>'+rk+' 호의'+(r.est?' (추정)':'')+'</label>'+
+        '<input type="number" min="0" step="1" data-rew="'+rk+'" data-k="favor" value="'+r.favor+'"></div>'+
+        '<div><label>'+rk+' 골드 보상</label>'+
+        '<input type="number" min="0" step="0.05" data-rew="'+rk+'" data-k="gold" value="'+(r.gold/10000)+'"></div>';
+    }).join("");
+  }
+  var RKCLS = {초급:"r0", 수습:"r1", 숙련:"r2", 전문:"r3"};
+  function crateRow(c){
+    var bag = S.fac[S.crateFac]||{};
+    var rw = S.creward[c.rank]||{favor:0,gold:0};
+    var mul = c.quality==="UNCOMMON" ? 2 : 1;
+    var favor = (rw.favor||0)*mul, gold = (rw.gold||0)*mul;
+    var er = bag[String(c.id)], empty = er ? er[0] : null;
+    var opts = c.bundles.map(function(b){
+      var r = bag[String(b[0])];
+      return {id:b[0], name:b[1], qty:b[2], price: r? r[0] : null, cost: r? r[0]*b[2] : null};
+    });
+    var known = opts.filter(function(o){ return o.cost!=null; }).sort(function(a,b){ return a.cost-b.cost; });
+    var best = known[0]||null;
+    var total = (empty!=null && best) ? empty+best.cost : null;
+    var net = total!=null ? total-gold : null;
+    var per = (net!=null && favor) ? net/favor : null;
+    return {c:c, favor:favor, gold:gold, empty:empty, opts:opts, best:best, total:total, net:net, per:per};
+  }
+  function renderCrate(){
+    var list = $("#crateList");
+    if(!$("#crateRew").innerHTML) renderCrateRew();
+    if(!S.crates){ list.innerHTML = '<div class="panel empty">보급품 상자 데이터를 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>'; return; }
+    var rows = S.crates.filter(function(c){ return !S.crateRank || c.rank===S.crateRank; }).map(crateRow);
+    var mode = S.crateSort;
+    rows.sort(function(a,b){
+      if(mode==="favor") return b.favor-a.favor;
+      if(mode==="empty"){ if(a.empty==null) return 1; if(b.empty==null) return -1; return a.empty-b.empty; }
+      if(mode==="total"){ if(a.total==null) return 1; if(b.total==null) return -1; return a.total-b.total; }
+      if(a.per==null && b.per==null) return 0;
+      if(a.per==null) return 1;
+      if(b.per==null) return -1;
+      return a.per-b.per;
+    });
+    var ok = rows.filter(function(r){ return r.per!=null; });
+    var cheapest = null; ok.forEach(function(r){ if(!cheapest || r.per<cheapest.per) cheapest = r; });
+    var lowCrate = null; rows.forEach(function(r){ if(r.empty!=null && (!lowCrate || r.empty<lowCrate.empty)) lowCrate = r; });
+    $("#crateStats").innerHTML =
+      '<div><b>'+ok.length+'/'+rows.length+'</b><span>계산 가능한 상자</span></div>'+
+      '<div><b>'+(cheapest?moneyText(cheapest.per):'—')+'</b><span>최저 호의 1개당</span></div>'+
+      '<div><b style="font-size:12.5px">'+(cheapest?esc(cheapest.c.name.replace("잘못 놓인 보급품: ","")):'—')+'</b><span>가장 싼 호의</span></div>'+
+      '<div><b>'+(lowCrate?money(lowCrate.empty):'—')+'</b><span>빈 상자 최저가</span></div>';
+    list.innerHTML = rows.map(function(r){
+      var c = r.c, nm = c.name.replace("잘못 놓인 보급품: ","");
+      var opts = r.opts.slice().sort(function(a,b){
+        if(a.cost==null && b.cost==null) return 0;
+        if(a.cost==null) return 1;
+        if(b.cost==null) return -1;
+        return a.cost-b.cost;
+      });
+      return '<details class="cr">'+
+        '<summary>'+
+          '<div class="nm">'+esc(nm)+'</div>'+
+          '<span class="rk '+(RKCLS[c.rank]||"")+'">'+esc(c.rank)+(c.quality==="UNCOMMON"?" · 고급":"")+'</span>'+
+          '<div class="rt">'+(r.per!=null?money(r.per):"—")+'<i>호의 1개당</i></div>'+
+        '</summary>'+
+        '<div class="bd">'+
+          '<div class="prices">'+
+            '<div class="pr"><i>빈 상자</i><b>'+(r.empty!=null?money(r.empty):"—")+'</b></div>'+
+            '<div class="pr"><i>최저 묶음</i><b>'+(r.best?money(r.best.cost):"—")+'</b></div>'+
+            '<div class="pr"><i>총비용</i><b>'+(r.total!=null?money(r.total):"—")+'</b></div>'+
+          '</div>'+
+          '<div class="meta"><span>호의 <b>'+r.favor+'</b></span><span>골드 보상 <b>'+moneyText(r.gold)+'</b></span>'+
+          (r.net!=null?'<span>보상 빼면 <b>'+moneyText(r.net)+'</b></span>':'')+'<span>레벨 '+c.req+'</span>'+
+          ((S.creward[c.rank]&&S.creward[c.rank].est)?'<span class="mini">보상값 추정</span>':'')+'</div>'+
+          '<h3 style="margin:9px 0 2px">묶음 '+opts.length+'개 중 하나만 채우면 됨</h3>'+
+          opts.map(function(o){
+            var isBest = r.best && o.id===r.best.id;
+            return '<div class="opt'+(isBest?" best":"")+'"><span>'+esc(o.name)+' ×'+o.qty+'</span><span>'+(o.cost!=null?money(o.cost):'매물 없음')+(isBest?" ✓":"")+'</span></div>';
+          }).join("")+
+          '<p class="mini" style="margin:7px 0 0">납품하면 상인의 호의 '+r.favor+'개'+(r.gold?'와 골드 '+moneyText(r.gold):'')+'를 받습니다. '+(S.crateFac==="alliance"?"얼라이언스":S.crateFac==="horde"?"호드":"검은바다")+' 경매장 최저가 기준입니다.</p>'+
+        '</div>'+
+      '</details>';
+    }).join("");
   }
 
   /* ---------- 탭 ---------- */
@@ -692,6 +865,7 @@ footer a{color:#7dd3fc;text-decoration:none}
     if(S.tab==="arb") renderArb();
     if(S.tab==="craft") renderCraft();
     if(S.tab==="writ") loadWrits();
+    if(S.tab==="crate") renderCrate();
     writeHash();
     window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -730,6 +904,12 @@ footer a{color:#7dd3fc;text-decoration:none}
       if(found){ S.recipe[i].id = found; }
       return;
     }
+    if(t.dataset && t.dataset.rew){
+      var rk = t.dataset.rew, k = t.dataset.k, v = parseFloat(t.value);
+      if(isNaN(v) || v<0) return;
+      if(S.creward[rk]){ S.creward[rk][k] = (k==="gold") ? Math.round(v*10000) : Math.round(v); }
+      saveCrateRew(); renderCrate(); return;
+    }
   });
   document.addEventListener("change", function(e){
     var t = e.target;
@@ -737,6 +917,11 @@ footer a{color:#7dd3fc;text-decoration:none}
     if(t.id==="arbMin"||t.id==="arbSort"){ renderArb(); }
     if(t.id==="craftFac"){ S.craftFac=t.value; renderCraft(); }
     if(t.id==="writFac"||t.id==="writRank"){ S.writFac = $("#writFac").value; S.writRank = $("#writRank").value; S.writLimit=30; renderWrits(); }
+    if(t.id==="writRew"){ renderWrits(); }
+    if(t.id==="crateFac"||t.id==="crateRank"||t.id==="crateSort"){
+      S.crateFac = $("#crateFac").value; S.crateRank = $("#crateRank").value; S.crateSort = $("#crateSort").value;
+      renderCrate();
+    }
   });
   function findByExactName(v){
     var best = null;
