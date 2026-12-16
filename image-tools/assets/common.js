@@ -62,6 +62,71 @@
     }
   }
 
+
+  /* --- 사이트 공통 «💡 원하는 툴 · 불편한 점» 배너(ideabox)를 한·영으로 맞춘다.
+     마크업은 공통 배너(다른 페이지와 동일)를 그대로 두고, 이 페이지에서만 문구를 바꾼다. --- */
+  var IDB_EN = {
+    tag: '💡 Request a tool · report a problem',
+    title: 'A calculator that is missing, or a step that blocked you — one line is enough',
+    desc: 'No sign-in, sent anonymously · new tools come from these reports',
+    ph: 'e.g. jeonse loan interest calculator / the result gets cut off',
+    send: 'Send',
+    link: 'Open the form'
+  };
+  var IDB_MSG = {
+    '보내기': 'Send', '보내는 중…': 'Sending…',
+    '접수됐습니다. 고맙습니다!': 'Received — thank you!',
+    '한 줄만 적어 주세요.': 'Please write one line.'
+  };
+
+  function localizeIdeaBox() {
+    var box = document.querySelector('.idb');
+    if (!box) return;
+    var tag = box.querySelector('.idb-tag'), ttl = box.querySelector('.idb-t'), d = box.querySelector('.idb-d'),
+        inp = box.querySelector('#idb-q'), lnk = box.querySelector('.idb-lnk');
+    function keep(el, key, val) {
+      if (!el) return;
+      if (el.dataset[key] == null) el.dataset[key] = key === 'origHtml' ? el.innerHTML : el.textContent;
+      if (lang === 'en') {
+        if (key === 'origHtml') el.innerHTML = val; else el.textContent = val;
+      } else {
+        if (key === 'origHtml') el.innerHTML = el.dataset[key]; else el.textContent = el.dataset[key];
+      }
+    }
+    keep(tag, 'orig', IDB_EN.tag);
+    keep(ttl, 'orig', IDB_EN.title);
+    keep(d, 'origHtml', IDB_EN.desc);
+    keep(lnk, 'orig', IDB_EN.link);
+    if (inp) {
+      if (inp.dataset.origPh == null) inp.dataset.origPh = inp.getAttribute('placeholder') || '';
+      inp.setAttribute('placeholder', lang === 'en' ? IDB_EN.ph : inp.dataset.origPh);
+    }
+    translateIdbNodes();
+  }
+
+  function translateIdbNodes() {
+    if (lang !== 'en') return;
+    var btn = document.getElementById('idb-btn'), ok = document.getElementById('idb-ok');
+    if (btn) {
+      var bt = (btn.textContent || '').trim();
+      if (IDB_MSG[bt] && IDB_MSG[bt] !== bt) btn.textContent = IDB_MSG[bt];
+    }
+    if (ok) {
+      var ot = (ok.textContent || '').trim();
+      if (IDB_MSG[ot] && IDB_MSG[ot] !== ot) ok.textContent = IDB_MSG[ot];
+    }
+  }
+
+  function watchIdeaBox() {
+    var box = document.querySelector('.idb');
+    if (!box || box.dataset.watched) return;
+    box.dataset.watched = '1';
+    try {
+      new MutationObserver(function () { translateIdbNodes(); })
+        .observe(box, { childList: true, characterData: true, subtree: true });
+    } catch (e) {}
+  }
+
   function apply() {
     document.documentElement.lang = lang;
     var nodes = document.querySelectorAll('[data-i18n]');
@@ -102,6 +167,8 @@
       sw[s].setAttribute('aria-pressed', sw[s].getAttribute('data-lang') === lang ? 'true' : 'false');
     }
     localizeBanner();
+    localizeIdeaBox();
+    watchIdeaBox();
   }
 
   function setLang(next) {
