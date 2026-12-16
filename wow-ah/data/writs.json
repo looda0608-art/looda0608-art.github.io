@@ -10,7 +10,7 @@
    "rep": 175,
    "skill": 120,
    "prof": "연금술",
-   "zone": "Wetlands",
+   "zone": "습지대",
    "qty": 1
   },
   {
@@ -22,7 +22,7 @@
    "rep": 175,
    "skill": 120,
    "prof": "연금술",
-   "zone": "Arathi Highlands",
+   "zone": "아라시 고원",
    "qty": 1
   },
   {
@@ -34,7 +34,7 @@
    "rep": 175,
    "skill": 135,
    "prof": "연금술",
-   "zone": "Duskwood",
+   "zone": "그늘숲",
    "qty": 1
   },
   {
@@ -46,7 +46,7 @@
    "rep": 175,
    "skill": 140,
    "prof": "연금술",
-   "zone": "Stonetalon Mountains",
+   "zone": "돌발톱 산맥",
    "qty": 1
   },
   {
@@ -58,7 +58,7 @@
    "rep": 175,
    "skill": 145,
    "prof": "연금술",
-   "zone": "Ashenvale",
+   "zone": "잿빛 골짜기",
    "qty": 1
   },
   {
@@ -70,7 +70,7 @@
    "rep": 175,
    "skill": 150,
    "prof": "연금술",
-   "zone": "Hillsbrad Foothills",
+   "zone": "힐스브래드 구릉지",
    "qty": 1
   },
   {
@@ -82,7 +82,7 @@
    "rep": 175,
    "skill": 150,
    "prof": "연금술",
-   "zone": "Stranglethorn Vale",
+   "zone": "가시덤불 골짜기",
    "qty": 1
   },
   {
@@ -94,7 +94,7 @@
    "rep": 225,
    "skill": 165,
    "prof": "연금술",
-   "zone": "Searing Gorge",
+   "zone": "이글거리는 협곡",
    "qty": 1
   },
   {
@@ -106,7 +106,7 @@
    "rep": 225,
    "skill": 165,
    "prof": "연금술",
-   "zone": "Swamp of Sorrows",
+   "zone": "슬픔의 늪",
    "qty": 1
   },
   {
@@ -130,7 +130,7 @@
    "rep": 225,
    "skill": 180,
    "prof": "연금술",
-   "zone": "Riverglades",
+   "zone": "강어귀",
    "qty": 1
   },
   {
@@ -142,7 +142,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "연금술",
-   "zone": "Desolace",
+   "zone": "황야의 땅",
    "qty": 1
   },
   {
@@ -154,7 +154,7 @@
    "rep": 225,
    "skill": 190,
    "prof": "연금술",
-   "zone": "Badlands",
+   "zone": "척박한 땅",
    "qty": 1
   },
   {
@@ -166,7 +166,7 @@
    "rep": 225,
    "skill": 190,
    "prof": "연금술",
-   "zone": "Felwood",
+   "zone": "악령의 숲",
    "qty": 1
   },
   {
@@ -178,7 +178,7 @@
    "rep": 225,
    "skill": 205,
    "prof": "연금술",
-   "zone": "the Hinterlands",
+   "zone": "동부 내륙지",
    "qty": 1
   },
   {
@@ -190,7 +190,7 @@
    "rep": 225,
    "skill": 210,
    "prof": "연금술",
-   "zone": "Tanaris",
+   "zone": "타나리스",
    "qty": 1
   },
   {
@@ -202,7 +202,7 @@
    "rep": 175,
    "skill": 215,
    "prof": "연금술",
-   "zone": "Thousand Needles",
+   "zone": "천개의 바늘",
    "qty": 1
   },
   {
@@ -214,7 +214,7 @@
    "rep": 225,
    "skill": 215,
    "prof": "연금술",
-   "zone": "Dustwallow Marsh",
+   "zone": "먼지진흙 습지대",
    "qty": 1
   },
   {
@@ -226,7 +226,7 @@
    "rep": 225,
    "skill": 220,
    "prof": "연금술",
-   "zone": "Feralas",
+   "zone": "페랄라스",
    "qty": 1
   },
   {
@@ -238,7 +238,7 @@
    "rep": 225,
    "skill": 225,
    "prof": "연금술",
-   "zone": "Un'Goro Crater",
+   "zone": "운고로 분화구",
    "qty": 1
   },
   {
@@ -250,7 +250,7 @@
    "rep": 300,
    "skill": 240,
    "prof": "연금술",
-   "zone": "Eastern Plaguelands",
+   "zone": "동부 역병지대",
    "qty": 1
   },
   {
@@ -262,7 +262,7 @@
    "rep": 300,
    "skill": 245,
    "prof": "연금술",
-   "zone": "Blasted Lands",
+   "zone": "저주받은 땅",
    "qty": 1
   },
   {
@@ -274,7 +274,7 @@
    "rep": 300,
    "skill": 250,
    "prof": "연금술",
-   "zone": "Winterspring",
+   "zone": "여명의 설원",
    "qty": 1
   },
   {
@@ -286,7 +286,7 @@
    "rep": 300,
    "skill": 250,
    "prof": "연금술",
-   "zone": "Silithus",
+   "zone": "실리더스",
    "qty": 1
   },
   {
@@ -298,7 +298,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "연금술",
-   "zone": "Deadwind Pass",
+   "zone": "저주받은 길",
    "qty": 1
   },
   {
@@ -310,7 +310,7 @@
    "rep": 300,
    "skill": 290,
    "prof": "연금술",
-   "zone": "Burning Steppes",
+   "zone": "불타는 평원",
    "qty": 1
   },
   {
@@ -334,7 +334,7 @@
    "rep": 300,
    "skill": 300,
    "prof": "연금술",
-   "zone": "Western Plaguelands",
+   "zone": "서부 역병지대",
    "qty": 1
   },
   {
@@ -358,7 +358,7 @@
    "rep": 175,
    "skill": 95,
    "prof": "대장기술",
-   "zone": "Stonetalon Mountains",
+   "zone": "돌발톱 산맥",
    "qty": 1
   },
   {
@@ -370,7 +370,7 @@
    "rep": 175,
    "skill": 110,
    "prof": "대장기술",
-   "zone": "Thousand Needles",
+   "zone": "천개의 바늘",
    "qty": 1
   },
   {
@@ -382,7 +382,7 @@
    "rep": 175,
    "skill": 115,
    "prof": "대장기술",
-   "zone": "Ashenvale",
+   "zone": "잿빛 골짜기",
    "qty": 1
   },
   {
@@ -394,7 +394,7 @@
    "rep": 175,
    "skill": 120,
    "prof": "대장기술",
-   "zone": "Wetlands",
+   "zone": "습지대",
    "qty": 1
   },
   {
@@ -406,7 +406,7 @@
    "rep": 175,
    "skill": 125,
    "prof": "대장기술",
-   "zone": "Stranglethorn Vale",
+   "zone": "가시덤불 골짜기",
    "qty": 1
   },
   {
@@ -418,7 +418,7 @@
    "rep": 175,
    "skill": 130,
    "prof": "대장기술",
-   "zone": "Arathi Highlands",
+   "zone": "아라시 고원",
    "qty": 1
   },
   {
@@ -430,7 +430,7 @@
    "rep": 175,
    "skill": 135,
    "prof": "대장기술",
-   "zone": "Hillsbrad Foothills",
+   "zone": "힐스브래드 구릉지",
    "qty": 1
   },
   {
@@ -454,7 +454,7 @@
    "rep": 225,
    "skill": 165,
    "prof": "대장기술",
-   "zone": "Riverglades",
+   "zone": "강어귀",
    "qty": 1
   },
   {
@@ -466,7 +466,7 @@
    "rep": 225,
    "skill": 165,
    "prof": "대장기술",
-   "zone": "Dustwallow Marsh",
+   "zone": "먼지진흙 습지대",
    "qty": 1
   },
   {
@@ -478,7 +478,7 @@
    "rep": 225,
    "skill": 175,
    "prof": "대장기술",
-   "zone": "Searing Gorge",
+   "zone": "이글거리는 협곡",
    "qty": 1
   },
   {
@@ -490,7 +490,7 @@
    "rep": 225,
    "skill": 180,
    "prof": "대장기술",
-   "zone": "the Hinterlands",
+   "zone": "동부 내륙지",
    "qty": 1
   },
   {
@@ -502,7 +502,7 @@
    "rep": 225,
    "skill": 180,
    "prof": "대장기술",
-   "zone": "Tanaris",
+   "zone": "타나리스",
    "qty": 1
   },
   {
@@ -514,7 +514,7 @@
    "rep": 225,
    "skill": 195,
    "prof": "대장기술",
-   "zone": "Feralas",
+   "zone": "페랄라스",
    "qty": 1
   },
   {
@@ -526,7 +526,7 @@
    "rep": 225,
    "skill": 200,
    "prof": "대장기술",
-   "zone": "Desolace",
+   "zone": "황야의 땅",
    "qty": 1
   },
   {
@@ -538,7 +538,7 @@
    "rep": 225,
    "skill": 200,
    "prof": "대장기술",
-   "zone": "Felwood",
+   "zone": "악령의 숲",
    "qty": 1
   },
   {
@@ -550,7 +550,7 @@
    "rep": 225,
    "skill": 200,
    "prof": "대장기술",
-   "zone": "Swamp of Sorrows",
+   "zone": "슬픔의 늪",
    "qty": 1
   },
   {
@@ -562,7 +562,7 @@
    "rep": 225,
    "skill": 210,
    "prof": "대장기술",
-   "zone": "Un'Goro Crater",
+   "zone": "운고로 분화구",
    "qty": 1
   },
   {
@@ -574,7 +574,7 @@
    "rep": 300,
    "skill": 210,
    "prof": "대장기술",
-   "zone": "Deadwind Pass",
+   "zone": "저주받은 길",
    "qty": 1
   },
   {
@@ -586,7 +586,7 @@
    "rep": 225,
    "skill": 210,
    "prof": "대장기술",
-   "zone": "Badlands",
+   "zone": "척박한 땅",
    "qty": 1
   },
   {
@@ -598,7 +598,7 @@
    "rep": 300,
    "skill": 225,
    "prof": "대장기술",
-   "zone": "Burning Steppes",
+   "zone": "불타는 평원",
    "qty": 1
   },
   {
@@ -610,7 +610,7 @@
    "rep": 300,
    "skill": 230,
    "prof": "대장기술",
-   "zone": "Winterspring",
+   "zone": "여명의 설원",
    "qty": 1
   },
   {
@@ -622,7 +622,7 @@
    "rep": 300,
    "skill": 235,
    "prof": "대장기술",
-   "zone": "Blasted Lands",
+   "zone": "저주받은 땅",
    "qty": 1
   },
   {
@@ -658,7 +658,7 @@
    "rep": 300,
    "skill": 270,
    "prof": "대장기술",
-   "zone": "Azshara",
+   "zone": "아즈샤라",
    "qty": 1
   },
   {
@@ -694,7 +694,7 @@
    "rep": 175,
    "skill": 115,
    "prof": "기계공학",
-   "zone": "Hillsbrad Foothills",
+   "zone": "힐스브래드 구릉지",
    "qty": 1
   },
   {
@@ -706,7 +706,7 @@
    "rep": 175,
    "skill": 120,
    "prof": "기계공학",
-   "zone": "Stonetalon Mountains",
+   "zone": "돌발톱 산맥",
    "qty": 1
   },
   {
@@ -718,7 +718,7 @@
    "rep": 175,
    "skill": 125,
    "prof": "기계공학",
-   "zone": "Wetlands",
+   "zone": "습지대",
    "qty": 200
   },
   {
@@ -730,7 +730,7 @@
    "rep": 175,
    "skill": 125,
    "prof": "기계공학",
-   "zone": "Stranglethorn Vale",
+   "zone": "가시덤불 골짜기",
    "qty": 1
   },
   {
@@ -742,7 +742,7 @@
    "rep": 175,
    "skill": 140,
    "prof": "기계공학",
-   "zone": "Thousand Needles",
+   "zone": "천개의 바늘",
    "qty": 1
   },
   {
@@ -754,7 +754,7 @@
    "rep": 175,
    "skill": 140,
    "prof": "기계공학",
-   "zone": "Duskwood",
+   "zone": "그늘숲",
    "qty": 1
   },
   {
@@ -766,7 +766,7 @@
    "rep": 175,
    "skill": 145,
    "prof": "기계공학",
-   "zone": "Ashenvale",
+   "zone": "잿빛 골짜기",
    "qty": 1
   },
   {
@@ -778,7 +778,7 @@
    "rep": 175,
    "skill": 160,
    "prof": "기계공학",
-   "zone": "Alterac Mountains",
+   "zone": "알터랙 산맥",
    "qty": 1
   },
   {
@@ -790,7 +790,7 @@
    "rep": 175,
    "skill": 175,
    "prof": "기계공학",
-   "zone": "Arathi Highlands",
+   "zone": "아라시 고원",
    "qty": 1
   },
   {
@@ -802,7 +802,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "기계공학",
-   "zone": "Desolace",
+   "zone": "황야의 땅",
    "qty": 1
   },
   {
@@ -814,7 +814,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "기계공학",
-   "zone": "Dustwallow Marsh",
+   "zone": "먼지진흙 습지대",
    "qty": 1
   },
   {
@@ -826,7 +826,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "기계공학",
-   "zone": "Riverglades",
+   "zone": "강어귀",
    "qty": 1
   },
   {
@@ -838,7 +838,7 @@
    "rep": 225,
    "skill": 195,
    "prof": "기계공학",
-   "zone": "Felwood",
+   "zone": "악령의 숲",
    "qty": 1
   },
   {
@@ -850,7 +850,7 @@
    "rep": 225,
    "skill": 200,
    "prof": "기계공학",
-   "zone": "Badlands",
+   "zone": "척박한 땅",
    "qty": 1
   },
   {
@@ -862,7 +862,7 @@
    "rep": 225,
    "skill": 200,
    "prof": "기계공학",
-   "zone": "the Hinterlands",
+   "zone": "동부 내륙지",
    "qty": 1
   },
   {
@@ -886,7 +886,7 @@
    "rep": 225,
    "skill": 215,
    "prof": "기계공학",
-   "zone": "Swamp of Sorrows",
+   "zone": "슬픔의 늪",
    "qty": 1
   },
   {
@@ -898,7 +898,7 @@
    "rep": 225,
    "skill": 220,
    "prof": "기계공학",
-   "zone": "Feralas",
+   "zone": "페랄라스",
    "qty": 1
   },
   {
@@ -910,7 +910,7 @@
    "rep": 225,
    "skill": 225,
    "prof": "기계공학",
-   "zone": "Searing Gorge",
+   "zone": "이글거리는 협곡",
    "qty": 1
   },
   {
@@ -922,7 +922,7 @@
    "rep": 300,
    "skill": 240,
    "prof": "기계공학",
-   "zone": "Western Plaguelands",
+   "zone": "서부 역병지대",
    "qty": 1
   },
   {
@@ -934,7 +934,7 @@
    "rep": 300,
    "skill": 260,
    "prof": "기계공학",
-   "zone": "Silithus",
+   "zone": "실리더스",
    "qty": 1
   },
   {
@@ -946,7 +946,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "기계공학",
-   "zone": "Deadwind Pass",
+   "zone": "저주받은 길",
    "qty": 1
   },
   {
@@ -958,7 +958,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "기계공학",
-   "zone": "Eastern Plaguelands",
+   "zone": "동부 역병지대",
    "qty": 1
   },
   {
@@ -970,7 +970,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "기계공학",
-   "zone": "Blasted Lands",
+   "zone": "저주받은 땅",
    "qty": 1
   },
   {
@@ -982,7 +982,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "기계공학",
-   "zone": "Burning Steppes",
+   "zone": "불타는 평원",
    "qty": 1
   },
   {
@@ -994,7 +994,7 @@
    "rep": 300,
    "skill": 275,
    "prof": "기계공학",
-   "zone": "Azshara",
+   "zone": "아즈샤라",
    "qty": 1
   },
   {
@@ -1006,7 +1006,7 @@
    "rep": 225,
    "skill": 285,
    "prof": "기계공학",
-   "zone": "Un'Goro Crater",
+   "zone": "운고로 분화구",
    "qty": 1
   },
   {
@@ -1042,7 +1042,7 @@
    "rep": 175,
    "skill": 75,
    "prof": "가죽세공",
-   "zone": "Duskwood",
+   "zone": "그늘숲",
    "qty": 1
   },
   {
@@ -1054,7 +1054,7 @@
    "rep": 175,
    "skill": 80,
    "prof": "가죽세공",
-   "zone": "Arathi Highlands",
+   "zone": "아라시 고원",
    "qty": 1
   },
   {
@@ -1066,7 +1066,7 @@
    "rep": 175,
    "skill": 95,
    "prof": "가죽세공",
-   "zone": "Wetlands",
+   "zone": "습지대",
    "qty": 1
   },
   {
@@ -1078,7 +1078,7 @@
    "rep": 175,
    "skill": 110,
    "prof": "가죽세공",
-   "zone": "Ashenvale",
+   "zone": "잿빛 골짜기",
    "qty": 1
   },
   {
@@ -1090,7 +1090,7 @@
    "rep": 175,
    "skill": 115,
    "prof": "가죽세공",
-   "zone": "Stranglethorn Vale",
+   "zone": "가시덤불 골짜기",
    "qty": 1
   },
   {
@@ -1102,7 +1102,7 @@
    "rep": 175,
    "skill": 115,
    "prof": "가죽세공",
-   "zone": "Hillsbrad Foothills",
+   "zone": "힐스브래드 구릉지",
    "qty": 1
   },
   {
@@ -1114,7 +1114,7 @@
    "rep": 175,
    "skill": 125,
    "prof": "가죽세공",
-   "zone": "Thousand Needles",
+   "zone": "천개의 바늘",
    "qty": 1
   },
   {
@@ -1126,7 +1126,7 @@
    "rep": 225,
    "skill": 125,
    "prof": "가죽세공",
-   "zone": "Desolace",
+   "zone": "황야의 땅",
    "qty": 1
   },
   {
@@ -1138,7 +1138,7 @@
    "rep": 175,
    "skill": 125,
    "prof": "가죽세공",
-   "zone": "Alterac Mountains",
+   "zone": "알터랙 산맥",
    "qty": 1
   },
   {
@@ -1150,7 +1150,7 @@
    "rep": 175,
    "skill": 145,
    "prof": "가죽세공",
-   "zone": "Stonetalon Mountains",
+   "zone": "돌발톱 산맥",
    "qty": 1
   },
   {
@@ -1162,7 +1162,7 @@
    "rep": 225,
    "skill": 175,
    "prof": "가죽세공",
-   "zone": "Badlands",
+   "zone": "척박한 땅",
    "qty": 1
   },
   {
@@ -1174,7 +1174,7 @@
    "rep": 225,
    "skill": 175,
    "prof": "가죽세공",
-   "zone": "Riverglades",
+   "zone": "강어귀",
    "qty": 1
   },
   {
@@ -1186,7 +1186,7 @@
    "rep": 225,
    "skill": 180,
    "prof": "가죽세공",
-   "zone": "Dustwallow Marsh",
+   "zone": "먼지진흙 습지대",
    "qty": 1
   },
   {
@@ -1198,7 +1198,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "가죽세공",
-   "zone": "Searing Gorge",
+   "zone": "이글거리는 협곡",
    "qty": 1
   },
   {
@@ -1210,7 +1210,7 @@
    "rep": 225,
    "skill": 190,
    "prof": "가죽세공",
-   "zone": "Tanaris",
+   "zone": "타나리스",
    "qty": 1
   },
   {
@@ -1222,7 +1222,7 @@
    "rep": 225,
    "skill": 195,
    "prof": "가죽세공",
-   "zone": "Swamp of Sorrows",
+   "zone": "슬픔의 늪",
    "qty": 1
   },
   {
@@ -1234,7 +1234,7 @@
    "rep": 225,
    "skill": 195,
    "prof": "가죽세공",
-   "zone": "Feralas",
+   "zone": "페랄라스",
    "qty": 1
   },
   {
@@ -1246,7 +1246,7 @@
    "rep": 225,
    "skill": 200,
    "prof": "가죽세공",
-   "zone": "Felwood",
+   "zone": "악령의 숲",
    "qty": 1
   },
   {
@@ -1258,7 +1258,7 @@
    "rep": 225,
    "skill": 205,
    "prof": "가죽세공",
-   "zone": "the Hinterlands",
+   "zone": "동부 내륙지",
    "qty": 1
   },
   {
@@ -1282,7 +1282,7 @@
    "rep": 225,
    "skill": 220,
    "prof": "가죽세공",
-   "zone": "Un'Goro Crater",
+   "zone": "운고로 분화구",
    "qty": 1
   },
   {
@@ -1294,7 +1294,7 @@
    "rep": 300,
    "skill": 240,
    "prof": "가죽세공",
-   "zone": "Eastern Plaguelands",
+   "zone": "동부 역병지대",
    "qty": 1
   },
   {
@@ -1306,7 +1306,7 @@
    "rep": 300,
    "skill": 250,
    "prof": "가죽세공",
-   "zone": "Winterspring",
+   "zone": "여명의 설원",
    "qty": 1
   },
   {
@@ -1318,7 +1318,7 @@
    "rep": 300,
    "skill": 250,
    "prof": "가죽세공",
-   "zone": "Western Plaguelands",
+   "zone": "서부 역병지대",
    "qty": 1
   },
   {
@@ -1342,7 +1342,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "가죽세공",
-   "zone": "Winterspring",
+   "zone": "여명의 설원",
    "qty": 1
   },
   {
@@ -1354,7 +1354,7 @@
    "rep": 300,
    "skill": 265,
    "prof": "가죽세공",
-   "zone": "Deadwind Pass",
+   "zone": "저주받은 길",
    "qty": 1
   },
   {
@@ -1390,7 +1390,7 @@
    "rep": 175,
    "skill": 70,
    "prof": "재봉술",
-   "zone": "Stranglethorn Vale",
+   "zone": "가시덤불 골짜기",
    "qty": 1
   },
   {
@@ -1402,7 +1402,7 @@
    "rep": 175,
    "skill": 75,
    "prof": "재봉술",
-   "zone": "Arathi Highlands",
+   "zone": "아라시 고원",
    "qty": 1
   },
   {
@@ -1414,7 +1414,7 @@
    "rep": 175,
    "skill": 75,
    "prof": "재봉술",
-   "zone": "Stonetalon Mountains",
+   "zone": "돌발톱 산맥",
    "qty": 1
   },
   {
@@ -1426,7 +1426,7 @@
    "rep": 175,
    "skill": 90,
    "prof": "재봉술",
-   "zone": "Thousand Needles",
+   "zone": "천개의 바늘",
    "qty": 1
   },
   {
@@ -1438,7 +1438,7 @@
    "rep": 175,
    "skill": 100,
    "prof": "재봉술",
-   "zone": "Alterac Mountains",
+   "zone": "알터랙 산맥",
    "qty": 1
   },
   {
@@ -1450,7 +1450,7 @@
    "rep": 175,
    "skill": 115,
    "prof": "재봉술",
-   "zone": "Wetlands",
+   "zone": "습지대",
    "qty": 1
   },
   {
@@ -1462,7 +1462,7 @@
    "rep": 175,
    "skill": 130,
    "prof": "재봉술",
-   "zone": "Ashenvale",
+   "zone": "잿빛 골짜기",
    "qty": 1
   },
   {
@@ -1474,7 +1474,7 @@
    "rep": 175,
    "skill": 130,
    "prof": "재봉술",
-   "zone": "Alterac Mountains",
+   "zone": "알터랙 산맥",
    "qty": 1
   },
   {
@@ -1486,7 +1486,7 @@
    "rep": 300,
    "skill": 140,
    "prof": "재봉술",
-   "zone": "Deadwind Pass",
+   "zone": "저주받은 길",
    "qty": 1
   },
   {
@@ -1498,7 +1498,7 @@
    "rep": 175,
    "skill": 145,
    "prof": "재봉술",
-   "zone": "Duskwood",
+   "zone": "그늘숲",
    "qty": 1
   },
   {
@@ -1510,7 +1510,7 @@
    "rep": 225,
    "skill": 160,
    "prof": "재봉술",
-   "zone": "Un'Goro Crater",
+   "zone": "운고로 분화구",
    "qty": 1
   },
   {
@@ -1534,7 +1534,7 @@
    "rep": 225,
    "skill": 170,
    "prof": "재봉술",
-   "zone": "Dustwallow Marsh",
+   "zone": "먼지진흙 습지대",
    "qty": 1
   },
   {
@@ -1546,7 +1546,7 @@
    "rep": 225,
    "skill": 180,
    "prof": "재봉술",
-   "zone": "Searing Gorge",
+   "zone": "이글거리는 협곡",
    "qty": 1
   },
   {
@@ -1558,7 +1558,7 @@
    "rep": 225,
    "skill": 180,
    "prof": "재봉술",
-   "zone": "Tanaris",
+   "zone": "타나리스",
    "qty": 1
   },
   {
@@ -1570,7 +1570,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "재봉술",
-   "zone": "Riverglades",
+   "zone": "강어귀",
    "qty": 1
   },
   {
@@ -1582,7 +1582,7 @@
    "rep": 225,
    "skill": 185,
    "prof": "재봉술",
-   "zone": "Swamp of Sorrows",
+   "zone": "슬픔의 늪",
    "qty": 1
   },
   {
@@ -1594,7 +1594,7 @@
    "rep": 225,
    "skill": 190,
    "prof": "재봉술",
-   "zone": "Felwood",
+   "zone": "악령의 숲",
    "qty": 1
   },
   {
@@ -1606,7 +1606,7 @@
    "rep": 225,
    "skill": 195,
    "prof": "재봉술",
-   "zone": "Felwood",
+   "zone": "악령의 숲",
    "qty": 1
   },
   {
@@ -1618,7 +1618,7 @@
    "rep": 300,
    "skill": 200,
    "prof": "재봉술",
-   "zone": "Silithus",
+   "zone": "실리더스",
    "qty": 1
   },
   {
@@ -1630,7 +1630,7 @@
    "rep": 225,
    "skill": 205,
    "prof": "재봉술",
-   "zone": "the Hinterlands",
+   "zone": "동부 내륙지",
    "qty": 1
   },
   {
@@ -1642,7 +1642,7 @@
    "rep": 225,
    "skill": 205,
    "prof": "재봉술",
-   "zone": "Badlands",
+   "zone": "척박한 땅",
    "qty": 1
   },
   {
@@ -1654,7 +1654,7 @@
    "rep": 225,
    "skill": 205,
    "prof": "재봉술",
-   "zone": "Desolace",
+   "zone": "황야의 땅",
    "qty": 1
   },
   {
@@ -1666,7 +1666,7 @@
    "rep": 300,
    "skill": 215,
    "prof": "재봉술",
-   "zone": "Blasted Lands",
+   "zone": "저주받은 땅",
    "qty": 1
   },
   {
@@ -1678,7 +1678,7 @@
    "rep": 300,
    "skill": 215,
    "prof": "재봉술",
-   "zone": "Winterspring",
+   "zone": "여명의 설원",
    "qty": 1
   },
   {
@@ -1714,7 +1714,7 @@
    "rep": 300,
    "skill": 235,
    "prof": "재봉술",
-   "zone": "Burning Steppes",
+   "zone": "불타는 평원",
    "qty": 1
   },
   {
@@ -1726,7 +1726,7 @@
    "rep": 300,
    "skill": 240,
    "prof": "재봉술",
-   "zone": "Eastern Plaguelands",
+   "zone": "동부 역병지대",
    "qty": 1
   },
   {
@@ -1738,7 +1738,7 @@
    "rep": 300,
    "skill": 260,
    "prof": "재봉술",
-   "zone": "Azshara",
+   "zone": "아즈샤라",
    "qty": 1
   },
   {
@@ -1762,7 +1762,7 @@
    "rep": 175,
    "skill": null,
    "prof": "기타",
-   "zone": "Alterac Mountains",
+   "zone": "알터랙 산맥",
    "qty": 1
   },
   {
@@ -1774,7 +1774,7 @@
    "rep": 225,
    "skill": null,
    "prof": "기타",
-   "zone": "Tanaris",
+   "zone": "타나리스",
    "qty": 1
   },
   {
@@ -1786,7 +1786,7 @@
    "rep": 175,
    "skill": null,
    "prof": "기타",
-   "zone": "Alterac Mountains",
+   "zone": "알터랙 산맥",
    "qty": 1
   },
   {
@@ -1798,7 +1798,7 @@
    "rep": 300,
    "skill": null,
    "prof": "기타",
-   "zone": "Azshara",
+   "zone": "아즈샤라",
    "qty": 1
   }
  ]
