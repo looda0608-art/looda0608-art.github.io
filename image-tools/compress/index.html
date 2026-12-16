@@ -130,8 +130,27 @@
     </div>
   </section>
 
+  <!-- AdSense 슬롯 예약(상단) — 승인 후 hidden만 지우고 <ins class="adsbygoogle"> 삽입. 높이·여백은 style.css의 .ad-slot -->
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
   <section class="card" aria-labelledby="t-h">
     <h2 id="t-h" class="sr-only" data-i18n="tool-h">이미지 압축</h2>
+
+    <div class="steps3" role="list" aria-label="사용 순서">
+      <span class="s3" role="listitem"><b aria-hidden="true">1</b><span data-i18n="s3-1">파일 선택</span><span class="s3-tag" data-i18n="s3-zero">🔒 서버 전송 0건</span></span>
+      <span class="s3-arrow" aria-hidden="true">→</span>
+      <span class="s3" role="listitem"><b aria-hidden="true">2</b><span data-i18n="s3-2">목표 용량·형식 지정</span></span>
+      <span class="s3-arrow" aria-hidden="true">→</span>
+      <span class="s3" role="listitem"><b aria-hidden="true">3</b><span data-i18n="s3-3">압축 후 바로 내려받기</span></span>
+    </div>
+    <style>
+    .steps3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px;font-size:12.3px;color:var(--muted);line-height:1.4}
+    .steps3 .s3{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+    .steps3 .s3 b{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--brand);color:#fff;font-size:10.5px;font-weight:700;flex:0 0 auto}
+    .steps3 .s3-tag{font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:1px 7px;white-space:nowrap}
+    .steps3 .s3-arrow{opacity:.45}
+    @media (max-width:560px){.steps3{gap:5px 6px;font-size:11.8px}.steps3 .s3{padding:4px 9px}.steps3 .s3-arrow{display:none}}
+    </style>
 
     <div id="dropWrap">
       <label class="drop" id="drop" for="file">
@@ -203,6 +222,9 @@
     <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
   </section>
 
+  <!-- AdSense 슬롯 예약(결과 하단) — 압축·ZIP 버튼과 26px 이상 띄움 -->
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
   <section class="nsb" aria-labelledby="nsbTitle">
     <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle" data-i18n="nsb-title">이 결과 다음에 확인할 도구</h2></div>
     <div class="nsb-grid">
@@ -243,7 +265,87 @@
     <div class="grid grid-3">
       <div class="card"><h3 data-i18n="how1-h">이분 탐색</h3><p class="small muted" data-i18n="how1-p">화질 0.95에서 시작해 품질 구간을 절반씩 좁혀, 목표 용량을 넘지 않는 가장 높은 화질을 8~9번의 시도로 찾습니다.</p></div>
       <div class="card"><h3 data-i18n="how2-h">해상도 조절</h3><p class="small muted" data-i18n="how2-p">가장 낮은 화질로도 목표를 못 맞추면 해상도를 단계적으로 줄입니다. 이때도 원본 비율은 그대로 유지됩니다.</p></div>
-      <div class="card"><h3 data-i18n="how3-h">결과 검증</h3><p class="small muted" data-i18n="how3-p">저장 전에 실제 인코딩 결과의 바이트 수를 다시 확인해, 목표를 넘는 파일은 내보내지 않습니다.</p></div>
+      <div class="card"><h3 data-i18n="how3-h">결과 검증</h3><p class="small muted" data-i18n="how3-p">저장 전에 실제 인코딩 결과의 바이트 수를 다시 확인해, 목표를 넘지 않는 결과를 고릅니다. 해상도를 10%까지 줄여도 넘는 경우에는, 그 결과와 실제 용량을 숨기지 않고 그대로 보여 줍니다.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fit-h">
+    <h2 id="fit-h" data-i18n="fit-h">어디에 올리느냐로 목표가 달라집니다</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="fit1-h">채용·관공서 제출</h3>
+        <p class="small muted" data-i18n="fit1-p">이력서·증명사진·서류 첨부는 100~500KB를 넘기지 말라고 정해 두는 곳이 많습니다. JPG가 가장 안전하고, 긴 변을 1000px 아래로 내리면 인쇄나 확대 화면에서 흐려지므로 500KB 안에서는 해상도를 지키는 편이 좋습니다. 정확한 기준은 언제나 접수처 안내가 우선입니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="fit2-h">커뮤니티·블로그·중고거래</h3>
+        <p class="small muted" data-i18n="fit2-p">화면으로만 보는 사진은 300KB~1MB면 충분합니다. 같은 용량이면 WebP가 JPG보다 픽셀을 더 남기지만, 상대 프로그램이 WebP를 열지 못할 수 있으니 중고거래·카페처럼 상대를 모를 때는 JPG로 올리세요.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="fit3-h">상품컷·상세페이지</h3>
+        <p class="small muted" data-i18n="fit3-p">긴 변 1000~1200px, 1MB 안팎이 로딩 속도와 화질의 균형점입니다. 배경을 지운 상품컷을 JPG로 저장하면 투명한 자리가 흰색으로 채워지니, 투명이 필요하면 WebP나 PNG를 고르세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="lab-h">
+    <h2 id="lab-h" data-i18n="lab-h">같은 사진, 목표만 바꾸면 — 실측값</h2>
+    <p class="small muted" data-i18n="lab-p">4032×3024 JPEG 한 장(1.49MB)을 JPG 모드로 돌린 결과입니다. 브라우저에서 이 도구로 직접 측정한 값(2026-12-17)이며, 사진에 디테일이 많을수록 같은 목표에서 해상도가 더 줄어듭니다.</p>
+    <div class="card" style="margin-top:14px">
+      <table>
+        <caption class="sr-only" data-i18n="lab-cap">목표 용량별 실측 결과</caption>
+        <thead><tr><th data-i18n="lab-th1">목표</th><th data-i18n="lab-th2">결과 파일</th><th data-i18n="lab-th3">해상도</th><th class="num" data-i18n="lab-th4">화질</th></tr></thead>
+        <tbody>
+          <tr><td>2MB</td><td data-i18n="lab-v-keep">1.49MB · 원본 유지</td><td>4032×3024</td><td class="num">—</td></tr>
+          <tr><td>1MB</td><td>998KB</td><td>4032×3024</td><td class="num">45%</td></tr>
+          <tr><td>500KB</td><td>499KB</td><td>1609×1207</td><td class="num">82%</td></tr>
+          <tr><td>300KB</td><td>298KB</td><td>1117×838</td><td class="num">82%</td></tr>
+          <tr><td>100KB</td><td>99KB</td><td>597×448</td><td class="num">82%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="small muted" style="margin-top:12px">
+      <li data-i18n="lab-n1">목표가 1MB처럼 여유 있으면 해상도를 그대로 두고 화질만 낮춥니다. 확대하면 차이가 보이지만 화면에 맞춰 보면 구분하기 어렵습니다.</li>
+      <li data-i18n="lab-n2">500KB부터는 화질을 82% 근처에 고정하고 해상도를 깎습니다. 100KB에서는 597×448까지 내려가니, 목표가 작을수록 원본 해상도를 포기하게 됩니다.</li>
+      <li data-i18n="lab-n3">이미 목표보다 작은 파일은 다시 저장하지 않고 원본을 그대로 돌려줍니다. 101KB 상품컷에 500KB를 걸어도 결과는 원본 그대로이고, 다시 인코딩하지 않으니 화질 손실도 없습니다.</li>
+      <li data-i18n="lab-n4">측정에는 이 페이지의 기본 설정을 그대로 썼습니다. 화질 0.95에서 시작해 8번 이분 탐색하고, 그래도 넘으면 해상도를 9번 더 좁힙니다.</li>
+    </ul>
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="fmt-h">같은 300KB, 형식만 바꾸면</h3>
+      <table style="margin-top:8px">
+        <thead><tr><th data-i18n="fmt-th1">형식</th><th data-i18n="fmt-th2">결과 파일</th><th data-i18n="fmt-th3">해상도</th><th class="num" data-i18n="fmt-th4">화질</th></tr></thead>
+        <tbody>
+          <tr><td>JPG</td><td>298KB</td><td>1117×838</td><td class="num">82%</td></tr>
+          <tr><td>WebP</td><td>298KB</td><td>1200×900</td><td class="num">82%</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:10px" data-i18n="fmt-p">같은 용량에서 WebP가 긴 변 기준 약 7% 더 많은 픽셀을 남겼습니다. 받는 곳이 WebP를 받아 준다면 WebP가, 어디서든 열려야 한다면 JPG가 낫습니다. PNG는 품질을 낮추는 대신 해상도로만 목표를 맞추므로 사진에는 불리합니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="chg-h">
+    <h2 id="chg-h" data-i18n="chg-h">압축하면 줄어드는 것과 그대로인 것</h2>
+    <div class="card">
+      <ul class="small muted">
+        <li data-i18n="chg1">화질과 해상도는 위 표처럼 목표에 따라 갈립니다. 결과 카드에 실제 용량·해상도·화질이 그대로 찍히니, 내려받기 전에 숫자로 확인할 수 있습니다.</li>
+        <li data-i18n="chg2">촬영 정보(EXIF)와 GPS 좌표는 다시 인코딩한 파일에서 사라집니다. 캔버스에 새로 그려 저장하기 때문입니다. 다만 ‘원본 유지’로 끝난 파일에는 그대로 남으므로, 위치 정보를 지워야 한다면 EXIF 삭제 도구로 한 번 더 처리하세요.</li>
+        <li data-i18n="chg3">투명 배경은 JPG로 저장할 때 흰색으로 채워집니다. 투명이 필요하면 WebP나 PNG를 고르세요.</li>
+        <li data-i18n="chg4">색은 브라우저가 읽은 색으로 다시 칠해지므로, 인쇄용 CMYK 프로파일처럼 브라우저가 다루지 않는 색 공간은 유지되지 않습니다.</li>
+        <li data-i18n-html="chg5">파일명은 <code>원본이름-결과용량KB.jpg</code> 형태로 저장되고(예: <code>photo-287KB.jpg</code>), 여러 장은 <code>looda-compressed-3files.zip</code> 하나로 묶입니다. ZIP은 압축 없이 담기만 하므로 ZIP이 더 작아지지는 않습니다.</li>
+        <li data-i18n="chg6">원본 파일은 읽기만 하고 바꾸지 않습니다. 내려받는 파일은 새로 만든 사본입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="lim-h">
+    <h2 id="lim-h" data-i18n="lim-h">목표를 못 맞출 때 · 미리 알아 둘 점</h2>
+    <div class="card">
+      <ul class="small muted">
+        <li data-i18n="lim1">PNG에는 품질 조절이 없어 아주 작은 목표는 넘길 수 있습니다. 위 사진을 100KB PNG로 돌리면 403×302, 337KB가 나왔습니다. 사진이라면 JPG나 WebP로 바꾸는 쪽이 확실합니다.</li>
+        <li data-i18n="lim2">해상도는 원본의 10%까지만 줄입니다. 4032px 사진이면 403px이 한계라, 그 크기로도 담을 수 없는 목표는 달성되지 않습니다.</li>
+        <li data-i18n="lim3">이미 압축한 파일을 다시 넣으면 손실이 한 번 더 겹칩니다. 더 줄여야 한다면 원본에서 목표만 바꿔 다시 돌리세요.</li>
+        <li data-i18n="lim4">휴대폰에서 수십 장을 한 번에 넣으면 메모리를 많이 씁니다. 10~20장씩 나눠 처리하는 편이 안전합니다.</li>
+        <li data-i18n="lim5">접수처가 요구하는 용량·해상도·형식은 기관마다 다릅니다. 제출 전에 안내문을 한 번 더 확인하세요.</li>
+      </ul>
     </div>
   </section>
 
@@ -392,6 +494,39 @@ window.PAGE_I18N = {
     "lede": "제출처가 정한 용량을 넘지 않으면서 가장 깨끗한 결과를 찾습니다. 화질을 0.05씩 낮춰 가며 수십 번 저장하지 않아도 되고, 여러 장을 한 번에 ZIP으로 받을 수 있습니다.",
     "chip1": "목표 용량 프리셋 6종", "chip2": "JPG · WebP · PNG", "chip3": "일괄 ZIP", "chip4": "업로드 없음",
     "tool-h": "이미지 압축",
+    "s3-1": "파일 선택", "s3-zero": "🔒 서버 전송 0건", "s3-2": "목표 용량·형식 지정", "s3-3": "압축 후 바로 내려받기",
+    "fit-h": "어디에 올리느냐로 목표가 달라집니다",
+    "fit1-h": "채용·관공서 제출",
+    "fit1-p": "이력서·증명사진·서류 첨부는 100~500KB를 넘기지 말라고 정해 두는 곳이 많습니다. JPG가 가장 안전하고, 긴 변을 1000px 아래로 내리면 인쇄나 확대 화면에서 흐려지므로 500KB 안에서는 해상도를 지키는 편이 좋습니다. 정확한 기준은 언제나 접수처 안내가 우선입니다.",
+    "fit2-h": "커뮤니티·블로그·중고거래",
+    "fit2-p": "화면으로만 보는 사진은 300KB~1MB면 충분합니다. 같은 용량이면 WebP가 JPG보다 픽셀을 더 남기지만, 상대 프로그램이 WebP를 열지 못할 수 있으니 중고거래·카페처럼 상대를 모를 때는 JPG로 올리세요.",
+    "fit3-h": "상품컷·상세페이지",
+    "fit3-p": "긴 변 1000~1200px, 1MB 안팎이 로딩 속도와 화질의 균형점입니다. 배경을 지운 상품컷을 JPG로 저장하면 투명한 자리가 흰색으로 채워지니, 투명이 필요하면 WebP나 PNG를 고르세요.",
+    "lab-h": "같은 사진, 목표만 바꾸면 — 실측값",
+    "lab-p": "4032×3024 JPEG 한 장(1.49MB)을 JPG 모드로 돌린 결과입니다. 브라우저에서 이 도구로 직접 측정한 값(2026-12-17)이며, 사진에 디테일이 많을수록 같은 목표에서 해상도가 더 줄어듭니다.",
+    "lab-cap": "목표 용량별 실측 결과",
+    "lab-th1": "목표", "lab-th2": "결과 파일", "lab-th3": "해상도", "lab-th4": "화질",
+    "lab-v-keep": "1.49MB · 원본 유지",
+    "lab-n1": "목표가 1MB처럼 여유 있으면 해상도를 그대로 두고 화질만 낮춥니다. 확대하면 차이가 보이지만 화면에 맞춰 보면 구분하기 어렵습니다.",
+    "lab-n2": "500KB부터는 화질을 82% 근처에 고정하고 해상도를 깎습니다. 100KB에서는 597×448까지 내려가니, 목표가 작을수록 원본 해상도를 포기하게 됩니다.",
+    "lab-n3": "이미 목표보다 작은 파일은 다시 저장하지 않고 원본을 그대로 돌려줍니다. 101KB 상품컷에 500KB를 걸어도 결과는 원본 그대로이고, 다시 인코딩하지 않으니 화질 손실도 없습니다.",
+    "lab-n4": "측정에는 이 페이지의 기본 설정을 그대로 썼습니다. 화질 0.95에서 시작해 8번 이분 탐색하고, 그래도 넘으면 해상도를 9번 더 좁힙니다.",
+    "fmt-h": "같은 300KB, 형식만 바꾸면",
+    "fmt-th1": "형식", "fmt-th2": "결과 파일", "fmt-th3": "해상도", "fmt-th4": "화질",
+    "fmt-p": "같은 용량에서 WebP가 긴 변 기준 약 7% 더 많은 픽셀을 남겼습니다. 받는 곳이 WebP를 받아 준다면 WebP가, 어디서든 열려야 한다면 JPG가 낫습니다. PNG는 품질을 낮추는 대신 해상도로만 목표를 맞추므로 사진에는 불리합니다.",
+    "chg-h": "압축하면 줄어드는 것과 그대로인 것",
+    "chg1": "화질과 해상도는 위 표처럼 목표에 따라 갈립니다. 결과 카드에 실제 용량·해상도·화질이 그대로 찍히니, 내려받기 전에 숫자로 확인할 수 있습니다.",
+    "chg2": "촬영 정보(EXIF)와 GPS 좌표는 다시 인코딩한 파일에서 사라집니다. 캔버스에 새로 그려 저장하기 때문입니다. 다만 ‘원본 유지’로 끝난 파일에는 그대로 남으므로, 위치 정보를 지워야 한다면 EXIF 삭제 도구로 한 번 더 처리하세요.",
+    "chg3": "투명 배경은 JPG로 저장할 때 흰색으로 채워집니다. 투명이 필요하면 WebP나 PNG를 고르세요.",
+    "chg4": "색은 브라우저가 읽은 색으로 다시 칠해지므로, 인쇄용 CMYK 프로파일처럼 브라우저가 다루지 않는 색 공간은 유지되지 않습니다.",
+    "chg5": "파일명은 <code>원본이름-결과용량KB.jpg</code> 형태로 저장되고(예: <code>photo-287KB.jpg</code>), 여러 장은 <code>looda-compressed-3files.zip</code> 하나로 묶입니다. ZIP은 압축 없이 담기만 하므로 ZIP이 더 작아지지는 않습니다.",
+    "chg6": "원본 파일은 읽기만 하고 바꾸지 않습니다. 내려받는 파일은 새로 만든 사본입니다.",
+    "lim-h": "목표를 못 맞출 때 · 미리 알아 둘 점",
+    "lim1": "PNG에는 품질 조절이 없어 아주 작은 목표는 넘길 수 있습니다. 위 사진을 100KB PNG로 돌리면 403×302, 337KB가 나왔습니다. 사진이라면 JPG나 WebP로 바꾸는 쪽이 확실합니다.",
+    "lim2": "해상도는 원본의 10%까지만 줄입니다. 4032px 사진이면 403px이 한계라, 그 크기로도 담을 수 없는 목표는 달성되지 않습니다.",
+    "lim3": "이미 압축한 파일을 다시 넣으면 손실이 한 번 더 겹칩니다. 더 줄여야 한다면 원본에서 목표만 바꿔 다시 돌리세요.",
+    "lim4": "휴대폰에서 수십 장을 한 번에 넣으면 메모리를 많이 씁니다. 10~20장씩 나눠 처리하는 편이 안전합니다.",
+    "lim5": "접수처가 요구하는 용량·해상도·형식은 기관마다 다릅니다. 제출 전에 안내문을 한 번 더 확인하세요.",
     "drop-t": "사진을 끌어다 놓거나 눌러서 고르기 (여러 장 가능)",
     "drop-s": "JPG · PNG · WebP · 장당 25MB 이하 · 파일은 이 탭 밖으로 나가지 않습니다",
     "drop-b": "사진 고르기",
@@ -403,7 +538,7 @@ window.PAGE_I18N = {
     "how-h": "어떻게 목표에 맞추나요",
     "how1-h": "이분 탐색", "how1-p": "화질 0.95에서 시작해 품질 구간을 절반씩 좁혀, 목표 용량을 넘지 않는 가장 높은 화질을 8~9번의 시도로 찾습니다.",
     "how2-h": "해상도 조절", "how2-p": "가장 낮은 화질로도 목표를 못 맞추면 해상도를 단계적으로 줄입니다. 이때도 원본 비율은 그대로 유지됩니다.",
-    "how3-h": "결과 검증", "how3-p": "저장 전에 실제 인코딩 결과의 바이트 수를 다시 확인해, 목표를 넘는 파일은 내보내지 않습니다.",
+    "how3-h": "결과 검증", "how3-p": "저장 전에 실제 인코딩 결과의 바이트 수를 다시 확인해, 목표를 넘지 않는 결과를 고릅니다. 해상도를 10%까지 줄여도 넘는 경우에는, 그 결과와 실제 용량을 숨기지 않고 그대로 보여 줍니다.",
     "faq-h": "자주 묻는 질문",
     "q1": "화질은 얼마나 떨어지나요?", "a1": "목표 용량이 원본보다 넉넉하면 원본을 그대로 둡니다. 줄여야 할 때는 목표 이하에서 가장 높은 화질을 자동으로 고르고, 결과 카드에 실제 화질(%)과 해상도를 표시합니다. 눈에 띄는 차이는 대개 300KB 이하로 줄일 때 생깁니다.",
     "q2": "PNG도 목표 용량에 맞출 수 있나요?", "a2": "PNG는 무손실이라 화질을 낮추는 대신 해상도를 줄여 목표 용량에 맞춥니다. 사진이라면 JPG나 WebP가 같은 용량에서 훨씬 깨끗합니다.",
@@ -440,6 +575,39 @@ window.PAGE_I18N = {
     "lede": "Find the cleanest result that still fits the limit. No more saving at 0.05 quality steps by hand, and you can batch a whole folder into one ZIP.",
     "chip1": "6 size presets", "chip2": "JPG · WebP · PNG", "chip3": "Batch ZIP", "chip4": "No upload",
     "tool-h": "Compress images",
+    "s3-1": "Choose files", "s3-zero": "🔒 Nothing uploaded", "s3-2": "Set target and format", "s3-3": "Compress and download",
+    "fit-h": "The target depends on where the file is going",
+    "fit1-h": "Job sites and government forms",
+    "fit1-p": "Résumés, ID photos and document attachments are often capped at 100–500 KB. JPG is the safest choice, and dropping the long side below 1000 px makes prints and zoomed previews look soft, so keep the resolution while you have 500 KB to spend. The receiving office's notice always beats any general rule.",
+    "fit2-h": "Communities, blogs, second-hand listings",
+    "fit2-p": "For photos that are only viewed on screen, 300 KB–1 MB is plenty. At the same size WebP keeps more pixels than JPG, but older viewers may not open it — use JPG for marketplaces and forums where you do not know what the other side runs.",
+    "fit3-h": "Product shots and detail pages",
+    "fit3-p": "A long side of 1000–1200 px and about 1 MB balances load time and sharpness. A cut-out product shot saved as JPG gets its transparent area filled with white, so choose WebP or PNG when transparency has to survive.",
+    "lab-h": "One photo, five targets — measured results",
+    "lab-p": "A single 4032×3024 JPEG (1.49 MB) run through this page in JPG mode, measured in the browser on 2026-12-17. The more detail a photo has, the more resolution the same target will cost.",
+    "lab-cap": "Measured results by target size",
+    "lab-th1": "Target", "lab-th2": "Result", "lab-th3": "Pixels", "lab-th4": "Quality",
+    "lab-v-keep": "1.49 MB · original kept",
+    "lab-n1": "With room to spare the tool keeps every pixel and lowers quality only: at 1 MB the full 4032×3024 frame came back at 45% quality. Zoom in and the difference shows; fit to screen and it is hard to tell.",
+    "lab-n2": "From 500 KB down it holds quality near 82% and takes resolution instead. At 100 KB the image is 597×448, so a small target always costs original resolution.",
+    "lab-n3": "A file already under the target is handed back untouched. A 101 KB product shot asked for 500 KB comes back as the original, and because nothing is re-encoded there is no quality loss at all.",
+    "lab-n4": "These are this page's own settings: eight binary-search steps from quality 0.95, then nine more on resolution if the file is still over.",
+    "fmt-h": "Same 300 KB, different format",
+    "fmt-th1": "Format", "fmt-th2": "Result", "fmt-th3": "Pixels", "fmt-th4": "Quality",
+    "fmt-p": "On the same 300 KB WebP held about 7% more pixels along the long edge. Use WebP where it is accepted, and JPG where the file has to open anywhere. PNG cannot lower quality, so it meets a target by cutting resolution and is the wrong tool for photos.",
+    "chg-h": "What compression changes and what it leaves alone",
+    "chg1": "Quality and pixels split as the table above shows. Each result card prints the real size, pixel dimensions and quality, so you can check the numbers before downloading.",
+    "chg2": "Camera metadata (EXIF) and GPS coordinates are gone from any re-encoded file, because the image is redrawn on a canvas. A file returned as ‘original kept’ still carries them, so run the EXIF stripper as well if location data must not leave your device.",
+    "chg3": "Transparency is filled with white when you save as JPG. Pick WebP or PNG to keep the cut-out.",
+    "chg4": "Colours are repainted in the colour space the browser reads, so a print CMYK profile does not survive.",
+    "chg5": "Files are saved as <code>name-287KB.jpg</code>, and a batch arrives as one <code>looda-compressed-3files.zip</code>. The ZIP only stores the images without further compression, so it does not shrink them a second time.",
+    "chg6": "Your original file is only read, never changed. The download is a newly made copy.",
+    "lim-h": "When the target is out of reach",
+    "lim1": "PNG has no quality dial, so a very small target can be missed: the photo above produced 337 KB at 403×302 when asked for 100 KB PNG. Switch to JPG or WebP for photos.",
+    "lim2": "Resolution stops at 10% of the original — 403 px for a 4032 px photo — so a target smaller than that can hold is simply not reachable.",
+    "lim3": "Running an already compressed file through again stacks a second loss. Change the target and start again from the original.",
+    "lim4": "Tens of files at once use a lot of phone memory; on mobile, 10–20 at a time is safer.",
+    "lim5": "Size, pixel and format rules differ by receiving office. Check their notice once more before you submit.",
     "drop-t": "Drop photos here, or click to choose (multiple files allowed)",
     "drop-s": "JPG · PNG · WebP · up to 25 MB each · files never leave this tab",
     "drop-b": "Choose photos",
@@ -451,7 +619,7 @@ window.PAGE_I18N = {
     "how-h": "How the target is met",
     "how1-h": "Binary search", "how1-p": "Starting at quality 0.95 it halves the quality range each step, finding the highest quality that still fits in 8–9 encodes.",
     "how2-h": "Resolution fallback", "how2-p": "If even the lowest quality is too big, it steps the resolution down while keeping the aspect ratio.",
-    "how3-h": "Verified output", "how3-p": "The encoded byte count is checked again before download, so a file over the limit is never exported.",
+    "how3-h": "Verified output", "how3-p": "The encoded byte count is checked again before download and a result that fits is kept. If even the 10% resolution floor cannot reach the target, the file is still shown with its real size instead of being hidden.",
     "faq-h": "Questions",
     "q1": "How much quality is lost?", "a1": "If the target is larger than the original, the original is kept as is. Otherwise the highest quality under the target is chosen, and each result shows its actual quality (%) and resolution. Visible loss usually appears below 300 KB.",
     "q2": "Can PNG hit a target size?", "a2": "PNG is lossless, so it reaches the target by reducing resolution rather than quality. For photos, JPG or WebP look far better at the same size.",
