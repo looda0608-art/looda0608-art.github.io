@@ -204,6 +204,23 @@
       <span data-i18n="hero-c3">주민등록번호 · 사업자번호 · 계좌</span>
       <span data-i18n="hero-c4">Flattened — text removed</span>
     </div>
+    <!-- steps3:start -->
+    <div class="s3x" role="group" aria-label="How it works in 3 steps">
+      <span class="s3x-i" data-i18n="s3-1">① Choose a PDF (0 bytes uploaded)</span>
+      <span class="s3x-a" aria-hidden="true">→</span>
+      <span class="s3x-i" data-i18n="s3-2">② Pick options</span>
+      <span class="s3x-a" aria-hidden="true">→</span>
+      <span class="s3x-i" data-i18n="s3-3">③ Download instantly</span>
+      <span class="s3x-b" data-i18n="s3-badge">🔒 No upload · runs in your browser</span>
+    </div>
+    <style>
+    .s3x{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 2px}
+    .s3x-i{font-size:12.8px;font-weight:700;color:var(--t,#e8eef8);background:var(--card,#0e1728);border:1px solid var(--bd,#1e2c45);border-radius:999px;padding:6px 12px;line-height:1.35}
+    .s3x-a{color:var(--muted,#8593ab);font-weight:800}
+    .s3x-b{font-size:12.2px;font-weight:700;color:var(--accent,#4fd1c5);background:rgba(79,209,197,.12);border:1px solid rgba(79,209,197,.3);border-radius:999px;padding:6px 12px;line-height:1.35}
+    @media (max-width:560px){.s3x{gap:6px}.s3x-i,.s3x-b{font-size:12px;padding:5px 10px}}
+    </style>
+    <!-- steps3:end -->
   </section>
 
   <section id="tool" class="tool" aria-labelledby="toolTitle">
@@ -533,6 +550,13 @@
 })();
 </script>
 <!-- ideabox:end -->
+<!-- eat:start -->
+<aside class="eat">
+  <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 PDF 표준</span></span></p>
+  <p class="eat-note" data-i18n="eat-note">PDF는 브라우저 탭 안에서만 읽고 다시 써서 저장하며 서버로 전송되지 않습니다. 법률 자문이 아니므로 제출 전 결과를 미리보기로 확인하세요.</p>
+</aside>
+<style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
+<!-- eat:end -->
 
 
 </footer>

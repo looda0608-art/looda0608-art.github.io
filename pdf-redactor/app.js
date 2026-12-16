@@ -14,6 +14,17 @@
   // ------------------------------------------------------------------ i18n
   var I18N = {
     en: {
+      "s3-1": "① Choose a PDF (0 bytes uploaded)",
+      "s3-2": "② Pick options",
+      "s3-3": "③ Download instantly",
+      "s3-badge": "🔒 No upload · runs in your browser",
+      "eat-tag": "About this tool",
+      "eat-k-op": "Operated by",
+      "eat-v-op": "생활자동화노트",
+      "eat-k-date": "Last reviewed",
+      "eat-k-src": "Sources",
+      "eat-v-src": "Processed locally in your browser (0 bytes uploaded) · public PDF standards",
+      "eat-note": "Your PDF is read and rebuilt only inside this browser tab and is never uploaded. This is not legal advice — preview the flattened result before sharing it.",
       'nav-tool': 'Redact', 'nav-how': 'How it works', 'nav-why': 'Why flatten', 'nav-faq': 'FAQ', 'nav-all': 'All tools',
       'hero-chip': '100% in your browser · No upload · No sign-up',
       'hero-h1': 'Black out personal data in PDFs — <em>for real.</em>',
@@ -86,6 +97,17 @@
       'statusCleared': 'All boxes removed.'
     },
     ko: {
+      "s3-1": "① PDF 파일 선택(서버 전송 0건)",
+      "s3-2": "② 옵션 지정",
+      "s3-3": "③ 즉시 다운로드",
+      "s3-badge": "🔒 서버 업로드 0건 · 브라우저에서만 처리",
+      "eat-tag": "운영 정보",
+      "eat-k-op": "운영",
+      "eat-v-op": "생활자동화노트",
+      "eat-k-date": "최종 검토일",
+      "eat-k-src": "참고 출처",
+      "eat-v-src": "로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 PDF 표준",
+      "eat-note": "PDF는 브라우저 탭 안에서만 읽고 다시 써서 저장하며 서버로 전송되지 않습니다. 법률 자문이 아니므로 제출 전 결과를 미리보기로 확인하세요.",
       'nav-tool': '마스킹', 'nav-how': '사용법', 'nav-why': '평탄화란', 'nav-faq': '자주 묻는 질문', 'nav-all': '전체 도구',
       'hero-chip': '100% 브라우저에서 처리 · 업로드 없음 · 가입 없음',
       'hero-h1': 'PDF의 개인정보를 <em>진짜로</em> 지우세요.',

@@ -189,6 +189,23 @@
       <span class="chip" data-i18n="chip3">한국어 / English</span>
       <span class="chip" data-i18n="chip4">모바일 지원</span>
     </div>
+    <!-- steps3:start -->
+    <div class="s3x" role="group" aria-label="3단계 사용법" data-i18n-aria="s3-aria">
+      <span class="s3x-i" data-i18n="s3-1">① 파일 선택(서버 전송 0건)</span>
+      <span class="s3x-a" aria-hidden="true">→</span>
+      <span class="s3x-i" data-i18n="s3-2">② 옵션 지정</span>
+      <span class="s3x-a" aria-hidden="true">→</span>
+      <span class="s3x-i" data-i18n="s3-3">③ 즉시 다운로드</span>
+      <span class="s3x-b" data-i18n="s3-badge">🔒 서버 업로드 0건 · 브라우저에서만 처리</span>
+    </div>
+    <style>
+    .s3x{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 2px}
+    .s3x-i{font-size:12.8px;font-weight:700;color:var(--ink,#0f172a);background:var(--surface,#fff);border:1px solid var(--line,#dbe3ec);border-radius:999px;padding:6px 12px;line-height:1.35}
+    .s3x-a{color:var(--muted,#5f7183);font-weight:800}
+    .s3x-b{font-size:12.2px;font-weight:700;color:var(--ok,#047857);background:var(--ok-soft,#e4f7ef);border-radius:999px;padding:6px 12px;line-height:1.35}
+    @media (max-width:560px){.s3x{gap:6px}.s3x-i,.s3x-b{font-size:12px;padding:5px 10px}}
+    </style>
+    <!-- steps3:end -->
   </section>
 
   <section aria-labelledby="tools-h">
@@ -428,6 +445,13 @@
 })();
 </script>
 <!-- ideabox:end -->
+<!-- eat:start -->
+<aside class="eat">
+  <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 표준·기관 규격</span></span></p>
+  <p class="eat-note" data-i18n="eat-note">파일은 브라우저 안에서만 읽고 처리하며 서버로 전송되지 않습니다. 규격 프리셋은 관계 기관이 공개한 기준을 옮긴 것이므로, 제출 전 접수처 안내를 다시 확인하세요.</p>
+</aside>
+<style>.eat{max-width:1120px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
+<!-- eat:end -->
 
   <footer class="foot">
     <div class="links">
@@ -448,6 +472,18 @@
 <script>
 window.PAGE_I18N = {
   ko: {
+    "s3-aria": "3단계 사용법",
+    "s3-1": "① 파일 선택(서버 전송 0건)",
+    "s3-2": "② 옵션 지정",
+    "s3-3": "③ 즉시 다운로드",
+    "s3-badge": "🔒 서버 업로드 0건 · 브라우저에서만 처리",
+    "eat-tag": "운영 정보",
+    "eat-k-op": "운영",
+    "eat-v-op": "생활자동화노트",
+    "eat-k-date": "최종 검토일",
+    "eat-k-src": "참고 출처",
+    "eat-v-src": "로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 표준·기관 규격",
+    "eat-note": "파일은 브라우저 안에서만 읽고 처리하며 서버로 전송되지 않습니다. 규격 프리셋은 관계 기관이 공개한 기준을 옮긴 것이므로, 제출 전 접수처 안내를 다시 확인하세요.",
     "meta-title": "이미지 유틸 6종 — 배경 제거·증명사진·용량 압축·HEIC 변환·포맷 변환·EXIF 삭제 (브라우저에서만 처리) | LoodaTools",
     "brand": "이미지 유틸",
     "nav-home": "허브", "nav-bg": "배경 제거", "nav-id": "증명사진", "nav-compress": "용량 압축",
@@ -496,6 +532,18 @@ window.PAGE_I18N = {
     "f-line": "LoodaTools 이미지 유틸 · 무료 · 사진은 브라우저 밖으로 나가지 않습니다"
   },
   en: {
+    "s3-aria": "How it works in 3 steps",
+    "s3-1": "① Choose a file (0 bytes uploaded)",
+    "s3-2": "② Pick options",
+    "s3-3": "③ Download instantly",
+    "s3-badge": "🔒 Nothing uploaded · runs in your browser",
+    "eat-tag": "About this tool",
+    "eat-k-op": "Operated by",
+    "eat-v-op": "생활자동화노트",
+    "eat-k-date": "Last reviewed",
+    "eat-k-src": "Sources",
+    "eat-v-src": "Processed locally in your browser (0 bytes uploaded) · public and agency-published specifications",
+    "eat-note": "Files are read and processed only inside your browser and are never uploaded. Format presets copy publicly published agency standards — check the receiving office's instructions before submitting.",
     "meta-title": "Free Image Tools — Background Remover, ID Photo, Compressor, HEIC, Format, EXIF (Runs in Your Browser) | LoodaTools",
     "brand": "Image tools",
     "nav-home": "Hub", "nav-bg": "Background remover", "nav-id": "ID photo", "nav-compress": "Compress",
