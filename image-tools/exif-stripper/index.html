@@ -140,6 +140,9 @@
     </div>
   </section>
 
+  <!-- AdSense 슬롯 예약(상단) — 승인 후 hidden만 지우고 <ins class="adsbygoogle"> 삽입 -->
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
   <section class="card" aria-labelledby="t-h">
     <h2 id="t-h" class="sr-only" data-i18n="tool-h">EXIF 삭제기</h2>
 
@@ -195,6 +198,9 @@
     <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
   </section>
 
+  <!-- AdSense 슬롯 예약(결과 하단) — 삭제·ZIP 버튼과 26px 이상 띄움 -->
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
   <section aria-labelledby="why-h">
     <h2 id="why-h" data-i18n="why-h">사진 한 장에 들어 있는 것</h2>
     <div class="grid grid-3">
@@ -210,6 +216,39 @@
         <h3 data-i18n="why3-h">지운 뒤 다시 읽어 확인</h3>
         <p class="small muted" data-i18n="why3-p">삭제는 캔버스에 새로 그려 저장하는 방식이라 EXIF를 넣을 자리 자체가 없습니다. 그래도 믿기 어려우니, 결과 파일을 다시 뜯어 EXIF 세그먼트와 태그 수를 세어 0건인지 화면에 표시합니다.</p>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h" data-i18n="ex-h">실전 예시 — 어떤 사진을 언제 지우나</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="ex1-h">중고거래 사진</h3>
+        <p class="small muted" data-i18n="ex1-p">집 안에서 찍은 물건 사진에는 촬영 좌표가 함께 들어 있습니다. 거래 앱이 올릴 때 메타데이터를 지우는 경우도 있지만, 원본 파일을 채팅이나 메일로 그대로 보내면 좌표가 상대에게 전달됩니다. 올리기 전에 이 도구로 한 번 지우면 그 걱정이 사라집니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex2-h">블로그·SNS 업로드용</h3>
+        <p class="small muted" data-i18n="ex2-p">여행 사진의 촬영 일시와 기종은 글의 맥락을 드러내기도 하지만, 집을 비운 기간을 그대로 알려 주기도 합니다. 파일을 직접 올리는 블로그·카페라면 원본 메타데이터가 그대로 보입니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex3-h">업무·현장 사진 공유</h3>
+        <p class="small muted" data-i18n="ex3-p">견적·시공 사진을 거래처에 보낼 때 기기 시리얼과 촬영 시각이 함께 가는 것을 원하지 않는다면 미리 지우세요. 여러 장은 한 번에 넣고 ZIP으로 묶어 받을 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="left-h">지운 뒤에도 남는 것</h3>
+      <ul class="small muted">
+        <li data-i18n="left1">파일 이름(IMG_2043, KakaoTalk_… 같은 이름)과 생성·수정 날짜는 운영체제가 관리하는 정보라 이 도구가 바꾸지 않습니다.</li>
+        <li data-i18n="left2">iCloud·구글 포토처럼 이미 클라우드에 올린 원본에는 촬영 정보가 그대로 남아 있습니다. 지운 파일은 새로 저장한 사본입니다.</li>
+        <li data-i18n="left3">이미 메신저·메일로 보낸 사본은 되돌릴 수 없습니다. 지우기는 보내기 전에 하세요.</li>
+        <li data-i18n="left4">같은 장소에서 찍은 다른 사진에 좌표가 남아 있으면 그 사진으로 위치를 알 수 있습니다. 함께 정리하는 편이 안전합니다.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="q-h">화질을 지키려면</h3>
+      <p class="small muted" data-i18n="q-p">JPG는 품질 92로 한 번 다시 저장되므로 눈으로는 차이를 찾기 어렵지만 원본 바이트와 같지는 않습니다. 더 높은 품질을 원하면 슬라이더를 100에 가깝게 올리고, 재압축 자체를 원하지 않으면 PNG를 고르세요. PNG는 무손실이지만 사진에서는 용량이 몇 배로 커집니다.</p>
     </div>
   </section>
 
@@ -370,6 +409,20 @@ window.PAGE_I18N = {
     "why2-h": "기종·시리얼·촬영 패턴", "why2-p": "카메라 기종, 렌즈, 소프트웨어 버전, 때로는 기기 시리얼과 소유자 이름까지 남습니다. 여러 글의 촬영일시를 모으면 같은 사람의 활동 시간대를 추정할 수도 있습니다.",
     "why3-h": "지운 뒤 다시 읽어 확인", "why3-p": "삭제는 캔버스에 새로 그려 저장하는 방식이라 EXIF를 넣을 자리 자체가 없습니다. 그래도 믿기 어려우니, 결과 파일을 다시 뜯어 EXIF 세그먼트와 태그 수를 세어 0건인지 화면에 표시합니다.",
     "faq-h": "자주 묻는 질문",
+    "ex-h": "실전 예시 — 어떤 사진을 언제 지우나",
+    "ex1-h": "중고거래 사진",
+    "ex1-p": "집 안에서 찍은 물건 사진에는 촬영 좌표가 함께 들어 있습니다. 거래 앱이 올릴 때 메타데이터를 지우는 경우도 있지만, 원본 파일을 채팅이나 메일로 그대로 보내면 좌표가 상대에게 전달됩니다. 올리기 전에 이 도구로 한 번 지우면 그 걱정이 사라집니다.",
+    "ex2-h": "블로그·SNS 업로드용",
+    "ex2-p": "여행 사진의 촬영 일시와 기종은 글의 맥락을 드러내기도 하지만, 집을 비운 기간을 그대로 알려 주기도 합니다. 파일을 직접 올리는 블로그·카페라면 원본 메타데이터가 그대로 보입니다.",
+    "ex3-h": "업무·현장 사진 공유",
+    "ex3-p": "견적·시공 사진을 거래처에 보낼 때 기기 시리얼과 촬영 시각이 함께 가는 것을 원하지 않는다면 미리 지우세요. 여러 장은 한 번에 넣고 ZIP으로 묶어 받을 수 있습니다.",
+    "left-h": "지운 뒤에도 남는 것",
+    "left1": "파일 이름(IMG_2043, KakaoTalk_… 같은 이름)과 생성·수정 날짜는 운영체제가 관리하는 정보라 이 도구가 바꾸지 않습니다.",
+    "left2": "iCloud·구글 포토처럼 이미 클라우드에 올린 원본에는 촬영 정보가 그대로 남아 있습니다. 지운 파일은 새로 저장한 사본입니다.",
+    "left3": "이미 메신저·메일로 보낸 사본은 되돌릴 수 없습니다. 지우기는 보내기 전에 하세요.",
+    "left4": "같은 장소에서 찍은 다른 사진에 좌표가 남아 있으면 그 사진으로 위치를 알 수 있습니다. 함께 정리하는 편이 안전합니다.",
+    "q-h": "화질을 지키려면",
+    "q-p": "JPG는 품질 92로 한 번 다시 저장되므로 눈으로는 차이를 찾기 어렵지만 원본 바이트와 같지는 않습니다. 더 높은 품질을 원하면 슬라이더를 100에 가깝게 올리고, 재압축 자체를 원하지 않으면 PNG를 고르세요. PNG는 무손실이지만 사진에서는 용량이 몇 배로 커집니다.",
     "q1": "사진에서 어떤 정보가 지워지나요?",
     "a1": "GPS 위도·경도·고도, 카메라 제조사와 기종, 렌즈, 촬영일시, 소프트웨어, 시리얼·소유자 이름, MakerNote, XMP, IPTC, 주석까지 전부 지워집니다. 해상도와 색 정보만 남습니다.",
     "q2": "정말 지워졌는지 어떻게 확인할 수 있나요?",
@@ -425,6 +478,20 @@ window.PAGE_I18N = {
     "why2-h": "Device, serial, shooting pattern", "why2-p": "Camera make and model, lens, software version, sometimes body serial and owner name. Capture times across posts can even reveal when someone is usually active.",
     "why3-h": "Read back after removal", "why3-p": "Stripping means drawing the photo again on a canvas, so there is no place for EXIF to survive. Still, the tool re-reads the output and counts EXIF segments and tags, showing zero when it is zero.",
     "faq-h": "Questions",
+    "ex-h": "Worked examples — which photo to clean, and when",
+    "ex1-h": "Second-hand sale photos",
+    "ex1-p": "A photo of an item taken inside your home carries the coordinates of your home. Marketplace apps sometimes strip metadata on upload, but sending the original file through chat or email passes the location on. Clean the photo first and that worry is gone.",
+    "ex2-h": "Blog and social uploads",
+    "ex2-p": "The capture time and camera model of a travel photo can add context to a post — and can also tell the world which weeks the house was empty. On a blog or forum where you upload the file yourself, the original metadata travels with it.",
+    "ex3-h": "Work and site photos",
+    "ex3-p": "If a quote or site photo should not carry your phone's serial number and capture time to a client, clean it first. Add several files at once and download them as one ZIP.",
+    "left-h": "What stays even after removal",
+    "left1": "The file name (IMG_2043, KakaoTalk_… and so on) and the created or modified date are managed by the operating system, not by this tool.",
+    "left2": "Any original already uploaded to iCloud or Google Photos still holds the shooting data. The cleaned file is a new copy.",
+    "left3": "A copy already sent by messenger or email cannot be recalled. Clean the photos before you send them.",
+    "left4": "If other photos from the same place still carry coordinates, those photos can give the location away. Clean the whole set.",
+    "q-h": "Keeping the image quality",
+    "q-p": "JPG is re-saved once at quality 92 — hard to spot by eye, but not byte-for-byte the original. Raise the slider towards 100 for a lighter touch, or choose PNG when you do not want a second round of lossy compression; PNG is lossless but several times larger for photos.",
     "q1": "What exactly gets removed?",
     "a1": "GPS latitude, longitude and altitude, camera make and model, lens, capture time, software, serial and owner name, MakerNote, XMP, IPTC and comments. Only resolution and colour information remain.",
     "q2": "How do I know it really worked?",

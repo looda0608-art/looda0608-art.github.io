@@ -282,3 +282,12 @@ input[type=color]{width:38px;height:34px;padding:2px;border:1px solid var(--line
 .nsb-body span{font-size:11.8px;color:var(--muted);line-height:1.45}
 .nsb-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--brand);white-space:nowrap}
 @media(max-width:560px){.nsb{padding:14px}.nsb-go{display:none}}
+
+/* ---------- AdSense 광고 슬롯 예약 (2026-12-17) ----------
+   승인 후 각 .ad-slot의 hidden 속성만 지우고 <ins class="adsbygoogle"> 를 넣으면 됩니다.
+   광고 높이를 미리 잡아 두어 광고가 늦게 로드돼도 레이아웃이 밀리지 않고(CLS),
+   계산·저장 버튼과 26px 이상 떨어져 오클릭 위험이 없습니다. */
+.ad-slot{display:block;margin:26px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}

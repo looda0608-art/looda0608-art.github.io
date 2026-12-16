@@ -147,6 +147,9 @@
     </div>
   </section>
 
+  <!-- AdSense 슬롯 예약(상단) — 승인 후 hidden만 지우고 <ins class="adsbygoogle"> 삽입 -->
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
   <section class="card" id="tool" aria-labelledby="t-h">
     <h2 id="t-h" class="sr-only" data-i18n="tool-h">사진 배경 지우기</h2>
 
@@ -228,12 +231,58 @@
     <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
   </section>
 
+  <!-- AdSense 슬롯 예약(결과 하단) — 배경 제거·저장 버튼과 26px 이상 띄움 -->
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
   <section aria-labelledby="how-h">
     <h2 id="how-h" data-i18n="how-h">어떻게 지우나요</h2>
     <div class="grid grid-3">
       <div class="card"><h3 data-i18n="how1-h">AI 분할 모델</h3><p class="small muted" data-i18n="how1-p">ISNet 기반 분할 모델을 WebAssembly로 실행해, 사진에서 주제(subject)와 배경을 픽셀 단위로 구분합니다. 단순 색상 제거가 아니라 형태를 인식합니다.</p></div>
       <div class="card"><h3 data-i18n="how2-h">가장자리 처리</h3><p class="small muted" data-i18n="how2-p">경계 픽셀은 반투명 알파로 남겨 머리카락·연기처럼 부드러운 부분이 뭉개지지 않게 합니다.</p></div>
       <div class="card"><h3 data-i18n="how3-h">배경 다시 채우기</h3><p class="small muted" data-i18n="how3-p">지운 자리에 투명을 유지하거나, 증명사진용 흰색·연파랑·회색 등 원하는 색을 채워 JPG로 저장할 수 있습니다.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h" data-i18n="ex-h">실전 예시 — 세 장의 사진, 세 가지 저장법</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="ex1-h">쇼핑몰 상품컷</h3>
+        <p class="small muted" data-i18n="ex1-p">1200×1200 상품 사진을 넣고 ‘배경 제거’를 누르면 결과가 나옵니다. 배경을 흰색으로 채우고 JPG로 저장하면 쇼핑몰이 흔히 요구하는 흰 배경 상품컷이 됩니다. 투명 PNG가 필요하면 배경을 ‘투명’으로 두고 PNG로 저장하세요.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex2-h">프로필 사진</h3>
+        <p class="small muted" data-i18n="ex2-p">머리카락처럼 가는 경계는 일부 남거나 뭉개질 수 있습니다. 밝은 단색 벽 앞에서 찍은 사진이 가장 잘 나오고, 어두운 배경에 어두운 머리라면 경계가 흓려집니다. 저장 전에 비교 슬라이더로 원본과 겹쳐 보세요.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex3-h">상세페이지 누끼 요소</h3>
+        <p class="small muted" data-i18n="ex3-p">투명 PNG를 그대로 쓰면 페이지 배경색을 바꿔도 어색하지 않습니다. 결과는 원본 해상도 그대로이므로, 큰 사진을 넣으면 큰 파일이 나옵니다. 웹에 올릴 때는 ‘용량 압축’이나 ‘포맷 변환’으로 한 번 더 줄이면 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="fix-h">결과가 어색할 때 고치는 순서</h3>
+      <ol class="small muted">
+        <li data-i18n="fix1">비교 슬라이더를 끝까지 밀어 보며 주제의 일부(손·귀·그림자)가 같이 지워졌는지 확인합니다.</li>
+        <li data-i18n="fix2">배경을 흰색·연회색으로 채워 봅니다. 투명 상태에서는 경계의 흰 테두리가 눈에 덜 띄지만, 흰 배경에서 도드라지는 경우가 있습니다.</li>
+        <li data-i18n="fix3">‘지운 배경 비율’ 통계가 너무 낮게 나오면 배경을 충분히 찾지 못한 것입니다. 주제가 화면의 절반 안팎을 차지하도록 자른 뒤 다시 넣어 보세요.</li>
+        <li data-i18n="fix4">그래도 경계가 거칠면 다른 사진이 빠릅니다. 단색 벽 앞, 그림자 없는 조명이 결과 차이를 가장 크게 만듭니다.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="no-h">이 도구가 맞지 않는 사진</h3>
+      <ul class="small muted">
+        <li data-i18n="no1">반투명 유리잔·연기처럼 투명도가 섞인 피사체 — 지울 배경과 남길 부분을 픽셀 단위로 가르기 어렵습니다.</li>
+        <li data-i18n="no2">배경과 같은 색의 옷이나 소품 — 날개가 사라지듯 주제 일부가 함께 지워집니다.</li>
+        <li data-i18n="no3">초점이 완전히 나간 사진 — 흐린 경계는 모델도 구분하지 못합니다.</li>
+        <li data-i18n="no4">스캔본·스크린숏처럼 배경이 이미지 전체와 같은 단색인 경우 — 누끼 대신 자르기나 배경색 채우기로 충분합니다.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="save-h">PNG와 JPG 중 무엇으로 저장하나</h3>
+      <p class="small muted" data-i18n="save-p">배경을 지운 자리를 비워 둘 거라면 PNG입니다. JPG에는 투명이 없어서, ‘투명’을 고른 채 JPG로 저장하면 빈 자리가 흰색으로 채워집니다. 흰색·연파랑처럼 색을 채울 거라면 JPG가 용량이 작고 어디서나 열립니다. 파일 이름에는 가로×세로 픽셀이 함께 붙으니, 여러 장을 처리해도 결과를 구분할 수 있습니다.</p>
     </div>
   </section>
 
@@ -386,6 +435,25 @@ window.PAGE_I18N = {
     "how2-h": "가장자리 처리", "how2-p": "경계 픽셀은 반투명 알파로 남겨 머리카락·연기처럼 부드러운 부분이 뭉개지지 않게 합니다.",
     "how3-h": "배경 다시 채우기", "how3-p": "지운 자리에 투명을 유지하거나, 증명사진용 흰색·연파랑·회색 등 원하는 색을 채워 JPG로 저장할 수 있습니다.",
     "faq-h": "자주 묻는 질문",
+    "ex-h": "실전 예시 — 세 장의 사진, 세 가지 저장법",
+    "ex1-h": "쇼핑몰 상품컷",
+    "ex1-p": "1200×1200 상품 사진을 넣고 ‘배경 제거’를 누르면 결과가 나옵니다. 배경을 흰색으로 채우고 JPG로 저장하면 쇼핑몰이 흔히 요구하는 흰 배경 상품컷이 됩니다. 투명 PNG가 필요하면 배경을 ‘투명’으로 두고 PNG로 저장하세요.",
+    "ex2-h": "프로필 사진",
+    "ex2-p": "머리카락처럼 가는 경계는 일부 남거나 뭉개질 수 있습니다. 밝은 단색 벽 앞에서 찍은 사진이 가장 잘 나오고, 어두운 배경에 어두운 머리라면 경계가 흓려집니다. 저장 전에 비교 슬라이더로 원본과 겹쳐 보세요.",
+    "ex3-h": "상세페이지 누끼 요소",
+    "ex3-p": "투명 PNG를 그대로 쓰면 페이지 배경색을 바꿔도 어색하지 않습니다. 결과는 원본 해상도 그대로이므로, 큰 사진을 넣으면 큰 파일이 나옵니다. 웹에 올릴 때는 ‘용량 압축’이나 ‘포맷 변환’으로 한 번 더 줄이면 됩니다.",
+    "fix-h": "결과가 어색할 때 고치는 순서",
+    "fix1": "비교 슬라이더를 끝까지 밀어 보며 주제의 일부(손·귀·그림자)가 같이 지워졌는지 확인합니다.",
+    "fix2": "배경을 흰색·연회색으로 채워 봅니다. 투명 상태에서는 경계의 흰 테두리가 눈에 덜 띄지만, 흰 배경에서 도드라지는 경우가 있습니다.",
+    "fix3": "‘지운 배경 비율’ 통계가 너무 낮게 나오면 배경을 충분히 찾지 못한 것입니다. 주제가 화면의 절반 안팎을 차지하도록 자른 뒤 다시 넣어 보세요.",
+    "fix4": "그래도 경계가 거칠면 다른 사진이 빠릅니다. 단색 벽 앞, 그림자 없는 조명이 결과 차이를 가장 크게 만듭니다.",
+    "no-h": "이 도구가 맞지 않는 사진",
+    "no1": "반투명 유리잔·연기처럼 투명도가 섮인 피사체 — 지울 배경과 남길 부분을 픽셀 단위로 가르기 어렵습니다.",
+    "no2": "배경과 같은 색의 옷이나 소품 — 주제 일부가 함께 지워집니다.",
+    "no3": "초점이 완전히 나간 사진 — 흐린 경계는 모델도 구분하지 못합니다.",
+    "no4": "스캔본·스크린숏처럼 배경이 이미지 전체와 같은 단색인 경우 — 누끼 대신 자르기나 배경색 채우기로 충분합니다.",
+    "save-h": "PNG와 JPG 중 무엇으로 저장하나",
+    "save-p": "배경을 지운 자리를 비워 둘 거라면 PNG입니다. JPG에는 투명이 없어서, ‘투명’을 고른 채 JPG로 저장하면 빈 자리가 흰색으로 채워집니다. 흰색·연파랑처럼 색을 채울 거라면 JPG가 용량이 작고 어디서나 열립니다. 파일 이름에는 가로×세로 픽셀이 함께 붙으니, 여러 장을 처리해도 결과를 구분할 수 있습니다.",
     "q1": "사진이 어디로 전송되나요?", "a1": "어디로도 전송되지 않습니다. 이미지 디코딩과 모델 추론이 모두 이 탭 안에서 이뤄지고, 네트워크로 나가는 것은 모델·라이브러리 파일 요청뿐입니다.",
     "q2": "결과 가장자리가 거칠게 나옵니다.", "a2": "배경과 주제의 색이 비슷하거나 초점이 흐린 사진은 경계가 거칠 수 있습니다. 같은 사진을 밝은 단색 배경으로 다시 찍거나, 배경을 흰색으로 채워 저장하면 결과가 더 자연스럽습니다.",
     "q3": "상업적으로 써도 되나요?", "a3": "도구는 무료로 제공되며 결과물 사용에 제한을 두지 않습니다. 다만 원본 사진의 초상권·저작권은 사용자가 확인해야 합니다.",
@@ -425,6 +493,25 @@ window.PAGE_I18N = {
     "how2-h": "Soft edges", "how2-p": "Boundary pixels keep partial alpha, so hair and smoke do not get chopped off.",
     "how3-h": "Refill the background", "how3-p": "Keep it transparent, or fill it with white, light blue or grey for ID photos and export as JPG.",
     "faq-h": "Questions",
+    "ex-h": "Worked examples — three photos, three ways to save",
+    "ex1-h": "A shop product shot",
+    "ex1-p": "Drop in a 1200×1200 product photo, press “Remove background”, and fill the background with white before saving as JPG — that is the white-background shot most shops ask for. If you need a transparent PNG instead, keep the background on “Transparent” and save as PNG.",
+    "ex2-h": "A profile photo",
+    "ex2-p": "Very fine edges such as loose hair may stay partly visible or look smudged. A shot taken against a plain bright wall works best; dark hair against a dark background loses the edge. Slide the comparison control across the original before you save.",
+    "ex3-h": "Cut-out elements for a product page",
+    "ex3-p": "A transparent PNG sits on any page colour without a fringe. The result keeps the original resolution, so a large photo gives a large file — run it through the compressor or format converter before uploading.",
+    "fix-h": "When the result looks wrong, fix it in this order",
+    "fix1": "Drag the comparison slider all the way and check that no part of the subject (hands, ears, a shadow) went with the background.",
+    "fix2": "Try filling the background with white or light grey. A pale fringe is easy to miss against transparency but shows up on white.",
+    "fix3": "If the “background removed” figure is very low, the model never found the background. Crop so the subject fills roughly half the frame and run it again.",
+    "fix4": "If the edge is still rough, a different photo is faster than more tuning. A plain wall and even, shadow-free light make the largest difference.",
+    "no-h": "Photos this tool is not right for",
+    "no1": "Subjects with partial transparency — a glass, smoke, a veil — where the background to remove and the subject to keep cannot be split pixel by pixel.",
+    "no2": "Clothing or props the same colour as the background — that part of the subject disappears with it.",
+    "no3": "Photos that are badly out of focus — a blurred edge gives the model nothing to follow.",
+    "no4": "Scans and screenshots whose background is already one flat colour — cropping or filling the colour does the job.",
+    "save-h": "PNG or JPG?",
+    "save-p": "If you want the cut-out empty, save PNG. JPG has no transparency, so saving as JPG while the background is set to “Transparent” fills the empty area with white. If you are filling a colour such as white or light blue, JPG is smaller and opens anywhere. The file name carries the pixel size, so batches stay easy to tell apart.",
     "q1": "Where does my photo go?", "a1": "Nowhere. Decoding and inference happen in this tab; the only network requests are for the model and library files.",
     "q2": "The edges look rough.", "a2": "Photos with a subject that matches the background colour, or with soft focus, produce rougher edges. Shooting against a plain bright wall, or saving with a white fill, usually looks better.",
     "q3": "Can I use the result commercially?", "a3": "The tool is free and puts no restriction on the output. Portrait rights and copyright of the original photo remain your responsibility.",

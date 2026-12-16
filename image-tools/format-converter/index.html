@@ -113,6 +113,9 @@
     </div>
   </section>
 
+  <!-- AdSense 슬롯 예약(상단) — 승인 후 hidden만 지우고 <ins class="adsbygoogle"> 삽입 -->
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
   <section class="card" aria-labelledby="t-h">
     <h2 id="t-h" class="sr-only" data-i18n="tool-h">포맷 변환기</h2>
 
@@ -190,6 +193,9 @@
     <div class="note small" id="avifNote" style="margin-top:12px" data-i18n="avif-note">이 브라우저는 AVIF 인코딩을 지원하지 않아 출력은 JPG·PNG·WebP입니다. AVIF 파일은 그대로 읽어 변환할 수 있습니다.</div>
   </section>
 
+  <!-- AdSense 슬롯 예약(결과 하단) — 변환·ZIP 버튼과 26px 이상 띄움 -->
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
   <section aria-labelledby="how-h">
     <h2 id="how-h" data-i18n="how-h">형식 선택이 어려울 때</h2>
     <div class="grid grid-3">
@@ -205,6 +211,39 @@
         <h3 data-i18n="how3-h">PNG — 무손실</h3>
         <p class="small muted" data-i18n="how3-p">화면 캡처·로고·글자가 많은 이미지에 맞습니다. 사진에는 용량이 너무 커지니 JPG나 WebP를 쓰세요.</p>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h" data-i18n="ex-h">실전 예시 — 어디에 올리느냐로 형식이 갈립니다</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="ex1-h">쇼핑몰 상세페이지</h3>
+        <p class="small muted" data-i18n="ex1-p">2000px PNG 상품컷을 긴 변 1200px·WebP 품질 85로 바꾸면 배경 투명도는 그대로 두고 용량만 줄어듭니다. 상세페이지는 이미지가 늦게 뜨면 이탈이 바로 늘어나므로, 긴 변 1000~1200px이면 충분합니다. 다만 일부 쇼핑몰·카페는 WebP 업로드를 막아 두므로 거절당하면 JPG로 다시 저장하세요.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex2-h">블로그·웹 글</h3>
+        <p class="small muted" data-i18n="ex2-p">휴대폰 원본 사진은 장당 3~8MB라 그대로 올리면 로딩이 느려집니다. 긴 변 1600px·WebP 품질 80 정도면 화면에서 원본과 구분하기 어렵고, 같은 화질의 JPG보다 25~35% 작습니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex3-h">화면 캡처·로고</h3>
+        <p class="small muted" data-i18n="ex3-p">글자가 많은 캡처와 로고는 JPG로 바꾸면 글자 주변에 얼룩이 생깁니다. PNG 그대로 두고 크기만 줄이는 쪽이 깔끔합니다. PNG는 품질 슬라이더의 영향을 받지 않습니다(무손실).</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="after-h">변환하면 함께 바뀌는 것</h3>
+      <ul class="small muted">
+        <li data-i18n="after1">촬영 정보(EXIF)와 GPS 좌표는 사라집니다. 캔버스에 다시 그려 저장하는 방식이라 원본 메타데이터가 남을 자리가 없습니다. 원본 정보를 남겨야 한다면 변환 전에 따로 보관하세요.</li>
+        <li data-i18n="after2">색은 브라우저가 읽은 그대로 다시 칠해집니다. 인쇄용 CMYK 프로파일처럼 브라우저가 다루지 않는 색 공간은 유지되지 않습니다.</li>
+        <li data-i18n="after3">움직이는 GIF·애니메이션 WebP는 첫 장면만 남고 움직임은 사라집니다.</li>
+        <li data-i18n="after4">파일 이름은 그대로 두고 확장자만 바뀝니다. 원본과 섞이지 않게 저장 폴더를 나누는 편이 안전합니다.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="small-h">용량이 기대만큼 안 줄 때</h3>
+      <p class="small muted" data-i18n="small-p">먼저 긴 변을 줄였는지 확인하세요. 4000px 사진은 품질을 80으로 낮춰도 1MB를 넘기 쉽습니다. 긴 변 1920px·품질 80에서 시작해 화면으로 확인하고, 더 줄여야 하면 품질을 70까지 내리세요. 품질 60 아래에서는 하늘처럼 부드러운 부분에 계단이 보입니다. 목표 용량이 정해져 있다면 ‘용량 압축’ 도구가 목표 KB에 맞춰 품질과 해상도를 직접 찾아 줍니다.</p>
     </div>
   </section>
 
@@ -367,6 +406,20 @@ window.PAGE_I18N = {
     "how2-h": "WebP — 가장 작게", "how2-p": "같은 화질에서 JPG보다 25~35% 작습니다. 웹·블로그 업로드용으로 좋고, 투명 배경도 유지됩니다.",
     "how3-h": "PNG — 무손실", "how3-p": "화면 캡처·로고·글자가 많은 이미지에 맞습니다. 사진에는 용량이 너무 커지니 JPG나 WebP를 쓰세요.",
     "faq-h": "자주 묻는 질문",
+    "ex-h": "실전 예시 — 어디에 올리느냐로 형식이 갈립니다",
+    "ex1-h": "쇼핑몰 상세페이지",
+    "ex1-p": "2000px PNG 상품컷을 긴 변 1200px·WebP 품질 85로 바꾸면 배경 투명도는 그대로 두고 용량만 줄어듭니다. 상세페이지는 이미지가 늦게 뜨면 이탈이 바로 늘어나므로, 긴 변 1000~1200px이면 충분합니다. 다만 일부 쇼핑몰·카페는 WebP 업로드를 막아 두므로 거절당하면 JPG로 다시 저장하세요.",
+    "ex2-h": "블로그·웹 글",
+    "ex2-p": "휴대폰 원본 사진은 장당 3~8MB라 그대로 올리면 로딩이 느려집니다. 긴 변 1600px·WebP 품질 80 정도면 화면에서 원본과 구분하기 어렵고, 같은 화질의 JPG보다 25~35% 작습니다.",
+    "ex3-h": "화면 캡처·로고",
+    "ex3-p": "글자가 많은 캡처와 로고는 JPG로 바꾸면 글자 주변에 얼룩이 생깁니다. PNG 그대로 두고 크기만 줄이는 쪽이 깔끔합니다. PNG는 품질 슬라이더의 영향을 받지 않습니다(무손실).",
+    "after-h": "변환하면 함께 바뀌는 것",
+    "after1": "촬영 정보(EXIF)와 GPS 좌표는 사라집니다. 캔버스에 다시 그려 저장하는 방식이라 원본 메타데이터가 남을 자리가 없습니다. 원본 정보를 남겨야 한다면 변환 전에 따로 보관하세요.",
+    "after2": "색은 브라우저가 읽은 그대로 다시 칠해집니다. 인쇄용 CMYK 프로파일처럼 브라우저가 다루지 않는 색 공간은 유지되지 않습니다.",
+    "after3": "움직이는 GIF·애니메이션 WebP는 첫 장면만 남고 움직임은 사라집니다.",
+    "after4": "파일 이름은 그대로 두고 확장자만 바뀝니다. 원본과 섞이지 않게 저장 폴더를 나누는 편이 안전합니다.",
+    "small-h": "용량이 기대만큼 안 줄 때",
+    "small-p": "먼저 긴 변을 줄였는지 확인하세요. 4000px 사진은 품질을 80으로 낮춰도 1MB를 넘기 쉽습니다. 긴 변 1920px·품질 80에서 시작해 화면으로 확인하고, 더 줄여야 하면 품질을 70까지 내리세요. 품질 60 아래에서는 하늘처럼 부드러운 부분에 계단이 보입니다. 목표 용량이 정해져 있다면 ‘용량 압축’ 도구가 목표 KB에 맞춰 품질과 해상도를 직접 찾아 줍니다.",
     "q1": "WebP와 JPG 중 무엇을 골라야 하나요?",
     "a1": "같은 화질이면 WebP가 JPG보다 25~35% 작습니다. 다만 아주 오래된 프로그램은 WebP를 열지 못하므로, 카페·관공서·이력서 제출용이라면 JPG가 안전합니다.",
     "q2": "AVIF도 변환할 수 있나요?",
@@ -413,6 +466,20 @@ window.PAGE_I18N = {
     "how2-h": "WebP — smallest", "how2-p": "25–35% smaller than JPG at the same look. Good for the web and blogs, and it keeps transparency.",
     "how3-h": "PNG — lossless", "how3-p": "Right for screenshots, logos and text-heavy graphics. Too large for photos — use JPG or WebP there.",
     "faq-h": "Questions",
+    "ex-h": "Worked examples — the destination decides the format",
+    "ex1-h": "Shop product page",
+    "ex1-p": "Turn a 2000 px PNG product shot into WebP at a 1200 px long edge and quality 85: the transparency stays, only the weight drops. A product page loses buyers when images load slowly, and 1000–1200 px on the long edge is enough. Some shops and forums still refuse WebP uploads — if that happens, save the same batch as JPG.",
+    "ex2-h": "Blog and web pages",
+    "ex2-p": "Phone originals run 3–8 MB each, which makes a page crawl. At 1600 px on the long edge and WebP quality 80 you cannot tell it from the original on screen, and it is 25–35% smaller than a JPG of the same look.",
+    "ex3-h": "Screenshots and logos",
+    "ex3-p": "Text-heavy screenshots and logos pick up ringing artefacts around the letters when saved as JPG. Keep them PNG and reduce only the size. The quality slider does not apply to PNG, which is lossless.",
+    "after-h": "What else changes when you convert",
+    "after1": "EXIF and GPS coordinates are gone. The file is redrawn into a canvas, so there is no place for the original metadata. If you need the shooting data, archive the original first.",
+    "after2": "Colours are repainted the way the browser read them. Colour spaces the browser does not handle, such as a print CMYK profile, are not carried over.",
+    "after3": "An animated GIF or animated WebP keeps only its first frame — the motion is lost.",
+    "after4": "The file keeps its name and only the extension changes, so save the batch into its own folder to avoid mixing it with the originals.",
+    "small-h": "When the file is still too big",
+    "small-p": "Check first whether you reduced the long edge. A 4000 px photo often stays above 1 MB even at quality 80. Start at a 1920 px long edge with quality 80, look at the result, and drop to 70 if you need more. Below quality 60, smooth areas such as sky start to band. If the limit is a fixed number of kilobytes, the target-size compressor searches quality and resolution for you.",
     "q1": "WebP or JPG?",
     "a1": "At the same quality WebP is 25–35% smaller. Very old software cannot open WebP, so for forums, government portals and résumés JPG is the safe choice.",
     "q2": "Can it convert AVIF?",

@@ -151,6 +151,9 @@
     </div>
   </section>
 
+  <!-- AdSense 슬롯 예약(상단) — 승인 후 hidden만 지우고 <ins class="adsbygoogle"> 삽입. 높이·여백은 style.css의 .ad-slot -->
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
   <section class="card" aria-labelledby="t-h">
     <h2 id="t-h" class="sr-only" data-i18n="tool-h">증명사진 자르기</h2>
 
@@ -243,6 +246,9 @@
     </div>
   </section>
 
+  <!-- AdSense 슬롯 예약(결과 하단) — 버튼과 26px 이상 띄워 오클릭 방지 -->
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
   <section aria-labelledby="presets-h">
     <h2 id="presets-h" data-i18n="presets-h">규격 프리셋</h2>
     <div class="card">
@@ -261,6 +267,45 @@
         </tbody>
       </table>
       <div class="note warn" style="margin-top:12px" data-i18n="preset-warn">접수기관마다 얼굴 비율·배경색·재촬영 기간 기준이 조금씩 다릅니다. 제출 전 해당 기관 안내를 한 번 확인하고, 규격 픽셀은 접수 사이트 업로드 한도(예: 500KB)에 맞춰 ‘용량 압축’ 도구로 함께 줄이세요.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h" data-i18n="ex-h">실전 예시 — 같은 사진, 규격만 바꾸면</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 data-i18n="ex1-h">여권·주민등록 (35×45 mm)</h3>
+        <p class="small muted" data-i18n="ex1-p">휴대폰으로 벽 앞에서 찍은 4032×3024px 사진을 넣으면 결과는 413×531px입니다. 4:3 사진을 35:45 틀에 맞추는 과정에서 위아래가 잘리므로, 정수리선과 턱선 사이가 사진 높이의 70~80%에 오도록 확대와 이동을 맞추세요. 4×6인치 인쇄 판형으로 저장하면 같은 사진이 8장 배치됩니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex2-h">미국 비자 (2×2 in)</h3>
+        <p class="small muted" data-i18n="ex2-p">600×600px 정사각형 규격입니다. 가로로 찍은 사진을 넣으면 좌우가 크게 잘리므로 세로 사진이 안전합니다. 판형에는 2장만 들어가고 나머지 자리는 흰 여백으로 남습니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ex3-h">반명함·사원증 (30×40 mm)</h3>
+        <p class="small muted" data-i18n="ex3-p">354×472px, 판형 9장입니다. 이력서·사원증처럼 작게 인쇄되는 사진은 화면에서 얼굴이 조금 작아 보여도 규격 픽셀만 맞으면 됩니다. 접수 사이트가 용량을 제한한다면 ‘용량 압축’ 도구로 목표 용량을 한 번 더 지정하세요.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="fail-h">접수처에서 반려되는 흔한 이유 5가지</h3>
+      <ol class="small muted">
+        <li data-i18n-html="fail1"><b>배경에 진 그림자</b> — 흰 벽이라도 머리 그림자가 지면 배경이 단색으로 보이지 않습니다. 벽에서 1m쯤 떨어져 찍거나, 이 도구에서 배경을 흰색으로 채우세요.</li>
+        <li data-i18n-html="fail2"><b>머리가 너무 큼</b> — 여권 규격은 정수리부터 턱까지 32~36mm, 곧 사진 높이의 70~80%입니다. 그보다 크게 확대하면 반려됩니다.</li>
+        <li data-i18n-html="fail3"><b>정면이 아닌 얼굴</b> — 고개를 돌린 사진은 자르기로 고칠 수 없습니다. 미세 회전은 살짝 기울어진 정도만 바로잡고, 얼굴 방향이 틀어졌다면 다시 찍어야 합니다.</li>
+        <li data-i18n-html="fail4"><b>안경에 비친 빛</b> — 눈을 가리는 반사는 규격 위반입니다. 안경을 벗고 찍는 쪽이 가장 확실합니다.</li>
+        <li data-i18n-html="fail5"><b>흰 셔츠 + 흰 배경</b> — 어깨선이 배경에 묻힙니다. 배경색을 연파랑이나 회색으로 바꾸면 윤곽이 살아납니다.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 data-i18n="chk-h">제출 전 3분 체크리스트</h3>
+      <ul class="small muted">
+        <li data-i18n="chk1">최근 6개월 안에 찍은 사진인가 (여권·비자 기준)</li>
+        <li data-i18n="chk2">결과 픽셀이 접수처가 요구한 값과 같은가 — 35×45mm는 413×531, 2×2인치는 600×600</li>
+        <li data-i18n="chk3">업로드 한도(보통 500KB~2MB) 안인가 — 넘으면 ‘용량 압축’으로 목표 용량 지정</li>
+        <li data-i18n="chk4">얼굴에 그림자·반사가 없고 배경이 한 가지 색인가</li>
+      </ul>
     </div>
   </section>
 
@@ -420,6 +465,24 @@ window.PAGE_I18N = {
     "p6": "중국 비자", "p6n": "배경 흰색·무모자",
     "p7": "EU 셍겐 비자", "p7n": "머리 70~80%, 최근 6개월",
     "preset-warn": "접수기관마다 얼굴 비율·배경색·재촬영 기간 기준이 조금씩 다릅니다. 제출 전 해당 기관 안내를 한 번 확인하고, 규격 픽셀은 접수 사이트 업로드 한도(예: 500KB)에 맞춰 ‘용량 압축’ 도구로 함께 줄이세요.",
+    "ex-h": "실전 예시 — 같은 사진, 규격만 바꾸면",
+    "ex1-h": "여권·주민등록 (35×45 mm)",
+    "ex1-p": "휴대폰으로 벽 앞에서 찍은 4032×3024px 사진을 넣으면 결과는 413×531px입니다. 4:3 사진을 35:45 틀에 맞추는 과정에서 위아래가 잘리므로, 정수리선과 턱선 사이가 사진 높이의 70~80%에 오도록 확대와 이동을 맞추세요. 4×6인치 인쇄 판형으로 저장하면 같은 사진이 8장 배치됩니다.",
+    "ex2-h": "미국 비자 (2×2 in)",
+    "ex2-p": "600×600px 정사각형 규격입니다. 가로로 찍은 사진을 넣으면 좌우가 크게 잘리므로 세로 사진이 안전합니다. 판형에는 2장만 들어가고 나머지 자리는 흰 여백으로 남습니다.",
+    "ex3-h": "반명함·사원증 (30×40 mm)",
+    "ex3-p": "354×472px, 판형 9장입니다. 이력서·사원증처럼 작게 인쇄되는 사진은 화면에서 얼굴이 조금 작아 보여도 규격 픽셀만 맞으면 됩니다. 접수 사이트가 용량을 제한한다면 ‘용량 압축’ 도구로 목표 용량을 한 번 더 지정하세요.",
+    "fail-h": "접수처에서 반려되는 흔한 이유 5가지",
+    "fail1": "<b>배경에 진 그림자</b> — 흰 벽이라도 머리 그림자가 지면 배경이 단색으로 보이지 않습니다. 벽에서 1m쯤 떨어져 찍거나, 이 도구에서 배경을 흰색으로 채우세요.",
+    "fail2": "<b>머리가 너무 큼</b> — 여권 규격은 정수리부터 턱까지 32~36mm, 곧 사진 높이의 70~80%입니다. 그보다 크게 확대하면 반려됩니다.",
+    "fail3": "<b>정면이 아닌 얼굴</b> — 고개를 돌린 사진은 자르기로 고칠 수 없습니다. 미세 회전은 살짝 기울어진 정도만 바로잡고, 얼굴 방향이 틀어졌다면 다시 찍어야 합니다.",
+    "fail4": "<b>안경에 비친 빛</b> — 눈을 가리는 반사는 규격 위반입니다. 안경을 벗고 찍는 쪽이 가장 확실합니다.",
+    "fail5": "<b>흰 셔츠 + 흰 배경</b> — 어깨선이 배경에 묻힙니다. 배경색을 연파랑이나 회색으로 바꾸면 윤곽이 살아납니다.",
+    "chk-h": "제출 전 3분 체크리스트",
+    "chk1": "최근 6개월 안에 찍은 사진인가 (여권·비자 기준)",
+    "chk2": "결과 픽셀이 접수처가 요구한 값과 같은가 — 35×45mm는 413×531, 2×2인치는 600×600",
+    "chk3": "업로드 한도(보통 500KB~2MB) 안인가 — 넘으면 ‘용량 압축’으로 목표 용량 지정",
+    "chk4": "얼굴에 그림자·반사가 없고 배경이 한 가지 색인가",
     "faq-h": "자주 묻는 질문",
     "q1": "왜 300dpi 픽셀인가요?", "a1": "사진관 인화와 접수 사이트 대부분이 300dpi를 기준으로 합니다. 35×45mm는 300dpi에서 413×531px, 2×2인치는 600×600px입니다. 프리셋은 이 값을 그대로 내보냅니다.",
     "q2": "얼굴 비율이 규격에 맞는지 어떻게 확인하나요?", "a2": "미리보기의 빨간 정수리선, 파란 눈높이 구간, 초록 턱선에 얼굴을 맞춰 보세요. 여권 규격은 머리(정수리~턱)가 사진 높이의 70~80%, 미국 비자는 50~69%가 기준입니다.",
@@ -465,6 +528,24 @@ window.PAGE_I18N = {
     "p6": "Chinese visa", "p6n": "White background, no hat",
     "p7": "EU Schengen visa", "p7n": "Head 70–80%, within 6 months",
     "preset-warn": "Agencies differ slightly on head ratio, background colour and photo age. Check their guidance once before you submit, and use the compressor tool to bring the file under an upload limit such as 500 KB.",
+    "ex-h": "Worked examples — one photo, three sizes",
+    "ex1-h": "Passport / resident card (35×45 mm)",
+    "ex1-p": "A 4032×3024 px phone photo comes out at 413×531 px. Fitting a 4:3 frame into 35:45 crops the top and bottom, so zoom and drag until the gap between crown and chin covers roughly 70–80% of the photo height and the plain background fills the rest. Save the 4×6 in print sheet and the same shot is laid out 8 times.",
+    "ex2-h": "US visa (2×2 in)",
+    "ex2-p": "A 600×600 px square. A landscape photo loses a lot off both sides, so start from a portrait shot. Only 2 copies fit on the 4×6 in sheet; the rest stays white.",
+    "ex3-h": "Résumé / staff ID (30×40 mm)",
+    "ex3-p": "354×472 px with 9 copies per sheet. Small print sizes only need the right pixel count, so the face can look slightly small on screen. If the portal also caps the file size, run the result through the target-size compressor.",
+    "fail-h": "Five reasons a photo gets refused — and the fix",
+    "fail1": "<b>A shadow across the background</b> — even a white wall stops looking plain when your head casts a shadow. Stand about a metre away from the wall, or fill the background with white in the tool.",
+    "fail2": "<b>Head too large</b> — a Korean passport photo wants 32–36 mm from crown to chin, about 70–80% of the image height. Zooming past that gets the photo returned.",
+    "fail3": "<b>Face not straight on</b> — cropping cannot fix a turned head. The fine rotation control only levels a slight tilt; if the face is turned, reshoot.",
+    "fail4": "<b>Glare on glasses</b> — any reflection that hides an eye breaks the rule. Taking the photo without glasses is the safest option.",
+    "fail5": "<b>White shirt on a white background</b> — the shoulders disappear into the background. Switch the fill to light blue or grey and the outline comes back.",
+    "chk-h": "Three-minute checklist before you submit",
+    "chk1": "Taken within the last six months (passport and visa rule).",
+    "chk2": "Output pixels match what the office asks for — 413×531 for 35×45 mm, 600×600 for 2×2 in.",
+    "chk3": "File size is under the upload limit, usually 500 KB–2 MB; if not, use the compressor with a target size.",
+    "chk4": "No shadow or glare on the face, and one flat background colour.",
     "faq-h": "Questions",
     "q1": "Why 300 dpi pixels?", "a1": "Photo labs and most application sites work at 300 dpi. 35×45 mm becomes 413×531 px and 2×2 in becomes 600×600 px, which is exactly what the presets export.",
     "q2": "How do I check the head ratio?", "a2": "Line the face up with the red crown line, the blue eye-line band and the green chin line. Passport specs put the head (crown to chin) at 70–80% of the photo height; the US visa wants 50–69%.",
