@@ -102,6 +102,11 @@ input:focus,select:focus{border-color:#8a6a2a;box-shadow:0 0 0 3px rgba(138,106,
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font:inherit;font-size:12.4px;font-weight:800;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .chip.on{background:linear-gradient(180deg,#b98a1f,#8a6512);color:#fff6dd;border-color:transparent}
+.realmbar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:9px 0 0}
+.realmbar .rlbl{font-size:11.5px;color:var(--muted);font-weight:800}
+.rchip{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font:inherit;font-size:12.4px;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.rchip.on{background:linear-gradient(180deg,#b98a1f,#8a6512);color:#fff6dd;border-color:transparent}
+.realmbar .rnote{font-size:11.3px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.fields{grid-template-columns:repeat(4,1fr)}.fields .full{grid-column:auto}}
 table.c{width:100%;border-collapse:collapse;font-size:12.8px}
@@ -166,6 +171,12 @@ footer a{color:#e3c07a;text-decoration:none}
 <header>
   <h1>⚔️ 포에버 <span>스탯 EP</span> 비교기 · <span>계약서</span> 순비용 · <span>보급품</span> 30종</h1>
   <p class="sub">무기 숙련 300·305·308 강타·회피·무막·적중 캡 + 계약서 150종 <span style="color:var(--gold)">보상 차감 순비용</span> + 보급품 상자 30종 호의 효율</p>
+  <div class="realmbar" role="group" aria-label="경매장 서버 선택">
+    <span class="rlbl">경매장 서버</span>
+    <button class="rchip on" type="button" data-realm="pvp" aria-pressed="true">⚔️ PvP</button>
+    <button class="rchip" type="button" data-realm="pve" aria-pressed="false">🛡️ 일반(PvE)</button>
+    <span class="rnote" id="rnote">PvP 서버 시세 기준</span>
+  </div>
 </header>
 
 <div class="tabs" role="tablist">
@@ -467,8 +478,34 @@ footer a{color:#e3c07a;text-decoration:none}
   function row(a,b,c){ return '<tr><td>'+a+'</td><td>'+b+'</td><td class="mini" style="white-space:normal">'+c+'</td></tr>'; }
 
   /* ===== 계약서 ===== */
-  var W = {data:null, names:{}, factions:{}, meta:null, q:"", rank:"", prof:"", sort:"per", fac:"alliance", limit:40, qty:{},
+  var RKEY = "wowah_realm", RKO = {pvp:"PvP", pve:"일반(PvE)"};
+  var W = {data:null, names:{}, factions:{}, baseFac:{}, realms:{}, rmeta:null, realm:"pvp", meta:null, q:"", rank:"", prof:"", sort:"per", fac:"alliance", limit:40, qty:{},
            crates:null, cFac:"alliance", cRank:"", cSort:"per", cLimit:60};
+  function applyRealm(){
+    if(!W.realms[W.realm]) W.realm = "pvp";
+    var rd = W.realms[W.realm];
+    W.factions = (rd && rd.factions) || W.baseFac || {};
+    W.rmeta = (W.meta && W.meta.realms && W.meta.realms[W.realm]) || null;
+    $$("[data-realm]").forEach(function(b){
+      var on = b.getAttribute("data-realm")===W.realm;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+    });
+    var rn = $("#rnote"); if(rn) rn.textContent = RKO[W.realm] + " 서버 시세 기준 · 상단에서 서버를 바꿀 수 있습니다";
+    if(W.meta && $("#wUpdated")){
+      var rm = W.rmeta || W.meta;
+      $("#wUpdated").textContent = "경매장 시세 " + (W.meta.updated_kst||"-") + " 갱신 · " + RKO[W.realm] + " 매물 " +
+        ((rm.auction_count||0)+(rm.commodity_count||0)).toLocaleString() + "건 기준";
+    }
+  }
+  function setRealm(r){
+    if(r!=="pvp" && r!=="pve") return;
+    if(r===W.realm) return;
+    W.realm = r;
+    try{ localStorage.setItem(RKEY, r); }catch(e){}
+    applyRealm();
+    if(W.data) renderWrit();
+    if(W.crates) renderCrate();
+  }
   var REW = {수습:10000, 숙련:25000, 전문:60000};
   function rewOn(){ var el=$("#wRew"); return !el || el.checked; }
   function loadWrit(){
@@ -479,10 +516,10 @@ footer a{color:#e3c07a;text-decoration:none}
       fetch("/wow-ah/data/items-ko.json",{cache:"no-cache"}).then(function(r){return r.json();}),
       fetch("/wow-ah/data/crates.json",{cache:"no-cache"}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
     ]).then(function(res){
-      W.data=res[0].writs||[]; W.meta=res[1].meta; W.factions=res[1].factions||{}; W.names=res[2]||{};
+      W.data=res[0].writs||[]; W.meta=res[1].meta||{}; W.realms=res[1].realms||{}; W.baseFac=res[1].factions||{}; W.names=res[2]||{};
       W.crates=(res[3]&&res[3].crates)||null;
-      $("#wUpdated").textContent = "경매장 시세 " + (W.meta.updated_kst||"-") + " 갱신 · 매물 " +
-        ((W.meta.auction_count||0)+(W.meta.commodity_count||0)).toLocaleString() + "건 기준";
+      try{ var rv=localStorage.getItem(RKEY); if(rv==="pvp"||rv==="pve") W.realm=rv; }catch(e){}
+      applyRealm();
       var profs={}; W.data.forEach(function(w){ profs[w.prof]=1; });
       $("#wProf").innerHTML = '<option value="">전체 직업</option>' + Object.keys(profs).map(function(p){ return '<option>'+esc(p)+'</option>'; }).join("");
       renderWrit();
@@ -610,6 +647,8 @@ footer a{color:#e3c07a;text-decoration:none}
   var TAB = (location.hash||"").replace("#","") || "ep";
   if(["ep","writ","crate","info"].indexOf(TAB)<0) TAB="ep";
   document.addEventListener("click",function(e){
+    var rb=e.target.closest?e.target.closest("[data-realm]"):null;
+    if(rb){ setRealm(rb.getAttribute("data-realm")); return; }
     var t=e.target.closest?e.target.closest(".tab"):null;
     if(t){ TAB=t.getAttribute("data-tab"); renderTab(); window.scrollTo({top:0,behavior:"smooth"}); }
   });

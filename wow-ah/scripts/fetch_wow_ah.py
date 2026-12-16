@@ -2,8 +2,10 @@
 """
 와우 포에버(KR) 경매장 수집기 — Blizzard 공식 Game Data / Auction House API.
 
-- dynamic-forever-kr 네임스페이스의 모든 경매장(얼라이언스/호드/검은바다) 매물을 모아
-  진영별로 단가 기준 집계한다.
+- dynamic-forever-kr 네임스페이스의 경매장 매물을 서버 구분(PvP / 일반(PvE))과
+  진영(얼라이언스/호드/검은바다)별로 나누어 단가 기준 집계한다.
+- Blizzard API는 경매장 이름을 '얼라이언스 경매장'처럼 진영 이름만으로 내려줘서
+  PvP·일반(PvE) 경매장이 이름이 같다. 실제 구분은 경매장 ID로 한다(REALMS 참고).
 - static-forever-kr 네임스페이스로 아이템 한국어 이름을 붙인다(items-ko.json).
 - BLIZZARD_CLIENT_SECRET 은 환경변수에서만 읽고 절대 출력/저장하지 않는다.
 
@@ -31,6 +33,19 @@ NS_DYNAMIC = f"dynamic-forever-{REGION}"
 NS_STATIC = f"static-forever-{REGION}"
 LOCALE = "ko_KR"
 TOP_ITEM_NAMES = int(os.environ.get("TOP_ITEM_NAMES", "2400"))
+
+# 경매장 ID → 서버 구분·진영 매핑.
+# - ruleset 1 = "PvP", ruleset 2 = "일반(PvE)" (data/wow/ruleset/{id} 응답의 name)
+# - KR 포에버에서 실제 매물이 있는 경매장은 6곳이며 두 서버로 나뉜다.
+#   PvP(connectedRealm 1):   110 얼라이언스 · 113 호드 · 116 검은바다
+#   일반(PvE)(connectedRealm 2): 111 얼라이언스 · 114 호드 · 117 검은바다
+#   (2026-12-16 tradly.co.kr 경매장 API 의 auctionHouseId 매핑과 최저가·물량 대조로 확인,
+#    ruleset index 가 두 ruleset 모두에 15개 경매장 ID 를 나열하므로 이름만으로는 구분 불가)
+REALMS = {
+    "pvp": {"name": "PvP", "ruleset": 1, "houses": {110: "alliance", 113: "horde", 116: "blackwater"}},
+    "pve": {"name": "일반(PvE)", "ruleset": 2, "houses": {111: "alliance", 114: "horde", 117: "blackwater"}},
+}
+HOUSE_REALM = {hid: (rk, fac) for rk, rv in REALMS.items() for hid, fac in rv["houses"].items()}
 
 
 def make_token():
@@ -97,7 +112,7 @@ def faction_of(name):
     return None
 
 
-def fetch_house(token, hid, rid):
+def fetch_house(token, hid, rid, realm):
     base = f"{API}/data/wow/ruleset/{rid}/auctions/{hid}?namespace={NS_DYNAMIC}&locale={LOCALE}"
     d = api(base, token)
     if not d:
@@ -121,19 +136,14 @@ def fetch_house(token, hid, rid):
                     rows.append((a["item"]["id"], up, q))
             n_comm = len(cd.get("auctions", []))
     return {"house": hid, "name": d.get("name", ""), "faction": faction_of(d.get("name", "")),
-            "rows": rows, "auctions": n_auctions, "commodities": n_comm}
+            "realm": realm, "rows": rows, "auctions": n_auctions, "commodities": n_comm}
 
 
-def aggregate(results):
+def _aggregate_factions(houses):
+    """한 서버(realms) 안의 경매장 매물을 진영별로 합쳐 아이템 통계로 만든다."""
     merged = {}
-    houses = []
-    for h in results:
-        if not h:
-            continue
-        houses.append({"id": h["house"], "name": h["name"], "faction": h["faction"],
-                       "auctions": h["auctions"], "commodities": h["commodities"],
-                       "listings": len(h["rows"])})
-        if not h["faction"]:
+    for h in houses:
+        if not h or not h["faction"]:
             continue
         bucket = merged.setdefault(h["faction"], {})
         for iid, unit, qty in h["rows"]:
@@ -150,7 +160,29 @@ def aggregate(results):
             items[str(iid)] = [round(prices[0]), round(statistics.median(prices)),
                                qty, n, round(value)]
         out[fac] = items
-    return out, houses
+    return out
+
+
+def aggregate(results):
+    """서버(PvP / 일반(PvE))별로 따로 집계한다."""
+    realms = {}
+    houses = []
+    for rk, rv in REALMS.items():
+        hs = sorted([h for h in results if h and h.get("realm") == rk], key=lambda h: h["house"])
+        hmeta = [{"id": h["house"], "name": h["name"], "faction": h["faction"], "realm": rk,
+                  "auctions": h["auctions"], "commodities": h["commodities"],
+                  "listings": len(h["rows"])} for h in hs]
+        houses.extend(hmeta)
+        facs = _aggregate_factions(hs)
+        realms[rk] = {
+            "name": rv["name"],
+            "factions": facs,
+            "houses": hmeta,
+            "auction_count": sum(h["auctions"] for h in hs),
+            "commodity_count": sum(h["commodities"] for h in hs),
+            "item_count": sum(len(v) for v in facs.values()),
+        }
+    return realms, houses
 
 
 def item_name(token, iid):
@@ -176,21 +208,24 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     print("[1/4] 경매장 목록", flush=True)
-    houses = house_list(token)
-    print(f"      house {len(houses)}곳", flush=True)
+    listed = house_list(token)
+    unknown = [hid for hid, _ in listed if hid not in HOUSE_REALM]
+    targets = [(hid, HOUSE_REALM[hid][0]) for hid, _ in listed if hid in HOUSE_REALM]
+    print(f"      ruleset×house {len(listed)}개 · PvP/PvE 매핑 대상 {len(targets)}곳"
+          + (f" · 미매핑 무시 {unknown}" if unknown else ""), flush=True)
 
     print("[2/4] 매물 수집", flush=True)
     results = []
     with ThreadPoolExecutor(max_workers=3) as ex:
-        futs = [ex.submit(fetch_house, token, hid, rid) for hid, rid in houses]
+        futs = [ex.submit(fetch_house, token, hid, REALMS[rk]["ruleset"], rk) for hid, rk in targets]
         for f in as_completed(futs):
             r = f.result()
             if r:
                 results.append(r)
-                print(f"      #{r['house']} {r['name']}: 매물 {r['auctions']} · 소모품 "
-                      f"{r['commodities']}", flush=True)
-    agg, hmeta = aggregate(results)
-    total = sum(len(v) for v in agg.values())
+                print(f"      [{REALMS[r['realm']]['name']}] #{r['house']} {r['name']}: "
+                      f"매물 {r['auctions']} · 소모품 {r['commodities']}", flush=True)
+    realms, hmeta = aggregate(results)
+    total = sum(rv["item_count"] for rv in realms.values())
 
     kst = timezone(timedelta(hours=9))
     now = datetime.now(kst)
@@ -203,18 +238,25 @@ def main():
             "auction_count": sum(h["auctions"] for h in hmeta),
             "commodity_count": sum(h["commodities"] for h in hmeta),
             "item_count": total,
+            "default_realm": "pvp",
+            "realms": {rk: {"name": rv["name"], "auction_count": rv["auction_count"],
+                            "commodity_count": rv["commodity_count"], "item_count": rv["item_count"],
+                            "houses": rv["houses"]} for rk, rv in realms.items()},
             "source": "Blizzard Game Data API · Auction House",
         },
-        "factions": agg,
+        # 이전 버전 페이지 호환: factions 는 기본 서버(PvP) 집계
+        "factions": realms["pvp"]["factions"],
+        "realms": {rk: {"name": rv["name"], "factions": rv["factions"]} for rk, rv in realms.items()},
     }
     with open(os.path.join(args.out, "forever-kr.json"), "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
     print("[3/4] 아이템 이름", flush=True)
     need = set()
-    for items in agg.values():
-        for iid, _ in sorted(items.items(), key=lambda kv: kv[1][3], reverse=True)[:TOP_ITEM_NAMES]:
-            need.add(int(iid))
+    for rv in realms.values():
+        for items in rv["factions"].values():
+            for iid, _ in sorted(items.items(), key=lambda kv: kv[1][3], reverse=True)[:TOP_ITEM_NAMES]:
+                need.add(int(iid))
     if os.path.exists(args.writs):
         for w in json.load(open(args.writs, encoding="utf-8")).get("writs", []):
             for k in ("writ_id", "item_id"):
