@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>와우 본섭 계산기 | 손님팟·쐐기·레이드 분배금 · 토큰 시세 · 경매장 수수료 · 제작 원가 (한밤 12.1)</title>
+<meta name="description" content="월드 오브 워크래프트 본섭(한밤 12.1 시즌2) 계산기. 손님팟·버스·쐐기·레이드에서 번 골드를 인원·경비·공장 몫·탱힐 우대로 나눠 1인당 분배 골드와 공대창 복붙 문구까지 자동 정산. 토큰 시세(골드↔원↔게임시간) 환산, 경매장 5% 수수료 실수령·역산·손익분기 등록가, 영약·물약·음식·마부 제작 원가와 순이익 비교까지 한 페이지. 로그인·광고 없이 무료, 모바일 지원.">
+<meta name="keywords" content="와우 계산기, 와우 본섭 계산기, 한밤 계산기, 미드나잇 계산기, 12.1 계산기, 손님팟 계산기, 버스비 계산, 쐐기 손님, 레이드 분배금, 골드 분배 계산기, 공대 분배, 토큰 시세, 와우 토큰 계산, 토큰 골드, 경매장 수수료, 경매장 5%, 실수령, 등록가 역산, 제작 원가, 영약 원가, 물약 수익, 마부 수익, 시간당 골드, 골드 파밍 효율, 와우 골드 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="와우 본섭 계산기">
+<meta name="theme-color" content="#0b0a07">
+<link rel="canonical" href="https://looda0608-art.github.io/wow-retail-calc/">
+
+<!-- 검색엔진 소유확인 (Google Search Console / 네이버 서치어드바이저) -->
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="와우 본섭 계산기">
+<meta property="og:title" content="와우 본섭 계산기 | 손님팟 분배·토큰 시세·경매장 수수료·제작 원가">
+<meta property="og:description" content="손님팟·쐐기·레이드 분배금 정산, 토큰 시세 환산, 경매장 5% 실수령·역산, 제작 원가·순이익까지 한 페이지. 로그인·광고 없이 무료.">
+<meta property="og:url" content="https://looda0608-art.github.io/wow-retail-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와우 본섭 계산기 | 분배·토큰·경매장·제작">
+<meta name="twitter:description" content="한밤 12.1 시즌 기준 본섭 실사용 계산기. 손님팟 정산부터 제작 마진까지.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='73' font-size='56' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "와우 본섭 계산기",
+      "alternateName": "와우 한밤 12.1 손님팟 분배·토큰 시세·경매장 수수료·제작 원가 계산기",
+      "url": "https://looda0608-art.github.io/wow-retail-calc/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko",
+      "description": "월드 오브 워크래프트 본섭(한밤 12.1 시즌2)에서 쓰는 무료 웹 계산기. 손님팟·쐐기·레이드 분배금 정산, 토큰 시세 기반 골드↔원↔게임시간 환산, 경매장 5% 수수료 실수령·필요 등록가 역산, 영약·물약·음식·마부 제작 원가와 순이익 비교를 한 페이지에서 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "손님 수×1인당 골드 또는 총액 입력으로 수행 인원 1인당 분배 골드 계산",
+        "경비·공장 몫·탱커/힐러 우대 반영, 공대창·디스코드 복붙용 정산 문구 자동 생성",
+        "소요 시간 대비 시간당 골드(총액/1인) 계산",
+        "토큰 시세로 1만 골드당 원화, 1원당 골드, 내 골드의 게임시간·원화 가치 환산",
+        "목표 게임시간까지 필요한 골드와 파밍 소요 시간 계산",
+        "경매장 5% 수수료 실수령액, 목표 실수령 역산, 원가 기준 손익분기 등록가",
+        "재료 수량·단가로 제작 원가를 내고 완성품 판매 순이익·마진·재료 그대로 팔기 비교"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "손님팟(버스) 정산은 어떻게 나누나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "손님이 낸 골드 총액에서 경비(수리·도핑·수수료)를 빼고, 공장 몫을 뺀 나머지를 수행 인원의 가중치 합으로 나눕니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 공장 몫 10%, 수행 5명(탱1·힐1·딜3)이면 분배 풀 207,000골드가 1인당 41,400골드입니다. 탱커·힐러 우대를 주면 그 가중치만큼 딜러 몫이 줄어듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "와우 토큰 가격은 얼마이고 골드로 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한국(KR) 지역 토큰은 상점에서 22,000원에 판매되고, 경매장 골드 가격은 블리자드가 지역 단위로 정해 약 20분 간격으로 갱신하며 모든 서버가 같은 값을 씁니다. 2026년 12월 기준 KR 본섭 토큰은 36만~40만 골드대에서 움직였습니다(12월 11일 사상 최고 405,359골드). 시세는 하루에도 수만 골드씩 변하므로 거래 직전 경매장에서 확인해 이 계산기에 넣으세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "경매장 수수료 5%는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "경매장에서 물건이 팔리면 등록가의 5%가 수수료로 빠지고 나머지가 우편으로 들어옵니다. 10,000골드에 팔면 9,500골드가 실수령입니다. 반대로 9,500골드를 손에 넣고 싶다면 9,500÷0.95=10,000골드에 등록해야 하고, 원가 8,000골드짜리 물건의 손익분기 등록가는 8,000÷0.95=8,421골드입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "제작 원가와 판매 손익은 어떻게 비교하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "재료 수량×단가를 모두 더해 1회 제작 원가를 구하고, 제작 결과 수량으로 나눠 개당 원가를 냅니다. 판매가에서 5% 수수료를 뺀 실수령액이 개당 원가보다 크면 이익입니다. 재료를 그대로 경매장에 파는 것과 완성품으로 만들어 파는 것 중 어느 쪽 실수령이 큰지도 같이 비교해야 하며, 제작 품질(1~5성)과 재료 등급에 따라 결과 수량·원가가 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "시간당 골드는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 41,400골드 기준으로는 시간당 약 16,560골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한밤(12.1) 시즌2에서도 이 계산기를 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 분배·수수료·환산 계산은 확장팩과 무관하게 같은 식이고, 시세·가격·재료는 모두 직접 입력하는 방식이라 시즌이 바뀌어도 그대로 씁니다. 경매장 수수료 5%와 토큰 가격 22,000원은 한밤 기준입니다. 골드를 현금으로 직접 사고파는 행위는 블리자드 이용약관에 위배되므로, 원화 환산은 토큰 기준 참고값으로만 쓰세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0b0a07;
+  --bg2:#100e09;
+  --card:#17140d;
+  --card2:#1e1a11;
+  --line:#332b1c;
+  --line2:#4d3f24;
+  --gold:#dcb35e;
+  --gold-strong:#f6da95;
+  --gold-dim:#a98c4d;
+  --emerald:#6fd0a8;
+  --text:#f1ead9;
+  --muted:#a99b83;
+  --green:#7fd18b;
+  --red:#ef8377;
+  --blue:#84b9e2;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1100px 520px at 50% -160px, rgba(220,179,94,.16), transparent 62%),
+    radial-gradient(700px 400px at 100% 10%, rgba(111,208,168,.07), transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:960px;margin:0 auto;padding:22px 14px 56px}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(220,179,94,.35)}
+a:hover{color:var(--gold-strong)}
+
+/* ---------- 헤더 ---------- */
+.hero{text-align:center;padding:14px 6px 20px}
+.badge{
+  display:inline-block;font-size:11px;letter-spacing:.12em;font-weight:700;
+  color:var(--gold-strong);background:rgba(220,179,94,.1);
+  border:1px solid rgba(220,179,94,.35);border-radius:999px;padding:5px 12px;margin-bottom:12px;
+}
+.hero h1{
+  margin:0 0 10px;font-family:Georgia,"Noto Serif KR",serif;
+  font-size:clamp(26px,6.4vw,38px);line-height:1.24;font-weight:700;
+  background:linear-gradient(180deg,#fff6dd,var(--gold) 62%,#b98f3e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 small{display:block;margin-top:8px;font-size:clamp(12px,3.2vw,15px);font-weight:500;color:var(--muted);-webkit-text-fill-color:var(--muted);letter-spacing:0}
+.hero p{margin:0 auto;max-width:640px;color:#cfc3aa;font-size:13.5px;line-height:1.72}
+
+/* ---------- 시세 바 ---------- */
+.ratebar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  background:linear-gradient(180deg,rgba(220,179,94,.09),rgba(220,179,94,.03));
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 16px;
+}
+.ratebar .lbl{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
+.ratebar .hint{font-size:11.5px;color:var(--muted)}
+.ratebar .unit{max-width:190px}
+
+/* ---------- 탭 ---------- */
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(8px);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  font:inherit;font-size:13px;font-weight:600;padding:9px 8px;border-radius:10px;cursor:pointer;
+  white-space:nowrap;transition:.16s;
+}
+.tab b{font-size:14px;font-weight:400}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.tab.on{
+  color:#2a1f08;background:linear-gradient(180deg,var(--gold-strong),var(--gold));
+  border-color:var(--gold-dim);box-shadow:0 3px 12px rgba(220,179,94,.22);
+}
+
+/* ---------- 카드 ---------- */
+.panel{display:none;animation:fade .18s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 15px;margin-bottom:14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.03) inset;
+}
+.card h2{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--gold-strong);display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.card h2 .sub{font-size:11.5px;font-weight:500;color:var(--muted)}
+.desc{margin:-4px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- 입력 ---------- */
+.grid{display:grid;gap:11px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.field{display:block;min-width:0}
+.field .fl{display:block;font-size:12px;color:#c9bda6;margin-bottom:5px;font-weight:600}
+.unit{display:flex;align-items:center;background:#0d0b07;border:1px solid var(--line2);border-radius:9px;overflow:hidden;transition:.16s}
+.unit:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(220,179,94,.12)}
+.unit input{
+  flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);
+  font:inherit;font-size:15px;font-weight:600;padding:9px 10px;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.unit input::-webkit-outer-spin-button,.unit input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.unit .u{flex:0 0 auto;padding:0 10px 0 2px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{
+  background:#0d0b07;border:1px solid var(--line2);border-radius:9px;color:var(--text);
+  font:inherit;font-size:13px;padding:9px 8px;outline:none;cursor:pointer;
+}
+select:focus{border-color:var(--gold)}
+
+/* 세그먼트 */
+.seg{display:inline-flex;background:#0d0b07;border:1px solid var(--line2);border-radius:9px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{
+  border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;
+  padding:6px 11px;border-radius:7px;cursor:pointer;white-space:nowrap;
+}
+.seg button.on{background:linear-gradient(180deg,var(--gold-strong),var(--gold));color:#2a1f08}
+.radio-row{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#c9bda6}
+.radio-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.radio-row input[type=radio]{accent-color:var(--gold);width:15px;height:15px}
+
+/* ---------- 결과 ---------- */
+.result{
+  background:linear-gradient(180deg,rgba(220,179,94,.07),rgba(220,179,94,.02));
+  border:1px solid var(--line2);border-radius:var(--radius);padding:14px 13px;margin-bottom:14px;
+}
+.rhead{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--gold);margin-bottom:11px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px}
+.rbox{background:#0e0c08;border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+.rbox.hl{border-color:rgba(220,179,94,.55);background:linear-gradient(180deg,rgba(220,179,94,.14),rgba(220,179,94,.04))}
+.rk{font-size:11.5px;color:var(--muted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv{font-family:Georgia,"Noto Serif KR",serif;font-size:20px;font-weight:700;color:var(--gold-strong);line-height:1.2;font-variant-numeric:tabular-nums}
+.rv em{font-style:normal;font-size:12px;color:var(--gold-dim);margin-left:2px;font-family:inherit}
+.rw{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.rv.pos{color:var(--green)} .rv.neg{color:var(--red)}
+
+/* ---------- 표 ---------- */
+table.calc{width:100%;border-collapse:collapse;font-size:13px}
+table.calc th{
+  font-size:11.5px;font-weight:600;color:var(--muted);text-align:left;
+  border-bottom:1px solid var(--line);padding:6px 5px;white-space:nowrap;
+}
+table.calc td{border-bottom:1px solid rgba(51,43,28,.6);padding:6px 5px;vertical-align:middle}
+table.calc td.amt{text-align:right;font-variant-numeric:tabular-nums;color:var(--gold-strong);white-space:nowrap;font-weight:600}
+table.calc tr:last-child td{border-bottom:0}
+table.calc input[type=text],table.calc input[type=number]{
+  width:100%;background:#0d0b07;border:1px solid var(--line);border-radius:7px;
+  color:var(--text);font:inherit;font-size:13px;padding:6px 7px;outline:none;
+}
+table.calc input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+table.calc input:focus{border-color:var(--gold)}
+table.calc .del button{
+  background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;
+  width:26px;height:26px;font-size:15px;line-height:1;cursor:pointer;
+}
+table.calc .del button:hover{color:var(--red);border-color:var(--red)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:#1d1810;border:1px solid var(--line2);color:var(--text);
+  font:inherit;font-size:13px;font-weight:600;padding:9px 14px;border-radius:9px;cursor:pointer;transition:.15s;
+}
+.btn:hover{border-color:var(--gold);color:var(--gold-strong)}
+.btn.primary{background:linear-gradient(180deg,var(--gold-strong),var(--gold));color:#2a1f08;border-color:var(--gold-dim)}
+.btn.primary:hover{filter:brightness(1.05);color:#2a1f08}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn.sm{padding:6px 11px;font-size:12px}
+.copied{font-size:12px;color:var(--green);opacity:0;transition:.2s;font-weight:600}
+.copied.on{opacity:1}
+
+textarea.copy{
+  width:100%;min-height:132px;background:#0d0b07;border:1px solid var(--line2);border-radius:10px;
+  color:#e6dcc6;font-family:ui-monospace,SFMono-Regular,Menlo,"Noto Sans Mono KR",monospace;
+  font-size:12.5px;line-height:1.62;padding:11px 12px;resize:vertical;outline:none;
+}
+textarea.copy:focus{border-color:var(--gold)}
+
+/* ---------- 안내 박스 ---------- */
+.note{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 14px;padding-left:2px}
+.warn{
+  background:rgba(239,131,119,.09);border:1px solid rgba(239,131,119,.35);border-radius:9px;
+  color:#f4b6ad;font-size:12px;padding:9px 11px;margin-top:10px;line-height:1.55;
+}
+.info{
+  background:rgba(132,185,226,.07);border:1px solid rgba(132,185,226,.28);border-radius:9px;
+  color:#bcd6ec;font-size:12px;padding:9px 11px;margin-top:10px;line-height:1.6;
+}
+details.tip{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.tip summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--gold);list-style:none}
+details.tip summary::-webkit-details-marker{display:none}
+details.tip summary::before{content:"▸ ";color:var(--gold-dim)}
+details.tip[open] summary::before{content:"▾ "}
+details.tip ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:#c8bda7;line-height:1.72}
+details.tip li{margin-bottom:4px}
+details.tip li b{color:var(--gold-strong);font-weight:700}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:6px}
+.faq details{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px}
+.faq summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--text);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q. ";color:var(--gold);font-weight:700}
+.faq details[open] summary{color:var(--gold-strong);margin-bottom:8px}
+.faq p{margin:0;font-size:13px;color:#c8bda7;line-height:1.75}
+
+/* ---------- 푸터 ---------- */
+.foot{margin-top:26px;text-align:center;font-size:11.5px;color:#8d8168;line-height:1.9}
+.foot a{color:var(--gold-dim);border-bottom-color:rgba(169,140,77,.4)}
+
+h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold-strong);margin:28px 0 12px;text-align:center}
+
+@media (max-width:430px){
+  .wrap{padding:16px 11px 44px}
+  .card{padding:14px 12px}
+  .rv{font-size:18px}
+  .tab{font-size:12px;padding:8px 5px;gap:3px}
+  .tab b{font-size:13px}
+  .rgrid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+}
+@media print{.tabs,.ratebar{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">WOW RETAIL · 한밤 12.1 시즌2 · 무료 웹툴</span>
+  <h1>와우 본섭 계산기
+    <small>손님팟·쐐기·레이드 분배금 · 토큰 시세 · 경매장 수수료 · 제작 원가</small>
+  </h1>
+  <p>본섭에서 골드가 오가는 순간마다 쓰는 계산기입니다. 손님이 낸 골드를 수행 인원에게 나누는 정산, 토큰 시세로 골드를 원화·게임시간으로 바꾸는 환산, 경매장 5% 수수료를 뺀 실수령과 필요 등록가, 재료비로 계산하는 제작 마진까지 네 탭에 담았습니다. 시세는 모두 직접 입력하는 방식이라 시즌이 바뀌어도 그대로 쓰실 수 있습니다.</p>
+</header>
+
+<div class="ratebar">
+  <span class="lbl">지금 기준</span>
+  <span class="hint" id="rate-note">토큰 시세를 넣으면 모든 탭의 원화 환산에 반영됩니다</span>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" data-tab="dist" role="tab" aria-selected="true"><b>💰</b>분배 정산</button>
+  <button class="tab" data-tab="token" role="tab" aria-selected="false"><b>🪙</b>토큰 환산</button>
+  <button class="tab" data-tab="ah" role="tab" aria-selected="false"><b>🏷️</b>경매장</button>
+  <button class="tab" data-tab="craft" role="tab" aria-selected="false"><b>⚗️</b>제작 원가</button>
+</div>
+
+<!-- ================= 1. 분배 정산 ================= -->
+<section class="panel on" id="panel-dist">
+  <div class="card">
+    <h2>🎯 얼마를 나누나 <span class="sub">총액으로 넣거나, 손님 수×단가로</span></h2>
+    <div class="radio-row" style="margin-bottom:12px">
+      <label><input type="radio" name="r-mode" value="carry" checked> 손님팟·버스 (손님 수 × 1인당)</label>
+      <label><input type="radio" name="r-mode" value="total"> 총 골드 직접 입력 (레이드 경매·판매)</label>
+    </div>
+
+    <div class="grid g2" id="r-carry-fields">
+      <label class="field"><span class="fl">손님 수</span>
+        <div class="unit"><input type="number" id="r-buyers" value="3" min="0" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">손님 1인당 골드</span>
+        <div class="unit"><input type="number" id="r-price" value="80000" min="0" step="1000" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+    </div>
+
+    <div class="grid g2" id="r-total-fields" style="display:none">
+      <label class="field" style="grid-column:1/-1"><span class="fl">총 골드 (경매 낙찰·판매 합계)</span>
+        <div class="unit"><input type="number" id="r-total" value="240000" min="0" step="1000" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+    </div>
+
+    <div class="grid g3" style="margin-top:11px">
+      <label class="field"><span class="fl">수행 인원 (공장 포함)</span>
+        <div class="unit"><input type="number" id="r-members" value="5" min="1" max="40" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">탱커</span>
+        <div class="unit"><input type="number" id="r-tanks" value="1" min="0" max="40" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">힐러</span>
+        <div class="unit"><input type="number" id="r-heals" value="1" min="0" max="40" step="1" inputmode="numeric"><span class="u">명</span></div>
+      </label>
+      <label class="field"><span class="fl">경비 (수리·도핑·수수료)</span>
+        <div class="unit"><input type="number" id="r-expense" value="10000" min="0" step="1000" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">소요 시간 (모집 포함)</span>
+        <div class="unit"><input type="number" id="r-hours" value="2.5" min="0" step="0.25" inputmode="decimal"><span class="u">시간</span></div>
+      </label>
+      <label class="field"><span class="fl">공장 몫</span>
+        <div class="unit"><input type="number" id="r-leader-pct" value="10" min="0" max="100" step="1" inputmode="numeric"><span class="u">%</span></div>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ 역할 우대 <span class="sub">탱커·힐러에 딜러 대비 +%</span></h2>
+    <p class="desc">우대를 주면 그만큼 딜러 1인 몫이 줄어듭니다. 모집 글에 미리 적어 두면 분쟁이 없습니다.</p>
+    <div class="grid g2">
+      <label class="field"><span class="fl">탱커 우대</span>
+        <div class="unit"><input type="number" id="r-tank-pct" value="0" min="0" max="500" step="5" inputmode="numeric"><span class="u">+ %</span></div>
+      </label>
+      <label class="field"><span class="fl">힐러 우대</span>
+        <div class="unit"><input type="number" id="r-heal-pct" value="0" min="0" max="500" step="5" inputmode="numeric"><span class="u">+ %</span></div>
+      </label>
+    </div>
+    <div class="warn" id="r-warn" style="display:none"></div>
+  </div>
+
+  <div class="result">
+    <div class="rhead">정산 결과 · 1인당 분배</div>
+    <div class="rgrid">
+      <div class="rbox hl"><div class="rk">딜러 1인</div><div class="rv" id="r-pay-dealer">0<em>G</em></div><div class="rw" id="r-krw-dealer">약 0원</div></div>
+      <div class="rbox"><div class="rk">탱커 1인</div><div class="rv" id="r-pay-tank">0<em>G</em></div><div class="rw" id="r-krw-tank">약 0원</div></div>
+      <div class="rbox"><div class="rk">힐러 1인</div><div class="rv" id="r-pay-heal">0<em>G</em></div><div class="rw" id="r-krw-heal">약 0원</div></div>
+      <div class="rbox"><div class="rk">분배 풀</div><div class="rv" id="r-pool">0<em>G</em></div><div class="rw" id="r-pool-note">경비·공장 몫 제외</div></div>
+      <div class="rbox"><div class="rk">공장 몫</div><div class="rv" id="r-leader">0<em>G</em></div><div class="rw" id="r-leader-krw">약 0원</div></div>
+      <div class="rbox"><div class="rk">딜러 시간당</div><div class="rv" id="r-gph">0<em>G/h</em></div><div class="rw" id="r-gph-note">총액 기준 0 G/h</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 공대창·디스코드에 붙여넣기 <span class="sub">자동 생성</span></h2>
+    <textarea class="copy" id="r-text" readonly aria-label="분배 정산 문구"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn primary sm" id="r-copy" type="button">복사하기</button>
+      <span class="copied" id="r-copied">복사됨 ✓</span>
+    </div>
+    <details class="tip">
+      <summary>숫자가 이상할 때 체크할 것</summary>
+      <ul>
+        <li>수행 인원에 <b>공장이 포함</b>돼 있는지 확인하세요. 딜러 수는 <b>수행 인원 − 탱커 − 힐러</b>로 자동 계산됩니다.</li>
+        <li>경비는 분배 전에 빠지고, 공장 몫 %는 <b>경비를 뺀 금액</b> 기준입니다.</li>
+        <li>골드는 1골드 단위로 <b>버림</b>해서 나누기 때문에 몇 골드가 남습니다. 남은 골드는 공장이 회수하거나 다음 판 경비로 넘기세요.</li>
+        <li>손님이 낸 골드는 보통 <b>거래로 미리 받고</b> 시작합니다. 입금 확인 전에 출발하면 회수할 방법이 없습니다.</li>
+        <li>모집 시간·대기 시간을 소요 시간에 넣어야 시간당 골드가 실제와 맞습니다.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 2. 토큰·환산 ================= -->
+<section class="panel" id="panel-token">
+  <div class="card">
+    <h2>🪙 토큰 시세 <span class="sub">경매장에 뜬 골드 값을 그대로 넣으세요</span></h2>
+    <p class="desc">토큰 골드 가격은 블리자드가 한국 지역 전체에 하나로 정하고 약 20분마다 바꿉니다. 상점 가격은 22,000원입니다(예시값, 실제 결제 화면 확인).</p>
+    <div class="grid g2">
+      <label class="field"><span class="fl">토큰 1개 골드 시세</span>
+        <div class="unit"><input type="number" id="t-gold" value="367000" min="1" step="1000" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">토큰 1개 가격</span>
+        <div class="unit"><input type="number" id="t-krw" value="22000" min="1" step="1000" inputmode="numeric"><span class="u">원</span></div>
+      </label>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="rhead">시세 환산</div>
+    <div class="rgrid">
+      <div class="rbox hl"><div class="rk">1만 골드</div><div class="rv" id="t-per10k">0<em>원</em></div><div class="rw" id="t-per10k-note">토큰 기준 환산</div></div>
+      <div class="rbox"><div class="rk">1원당 골드</div><div class="rv" id="t-goldperwon">0<em>G</em></div><div class="rw">토큰 살 때 기준</div></div>
+      <div class="rbox"><div class="rk">1골드당 원</div><div class="rv" id="t-wonpergold">0<em>원</em></div><div class="rw">소수 4자리</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💼 내 골드는 얼마짜리 <span class="sub">골드 → 게임시간·원화</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">내가 가진 골드</span>
+        <div class="unit"><input type="number" id="t-mygold" value="500000" min="0" step="10000" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <div class="field"><span class="fl">토큰으로 바꾸면</span>
+        <div style="background:#0e0c08;border:1px solid var(--line2);border-radius:9px;padding:9px 11px">
+          <b id="t-tokens" style="font-family:Georgia,'Noto Serif KR',serif;font-size:19px;color:var(--gold-strong)">0 개</b>
+          <span style="font-size:11.5px;color:var(--muted);display:block" id="t-tokens-note">게임시간 0일</span>
+        </div>
+      </div>
+    </div>
+    <div class="rgrid" style="margin-top:11px">
+      <div class="rbox"><div class="rk">원화 가치 (토큰 기준)</div><div class="rv" id="t-value">0<em>원</em></div><div class="rw">참고값 · 직접 거래는 약관 위반</div></div>
+      <div class="rbox"><div class="rk">30일 게임시간</div><div class="rv" id="t-days">0<em>일</em></div><div class="rw" id="t-days-note">토큰 0개</div></div>
+      <div class="rbox"><div class="rk">남는 골드</div><div class="rv" id="t-left">0<em>G</em></div><div class="rw" id="t-left-note">토큰 교환 후</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 목표 게임시간까지 <span class="sub">필요한 골드·파밍 시간</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">원하는 게임시간</span>
+        <div class="unit"><input type="number" id="t-target-days" value="90" min="30" step="30" inputmode="numeric"><span class="u">일</span></div>
+      </label>
+      <label class="field"><span class="fl">내 파밍 속도 (시간당 골드)</span>
+        <div class="unit"><input type="number" id="t-gph" value="40000" min="0" step="1000" inputmode="numeric"><span class="u">G/h</span></div>
+      </label>
+    </div>
+    <div class="result" style="margin:12px 0 0">
+      <div class="rgrid">
+        <div class="rbox hl"><div class="rk">필요한 골드</div><div class="rv" id="t-need">0<em>G</em></div><div class="rw" id="t-need-note">토큰 0개</div></div>
+        <div class="rbox"><div class="rk">모으는 데 걸리는 시간</div><div class="rv" id="t-need-hours">0<em>시간</em></div><div class="rw" id="t-need-hours-note">파밍 속도 기준</div></div>
+        <div class="rbox"><div class="rk">그 시간의 원화 가치</div><div class="rv" id="t-need-krw">0<em>원</em></div><div class="rw">일한 걸 토큰으로 환산하면</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 시세별 30일 비용 <span class="sub">같은 22,000원이 몇 골드짜리인지</span></h2>
+    <div class="tablewrap">
+      <table class="calc" id="t-table">
+        <thead><tr><th>토큰 시세</th><th style="text-align:right">1만 G당 원</th><th style="text-align:right">90일 골드</th><th style="text-align:right">내 골드 가치</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="info">토큰 시세가 오르면 같은 골드로 살 수 있는 게임시간이 줄어듭니다. 시세가 높을 때(비쌀 때)는 골드로 토큰을 사는 쪽이 손해이고, 이미 토큰을 사 두었다면 골드로 바꾸는 쪽이 유리합니다. 다만 골드로 산 토큰은 되팔 수 없고 게임시간이나 배틀넷 잔액으로만 바꿀 수 있습니다.</div>
+  </div>
+
+  <p class="note">※ 골드와 현금의 직접 거래(골드 판매·구매)는 블리자드 이용약관 위반이며 계정 제재 대상입니다. 위 원화 환산은 토큰 가격을 기준으로 한 참고값입니다.</p>
+</section>
+
+<!-- ================= 3. 경매장 수수료 ================= -->
+<section class="panel" id="panel-ah">
+  <div class="card">
+    <h2>🏷️ 등록가 → 실수령 <span class="sub">경매장 수수료 5%</span></h2>
+    <p class="desc">경매장에서 물건이 팔리면 등록가의 5%가 빠지고 나머지가 우편으로 옵니다. 수수료율은 바꿔 넣을 수 있습니다.</p>
+    <div class="grid g3">
+      <label class="field"><span class="fl">등록가 (개당)</span>
+        <div class="unit"><input type="number" id="a-list" value="10000" min="0" step="100" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">수수료</span>
+        <div class="unit"><input type="number" id="a-fee" value="5" min="0" max="50" step="0.5" inputmode="decimal"><span class="u">%</span></div>
+      </label>
+      <label class="field"><span class="fl">묶음 수량</span>
+        <div class="unit"><input type="number" id="a-stack" value="1" min="1" step="1" inputmode="numeric"><span class="u">개</span></div>
+      </label>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="rhead">실수령 계산</div>
+    <div class="rgrid">
+      <div class="rbox hl"><div class="rk">실수령 (1개)</div><div class="rv" id="a-net">0<em>G</em></div><div class="rw" id="a-net-note">수수료 0 G</div></div>
+      <div class="rbox"><div class="rk">묶음 실수령</div><div class="rv" id="a-net-stack">0<em>G</em></div><div class="rw" id="a-net-stack-note">1개 기준</div></div>
+      <div class="rbox"><div class="rk">수수료</div><div class="rv" id="a-fee-amt">0<em>G</em></div><div class="rw" id="a-fee-note">5%</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 목표 실수령 역산 <span class="sub">이만큼 받으려면 얼마에 올려야</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">받고 싶은 금액 (개당)</span>
+        <div class="unit"><input type="number" id="a-target" value="9500" min="0" step="100" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <div class="field"><span class="fl">필요한 등록가</span>
+        <div style="background:#0e0c08;border:1px solid var(--line2);border-radius:9px;padding:9px 11px">
+          <b id="a-need" style="font-family:Georgia,'Noto Serif KR',serif;font-size:19px;color:var(--gold-strong)">0 G</b>
+          <span style="font-size:11.5px;color:var(--muted);display:block" id="a-need-note">올림 기준</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📉 원가 대비 손익 <span class="sub">제작·구매 원가를 넣으면 마진까지</span></h2>
+    <div class="grid g2">
+      <label class="field"><span class="fl">내 원가 (개당)</span>
+        <div class="unit"><input type="number" id="a-cost" value="8000" min="0" step="100" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <div class="field"><span class="fl">손익분기 등록가</span>
+        <div style="background:#0e0c08;border:1px solid var(--line2);border-radius:9px;padding:9px 11px">
+          <b id="a-breakeven" style="font-family:Georgia,'Noto Serif KR',serif;font-size:19px;color:var(--gold-strong)">0 G</b>
+          <span style="font-size:11.5px;color:var(--muted);display:block">이 가격 아래로 팔면 손해</span>
+        </div>
+      </div>
+    </div>
+    <div class="result" style="margin:12px 0 0">
+      <div class="rgrid">
+        <div class="rbox"><div class="rk">등록가 기준 순이익</div><div class="rv" id="a-profit">0<em>G</em></div><div class="rw" id="a-profit-note">실수령 − 원가</div></div>
+        <div class="rbox"><div class="rk">마진율</div><div class="rv" id="a-margin">0<em>%</em></div><div class="rw">실수령 대비</div></div>
+        <div class="rbox"><div class="rk">수수료를 안 냈다면</div><div class="rv" id="a-nofee">0<em>G</em></div><div class="rw">직접 거래 대비 차이</div></div>
+      </div>
+    </div>
+    <details class="tip">
+      <summary>경매장에 올릴 때 자주 하는 실수</summary>
+      <ul>
+        <li><b>1골드 차이</b>로 순위가 갈립니다. 경쟁 물량이 많으면 1골드 낮춰 올리는 것만으로 판매 속도가 크게 달라집니다.</li>
+        <li>수수료는 <b>등록가</b> 기준이라, 비싸게 올릴수록 수수료도 커집니다. 원가 대비 손익분기 등록가를 먼저 확인하세요.</li>
+        <li>묶음(스택)으로 올리면 개당 단가가 낮아도 한 번에 팔립니다. 개당 이익 × 수량으로 비교하세요.</li>
+        <li>재료를 사서 제작할 때는 <b>재료 시세 5% 수수료</b>까지 원가에 넣어야 실제 마진이 맞습니다.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 4. 제작 원가 ================= -->
+<section class="panel" id="panel-craft">
+  <div class="card">
+    <h2>⚗️ 재료 <span class="sub">경매장 단가를 그대로 넣으세요</span></h2>
+    <p class="desc">행을 추가·삭제할 수 있습니다. 기본값은 예시 시세이니 서버 경매장 가격으로 바꿔 쓰세요.</p>
+    <div class="tablewrap">
+      <table class="calc">
+        <thead><tr><th>재료</th><th style="width:64px">수량</th><th style="width:98px">단가(G)</th><th style="width:88px;text-align:right">합계</th><th style="width:32px"></th></tr></thead>
+        <tbody id="c-tbody"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:11px">
+      <button class="btn sm" id="c-add" type="button">＋ 재료 추가</button>
+      <button class="btn sm ghost" id="c-reset" type="button">예시값으로 되돌리기</button>
+    </div>
+    <div class="row" style="margin-top:11px;gap:6px">
+      <span style="font-size:11.5px;color:var(--muted)">예시 채우기:</span>
+      <button class="btn sm ghost" data-preset="flask" type="button">영약</button>
+      <button class="btn sm ghost" data-preset="potion" type="button">물약</button>
+      <button class="btn sm ghost" data-preset="food" type="button">음식</button>
+      <button class="btn sm ghost" data-preset="enchant" type="button">마부</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📦 제작 결과·판매가 <span class="sub">1회 제작으로 몇 개가 나오나</span></h2>
+    <div class="grid g3">
+      <label class="field"><span class="fl">1회 제작 결과 수량</span>
+        <div class="unit"><input type="number" id="c-qty" value="1" min="1" step="1" inputmode="numeric"><span class="u">개</span></div>
+      </label>
+      <label class="field"><span class="fl">개당 판매가</span>
+        <div class="unit"><input type="number" id="c-sell" value="2200" min="0" step="50" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <label class="field"><span class="fl">경매장 수수료</span>
+        <div class="unit"><input type="number" id="c-fee" value="5" min="0" max="50" step="0.5" inputmode="decimal"><span class="u">%</span></div>
+      </label>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="rhead">제작 손익</div>
+    <div class="rgrid">
+      <div class="rbox"><div class="rk">1회 제작 원가</div><div class="rv" id="c-cost">0<em>G</em></div><div class="rw" id="c-cost-note">개당 0 G</div></div>
+      <div class="rbox"><div class="rk">개당 실수령</div><div class="rv" id="c-net">0<em>G</em></div><div class="rw" id="c-net-note">수수료 제외</div></div>
+      <div class="rbox hl"><div class="rk">개당 순이익</div><div class="rv" id="c-profit">0<em>G</em></div><div class="rw" id="c-margin-note">마진 0%</div></div>
+      <div class="rbox"><div class="rk">1회 제작 총이익</div><div class="rv" id="c-total-profit">0<em>G</em></div><div class="rw" id="c-total-note">0개 기준</div></div>
+      <div class="rbox"><div class="rk">재료 그대로 팔면</div><div class="rv" id="c-raw">0<em>G</em></div><div class="rw">수수료 제외 실수령</div></div>
+      <div class="rbox"><div class="rk">제작이 유리한가</div><div class="rv" id="c-compare">0<em>G</em></div><div class="rw" id="c-compare-note">제작 − 재료 판매</div></div>
+    </div>
+  </div>
+  <p class="note">재료를 직접 캐서 쓴다면 그 재료도 경매장에 팔았을 때의 값이 원가입니다(기회비용). 재료를 캐는 시간까지 넣어 시간당 이익으로 비교하면 더 정확합니다.</p>
+
+  <details class="tip">
+    <summary>제작으로 골드 버는 순서</summary>
+    <ul>
+      <li>먼저 <b>재료 시세</b>를 경매장에서 확인해 이 표에 그대로 넣습니다. 재료는 등급(1~3등급)별로 값이 크게 다릅니다.</li>
+      <li>제작 <b>품질</b>이 오르면 결과물 등급이 올라가 더 비싸게 팔립니다. 품질 3 이상이 안정적으로 나오면 재료를 아끼는 조합도 시험해 보세요.</li>
+      <li>개당 순이익이 <b>0에 가까우면</b> 그 제품은 경쟁이 심한 것입니다. 수요가 몰리는 시즌 초·레이드 오픈 주에만 팔고 평소엔 접는 편이 낫습니다.</li>
+      <li>주문제작(의뢰)으로 받으면 <b>경매장 수수료가 없고</b> 수수료를 따로 받을 수 있습니다. 재료를 손님이 대는 경우 재료비를 원가에서 빼세요.</li>
+    </ul>
+  </details>
+</section>
+
+<h2 class="sec">자주 묻는 질문</h2>
+<div class="faq">
+  <details>
+    <summary>손님팟(버스) 정산은 어떻게 나누나요?</summary>
+    <p>손님이 낸 골드 총액에서 경비(수리·도핑·수수료)를 빼고, 공장 몫을 뺀 나머지를 수행 인원의 가중치 합으로 나눕니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 공장 몫 10%, 수행 5명(탱1·힐1·딜3)이면 분배 풀 207,000골드가 1인당 41,400골드입니다. 탱커·힐러 우대를 주면 그 가중치만큼 딜러 몫이 줄어듭니다.</p>
+  </details>
+  <details>
+    <summary>와우 토큰 가격은 얼마이고 골드로 얼마인가요?</summary>
+    <p>한국(KR) 지역 토큰은 상점에서 22,000원에 판매되고, 경매장 골드 가격은 블리자드가 지역 단위로 정해 약 20분 간격으로 갱신하며 모든 서버가 같은 값을 씁니다. 2026년 12월 기준 KR 본섭 토큰은 36만~40만 골드대에서 움직였습니다(12월 11일 사상 최고 405,359골드). 시세는 하루에도 수만 골드씩 변하므로 거래 직전 경매장에서 확인해 위 계산기에 넣으세요.</p>
+  </details>
+  <details>
+    <summary>경매장 수수료 5%는 어떻게 계산하나요?</summary>
+    <p>경매장에서 물건이 팔리면 등록가의 5%가 수수료로 빠지고 나머지가 우편으로 들어옵니다. 10,000골드에 팔면 9,500골드가 실수령입니다. 반대로 9,500골드를 손에 넣고 싶다면 9,500÷0.95=10,000골드에 등록해야 하고, 원가 8,000골드짜리 물건의 손익분기 등록가는 8,000÷0.95≈8,421골드입니다.</p>
+  </details>
+  <details>
+    <summary>제작 원가와 판매 손익은 어떻게 비교하나요?</summary>
+    <p>재료 수량×단가를 모두 더해 1회 제작 원가를 구하고, 제작 결과 수량으로 나눠 개당 원가를 냅니다. 판매가에서 5% 수수료를 뺀 실수령액이 개당 원가보다 크면 이익입니다. 재료를 그대로 경매장에 파는 것과 완성품으로 만들어 파는 것 중 어느 쪽 실수령이 큰지도 같이 비교해야 하며, 제작 품질(1~5성)과 재료 등급에 따라 결과 수량·원가가 달라집니다.</p>
+  </details>
+  <details>
+    <summary>시간당 골드는 어떻게 계산하나요?</summary>
+    <p>한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 41,400골드 기준으로는 시간당 약 16,560골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다.</p>
+  </details>
+  <details>
+    <summary>한밤(12.1) 시즌2에서도 이 계산기를 쓸 수 있나요?</summary>
+    <p>네. 분배·수수료·환산 계산은 확장팩과 무관하게 같은 식이고, 시세·가격·재료는 모두 직접 입력하는 방식이라 시즌이 바뀌어도 그대로 씁니다. 경매장 수수료 5%와 토큰 가격 22,000원은 한밤 기준입니다. 골드를 현금으로 직접 사고파는 행위는 블리자드 이용약관에 위배되므로, 원화 환산은 토큰 기준 참고값으로만 쓰세요.</p>
+  </details>
+</div>
+
+<footer class="foot">
+  <div>⚔️ 와우 본섭 계산기 · 한밤 12.1 시즌2 기준 · 로그인·광고 없이 무료</div>
+  <div>같이 쓰면 좋은 도구:
+    <a href="https://looda0608-art.github.io/wow-calc/">와우 클래식 골팟·스펙 계산기</a> ·
+    <a href="https://looda0608-art.github.io/ssalmuk-calc/">MMORPG 쌀먹 순수익 계산기</a> ·
+    <a href="https://looda0608-art.github.io/">계산기 모음</a>
+  </div>
+  <div style="margin-top:6px;opacity:.8">기본값은 모두 예시입니다. 시세·가격은 서버와 시점에 따라 다르며, 계산 결과는 참고용입니다. 월드 오브 워크래프트는 블리자드 엔터테인먼트의 상표이며 이 사이트는 블리자드와 무관합니다.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(id){ var v = parseFloat(($(id)||{}).value); return isFinite(v) ? v : 0; }
+  function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
+  function nf(n){ return Math.round(n||0).toLocaleString('ko-KR'); }
+  function nf1(n){ return (Math.round((n||0)*10)/10).toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:1}); }
+  function nf2(n){ return (Math.round((n||0)*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2}); }
+  function wonTxt(w){ return '약 ' + nf(w) + '원'; }
+
+  /* 토큰 기준 원화 환율 (1만 골드당 원) */
+  function per10k(){
+    var tg = num('t-gold'), tk = num('t-krw');
+    if (tg <= 0 || tk <= 0) return 0;
+    return tk / tg * 10000;
+  }
+  function goldToKrw(g){ var r = per10k(); return r > 0 ? g * r / 10000 : 0; }
+  function krwTxtOrDash(v, fallback){ return per10k() > 0 ? wonTxt(v) : (fallback || '토큰 시세를 넣으면 원화로 표시'); }
+
+  /* ---------- 탭 ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  Array.prototype.forEach.call(tabs, function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+      t.classList.add('on'); t.setAttribute('aria-selected','true');
+      var name = t.getAttribute('data-tab');
+      Array.prototype.forEach.call(document.querySelectorAll('.panel'), function(p){ p.classList.remove('on'); });
+      var p = $('panel-' + name);
+      if (p) p.classList.add('on');
+      if (window.gtag) gtag('event', 'tab_view', { tab_name: name });
+      if (history.replaceState) history.replaceState(null, '', '#' + name);
+    });
+  });
+  if (location.hash) {
+    var ht = document.querySelector('.tab[data-tab="' + location.hash.slice(1) + '"]');
+    if (ht) ht.click();
+  }
+
+  /* ---------- 1. 분배 ---------- */
+  function mode(){
+    var r = document.querySelector('input[name="r-mode"]:checked');
+    return r ? r.value : 'carry';
+  }
+  function syncMode(){
+    var carry = mode() === 'carry';
+    $('r-carry-fields').style.display = carry ? '' : 'none';
+    $('r-total-fields').style.display = carry ? 'none' : '';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="r-mode"]'), function(r){
+    r.addEventListener('change', function(){ syncMode(); calcDist(); });
+  });
+
+  var lastDist = { dealer:0, tank:0, heal:0 };
+
+  function calcDist(){
+    var gross = mode() === 'carry'
+      ? Math.max(0, Math.floor(num('r-buyers'))) * Math.max(0, num('r-price'))
+      : Math.max(0, num('r-total'));
+
+    var members = Math.max(1, Math.floor(num('r-members')));
+    var tanks = clamp(Math.floor(num('r-tanks')), 0, members);
+    var heals = clamp(Math.floor(num('r-heals')), 0, members - tanks);
+    var dealers = Math.max(0, members - tanks - heals);
+    var expense = Math.max(0, num('r-expense'));
+    var hours = Math.max(0, num('r-hours'));
+
+    var pool0 = Math.max(0, gross - expense);
+    var leaderPct = clamp(num('r-leader-pct'), 0, 100);
+    var leader = pool0 * leaderPct / 100;
+    var pool = Math.max(0, pool0 - leader);
+
+    var wT = 1 + Math.max(0, num('r-tank-pct')) / 100;
+    var wH = 1 + Math.max(0, num('r-heal-pct')) / 100;
+    var units = tanks * wT + heals * wH + dealers;
+    var unit = units > 0 ? pool / units : 0;
+
+    var tankPay = Math.floor(unit * wT);
+    var healPay = Math.floor(unit * wH);
+    var dealerPay = Math.floor(unit);
+    var distributed = tankPay * tanks + healPay * heals + dealerPay * dealers;
+    var remain = Math.max(0, Math.floor(pool) - distributed);
+    var gphTotal = hours > 0 ? gross / hours : 0;
+    var gphDealer = hours > 0 ? dealerPay / hours : 0;
+
+    lastDist = { dealer: dealerPay, tank: tankPay, heal: healPay, pool: pool, leader: leader, remain: remain,
+                 members: members, dealers: dealers, tanks: tanks, heals: heals, gross: Number(gross), expense: expense, remainG: remain };
+
+    $('r-pay-dealer').innerHTML = nf(dealerPay) + '<em>G</em>';
+    $('r-pay-tank').innerHTML = nf(tankPay) + '<em>G</em>';
+    $('r-pay-heal').innerHTML = nf(healPay) + '<em>G</em>';
+    $('r-krw-dealer').textContent = krwTxtOrDash(goldToKrw(dealerPay), '딜러 1인 원화');
+    $('r-krw-tank').textContent = krwTxtOrDash(goldToKrw(tankPay));
+    $('r-krw-heal').textContent = krwTxtOrDash(goldToKrw(healPay));
+    $('r-pool').innerHTML = nf(pool) + '<em>G</em>';
+    $('r-pool-note').textContent = '총 ' + nf(gross) + 'G − 경비 ' + nf(expense) + 'G − 공장 ' + nf(leader) + 'G';
+    $('r-leader').innerHTML = nf(leader) + '<em>G</em>';
+    $('r-leader-krw').textContent = krwTxtOrDash(goldToKrw(leader));
+    $('r-gph').innerHTML = nf(gphDealer) + '<em>G/h</em>';
+    $('r-gph-note').textContent = '총액 기준 ' + nf(gphTotal) + ' G/h';
+
+    /* 경고 */
+    var msgs = [];
+    if (dealers === 0 && tanks + heals > 0) msgs.push('딜러가 0명입니다. 수행 인원·탱커·힐러 수를 확인하세요.');
+    if (num('r-tanks') + num('r-heals') > num('r-members')) msgs.push('탱커+힐러 수가 수행 인원보다 많아 자동으로 줄였습니다.');
+    if (expense > gross) msgs.push('경비가 총 골드보다 큽니다. 분배금이 0이 됩니다.');
+    if (leaderPct > 50) msgs.push('공장 몫이 50%를 넘습니다. 의도한 값인지 확인하세요.');
+    if (mode() === 'carry' && num('r-price') <= 0) msgs.push('손님 1인당 골드를 입력하세요.');
+    var w = $('r-warn');
+    if (msgs.length){ w.style.display = 'block'; w.textContent = '⚠ ' + msgs.join(' '); }
+    else { w.style.display = 'none'; }
+
+    /* 복붙 문구 */
+    var L = [];
+    L.push('[분배 정산]');
+    if (mode() === 'carry') L.push('손님 ' + Math.floor(num('r-buyers')) + '명 × ' + nf(num('r-price')) + 'G = ' + nf(gross) + 'G');
+    else L.push('총 골드 ' + nf(gross) + 'G');
+    L.push('경비 ' + nf(expense) + 'G' + (leader > 0 ? ' · 공장 몫 ' + nf(leader) + 'G(' + Math.round(leaderPct) + '%)' : ''));
+    L.push('분배 풀 ' + nf(pool) + 'G · 수행 ' + members + '명 (탱' + tanks + '/힐' + heals + '/딜' + dealers + ')');
+    L.push('· 탱커 1인 : ' + nf(tankPay) + 'G' + (tanks > 1 ? ' (x' + tanks + ')' : ''));
+    L.push('· 힐러 1인 : ' + nf(healPay) + 'G' + (heals > 1 ? ' (x' + heals + ')' : ''));
+    L.push('· 딜러 1인 : ' + nf(dealerPay) + 'G' + (dealers > 1 ? ' (x' + dealers + ')' : ''));
+    if (remain > 0) L.push('· 잔여 : ' + nf(remain) + 'G (경비 이월)');
+    if (hours > 0) L.push('소요 ' + nf2(hours) + '시간 · 시간당 ' + nf(gphDealer) + 'G');
+    if (per10k() > 0) L.push('※ 토큰 시세 ' + nf(num('t-gold')) + 'G/' + nf(num('t-krw')) + '원 기준 딜러 ' + nf(goldToKrw(dealerPay)) + '원');
+    L.push('수고하셨습니다!');
+    $('r-text').value = L.join('\n');
+
+    updateRateNote();
+  }
+
+  function updateRateNote(){
+    var r = per10k();
+    var el = $('rate-note');
+    if (r > 0) el.textContent = '토큰 ' + nf(num('t-gold')) + 'G · 1만 골드 ≈ ' + nf(r) + '원 · 1골드 ≈ ' + (Math.round(1000 * num('t-krw') / num('t-gold')) / 1000) + '원';
+    else el.textContent = '토큰 시세를 넣으면 모든 탭의 원화 환산에 반영됩니다';
+  }
+
+  /* ---------- 2. 토큰 ---------- */
+  function calcToken(){
+    var tg = Math.max(0, num('t-gold'));
+    var tk = Math.max(0, num('t-krw'));
+    var per10 = per10k();
+    var goldPerWon = tk > 0 ? tg / tk : 0;
+    var wonPerGold = tg > 0 ? tk / tg : 0;
+
+    $('t-per10k').innerHTML = nf(per10) + '<em>원</em>';
+    $('t-per10k-note').textContent = '1골드 ' + (Math.round(wonPerGold * 1000) / 1000) + '원';
+    $('t-goldperwon').innerHTML = nf2(goldPerWon) + '<em>G</em>';
+    $('t-wonpergold').innerHTML = (Math.round(wonPerGold * 1000) / 1000) + '<em>원</em>';
+
+    var myGold = Math.max(0, num('t-mygold'));
+    var tokens = tg > 0 ? myGold / tg : 0;
+    var fullTokens = Math.floor(tokens);
+    var leftGold = myGold - fullTokens * tg;
+
+    $('t-tokens').textContent = nf2(tokens) + ' 개';
+    $('t-tokens-note').textContent = '게임시간 ' + nf1(tokens * 30) + '일 (온전한 토큰 ' + fullTokens + '개)';
+    $('t-value').innerHTML = nf(myGold * wonPerGold) + '<em>원</em>';
+    $('t-days').innerHTML = nf1(tokens * 30) + '<em>일</em>';
+    $('t-days-note').textContent = '토큰 ' + nf2(tokens) + '개';
+    $('t-left').innerHTML = nf(leftGold) + '<em>G</em>';
+    $('t-left-note').textContent = '토큰 ' + fullTokens + '개 교환 후';
+
+    var tDays = Math.max(0, num('t-target-days'));
+    var needTokens = Math.ceil(tDays / 30);
+    var needGold = needTokens * tg;
+    var gph = Math.max(0, num('t-gph'));
+    var needHours = gph > 0 ? needGold / gph : 0;
+
+    $('t-need').innerHTML = nf(needGold) + '<em>G</em>';
+    $('t-need-note').textContent = '토큰 ' + needTokens + '개 · ' + (needTokens * 30) + '일';
+    $('t-need-hours').innerHTML = (needHours > 0 ? nf1(needHours) : '—') + '<em>시간</em>';
+    $('t-need-hours-note').textContent = gph > 0 ? '시간당 ' + nf(gph) + 'G 기준' : '파밍 속도를 입력하세요';
+    $('t-need-krw').innerHTML = nf(needTokens * tk) + '<em>원</em>';
+
+    /* 시세별 표 */
+    var tb = $('t-table').querySelector('tbody');
+    var rows = '';
+    [240000, 280000, 320000, 360000, 400000, 440000].forEach(function(g){
+      var p10 = g > 0 ? tk / g * 10000 : 0;
+      var mineVal = myGold * (tk / g);
+      rows += '<tr><td>' + nf(g) + ' G</td><td class="amt">' + nf(p10) + ' 원</td><td class="amt">' + nf(g * 3) + ' G</td><td class="amt">' + nf(mineVal) + ' 원</td></tr>';
+    });
+    tb.innerHTML = rows;
+
+    var days = $('t-days');
+    var t2 = tokens * 30;
+    if (tokens > 0 && t2 < 30) { days.className = 'rv neg'; } else { days.className = 'rv'; }
+  }
+
+  /* ---------- 3. 경매장 ---------- */
+  function calcAH(){
+    var list = Math.max(0, num('a-list'));
+    var fee = clamp(num('a-fee'), 0, 50);
+    var stack = Math.max(1, Math.floor(num('a-stack')));
+    var net = list * (1 - fee / 100);
+    var feeAmt = list - net;
+
+    $('a-net').innerHTML = nf(net) + '<em>G</em>';
+    $('a-net-note').textContent = '개당 · 수수료 ' + nf(feeAmt) + ' G';
+    $('a-net-stack').innerHTML = nf(net * stack) + '<em>G</em>';
+    $('a-net-stack-note').textContent = stack + '개 묶음 · 등록가 ' + nf(list * stack) + ' G';
+    $('a-fee-amt').innerHTML = nf(feeAmt) + '<em>G</em>';
+    $('a-fee-note').textContent = '등록가의 ' + fee + '%';
+
+    var target = Math.max(0, num('a-target'));
+    var need = fee < 100 ? target / (1 - fee / 100) : 0;
+    $('a-need').textContent = nf(Math.ceil(need)) + ' G';
+    $('a-need-note').textContent = '수수료 ' + nf(Math.ceil(need) - target) + ' G 포함';
+
+    var cost = Math.max(0, num('a-cost'));
+    var be = fee < 100 ? cost / (1 - fee / 100) : 0;
+    $('a-breakeven').textContent = nf(Math.ceil(be)) + ' G';
+
+    var profit = net - cost;
+    var margin = net > 0 ? profit / net * 100 : 0;
+    var pEl = $('a-profit');
+    pEl.innerHTML = nf(profit) + '<em>G</em>';
+    pEl.className = 'rv ' + (profit >= 0 ? 'pos' : 'neg');
+    $('a-profit-note').textContent = '실수령 ' + nf(net) + ' − 원가 ' + nf(cost) + ' G';
+    $('a-margin').innerHTML = nf1(margin) + '<em>%</em>';
+    $('a-nofee').innerHTML = nf(list - net) + '<em>G</em>';
+    $('a-nofee').parentNode.querySelector('.rw').textContent = '직접 거래 대비 손해';
+  }
+
+  /* ---------- 4. 제작 ---------- */
+  var PRESETS = {
+    flask: {
+      rows: [ {name:'재료 약초 A (3등급)', qty:3, price:250}, {name:'재료 약초 B', qty:2, price:150}, {name:'마법 정수', qty:1, price:350} ],
+      qty: 1, sell: 2200
+    },
+    potion: {
+      rows: [ {name:'재료 약초 A', qty:2, price:90}, {name:'용매', qty:1, price:60} ],
+      qty: 2, sell: 320
+    },
+    food: {
+      rows: [ {name:'고기·생선', qty:5, price:40}, {name:'양념', qty:1, price:120} ],
+      qty: 5, sell: 95
+    },
+    enchant: {
+      rows: [ {name:'마법 부여 재료', qty:4, price:1800}, {name:'정수 가루', qty:1, price:900} ],
+      qty: 1, sell: 12000
+    }
+  };
+
+  function addRow(item){
+    var tr = document.createElement('tr');
+    var it = item || { name:'', qty:1, price:0 };
+    tr.innerHTML =
+      '<td><input type="text" class="c-name" value="' + String(it.name).replace(/"/g,'&quot;') + '" aria-label="재료 이름"></td>' +
+      '<td><input type="number" class="c-qty" value="' + it.qty + '" min="0" step="1" inputmode="numeric" aria-label="수량"></td>' +
+      '<td><input type="number" class="c-price" value="' + it.price + '" min="0" step="10" inputmode="numeric" aria-label="단가 골드"></td>' +
+      '<td class="amt">0 G</td>' +
+      '<td class="del"><button type="button" aria-label="행 삭제">×</button></td>';
+    $('c-tbody').appendChild(tr);
+    tr.querySelector('.c-qty').addEventListener('input', calcCraft);
+    tr.querySelector('.c-price').addEventListener('input', calcCraft);
+    tr.querySelector('.del button').addEventListener('click', function(){
+      if ($('c-tbody').querySelectorAll('tr').length <= 1) return;
+      tr.parentNode.removeChild(tr); calcCraft();
+    });
+    return tr;
+  }
+
+  function loadPreset(key){
+    var p = PRESETS[key] || PRESETS.flask;
+    $('c-tbody').innerHTML = '';
+    p.rows.forEach(function(r){ addRow(r); });
+    $('c-qty').value = p.qty;
+    $('c-sell').value = p.sell;
+    calcCraft();
+  }
+
+  function calcCraft(){
+    var rows = $('c-tbody').querySelectorAll('tr');
+    var matTotal = 0;
+    Array.prototype.forEach.call(rows, function(tr){
+      var q = parseFloat(tr.querySelector('.c-qty').value) || 0;
+      var p = parseFloat(tr.querySelector('.c-price').value) || 0;
+      var amt = q * p;
+      matTotal += amt;
+      var cell = tr.querySelector('.amt');
+      if (cell) cell.textContent = nf(amt) + ' G';
+    });
+
+    var craftQty = Math.max(1, Math.floor(num('c-qty')));
+    var sell = Math.max(0, num('c-sell'));
+    var fee = clamp(num('c-fee'), 0, 50);
+
+    var costPerUnit = matTotal / craftQty;
+    var netPerUnit = sell * (1 - fee / 100);
+    var profitPerUnit = netPerUnit - costPerUnit;
+    var totalProfit = profitPerUnit * craftQty;
+    var margin = netPerUnit > 0 ? profitPerUnit / netPerUnit * 100 : 0;
+    var rawNet = matTotal * (1 - fee / 100);
+    var craftNet = netPerUnit * craftQty;
+    var diff = craftNet - rawNet;
+
+    $('c-cost').innerHTML = nf(matTotal) + '<em>G</em>';
+    $('c-cost-note').textContent = '개당 ' + nf(costPerUnit) + ' G';
+    $('c-net').innerHTML = nf(netPerUnit) + '<em>G</em>';
+    $('c-net-note').textContent = '판매가 ' + nf(sell) + ' G · 수수료 ' + fee + '%';
+
+    var pe = $('c-profit');
+    pe.innerHTML = nf(profitPerUnit) + '<em>G</em>';
+    pe.className = 'rv ' + (profitPerUnit > 0 ? 'pos' : (profitPerUnit < 0 ? 'neg' : ''));
+    $('c-margin-note').textContent = '마진 ' + nf1(margin) + '% · 개당 원가 ' + nf(costPerUnit) + ' G';
+
+    var te = $('c-total-profit');
+    te.innerHTML = nf(totalProfit) + '<em>G</em>';
+    te.className = 'rv ' + (totalProfit > 0 ? 'pos' : (totalProfit < 0 ? 'neg' : ''));
+    $('c-total-note').textContent = craftQty + '개 제작 · 개당 ' + nf(profitPerUnit) + ' G';
+
+    $('c-raw').innerHTML = nf(rawNet) + '<em>G</em>';
+    var ce = $('c-compare');
+    ce.innerHTML = nf(diff) + '<em>G</em>';
+    ce.className = 'rv ' + (diff > 0 ? 'pos' : (diff < 0 ? 'neg' : ''));
+    $('c-compare-note').textContent = diff > 0 ? '제작이 ' + nf(diff) + ' G 유리' : (diff < 0 ? '재료 판매가 ' + nf(-diff) + ' G 유리' : '차이 없음');
+  }
+
+  /* ---------- 복사 ---------- */
+  function copyText(btnId, boxId, doneId){
+    $(btnId).addEventListener('click', function(){
+      var box = $(boxId);
+      box.removeAttribute('readonly');
+      box.select();
+      box.setSelectionRange(0, 99999);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+      box.setAttribute('readonly','readonly');
+      function flash(){
+        var d = $(doneId);
+        d.classList.add('on');
+        setTimeout(function(){ d.classList.remove('on'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(flash, function(){ if (ok) flash(); });
+      } else if (ok) { flash(); }
+      if (window.gtag) gtag('event', 'copy_text', { box: boxId });
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  var inputs = document.querySelectorAll('#panel-dist input, #panel-token input, #panel-ah input, #panel-craft input');
+  Array.prototype.forEach.call(inputs, function(el){
+    el.addEventListener('input', function(){ calcAll(); });
+    el.addEventListener('change', function(){ calcAll(); });
+  });
+
+  $('c-add').addEventListener('click', function(){ addRow(null); calcCraft(); });
+  $('c-reset').addEventListener('click', function(){ loadPreset('flask'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function(b){
+    b.addEventListener('click', function(){
+      loadPreset(b.getAttribute('data-preset'));
+      if (window.gtag) gtag('event', 'craft_preset', { preset: b.getAttribute('data-preset') });
+    });
+  });
+
+  function calcAll(){ syncMode(); calcToken(); calcDist(); calcAH(); calcCraft(); }
+
+  copyText('r-copy', 'r-text', 'r-copied');
+  loadPreset('flask');
+  calcAll();
+})();
+</script>
+</body>
+</html>
