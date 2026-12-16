@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>포에버 스탯 EP 비교기 · 장인의 계약서 원가 계산기 | 무기 숙련 300·305·308 강타·적중 캡</title>
+<meta name="description" content="포에버(1.60.1) Lv.60·레이드 보스 Lv.63 기준 무기 숙련 300·305·308별 강타(글랜싱) 피해·회피·무막·적중 캡을 계산하고, 치명타 1%·적중 1%를 전투력(EP)으로 환산해 장비 가치를 비교합니다. 장인의 계약서 150종은 경매장 실시간 시세로 총 원가와 평판 1점당 골드를 자동 계산. 로그인·설치 없이 무료.">
+<meta name="keywords" content="와우 포에버 계산기, 포에버 스탯, EP 계산기, 무기 숙련, 글랜싱, 강타 피해, 적중 캡 6% 9%, 방어 숙련 440, 장인의 계약서, 계약서 원가, 평판 1점당, 수습 숙련 전문 계약서">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0b0a07">
+<link rel="canonical" href="https://looda0608-art.github.io/wow-forever-tools/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="포에버 스탯·계약서 계산기">
+<meta property="og:title" content="포에버 스탯 EP 비교기 · 장인의 계약서 원가 계산기">
+<meta property="og:description" content="무기 숙련 300·305·308 강타/회피/무막/적중 캡과 치명타·적중 EP 환산, 계약서 150종 경매장 원가까지 한 페이지.">
+<meta property="og:url" content="https://looda0608-art.github.io/wow-forever-tools/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="포에버 스탯 EP 비교기 · 계약서 원가 계산기">
+<meta name="twitter:description" content="무기 숙련별 강타·적중 캡 계산 + 계약서 경매장 원가 자동 계산.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='72' font-size='52' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "포에버 스탯 EP 비교기 · 장인의 계약서 원가 계산기",
+      "alternateName": "무기 숙련 강타·적중 캡 계산기 + 장인의 계약서 평판 효율 계산기",
+      "url": "https://looda0608-art.github.io/wow-forever-tools/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko-KR",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "Lv.63 레이드 보스 기준 무기 숙련 300·305·308의 미스·회피·무막·강타 피해와 적중 캡을 계산하고 치명타·적중을 전투력 등가(EP)로 환산합니다. 장인의 계약서 150종은 경매장 최신 시세로 총 원가와 평판 1점당 골드를 계산합니다.",
+      "featureList": [
+        "무기 숙련 300·305·308별 강타(글랜싱) 피해·회피·무막·적중 캡",
+        "치명타 1%·적중 1%의 전투력(EP) 환산",
+        "방어 숙련 440 치명타 면역 계산",
+        "장인의 계약서 150종 경매장 원가·평판 효율",
+        "로그인 없는 개인 설정 저장"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "무기 숙련 305가 왜 그렇게 중요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "63레벨 보스(방어 숙련 315)를 상대로 무기 숙련 300은 특수 공격 미스가 8%이고, 게임 코드가 장비·특성의 적중 1%를 무시해서 실제 적중 캡은 9%가 됩니다. 무기 숙련이 305가 되면 이 1% 무시가 사라져 캡이 6%로 내려가고, 강타 피해도 65%에서 85%로 올라갑니다."}},
+        {"@type": "Question", "name": "강타(글랜싱) 피해는 어디까지 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "평타의 40%가 강타로 나가고, 300에서는 피해가 65%만 들어갑니다. 305에서 85%, 306에서 89%, 307에서 93%, 308에서 95%로 올라가며 308이 실질 상한입니다."}},
+        {"@type": "Question", "name": "적중 1%는 전투력 얼마와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "평타·특수 공격 비중과 무기 숙련에 따라 달라지지만, 이 계산기는 14 전투력 = 평타 1 DPS 관계식을 써서 사용자의 무기 공격력·치명타·적중 상황에서 1% 적중이 늘리는 피해를 전투력으로 환산합니다."}},
+        {"@type": "Question", "name": "장인의 계약서는 어떤 걸 깨야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 값과 요구 제작품 값을 더한 총 원가를 등급 평판(수습 175·숙련 225·전문 300)으로 나눈 '평판 1점당 골드'가 낮은 것부터 처리하는 게 효율적입니다. 계산기는 경매장 최저가를 자동으로 넣어 정렬해 줍니다."}},
+        {"@type": "Question", "name": "방어 숙련 440은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "보스의 치명타를 완전히 막는 방어 숙련 기준입니다. 보스가 63레벨일 때 방어 숙련 440에서 보스의 치명타율이 0이 됩니다."}}
+      ]
+    },
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://looda0608-art.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "포에버 스탯·계약서 계산기", "item": "https://looda0608-art.github.io/wow-forever-tools/"}
+    ]}
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{
+  --bg:#0b0a07;--panel:#15120c;--panel2:#110f0a;--line:#2a2318;--line2:#3a3020;
+  --text:#efe6d3;--muted:#a2977f;--gold:#f0c46a;--gold2:#ffd98a;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:940px;padding:14px 12px 40px;background:radial-gradient(900px 420px at 50% -160px,#2a2213 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#e3c07a}
+header{text-align:center;padding:4px 0 10px}
+h1{font-size:clamp(19px,5.1vw,26px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.3}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:12.7px;margin:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:6px;z-index:30;margin:12px 0}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;
+  padding:10px 3px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+.tab b{font-size:15px;font-weight:400}
+.tab.on{background:linear-gradient(180deg,#3a2a10,#2a1e0b);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:13.3px;margin:14px 0 7px;color:var(--gold2)}
+.mini{font-size:11.7px;color:var(--muted);line-height:1.65}
+label.f{display:block;font-size:11.5px;color:var(--muted);margin:0 0 4px;font-weight:700}
+input,select{font:inherit;font-size:14px;color:var(--text);background:#0d0b07;border:1px solid var(--line2);border-radius:10px;padding:10px 11px;width:100%;outline:none}
+input:focus,select:focus{border-color:#8a6a2a;box-shadow:0 0 0 3px rgba(138,106,42,.16)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fields .full{grid-column:1/-1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font:inherit;font-size:12.4px;font-weight:800;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.on{background:linear-gradient(180deg,#b98a1f,#8a6512);color:#fff6dd;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.fields{grid-template-columns:repeat(4,1fr)}.fields .full{grid-column:auto}}
+table.c{width:100%;border-collapse:collapse;font-size:12.8px}
+table.c th{font-size:11px;color:var(--muted);text-align:right;font-weight:800;padding:0 5px 7px;white-space:nowrap}
+table.c th:first-child{text-align:left}
+table.c td{padding:7px 5px;border-top:1px solid #221c12;text-align:right;white-space:nowrap}
+table.c td:first-child{text-align:left;white-space:normal}
+table.c tr.hl td{background:rgba(240,196,106,.07)}
+table.c tr.hl td:first-child{color:var(--gold2);font-weight:800}
+.rbox{background:#100d08;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.rbox b{display:block;font-size:19px;color:var(--gold2);font-weight:900;letter-spacing:-.01em}
+.rbox span{font-size:11.4px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #221c12;font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv b{color:var(--gold2);font-weight:800}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;border:1px solid var(--line2);color:#cbbfa4;background:#14110b}
+.badge.good{color:#0b1a10;background:var(--ok);border-color:transparent}
+.badge.bad{color:#1b0a08;background:var(--bad);border-color:transparent}
+.badge.warn{color:#1b1405;background:var(--warn);border-color:transparent}
+.item{border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-bottom:7px;background:linear-gradient(180deg,#15110a,#110e08)}
+.item .nm{font-size:14px;font-weight:800;line-height:1.35}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.pr{background:#0b0906;border:1px solid #241d13;border-radius:9px;padding:6px 7px}
+.pr i{display:block;font-style:normal;font-size:10px;color:var(--muted);margin-bottom:2px}
+.pr b{font-size:12.5px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;font-size:11.4px;color:var(--muted);align-items:center}
+.g{color:#f5c451}.s{color:#cfd8e3}.c{color:#d08a55}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 10px;line-height:1.8}
+.btn{appearance:none;border:1px solid var(--line2);background:#1a150d;color:#e6d9c0;font:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.gold{background:linear-gradient(180deg,#b98a1f,#8a6512);border-color:#d9a83a;color:#fff6dd}
+.btn.sm{padding:7px 10px;font-size:12px;border-radius:9px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.warnbox{border:1px solid #5b4415;background:#1a1408;border-radius:12px;padding:11px 12px;font-size:12.3px;color:#e7d3a6;line-height:1.65}
+.kmc{max-width:100%;margin:16px 0 8px;padding:16px 17px;display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#141009;border:1px solid #33291a;border-radius:16px;text-align:left}
+.kmc-in{flex:1 1 260px;min-width:0}
+.kmc-tag{display:inline-block;font-size:11px;font-weight:800;color:#f0c46a;background:rgba(240,196,106,.12);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.kmc-t{margin:0 0 5px;font-size:14.5px;font-weight:800;line-height:1.45}
+.kmc-d{margin:0;font-size:12.5px;line-height:1.6;color:#a2977f}
+.kmc-act{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13px;font-weight:800;padding:10px 15px;border-radius:10px;white-space:nowrap}
+.kmc-lnk{font-size:12.2px;color:#a2977f;text-decoration:underline}
+nav.rel{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+nav.rel a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#14110b;border:1px solid var(--line);border-radius:12px;padding:12px 13px;text-decoration:none;color:#e6d9c0;font-size:13.5px;font-weight:800}
+nav.rel a span{color:#6e6250;font-size:18px}
+@media(min-width:720px){nav.rel{grid-template-columns:1fr 1fr 1fr}}
+footer{margin-top:20px;font-size:12.2px;color:#8b8170;text-align:center;line-height:1.9}
+footer a{color:#e3c07a;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#1a150d;border:1px solid var(--line2);color:#efe6d3;font-size:13px;font-weight:800;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔️ 포에버 <span>스탯 EP</span> 비교기 · <span>계약서</span> 원가</h1>
+  <p class="sub">무기 숙련 300·305·308 강타·회피·무막·적중 캡 + 장인의 계약서 150종 경매장 원가</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" data-tab="ep" role="tab" aria-selected="true"><b>🎯</b>스탯 EP</button>
+  <button class="tab" data-tab="writ" role="tab" aria-selected="false"><b>📜</b>계약서 원가</button>
+  <button class="tab" data-tab="info" role="tab" aria-selected="false"><b>📖</b>계산 근거</button>
+</div>
+
+<!-- ===== EP ===== -->
+<section id="tab-ep">
+  <div class="panel">
+    <h2>🎯 내 캐릭터 기준 계산</h2>
+    <div class="chips" id="classChips" style="margin-bottom:11px"></div>
+    <div class="fields">
+      <div><label class="f" for="ws">무기 숙련</label><input type="number" id="ws" value="305" min="290" max="320" step="1" inputmode="numeric"></div>
+      <div><label class="f" for="hitg">장비 적중 (%)</label><input type="number" id="hitg" value="6" min="0" max="20" step="0.5" inputmode="decimal"></div>
+      <div><label class="f" for="crit">치명타 (%)</label><input type="number" id="crit" value="25" min="0" max="80" step="0.5" inputmode="decimal"></div>
+      <div><label class="f" for="ap">전투력</label><input type="number" id="ap" value="1400" min="0" max="6000" step="10" inputmode="numeric"></div>
+      <div><label class="f" for="wdps">무기 공격력 (DPS)</label><input type="number" id="wdps" value="60" min="1" max="200" step="0.1" inputmode="decimal"></div>
+      <div><label class="f" for="dw">쌍수 여부</label><select id="dw"><option value="0">한손·양손 (쌍수 아님)</option><option value="1">쌍수 (평타 미스 +19%)</option></select></div>
+      <div><label class="f" for="ytime">특수 공격 비중 (%)</label><input type="number" id="ytime" value="45" min="0" max="100" step="5" inputmode="numeric"></div>
+      <div><label class="f" for="defcap">방어 숙련</label><input type="number" id="defcap" value="0" min="0" max="500" step="1" inputmode="numeric"></div>
+    </div>
+    <p class="mini" style="margin:9px 0 0">레이드 보스 = 63레벨 · 방어 숙련 315 기준입니다. 특수 공격 비중은 로그에서 노란색(특수) 피해 비율을 넣으면 EP가 더 정확해집니다.</p>
+  </div>
+
+  <div class="panel">
+    <h2>공격 테이블 (보스 뒤에서 공격 기준)</h2>
+    <div class="scroll"><table class="c" id="tblAtk">
+      <thead><tr><th>항목</th><th>값</th><th>설명</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:11px">
+      <div class="rbox"><b id="rWhite">—</b><span>평타 기대 피해 계수 (1.00 = 노미스·노강타)</span></div>
+      <div class="rbox"><b id="rYellow">—</b><span>특수 공격 기대 피해 계수</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>EP 환산 — 1%는 전투력 얼마인가</h2>
+    <div class="scroll"><table class="c" id="tblEp">
+      <thead><tr><th>스탯 1단위</th><th>전투력 등가</th><th>피해 증가</th><th>메모</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="mini" style="margin:9px 0 0">14 전투력 = 평타 1 DPS 관계와 위 공격 테이블로 계산한 <b>모델 기반 추정치</b>입니다. 특성·무기 종류·전투 시간에 따라 실제 값은 달라지니 장비 비교의 상대 지표로 쓰세요.</p>
+  </div>
+
+  <div class="panel">
+    <h2>무기 숙련 300 · 305 · 308 비교</h2>
+    <div class="scroll"><table class="c" id="tblWs">
+      <thead><tr><th>무기 숙련</th><th>미스</th><th>회피</th><th>무막</th><th>강타 피해</th><th>적중 캡</th><th>평타 계수</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="mini" style="margin:9px 0 0">강타(글랜싱)는 평타의 40%에서 발생하며 확률은 무기 숙련과 무관합니다. 피해 감소만 300 → 35%, 305 → 15%, 307 → 7%, 308 → 5%로 줄어듭니다.</p>
+  </div>
+
+  <div class="panel" id="tankPanel" hidden>
+    <h2>탱커: 방어 숙련과 치명타 면역</h2>
+    <div id="tankOut"></div>
+    <p class="mini" style="margin:8px 0 0">보스(63레벨)의 치명타는 방어 숙련 440에서 0%가 됩니다. 방어 숙련 1당 회피·무막·방패막기와 피해 감소가 함께 올라가므로, 440 미만이면 그 차이만큼 치명타 위험이 남습니다.</p>
+  </div>
+</section>
+
+<!-- ===== 계약서 ===== -->
+<section id="tab-writ" hidden>
+  <div class="panel">
+    <h2>📜 장인의 계약서 150종 원가·평판 효율</h2>
+    <p class="mini" style="margin:0 0 10px">경매장 최저가로 <b>계약서 값 + 요구 제작품 값 × 수량</b>을 계산해 총 원가와 <b>평판 1점당 골드</b>를 냅니다. 값을 매길 수 없는 계약서(요구품 매물 없음)는 아래로 밀립니다.</p>
+    <div class="bar" style="margin:0 0 10px">
+      <select id="wFac" style="flex:1 1 130px;width:auto"><option value="alliance">얼라이언스 시세</option><option value="horde">호드 시세</option><option value="blackwater">검은바다 시세</option></select>
+      <select id="wRank" style="flex:1 1 120px;width:auto"><option value="">전체 등급</option><option value="수습">수습 (평판 175)</option><option value="숙련">숙련 (평판 225)</option><option value="전문">전문 (평판 300)</option></select>
+      <select id="wProf" style="flex:1 1 120px;width:auto"><option value="">전체 직업</option></select>
+      <select id="wSort" style="flex:1 1 140px;width:auto">
+        <option value="per">평판 1점당 싼 순</option>
+        <option value="cost">총 원가 싼 순</option>
+        <option value="writ">계약서 시세 싼 순</option>
+        <option value="name">이름순</option>
+      </select>
+    </div>
+    <input type="search" id="wq" placeholder="계약서·품목 이름 검색 (예: 비약, 룬매듭)" style="margin-bottom:10px">
+    <div class="grid2">
+      <div class="rbox"><b id="wBest">—</b><span>가장 싼 평판 1점당</span></div>
+      <div class="rbox"><b id="wCount">—</b><span>지금 계산 가능한 계약서</span></div>
+    </div>
+    <p class="mini" style="margin:9px 0 0" id="wUpdated">경매장 시세 불러오는 중…</p>
+  </div>
+  <div id="wList"></div>
+  <div class="panel" style="text-align:center">
+    <a class="btn gold" href="/wow-ah/#tab=search">💬 경매장 시세 조회기로 이동</a>
+  </div>
+</section>
+
+<!-- ===== 근거 ===== -->
+<section id="tab-info" hidden>
+  <div class="panel">
+    <h2>📖 계산에 쓴 값과 출처</h2>
+    <h3>공격 테이블 (정확히 알려진 값)</h3>
+    <p class="mini">
+      63레벨 몹(방어 숙련 315) 기준 · Blizzard가 공식 확인한 값: 같은 레벨 몹 회피 5%, 레벨 1당 +0.5%(→ +3레벨 6.5%), +3레벨 무막 14%, +3레벨 미스 8%, 레벨 1당 치명타 −1%(→ −3%).<br>
+      미스 공식(Beaza): 방어 숙련 − 무기 숙련 ≤ 10이면 5 + 차이×0.1, 11 이상이면 5 + 차이×0.2. 300 → 8%, 305 → 6%, 308 → 5.7%.<br>
+      적중 캡: 무기 숙련이 305 미만이면 게임이 장비·특성의 적중 첫 1%를 무시해 캡이 미스 +1%가 됩니다(300 → 9%, 305 → 6%).<br>
+      강타: 평타의 40%가 강타, 피해 계수 300=0.65 · 301=0.69 · 302=0.73 · 303=0.77 · 304=0.81 · 305=0.85 · 306=0.89 · 307=0.93 · 308 이상=0.95.
+    </p>
+    <h3>EP 환산식</h3>
+    <p class="mini">
+      평타 기대 피해 = (1 − 미스 − 회피 − 강타 − 치명타) + 치명타×2 + 강타×강타계수 (보스 뒤 기준, 방패막기·무막 제외).<br>
+      전투력 → DPS: 14 전투력 = 평타 1 DPS. 그래서 1 AP의 피해 기여는 (평타 계수 ÷ 14)이고, 1% 치명타·적중이 늘리는 피해를 이 값으로 나눠 전투력 등가(EP)를 구합니다.<br>
+      쌍수를 켜면 평타 미스가 +19% 붙습니다(특성 '쌍수 숙련' 미적용 기준).
+    </p>
+    <h3>장인의 계약서</h3>
+    <p class="mini">
+      1.60.1 게임 파일 기준 150종(연금술 28 · 대장기술 29 · 기계공학 29 · 가죽세공 29 · 재봉술 31 · 제작법 없음 4).<br>
+      2026-12-08 핫픽스 이후 <b>계약서마다 한 번만</b> 완료할 수 있고, 평판은 수습 175 · 숙련 225 · 전문 300입니다.<br>
+      납품 수량은 서버 데이터라 공개 자료에 없어 기본 1로 두었습니다. 게임 목표 창에 뜨는 개수로 고쳐 쓰세요(입력값은 이 브라우저에 저장).
+    </p>
+    <div class="warnbox" style="margin-top:10px">
+      이 도구는 팬이 만든 비공식 계산기입니다. 게임 데이터·경매장 시세는 Blizzard Entertainment 공식 API를 쓰지만, 계산 결과가 실제 게임 수치와 다를 수 있습니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다.
+    </div>
+  </div>
+</section>
+
+<aside class="kmc" aria-label="크몽 실무 대행 안내">
+  <div class="kmc-in">
+    <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+    <p class="kmc-t">공대 정산·경매장 시세표, 엑셀로 자동화해 드릴까요?</p>
+    <p class="kmc-d">엑셀·구글시트 수식 자동화 대행 15,000원부터 · 수정 1~3회 포함</p>
+  </div>
+  <div class="kmc-act">
+    <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">크몽에서 보기 →</a>
+    <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">전체 서비스</a>
+  </div>
+</aside>
+
+<nav class="rel" aria-label="관련 도구">
+  <a href="/wow-ah/">💬 경매장 시세 조회기 <span>→</span></a>
+  <a href="/wow-calc/">💰 골팟 분배·풀도핑 계산기 <span>→</span></a>
+  <a href="/wow-retail-calc/">🛒 본섭 손님팟·토큰 시세 <span>→</span></a>
+</nav>
+
+<footer>
+  <div><a href="/">웹툴 모음</a> · <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></div>
+  <div style="margin-top:6px">경매장 데이터: Blizzard Entertainment 게임 데이터 API · 팬 제작 무료 도구(비공식)</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function money(c){
+    if(c==null||isNaN(c)) return '<span style="color:#6e6250">—</span>';
+    c=Math.round(c); var g=Math.floor(c/10000), s=Math.floor((c%10000)/100), co=c%100;
+    var out="";
+    if(g) out+='<span class="g">'+g.toLocaleString()+'</span><span style="font-size:.78em;opacity:.65">g</span> ';
+    if(s||g) out+='<span class="s">'+s+'</span><span style="font-size:.78em;opacity:.65">s</span> ';
+    out+='<span class="c">'+co+'</span><span style="font-size:.78em;opacity:.65">c</span>';
+    return out;
+  }
+  function moneyTxt(c){ c=Math.round(c||0); var g=Math.floor(c/10000),s=Math.floor((c%10000)/100),co=c%100,o=[]; if(g)o.push(g.toLocaleString()+"g"); if(s||g)o.push(s+"s"); o.push(co+"c"); return o.join(" "); }
+  function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove("on");},1800); }
+
+  /* ===== 스탯 모델 ===== */
+  var GLANCE = {300:0.65,301:0.69,302:0.73,303:0.77,304:0.81,305:0.85,306:0.89,307:0.93,308:0.95};
+  function glanceDmg(ws){ if(ws<=300) return 0.65; if(ws>=308) return 0.95; return GLANCE[Math.round(ws)]||0.95; }
+  function missP(ws){ var d=315-ws; return d>=11 ? 5+d*0.2 : 5+d*0.1; }
+  function hitCap(ws){ var d=315-ws; return missP(ws) + (d>10?1:0); }
+  function dodgeP(ws){ return Math.max(0, 6.5-(ws-300)*0.1); }
+  function parryP(ws){ return Math.max(0, 14-(ws-300)*0.1); }
+  function table(ws,dw,hitGear,critGear,ytime){
+    var miss=missP(ws), cap=hitCap(ws);
+    var missEff=Math.max(0, miss-Math.max(0,hitGear-(cap-miss))); // 장비 적중이 캡 초과분 제거
+    if(dw) missEff=Math.min(99, missEff+19);
+    var dodge=dodgeP(ws), parry=parryP(ws), glance=40, gd=glanceDmg(ws);
+    var crit=Math.max(0, critGear-3);
+    var whiteHit=Math.max(0,100-missEff-dodge-glance-crit);
+    var white=(whiteHit*1 + crit*2 + glance*gd)/100;
+    var yMiss=Math.max(0,miss-Math.max(0,hitGear-(cap-miss)));
+    var yHit=Math.max(0,100-yMiss-dodge-crit);
+    var yellow=(yHit*1+crit*2)/100;
+    var critCap=Math.max(0,100-missEff-dodge-glance);
+    var w=ytime/100;
+    var total=white*(1-w)+yellow*w;
+    return {miss:miss,cap:cap,missEff:missEff,dodge:dodge,parry:parry,glance:glance,gd:gd,crit:crit,
+            white:white,yellow:yellow,total:total,critCap:critCap,whiteHit:whiteHit,yHit:yHit};
+  }
+  function readInputs(){
+    return {ws:+$("#ws").value, hit:+$("#hitg").value, crit:+$("#crit").value, ap:+$("#ap").value,
+            wdps:+$("#wdps").value, dw:$("#dw").value==="1", ytime:+$("#ytime").value, def:+$("#defcap").value};
+  }
+  function renderEp(){
+    var v=readInputs(); var t=table(v.ws,v.dw,v.hit,v.crit,v.ytime);
+    var base=v.wdps+v.ap/14;                      // 평타 기본 DPS
+    var dpsWhite=base*t.white, dpsYellow=base*t.yellow;
+    var w=v.ytime/100;
+    var dps=dpsWhite*(1-w)+dpsYellow*w;
+    var dPerAP=t.total/14;                        // 1 AP 당 DPS (평타 계수 반영)
+    var dpsTotal=base*t.total;                    // 현재 기대 DPS
+    // 1% 치명타(0.01) → 평타·특수 모두 계수 +1 → ΔDPS = 0.01 × base
+    var critEP = (0.01*base)/dPerAP;
+    var critPct = dpsTotal? (0.01*base)/dpsTotal*100 : 0;
+    // 1% 적중: 미스 1% 감소 (캡 미만일 때만 유효) → ΔDPS = 0.01 × base
+    var hitUseful = (v.hit < t.cap);
+    var hitEP = hitUseful ? (0.01*base)/dPerAP : 0;
+    var hitPct = hitUseful && dpsTotal ? (0.01*base)/dpsTotal*100 : 0;
+    // 무기 숙련 +1 — 공격 테이블 계수 변화 × 기본 DPS
+    var t2=table(v.ws+1,v.dw,v.hit,v.crit,v.ytime);
+    var wsGainUs=t2.total-t.total;
+    var wsEP=base*wsGainUs/dPerAP;
+    var wsPct=dpsTotal? base*wsGainUs/dpsTotal*100 : 0;
+    // 300 -> 305 / 308 총 가치
+    function epOf(target){ var tt=table(target,v.dw,v.hit,v.crit,v.ytime); return base*(tt.total-t.total)/dPerAP; }
+
+    $("#tblAtk").querySelector("tbody").innerHTML =
+      row("미스 확률", t.missEff.toFixed(2)+"%", "장비 적중 "+v.hit+"% 반영"+(v.dw?" · 쌍수 +19%":""))+
+      row("적중 캡", t.cap.toFixed(2)+"%", t.cap>t.miss? "305 미만 → 게임이 적중 1% 무시":"305 이상 → 무시 없음")+
+      row("회피(피함)", t.dodge.toFixed(2)+"%", "무기 숙련 1당 −0.1%")+
+      row("무막(막음)", t.parry.toFixed(2)+"%", "정면 공격만 해당")+
+      row("강타 확률", "40%", "평타 한정 · 확률은 숙련 무관")+
+      row("강타 피해", (t.gd*100).toFixed(0)+"%", "무기 숙련 "+v.ws+" 기준")+
+      row("치명타", t.crit.toFixed(1)+"%", "보스 상대 −3% 반영")+
+      row("치명타 상한", t.critCap.toFixed(1)+"%", "이 이상은 평타 치명타가 밀려남");
+    $("#rWhite").textContent = t.white.toFixed(3);
+    $("#rYellow").textContent = t.yellow.toFixed(3);
+
+    var rows = [
+      ["치명타 1%", critEP.toFixed(1)+" AP", "+"+critPct.toFixed(2)+"%", "치명타 상한 "+t.critCap.toFixed(0)+"%"],
+      ["적중 1%", hitUseful? hitEP.toFixed(1)+" AP":"0 AP", hitUseful? "+"+hitPct.toFixed(2)+"%":"캡 초과", hitUseful? "적중 캡 "+t.cap.toFixed(1)+"%까지 유효":"이미 캡"],
+      ["무기 숙련 +1", wsEP.toFixed(1)+" AP", (wsPct>0?"+":"")+wsPct.toFixed(2)+"%", v.ws>=308? "308 이상은 강타 상한":"300~307 구간 효과 큼"],
+      ["전투력 10", "10 AP", "+"+(dpsTotal? (10*dPerAP)/dpsTotal*100:0).toFixed(2)+"%", "14 AP ≈ 평타 1 DPS"],
+      ["무기 숙련 300→305", epOf(305).toFixed(0)+" AP", "+"+(dpsTotal? epOf(305)*dPerAP/dpsTotal*100:0).toFixed(2)+"%", "적중 1% 무시 해제 + 강타 0.85"],
+      ["무기 숙련 300→308", epOf(308).toFixed(0)+" AP", "+"+(dpsTotal? epOf(308)*dPerAP/dpsTotal*100:0).toFixed(2)+"%", "강타 상한 도달"]
+    ];
+    $("#tblEp").querySelector("tbody").innerHTML = rows.map(function(r,i){
+      return '<tr'+(i===0?' class="hl"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="mini" style="white-space:normal">'+r[3]+'</td></tr>';
+    }).join("");
+
+    var tbody="";
+    [300,301,302,303,304,305,306,307,308,310].forEach(function(ws){
+      var tt=table(ws,v.dw,v.hit,v.crit,v.ytime);
+      tbody+='<tr'+(ws===v.ws?' class="hl"':'')+'><td>'+ws+'</td><td>'+tt.missEff.toFixed(1)+'%</td><td>'+tt.dodge.toFixed(1)+'%</td><td>'+tt.parry.toFixed(1)+'%</td><td>'+(tt.gd*100).toFixed(0)+'%</td><td>'+tt.cap.toFixed(1)+'%</td><td>'+tt.white.toFixed(3)+'</td></tr>';
+    });
+    $("#tblWs").querySelector("tbody").innerHTML = tbody;
+
+    // 탱커
+    var show = v.def>0;
+    $("#tankPanel").hidden = !show;
+    if(show){
+      var need=Math.max(0,440-v.def);
+      $("#tankOut").innerHTML =
+        '<div class="kv"><span>현재 방어 숙련</span><b>'+v.def+'</b></div>'+
+        '<div class="kv"><span>치명타 면역까지</span><b>'+need+'</b></div>'+
+        '<div class="kv"><span>보스 치명타 위험</span><b style="color:'+(need>0?'#f28b82':'#7ee2a8')+'">'+(need>0? (need*0.04).toFixed(1)+"%":"0%")+'</b></div>'+
+        '<p class="mini" style="margin:8px 0 0">방어 숙련이 440보다 ' + need + ' 낮으면 보스의 치명타가 남아 있습니다. 방어 숙련 1당 회피·무막·방패막기 0.04%씩 오르는 것으로 계산했습니다.</p>';
+    }
+  }
+  function row(a,b,c){ return '<tr><td>'+a+'</td><td>'+b+'</td><td class="mini" style="white-space:normal">'+c+'</td></tr>'; }
+
+  /* ===== 계약서 ===== */
+  var W = {data:null, names:{}, factions:{}, meta:null, q:"", rank:"", prof:"", sort:"per", fac:"alliance", limit:40, qty:{}};
+  function loadWrit(){
+    try{ W.qty = JSON.parse(localStorage.getItem("wowft_qty")||"{}"); }catch(e){ W.qty={}; }
+    Promise.all([
+      fetch("/wow-ah/data/writs.json",{cache:"force-cache"}).then(function(r){return r.json();}),
+      fetch("/wow-ah/data/forever-kr.json",{cache:"no-store"}).then(function(r){return r.json();}),
+      fetch("/wow-ah/data/items-ko.json",{cache:"force-cache"}).then(function(r){return r.json();})
+    ]).then(function(res){
+      W.data=res[0].writs||[]; W.meta=res[1].meta; W.factions=res[1].factions||{}; W.names=res[2]||{};
+      $("#wUpdated").textContent = "경매장 시세 " + (W.meta.updated_kst||"-") + " 갱신 · 매물 " +
+        ((W.meta.auction_count||0)+(W.meta.commodity_count||0)).toLocaleString() + "건 기준";
+      var profs={}; W.data.forEach(function(w){ profs[w.prof]=1; });
+      $("#wProf").innerHTML = '<option value="">전체 직업</option>' + Object.keys(profs).map(function(p){ return '<option>'+esc(p)+'</option>'; }).join("");
+      renderWrit();
+    }).catch(function(e){
+      $("#wUpdated").textContent = "경매장 데이터를 불러오지 못했습니다 ("+e.message+")";
+    });
+  }
+  function nameOf(id){ var v=W.names[String(id)]; return v&&v.n?v.n:("아이템 #"+id); }
+  function qtyOf(w){ var k=String(w.writ_id); return W.qty[k]!=null? W.qty[k] : w.qty; }
+  function calcWrit(){
+    var bag=W.factions[W.fac]||{};
+    var rows=W.data.map(function(w){
+      var q=qtyOf(w), wq=bag[String(w.writ_id)], iq=bag[String(w.need_id)];
+      var cost=null;
+      if(wq && (iq||q===0)) cost=wq[0]+(iq? iq[0]*q : 0);
+      return {w:w, q:q, wq:wq, iq:iq, cost:cost, per: cost!=null? cost/w.rep : null};
+    });
+    var q=W.q.trim().toLowerCase();
+    if(q) rows=rows.filter(function(r){ return (nameOf(r.w.writ_id)+" "+r.w.need_en+" "+r.w.prof+" "+r.w.zone).toLowerCase().indexOf(q)>=0; });
+    if(W.rank) rows=rows.filter(function(r){ return r.w.rank===W.rank; });
+    if(W.prof) rows=rows.filter(function(r){ return r.w.prof===W.prof; });
+    rows.sort(function(a,b){
+      if(W.sort==="cost"){ if(a.cost==null&&b.cost==null)return 0; if(a.cost==null)return 1; if(b.cost==null)return -1; return a.cost-b.cost; }
+      if(W.sort==="writ"){ if(!a.wq&&!b.wq)return 0; if(!a.wq)return 1; if(!b.wq)return -1; return a.wq[0]-b.wq[0]; }
+      if(W.sort==="name") return nameOf(a.w.writ_id).localeCompare(nameOf(b.w.writ_id),"ko");
+      if(a.per==null&&b.per==null)return 0; if(a.per==null)return 1; if(b.per==null)return -1; return a.per-b.per;
+    });
+    return rows;
+  }
+  function renderWrit(){
+    var rows=calcWrit();
+    var ok=rows.filter(function(r){ return r.per!=null; });
+    $("#wBest").textContent = ok.length? moneyTxt(ok[0].per) : "—";
+    $("#wCount").textContent = ok.length + " / " + rows.length;
+    var html = rows.slice(0,W.limit).map(function(r){
+      var w=r.w, cost=r.cost, per=r.per;
+      var verdict = per==null? '<span class="badge bad">버리기</span>' : (per<20000? '<span class="badge good">효율 최상</span>' : per<60000? '<span class="badge warn">보통</span>' : '<span class="badge">비효율</span>');
+      return '<div class="item"><div class="nm">'+esc(nameOf(w.writ_id))+' '+verdict+'</div>'+
+        '<div class="meta"><span class="badge">'+esc(w.rank)+' · 평판 '+w.rep+'</span><span>'+esc(w.prof)+'</span>'+
+        (w.zone?'<span>'+esc(w.zone)+'</span>':'')+'<span>'+esc(w.need_en)+'</span></div>'+
+        '<div class="prices">'+
+          '<div class="pr"><i>계약서 시세</i><b>'+(r.wq?money(r.wq[0]):'—')+'</b></div>'+
+          '<div class="pr"><i>요구품 ×'+r.q+'</i><b>'+(r.iq?money(r.iq[0]*r.q):'—')+'</b></div>'+
+          '<div class="pr"><i>총 원가</i><b>'+(cost!=null?money(cost):'—')+'</b></div>'+
+        '</div>'+
+        '<div class="meta"><span>평판 1점당 <b style="color:'+(per!=null&&per<60000?'#7ee2a8':'#e6d9c0')+'">'+(per!=null?money(per):'계산 불가')+'</b></span>'+
+        '<span>요구품: '+esc(nameOf(w.need_id))+'</span></div>'+
+        '<div class="bar" style="margin-top:7px"><span class="mini">납품 수량</span>'+
+        '<input type="number" min="0" step="1" value="'+r.q+'" data-qty="'+w.writ_id+'" style="width:78px;padding:6px 8px;font-size:12.5px">'+
+        '<span class="mini">게임 목표 창의 개수로 수정 (자동 저장)</span></div>'+
+      '</div>';
+    }).join("");
+    $("#wList").innerHTML = html || '<div class="panel empty">조건에 맞는 계약서가 없습니다.</div>';
+    if(rows.length>W.limit){
+      $("#wList").innerHTML += '<div class="panel" style="text-align:center"><button class="btn sm" id="wMore">더 보기 ('+Math.min(rows.length,W.limit+40)+'/'+rows.length+')</button></div>';
+      $("#wMore").onclick=function(){ W.limit+=40; renderWrit(); };
+    }
+  }
+
+  /* ===== 탭/이벤트 ===== */
+  function renderTab(){
+    $$(".tab").forEach(function(t){ var on=t.getAttribute("data-tab")===TAB; t.classList.toggle("on",on); t.setAttribute("aria-selected",on?"true":"false"); });
+    $$("section[id^=tab-]").forEach(function(s){ s.hidden = s.id !== "tab-"+TAB; });
+    if(TAB==="writ" && !W.data) loadWrit();
+    if(TAB==="writ" && W.data) renderWrit();
+    history.replaceState(null,"",location.pathname+location.search+"#"+TAB);
+  }
+  var TAB = (location.hash||"").replace("#","") || "ep";
+  if(["ep","writ","info"].indexOf(TAB)<0) TAB="ep";
+  document.addEventListener("click",function(e){
+    var t=e.target.closest?e.target.closest(".tab"):null;
+    if(t){ TAB=t.getAttribute("data-tab"); renderTab(); window.scrollTo({top:0,behavior:"smooth"}); }
+  });
+  var CLASSES = [
+    {n:"전사 · 분노", ws:305, hit:6, crit:28, ap:1500, wdps:62, dw:1, y:45},
+    {n:"도적 · 전투", ws:305, hit:6, crit:30, ap:1200, wdps:57, dw:1, y:55},
+    {n:"냥꾼 · 사격", ws:300, hit:6, crit:26, ap:1300, wdps:55, dw:0, y:60},
+    {n:"성기사 · 징벌", ws:305, hit:6, crit:24, ap:1100, wdps:68, dw:0, y:50},
+    {n:"주술사 · 고양", ws:305, hit:6, crit:26, ap:1150, wdps:60, dw:1, y:50},
+    {n:"드루이드 · 야성", ws:300, hit:6, crit:28, ap:1300, wdps:55, dw:0, y:50},
+    {n:"전사 · 방어(탱)", ws:305, hit:6, crit:10, ap:900, wdps:45, dw:0, y:35, def:440}
+  ];
+  function renderClasses(){
+    $("#classChips").innerHTML = CLASSES.map(function(c,i){ return '<button class="chip" data-cls="'+i+'">'+esc(c.n)+'</button>'; }).join("");
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-cls]"):null;
+    if(!b) return;
+    var c=CLASSES[+b.getAttribute("data-cls")];
+    $("#ws").value=c.ws; $("#hitg").value=c.hit; $("#crit").value=c.crit; $("#ap").value=c.ap;
+    $("#wdps").value=c.wdps; $("#dw").value=c.dw; $("#ytime").value=c.y; $("#defcap").value=c.def||0;
+    $$("#classChips .chip").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on");
+    saveInputs(); renderEp();
+  });
+  function saveInputs(){
+    try{ localStorage.setItem("wowft_inputs", JSON.stringify({ws:$("#ws").value,hit:$("#hitg").value,crit:$("#crit").value,ap:$("#ap").value,wdps:$("#wdps").value,dw:$("#dw").value,y:$("#ytime").value,def:$("#defcap").value})); }catch(e){}
+  }
+  function loadInputs(){
+    try{
+      var v=JSON.parse(localStorage.getItem("wowft_inputs")||"null"); if(!v) return;
+      $("#ws").value=v.ws||305; $("#hitg").value=v.hit||0; $("#crit").value=v.crit||0; $("#ap").value=v.ap||1400;
+      $("#wdps").value=v.wdps||60; $("#dw").value=v.dw||"0"; $("#ytime").value=v.y||45; $("#defcap").value=v.def||0;
+    }catch(e){}
+  }
+  document.addEventListener("input",function(e){
+    var t=e.target;
+    if(t.dataset && t.dataset.qty!=null){
+      W.qty[t.dataset.qty]=Math.max(0,parseInt(t.value,10)||0);
+      try{ localStorage.setItem("wowft_qty", JSON.stringify(W.qty)); }catch(err){}
+      clearTimeout(t._t); t._t=setTimeout(renderWrit,180); return;
+    }
+    if(t.id==="wq"){ W.q=t.value; W.limit=40; clearTimeout(t._t); t._t=setTimeout(renderWrit,150); return; }
+    if(t.closest && t.closest("#tab-ep")){ saveInputs(); renderEp(); }
+  });
+  document.addEventListener("change",function(e){
+    var t=e.target;
+    if(t.id==="wFac"||t.id==="wRank"||t.id==="wProf"||t.id==="wSort"){
+      W.fac=$("#wFac").value; W.rank=$("#wRank").value; W.prof=$("#wProf").value; W.sort=$("#wSort").value; W.limit=40; renderWrit(); return;
+    }
+    if(t.closest && t.closest("#tab-ep")){ saveInputs(); renderEp(); }
+  });
+
+  renderClasses(); loadInputs(); renderEp(); renderTab();
+})();
+</script>
+</body>
+</html>
