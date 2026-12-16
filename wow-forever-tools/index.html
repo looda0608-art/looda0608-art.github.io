@@ -366,8 +366,10 @@ footer a{color:#e3c07a;text-decoration:none}
     var wsGainUs=t2.total-t.total;
     var wsEP=base*wsGainUs/dPerAP;
     var wsPct=dpsTotal? base*wsGainUs/dpsTotal*100 : 0;
-    // 300 -> 305 / 308 총 가치
-    function epOf(target){ var tt=table(target,v.dw,v.hit,v.crit,v.ytime); return base*(tt.total-t.total)/dPerAP; }
+    // 기준선(무기 숙련 300) 대비 가치 — 숙련을 올렸을 때 얻는 총량
+    var t300=table(300,v.dw,v.hit,v.crit,v.ytime);
+    function epOf(target){ var tt=table(target,v.dw,v.hit,v.crit,v.ytime); return base*(tt.total-t300.total)/dPerAP; }
+    function pctOf(target){ var tt=table(target,v.dw,v.hit,v.crit,v.ytime); var d0=base*t300.total; return d0? base*(tt.total-t300.total)/d0*100 : 0; }
 
     $("#tblAtk").querySelector("tbody").innerHTML =
       row("미스 확률", t.missEff.toFixed(2)+"%", "장비 적중 "+v.hit+"% 반영"+(v.dw?" · 쌍수 +19%":""))+
@@ -386,8 +388,8 @@ footer a{color:#e3c07a;text-decoration:none}
       ["적중 1%", hitUseful? hitEP.toFixed(1)+" AP":"0 AP", hitUseful? "+"+hitPct.toFixed(2)+"%":"캡 초과", hitUseful? "적중 캡 "+t.cap.toFixed(1)+"%까지 유효":"이미 캡"],
       ["무기 숙련 +1", wsEP.toFixed(1)+" AP", (wsPct>0?"+":"")+wsPct.toFixed(2)+"%", v.ws>=308? "308 이상은 강타 상한":"300~307 구간 효과 큼"],
       ["전투력 10", "10 AP", "+"+(dpsTotal? (10*dPerAP)/dpsTotal*100:0).toFixed(2)+"%", "14 AP ≈ 평타 1 DPS"],
-      ["무기 숙련 300→305", epOf(305).toFixed(0)+" AP", "+"+(dpsTotal? epOf(305)*dPerAP/dpsTotal*100:0).toFixed(2)+"%", "적중 1% 무시 해제 + 강타 0.85"],
-      ["무기 숙련 300→308", epOf(308).toFixed(0)+" AP", "+"+(dpsTotal? epOf(308)*dPerAP/dpsTotal*100:0).toFixed(2)+"%", "강타 상한 도달"]
+      ["무기 숙련 300→305", "+"+epOf(305).toFixed(0)+" AP", "+"+pctOf(305).toFixed(2)+"%", "적중 1% 무시 해제 + 강타 0.85 (300 기준)"],
+      ["무기 숙련 300→308", "+"+epOf(308).toFixed(0)+" AP", "+"+pctOf(308).toFixed(2)+"%", "강타 상한 0.95 (300 기준)"]
     ];
     $("#tblEp").querySelector("tbody").innerHTML = rows.map(function(r,i){
       return '<tr'+(i===0?' class="hl"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="mini" style="white-space:normal">'+r[3]+'</td></tr>';
