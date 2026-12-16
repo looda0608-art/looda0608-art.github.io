@@ -115,6 +115,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://looda0608-art.github.io/salt-bunching/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://looda0608-art.github.io/about.html</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
