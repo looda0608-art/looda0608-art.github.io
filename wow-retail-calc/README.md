@@ -3,8 +3,8 @@
 월드 오브 워크래프트 **본섭(한밤 12.1 시즌2)** 기준으로 골드가 오가는 순간에 쓰는 웹 계산기.
 로그인·광고·추적 없이 한 페이지에서 동작하는 정적 사이트입니다(GA4 방문 통계만 포함).
 
-- 라이브: https://looda0608-art.github.io/wow-retail-calc/
-- 클래식·포에버 판: https://looda0608-art.github.io/wow-calc/
+- 라이브: https://loodatools.com/wow-retail-calc/
+- 클래식·포에버 판: https://loodatools.com/wow-calc/
 
 ## 탭 구성
 

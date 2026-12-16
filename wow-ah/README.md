@@ -1,6 +1,6 @@
 # 포에버 경매장 시세 조회기 (wow-ah)
 
-https://looda0608-art.github.io/wow-ah/
+https://loodatools.com/wow-ah/
 
 포에버(1.60.1) 한국 서버 경매장 시세를 Blizzard 공식 게임 데이터 API에서 받아 **PvP 서버 / 일반(PvE) 서버**로 나누어 진영별로 비교하는 무료 웹 도구입니다.
 

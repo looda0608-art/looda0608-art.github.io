@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://looda0608-art.github.io/wow-retail-calc/sitemap.xml
+Sitemap: https://loodatools.com/wow-retail-calc/sitemap.xml

@@ -1,6 +1,6 @@
 # 포에버 스탯 EP 비교기 · 계약서 순비용 계산기 · 보급품 상자 30종 (wow-forever-tools)
 
-https://looda0608-art.github.io/wow-forever-tools/
+https://loodatools.com/wow-forever-tools/
 
 포에버(1.60.1) Lv.60 캐릭터를 63레벨 레이드 보스 기준으로 계산하는 무료 웹 도구입니다.
 

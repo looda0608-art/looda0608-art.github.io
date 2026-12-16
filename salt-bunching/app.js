@@ -465,7 +465,7 @@
     ctx.strokeStyle = 'rgba(120,150,180,0.28)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(64, 584); ctx.lineTo(W - 64, 584); ctx.stroke();
     ctx.fillStyle = '#4fd1c5'; ctx.font = '700 21px ' + CARD_FONT + '';
-    ctx.fillText('looda0608-art.github.io/salt-bunching/', 64, 628);
+    ctx.fillText('loodatools.com/salt-bunching/', 64, 628);
     ctx.fillStyle = '#7f95ae'; ctx.font = '500 18px ' + CARD_FONT + '';
     ctx.textAlign = 'right';
     ctx.fillText('Estimate only \u00b7 Not tax or legal advice', W - 64, 628);
