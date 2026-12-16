@@ -178,8 +178,9 @@
     } catch (err) {
       console.error(err);
       setBar(0);
-      setStatus(t('s-err', { m: String(err && err.message || err) }), 'err');
-      showErr(t('s-err', { m: String(err && err.message || err) }) + ' — ' + (navigator.onLine ? 'CDN' : 'offline'));
+      var msg = String((err && err.message) || err);
+      setStatus(t('s-err', { m: msg }), 'err');
+      showErr(navigator.onLine ? t('s-err-net') : t('s-err-offline'));
     } finally {
       S.busy = false;
       els.run.disabled = false;
