@@ -57,7 +57,7 @@
         {
           "@type": "Question",
           "name": "손님팟(버스) 정산은 어떻게 나누나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "손님이 낸 골드 총액에서 경비(수리·도핑·수수료)를 빼고, 공장 몫을 뺀 나머지를 수행 인원의 가중치 합으로 나눕니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 공장 몫 10%, 수행 5명(탱1·힐1·딜3)이면 분배 풀 207,000골드가 1인당 41,400골드입니다. 탱커·힐러 우대를 주면 그 가중치만큼 딜러 몫이 줄어듭니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "손님이 낸 골드와 경매 낙찰액을 더한 총액에서 경비(수리·도핑·수수료)를 먼저 빼고, 남은 금액을 수행 인원 기준으로 나눕니다. 기본값은 한국 본섭 표준인 N+1로, 수행 5명이면 6인분으로 나누고 공장이 자기 몫에 1인분을 더 가져갑니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 수행 5명(탱1·힐1·딜3)이면 230,000÷6=38,333골드가 1인당 몫이고, 공장은 나머지까지 76,668골드를 받습니다. 공장 몫을 %로 직접 지정하거나 올분(없음)으로 돌릴 수도 있습니다." }
         },
         {
           "@type": "Question",
@@ -77,7 +77,7 @@
         {
           "@type": "Question",
           "name": "시간당 골드는 어떻게 계산하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 41,400골드 기준으로는 시간당 약 16,560골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 38,333골드 기준으로는 시간당 약 15,333골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다." }
         },
         {
           "@type": "Question",
@@ -357,7 +357,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
 <!-- ================= 1. 분배 정산 ================= -->
 <section class="panel on" id="panel-dist">
   <div class="card">
-    <h2>🎯 얼마를 나누나 <span class="sub">총액으로 넣거나, 손님 수×단가로</span></h2>
+    <h2>🎯 얼마를 나누나 <span class="sub">손님·경매 합계에서 경비를 빼고 N+1로</span></h2>
     <div class="radio-row" style="margin-bottom:12px">
       <label><input type="radio" name="r-mode" value="carry" checked> 손님팟·버스 (손님 수 × 1인당)</label>
       <label><input type="radio" name="r-mode" value="total"> 총 골드 직접 입력 (레이드 경매·판매)</label>
@@ -373,9 +373,13 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     </div>
 
     <div class="grid g2" id="r-total-fields" style="display:none">
-      <label class="field" style="grid-column:1/-1"><span class="fl">총 골드 (경매 낙찰·판매 합계)</span>
-        <div class="unit"><input type="number" id="r-total" value="240000" min="0" step="1000" inputmode="numeric"><span class="u">G</span></div>
+      <label class="field"><span class="fl">손님 낸 골드 총액</span>
+        <div class="unit"><input type="number" id="r-total-carry" value="0" min="0" step="1000" inputmode="numeric"><span class="u">G</span></div>
       </label>
+      <label class="field"><span class="fl">경매 낙찰·판매 총액</span>
+        <div class="unit"><input type="number" id="r-total-auction" value="240000" min="0" step="1000" inputmode="numeric"><span class="u">G</span></div>
+      </label>
+      <p class="desc" style="grid-column:1/-1;margin:0">두 칸을 더한 금액에서 경비를 빼고 나눕니다. 손님이 낸 골드와 경매로 나온 골드를 따로 적어 두면 공대창에 그대로 옮겨 적기 좋습니다.</p>
     </div>
 
     <div class="grid g3" style="margin-top:11px">
@@ -394,9 +398,18 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
       <label class="field"><span class="fl">소요 시간 (모집 포함)</span>
         <div class="unit"><input type="number" id="r-hours" value="2.5" min="0" step="0.25" inputmode="decimal"><span class="u">시간</span></div>
       </label>
-      <label class="field"><span class="fl">공장 몫</span>
-        <div class="unit"><input type="number" id="r-leader-pct" value="10" min="0" max="100" step="1" inputmode="numeric"><span class="u">%</span></div>
-      </label>
+      <div class="field" style="grid-column:1/-1">
+        <span class="fl">공장 몫</span>
+        <div class="seg" id="r-leader-mode">
+          <button type="button" class="on" data-lmode="np1">N+1 (1인분 + 1골드)</button>
+          <button type="button" data-lmode="pct">% 로 직접</button>
+          <button type="button" data-lmode="none">없음 (올분)</button>
+        </div>
+        <div class="unit" id="r-leader-pct-wrap" style="display:none;margin-top:8px">
+          <input type="number" id="r-leader-pct" value="10" min="0" max="100" step="1" inputmode="numeric"><span class="u">%</span>
+        </div>
+        <p class="desc" id="r-leader-desc">한국 본섭 손님팟 표준입니다. 수행 인원 <b>5명이면 6인분</b>으로 나누고, 공장이 자기 몫 + 1인분(+나머지 1골드)을 가져갑니다.</p>
+      </div>
     </div>
   </div>
 
@@ -421,8 +434,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
       <div class="rbox"><div class="rk">탱커 1인</div><div class="rv" id="r-pay-tank">0<em>G</em></div><div class="rw" id="r-krw-tank">약 0원</div></div>
       <div class="rbox"><div class="rk">힐러 1인</div><div class="rv" id="r-pay-heal">0<em>G</em></div><div class="rw" id="r-krw-heal">약 0원</div></div>
       <div class="rbox"><div class="rk">분배 풀</div><div class="rv" id="r-pool">0<em>G</em></div><div class="rw" id="r-pool-note">경비·공장 몫 제외</div></div>
-      <div class="rbox"><div class="rk">공장 몫</div><div class="rv" id="r-leader">0<em>G</em></div><div class="rw" id="r-leader-krw">약 0원</div></div>
-      <div class="rbox"><div class="rk">딜러 시간당</div><div class="rv" id="r-gph">0<em>G/h</em></div><div class="rw" id="r-gph-note">총액 기준 0 G/h</div></div>
+      <div class="rbox"><div class="rk">공장 몫</div><div class="rv" id="r-leader">0<em>G</em></div><div class="rw" id="r-leader-krw">약 0원</div></div>      <div class="rbox"><div class="rk">딜러 시간당</div><div class="rv" id="r-gph">0<em>G/h</em></div><div class="rw" id="r-gph-note">총액 기준 0 G/h</div></div>
     </div>
   </div>
 
@@ -437,7 +449,8 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
       <summary>숫자가 이상할 때 체크할 것</summary>
       <ul>
         <li>수행 인원에 <b>공장이 포함</b>돼 있는지 확인하세요. 딜러 수는 <b>수행 인원 − 탱커 − 힐러</b>로 자동 계산됩니다.</li>
-        <li>경비는 분배 전에 빠지고, 공장 몫 %는 <b>경비를 뺀 금액</b> 기준입니다.</li>
+        <li>경비는 분배 전에 <b>먼저</b> 빠집니다. N+1이면 경비를 뺀 금액을 <b>(수행 인원 + 1)인분</b>으로 나누고, 공장이 자기 몫 + 1인분 + 나머지를 가져갑니다.</li>
+        <li>공장 몫은 <b>N+1 · % 직접 · 없음(올분)</b> 중에서 고를 수 있습니다. %는 경비를 뺀 금액 기준입니다.</li>
         <li>골드는 1골드 단위로 <b>버림</b>해서 나누기 때문에 몇 골드가 남습니다. 남은 골드는 공장이 회수하거나 다음 판 경비로 넘기세요.</li>
         <li>손님이 낸 골드는 보통 <b>거래로 미리 받고</b> 시작합니다. 입금 확인 전에 출발하면 회수할 방법이 없습니다.</li>
         <li>모집 시간·대기 시간을 소요 시간에 넣어야 시간당 골드가 실제와 맞습니다.</li>
@@ -664,7 +677,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
 <div class="faq">
   <details>
     <summary>손님팟(버스) 정산은 어떻게 나누나요?</summary>
-    <p>손님이 낸 골드 총액에서 경비(수리·도핑·수수료)를 빼고, 공장 몫을 뺀 나머지를 수행 인원의 가중치 합으로 나눕니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 공장 몫 10%, 수행 5명(탱1·힐1·딜3)이면 분배 풀 207,000골드가 1인당 41,400골드입니다. 탱커·힐러 우대를 주면 그 가중치만큼 딜러 몫이 줄어듭니다.</p>
+    <p>손님이 낸 골드와 경매 낙찰액을 더한 총액에서 경비(수리·도핑·수수료)를 먼저 빼고, 남은 금액을 수행 인원 기준으로 나눕니다. 기본값은 한국 본섭 표준인 <b>N+1</b>입니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 수행 5명(탱1·힐1·딜3)이면 230,000÷6=38,333골드가 1인당 몫이고, 공장은 남는 골드까지 합쳐 76,668골드를 받습니다(자기 몫 + 1인분). 탱커·힐러 우대를 주면 그 가중치만큼 딜러 몫이 줄어듭니다.</p>
   </details>
   <details>
     <summary>와우 토큰 가격은 얼마이고 골드로 얼마인가요?</summary>
@@ -680,7 +693,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
   </details>
   <details>
     <summary>시간당 골드는 어떻게 계산하나요?</summary>
-    <p>한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 41,400골드 기준으로는 시간당 약 16,560골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다.</p>
+    <p>한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 38,333골드 기준으로는 시간당 약 15,333골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다.</p>
   </details>
   <details>
     <summary>한밤(12.1) 시즌2에서도 이 계산기를 쓸 수 있나요?</summary>
@@ -771,6 +784,27 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     var r = document.querySelector('input[name="r-mode"]:checked');
     return r ? r.value : 'carry';
   }
+  function leaderMode(){
+    var b = document.querySelector('#r-leader-mode button.on');
+    return b ? b.dataset.lmode : 'np1';
+  }
+
+  function syncLeader(){
+    var m = leaderMode();
+    $('r-leader-pct-wrap').style.display = m === 'pct' ? '' : 'none';
+    var d = $('r-leader-desc');
+    if (m === 'np1') d.innerHTML = '한국 본섭 손님팟 표준입니다. 수행 인원 <b>5명이면 6인분</b>으로 나누고, 공장이 자기 몫 + 1인분(+나머지 1골드)을 가져갑니다.';
+    else if (m === 'pct') d.innerHTML = '경비를 뺀 금액에서 입력한 비율만큼 먼저 떼고, 나머지를 수행 인원에게 나눕니다.';
+    else d.innerHTML = '공장 추가 몫 없이 수행 인원끼리 전액 나눕니다(올분). 나머지 골드는 공장이 회수합니다.';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#r-leader-mode button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#r-leader-mode button'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      syncLeader(); calcDist();
+    });
+  });
+
   function syncMode(){
     var carry = mode() === 'carry';
     $('r-carry-fields').style.display = carry ? '' : 'none';
@@ -783,9 +817,11 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
   var lastDist = { dealer:0, tank:0, heal:0 };
 
   function calcDist(){
-    var gross = mode() === 'carry'
+    var grossCarry = mode() === 'carry'
       ? Math.max(0, Math.floor(num('r-buyers'))) * Math.max(0, num('r-price'))
-      : Math.max(0, num('r-total'));
+      : Math.max(0, num('r-total-carry'));
+    var grossAuction = mode() === 'carry' ? 0 : Math.max(0, num('r-total-auction'));
+    var gross = grossCarry + grossAuction;
 
     var members = Math.max(1, Math.floor(num('r-members')));
     var tanks = clamp(Math.floor(num('r-tanks')), 0, members);
@@ -795,20 +831,42 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     var hours = Math.max(0, num('r-hours'));
 
     var pool0 = Math.max(0, gross - expense);
+    var lm = leaderMode();
     var leaderPct = clamp(num('r-leader-pct'), 0, 100);
-    var leader = pool0 * leaderPct / 100;
-    var pool = Math.max(0, pool0 - leader);
+    var leader = 0, pool = pool0, units = 0, unit = 0;
 
     var wT = 1 + Math.max(0, num('r-tank-pct')) / 100;
     var wH = 1 + Math.max(0, num('r-heal-pct')) / 100;
-    var units = tanks * wT + heals * wH + dealers;
-    var unit = units > 0 ? pool / units : 0;
+    units = tanks * wT + heals * wH + dealers;
 
-    var tankPay = Math.floor(unit * wT);
-    var healPay = Math.floor(unit * wH);
-    var dealerPay = Math.floor(unit);
-    var distributed = tankPay * tanks + healPay * heals + dealerPay * dealers;
-    var remain = Math.max(0, Math.floor(pool) - distributed);
+    var tankPay, healPay, dealerPay, distributed, remain;
+    if (lm === 'pct') {
+      leader = pool0 * leaderPct / 100;
+      pool = Math.max(0, pool0 - leader);
+      unit = units > 0 ? pool / units : 0;
+      tankPay = Math.floor(unit * wT);
+      healPay = Math.floor(unit * wH);
+      dealerPay = Math.floor(unit);
+      distributed = tankPay * tanks + healPay * heals + dealerPay * dealers;
+      remain = Math.max(0, Math.floor(pool) - distributed);
+    } else if (lm === 'np1') {
+      /* N+1: 경비를 뺀 금액을 (수행 인원 + 1)인분으로 나눈다. 공장 몫 = 자기 몫 + 1인분 + 나머지 */
+      unit = units > 0 ? pool0 / (units + 1) : 0;
+      tankPay = Math.floor(unit * wT);
+      healPay = Math.floor(unit * wH);
+      dealerPay = Math.floor(unit);
+      distributed = tankPay * tanks + healPay * heals + dealerPay * dealers;
+      leader = Math.max(0, Math.floor(pool0) - distributed);
+      pool = Math.max(0, pool0 - leader);
+      remain = 0;
+    } else {
+      unit = units > 0 ? pool0 / units : 0;
+      tankPay = Math.floor(unit * wT);
+      healPay = Math.floor(unit * wH);
+      dealerPay = Math.floor(unit);
+      distributed = tankPay * tanks + healPay * heals + dealerPay * dealers;
+      remain = Math.max(0, Math.floor(pool0) - distributed);
+    }
     var gphTotal = hours > 0 ? gross / hours : 0;
     var gphDealer = hours > 0 ? dealerPay / hours : 0;
 
@@ -822,9 +880,18 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     $('r-krw-tank').textContent = krwTxtOrDash(goldToKrw(tankPay));
     $('r-krw-heal').textContent = krwTxtOrDash(goldToKrw(healPay));
     $('r-pool').innerHTML = nf(pool) + '<em>G</em>';
-    $('r-pool-note').textContent = '총 ' + nf(gross) + 'G − 경비 ' + nf(expense) + 'G − 공장 ' + nf(leader) + 'G';
+    var leaderOwn = dealers > 0 ? dealerPay : (tanks > 0 ? tankPay : healPay);
+    var leaderBasis = lm === 'np1'
+      ? ('공장 총 ' + nf(leader + leaderOwn) + 'G · 1인분 ' + nf(Math.round(unit)) + 'G')
+      : (lm === 'pct' ? ('경비 차감 후 ' + Math.round(leaderPct) + '%') : '없음(올분)');
+    $('r-pool-note').textContent = lm === 'np1'
+      ? '경비 뺀 ' + nf(pool0) + 'G ÷ ' + (members + 1) + '인분 = 1인분 ' + nf(Math.round(unit)) + 'G'
+      : (lm === 'pct'
+        ? '총 ' + nf(gross) + 'G − 경비 ' + nf(expense) + 'G − 공장 ' + nf(leader) + 'G'
+        : '총 ' + nf(gross) + 'G − 경비 ' + nf(expense) + 'G');
     $('r-leader').innerHTML = nf(leader) + '<em>G</em>';
-    $('r-leader-krw').textContent = krwTxtOrDash(goldToKrw(leader));
+    var lk = per10k() > 0 ? wonTxt(goldToKrw(leader)) : '';
+    $('r-leader-krw').textContent = lk ? lk + ' · ' + leaderBasis : leaderBasis;
     $('r-gph').innerHTML = nf(gphDealer) + '<em>G/h</em>';
     $('r-gph-note').textContent = '총액 기준 ' + nf(gphTotal) + ' G/h';
 
@@ -833,7 +900,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     if (dealers === 0 && tanks + heals > 0) msgs.push('딜러가 0명입니다. 수행 인원·탱커·힐러 수를 확인하세요.');
     if (num('r-tanks') + num('r-heals') > num('r-members')) msgs.push('탱커+힐러 수가 수행 인원보다 많아 자동으로 줄였습니다.');
     if (expense > gross) msgs.push('경비가 총 골드보다 큽니다. 분배금이 0이 됩니다.');
-    if (leaderPct > 50) msgs.push('공장 몫이 50%를 넘습니다. 의도한 값인지 확인하세요.');
+    if (leaderPct > 50 && lm === 'pct') msgs.push('공장 몫이 50%를 넘습니다. 의도한 값인지 확인하세요.');
     if (mode() === 'carry' && num('r-price') <= 0) msgs.push('손님 1인당 골드를 입력하세요.');
     var w = $('r-warn');
     if (msgs.length){ w.style.display = 'block'; w.textContent = '⚠ ' + msgs.join(' '); }
@@ -843,8 +910,10 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     var L = [];
     L.push('[분배 정산]');
     if (mode() === 'carry') L.push('손님 ' + Math.floor(num('r-buyers')) + '명 × ' + nf(num('r-price')) + 'G = ' + nf(gross) + 'G');
-    else L.push('총 골드 ' + nf(gross) + 'G');
-    L.push('경비 ' + nf(expense) + 'G' + (leader > 0 ? ' · 공장 몫 ' + nf(leader) + 'G(' + Math.round(leaderPct) + '%)' : ''));
+    else L.push('손님 ' + nf(grossCarry) + 'G + 경매 ' + nf(grossAuction) + 'G = ' + nf(gross) + 'G');
+    if (lm === 'np1') L.push('경비 ' + nf(expense) + 'G · N+1 분배(' + (members + 1) + '인분) · 공장 몫 ' + nf(leader) + 'G (총 ' + nf(leader + leaderOwn) + 'G)');
+    else if (lm === 'pct') L.push('경비 ' + nf(expense) + 'G · 공장 몫 ' + nf(leader) + 'G(' + Math.round(leaderPct) + '%)');
+    else L.push('경비 ' + nf(expense) + 'G · 올분');
     L.push('분배 풀 ' + nf(pool) + 'G · 수행 ' + members + '명 (탱' + tanks + '/힐' + heals + '/딜' + dealers + ')');
     L.push('· 탱커 1인 : ' + nf(tankPay) + 'G' + (tanks > 1 ? ' (x' + tanks + ')' : ''));
     L.push('· 힐러 1인 : ' + nf(healPay) + 'G' + (heals > 1 ? ' (x' + heals + ')' : ''));
@@ -1086,7 +1155,7 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
     });
   });
 
-  function calcAll(){ syncMode(); calcToken(); calcDist(); calcAH(); calcCraft(); }
+  function calcAll(){ syncMode(); syncLeader(); calcToken(); calcDist(); calcAH(); calcCraft(); }
 
   copyText('r-copy', 'r-text', 'r-copied');
   loadPreset('flask');
