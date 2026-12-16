@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>포에버 경매장 시세 조회기 | PvP·일반(PvE) 서버별 얼라·호드·검은바다 최저가·진영 차익·계약서 순비용·보급품 상자 30종</title>
-<meta name="description" content="포에버(1.60.1) KR 경매장 실시간 시세. PvP 서버와 일반(PvE) 서버 경매장을 각각 따로 선택해 보고, 얼라이언스·호드·검은바다(중립) 경매장 최저가·중간가·등록수량을 한 화면에서 비교하며, 중립 경매장 15% 수수료를 뺀 진영 간 차익 랭킹, 장인의 계약서 150종의 퀘완 보상 골드를 뺀 순비용·평판 효율, 잘못 놓인 보급품 상자 30종의 상인의 호의 1개당 골드까지 자동 계산합니다. 로그인 없이 즐겨찾기 저장·URL 공유, 모바일 최적화, 무료.">
+<title>와우 포에버 경매장 시세 조회 — 한국어 아이템명으로 1시간마다 갱신 | PvP·일반(PvE) 얼라·호드·검은바다 최저가·진영 차익·계약서 순비용</title>
+<meta name="description" content="와우 포에버(1.60.1) 경매장 시세 조회 — 애드온 설치 없이 한국어 아이템명으로 검색하고 1시간마다 자동 갱신되는 KR 경매장 실시간 시세. PvP 서버와 일반(PvE) 서버 경매장을 각각 따로 선택해 보고, 얼라이언스·호드·검은바다(중립) 경매장 최저가·중간가·등록수량을 한 화면에서 비교하며, 중립 경매장 15% 수수료를 뺀 진영 간 차익 랭킹, 장인의 계약서 150종의 퀘완 보상 골드를 뺀 순비용·평판 효율, 잘못 놓인 보급품 상자 30종의 상인의 호의 1개당 골드까지 자동 계산합니다. 로그인 없이 즐겨찾기 저장·URL 공유, 모바일 최적화, 무료.">
 <meta name="keywords" content="포에버 경매장, 와우 포에버 경매장 시세, PvP PvE 경매장, 일반 서버 경매장, 경매장 시세 조회, 얼라이언스 호드 검은바다, 중립 경매장 수수료, 진영 차익, 장인의 계약서, 계약서 원가, 계약서 순비용, 퀘완 보상, 잘못 놓인 보급품, 보급품 상자, 상인의 호의, Waylaid Crate, 포에버 골드, 제작 마진, 시세 검색, 경매장 API">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
@@ -14,12 +14,12 @@
 <meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="포에버 경매장 시세">
-<meta property="og:title" content="포에버 경매장 시세 | PvP·일반(PvE) 서버별 얼라·호드·검은바다 최저가·차익·계약서 원가">
+<meta property="og:title" content="와우 포에버 경매장 시세 조회 — 한국어 아이템명·1시간마다 갱신 | 얼라·호드·검은바다 최저가·차익·계약서 원가">
 <meta property="og:description" content="KR 경매장 공식 API 시세. PvP 서버와 일반(PvE) 서버를 골라 진영별 최저가·중간가 비교, 중립 15% 수수료 반영 차익 랭킹, 장인의 계약서 150종 원가까지.">
 <meta property="og:url" content="https://loodatools.com/wow-ah/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="포에버 경매장 시세 조회기">
+<meta name="twitter:title" content="와우 포에버 경매장 시세 조회 — 한국어 아이템명으로 1시간마다 갱신">
 <meta name="twitter:description" content="얼라·호드·검은바다 최저가 비교 + 진영 차익 랭킹 + 계약서 원가. 로그인 없이 무료.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f18'/%3E%3Ctext x='50' y='72' font-size='52' text-anchor='middle'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -34,7 +34,11 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Android, iOS, Windows, macOS",
       "inLanguage": "ko-KR",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
       "description": "PvP 서버와 일반(PvE) 서버의 경매장을 각각 선택해 얼라이언스·호드·검은바다 경매장의 최저가·중간가·등록수량을 비교하고, 중립 경매장 15% 수수료를 반영한 진영 간 차익, 장인의 계약서 150종의 퀘완 보상 골드를 차감한 순비용·평판 효율, 잘못 놓인 보급품 상자 30종의 상인의 호의 효율을 계산하는 무료 웹 도구.",
       "featureList": [
         "PvP 서버 / 일반(PvE) 서버 경매장 선택 토글(마지막 선택 기억)",
@@ -51,20 +55,97 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "경매장 시세는 어디서 가져오나요?", "acceptedAnswer": {"@type": "Answer", "text": "Blizzard Entertainment의 공식 게임 데이터 API(경매장 엔드포인트)에서 받아 오며, 1시간마다 자동 갱신 (매시 5분 · 예: 12:05)됩니다. PvP 서버와 일반(PvE) 서버 경매장을 각각 따로 수집합니다. 애드온 스캔이나 이용자 업로드가 아니라서 매물이 적은 경매장도 반영됩니다."}},
-        {"@type": "Question", "name": "PvP 서버와 일반(PvE) 서버 시세가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 포에버는 PvP 서버와 일반(PvE) 서버의 경매장이 완전히 따로 돌아갑니다. 이 도구는 두 서버의 경매장 데이터를 각각 수집해 상단 서버 선택(PvP / 일반(PvE))으로 전환해 볼 수 있으며, 고른 서버는 브라우저에 기억됩니다. 기본값은 PvP입니다."}},
-        {"@type": "Question", "name": "얼라이언스·호드·검은바다 시세가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 얼라이언스 경매장, 호드 경매장, 중립인 검은바다 경매장은 각각 별도의 시장이라 같은 아이템도 가격이 다릅니다. 이 사이트는 세 곳을 나란히 보여주고 차이를 골드로 계산합니다."}},
-        {"@type": "Question", "name": "진영 간 차익 계산은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "싼 진영에서 사서 비싼 진영 가격으로 중립(검은바다) 경매장에 올린다고 가정합니다. 판매 금액에서 중립 경매장 수수료 15%를 뺀 뒤 매입가를 빼서 단위당 순이익을 계산합니다."}},
-        {"@type": "Question", "name": "즐겨찾기는 로그인해야 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 브라우저 localStorage에 저장되어 로그인 없이 유지되고, 즐겨찾기 목록은 URL에 담겨 공유할 수 있습니다."}},
-        {"@type": "Question", "name": "장인의 계약서 원가는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "계약서 자체의 경매장 최저가와 계약서가 요구하는 제작품의 경매장 최저가를 더해 총 원가를 구하고, 등급별 평판(수습 175·숙련 225·전문 300)으로 나눠 평판 1점당 골드를 비교합니다. 12월 8일 핫픽스 이후에는 퀘스트 완료 보상 골드(수습 최대 1골드·숙련 최대 2골드 50실버·전문 최대 6골드)를 빼는 토글이 기본으로 켜져 있어, 총 원가가 아니라 실제로 나가는 순비용과 순이익으로 판단할 수 있습니다."}},
-        {"@type": "Question", "name": "잘못 놓인 보급품 상자는 무엇이고 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "필드에서 떨어지거나 경매장에 올라오는 빈 상자로, 묶음 목록 중 한 가지 재료 조합만 채우면 봉인된 상자가 되고 교역 담당자에게 납품하면 상인의 호의와 골드를 받습니다. 이 도구는 30종·묶음 96개를 모두 한국어로 보여 주고, 빈 상자 경매장 최저가와 가장 싼 묶음 재료값을 더한 뒤 골드 보상을 뺀 금액을 상인의 호의 1개당 골드로 환산해 싼 순서로 정렬합니다."}},
-        {"@type": "Question", "name": "Blizzard와 관련된 사이트인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 팬이 만든 무료 도구이며 Blizzard Entertainment와 제휴·후원 관계가 없습니다. 데이터는 Blizzard 공식 API를 사용합니다."}}
+        {
+          "@type": "Question",
+          "name": "경매장 시세는 어디서 가져오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Blizzard Entertainment의 공식 게임 데이터 API(경매장 엔드포인트)에서 받아 오며, 1시간마다 자동 갱신 (매시 5분 · 예: 12:05)됩니다. PvP 서버와 일반(PvE) 서버 경매장을 각각 따로 수집합니다. 애드온 스캔이나 이용자 업로드가 아니라서 매물이 적은 경매장도 반영됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PvP 서버와 일반(PvE) 서버 시세가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 포에버는 PvP 서버와 일반(PvE) 서버의 경매장이 완전히 따로 돌아갑니다. 이 도구는 두 서버의 경매장 데이터를 각각 수집해 상단 서버 선택(PvP / 일반(PvE))으로 전환해 볼 수 있으며, 고른 서버는 브라우저에 기억됩니다. 기본값은 PvP입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "얼라이언스·호드·검은바다 시세가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 얼라이언스 경매장, 호드 경매장, 중립인 검은바다 경매장은 각각 별도의 시장이라 같은 아이템도 가격이 다릅니다. 이 사이트는 세 곳을 나란히 보여주고 차이를 골드로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "진영 간 차익 계산은 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "싼 진영에서 사서 비싼 진영 가격으로 중립(검은바다) 경매장에 올린다고 가정합니다. 판매 금액에서 중립 경매장 수수료 15%를 뺀 뒤 매입가를 빼서 단위당 순이익을 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "즐겨찾기는 로그인해야 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 브라우저 localStorage에 저장되어 로그인 없이 유지되고, 즐겨찾기 목록은 URL에 담겨 공유할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "장인의 계약서 원가는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계약서 자체의 경매장 최저가와 계약서가 요구하는 제작품의 경매장 최저가를 더해 총 원가를 구하고, 등급별 평판(수습 175·숙련 225·전문 300)으로 나눠 평판 1점당 골드를 비교합니다. 12월 8일 핫픽스 이후에는 퀘스트 완료 보상 골드(수습 최대 1골드·숙련 최대 2골드 50실버·전문 최대 6골드)를 빼는 토글이 기본으로 켜져 있어, 총 원가가 아니라 실제로 나가는 순비용과 순이익으로 판단할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "잘못 놓인 보급품 상자는 무엇이고 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "필드에서 떨어지거나 경매장에 올라오는 빈 상자로, 묶음 목록 중 한 가지 재료 조합만 채우면 봉인된 상자가 되고 교역 담당자에게 납품하면 상인의 호의와 골드를 받습니다. 이 도구는 30종·묶음 96개를 모두 한국어로 보여 주고, 빈 상자 경매장 최저가와 가장 싼 묶음 재료값을 더한 뒤 골드 보상을 뺀 금액을 상인의 호의 1개당 골드로 환산해 싼 순서로 정렬합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Blizzard와 관련된 사이트인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 팬이 만든 무료 도구이며 Blizzard Entertainment와 제휴·후원 관계가 없습니다. 데이터는 Blizzard 공식 API를 사용합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "애드온 없이 볼 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 애드온 설치나 인게임 경매장 스캔 없이 웹에서 바로 한국어 아이템명으로 검색할 수 있습니다. 시세는 Blizzard 공식 게임 데이터 API에서 1시간마다 자동 갱신됩니다."
+          }
+        }
       ]
     },
-    {"@type": "BreadcrumbList", "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://loodatools.com/"},
-      {"@type": "ListItem", "position": 2, "name": "포에버 경매장 시세", "item": "https://loodatools.com/wow-ah/"}
-    ]}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "생활·게임 웹툴",
+          "item": "https://loodatools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "포에버 경매장 시세",
+          "item": "https://loodatools.com/wow-ah/"
+        }
+      ]
+    }
   ]
 }
 </script>
@@ -220,6 +301,12 @@ footer a{color:#7dd3fc;text-decoration:none}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   nav.rel{grid-template-columns:1fr 1fr 1fr}
 }
+.faqsec{margin-top:12px}
+.faqsec h2{font-size:16px;margin:0 0 8px;color:var(--gold2)}
+.faqsec details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.faqsec summary{cursor:pointer;font-weight:800;font-size:13.8px;line-height:1.45;color:var(--text)}
+.faqsec .a{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.faqsec .a p{margin:0}
 </style>
 </head>
 <body>
@@ -396,6 +483,46 @@ footer a{color:#7dd3fc;text-decoration:none}
   <div class="panel" style="text-align:center">
     <a class="btn gold" href="/wow-forever-tools/#writ">📜 계약서 퀘완 보상 차감 계산기로 이동</a>
   </div>
+</section>
+
+<section class="faqsec" aria-labelledby="faq-h">
+  <h2 id="faq-h">자주 묻는 질문</h2>
+  <details open>
+    <summary>경매장 시세는 어디서 가져오나요?</summary>
+    <div class="a"><p>Blizzard Entertainment의 공식 게임 데이터 API(경매장 엔드포인트)에서 받아 오며, 1시간마다 자동 갱신 (매시 5분 · 예: 12:05)됩니다. PvP 서버와 일반(PvE) 서버 경매장을 각각 따로 수집합니다. 애드온 스캔이나 이용자 업로드가 아니라서 매물이 적은 경매장도 반영됩니다.</p></div>
+  </details>
+  <details>
+    <summary>PvP 서버와 일반(PvE) 서버 시세가 다른가요?</summary>
+    <div class="a"><p>네. 포에버는 PvP 서버와 일반(PvE) 서버의 경매장이 완전히 따로 돌아갑니다. 이 도구는 두 서버의 경매장 데이터를 각각 수집해 상단 서버 선택(PvP / 일반(PvE))으로 전환해 볼 수 있으며, 고른 서버는 브라우저에 기억됩니다. 기본값은 PvP입니다.</p></div>
+  </details>
+  <details>
+    <summary>얼라이언스·호드·검은바다 시세가 다른가요?</summary>
+    <div class="a"><p>네. 얼라이언스 경매장, 호드 경매장, 중립인 검은바다 경매장은 각각 별도의 시장이라 같은 아이템도 가격이 다릅니다. 이 사이트는 세 곳을 나란히 보여주고 차이를 골드로 계산합니다.</p></div>
+  </details>
+  <details>
+    <summary>진영 간 차익 계산은 어떻게 하나요?</summary>
+    <div class="a"><p>싼 진영에서 사서 비싼 진영 가격으로 중립(검은바다) 경매장에 올린다고 가정합니다. 판매 금액에서 중립 경매장 수수료 15%를 뺀 뒤 매입가를 빼서 단위당 순이익을 계산합니다.</p></div>
+  </details>
+  <details>
+    <summary>즐겨찾기는 로그인해야 저장되나요?</summary>
+    <div class="a"><p>아니요. 브라우저 localStorage에 저장되어 로그인 없이 유지되고, 즐겨찾기 목록은 URL에 담겨 공유할 수 있습니다.</p></div>
+  </details>
+  <details>
+    <summary>장인의 계약서 원가는 어떻게 계산하나요?</summary>
+    <div class="a"><p>계약서 자체의 경매장 최저가와 계약서가 요구하는 제작품의 경매장 최저가를 더해 총 원가를 구하고, 등급별 평판(수습 175·숙련 225·전문 300)으로 나눠 평판 1점당 골드를 비교합니다. 12월 8일 핫픽스 이후에는 퀘스트 완료 보상 골드(수습 최대 1골드·숙련 최대 2골드 50실버·전문 최대 6골드)를 빼는 토글이 기본으로 켜져 있어, 총 원가가 아니라 실제로 나가는 순비용과 순이익으로 판단할 수 있습니다.</p></div>
+  </details>
+  <details>
+    <summary>잘못 놓인 보급품 상자는 무엇이고 어떻게 계산하나요?</summary>
+    <div class="a"><p>필드에서 떨어지거나 경매장에 올라오는 빈 상자로, 묶음 목록 중 한 가지 재료 조합만 채우면 봉인된 상자가 되고 교역 담당자에게 납품하면 상인의 호의와 골드를 받습니다. 이 도구는 30종·묶음 96개를 모두 한국어로 보여 주고, 빈 상자 경매장 최저가와 가장 싼 묶음 재료값을 더한 뒤 골드 보상을 뺀 금액을 상인의 호의 1개당 골드로 환산해 싼 순서로 정렬합니다.</p></div>
+  </details>
+  <details>
+    <summary>Blizzard와 관련된 사이트인가요?</summary>
+    <div class="a"><p>아니요. 팬이 만든 무료 도구이며 Blizzard Entertainment와 제휴·후원 관계가 없습니다. 데이터는 Blizzard 공식 API를 사용합니다.</p></div>
+  </details>
+  <details>
+    <summary>애드온 없이 볼 수 있나요?</summary>
+    <div class="a"><p>네. 애드온 설치나 인게임 경매장 스캔 없이 웹에서 바로 한국어 아이템명으로 검색할 수 있습니다. 시세는 Blizzard 공식 게임 데이터 API에서 1시간마다 자동 갱신됩니다.</p></div>
+  </details>
 </section>
 
 <!-- 크몽 교차판매 -->

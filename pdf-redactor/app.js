@@ -65,6 +65,10 @@
       'faq-7-a': '150 DPI is fine for on-screen reading and gives the smallest file. 200 DPI is the default and is sharp enough for printing. Choose 300 DPI for very small text or large prints. Higher DPI means larger files and a little more processing time on your device.',
       'faq-8-q': 'Is it free? Any page limit or watermark?',
       'faq-8-a': 'Completely free — no sign-up, no watermark, no page limit and no upload quota. Very large multi-page PDFs at 300 DPI simply take longer because every page is rendered and encoded locally.',
+      'faq-9-q': 'Is covering with a black box enough?',
+      'faq-9-a': 'Not if you only draw a box over a text PDF in a viewer — the text under the box can still be copied or extracted. This tool rasterizes each page, paints the masks into the pixels, and writes a new PDF containing only those images, so the text under a black box cannot be copied, searched or extracted.',
+      'faq-10-q': 'Can I keep the last 4 digits when redacting a bank statement?',
+      'faq-10-a': 'Yes. Drag a manual black box over the digits you want to hide and leave the last four visible, or use the auto-detect presets for full masking. The page is then flattened, so only what is visible in the image remains.',
       'footer-all': 'All tools', 'footer-privacy': 'Privacy', 'footer-note': 'PDF Redactor · runs locally in your browser · no upload, no sign-up · not a substitute for legal advice.',
 
       'statusLoading': 'Reading the PDF in your browser…',
@@ -133,6 +137,10 @@
       'faq-7-a': '150 DPI는 화면으로 읽기 충분하고 파일이 가장 작습니다. 200 DPI가 기본이며 인쇄해도 선명합니다. 글자가 아주 작거나 크게 인쇄할 때는 300 DPI를 고르세요. DPI가 높을수록 파일이 커지고 처리 시간이 조금 더 걸립니다.',
       'faq-8-q': '무료인가요? 페이지 제한이나 워터마크가 있나요?',
       'faq-8-a': '완전 무료이며 가입·워터마크·페이지 제한·업로드 할당량이 없습니다. 300 DPI의 아주 큰 다중 페이지 PDF는 모든 페이지를 기기에서 렌더링·인코딩하므로 시간이 더 걸릴 뿐입니다.',
+      'faq-9-q': '검은 박스로 가리는 것만으로 충분한가요?',
+      'faq-9-a': '텍스트 PDF 위에 박스만 그리면 박스 아래 글자가 복사·추출될 수 있어 충분하지 않습니다. 이 도구는 모든 페이지를 이미지로 렌더링해 마스크를 픽셀에 직접 칠하고 이미지만 담은 새 PDF를 만들기 때문에, 가린 부분의 글자는 복사·검색·추출이 되지 않습니다.',
+      'faq-10-q': '은행 거래내역서에서 끝 4자리는 남길 수 있나요?',
+      'faq-10-a': '네. 수동 박스로 숨길 숫자만 덮고 끝 4자리는 보이게 두거나, 자동 감지 프리셋으로 전체를 가리면 됩니다. 이후 페이지가 평탄화되어 이미지에 보이는 것만 남습니다.',
       'footer-all': '전체 도구', 'footer-privacy': '개인정보 처리방침', 'footer-note': 'PDF Redactor · 브라우저에서 로컬 실행 · 업로드 없음, 가입 없음 · 법률 자문을 대신하지 않습니다.',
 
       'statusLoading': '브라우저에서 PDF를 읽는 중…',

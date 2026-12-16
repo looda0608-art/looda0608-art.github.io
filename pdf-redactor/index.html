@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free PDF Redactor — Remove SSN, Card &amp; Bank Details in Your Browser (No Upload)</title>
-<meta name="description" content="Free in-browser PDF redactor. Auto-detect SSNs, EINs, credit cards, emails, phone numbers, routing/account numbers, Korean 주민등록번호, 사업자등록번호 and 계좌번호. Masked areas are flattened into the page pixels so the text cannot be copied or recovered. 100% client-side — no file upload, no sign-up.">
+<title>Redact Bank Statement PDF — No Upload, Text Truly Removed (SSN, Card &amp; Bank Details) | LoodaTools</title>
+<meta name="description" content="Redact bank statement PDF with no upload: auto-detect SSNs, EINs, credit cards, emails, phones, routing/account numbers, Korean 주민등록번호 and 계좌번호, and keep the last 4 digits with a manual box. Masked areas are flattened into the page pixels so the text cannot be copied or recovered. 100% client-side — no file upload, no sign-up.">
 <meta name="keywords" content="PDF redaction, redact PDF free, black out PDF, remove personal information from PDF, SSN redaction, bank statement redaction, no upload PDF editor, 주민등록번호 가리기, PDF 개인정보 삭제, 계좌번호 마스킹, PDF 레닥션">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/pdf-redactor/">
@@ -44,7 +44,11 @@
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-16",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "featureList": [
         "100% client-side processing with pdf.js and pdf-lib — no upload, no server",
         "Automatic detection presets for US and Korean personal data",
@@ -57,8 +61,18 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
-        { "@type": "ListItem", "position": 2, "name": "PDF Redactor", "item": "https://loodatools.com/pdf-redactor/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web tools",
+          "item": "https://loodatools.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Redactor",
+          "item": "https://loodatools.com/pdf-redactor/"
+        }
       ]
     },
     {
@@ -67,42 +81,82 @@
         {
           "@type": "Question",
           "name": "Is my PDF uploaded to a server?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The file is read inside your browser tab by pdf.js and the redacted PDF is assembled in the same tab with pdf-lib. Nothing about the document leaves your device and no copy is stored. You can even disconnect from the network after the page has loaded and the tool still works." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The file is read inside your browser tab by pdf.js and the redacted PDF is built in the same tab with pdf-lib. Nothing about the document leaves your device and no copy is stored. Once the page has loaded you can even disconnect from the network and it still works. The only network request is a standard page-view analytics tag, which never receives your file."
+          }
         },
         {
           "@type": "Question",
-          "name": "What does a flattened (rasterized) PDF mean, and why is it safer?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A black rectangle drawn on top of a PDF leaves the original text in the file: anyone can select it, copy it, or run a text extractor and read what is hidden. This tool renders each page to a high-resolution image, paints the black boxes directly into those pixels, and writes a brand-new PDF that contains only those images. The original text objects, fonts, bookmarks and metadata are not copied into the output, so nothing under a black box can be copied, searched or extracted." }
-        },
-        {
-          "@type": "Question",
-          "name": "Which personal data patterns are detected automatically?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Common: email addresses and payment card numbers (validated with the Luhn checksum). US patterns: Social Security numbers (XXX-XX-XXXX), EINs (XX-XXXXXXX), US phone numbers, ABA routing numbers shown with a routing/transit label, and account numbers shown after an Account/Acct label. Korean patterns: 주민등록번호 (six digits, hyphen, seven digits), Korean mobile and landline phone numbers, 사업자등록번호 (validated with the official checksum), and bank account numbers shown after 계좌/은행. Everything else can be boxed by dragging on the page." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does automatic detection work on scanned PDFs?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Automatic detection reads the PDF text layer, so image-only scans have no text to scan. The tool still works on scans: drag a box over any area you want to hide, and the page is flattened with that box burned into the image. You can also run OCR elsewhere first, then load the searchable PDF here." }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I hide a Korean 주민등록번호 or 계좌번호 in a PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Open the PDF and keep the Korea presets checked: 주민등록번호, Korean phone numbers, 사업자등록번호 and 계좌번호 are highlighted automatically and you can remove any false positive with its × button. Anything not caught — a name, an address, an account that is printed without a label — can be covered by dragging a box across it on the page." }
+          "name": "What does a flattened (rasterized) PDF mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each page is rendered to a high-resolution image (150–300 DPI), the black boxes are painted directly into those pixels, and a brand-new PDF is written that contains only those images. The original text objects, fonts, bookmarks and metadata are not copied into the output. That is why hidden text cannot be copied, searched or extracted."
+          }
         },
         {
           "@type": "Question",
           "name": "Can the masked text be recovered from the downloaded PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The downloaded PDF has no text layer at all — each page is one image. Running a text extractor such as pypdf, pdftotext or PyMuPDF returns an empty string, and the original sensitive strings do not appear anywhere in the file's bytes. What remains visible is only the pixels you did not cover, so always check the preview before sharing." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The output has no text layer at all — running pypdf, pdftotext or PyMuPDF on it returns an empty string, and the original sensitive strings do not appear anywhere in the file bytes. What remains visible is only the pixels you did not cover, so always check the preview before sharing the file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which patterns are detected automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Common: email addresses and payment card numbers (Luhn-validated). US: SSN, EIN, US phone numbers, routing numbers shown with a routing/transit label, and account numbers printed after an Account/Acct label. Korea: 주민등록번호, Korean mobile and landline numbers, 사업자등록번호 (official checksum) and bank account numbers printed after 계좌/은행. Anything else — names, addresses, dates of birth, unlabeled numbers — can be boxed by dragging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does auto-detection work on scanned PDFs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — automatic detection reads the PDF text layer, and a pure image scan has none. The tool still works on scans: drag a box over anything you want to hide and the page is flattened with the box burned into the image. If you want auto-detection, run OCR somewhere first and load the searchable PDF here."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I hide a Korean 주민등록번호 or 계좌번호?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the PDF with the Korea presets checked. 주민등록번호, mobile/landline numbers, 사업자등록번호 and 계좌번호 are highlighted automatically; remove any false positive with its × button. Names and addresses are not auto-detected — drag a box over them. The interface switches to Korean with the KO button at the top right."
+          }
         },
         {
           "@type": "Question",
           "name": "Which image quality should I choose?",
-          "acceptedAnswer": { "@type": "Answer", "text": "150 DPI is fine for on-screen reading and gives the smallest file. 200 DPI is the default and is sharp enough for printing. Choose 300 DPI when the document has very small text or you plan to print it large. Higher DPI means larger files and a little more processing time in your browser." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "150 DPI is fine for on-screen reading and gives the smallest file. 200 DPI is the default and is sharp enough for printing. Choose 300 DPI for very small text or large prints. Higher DPI means larger files and a little more processing time on your device."
+          }
         },
         {
           "@type": "Question",
-          "name": "Is it free? Is there a page limit or watermark?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It is completely free, with no sign-up, no watermark, no page limit and no file-size quota beyond what your browser's memory allows. Large multi-page PDFs at 300 DPI take longer because every page is rendered and encoded on your own device." }
+          "name": "Is it free? Any page limit or watermark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Completely free — no sign-up, no watermark, no page limit and no upload quota. Very large multi-page PDFs at 300 DPI simply take longer because every page is rendered and encoded locally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is covering with a black box enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not if you only draw a box over a text PDF in a viewer — the text under the box can still be copied or extracted. This tool rasterizes each page, paints the masks into the pixels, and writes a new PDF containing only those images, so the text under a black box cannot be copied, searched or extracted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep the last 4 digits when redacting a bank statement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Drag a manual black box over the digits you want to hide and leave the last four visible, or use the auto-detect presets for full masking. The page is then flattened, so only what is visible in the image remains."
+          }
         }
       ]
     }
@@ -351,6 +405,15 @@
         <p data-i18n="faq-8-a">Completely free — no sign-up, no watermark, no page limit and no upload quota. Very large multi-page PDFs at 300 DPI simply take longer because every page is rendered and encoded locally.</p>
       </details>
     </div>
+  
+      <details>
+        <summary data-i18n="faq-9-q">Is covering with a black box enough?</summary>
+        <p data-i18n="faq-9-a">Not if you only draw a box over a text PDF in a viewer — the text under the box can still be copied or extracted. This tool rasterizes each page, paints the masks into the pixels, and writes a new PDF containing only those images, so the text under a black box cannot be copied, searched or extracted.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq-10-q">Can I keep the last 4 digits when redacting a bank statement?</summary>
+        <p data-i18n="faq-10-a">Yes. Drag a manual black box over the digits you want to hide and leave the last four visible, or use the auto-detect presets for full masking. The page is then flattened, so only what is visible in the image remains.</p>
+      </details>
   </section>
 
   <section class="info ko-guide" lang="ko">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이미지 유틸 6종 — 배경 제거·증명사진·용량 압축·HEIC 변환·포맷 변환·EXIF 삭제 (브라우저에서만 처리) | LoodaTools</title>
+<title>무료 이미지 유틸 6종 — 누끼 따기(배경 제거)·증명사진 규격·용량 압축·HEIC JPG 변환·포맷 변환·위치정보(EXIF) 삭제 (브라우저에서만 처리) | LoodaTools</title>
 <meta name="description" content="배경 제거(투명 PNG), 증명사진·여권·미국 비자 규격, 목표 용량 압축, 아이폰 HEIC → JPG·WebP 대량 변환, WebP·AVIF·PNG·JPG 포맷 일괄 변환, 사진 EXIF(GPS 위치·기기) 삭제까지. 사진 파일은 서버로 올라가지 않고 브라우저 안에서만 처리됩니다. 회원가입 없이 무료.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/image-tools/">
@@ -35,19 +35,52 @@
       "@type": "WebSite",
       "name": "LoodaTools 이미지 유틸",
       "url": "https://loodatools.com/image-tools/",
-      "inLanguage": ["ko", "en"],
+      "inLanguage": [
+        "ko",
+        "en"
+      ],
       "description": "브라우저에서만 동작하는 무료 이미지 도구 — AI 배경 제거, 증명사진·여권·비자 규격 맞춤, 목표 용량 압축, HEIC 변환, 포맷 일괄 변환, EXIF 삭제."
     },
     {
       "@type": "ItemList",
       "name": "이미지 유틸 6종",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "AI 배경 제거 (투명 PNG)", "url": "https://loodatools.com/image-tools/bg-remover/" },
-        { "@type": "ListItem", "position": 2, "name": "증명사진·여권·비자 규격 맞춤", "url": "https://loodatools.com/image-tools/id-photo/" },
-        { "@type": "ListItem", "position": 3, "name": "목표 용량 맞춤 압축", "url": "https://loodatools.com/image-tools/compress/" },
-        { "@type": "ListItem", "position": 4, "name": "아이폰 HEIC → JPG·PNG·WebP 대량 변환", "url": "https://loodatools.com/image-tools/heic-converter/" },
-        { "@type": "ListItem", "position": 5, "name": "포맷 일괄 변환 (WebP·AVIF·PNG·JPG)", "url": "https://loodatools.com/image-tools/format-converter/" },
-        { "@type": "ListItem", "position": 6, "name": "사진 EXIF(GPS·기기) 삭제", "url": "https://loodatools.com/image-tools/exif-stripper/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI 배경 제거 (투명 PNG)",
+          "url": "https://loodatools.com/image-tools/bg-remover/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "증명사진·여권·비자 규격 맞춤",
+          "url": "https://loodatools.com/image-tools/id-photo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "목표 용량 맞춤 압축",
+          "url": "https://loodatools.com/image-tools/compress/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "아이폰 HEIC → JPG·PNG·WebP 대량 변환",
+          "url": "https://loodatools.com/image-tools/heic-converter/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "포맷 일괄 변환 (WebP·AVIF·PNG·JPG)",
+          "url": "https://loodatools.com/image-tools/format-converter/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "사진 EXIF(GPS·기기) 삭제",
+          "url": "https://loodatools.com/image-tools/exif-stripper/"
+        }
       ]
     },
     {
@@ -56,32 +89,58 @@
         {
           "@type": "Question",
           "name": "사진이 서버로 업로드되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 여섯 도구 모두 브라우저 안에서 파일을 읽고 처리해 저장하는데, HEIC 해독만 WebAssembly를 씁니다. 서버로 전송되는 이미지 데이터는 0바이트이며 처리 기록도 남기지 않습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 여섯 도구 모두 브라우저 안에서 파일을 읽고 처리해 저장하는데, HEIC 해독만 WebAssembly를 씁니다. 서버로 전송되는 이미지 데이터는 0바이트이며 처리 기록도 남기지 않습니다."
+          }
         },
         {
           "@type": "Question",
           "name": "배경 제거가 처음에 오래 걸리는 이유는 무엇인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "배경 제거는 브라우저에서 AI 모델(약 50MB)을 내려받아 실행합니다. 최초 1회만 내려받고 이후에는 브라우저 캐시를 쓰기 때문에 두 번째부터는 바로 시작됩니다. 모델 파일은 이미지가 아니며, 사용자의 사진은 어디로도 전송되지 않습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배경 제거는 브라우저에서 AI 모델(약 50MB)을 내려받아 실행합니다. 최초 1회만 내려받고 이후에는 브라우저 캐시를 쓰기 때문에 두 번째부터는 바로 시작됩니다. 모델 파일은 이미지가 아니며, 사용자의 사진은 어디로도 전송되지 않습니다."
+          }
         },
         {
           "@type": "Question",
           "name": "증명사진 규격은 접수처 기준과 같나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "여권 3.5×4.5cm, 미국 비자·여권 2×2인치 등 공개된 규격표를 그대로 프리셋으로 넣었습니다. 다만 접수기관이 요구하는 얼굴 비율·배경색은 나라와 기관마다 조금씩 다르므로, 제출 전 해당 기관 안내를 한 번 더 확인하세요." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여권 3.5×4.5cm, 미국 비자·여권 2×2인치 등 공개된 규격표를 그대로 프리셋으로 넣었습니다. 다만 접수기관이 요구하는 얼굴 비율·배경색은 나라와 기관마다 조금씩 다르므로, 제출 전 해당 기관 안내를 한 번 더 확인하세요."
+          }
         },
         {
           "@type": "Question",
           "name": "여러 장을 한 번에 압축할 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 파일을 여러 개 끌어다 놓으면 각 파일마다 목표 용량 이하에서 가장 높은 화질을 자동으로 찾고, 결과를 ZIP 하나로 묶어 내려받을 수 있습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능합니다. 파일을 여러 개 끌어다 놓으면 각 파일마다 목표 용량 이하에서 가장 높은 화질을 자동으로 찾고, 결과를 ZIP 하나로 묶어 내려받을 수 있습니다."
+          }
         },
         {
           "@type": "Question",
           "name": "아이폰 HEIC 사진도 JPG로 바꿀 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. HEIC 변환 도구가 브라우저에서 libheif(WASM)로 직접 해독해 JPG·PNG·WebP로 바꿉니다. 여러 장을 한 번에 ZIP으로 받을 수 있고, 사진은 서버로 전송되지 않습니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. HEIC 변환 도구가 브라우저에서 libheif(WASM)로 직접 해독해 JPG·PNG·WebP로 바꿉니다. 여러 장을 한 번에 ZIP으로 받을 수 있고, 사진은 서버로 전송되지 않습니다."
+          }
         },
         {
           "@type": "Question",
           "name": "사진에 숨은 위치 정보도 지울 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. EXIF 삭제 도구가 사진에 든 GPS 좌표·카메라 기종·촬영일시를 먼저 보여 주고, 클릭 한 번으로 전부 지운 JPG·PNG를 만듭니다. 결과 파일을 다시 읽어 EXIF 태그 0건을 화면에서 검증합니다." }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. EXIF 삭제 도구가 사진에 든 GPS 좌표·카메라 기종·촬영일시를 먼저 보여 주고, 클릭 한 번으로 전부 지운 JPG·PNG를 만듭니다. 결과 파일을 다시 읽어 EXIF 태그 0건을 화면에서 검증합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모바일에서도 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 휴대폰 브라우저에서도 같은 기능이 동작합니다. 사진 앱에서 고른 HEIC 파일은 HEIC 변환 도구에서 JPG·PNG·WebP로 바꾸면 되고, 나머지 도구는 JPG·PNG·WebP를 바로 받습니다."
+          }
         }
       ]
     }
@@ -262,6 +321,14 @@
       <summary data-i18n="q5">모바일에서도 쓸 수 있나요?</summary>
       <div class="a"><p data-i18n="a5">네. 휴대폰 브라우저에서도 같은 기능이 동작합니다. 사진 앱에서 고른 HEIC 파일은 HEIC 변환 도구에서 JPG·PNG·WebP로 바꾸면 되고, 나머지 도구는 JPG·PNG·WebP를 바로 받습니다.</p></div>
     </details>
+    <details>
+      <summary data-i18n="q6">아이폰 HEIC 사진도 JPG로 바꿀 수 있나요?</summary>
+      <div class="a"><p data-i18n="a6">됩니다. HEIC 변환 도구가 브라우저에서 libheif(WASM)로 직접 해독해 JPG·PNG·WebP로 바꿉니다. 여러 장을 한 번에 ZIP으로 받을 수 있고, 사진은 서버로 전송되지 않습니다.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="q7">사진에 숨은 위치 정보도 지울 수 있나요?</summary>
+      <div class="a"><p data-i18n="a7">네. EXIF 삭제 도구가 사진에 든 GPS 좌표·카메라 기종·촬영일시를 먼저 보여 주고, 클릭 한 번으로 전부 지운 JPG·PNG를 만듭니다. 결과 파일을 다시 읽어 EXIF 태그 0건을 화면에서 검증합니다.</p></div>
+    </details>
   </section>
 
 
@@ -423,6 +490,8 @@ window.PAGE_I18N = {
     "q3": "증명사진 규격은 접수처 기준과 같나요?", "a3": "여권 3.5×4.5cm, 미국 비자·여권 2×2인치처럼 공개된 규격표를 그대로 프리셋으로 넣었습니다. 다만 접수기관이 요구하는 얼굴 비율·배경색은 나라와 기관마다 조금씩 다르니 제출 전 해당 기관 안내를 한 번 더 확인하세요.",
     "q4": "여러 장을 한 번에 압축할 수 있나요?", "a4": "가능합니다. 파일을 여러 개 끌어다 놓으면 각 파일마다 목표 용량 이하에서 가장 높은 화질을 자동으로 찾고, 결과를 ZIP 하나로 묶어 내려받을 수 있습니다.",
     "q5": "모바일에서도 쓸 수 있나요?", "a5": "네. 휴대폰 브라우저에서도 같은 기능이 동작합니다. 사진 앱에서 고른 HEIC 파일은 HEIC 변환 도구에서 JPG·PNG·WebP로 바꾸면 되고, 나머지 도구는 JPG·PNG·WebP를 바로 받습니다.",
+    "q6": "아이폰 HEIC 사진도 JPG로 바꿀 수 있나요?", "a6": "됩니다. HEIC 변환 도구가 브라우저에서 libheif(WASM)로 직접 해독해 JPG·PNG·WebP로 바꿉니다. 여러 장을 한 번에 ZIP으로 받을 수 있고, 사진은 서버로 전송되지 않습니다.",
+    "q7": "사진에 숨은 위치 정보도 지울 수 있나요?", "a7": "네. EXIF 삭제 도구가 사진에 든 GPS 좌표·카메라 기종·촬영일시를 먼저 보여 주고, 클릭 한 번으로 전부 지운 JPG·PNG를 만듭니다. 결과 파일을 다시 읽어 EXIF 태그 0건을 화면에서 검증합니다.",
     "f-all": "전체 도구", "f-privacy": "개인정보처리방침", "f-contact": "문의",
     "f-line": "LoodaTools 이미지 유틸 · 무료 · 사진은 브라우저 밖으로 나가지 않습니다"
   },
@@ -469,6 +538,8 @@ window.PAGE_I18N = {
     "q3": "Do these ID photo sizes match what offices require?", "a3": "Presets follow published specs such as 35×45 mm for Korean passports and 2×2 in for US visas and passports. Individual agencies may still differ on head ratio or background colour, so check their guidance once before submitting.",
     "q4": "Can I compress several files at once?", "a4": "Yes. Drop in multiple files; each one is searched for the highest quality under the target size, and you can download the results as a single ZIP.",
     "q5": "Does it work on mobile?", "a5": "Yes, the same tools run in mobile browsers. HEIC files from the Photos app go through the HEIC converter first; the other tools take JPG, PNG and WebP directly.",
+    "q6": "Can I convert iPhone HEIC photos to JPG?", "a6": "Yes. The HEIC converter decodes the files in your browser with libheif (WASM) and saves them as JPG, PNG or WebP. Several can be converted at once and downloaded as a ZIP — nothing is uploaded.",
+    "q7": "Can I remove hidden location data from photos?", "a7": "Yes. The EXIF stripper shows GPS coordinates, camera model and capture date first, then removes all of it in one click and produces a JPG or PNG. It re-reads the result and shows a 0-EXIF-tag check on screen.",
     "f-all": "All tools", "f-privacy": "Privacy", "f-contact": "Contact",
     "f-line": "LoodaTools image tools · free · your photo never leaves the browser"
   }
