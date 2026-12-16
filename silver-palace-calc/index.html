@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>실버 팰리스 가챠·천장 계산기 | 신데렐라 픽업 뽑기·과금 계산 (Silver Palace Gacha Calculator)</title>
+<meta name="description" content="실버 팰리스(Silver Palace) 가챠·천장 계산기. 한정 캐릭터 100뽑·한정 동기 80뽑·상시 80뽑·데뷔 50뽑 천장과 5성 기본 0.4%, 1뽑 160 리액터 결정을 기준으로 명함~풀돌 필요 뽑기, 50%/80%/90% 확률, 과금 원화 기대값, 보유 재화로 목표 달성까지 걸리는 날짜를 계산합니다. 한국어·English.">
+<meta name="keywords" content="실버 팰리스 가챠 계산기, 실버팰리스 천장, Silver Palace gacha calculator, Silver Palace pity calculator, 실버 팰리스 과금 계산, 신데렐라 픽업, 판별 탄환, 리액터 결정 160, 현자의 돌 가격, 실버팰리스 풀돌 비용, Silver Palace pulls calculator">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="웹툴 허브">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+<meta name="theme-color" content="#0e0b07">
+<link rel="canonical" href="https://looda0608-art.github.io/silver-palace-calc/">
+<link rel="alternate" hreflang="ko" href="https://looda0608-art.github.io/silver-palace-calc/">
+<link rel="alternate" hreflang="en" href="https://looda0608-art.github.io/silver-palace-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실버 팰리스 가챠 계산기">
+<meta property="og:title" content="실버 팰리스 가챠·천장 계산기 | 픽업 뽑기·과금 기대값">
+<meta property="og:description" content="천장 100/80/50뽑, 5성 0.4%, 1뽑 160 결정. 명함~풀돌 필요 뽑기와 원화 기대값, 목표 달성 가능일까지.">
+<meta property="og:url" content="https://looda0608-art.github.io/silver-palace-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실버 팰리스 가챠·천장 계산기">
+<meta name="twitter:description" content="실버 팰리스 픽업 천장·뽑기 비용·풀돌 기대값 계산기 (KO/EN).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e0b07'/%3E%3Ctext x='50' y='73' font-size='54' text-anchor='middle'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "실버 팰리스 가챠·천장 계산기 / Silver Palace Gacha Calculator",
+      "url": "https://looda0608-art.github.io/silver-palace-calc/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": ["ko", "en"],
+      "description": "실버 팰리스(Silver Palace)의 공개된 뽑기 확률과 천장 규칙(한정 캐릭터 100뽑, 한정 동기 80뽑, 상시 80뽑, 데뷔 50뽑, 5성 0.4%, 1뽑 160 리액터 결정)으로 명함~풀돌 필요 뽑기, 50%/80%/90% 확률 도달 뽑기 수, 과금 원화 기대값, 보유 재화와 월정액으로 목표 달성까지 걸리는 날짜를 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "배너별 천장(100/80/50뽑)과 5성 기본 확률 반영",
+        "명함~6돌(풀돌) 복사본 수별 필요 뽑기 계산",
+        "기대 뽑기와 50%/80%/90% 확률 도달 뽑기 수(몬테카를로)",
+        "1뽑 160 리액터 결정 기준 과금 원화 환산",
+        "보유 결정·탄환·월정액 일일 지급으로 목표 달성 가능일 계산",
+        "한국어/영어 전환"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://looda0608-art.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "실버 팰리스 가챠·천장 계산기", "item": "https://looda0608-art.github.io/silver-palace-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "실버 팰리스 한정 캐릭터 천장은 몇 뽑인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "기간 한정 공연의 픽업 5성 캐릭터는 100뽑 안에 확정됩니다. 한정 동기(무기)는 80뽑, 상시 캐릭터·상시 동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "뽑기 1회에 얼마가 드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1뽑에 판별 탄환 1개, 또는 리액터 결정 160개가 듭니다. 현자의 돌은 리액터 결정과 1:1로 교환되고, 한국 앱스토어 기준 6,480개 119,000원 상품의 기본 단가로 환산하면 100뽑(16,000 결정)에 약 29만 4,000원입니다. 초회 2배 보너스나 월정액을 쓰면 1뽑 단가는 크게 낮아집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "픽업을 놓치면 다음 5성이 확정인가요(50:50 구조인가요)?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 천장 전에 나오는 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 빗나가도 한정 픽업 천장 카운터는 초기화되지 않고, 100뽑(동기 80뽑)에 도달하면 픽업이 확정됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "천장은 다음 픽업으로 이월되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 기간 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 카운터가 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다. 픽업을 획득하면 카운터가 초기화됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "풀돌(6돌)까지 최대 얼마가 드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "같은 캐릭터를 최초 획득 포함 7번 얻어야 하므로, 매번 100뽑 천장을 채운다면 최대 700뽑·리액터 결정 112,000개입니다. 6,480개 상품 기본 단가 기준 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0e0b07;--bg2:#14100a;--panel:linear-gradient(180deg,#1c1610 0%,#120e09 100%);
+  --line:#2e2519;--line2:#443722;--txt:#f7efe0;--txt2:#d5c7b0;--muted:#9b8a72;
+  --gold:#e6b45a;--gold2:#c8912f;--mint:#68d6a8;--red:#ef7a86;--blue:#7fb4ff;--violet:#b79bfa;
+  --r:18px;--rs:12px;--shadow:0 18px 44px -26px rgba(0,0,0,.95);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.58;letter-spacing:-.01em;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:420px;pointer-events:none;z-index:0;background:radial-gradient(58% 100% at 14% 0%,rgba(230,180,90,.16),transparent 70%),radial-gradient(50% 90% at 86% 4%,rgba(183,155,250,.12),transparent 72%)}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 16px 72px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(14,11,7,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px;letter-spacing:-.03em;color:var(--txt)}
+.brand .mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:linear-gradient(140deg,var(--gold),var(--violet));color:#1a1206}
+.langbox{margin-left:auto;display:flex;gap:4px;background:#170f08;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langbox button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer}
+.langbox button.on{background:rgba(230,180,90,.18);color:#ffe6b8}
+.hero{padding:30px 0 14px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.8px;font-weight:800;letter-spacing:.02em;color:#ffe0a3;background:rgba(230,180,90,.12);border:1px solid rgba(230,180,90,.35);padding:5px 11px;border-radius:999px}
+.hero h1{margin:13px 0 10px;font-size:clamp(25px,5.4vw,38px);line-height:1.22;letter-spacing:-.038em;font-weight:800}
+.grad{background:linear-gradient(96deg,#ffd98a 4%,#b79bfa 96%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lead{margin:0;color:var(--txt2);font-size:15px;max-width:54em}
+.updated{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,420px) minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:9px;margin:0 0 14px;flex-wrap:wrap}
+.panel-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.panel-head .hint{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.field{margin-bottom:13px;min-width:0}
+.field>label{display:block;font-size:12.5px;font-weight:700;color:var(--txt2);margin-bottom:6px}
+.field .sub{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:4px}
+.inp{display:flex;align-items:center;gap:8px;background:#0b0805;border:1px solid var(--line2);border-radius:var(--rs);padding:0 12px;height:46px}
+.inp:focus-within{border-color:rgba(230,180,90,.65);box-shadow:0 0 0 3px rgba(230,180,90,.13)}
+.inp input{flex:1;min-width:0;background:none;border:0;color:var(--txt);font-family:inherit;font-size:16px;font-weight:700;outline:none;font-variant-numeric:tabular-nums}
+.inp .unit{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:5px;background:#0b0805;border:1px solid var(--line);border-radius:var(--rs);padding:4px;flex-wrap:wrap}
+.seg button{flex:1 1 44%;background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:rgba(230,180,90,.17);color:#ffe6b8}
+.chk{display:flex;align-items:center;gap:9px;padding:10px 11px;background:#0b0805;border:1px solid var(--line);border-radius:var(--rs);cursor:pointer;margin-bottom:8px}
+.chk input{appearance:none;width:18px;height:18px;border:1.5px solid var(--line2);border-radius:6px;display:grid;place-items:center;margin:0;flex:0 0 auto;cursor:pointer}
+.chk input:checked{background:var(--gold);border-color:var(--gold)}
+.chk input:checked::after{content:"✓";font-size:12px;font-weight:900;color:#1a1206}
+.chk span{font-size:12.8px;font-weight:600;color:var(--txt2);line-height:1.4}
+.tip{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.sec{margin:20px 0 10px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.res-hero{position:relative;background:radial-gradient(120% 130% at 12% 0%,rgba(230,180,90,.18),transparent 62%),#0d0a06;border:1px solid var(--line2);border-radius:var(--r);padding:16px 16px 14px;margin-bottom:14px;overflow:hidden}
+.res-hero .lbl{position:relative;font-size:12.5px;font-weight:700;color:var(--txt2)}
+.res-hero .big{position:relative;font-size:clamp(26px,6vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.12;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.res-hero .big.pos{color:#ffd98a}
+.res-hero .big.neutral{color:var(--blue)}
+.res-hero .sub{position:relative;font-size:12.5px;color:var(--muted)}
+.res-hero .sub b{color:var(--txt2);font-weight:700}
+.res-hero .pill{position:relative;display:inline-block;margin-top:9px;font-size:12px;font-weight:800;color:#ffe0a3;background:rgba(230,180,90,.1);border:1px solid rgba(230,180,90,.32);padding:5px 10px;border-radius:999px}
+.res-hero .pill.warn{background:rgba(239,122,134,.1);border-color:rgba(239,122,134,.32);color:#ffb3bb}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.stat{background:#100c07;border:1px solid var(--line);border-radius:var(--rs);padding:11px 12px;min-width:0}
+.stat .k{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.stat .v{font-size:16px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat .v small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:3px}
+.stat.a .v{color:#ffd98a}.stat.b .v{color:var(--mint)}.stat.c .v{color:var(--blue)}.stat.d .v{color:var(--violet)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--rs);max-width:100%}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.tbl th,table.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid #221a11;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.tbl th{background:#100c07;color:var(--muted);font-size:11.5px;font-weight:700;position:sticky;top:0}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;white-space:normal}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.k{color:var(--txt2);font-weight:600}
+table.tbl td.v{font-weight:800}
+table.tbl tr.sum td{background:#17110a;font-weight:800;border-top:1px solid var(--line2)}
+table.tbl tr.sum td:first-child{color:var(--gold)}
+.pos{color:var(--mint)}
+.note{border-left:3px solid var(--line2);background:#120e08;padding:11px 13px;border-radius:8px;font-size:12.5px;color:var(--txt2);margin:10px 0}
+.note h4{margin:0 0 5px;font-size:13px;font-weight:800;color:var(--txt)}
+.note p{margin:0}
+.note.good{border-left-color:var(--mint);background:rgba(104,214,168,.06)}
+.note.warn{border-left-color:#e6b45a;background:rgba(230,180,90,.06)}
+.advice-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.advice-list li{display:flex;gap:9px;font-size:12.5px;color:var(--txt2);background:#100c07;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.advice-list li .n{flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:rgba(230,180,90,.18);color:#ffe6b8}
+.advice-list li b{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:7px;background:rgba(230,180,90,.16);border:1px solid rgba(230,180,90,.42);color:#ffe6b8;font-family:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:11px;cursor:pointer}
+.btn:hover{background:rgba(230,180,90,.24)}
+.btn.ghost{background:#120e08;border-color:var(--line2);color:var(--txt2)}
+.res-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.article{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;box-shadow:var(--shadow)}
+.article h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.035em}
+.article h3{margin:24px 0 8px;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.article p{margin:0 0 10px;font-size:14px;color:var(--txt2);line-height:1.78}
+.article ul,.article ol{margin:0 0 12px;padding-left:20px;font-size:14px;color:var(--txt2);line-height:1.78}
+.article li{margin:5px 0}
+.article b{color:var(--txt)}
+.faq{margin-top:16px}
+.faq details{border:1px solid var(--line);border-radius:var(--rs);background:#100c07;margin-bottom:9px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:12px 15px;font-size:13.5px;font-weight:800;color:var(--txt);display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:0 0 auto;color:var(--gold);font-weight:900;font-size:13px}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 15px 14px 38px;font-size:13px;color:var(--txt2);line-height:1.75}
+.sources{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.sources h3{margin:0 0 9px;font-size:13.5px}
+.sources ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.sources li{font-size:12.3px;color:var(--muted);line-height:1.6;padding-left:13px;position:relative}
+.sources li::before{content:"·";position:absolute;left:3px;color:var(--gold);font-weight:900}
+.disclaimer{background:#151006;border:1px solid rgba(230,180,90,.25);border-radius:12px;padding:13px 14px;margin-top:18px}
+.disclaimer h3{margin:0 0 6px;font-size:13px;color:#ffd98a}
+.disclaimer p{margin:0;font-size:12.3px;color:var(--muted);line-height:1.7}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot .fl{font-size:12.3px;color:var(--muted)}
+.foot nav{display:flex;gap:12px;flex-wrap:wrap}
+.foot nav a{font-size:12.3px;color:var(--txt2)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#1d1710;border:1px solid var(--line2);color:#ffe6b8;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:420px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.wrap{padding:0 14px 60px}}
+</style>
+<!-- Google tag (gtag.js) — GA4 방문자 추적 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="mark">🎭</span><span data-ko="실버 팰리스 가챠 계산기" data-en="Silver Palace Gacha Calculator">실버 팰리스 가챠 계산기</span></a>
+    <div class="langbox" role="group" aria-label="Language">
+      <button id="btnKo" class="on">한국어</button>
+      <button id="btnEn">English</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge" data-ko="2026-12-14 글로벌 출시 · 첫 픽업 ~2027-01-04" data-en="Global launch 2026-12-14 · First banner ends 2027-01-04">2026-12-14 글로벌 출시 · 첫 픽업 ~2027-01-04</span>
+    <h1><span data-ko="실버 팰리스 " data-en="Silver Palace ">실버 팰리스 </span><span class="grad" data-ko="가챠·천장 계산기" data-en="Gacha &amp; Pity Calculator">가챠·천장 계산기</span></h1>
+    <p class="lead" data-ko="한정 캐릭터 100뽑·한정 동기 80뽑·상시 80뽑·데뷔 50뽑 천장과 5성 0.4%, 1뽑 160 리액터 결정을 기준으로 명함부터 풀돌(6돌)까지 필요한 뽑기와 과금 기대값을 계산합니다. 내 보유 재화와 월정액 잔여일로 목표까지 며칠 걸리는지도 바로 나옵니다." data-en="Uses the published pity (limited character 100, limited motive 80, standard 80, debut 50), the 0.4% featured 5★ rate and 160 Reactor Crystals per pull to estimate pulls and spend from first copy to max ascension. It also shows how many days your current crystals and monthly pass need to reach your target.">한정 캐릭터 100뽑·한정 동기 80뽑·상시 80뽑·데뷔 50뽑 천장과 5성 0.4%, 1뽑 160 리액터 결정을 기준으로 명함부터 풀돌(6돌)까지 필요한 뽑기와 과금 기대값을 계산합니다. 내 보유 재화와 월정액 잔여일로 목표까지 며칠 걸리는지도 바로 나옵니다.</p>
+    <p class="updated"><span data-ko="수치 기준: 공식 공지·커뮤니티 위키 확인값(2026-12-15) · 천장 전 확률 상승(소프트 천장)은 공식 확인 전이라 고정 확률로 계산" data-en="Numbers: official notices and community wikis (checked 2026-12-15) · no soft pity is applied because it is not officially confirmed">수치 기준: 공식 공지·커뮤니티 위키 확인값(2026-12-15) · 천장 전 확률 상승(소프트 천장)은 공식 확인 전이라 고정 확률로 계산</span></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head"><h2 data-ko="내 조건" data-en="Your setup">내 조건</h2><span class="hint" data-ko="실시간" data-en="live">실시간</span></div>
+
+      <div class="field">
+        <label data-ko="배너 종류" data-en="Banner">배너 종류</label>
+        <div class="seg" id="segBanner">
+          <button data-val="limited-char" class="on" data-ko="한정 캐릭터" data-en="Limited char">한정 캐릭터</button>
+          <button data-val="limited-motive" data-ko="한정 동기" data-en="Limited motive">한정 동기</button>
+          <button data-val="standard" data-ko="상시 (캐릭터·동기)" data-en="Standard">상시 (캐릭터·동기)</button>
+          <button data-val="debut" data-ko="데뷔 공연" data-en="Debut">데뷔 공연</button>
+        </div>
+        <p class="tip" data-ko="한정 캐릭터 100뽑 · 한정 동기 80뽑 · 상시 80뽑 · 데뷔 50뽑에 확정. 아래 '천장 뽑기 수'는 직접 바꿀 수 있습니다." data-en="Limited char 100 · limited motive 80 · standard 80 · debut 50. You can override the pity below.">한정 캐릭터 100뽑 · 한정 동기 80뽑 · 상시 80뽑 · 데뷔 50뽑에 확정. 아래 '천장 뽑기 수'는 직접 바꿀 수 있습니다.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="inPity" data-ko="천장 뽑기 수" data-en="Hard pity (pulls)">천장 뽑기 수</label>
+          <div class="inp"><input id="inPity" inputmode="numeric" value="100"><span class="unit" data-ko="회" data-en="pulls">회</span></div>
+        </div>
+        <div class="field">
+          <label for="inRate" data-ko="픽업 5성 기본 확률" data-en="Featured 5★ rate">픽업 5성 기본 확률</label>
+          <div class="inp"><input id="inRate" inputmode="decimal" value="0.4"><span class="unit">%</span></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="inCopies" data-ko="목표 돌파" data-en="Target copies">목표 돌파</label>
+          <div class="inp"><input id="inCopies" inputmode="numeric" value="1"><span class="unit" data-ko="장 (명함=1)" data-en="copies">장 (명함=1)</span></div>
+        </div>
+        <div class="field">
+          <label for="inStack" data-ko="현재 천장 스택" data-en="Current pity counter">현재 천장 스택</label>
+          <div class="inp"><input id="inStack" inputmode="numeric" value="0"><span class="unit" data-ko="회" data-en="pulls">회</span></div>
+        </div>
+      </div>
+      <p class="tip" data-ko="풀돌은 6돌파로, 최초 획득 포함 7장이 필요합니다. 이미 뽑은 횟수가 있으면 '현재 천장 스택'에 넣으세요(같은 종류 배너로만 이월)." data-en="Max ascension needs 7 copies including the first. Enter pulls already made on the same banner type as the counter.">풀돌은 6돌파로, 최초 획득 포함 7장이 필요합니다. 이미 뽑은 횟수가 있으면 '현재 천장 스택'에 넣으세요(같은 종류 배너로만 이월).</p>
+
+      <label class="chk" for="chkMotive">
+        <input type="checkbox" id="chkMotive">
+        <span data-ko="전용 동기(무기)도 함께 계산 (천장 80뽑)" data-en="Include signature motive (80 pity)">전용 동기(무기)도 함께 계산 (천장 80뽑)</span>
+      </label>
+
+      <div class="sec" data-ko="보유 재화" data-en="Owned resources">보유 재화</div>
+      <div class="row">
+        <div class="field">
+          <label for="inCrystal" data-ko="리액터 결정" data-en="Reactor Crystals">리액터 결정</label>
+          <div class="inp"><input id="inCrystal" inputmode="numeric" value="0"><span class="unit" data-ko="개" data-en="ea">개</span></div>
+        </div>
+        <div class="field">
+          <label for="inShot" data-ko="보유 탄환" data-en="Shots">보유 탄환</label>
+          <div class="inp"><input id="inShot" inputmode="numeric" value="0"><span class="unit" data-ko="개" data-en="ea">개</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="inPass" data-ko="월정액 잔여일" data-en="Monthly pass days left">월정액 잔여일</label>
+          <div class="inp"><input id="inPass" inputmode="numeric" value="0"><span class="unit" data-ko="일" data-en="days">일</span></div>
+        </div>
+        <div class="field">
+          <label for="inDaily" data-ko="하루 무료 수급 결정" data-en="Free crystals per day">하루 무료 수급 결정</label>
+          <div class="inp"><input id="inDaily" inputmode="numeric" value="0"><span class="unit" data-ko="개" data-en="ea">개</span></div>
+        </div>
+      </div>
+      <p class="tip" data-ko="초승달의 특권(월정액)은 산 날 현자의 돌 300개 + 30일 동안 매일 결정 90개입니다. 잔여일을 넣으면 하루 90개가 자동으로 더해집니다." data-en="The monthly pass gives 300 stones on purchase plus 90 crystals per day for 30 days. Entering remaining days adds 90/day automatically.">초승달의 특권(월정액)은 산 날 현자의 돌 300개 + 30일 동안 매일 결정 90개입니다. 잔여일을 넣으면 하루 90개가 자동으로 더해집니다.</p>
+
+      <div class="sec" data-ko="과금 단가" data-en="Top-up price">과금 단가</div>
+      <div class="field">
+        <label data-ko="결정 1개당 원화" data-en="KRW per crystal">결정 1개당 원화</label>
+        <div class="seg" id="segPrice">
+          <button data-val="base" class="on" data-ko="정가 18.36원" data-en="Base 18.36">정가 18.36원</button>
+          <button data-val="normal" data-ko="일반충전 14.73원" data-en="Normal 14.73">일반충전 14.73원</button>
+          <button data-val="first" data-ko="초회2배 9.18원" data-en="First x2 9.18">초회2배 9.18원</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2 data-ko="계산 결과" data-en="Result">계산 결과</h2><span class="hint" data-ko="몬테카를로 20,000회" data-en="20,000 simulations">몬테카를로 20,000회</span></div>
+      <div id="resBody"></div>
+      <div class="res-actions">
+        <button class="btn" id="btnCopy" data-ko="📋 결과 복사" data-en="📋 Copy result">📋 결과 복사</button>
+        <a class="btn ghost" href="/" data-ko="다른 툴 보기" data-en="More tools">다른 툴 보기</a>
+      </div>
+    </section>
+  </div>
+
+  <article class="article">
+    <h2 data-ko="실버 팰리스 뽑기 구조 — 100뽑 천장과 '빗나가도 유지되는' 카운터" data-en="How Silver Palace gacha works — a 100-pull pity that never resets on a loss">실버 팰리스 뽑기 구조 — 100뽑 천장과 '빗나가도 유지되는' 카운터</h2>
+    <p data-ko="실버 팰리스는 캐릭터 뽑기를 '공연(Repertoire)', 동기(무기) 뽑기를 '독백(Monologue)'이라고 부르고, 뽑기 한 번을 '개막(Revelation)'이라고 합니다. 1회에 판별 탄환(한정 캐릭터)·추리 탄환(한정 동기)·재연의 탄환(상시·데뷔) 1개 또는 리액터 결정 160개가 듭니다." data-en="Silver Palace calls character banners Repertoires, weapon (motive) banners Monologues, and a single pull a Revelation. One pull costs 1 Judgement Shot (limited character), Deduction Shot (limited motive) or Simulation Shot (standard/debut) — or 160 Reactor Crystals.">실버 팰리스는 캐릭터 뽑기를 '공연(Repertoire)', 동기(무기) 뽑기를 '독백(Monologue)'이라고 부르고, 뽑기 한 번을 '개막(Revelation)'이라고 합니다. 1회에 판별 탄환(한정 캐릭터)·추리 탄환(한정 동기)·재연의 탄환(상시·데뷔) 1개 또는 리액터 결정 160개가 듭니다.</p>
+
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr>
+        <th data-ko="배너" data-en="Banner">배너</th>
+        <th data-ko="5성 확률" data-en="5★ rate">5성 확률</th>
+        <th data-ko="픽업 5성" data-en="Featured 5★">픽업 5성</th>
+        <th data-ko="천장" data-en="Pity">천장</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="k" data-ko="한정 공연 (캐릭터)" data-en="Limited Repertoire">한정 공연 (캐릭터)</td><td>0.8%</td><td>0.4%</td><td class="v">100뽑</td></tr>
+        <tr><td class="k" data-ko="한정 독백 (동기)" data-en="Limited Monologue">한정 독백 (동기)</td><td>0.8%</td><td>0.4%</td><td class="v">80뽑</td></tr>
+        <tr><td class="k" data-ko="상시 공연·상시 독백" data-en="Standard char / motive">상시 공연·상시 독백</td><td>0.8%</td><td>—</td><td class="v">80뽑</td></tr>
+        <tr><td class="k" data-ko="데뷔 공연" data-en="Debut">데뷔 공연</td><td>0.8%</td><td>—</td><td class="v">50뽑</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 data-ko="1. 빗나가도 천장은 초기화되지 않는다" data-en="1. A lost 50/50 does not reset pity">1. 빗나가도 천장은 초기화되지 않는다</h3>
+    <p data-ko="천장 전에 나오는 5성은 50% 확률로 픽업입니다. 빗나가서 다른 5성이 나와도 한정 픽업 카운터는 그대로 남고, 100뽑(동기 80뽑)에 도달하면 픽업이 확정됩니다. 즉 '다음 5성이 확정'이라는 50:50 보장 구조가 아니라, 누적 횟수 자체가 확정 장치입니다. 그래서 조기 획득이 나오면 이득이고, 안 나오면 100뽑에서 끝납니다." data-en="A 5★ before pity has a 50% chance to be the featured one. Losing that coin flip does not reset the limited counter, and reaching 100 pulls (80 for motives) guarantees the featured item. This is not a 'next 5★ is guaranteed' 50/50 system — the counter itself is the guarantee, so early luck is pure profit and the worst case is exactly the pity.">천장 전에 나오는 5성은 50% 확률로 픽업입니다. 빗나가서 다른 5성이 나와도 한정 픽업 카운터는 그대로 남고, 100뽑(동기 80뽑)에 도달하면 픽업이 확정됩니다. 즉 '다음 5성이 확정'이라는 50:50 보장 구조가 아니라, 누적 횟수 자체가 확정 장치입니다. 그래서 조기 획득이 나오면 이득이고, 안 나오면 100뽑에서 끝납니다.</p>
+
+    <h3 data-ko="2. 이월 규칙" data-en="2. Carry-over rules">2. 이월 규칙</h3>
+    <ul>
+      <li data-ko="한정 공연 → 다음 한정 공연: 이월됩니다. 첫 픽업(신데렐라 「개미의 복수」)에서 70뽑을 쌓았다면 다음 한정 공연에서 최대 30뽑 안에 확정됩니다." data-en="Limited repertoire → next limited repertoire: carries over. 70 pulls on the first banner means the next one is guaranteed within 30.">한정 공연 → 다음 한정 공연: 이월됩니다. 첫 픽업(신데렐라 「개미의 복수」)에서 70뽑을 쌓았다면 다음 한정 공연에서 최대 30뽑 안에 확정됩니다.</li>
+      <li data-ko="한정 독백 → 다음 한정 독백: 이월됩니다." data-en="Limited monologue → next limited monologue: carries over.">한정 독백 → 다음 한정 독백: 이월됩니다.</li>
+      <li data-ko="한정 캐릭터 ↔ 한정 동기, 상시 → 한정: 이월되지 않습니다." data-en="Limited character ↔ limited motive, standard → limited: does not carry over.">한정 캐릭터 ↔ 한정 동기, 상시 → 한정: 이월되지 않습니다.</li>
+      <li data-ko="픽업을 획득하면 카운터는 0으로 초기화됩니다(조기 획득 포함)." data-en="Obtaining the featured item resets the counter to 0, including early drops.">픽업을 획득하면 카운터는 0으로 초기화됩니다(조기 획득 포함).</li>
+    </ul>
+
+    <h3 data-ko="3. 과금 단가는 이렇게 비교한다" data-en="3. Compare top-up unit prices">3. 과금 단가는 이렇게 비교한다</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr>
+        <th data-ko="상품" data-en="Package">상품</th>
+        <th data-ko="가격" data-en="Price">가격</th>
+        <th data-ko="결정 1개당" data-en="Per crystal">결정 1개당</th>
+        <th data-ko="1뽑(160개)" data-en="Per pull (160)">1뽑(160개)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="k" data-ko="월정액 (초승달의 특권)" data-en="Monthly pass">월정액 (초승달의 특권)</td><td>5,900원</td><td class="pos">약 1.97원</td><td class="v pos">약 315원</td></tr>
+        <tr><td class="k" data-ko="현자의 돌 6,480 (초회 2배)" data-en="6,480 stones (first x2)">현자의 돌 6,480 (초회 2배)</td><td>119,000원</td><td>약 9.18원</td><td>약 1,469원</td></tr>
+        <tr><td class="k" data-ko="현자의 돌 1,980" data-en="1,980 stones">현자의 돌 1,980</td><td>37,000원</td><td>약 18.69원</td><td>약 2,990원</td></tr>
+        <tr><td class="k" data-ko="현자의 돌 6,480 (일반 충전)" data-en="6,480 stones (normal)">현자의 돌 6,480 (일반 충전)</td><td>119,000원</td><td>약 14.73원</td><td>약 2,356원</td></tr>
+        <tr><td class="k" data-ko="현자의 돌 6,480 (정가·보너스 제외)" data-en="6,480 stones (base)">현자의 돌 6,480 (정가·보너스 제외)</td><td>119,000원</td><td>약 18.36원</td><td class="v">약 2,938원</td></tr>
+      </tbody>
+    </table></div>
+    <p data-ko="월정액은 30일 동안 결정 2,700개(산 날 300개 포함 3,000개)를 주므로 1뽑 단가가 가장 낮습니다. 180일까지 쌓을 수 있습니다. 초회 2배는 상품마다 한 번만 적용되고, 이후에는 300개에 30개, 6,480개에 1,600개가 더 붙습니다." data-en="The monthly pass gives 2,700 crystals over 30 days (3,000 including the 300 on purchase), the cheapest pull price; it stacks up to 180 days. First-purchase bonuses apply once per package; afterwards 300→+30 and 6,480→+1,600.">월정액은 30일 동안 결정 2,700개(산 날 300개 포함 3,000개)를 주므로 1뽑 단가가 가장 낮습니다. 180일까지 쌓을 수 있습니다. 초회 2배는 상품마다 한 번만 적용되고, 이후에는 300개에 30개, 6,480개에 1,600개가 더 붙습니다.</p>
+
+    <h3 data-ko="4. 첫 픽업 일정" data-en="4. First banner schedule">4. 첫 픽업 일정</h3>
+    <ul>
+      <li data-ko="한정 공연 「개미의 복수」 픽업 5성: 신데렐라 · 2027년 1월 4일 11:59:59(서버 시간) 종료" data-en="Limited Repertoire 'Revenge of the Ants' — featured 5★ Cinderella, ends 2027-01-04 11:59:59 (server time)">한정 공연 「개미의 복수」 픽업 5성: 신데렐라 · 2027년 1월 4일 11:59:59(서버 시간) 종료</li>
+      <li data-ko="한정 독백 「그녀의 마음, 용광로」: 80뽑 천장, 10뽑 안에 4성 이상 확정" data-en="Limited Monologue 'Her Heart, the Furnace': 80-pull pity, 4★ or better within 10">한정 독백 「그녀의 마음, 용광로」: 80뽑 천장, 10뽑 안에 4성 이상 확정</li>
+      <li data-ko="다음 한정 공연: 1월 4일 붉은 장미, 1월 25일 분젠 (커뮤니티 일정 기준)" data-en="Next limited banners: Red Rose on Jan 4, Bunsen on Jan 25 (community schedule)">다음 한정 공연: 1월 4일 붉은 장미, 1월 25일 분젠 (커뮤니티 일정 기준)</li>
+      <li data-ko="데뷔 공연 「새로운 막의 시작」: 10회 묶음만, 최대 50뽑, 출시 기념 20% 할인" data-en="Debut 'A New Curtain Rises': 10-pulls only, up to 50, 20% launch discount">데뷔 공연 「새로운 막의 시작」: 10회 묶음만, 최대 50뽑, 출시 기념 20% 할인</li>
+    </ul>
+
+    <div class="disclaimer">
+      <h3 data-ko="계산의 전제" data-en="Assumptions">계산의 전제</h3>
+      <p data-ko="천장 전 확률 상승(소프트 천장)은 공식적으로 확인되지 않아 기본 확률 0.4%가 끝까지 유지되는 것으로 계산합니다. 실제 게임이 구간별 확률 상승을 적용하면 기대 뽑기는 이보다 낮아집니다. 원화 금액은 한국 앱스토어 공시가 기준이고 플랫폼(PC·PS5)·환율·보너스에 따라 달라집니다. 이 사이트는 비공식 팬 도구로, Elementa·Happy Elements와 제휴하거나 승인받지 않았습니다. 모든 상표권은 원저작권자에게 있습니다." data-en="No soft pity is officially confirmed, so the calculator assumes the 0.4% base rate holds until pity. If the game ramps the rate, real expectations are lower. KRW figures use Korea App Store list prices and differ by platform (PC/PS5), exchange rate and bonuses. This is an unofficial fan tool, not affiliated with or endorsed by Elementa or Happy Elements; all trademarks belong to their owners.">천장 전 확률 상승(소프트 천장)은 공식적으로 확인되지 않아 기본 확률 0.4%가 끝까지 유지되는 것으로 계산합니다. 실제 게임이 구간별 확률 상승을 적용하면 기대 뽑기는 이보다 낮아집니다. 원화 금액은 한국 앱스토어 공시가 기준이고 플랫폼(PC·PS5)·환율·보너스에 따라 달라집니다. 이 사이트는 비공식 팬 도구로, Elementa·Happy Elements와 제휴하거나 승인받지 않았습니다. 모든 상표권은 원저작권자에게 있습니다.</p>
+    </div>
+
+    <div class="sources">
+      <h3 data-ko="근거 (2026-12-15 확인)" data-en="Sources (checked 2026-12-15)">근거 (2026-12-15 확인)</h3>
+      <ul>
+        <li data-ko="공식 출시 프리뷰 방송(2026-12-05) — 한정 100뽑·상시 80뽑·데뷔 50뽑·한정 동기 80뽑 확정" data-en="Official launch preview stream (2026-12-05) — 100 / 80 / 50 / 80 pity">공식 출시 프리뷰 방송(2026-12-05) — 한정 100뽑·상시 80뽑·데뷔 50뽑·한정 동기 80뽑 확정</li>
+        <li data-ko="Game8 「Silver Palace Gacha System Explained」(2026-12-11) — 5성 0.8%·픽업 0.4%·4성 6%, 천장 포함 1.4%/1.5%" data-en="Game8 'Silver Palace Gacha System Explained' (2026-12-11) — 0.8% any 5★, 0.4% featured, 1.4%/1.5% with pity">Game8 「Silver Palace Gacha System Explained」(2026-12-11) — 5성 0.8%·픽업 0.4%·4성 6%, 천장 포함 1.4%/1.5%</li>
+        <li data-ko="SilverPalace.life 「가챠와 배너」(2026-12-15) — 1뽑 160 결정, 4성 10뽑 확정, 200뽑 상시 선택" data-en="SilverPalace.life 'Gacha and Banners' (2026-12-15) — 160 crystals per pull, 4★ in 10, 200-pull standard selector">SilverPalace.life 「가챠와 배너」(2026-12-15) — 1뽑 160 결정, 4성 10뽑 확정, 200뽑 상시 선택</li>
+        <li data-ko="한국 앱스토어·PS 스토어 공시가 — 현자의 돌 300/5,900원, 980/19,000원, 1,980/37,000원, 6,480/119,000원, 월정액 5,900원" data-en="Korea App Store / PS Store listings — 300 stones ₩5,900, 980 ₩19,000, 1,980 ₩37,000, 6,480 ₩119,000, pass ₩5,900">한국 앱스토어·PS 스토어 공시가 — 현자의 돌 300/5,900원, 980/19,000원, 1,980/37,000원, 6,480/119,000원, 월정액 5,900원</li>
+        <li data-ko="SPGG 「뽑기·천장·리세마라 정리」(2026-12-12) — 첫 픽업 일정·탄환 3종" data-en="SPGG gacha/pity/reroll guide (2026-12-12) — first banner schedule, three shot types">SPGG 「뽑기·천장·리세마라 정리」(2026-12-12) — 첫 픽업 일정·탄환 3종</li>
+      </ul>
+    </div>
+  </article>
+
+  <section class="faq">
+    <h2 style="font-size:18px;font-weight:800;letter-spacing:-.03em;margin:24px 0 12px" data-ko="자주 묻는 질문" data-en="FAQ">자주 묻는 질문</h2>
+    <details open>
+      <summary data-ko="한정 캐릭터 천장은 몇 뽑인가요?" data-en="What is the limited character pity?">한정 캐릭터 천장은 몇 뽑인가요?</summary>
+      <div class="a"><p data-ko="기간 한정 공연의 픽업 5성은 100뽑 안에 확정됩니다. 한정 동기는 80뽑, 상시 캐릭터·동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다." data-en="Featured 5★ characters are guaranteed within 100 pulls, limited motives within 80, standard banners within 80, and the debut banner within 50. Any 5★ is 0.8% per pull and the featured one is 0.4%.">기간 한정 공연의 픽업 5성은 100뽑 안에 확정됩니다. 한정 동기는 80뽑, 상시 캐릭터·동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다.</p></div>
+    </details>
+    <details>
+      <summary data-ko="뽑기 1회에 얼마가 드나요?" data-en="How much is one pull?">뽑기 1회에 얼마가 드나요?</summary>
+      <div class="a"><p data-ko="1뽑에 탄환 1개 또는 리액터 결정 160개가 듭니다. 현자의 돌은 결정과 1:1로 교환되고, 6,480개 119,000원 상품의 기본 단가로는 100뽑(16,000 결정)에 약 29만 4,000원입니다. 월정액(5,900원)을 쓰면 1뽑 단가가 약 315원까지 내려갑니다." data-en="One pull costs 1 shot or 160 Reactor Crystals. Stones trade 1:1 with crystals; at the base price of the 6,480-stone ₩119,000 package, 100 pulls (16,000 crystals) is about ₩293,800. With the ₩5,900 monthly pass the effective price drops to about ₩315 per pull.">1뽑에 탄환 1개 또는 리액터 결정 160개가 듭니다. 현자의 돌은 결정과 1:1로 교환되고, 6,480개 119,000원 상품의 기본 단가로는 100뽑(16,000 결정)에 약 29만 4,000원입니다. 월정액(5,900원)을 쓰면 1뽑 단가가 약 315원까지 내려갑니다.</p></div>
+    </details>
+    <details>
+      <summary data-ko="50:50에서 빗나가면 다음 5성이 확정인가요?" data-en="Does a lost 50/50 guarantee the next 5★?">50:50에서 빗나가면 다음 5성이 확정인가요?</summary>
+      <div class="a"><p data-ko="아닙니다. 천장 전 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 카운터가 초기화되지 않아 100뽑(동기 80뽑)에서 확정됩니다." data-en="No. A pre-pity 5★ has a 50% chance to be featured, and losing does not guarantee the next one. What is guaranteed is the counter: at 100 pulls (80 for motives) the featured item is yours.">아닙니다. 천장 전 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 카운터가 초기화되지 않아 100뽑(동기 80뽑)에서 확정됩니다.</p></div>
+    </details>
+    <details>
+      <summary data-ko="천장은 다음 픽업으로 넘어가나요?" data-en="Does pity carry over to the next banner?">천장은 다음 픽업으로 넘어가나요?</summary>
+      <div class="a"><p data-ko="같은 종류끼리만 넘어갑니다. 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다." data-en="Only within the same banner type: limited repertoires carry to the next limited repertoire, limited monologues to the next limited monologue. Character→motive and standard→limited do not carry.">같은 종류끼리만 넘어갑니다. 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다.</p></div>
+    </details>
+    <details>
+      <summary data-ko="풀돌까지 최대 얼마가 드나요?" data-en="How much is max ascension at worst?">풀돌까지 최대 얼마가 드나요?</summary>
+      <div class="a"><p data-ko="같은 캐릭터 7장이 필요하므로 매번 100뽑 천장을 채우면 최대 700뽑·결정 112,000개입니다. 6,480개 상품 기본 단가로 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다. 위 계산기의 50%/80%/90% 값이 현실적인 구간입니다." data-en="Seven copies at 100-pull pity each is up to 700 pulls / 112,000 crystals — about ₩2.06M at the base package price. Early drops reduce that; the 50/80/90% figures in the calculator show the realistic range.">같은 캐릭터 7장이 필요하므로 매번 100뽑 천장을 채우면 최대 700뽑·결정 112,000개입니다. 6,480개 상품 기본 단가로 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다. 위 계산기의 50%/80%/90% 값이 현실적인 구간입니다.</p></div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <div class="fl" data-ko="실버 팰리스 가챠 계산기 · 비공식 팬 도구 · 무료" data-en="Silver Palace gacha calculator · unofficial fan tool · free">실버 팰리스 가챠 계산기 · 비공식 팬 도구 · 무료</div>
+    <nav>
+      <a href="/" data-ko="웹툴 허브" data-en="Tool hub">웹툴 허브</a>
+      <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="/contact.html" data-ko="문의" data-en="Contact">문의</a>
+      <a href="/privacy.html" data-ko="개인정보" data-en="Privacy">개인정보</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var LANG = 'ko';
+  function t(ko, en) { return LANG === 'en' ? en : ko; }
+
+  var BANNERS = {
+    'limited-char': { pity: 100, rate: 0.4, ko: '한정 캐릭터', en: 'limited character' },
+    'limited-motive': { pity: 80, rate: 0.4, ko: '한정 동기', en: 'limited motive' },
+    'standard': { pity: 80, rate: 0.8, ko: '상시', en: 'standard' },
+    'debut': { pity: 50, rate: 0.8, ko: '데뷔 공연', en: 'debut' }
+  };
+  var PRICE = { base: 119000 / 6480, normal: 119000 / 8080, first: 119000 / 12960 };
+  var CRYSTAL = 160;
+
+  function num(id) { var el = document.getElementById(id); return el ? (parseFloat(String(el.value).replace(/[^0-9.\-]/g, '')) || 0) : 0; }
+  function comma(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function money(n) { return comma(n) + t('원', ' KRW'); }
+
+  /* seeded PRNG (mulberry32) — 같은 조건이면 같은 결과 */
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var x = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x;
+      return ((x ^ x >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function simulate(pity, rate, start, copies) {
+    var p = rate / 100, rand = rng(20261216);
+    var totals = [], N = 20000;
+    for (var i = 0; i < N; i++) {
+      var need = copies, total = 0, first = true;
+      while (need > 0) {
+        var limit = first ? Math.max(1, pity - start) : pity;
+        var k = 0;
+        while (k < limit - 1 && rand() >= p) k++;
+        total += k + 1;
+        first = false; need--;
+      }
+      totals.push(total);
+    }
+    totals.sort(function (a, b) { return a - b; });
+    function q(f) { return totals[Math.min(totals.length - 1, Math.floor(f * totals.length))]; }
+    var sum = 0; for (var j = 0; j < totals.length; j++) sum += totals[j];
+    return { mean: sum / totals.length, p50: q(0.5), p80: q(0.8), p90: q(0.9) };
+  }
+
+  function readSeg(id, dflt) {
+    var wrap = document.getElementById(id);
+    if (!wrap) return dflt;
+    var on = wrap.querySelector('button[data-val].on');
+    return on ? on.dataset.val : dflt;
+  }
+
+  function render() {
+    var bkey = readSeg('segBanner', 'limited-char');
+    var b = BANNERS[bkey];
+    var pity = Math.max(10, Math.min(300, Math.round(num('inPity')) || b.pity));
+    var rate = Math.max(0.05, Math.min(50, num('inRate') || b.rate));
+    var copies = Math.max(1, Math.min(7, Math.round(num('inCopies')) || 1));
+    var start = Math.max(0, Math.min(pity - 1, Math.round(num('inStack')) || 0));
+    var motive = document.getElementById('chkMotive').checked;
+    var crystal = Math.max(0, num('inCrystal'));
+    var shot = Math.max(0, num('inShot'));
+    var passDays = Math.max(0, Math.min(365, num('inPass')));
+    var dailyFree = Math.max(0, num('inDaily'));
+    var price = PRICE[readSeg('segPrice', 'base')] || PRICE.base;
+
+    var sim = simulate(pity, rate, start, copies);
+    var firstLimit = pity - start;
+    var worst = firstLimit + (copies - 1) * pity;
+    var mean = sim.mean;
+
+    var pullsWorst = worst * CRYSTAL;
+    var pullsMean = mean * CRYSTAL;
+    var needed = Math.max(0, pullsWorst - crystal - shot * CRYSTAL);
+    var ownedPulls = Math.floor((crystal + shot * CRYSTAL) / CRYSTAL);
+    var shortPulls = Math.max(0, worst - ownedPulls);
+    var costWorst = needed * price;
+    var costMean = Math.max(0, pullsMean - crystal - shot * CRYSTAL) * price;
+    var daily = dailyFree + (passDays > 0 ? 90 : 0);
+    var days = daily > 0 ? Math.ceil(needed / daily) : null;
+
+    var html = '';
+    html += '<div class="res-hero">' +
+      '<div class="lbl">' + t('필요 뽑기 (최악 = 천장)', 'Pulls needed (worst case)') + '</div>' +
+      '<div class="big pos">' + comma(worst) + t('뽑', ' pulls') + '</div>' +
+      '<div class="sub">' + t('기대 ', 'Expected ') + '<b>' + comma(mean) + t('뽑', ' pulls') + '</b> · ' +
+      t('50% ', '50% ') + '<b>' + comma(sim.p50) + '</b> · ' + t('80% ', '80% ') + '<b>' + comma(sim.p80) + '</b> · ' + t('90% ', '90% ') + '<b>' + comma(sim.p90) + '</b>' +
+      '</div>' +
+      '<div class="pill">' + t('리액터 결정 ', 'Crystals ') + comma(pullsWorst) + t('개', '') + '</div>' +
+      '</div>';
+
+    html += '<div class="stats">' +
+      '<div class="stat a"><div class="k">' + t('기대 과금 (기대 뽑기 기준)', 'Expected spend (avg pulls)') + '</div><div class="v">' + money(costMean) + '</div></div>' +
+      '<div class="stat d"><div class="k">' + t('최악 과금 (매번 천장)', 'Worst-case spend') + '</div><div class="v">' + money(costWorst) + '</div></div>' +
+      '<div class="stat b"><div class="k">' + t('보유 재화로 가능', 'Pulls you can afford') + '</div><div class="v">' + comma(ownedPulls) + t('뽑', '') + '</div></div>' +
+      '<div class="stat c"><div class="k">' + t('부족한 뽑기', 'Pulls short') + '</div><div class="v">' + comma(shortPulls) + t('뽑', '') + '</div></div>' +
+      '</div>';
+
+    /* 확률 표 */
+    html += '<div class="sec">' + t('목표 1장을 얻을 확률 (현재 스택 반영)', 'Chance of one target copy (with pity banked)') + '</div>';
+    html += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('뽑기 수', 'Pulls') + '</th><th>' + t('누적 확률', 'Cumulative chance') + '</th><th>' + t('필요 결정', 'Crystals') + '</th></tr></thead><tbody>';
+    [10, 20, 30, 50, 80, 100].forEach(function (n) {
+      var high = n >= firstLimit;
+      var p = high ? 1 : 1 - Math.pow(1 - rate / 100, Math.max(0, n - start));
+      html += '<tr' + (high ? ' class="sum"' : '') + '><td class="k">' + n + t('뽑', '') + (high ? ' ' + t('(천장 → 확정)', '(pity → guaranteed)') : '') + '</td><td class="v ' + (p >= 0.9 ? 'pos' : '') + '">' + (p * 100).toFixed(1) + '%</td><td>' + comma(n * CRYSTAL) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<p class="tip">' + t('5성 기본 확률이 0.4%로 고정이면 1장 기준 절반은 천장(100뽑)에서 나옵니다. 위 표는 첫 장 기준 누적 확률입니다.', 'With a flat 0.4% rate, half of players need the full pity (100 pulls) for one copy. The table shows cumulative odds for the first copy.') + '</p>';
+
+    /* 목표 달성일 */
+    html += '<div class="sec">' + t('보유 재화로 목표까지', 'Reaching the target with what you own') + '</div>';
+    var dHtml = '<div class="tbl-wrap"><table class="tbl"><tbody>';
+    dHtml += '<tr><td class="k">' + t('보유 결정 + 탄환 환산', 'Owned crystals + shots') + '</td><td class="v">' + comma(crystal) + ' + ' + comma(shot * CRYSTAL) + ' = ' + comma(crystal + shot * CRYSTAL) + '</td></tr>';
+    dHtml += '<tr><td class="k">' + t('최악 기준 모자란 결정', 'Crystals short (worst case)') + '</td><td class="v">' + comma(needed) + '</td></tr>';
+    dHtml += '<tr><td class="k">' + t('하루 수급 (월정액 90 + 직접 입력)', 'Daily income (pass 90 + input)') + '</td><td class="v">' + comma(daily) + t('개', '') + '</td></tr>';
+    dHtml += '<tr class="sum"><td>' + t('목표 달성까지 (최악 기준)', 'Days to target (worst case)') + '</td><td>' + (shortPulls === 0 ? t('이미 충분해요', 'Already enough') : (days === null ? t('하루 수급을 입력하세요', 'Enter daily income') : t('약 ' + comma(days) + '일', 'about ' + comma(days) + ' days'))) + '</td></tr>';
+    dHtml += '</tbody></table></div>';
+    html += dHtml;
+
+    if (motive) {
+      var mp = 80, mWorst = mp, mMean = (1 - Math.pow(1 - 0.004, mp)) / 0.004;
+      html += '<div class="note good"><h4>' + t('전용 동기까지 함께', 'Including the signature motive') + '</h4><p>' +
+        t('동기 천장 80뽑 · 기대 ' + comma(mMean) + '뽑 · 최악 80뽑(결정 12,800개). 캐릭터와 합치면 최악 ' + comma(worst + mWorst) + '뽑(결정 ' + comma((worst + mWorst) * CRYSTAL) + '개, 약 ' + comma((worst + mWorst) * CRYSTAL * price) + '원)입니다.',
+          'Motive pity 80 · expected ' + comma(mMean) + ' pulls · worst 80 (12,800 crystals). Combined worst case: ' + comma(worst + mWorst) + ' pulls (' + comma((worst + mWorst) * CRYSTAL) + ' crystals, about ' + money((worst + mWorst) * CRYSTAL * price) + ').') +
+        '</p></div>';
+    }
+
+    var notes = '<ul class="advice-list">';
+    notes += '<li><span class="n">1</span><div>' + t('현재 스택 <b>' + start + '뽑</b>을 반영해 첫 장은 ' + comma(firstLimit) + '뽑 안에 확정됩니다. 나머지 ' + (copies - 1) + '장은 각각 ' + pity + '뽑이 최악입니다.', 'With <b>' + start + '</b> pity already banked the first copy is guaranteed within ' + comma(firstLimit) + ' pulls; each of the remaining ' + (copies - 1) + ' copies can take up to ' + pity + '.') + '</div></li>';
+    notes += '<li><span class="n">2</span><div>' + t('기대값은 5성 픽업 확률 ' + rate + '%가 천장 전까지 유지된다는 가정입니다. 소프트 천장이 있으면 실제 기대 뽑기는 더 낮습니다.', 'Expected values assume the ' + rate + '% featured rate holds until pity; real odds improve if there is a soft pity.') + '</div></li>';
+    notes += '<li><span class="n">3</span><div>' + t('1뽑 = 160 결정, 월정액은 하루 90개(30일 2,700개)입니다. PS·PC 결제가는 앱스토어와 다를 수 있습니다.', '1 pull = 160 crystals; the monthly pass gives 90/day (2,700 over 30 days). PS/PC prices may differ from mobile.') + '</div></li>';
+    notes += '</ul>';
+    html += '<div class="sec">' + t('확인할 점', 'Notes') + '</div>' + notes;
+
+    document.getElementById('resBody').innerHTML = html;
+    window.__lastCopy = t('[실버 팰리스] ', '[Silver Palace] ') + b[LANG] + '\n' +
+      t('목표 ', 'Target ') + copies + t('장 · 스택 ', ' copies · pity ') + start + '\n' +
+      t('최악 ', 'Worst ') + comma(worst) + t('뽑 / 기대 ', ' pulls / expected ') + comma(mean) + t('뽑', ' pulls') + '\n' +
+      t('결정 ', 'Crystals ') + comma(pullsWorst) + ' / ' + money(costWorst) + '\n' +
+      t('보유로 ', 'Owned ') + ownedPulls + t('뽑 가능', ' pulls');
+  }
+
+  function applyLang() {
+    document.querySelectorAll('[data-ko]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + LANG);
+    });
+    document.documentElement.lang = LANG;
+    document.getElementById('btnKo').classList.toggle('on', LANG === 'ko');
+    document.getElementById('btnEn').classList.toggle('on', LANG === 'en');
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    /* 배너 선택 시 기본 천장·확률 자동 채움 */
+    document.querySelectorAll('#segBanner button[data-val]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('#segBanner button').forEach(function (x) { x.classList.toggle('on', x === btn); });
+        var b = BANNERS[btn.dataset.val];
+        document.getElementById('inPity').value = b.pity;
+        document.getElementById('inRate').value = b.rate;
+        render();
+      });
+    });
+    document.querySelectorAll('#segPrice button[data-val]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('#segPrice button').forEach(function (x) { x.classList.toggle('on', x === btn); });
+        render();
+      });
+    });
+    ['inPity', 'inRate', 'inCopies', 'inStack', 'inCrystal', 'inShot', 'inPass', 'inDaily', 'chkMotive'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.getElementById('btnKo').addEventListener('click', function () { LANG = 'ko'; applyLang(); });
+    document.getElementById('btnEn').addEventListener('click', function () { LANG = 'en'; applyLang(); });
+    document.getElementById('btnCopy').addEventListener('click', function () {
+      var txt = window.__lastCopy || '';
+      var done = function () {
+        var tt = document.getElementById('toast');
+        tt.textContent = t('결과를 복사했어요', 'Copied');
+        tt.classList.add('on');
+        setTimeout(function () { tt.classList.remove('on'); }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, done); }
+      else {
+        var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;top:-999px';
+        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+      }
+    });
+    render();
+  });
+})();
+</script>
+<div id="toast"></div>
+</body>
+</html>
