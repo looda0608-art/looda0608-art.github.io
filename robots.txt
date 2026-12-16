@@ -1,4 +1,30 @@
+# loodatools.com — free, no-signup web calculators & browser-local utilities
+# Everything here may be crawled, indexed, cited and summarized, AI answer engines included.
+# llms.txt: https://loodatools.com/llms.txt
+
 User-agent: *
+Allow: /
+
+# AI search & citation crawlers — explicitly allowed
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://loodatools.com/sitemap.xml

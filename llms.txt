@@ -1,0 +1,82 @@
+# LoodaTools (loodatools.com)
+
+> Free, no-sign-up, privacy-first web calculators and local browser utilities: Korean life, tax and finance calculators, US federal and state tax and compliance checkers, gaming market and gacha utilities, PDF redaction and invoicing, and image/photo tools. Every calculation runs inside the visitor's browser — inputs and files are never uploaded, stored or tied to an account. Korean (한국어) and English.
+
+LoodaTools is an independent collection of small, single-purpose pages. Each tool does one job and
+shows the 2026–2027 rates, limits and statutory figures it applies, so any number it returns can be
+traced back to the law or published table behind it. There is no account, no paywall, no watermark
+and no usage limit anywhere on the site, and no tool asks for personal data. Number inputs are
+computed locally; image and PDF tools read the file in the browser and never send it to a server.
+The only third-party scripts are Google Analytics 4 and, in the future, Google AdSense.
+
+- Site: https://loodatools.com/ — Sitemap: https://loodatools.com/sitemap.xml
+- Languages: Korean and English — Privacy: https://loodatools.com/privacy.html
+- Contact: looda0608@gmail.com
+- 49 live URLs as of 2026-12-17
+
+## Korean life, tax & finance calculators (생활계산기, 11 tools)
+
+- [생활계산기 허브](https://loodatools.com/life-calc/): Hub for the 11 Korean money calculators below — pay, year-end tax, severance, housing, acquisition tax, IPO, rider insurance, youth savings, marriage timing.
+- [시급제 실수령액 계산기 2026](https://loodatools.com/life-calc/pay/): Hourly-wage take-home pay for 2026 — overtime (1.5×), night (2.0×) and holiday (2.0×) premiums, the four social insurances (pension 4.75%, health 3.595%, long-term care, employment 0.9%), 209 hours with weekly holiday pay, ₩200,000 tax-free meal allowance, simplified withholding table.
+- [2027 실수령액 계산기](https://loodatools.com/life-calc/salary-2027/): 2026 vs 2027 monthly net pay side by side (national pension 10%, health 7.19% frozen, long-term care 13.90%, employment 0.9%), freelance withholding 3.3% → 2.2% from January 2027, minimum wage ₩10,700 with weekly holiday pay.
+- [12월 연말정산 행동 시뮬레이터 (2026 vs 2027)](https://loodatools.com/life-calc/december-tax-plan/): What extra refund comes from pension/IRP top-up up to ₩9,000,000 (16.5% / 13.2%), the credit-card 25% threshold, and the rent credit — plus how much January 2027 net pay drops, item by item.
+- [혼인신고 12월 vs 1월 결정기](https://loodatools.com/life-calc/marriage-timing/): Which marriage-registration date pays — the 2026 marriage tax credit (₩500,000 each, ₩1.1M incl. local income tax) against the 2027 ₩1,000,000-per-couple grant, with the ₩910,000 break-even and the couple's actual final-tax difference.
+- [연말정산 환급액 계산기 2026](https://loodatools.com/life-calc/year-end-tax/): Expected refund for the 2026 year-end settlement — earned-income, personal, insurance, medical and education deductions, card 25% threshold at 15% / 30%, rent 15% / 17%, pension 16.5% / 13.2%, determined tax against tax already paid.
+- [청년미래적금 계산기 2027](https://loodatools.com/life-calc/youth-future/): Youth savings type test (basic 6%, preferential 15%, local SME 25%) and 3-year maturity value — principal, interest, government contribution and tax exemption — against an ordinary instalment savings account.
+- [퇴직금·실업급여 계산기](https://loodatools.com/life-calc/severance/): Statutory severance (30 days of average wage) after severance income tax and local tax, plus unemployment benefit — daily amount, benefit days, total payout (2026 cap ₩68,100 / floor ₩66,048, 2027 minimum wage ₩10,700).
+- [전월세 전환·주담대 중도상환 손익](https://loodatools.com/life-calc/housing/): Real monthly housing cost of jeonse vs monthly rent including loan interest and opportunity cost, the legal conversion-rate cap of 5.25%, and the break-even month for paying off a mortgage early after prepayment fees.
+- [부동산 취득세·중개보수 계산기](https://loodatools.com/life-calc/property-fee/): 2026 acquisition tax (1–3% one home, 8% second home in a regulated zone, 12% three homes or corporation), local education and rural special taxes, first-home reduction ₩2M / ₩3M, legal brokerage caps (sale 0.4–0.7%, lease 0.3–0.6%), housing bond discount and stamp tax.
+- [공모주 배정 계산기](https://loodatools.com/life-calc/ipo/): Korean IPO share allocation — equal (50%) and proportional shares from deposit and competition ratio, break-even sale price including the ₩2,000 fee and 0.20% securities transaction tax, and +30% / +60% / +100% / +300% profit scenarios.
+- [라이더 유상운송보험 계산기](https://loodatools.com/life-calc/rider-insurance/): Delivery-rider paid-transport insurance (mandatory since 2026-12-03) — hourly policy (e.g. ₩690/h) vs annual premium break-even, discounts up to 11%, and real hourly income at 3.3% → 2.2% withholding.
+
+## US tax, finance & compliance checkers (15 tools)
+
+- [Roth Conversion & IRMAA Cliff Optimizer](https://loodatools.com/roth-irmaa-optimizer/): How much can be converted to Roth in 2026–2027 — federal bracket headroom, the Medicare IRMAA cliff (single, MFJ, MFS tiers), the senior deduction phase-out and the 3.8% surtax in one screen, on published IRS figures.
+- [RSU / NSO / ESPP Withholding Gap Calculator](https://loodatools.com/rsu-withholding-gap/): What equity income really costs after the flat 22% withholding — the real tax on the vest and the exact IRC §6654 safe-harbor payment that avoids the Form 2210 penalty.
+- [W-2 vs 1099 True Cost Calculator](https://loodatools.com/w2-vs-1099-cost/): Employer FICA, FUTA with the real credit, state unemployment, benefits and PTO for a W-2 hire against a 1099 contractor, with the break-even hourly rate.
+- [DOL Worker Classification Checker](https://loodatools.com/dol-worker-classification/): The FLSA 2026 final rule (91 FR 75646, effective 2027-01-22) economic-reality test — two core factors plus three others and actual practice, a misclassification risk score, a remediation checklist, and California AB 5 / Massachusetts / New Jersey ABC-test warnings.
+- [CA & CO AMT Calculator](https://loodatools.com/ca-co-amt-calc/): California Schedule P (540) 7% and Colorado DR 0104AMT 3.47% AMT from an ISO exercise spread with SALT and standard vs itemized deductions, plus the safe ISO exercise limit.
+- [Schedule 1-A Stack + W-4 Translator](https://loodatools.com/schedule-1a-w4/): All four OBBBA Schedule 1-A deductions together — no tax on tips ($25,000), no tax on overtime ($12,500 / $25,000), the $6,000 senior deduction and new-car loan interest — with the IRS MAGI phase-outs and the resulting W-4 Step 4(b) amount per paycheck.
+- [ACA MAGI & 400% FPL Cliff Calculator](https://loodatools.com/aca-magi-cliff/): ACA MAGI build-up (AGI + tax-exempt interest + nontaxable Social Security + foreign exclusion), percent of the federal poverty level, the 400% subsidy-cliff repayment and how much 401(k)/HSA contribution keeps a household under it.
+- [STR Loophole Checker](https://loodatools.com/str-loophole/): Does a short-term rental qualify to offset W-2 income — the §469 7-day rule, §280A 14-day personal-use limit, all 7 material-participation tests, 100% bonus depreciation via cost segregation and the §461(l) cap.
+- [529 K-12 ($20,000) + §25F SGO State Checker](https://loodatools.com/529-sgo-checker/): Does the state conform to the 529 K-12 $20,000 limit, which states opted into the new §25F Scholarship Tax Credit (up to $1,700 per person / $3,400 joint) for 2027, and whether married couples can claim it.
+- [QBI × 100% Bonus Depreciation Equipment Timing](https://loodatools.com/qbi-bonus-depreciation/): December 2026 vs January 2027 purchase of business equipment — §168(k) 100% bonus depreciation, the §179 limit and the §199A 20% QBI deduction with the SSTB thresholds.
+- [SALT + Charitable Bunching Optimizer](https://loodatools.com/salt-bunching/): Spreading vs bunching charitable gifts and property taxes across two tax years with the $40,400 SALT cap, the 0.5% AGI charitable floor and the itemize-vs-standard decision.
+- [2026 Tax-Loss Harvesting Calculator](https://loodatools.com/tax-harvest/): Net short- and long-term capital gains, the tax bill before and after harvesting, the $3,000 deduction limit, the 3.8% NIIT and the 30-day wash-sale safe date.
+- [LLC vs S-Corp Calculator](https://loodatools.com/scorpswitch/): 2026 self-employment tax on LLC profit against S-Corp payroll tax, compliance cost and the smaller QBI deduction, with a live break-even point.
+- [CliffMap — 2026 US federal tax cliffs](https://loodatools.com/cliffmap/): Every 2026 federal tax cliff on one interactive chart — SALT phase-down, 50% AMT exemption phase-out, the QBI band, IRMAA, NIIT, the 0.9% Medicare surtax, the child tax credit and the ACA 400% cliff — showing what the next $1,000 really costs.
+- [PlanCliff — Health Plan Cost Curve](https://loodatools.com/plancliff/): Up to three health plans compared on one curve from $0 to $150,000 of care (premium, deductible, coinsurance, out-of-pocket maximum), with 2026 HSA/FSA tax savings, employer HSA deposits and break-even points.
+
+## Gaming market & gacha utilities (7 tools)
+
+- [와우 포에버 경매장 시세 (WoW Forever Auction House)](https://loodatools.com/wow-ah/): Korean item-name search over KR auction-house prices refreshed hourly without an addon — PvP and PvE realms, Alliance / Horde / neutral (Blackwater) lowest, median and quantity together, cross-faction arbitrage ranking after the 15% neutral cut, 150 Artisan's Contracts as net cost after quest gold, and 30 misplaced supply crates.
+- [와우 포에버 스탯 EP·계약서·보급품](https://loodatools.com/wow-forever-tools/): Weapon skill 300 / 305 / 308 glancing damage, miss, dodge and hit caps for level 60 against a level 63 boss, crit and hit converted to attack-power EP for gear comparison, plus contract and supply-crate gold-per-reputation tables.
+- [와우 본섭 계산기 (WoW Retail)](https://loodatools.com/wow-retail-calc/): Retail (Midnight 12.1) gold split for customer runs, m+ and raids with cost, leader cut and tank/healer bonus plus a copy-paste raid-chat line; token price across gold, KRW and game time; auction-house 5% fee net, reverse and break-even listing price; crafted-flask and enchant cost vs profit.
+- [와우 골팟 계산기 (WoW Classic GDKP)](https://loodatools.com/wow-calc/): Classic / Forever gold-pot split — total auction gold, members, expenses, leader share and tank/healer bonus into per-person gold and KRW, an item-by-item bid ledger, full-consumable cost, gold↔cash fee at 5% / 4%, and hit / expertise / defense caps by role.
+- [디아2 레저렉션 계산기 (D2R)](https://loodatools.com/d2r-calc/): Class FCR, FHR and FBR breakpoints with the value still needed for the next frame, attack-speed frames from weapon speed, Fanaticism and Burst of Speed, rune upgrade recipes and makeable runewords, rune-cubing profit against Traderie prices, and Chaos Cube CP → cash with trade fee.
+- [쌀먹 계산기 (Mobile-game gold farming)](https://loodatools.com/ssalmuk-calc/): Korean MMORPG gold-farming net income — in-game exchange fee 5%, broker fee, and 24-hour PC electricity (KEPCO residential progressive tiers plus 13.7% VAT and fund) per account and device, with the break-even diamonds (Odin, Lineage M/W/2M, Night Crows, Lord Nine presets).
+- [실버 팰리스 가챠 계산기 (Silver Palace Gacha)](https://loodatools.com/silver-palace-calc/): Pity thresholds (limited character 100, limited companion 80, standard 80, debut 50 pulls), the 0.4% 5-star base rate, 160 Reactor Crystals per pull, 50% / 80% / 90% probability ranges, KRW spend expectation and days left from the currency on hand.
+
+## PDF & document tools (2 tools)
+
+- [Redact Bank Statement PDF (무서버 PDF 개인정보 마스킹)](https://loodatools.com/pdf-redactor/): Redacts bank statements and similar PDFs in the browser — auto-detects SSNs, EINs, card, email, phone, routing and account numbers and Korean 주민등록번호 / 계좌번호, keeps the last four digits, allows manual boxes, and flattens masked areas into page pixels so the text cannot be copied out.
+- [Free Invoice Generator + Quarterly Tax Reserve](https://loodatools.com/invoice-tax-reserve/): No-sign-up, no-watermark printable or PDF invoice with browser-stored invoice history and a share link, alongside the federal income tax and self-employment tax to set aside for each invoice and the next 1040-ES deadline.
+
+## Image & photo utilities (6 tools, all browser-local)
+
+- [이미지 유틸 허브 (Image Tools)](https://loodatools.com/image-tools/): Index of the six photo tools below — background removal, ID-photo sizing, target-size compression, HEIC conversion, format conversion and EXIF stripping. Files never leave the browser.
+- [AI 배경 제거 · 누끼 따기](https://loodatools.com/image-tools/bg-remover/): Removes the background of a person or product photo in the browser and exports a transparent PNG, with white, light-blue or custom background fill, drag-and-drop and sample images.
+- [증명사진 규격 맞추기](https://loodatools.com/image-tools/id-photo/): Cuts an ID photo to passport (3.5×4.5 cm, 413×531 px), half-size (3×4 cm), Korean resident/driver, US visa (2×2 in, 600×600 px), Japan, China and EU visa presets with eye-line and crown guides, and lays out 4×6 in print sheets.
+- [목표 용량 맞춤 압축기](https://loodatools.com/image-tools/compress/): Compresses JPG, WebP and PNG to a target size for government and job applications (100 KB, 300 KB, 500 KB, 1 MB, 2 MB, 5 MB) at the highest quality that fits, by binary search, across several files with ZIP download and original comparison.
+- [아이폰 HEIC → JPG·PNG·WebP 변환기](https://loodatools.com/image-tools/heic-converter/): Batch-converts iPhone HEIC photos to JPG, PNG or WebP with quality and max-size control, individual or ZIP download, in the browser.
+- [이미지 포맷 일괄 변환기](https://loodatools.com/image-tools/format-converter/): Converts many WebP, AVIF, PNG and JPG files at once to a chosen format, quality and maximum dimension, with a background colour when flattening transparent PNG to JPG, and ZIP download.
+- [사진 EXIF(GPS·기기·촬영일시) 삭제기](https://loodatools.com/image-tools/exif-stripper/): Shows the hidden GPS location, camera model and capture time in a photo (HEIC included), then removes all metadata in one click and verifies zero EXIF remains — for secondhand sales and community uploads.
+
+## Optional
+
+- [LoodaTools home](https://loodatools.com/): Entry page listing the newest calculators and utilities.
+- [사이트 소개 (About)](https://loodatools.com/about.html): What the site is, who runs it and how the tools are built.
+- [문의하기 (Contact)](https://loodatools.com/contact.html): Error reports, rate and price corrections, new-calculator requests and partnership mail to looda0608@gmail.com.
+- [개인정보처리방침 (Privacy)](https://loodatools.com/privacy.html): All calculation happens in the visitor's browser; no sign-up and no personal data collected; Google Analytics 4 and future AdSense cookie disclosure.
+- [생활계산기 정책·면책](https://loodatools.com/life-calc/policy/): Privacy policy, disclaimer on the nature of calculated results, advertising and cookie notice for the Korean calculators.
+- [PlanCliff privacy, terms and disclaimer](https://loodatools.com/plancliff/policy/): How PlanCliff handles data, terms of use and the limits of its estimates.
