@@ -481,16 +481,19 @@
   }
   function compressSummary() {
     var done = S.items.filter(function (x) { return x.state === 'done'; });
-    var targetTxt = S.targetKB >= 1024 ? (S.targetKB / 1024).toFixed(S.targetKB % 1024 ? 1 : 0) + ' MB' : S.targetKB + ' KB';
+    var isEn = L.lang() === 'en';
+    var targetTxt = S.targetKB >= 1024 ? (S.targetKB / 1024).toFixed(S.targetKB % 1024 ? 1 : 0) + (isEn ? ' MB' : ' MB') : S.targetKB + ' KB';
     var before = 0, after = 0;
     done.forEach(function (x) { before += x.size; after += x.outBlob.size; });
     var out = [];
-    out.push('[LoodaTools 이미지 압축] 목표 ' + targetTxt + ' · ' + done.length + '장' + (done.length ? ' · 원본 ' + L.fmtBytes(before) + ' → 결과 ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% 절감)' : ''));
+    out.push(isEn
+      ? '[LoodaTools image compressor] target ' + targetTxt + ' · ' + done.length + ' file(s)' + (done.length ? ' · ' + L.fmtBytes(before) + ' → ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% saved)' : '')
+      : '[LoodaTools 이미지 압축] 목표 ' + targetTxt + ' · ' + done.length + '장' + (done.length ? ' · 원본 ' + L.fmtBytes(before) + ' → 결과 ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% 절감)' : ''));
     done.slice(0, 8).forEach(function (x) {
-      out.push('- ' + x.name + ': ' + L.fmtBytes(x.size) + ' → ' + L.fmtBytes(x.outBlob.size) + (x.kept ? ' (원본 유지)' : ' · 화질 ' + Math.round((x.quality || 1) * 100) + '%'));
+      out.push('- ' + x.name + ': ' + L.fmtBytes(x.size) + ' → ' + L.fmtBytes(x.outBlob.size) + (x.kept ? (isEn ? ' (original kept)' : ' (원본 유지)') : (isEn ? ' · quality ' : ' · 화질 ') + Math.round((x.quality || 1) * 100) + '%'));
     });
-    if (done.length > 8) out.push('… 외 ' + (done.length - 8) + '장');
-    out.push('※ 사진은 브라우저 안에서만 처리 · https://loodatools.com/image-tools/compress/');
+    if (done.length > 8) out.push(isEn ? '… and ' + (done.length - 8) + ' more' : '… 외 ' + (done.length - 8) + '장');
+    out.push(isEn ? '※ Processed only in your browser · https://loodatools.com/image-tools/compress/' : '※ 사진은 브라우저 안에서만 처리 · https://loodatools.com/image-tools/compress/');
     return out.join('\n');
   }
   var copyBtn = $('copySummaryBtn'), shareBtn = $('shareLinkBtn');

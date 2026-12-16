@@ -323,15 +323,18 @@
   }
   function heicSummary() {
     var done = S.items.filter(function (x) { return x.state === 'done'; });
+    var isEn = L.lang() === 'en';
     var before = 0, after = 0;
     done.forEach(function (x) { before += x.size; after += x.outBlob.size; });
     var out = [];
-    out.push('[LoodaTools HEIC 변환] ' + U.extOfType(S.type) + ' · ' + done.length + '장' + (done.length ? ' · ' + L.fmtBytes(before) + ' → ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% 절감) · ' + (S.timing / 1000).toFixed(1) + 's' : ''));
+    out.push(isEn
+      ? '[LoodaTools HEIC converter] ' + U.extOfType(S.type) + ' · ' + done.length + ' file(s)' + (done.length ? ' · ' + L.fmtBytes(before) + ' → ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% saved) · ' + (S.timing / 1000).toFixed(1) + 's' : '')
+      : '[LoodaTools HEIC 변환] ' + U.extOfType(S.type) + ' · ' + done.length + '장' + (done.length ? ' · ' + L.fmtBytes(before) + ' → ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% 절감) · ' + (S.timing / 1000).toFixed(1) + 's' : ''));
     done.slice(0, 8).forEach(function (x) {
-      out.push('- ' + x.name + ': ' + L.fmtBytes(x.size) + ' → ' + L.fmtBytes(x.outBlob.size) + ' · ' + x.ow + '×' + x.oh + ' · EXIF 제거됨');
+      out.push('- ' + x.name + ': ' + L.fmtBytes(x.size) + ' → ' + L.fmtBytes(x.outBlob.size) + ' · ' + x.ow + '×' + x.oh + (isEn ? ' · EXIF removed' : ' · EXIF 제거됨'));
     });
-    if (done.length > 8) out.push('… 외 ' + (done.length - 8) + '장');
-    out.push('※ 사진은 브라우저 안에서만 변환 · https://loodatools.com/image-tools/heic-converter/');
+    if (done.length > 8) out.push(isEn ? '… and ' + (done.length - 8) + ' more' : '… 외 ' + (done.length - 8) + '장');
+    out.push(isEn ? '※ Converted only in your browser · https://loodatools.com/image-tools/heic-converter/' : '※ 사진은 브라우저 안에서만 변환 · https://loodatools.com/image-tools/heic-converter/');
     return out.join('\n');
   }
   var copyBtn = $('copySummaryBtn'), shareBtn = $('shareLinkBtn');
