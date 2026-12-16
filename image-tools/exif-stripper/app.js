@@ -95,7 +95,7 @@
   });
 
   els.sample.addEventListener('click', async function () {
-    var paths = [['../samples/portrait.jpg', 'sample-portrait.jpg'], ['../samples/product.jpg', 'sample-product.jpg']];
+    var paths = [['../samples/photo-with-exif.jpg', 'sample-photo-with-exif.jpg']];
     var files = [];
     for (var i = 0; i < paths.length; i++) {
       try {

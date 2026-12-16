@@ -102,10 +102,10 @@
 
   els.sample.addEventListener('click', async function () {
     try {
-      var r = await fetch('../samples/portrait.jpg');
+      var r = await fetch('../samples/iphone-sample.heic');
       if (!r.ok) throw new Error('sample');
       var b = await r.blob();
-      addFiles([new File([b], 'sample-portrait.jpg', { type: 'image/jpeg' })]);
+      addFiles([new File([b], 'iphone-sample.heic', { type: 'image/heic' })]);
     } catch (e) { fail(t('s-fail-decode')); }
   });
 
