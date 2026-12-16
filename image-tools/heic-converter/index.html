@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://loodatools.com/image-tools/og-heic.png">
 <meta name="theme-color" content="#f5f7fa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -208,11 +208,33 @@
           <div class="stat"><b id="smTime">—</b><span data-i18n="sm-time">걸린 시간</span></div>
         </div>
 
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="btn btn-sm" id="copySummaryBtn" data-i18n="copy-summary">📋 결과 요약 복사</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="shareLinkBtn" data-i18n="share-link">🔗 결과 링크 복사</button>
+          <span class="small muted" id="shareMsg" role="status" aria-live="polite"></span>
+        </div>
+
         <div class="filelist" id="list"></div>
       </div>
     </div>
 
     <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle" data-i18n="nsb-title">이 결과 다음에 확인할 도구</h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/image-tools/compress/">
+        <span class="nsb-ico">📦</span>
+        <span class="nsb-body"><b data-i18n="nsb-1-t">목표 용량 맞춤 이미지 압축</b><span data-i18n="nsb-1-d">변환한 JPG를 “500KB 이하” 같은 제출처 용량에 딱 맞춰 줄이기</span></span>
+        <span class="nsb-go" data-i18n="nsb-go">바로 가기 →</span>
+      </a>
+      <a class="nsb-card" href="https://loodatools.com/image-tools/exif-stripper/">
+        <span class="nsb-ico">🛡</span>
+        <span class="nsb-body"><b data-i18n="nsb-2-t">EXIF 위치·기기 정보 지우기</b><span data-i18n="nsb-2-d">원본 사진에 남은 GPS 위치·촬영기기 정보를 확인하고 제거</span></span>
+        <span class="nsb-go" data-i18n="nsb-go">바로 가기 →</span>
+      </a>
+    </div>
   </section>
 
   <section aria-labelledby="why-h">
@@ -390,6 +412,12 @@ window.PAGE_I18N = {
     "format-label": "출력 형식", "quality-label": "JPG·WebP 품질", "size-label": "최대 크기 (긴 변)", "opt-orig": "원본 유지",
     "run": "모두 변환", "dl-zip": "ZIP으로 저장", "clear": "비우기",
     "sm-n": "변환", "sm-before": "HEIC 합계", "sm-after": "결과 합계", "sm-time": "인코딩 시간",
+    "copy-summary": "📋 결과 요약 복사", "share-link": "🔗 결과 링크 복사",
+    "copy-done": "결과 요약을 복사했어요", "share-done": "링크를 복사했어요",
+    "nsb-title": "이 결과 다음에 확인할 도구",
+    "nsb-1-t": "목표 용량 맞춤 이미지 압축", "nsb-1-d": "변환한 JPG를 “500KB 이하” 같은 제출처 용량에 딱 맞춰 줄이기",
+    "nsb-2-t": "EXIF 위치·기기 정보 지우기", "nsb-2-d": "원본 사진에 남은 GPS 위치·촬영기기 정보를 확인하고 제거",
+    "nsb-go": "바로 가기 →",
     "why-h": "HEIC가 안 열리는 이유와 이 도구가 하는 일",
     "why1-h": "HEIC는 아이폰 기본 형식", "why1-p": "같은 화질에서 JPG의 절반 크기라 아이폰·아이패드는 기본으로 HEIC로 저장합니다. 대신 윈도우 사진 앱 구버전, 안드로이드 일부 앱, 오래된 게시판은 이 파일을 열지 못합니다.",
     "why2-h": "브라우저 안 WASM 해독", "why2-p": "HEVC 해독기(libheif)를 WebAssembly로 내려받아 이 탭에서 직접 뜯어냅니다. 최초 1회 약 1.3MB만 받고, 그 뒤로는 캐시에서 불러와 바로 시작합니다.",
@@ -437,6 +465,12 @@ window.PAGE_I18N = {
     "format-label": "Output format", "quality-label": "JPG / WebP quality", "size-label": "Max size (long edge)", "opt-orig": "Keep original",
     "run": "Convert all", "dl-zip": "Save as ZIP", "clear": "Clear",
     "sm-n": "Converted", "sm-before": "HEIC total", "sm-after": "Result total", "sm-time": "Encode time",
+    "copy-summary": "📋 Copy summary", "share-link": "🔗 Copy page link",
+    "copy-done": "Summary copied", "share-done": "Link copied",
+    "nsb-title": "Next step — related tools",
+    "nsb-1-t": "Target-size image compressor", "nsb-1-d": "Shrink the converted JPG to a limit such as “under 500 KB”",
+    "nsb-2-t": "Strip EXIF location & camera data", "nsb-2-d": "Inspect and remove GPS location and camera details from the original",
+    "nsb-go": "Open →",
     "why-h": "Why HEIC will not open, and what this does",
     "why1-h": "HEIC is the iPhone default", "why1-p": "It is about half the size of JPG at the same quality, so iPhone and iPad save photos as HEIC. Older Windows Photos, some Android apps and older forums cannot read it.",
     "why2-h": "Decoded in the tab with WASM", "why2-p": "A HEVC decoder (libheif) runs as WebAssembly inside this tab. It downloads once (about 1.3 MB) and is cached after that.",
@@ -467,8 +501,8 @@ window.PAGE_I18N = {
   }
 };
 </script>
-<script src="../assets/common.js"></script>
-<script src="../assets/imgutil.js"></script>
-<script src="app.js"></script>
+<script src="../assets/common.js?v=20261217a"></script>
+<script src="../assets/imgutil.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

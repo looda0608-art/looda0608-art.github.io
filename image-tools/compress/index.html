@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://loodatools.com/image-tools/og-compress.png">
 <meta name="theme-color" content="#f5f7fa">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d4ed8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='%23fff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -190,11 +190,33 @@
           <div class="stat"><b id="smSaved">—</b><span data-i18n="sm-saved">줄어든 비율</span></div>
         </div>
 
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="btn btn-sm" id="copySummaryBtn" data-i18n="copy-summary">📋 결과 요약 복사</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="shareLinkBtn" data-i18n="share-link">🔗 결과 링크 복사</button>
+          <span class="small muted" id="shareMsg" role="status" aria-live="polite"></span>
+        </div>
+
         <div class="filelist" id="list"></div>
       </div>
     </div>
 
     <div id="errBox" class="note err hidden" style="margin-top:12px"></div>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle" data-i18n="nsb-title">이 결과 다음에 확인할 도구</h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/image-tools/exif-stripper/">
+        <span class="nsb-ico">🛡</span>
+        <span class="nsb-body"><b data-i18n="nsb-1-t">EXIF 위치·기기 정보 지우기</b><span data-i18n="nsb-1-d">압축해도 남는 GPS 위치·촬영기기 정보를 한 번에 제거</span></span>
+        <span class="nsb-go" data-i18n="nsb-go">바로 가기 →</span>
+      </a>
+      <a class="nsb-card" href="https://loodatools.com/image-tools/format-converter/">
+        <span class="nsb-ico">🔄</span>
+        <span class="nsb-body"><b data-i18n="nsb-2-t">이미지 포맷 변환 (JPG·PNG·WebP)</b><span data-i18n="nsb-2-d">용량보다 형식이 문제라면 JPG·PNG·WebP 사이로 변환</span></span>
+        <span class="nsb-go" data-i18n="nsb-go">바로 가기 →</span>
+      </a>
+    </div>
   </section>
 
   <section class="card hidden" id="compareCard" aria-labelledby="cmp-h">
@@ -381,7 +403,13 @@ window.PAGE_I18N = {
     "f-orig": "원본", "f-new": "결과", "btn-dl": "내려받기", "btn-cmp": "비교",
     "f-quality": "화질 {q}%", "f-scaled": "해상도 {p}%", "f-keep": "이미 목표 이하 — 원본 유지",
     "f-pixels": "{w}×{h}", "f-none": "압축 전", "zip-none": "먼저 압축하세요",
-    "cmp-info": "원본 {b} → 결과 {a} ({p}% 감소) · {w}×{h} · 화질 {q}%"
+    "cmp-info": "원본 {b} → 결과 {a} ({p}% 감소) · {w}×{h} · 화질 {q}%",
+    "copy-summary": "📋 결과 요약 복사", "share-link": "🔗 결과 링크 복사",
+    "copy-done": "결과 요약을 복사했어요", "share-done": "링크를 복사했어요",
+    "nsb-title": "이 결과 다음에 확인할 도구",
+    "nsb-1-t": "EXIF 위치·기기 정보 지우기", "nsb-1-d": "압축해도 남는 GPS 위치·촬영기기 정보를 한 번에 제거",
+    "nsb-2-t": "이미지 포맷 변환 (JPG·PNG·WebP)", "nsb-2-d": "용량보다 형식이 문제라면 JPG·PNG·WebP 사이로 변환",
+    "nsb-go": "바로 가기 →"
   },
   en: {
     "meta-title": "Target-Size Image Compressor — get under 100 KB, 300 KB or 1 MB (batch ZIP) | LoodaTools",
@@ -416,11 +444,17 @@ window.PAGE_I18N = {
     "f-orig": "Original", "f-new": "Result", "btn-dl": "Download", "btn-cmp": "Compare",
     "f-quality": "quality {q}%", "f-scaled": "{p}% resolution", "f-keep": "Already under target — original kept",
     "f-pixels": "{w}×{h}", "f-none": "Not compressed", "zip-none": "Compress first",
-    "cmp-info": "Original {b} → result {a} ({p}% smaller) · {w}×{h} · quality {q}%"
+    "cmp-info": "Original {b} → result {a} ({p}% smaller) · {w}×{h} · quality {q}%",
+    "copy-summary": "📋 Copy summary", "share-link": "🔗 Copy page link",
+    "copy-done": "Summary copied", "share-done": "Link copied",
+    "nsb-title": "Next step — related tools",
+    "nsb-1-t": "Strip EXIF location & camera data", "nsb-1-d": "Remove GPS location and camera details that remain after compression",
+    "nsb-2-t": "Convert image format (JPG · PNG · WebP)", "nsb-2-d": "If the format is the problem, convert between JPG, PNG and WebP",
+    "nsb-go": "Open →"
   }
 };
 </script>
-<script src="../assets/common.js"></script>
-<script src="app.js"></script>
+<script src="../assets/common.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

@@ -306,6 +306,38 @@
     } finally { els.zip.disabled = false; }
   });
 
+  /* ---------- 결과 요약 복사 · 링크 공유 ---------- */
+  function copyText(text, doneMsg) {
+    var done = function () {
+      var m = $('shareMsg');
+      if (m) { m.textContent = doneMsg; setTimeout(function () { if (m.textContent === doneMsg) m.textContent = ''; }, 2200); }
+    };
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function heicSummary() {
+    var done = S.items.filter(function (x) { return x.state === 'done'; });
+    var before = 0, after = 0;
+    done.forEach(function (x) { before += x.size; after += x.outBlob.size; });
+    var out = [];
+    out.push('[LoodaTools HEIC 변환] ' + U.extOfType(S.type) + ' · ' + done.length + '장' + (done.length ? ' · ' + L.fmtBytes(before) + ' → ' + L.fmtBytes(after) + ' (' + Math.round((1 - after / before) * 100) + '% 절감) · ' + (S.timing / 1000).toFixed(1) + 's' : ''));
+    done.slice(0, 8).forEach(function (x) {
+      out.push('- ' + x.name + ': ' + L.fmtBytes(x.size) + ' → ' + L.fmtBytes(x.outBlob.size) + ' · ' + x.ow + '×' + x.oh + ' · EXIF 제거됨');
+    });
+    if (done.length > 8) out.push('… 외 ' + (done.length - 8) + '장');
+    out.push('※ 사진은 브라우저 안에서만 변환 · https://loodatools.com/image-tools/heic-converter/');
+    return out.join('\n');
+  }
+  var copyBtn = $('copySummaryBtn'), shareBtn = $('shareLinkBtn');
+  if (copyBtn) copyBtn.addEventListener('click', function () { copyText(heicSummary(), t('copy-done')); });
+  if (shareBtn) shareBtn.addEventListener('click', function () { copyText(location.origin + location.pathname, t('share-done')); });
+
   /* ---------- language ---------- */
   L.onLang(function () { renderList(); updateSummary(); });
   buildFormatSeg();

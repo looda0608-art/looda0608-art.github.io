@@ -161,6 +161,19 @@ nav.rel{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 nav.rel a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#14110b;border:1px solid var(--line);border-radius:12px;padding:12px 13px;text-decoration:none;color:#e6d9c0;font-size:13.5px;font-weight:800}
 nav.rel a span{color:#6e6250;font-size:18px}
 @media(min-width:720px){nav.rel{grid-template-columns:1fr 1fr 1fr}}
+.nsb{margin:12px 0 0;padding:14px;border:1px solid #4a3c1d;border-radius:14px;background:linear-gradient(180deg,#17130b,#100d08)}
+.nsb-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.nsb-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#f2cf7a;border:1px solid #6b5222;border-radius:999px;padding:2px 8px}
+.nsb-h h2{margin:0;font-size:14.5px;font-weight:800;color:#f3e9d2}
+.nsb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.nsb-card{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line2);border-radius:12px;background:#14110b;color:#efe4cc;text-decoration:none}
+.nsb-card:hover{border-color:#b98a1f}
+.nsb-ico{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#2a2113;color:#f2cf7a}
+.nsb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nsb-body b{font-size:13px;font-weight:800}
+.nsb-body span{font-size:11.8px;color:#a2977f;line-height:1.45}
+.nsb-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#f2cf7a;white-space:nowrap}
+@media(max-width:560px){.nsb-go{display:none}}
 footer{margin-top:20px;font-size:12.2px;color:#8b8170;text-align:center;line-height:1.9}
 footer a{color:#e3c07a;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#1a150d;border:1px solid var(--line2);color:#efe6d3;font-size:13px;font-weight:800;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:92vw;text-align:center}
@@ -196,6 +209,11 @@ footer a{color:#e3c07a;text-decoration:none}
 <section id="tab-ep">
   <div class="panel">
     <h2>🎯 내 캐릭터 기준 계산</h2>
+    <div class="row" style="display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px">
+      <button class="btn sm" type="button" id="btnSample">✨ 예시로 바로 보기</button>
+      <button class="btn sm" type="button" id="btnCopyRes">📋 결과 복사</button>
+      <button class="btn sm" type="button" id="btnShare">🔗 결과 링크 복사</button>
+    </div>
     <div class="chips" id="classChips" style="margin-bottom:11px"></div>
     <div class="fields">
       <div><label class="f" for="ws">무기 숙련</label><input type="number" id="ws" value="305" min="290" max="320" step="1" inputmode="numeric"></div>
@@ -245,6 +263,22 @@ footer a{color:#e3c07a;text-decoration:none}
     <div id="tankOut"></div>
     <p class="mini" style="margin:8px 0 0">보스(63레벨)의 치명타는 방어 숙련 440에서 0%가 됩니다. 방어 숙련 1당 회피·무막·방패막기와 피해 감소가 함께 올라가므로, 440 미만이면 그 차이만큼 치명타 위험이 남습니다.</p>
   </div>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle">이 결과 다음에 확인할 도구</h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/wow-ah/">
+        <span class="nsb-ico">💬</span>
+        <span class="nsb-body"><b>포에버 경매장 시세 조회기</b><span>얼라·호드·검은바다 최저가, 진영 차익 랭킹, 계약서 순비용·보급품 상자까지</span></span>
+        <span class="nsb-go">바로 가기 →</span>
+      </a>
+      <a class="nsb-card" href="https://loodatools.com/wow-calc/">
+        <span class="nsb-ico">💰</span>
+        <span class="nsb-body"><b>골팟 분배·풀도핑 계산기</b><span>골드 분배와 도핑·물약 원가를 넣어 실제 수익을 계산</span></span>
+        <span class="nsb-go">바로 가기 →</span>
+      </a>
+    </div>
+  </section>
 </section>
 
 <!-- ===== 계약서 ===== -->
@@ -810,7 +844,58 @@ footer a{color:#e3c07a;text-decoration:none}
     if(t.closest && t.closest("#tab-ep")){ saveInputs(); renderEp(); }
   });
 
-  renderClasses(); loadInputs(); renderEp(); renderTab();
+  /* ===== 공유·복사·예시 ===== */
+  function copyText(text, msg){
+    var done=function(){ toast(msg||"복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("복사에 실패했습니다"); }
+    document.body.removeChild(ta);
+  }
+  function shareUrl(){
+    var v=readInputs();
+    var q=new URLSearchParams();
+    q.set("ws", v.ws); q.set("hit", v.hit); q.set("crit", v.crit); q.set("ap", v.ap);
+    q.set("wdps", v.wdps); q.set("dw", v.dw?"1":"0"); q.set("y", v.ytime); q.set("def", v.def);
+    return location.origin + location.pathname + "?" + q.toString() + "#" + TAB;
+  }
+  function applyQuery(){
+    var q=new URLSearchParams(location.search);
+    if(!q.has("ws") && !q.has("ap")) return false;
+    function n(k,d){ var x=q.get(k); return x===null||x===""?d:Number(x); }
+    $("#ws").value=n("ws",305); $("#hitg").value=n("hit",6); $("#crit").value=n("crit",25);
+    $("#ap").value=n("ap",1400); $("#wdps").value=n("wdps",60); $("#dw").value=q.get("dw")==="1"?"1":"0";
+    $("#ytime").value=n("y",45); $("#defcap").value=n("def",0);
+    return true;
+  }
+  function summaryText(){
+    var v=readInputs();
+    var lines=["[와우 포에버 스탯 EP] 무기 숙련 "+v.ws+" · 적중 "+v.hit+"% · 치명타 "+v.crit+"% · 전투력 "+v.ap+" · 무기 DPS "+v.wdps+" · 특수 공격 "+v.ytime+"%"+(v.dw?" · 쌍수":"")+(v.def?" · 방어 숙련 "+v.def:"")];
+    lines.push("평타 기대 피해 계수 "+$("#rWhite").textContent+" · 특수 공격 계수 "+$("#rYellow").textContent);
+    $$("#tblEp tbody tr").slice(0,4).forEach(function(tr){
+      var td=tr.querySelectorAll("td");
+      if(td.length>=3) lines.push("- "+td[0].textContent+": "+td[1].textContent+" ("+td[2].textContent.trim()+")");
+    });
+    lines.push("※ 모델 기반 추정치 · https://loodatools.com/wow-forever-tools/");
+    return lines.join("\n");
+  }
+  $("#btnSample").onclick=function(){
+    var chip=document.querySelector('#classChips .chip[data-cls="0"]');
+    if(chip) chip.click();
+    toast("예시(전사 · 분노) 조건을 채웠어요");
+  };
+  $("#btnCopyRes").onclick=function(){ copyText(summaryText(), "결과를 복사했습니다"); };
+  $("#btnShare").onclick=function(){
+    try{ history.replaceState(null,"",shareUrl()); }catch(e){}
+    copyText(shareUrl(), "결과 링크를 복사했습니다");
+  };
+
+  renderClasses(); loadInputs(); applyQuery(); renderEp(); renderTab();
   // 주소 해시(#writ, #crate 등)가 바뀌면 그 탭으로 바로 이동
   window.addEventListener("hashchange", function(){
     var h=(location.hash||"").replace("#","");

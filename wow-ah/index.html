@@ -285,6 +285,19 @@ table.w td.num{text-align:right;white-space:nowrap;font-weight:700}
 .kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13px;font-weight:700;padding:10px 15px;border-radius:10px;white-space:nowrap}
 .kmc-lnk{font-size:12.2px;color:#94a3b8;text-decoration:underline}
 nav.rel{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
+.nsb{margin:12px 0 0;padding:14px;border:1px solid #2c4466;border-radius:14px;background:linear-gradient(180deg,#101d2f,#0d1726)}
+.nsb-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.nsb-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#7dd3fc;border:1px solid #2c5a7a;border-radius:999px;padding:2px 8px}
+.nsb-h h2{margin:0;font-size:14.5px;font-weight:800;color:#e8eef7}
+.nsb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.nsb-card{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line2);border-radius:12px;background:#0f1826;color:#e8eef7;text-decoration:none}
+.nsb-card:hover{border-color:#5b9dff}
+.nsb-ico{flex:0 0 32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800;background:#16283e;color:#9ecbff}
+.nsb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nsb-body b{font-size:13px;font-weight:800}
+.nsb-body span{font-size:11.8px;color:#93a4ba;line-height:1.45}
+.nsb-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#7dd3fc;white-space:nowrap}
+@media(max-width:560px){.nsb-go{display:none}}
 nav.rel a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0f1826;border:1px solid var(--line);
   border-radius:12px;padding:12px 13px;text-decoration:none;color:#dbe7f5;font-size:13.5px;font-weight:700}
 nav.rel a span{color:#5f7288;font-size:18px}
@@ -344,6 +357,11 @@ footer a{color:#7dd3fc;text-decoration:none}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93a4ba" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
       <input type="search" id="q" placeholder="아이템 이름 검색 (예: 아케이나이트, 계약서, 영약)" autocomplete="off" enterkeyhint="search">
     </div>
+    <div class="bar" style="margin-top:8px">
+      <button class="btn sm" id="btnSample" type="button">✨ 예시로 바로 보기</button>
+      <button class="btn sm" id="btnCopyRes" type="button">📋 결과 요약 복사</button>
+      <button class="btn pri sm" id="btnShareRes" type="button">🔗 결과 링크 복사</button>
+    </div>
     <div class="stat" id="stats"></div>
     <div class="row" style="margin-top:10px">
       <select id="sort" style="flex:1 1 150px;width:auto">
@@ -358,6 +376,22 @@ footer a{color:#7dd3fc;text-decoration:none}
     <p class="mini" style="margin:9px 0 0" id="searchHint">검색어 없이도 거래대금 상위 아이템부터 보여 줍니다.</p>
   </div>
   <div id="list"></div>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle">이 결과 다음에 확인할 도구</h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/wow-forever-tools/">
+        <span class="nsb-ico">⚔️</span>
+        <span class="nsb-body"><b>포에버 스탯 EP 비교기·계약서 순비용</b><span>무기 숙련 300·305·308 비교, 계약서 150종 원가, 보급품 상자 30종 호의 효율</span></span>
+        <span class="nsb-go">바로 가기 →</span>
+      </a>
+      <a class="nsb-card" href="https://loodatools.com/wow-calc/">
+        <span class="nsb-ico">💰</span>
+        <span class="nsb-body"><b>골팟 분배·풀도핑 계산기</b><span>골드 분배와 도핑·물약 원가를 넣어 실제 수익을 계산</span></span>
+        <span class="nsb-go">바로 가기 →</span>
+      </a>
+    </div>
+  </section>
 </section>
 
 <!-- 즐겨찾기 -->
@@ -1177,6 +1211,38 @@ footer a{color:#7dd3fc;text-decoration:none}
     return best;
   }
   $("#moreBtn").onclick = function(){ S.limit += 40; renderList(); };
+  /* ---------- 예시·복사·공유 ---------- */
+  function copyText(text, msg){
+    var done = function(){ toast(msg || "복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        var ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;top:-1000px;opacity:0";
+        document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} document.body.removeChild(ta);
+      });
+    } else {
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;top:-1000px;opacity:0";
+      document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} document.body.removeChild(ta);
+    }
+  }
+  function searchSummary(){
+    var rows = collectRows();
+    var top = rows.slice(0, 5);
+    var lines = ["[포에버 경매장 시세] " + (S.q ? ('"' + S.q + '" 검색 · ') : "") + rows.length + "개 아이템"];
+    top.forEach(function(id){
+      var a=(S.fac.alliance||{})[id], h=(S.fac.horde||{})[id], b=(S.fac.blackwater||{})[id];
+      lines.push("- " + nameOf(id) + ": 얼라 " + (a?moneyText(a[0]):"—") + " / 호드 " + (h?moneyText(h[0]):"—") + " / 검은바다 " + (b?moneyText(b[0]):"—"));
+    });
+    if(rows.length > top.length) lines.push("… 외 " + (rows.length - top.length) + "개");
+    lines.push("※ 경매장 최저가 · https://loodatools.com/wow-ah/");
+    return lines.join("\n");
+  }
+  $("#btnSample").onclick = function(){
+    S.q = "아케이나이트"; $("#q").value = S.q; S.limit = 40;
+    renderList(); writeHash();
+    toast("예시 검색어(아케이나이트)를 채웠어요");
+  };
+  $("#btnCopyRes").onclick = function(){ copyText(searchSummary(), "결과 요약을 복사했습니다"); };
+  $("#btnShareRes").onclick = function(){ writeHash(); copyText(location.href, "결과 링크를 복사했습니다"); };
   $("#shareBtn").onclick = function(){
     writeHash();
     var url = location.href;
