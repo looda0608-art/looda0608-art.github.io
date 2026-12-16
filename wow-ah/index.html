@@ -944,6 +944,8 @@ footer a{color:#7dd3fc;text-decoration:none}
 
   loadFavs(); loadRecipe(); renderPresets();
   boot();
+  // 주소 해시(#tab=crate 등)로 들어오거나 해시가 바뀌면 그 탭으로 바로 이동
+  window.addEventListener("hashchange", function(){ readHash(); renderTab(); });
   // 열어둔 화면도 30분마다 데이터를 다시 불러온다
   setTimeout(function(){ boot(); }, 30*60*1000);
 })();
