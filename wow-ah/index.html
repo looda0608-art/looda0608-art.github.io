@@ -400,7 +400,7 @@ footer a{color:#7dd3fc;text-decoration:none}
     var t0 = Date.now();
     Promise.all([
       fetch(DATA_URL,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch(NAME_URL,{cache:"force-cache"}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; })
+      fetch(NAME_URL,{cache:"no-cache"}).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; })
     ]).then(function(res){
       S.meta = res[0].meta; S.fac = res[0].factions || {}; S.names = res[1] || {};
       var m = S.meta || {};
@@ -627,7 +627,7 @@ footer a{color:#7dd3fc;text-decoration:none}
   /* ---------- 계약서 ---------- */
   function loadWrits(){
     if(S.writs) { renderWrits(); return; }
-    fetch(WRIT_URL,{cache:"force-cache"}).then(function(r){ return r.json(); }).then(function(d){
+    fetch(WRIT_URL,{cache:"no-cache"}).then(function(r){ return r.json(); }).then(function(d){
       S.writs = d.writs || []; S.writNote = d.note || ""; renderWrits();
     }).catch(function(){ $("#writList").innerHTML = '<div class="panel empty">계약서 데이터를 불러오지 못했습니다.</div>'; });
   }
@@ -664,7 +664,7 @@ footer a{color:#7dd3fc;text-decoration:none}
           '<div class="pr"><i>요구품 ×'+w.qty+'</i><b>'+(r.ip?money(r.ip[0]*w.qty):"—")+'</b></div>'+
           '<div class="pr"><i>총 원가</i><b>'+(r.cost!=null?money(r.cost):"—")+'</b></div>'+
         '</div>'+
-        '<div class="vs">'+(r.per!=null?'<span class="pill '+(r.per<30000?'up':'dn')+'">평판 1점당 '+money(r.per)+'</span>':'<span class="mini">경매장 매물 없음</span>')+
+        '<div class="vs">'+(r.per!=null?'<span class="pill '+(r.per<=50?'up':'dn')+'">평판 1점당 '+money(r.per)+'</span>':'<span class="mini">경매장 매물 없음</span>')+
         '<span class="mini">'+(r.ip?'요구품: '+esc(itemLabel(w.need_id)):'요구품 매물 없음')+'</span></div>'+
       '</div>';
     }).join("");

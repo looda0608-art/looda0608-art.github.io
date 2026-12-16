@@ -421,9 +421,9 @@ footer a{color:#e3c07a;text-decoration:none}
   function loadWrit(){
     try{ W.qty = JSON.parse(localStorage.getItem("wowft_qty")||"{}"); }catch(e){ W.qty={}; }
     Promise.all([
-      fetch("/wow-ah/data/writs.json",{cache:"force-cache"}).then(function(r){return r.json();}),
+      fetch("/wow-ah/data/writs.json",{cache:"no-cache"}).then(function(r){return r.json();}),
       fetch("/wow-ah/data/forever-kr.json",{cache:"no-store"}).then(function(r){return r.json();}),
-      fetch("/wow-ah/data/items-ko.json",{cache:"force-cache"}).then(function(r){return r.json();})
+      fetch("/wow-ah/data/items-ko.json",{cache:"no-cache"}).then(function(r){return r.json();})
     ]).then(function(res){
       W.data=res[0].writs||[]; W.meta=res[1].meta; W.factions=res[1].factions||{}; W.names=res[2]||{};
       $("#wUpdated").textContent = "경매장 시세 " + (W.meta.updated_kst||"-") + " 갱신 · 매물 " +
@@ -464,7 +464,7 @@ footer a{color:#e3c07a;text-decoration:none}
     $("#wCount").textContent = ok.length + " / " + rows.length;
     var html = rows.slice(0,W.limit).map(function(r){
       var w=r.w, cost=r.cost, per=r.per;
-      var verdict = per==null? '<span class="badge bad">버리기</span>' : (per<20000? '<span class="badge good">효율 최상</span>' : per<60000? '<span class="badge warn">보통</span>' : '<span class="badge">비효율</span>');
+      var verdict = per==null? '<span class="badge bad">버리기</span>' : (per<=15? '<span class="badge good">효율 최상</span>' : per<=50? '<span class="badge warn">보통</span>' : '<span class="badge">비효율</span>');
       return '<div class="item"><div class="nm">'+esc(nameOf(w.writ_id))+' '+verdict+'</div>'+
         '<div class="meta"><span class="badge">'+esc(w.rank)+' · 평판 '+w.rep+'</span><span>'+esc(w.prof)+'</span>'+
         (w.zone?'<span>'+esc(w.zone)+'</span>':'')+'<span>'+esc(w.need_en)+'</span></div>'+
