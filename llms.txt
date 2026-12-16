@@ -14,7 +14,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Contact: looda0608@gmail.com
 - 49 live URLs as of 2026-12-17
 
-## Korean life, tax & finance calculators (생활계산기, 11 tools)
+## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
 
 - [생활계산기 허브](https://loodatools.com/life-calc/): Hub for the 11 Korean money calculators below — pay, year-end tax, severance, housing, acquisition tax, IPO, rider insurance, youth savings, marriage timing.
 - [시급제 실수령액 계산기 2026](https://loodatools.com/life-calc/pay/): Hourly-wage take-home pay for 2026 — overtime (1.5×), night (2.0×) and holiday (2.0×) premiums, the four social insurances (pension 4.75%, health 3.595%, long-term care, employment 0.9%), 209 hours with weekly holiday pay, ₩200,000 tax-free meal allowance, simplified withholding table.
@@ -62,7 +62,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - [Redact Bank Statement PDF (무서버 PDF 개인정보 마스킹)](https://loodatools.com/pdf-redactor/): Redacts bank statements and similar PDFs in the browser — auto-detects SSNs, EINs, card, email, phone, routing and account numbers and Korean 주민등록번호 / 계좌번호, keeps the last four digits, allows manual boxes, and flattens masked areas into page pixels so the text cannot be copied out.
 - [Free Invoice Generator + Quarterly Tax Reserve](https://loodatools.com/invoice-tax-reserve/): No-sign-up, no-watermark printable or PDF invoice with browser-stored invoice history and a share link, alongside the federal income tax and self-employment tax to set aside for each invoice and the next 1040-ES deadline.
 
-## Image & photo utilities (6 tools, all browser-local)
+## Image & photo utilities (hub + 6 tools, all browser-local)
 
 - [이미지 유틸 허브 (Image Tools)](https://loodatools.com/image-tools/): Index of the six photo tools below — background removal, ID-photo sizing, target-size compression, HEIC conversion, format conversion and EXIF stripping. Files never leave the browser.
 - [AI 배경 제거 · 누끼 따기](https://loodatools.com/image-tools/bg-remover/): Removes the background of a person or product photo in the browser and exports a transparent PNG, with white, light-blue or custom background fill, drag-and-drop and sample images.
