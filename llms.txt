@@ -12,8 +12,8 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Site: https://loodatools.com/ — Sitemap: https://loodatools.com/sitemap.xml
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy/ — Terms: https://loodatools.com/terms/
 - Contact: looda0608@gmail.com
-- 51 live URLs as of 2026-12-17
-- English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the gaming utilities on one English page (20 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
+- 52 live URLs as of 2026-12-17
+- English hub: https://loodatools.com/en/ — the US federal and state checkers, the royalty invoice generator and the gaming utilities on one English page (21 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
 
@@ -31,7 +31,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - [라이더 유상운송보험 계산기](https://loodatools.com/life-calc/rider-insurance/): Delivery-rider paid-transport insurance (mandatory since 2026-12-03) — hourly policy (e.g. ₩690/h) vs annual premium break-even, discounts up to 11%, and real hourly income at 3.3% → 2.2% withholding.
 - [엑셀 로열티 리포트 → 인보이스 생성기](https://loodatools.com/global-invoice-generator/): Upload a royalty report as .xlsx/.xls/.xlsb/CSV and map its columns by hand — product, territory, total sales, royalty %, tax — to turn Total sales × Royalty % into a royalty invoice with settlement period, withholding tax and bank details, in the buyer's currency and tax preset (US export 0%, EU reverse charge, Japan 10% with the T+13 qualified-invoice number, UK 20% VAT, Korea 10%). A4 print and PDF save, all in the browser.
 
-## US tax, finance & compliance checkers (16 tools)
+## US tax, finance & compliance checkers (17 tools)
 
 English entry page for this section: https://loodatools.com/en/ (groups: income/payroll/equity, retirement & Medicare, business & classification, deductions & credits, housing & investing, the CliffMap overview, files & images).
 
@@ -51,6 +51,7 @@ English entry page for this section: https://loodatools.com/en/ (groups: income/
 - [CliffMap — 2026 US federal tax cliffs](https://loodatools.com/cliffmap/): Every 2026 federal tax cliff on one interactive chart — SALT phase-down, 50% AMT exemption phase-out, the QBI band, IRMAA, NIIT, the 0.9% Medicare surtax, the child tax credit and the ACA 400% cliff — showing what the next $1,000 really costs.
 - [PlanCliff — Health Plan Cost Curve](https://loodatools.com/plancliff/): Up to three health plans compared on one curve from $0 to $150,000 of care (premium, deductible, coinsurance, out-of-pocket maximum), with 2026 HSA/FSA tax savings, employer HSA deposits and break-even points.
 - [Free Invoice Generator + Quarterly Tax Reserve](https://loodatools.com/invoice-tax-reserve/): No-sign-up, no-watermark printable or PDF invoice with browser-stored invoice history and a share link, alongside the federal income tax and self-employment tax to set aside for each invoice and the next 1040-ES deadline.
+- [Royalty Invoice Generator from Excel](https://loodatools.com/en/global-invoice-generator/): English edition of the royalty tool. Uploads a licensee royalty statement (.xlsx, .xls, .xlsb, CSV) in the browser, scores the first 25 rows to find the header, and maps product, territory, total sales, royalty % and withholding tax by hand; prints total sales × royalty % minus withholding tax as an A4 or US Letter invoice with settlement period, IBAN and SWIFT. Five payer presets with the rules behind the rate (US 30% statutory or 10% copyright / 15% other under the Korea-US treaty with Form W-8BEN, UK 20% or 10% treaty, Germany 15.825%, Japan 20.42% or 10% under Form 3, Korea 22%), plus EU and UK VAT reverse charge wording. No sign-in, nothing uploaded.
 
 ## Gaming market & gacha utilities (14 tools)
 

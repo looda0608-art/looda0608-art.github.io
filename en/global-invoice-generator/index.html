@@ -1,0 +1,1833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royalty Invoice Generator from Excel (Free, No Sign-In)</title>
+<meta name="description" content="Upload a royalty statement as .xlsx, .xls or CSV, map the sales and royalty % columns, and print one invoice with withholding tax, settlement period and bank details. A4 or US Letter PDF. Free, no sign-in, the file never leaves the browser.">
+<meta name="keywords" content="royalty invoice generator, royalty statement to invoice, excel to royalty invoice, royalty invoice template, withholding tax invoice, w-8ben royalty, treaty rate royalty, free invoice generator no login, royalty report xlsx, reverse charge invoice">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="LoodaTools">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="canonical" href="https://loodatools.com/en/global-invoice-generator/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/en/global-invoice-generator/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/global-invoice-generator/">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/en/global-invoice-generator/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg">
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="Royalty invoice generator from Excel">
+<meta property="og:description" content="Upload a royalty statement, map net sales and royalty %, subtract withholding tax, print A4 or Letter. Free, no sign-in, nothing uploaded.">
+<meta property="og:url" content="https://loodatools.com/en/global-invoice-generator/">
+<meta property="og:image" content="https://loodatools.com/en/global-invoice-generator/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Royalty invoice generator from Excel, with a sample royalty invoice showing total sales, royalty and withholding tax">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Royalty invoice generator from Excel">
+<meta name="twitter:description" content="Map the sales and royalty % columns of an .xlsx statement, subtract withholding tax, print an A4 or Letter invoice. Nothing uploaded.">
+<meta name="twitter:image" content="https://loodatools.com/en/global-invoice-generator/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d3a63'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='%23fff'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Royalty Invoice Generator from Excel",
+      "alternateName": "Excel royalty statement to royalty invoice",
+      "url": "https://loodatools.com/en/global-invoice-generator/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "en",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "description": "Reads a royalty statement in .xlsx, .xls, .xlsb or CSV inside the browser, maps the product, territory, sales, royalty % and tax columns, and turns total sales × royalty % into a royalty invoice with settlement period, withholding tax and bank details. A4 or US Letter print and PDF save, with no upload.",
+      "featureList": [
+        "Upload .xlsx, .xls, .xlsb or CSV, choose the sheet and the header row",
+        "Map five columns by hand: product, territory, total sales, royalty %, withholding tax",
+        "Royalty settlement mode: total sales × royalty % = royalty fee",
+        "Withholding tax deducted from the royalty or added on top, per country preset",
+        "Settlement period, bank details with IBAN and SWIFT, A4 and US Letter print"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Can I upload an .xlsx royalty statement directly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The page reads .xlsx, .xlsm, .xlsb and .xls with a spreadsheet engine that loads the first time you upload a file, and CSV or tab-separated text without it. Nothing is sent anywhere: the file is parsed in the browser tab. If the workbook has several sheets you pick one, then pick the header row and the five columns you need."}},
+        {"@type": "Question", "name": "The statement has a title block above the header. Will it find the columns?", "acceptedAnswer": {"@type": "Answer", "text": "It tries. The first 25 rows are scored against the usual header words (Title, Product, Territory, Net Sales, Royalty Rate, Withholding Tax) and the best row is selected. You see the top rows of the sheet with the chosen header highlighted in yellow, so a wrong guess is visible before any number is used. Change the header row in the dropdown and the column list rebuilds."}},
+        {"@type": "Question", "name": "How is the royalty fee calculated, and what about tiered rates or a minimum guarantee?", "acceptedAnswer": {"@type": "Answer", "text": "Fee = net sales × royalty rate, line by line, then the lines are added. That is all. A stepped contract (10% up to 50,000 copies, 12% after) only works if the statement already applied the steps, or if you load each tier as its own row. A minimum guarantee, an advance still being recouped, returns reserves and exchange-rate adjustments are not modelled; type the corrected figure into the row."}},
+        {"@type": "Question", "name": "How do I handle withholding tax and Form W-8BEN?", "acceptedAnswer": {"@type": "Answer", "text": "Set Tax treatment to deduct from the royalty. The tax line is then subtracted from the royalty total and shown on the invoice, which is what the licensee will pay net. The rate belongs to the payer, not to you: 30% on US royalties to a foreign person until a W-8BEN or W-8BEN-E claiming a treaty is on file, 20.42% in Japan until Form 3 reaches the payer, 22% in Korea without a treaty claim. Enter the treaty rate once the paperwork is accepted and keep it beside the invoice."}},
+        {"@type": "Question", "name": "What is the difference between royalty settlement and the plain invoice mode?", "acceptedAnswer": {"@type": "Answer", "text": "Royalty settlement multiplies sales by a rate and prints product, territory, sales, rate and fee. The plain invoice multiplies quantity by unit price. Both use the same country presets, bank block and paper size, so a month with royalties and services can go out as one royalty page plus one service page."}},
+        {"@type": "Question", "name": "Can I print on US Letter instead of A4?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paper size sits with the rest of the document settings: A4 (210 × 297 mm) or US Letter (8.5 × 11 in). It changes the preview width and the print page box together, and either fits a normal statement of 10 to 15 lines on one page. Longer statements continue onto a second page rather than shrinking to type nobody will read."}},
+        {"@type": "Question", "name": "Is my royalty statement uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read with the browser File API, the spreadsheet engine is a static script, and there is no upload endpoint. Refresh the tab and everything is gone. To keep a copy, print to PDF."}},
+        {"@type": "Question", "name": "The statement is in one currency and my contract in another. What now?", "acceptedAnswer": {"@type": "Answer", "text": "One invoice carries one currency. Convert the sales figures to the contract currency before you upload, or change the currency field and type the converted totals. The page does not fetch exchange rates, because a rate that moves under a figure you already sent is worse than a figure you fixed yourself. Write the rate and the date you used into the notes."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "LoodaTools", "item": "https://loodatools.com/en/"},
+        {"@type": "ListItem", "position": 2, "name": "Royalty invoice generator from Excel", "item": "https://loodatools.com/en/global-invoice-generator/"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js), GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+
+:root{--bg:#f7f5f0;--panel:#ffffff;--panel2:#fbfaf6;--ink:#151a21;--muted:#5d6673;--line:#e2ded4;--line2:#cfc9bc;
+  --accent:#1d3a63;--accent2:#0f2745;--soft:#eef2f8;--ok:#1a6b45;--warn:#9a5a12;--bad:#a3342c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:1120px;padding:14px 12px 40px;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.58;font-variant-numeric:tabular-nums;overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#1c4f8f}
+header{text-align:center;padding:8px 0 4px}
+h1{font-size:clamp(20px,5vw,27px);margin:0 0 7px;letter-spacing:-.02em;line-height:1.3}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:12.8px;margin:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--accent);
+  border-radius:999px;padding:3px 10px;margin-bottom:8px;letter-spacing:-.01em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.lead{background:var(--panel2);border:1px solid var(--line2)}
+.lead p{margin:0;font-size:14.3px;line-height:1.66}
+.lead b{color:var(--accent2)}
+h2{font-size:16.5px;margin:0 0 10px;letter-spacing:-.01em}
+h2 .n{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+h3{font-size:14.2px;margin:16px 0 7px;color:var(--accent2)}
+.layout{display:grid;gap:12px}
+@media (min-width:1000px){
+  .layout{grid-template-columns:minmax(0,430px) minmax(0,1fr);align-items:start}
+  .preview{position:sticky;top:10px}
+}
+.field{margin-bottom:10px;min-width:0}
+.field label{display:block;font-size:11.8px;color:var(--muted);font-weight:800;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;padding:10px 11px;border-radius:11px;
+  border:1px solid var(--line2);background:#fff;color:var(--ink);appearance:none}
+.field textarea{font-size:13.5px;line-height:1.55;resize:vertical;min-height:76px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.field small{display:block;font-size:11.4px;color:var(--muted);margin-top:3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 9px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:0;font:inherit;font-size:13px;font-weight:800;padding:11px 15px;border-radius:11px;cursor:pointer}
+.btn.p{background:var(--accent);color:#fff}
+.btn.p:hover{background:var(--accent2)}
+.btn.s{background:#fff;color:var(--accent2);border:1px solid var(--line2)}
+.btn.s:hover{border-color:var(--accent)}
+.drop{position:relative;border:1.5px dashed var(--line2);background:var(--panel2);border-radius:12px;padding:14px;text-align:center}
+.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop input[type=file]{width:100%;font-size:12.5px;color:var(--muted);border:0;background:transparent}
+.drop input[type=file]::file-selector-button{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--accent2);
+  font:inherit;font-weight:800;font-size:13px;padding:9px 14px;border-radius:10px;margin-right:10px;cursor:pointer}
+.drop input[type=file]::file-selector-button:hover{border-color:var(--accent)}
+.drop p{margin:6px 0 0;font-size:11.8px;color:var(--muted)}
+.status{font-size:12.4px;font-weight:700;margin:8px 0 0;min-height:18px;color:var(--ok)}
+.status.err{color:var(--bad)}
+details.json{margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+details.json summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--accent2)}
+details.json textarea{width:100%;margin-top:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.8px;line-height:1.5;min-height:190px;border:1px solid var(--line2);border-radius:10px;padding:9px;background:#fff;color:var(--ink);resize:vertical}
+.items{display:grid;gap:6px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 66px 96px 88px 28px;gap:6px;align-items:center}
+.irow input{width:100%;font:inherit;font-size:13.5px;padding:8px 9px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink)}
+.irow input:focus{outline:2px solid var(--accent);outline-offset:0}
+.irow .iamt{font-size:12.4px;text-align:right;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irow .idel{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--bad);border-radius:8px;
+  width:28px;height:30px;font-size:15px;line-height:1;cursor:pointer}
+.irow.head{display:none}
+@media (min-width:1000px){
+  .irow.head{display:grid;grid-template-columns:minmax(0,1fr) 66px 96px 88px 28px;gap:6px;font-size:11px;color:var(--muted);font-weight:800}
+}
+@media (max-width:700px){
+  .irow{grid-template-columns:minmax(0,1fr) 62px 86px 30px;grid-template-areas:"d d d d" "q p a x"}
+  .irow .idesc{grid-area:d}.irow .iqty{grid-area:q}.irow .iprice{grid-area:p}
+  .irow .iamt{grid-area:a;text-align:right}.irow .idel{grid-area:x;justify-self:end}
+}
+/* 미리보기 종이 */
+.preview-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+.preview-bar span.pv{font-size:11.6px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.paper{background:#fff;color:#14181d;border:1px solid var(--line2);border-radius:12px;padding:24px 22px;
+  box-shadow:0 2px 14px rgba(20,24,29,.06);line-height:1.5}
+.paper *{max-width:100%}
+.p-head{display:flex;justify-content:space-between;gap:14px;border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:16px;flex-wrap:wrap}
+.p-title{font-size:21px;font-weight:900;color:var(--accent);letter-spacing:-.02em;line-height:1.25}
+.p-sub{font-size:11.6px;color:#5d6673;margin-top:3px}
+.p-meta{font-size:11.8px;color:#3d454f;min-width:190px}
+.p-meta div{display:flex;justify-content:space-between;gap:12px;padding:1.5px 0}
+.p-meta span{color:#6b7280}
+.p-meta b{font-weight:800;color:#14181d;text-align:right}
+.p-parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;font-size:12.3px}
+@media (max-width:560px){.p-parties{grid-template-columns:1fr}}
+.p-parties h3{margin:0 0 4px;font-size:10.6px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em}
+.p-parties p{margin:0;white-space:pre-line;color:#1d242c}
+table.p-items{width:100%;border-collapse:collapse;font-size:12.3px;margin-bottom:14px}
+table.p-items th{text-align:left;font-size:10.6px;color:#4b5563;background:#f6f8fb;border-bottom:1px solid #d7dde5;padding:7px 6px;font-weight:800}
+table.p-items td{padding:8px 6px;border-bottom:1px solid #eceff3;vertical-align:top}
+table.p-items .r{text-align:right;white-space:nowrap}
+.p-totals{width:100%;max-width:290px;margin-left:auto;font-size:12.6px;border-collapse:collapse}
+.p-totals td{padding:4px 3px}
+.p-totals .lbl{color:#4b5563}
+.p-totals .val{text-align:right;white-space:nowrap;font-weight:700}
+.p-totals tr.grand td{border-top:2px solid var(--accent);padding-top:7px;font-size:15px;font-weight:900;color:var(--accent)}
+.p-note{margin-top:16px;padding:10px 12px;background:#f8fafc;border:1px solid #e6eaef;border-radius:8px;font-size:11.5px;color:#3d454f}
+.p-note h3{margin:0 0 3px;font-size:10.4px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em}
+.p-note p{margin:0;white-space:pre-line}
+.p-credit{margin-top:14px;text-align:right;font-size:10px;color:#9ca3af}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;padding:0;max-width:none}
+  .no-print,.ad-slot,.preview-bar,.idb,.nsb,footer,.eat-row,header,.card,details.faq{display:none!important}
+  .layout{display:block}
+  .layout > div:first-child{display:none!important}
+  .preview{position:static}
+  .paper{border:0;border-radius:0;box-shadow:none;padding:0}
+  .p-credit{display:none}
+  tr,td,th{page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+table.d{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:8px}
+table.d th{font-size:11px;color:var(--muted);text-align:left;padding:0 7px 7px;font-weight:800;white-space:nowrap}
+table.d td{padding:8px 7px;border-top:1px solid var(--line);vertical-align:top}
+table.d td b{color:var(--accent2)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{font-size:12.1px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.8px;line-height:1.65;color:#2c333d}
+.box b{color:var(--accent2)}
+ul.plain{margin:0;padding-left:18px;font-size:13.4px;line-height:1.7}
+ul.plain li{margin-bottom:3px}
+details.faq{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
+details.faq summary{cursor:pointer;font-size:13.4px;font-weight:800;color:var(--accent2);list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"Q ";color:var(--muted)}
+details.faq .a{font-size:13px;margin-top:7px;line-height:1.68}
+.ad-slot{margin:14px auto;min-height:0;padding:0 12px}
+.ad-slot:not([hidden]){min-height:280px;margin:18px auto}
+.nsb{margin:14px 0}
+.nsb-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nsb-k{font-size:10.5px;letter-spacing:.08em;font-weight:900;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px}
+.nsb-h h2{margin:0;font-size:14px}
+.nsb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+@media (max-width:700px){.nsb-grid{grid-template-columns:1fr}}
+.nsb-card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}
+.nsb-card b{display:block;font-size:12.8px;color:var(--accent2);margin-bottom:3px}
+.nsb-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45}
+.eat-row{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.6px;color:var(--muted);border:1px solid var(--line);
+  background:var(--panel2);border-radius:11px;padding:9px 11px;margin:11px 0}
+.eat-tag{font-weight:900;color:var(--accent)}
+.eat-row b{color:var(--ink)}
+footer{font-size:11.8px;color:var(--muted);text-align:center;line-height:1.7;margin-top:16px}
+footer a{margin:0 5px;color:#3a4453}
+.idb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:14px;padding:14px;margin:14px 0 6px}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:800;color:#3a2600;background:#f2c14e;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0;font-size:15px;font-weight:800;line-height:1.45;text-align:left;letter-spacing:-.01em}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-r{display:flex;gap:7px;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:#fff;color:inherit;line-height:1.3}
+.idb-b{font:inherit;font-size:13.5px;font-weight:800;padding:11px 18px;border-radius:10px;border:0;background:#f2c14e;color:#3a2600;cursor:pointer;white-space:nowrap}
+.idb-b:disabled{opacity:.6}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-lnk{color:inherit;opacity:.66;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.layout>div{min-width:0}
+.card{min-width:0}
+.scroll{max-width:100%}
+.modes{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:12px}
+.modes button{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:800;color:var(--muted);padding:9px 4px;border-radius:9px;cursor:pointer}
+.modes button.on{background:var(--accent);color:#fff}
+.mapbox{margin-top:10px;border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:11px 12px;min-width:0}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.map-title{font-size:12.9px;font-weight:800;color:var(--accent2);word-break:break-all}
+.map-hint{font-size:11.3px;color:var(--muted)}
+.mapbox .field label{font-size:11.2px}
+.mapbox select{font-size:13.4px;padding:9px 10px}
+table.raw{border-collapse:collapse;font-size:10.7px;margin-top:6px}
+table.raw th,table.raw td{border:1px solid var(--line);padding:3px 5px;white-space:nowrap;max-width:132px;overflow:hidden;text-overflow:ellipsis}
+table.raw th{background:#e9eef6;color:var(--accent2);font-weight:800}
+table.raw tr.hl td{background:#fff6df}
+/* 항목·로열티 행: 좁은 폭에서도 열이 뭉개지지 않게 2줄 배치 */
+.irow,.rrow{display:grid;gap:6px 6px;align-items:center}
+.irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px 28px;grid-template-areas:"d d d x" "q p a ."}
+.rrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 62px 80px;grid-template-areas:"d d d x" "c s p a"}
+.irow input,.rrow input{width:100%;font:inherit;font-size:13.5px;padding:8px 9px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink)}
+.irow input:focus,.rrow input:focus{outline:2px solid var(--accent);outline-offset:0}
+.irow .idesc{grid-area:d}.irow .iqty{grid-area:q}.irow .iprice{grid-area:p}
+.irow .iamt{grid-area:a;text-align:right}
+.rrow .rdesc{grid-area:d}.rrow .rcountry{grid-area:c}.rrow .rsales{grid-area:s}.rrow .rpct{grid-area:p}
+.rrow .ramt{grid-area:a;text-align:right}
+.irow .iamt,.rrow .ramt{font-size:12.4px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irow .idel,.rrow .idel{grid-area:x;justify-self:end}
+.irow .idel,.rrow .idel{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--bad);border-radius:8px;
+  width:28px;height:30px;font-size:15px;line-height:1;cursor:pointer}
+.irow.head,.rrow.head{display:grid;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.paper-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.p-items.r5{font-size:11.4px}
+table.p-items.r5 th,table.p-items.r5 td{padding:6px 5px}
+.p-bank{margin-top:12px;padding:10px 12px;background:#f8fafc;border:1px solid #e6eaef;border-radius:8px}
+.p-bank h3{margin:0 0 5px;font-size:10.4px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em}
+.p-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:11.6px}
+.p-bank-grid div{display:flex;gap:6px;min-width:0}
+.p-bank-grid span{color:#6b7280;flex:0 0 auto}
+.p-bank-grid b{font-weight:700;color:#14181d;overflow-wrap:anywhere}
+
+/* English edition tweaks: Latin typography and the paper-size switch */
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Liberation Sans",Arial,"DejaVu Sans",sans-serif;word-break:normal}
+.paper{width:100%;max-width:var(--paperw,210mm);margin:0 auto}
+.quick{background:var(--soft);border:1px solid #d7e0ee}
+.quick h2{font-size:15px;color:var(--accent2);margin-bottom:6px}
+.quick-p{margin:0;font-size:14px;line-height:1.68}
+.quick-facts{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+.quick-facts span{font-size:11.6px;font-weight:800;color:var(--accent2);background:#fff;border:1px solid #cfd8e6;
+  border-radius:999px;padding:4px 10px}
+.formula{display:grid;gap:6px;margin:4px 0 14px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px}
+.formula code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;color:var(--accent2);
+  white-space:normal;overflow-wrap:anywhere}
+table.d td:first-child{white-space:normal}
+.p-meta b{font-variant-numeric:tabular-nums}
+@media (max-width:560px){
+  .quick-facts span{font-size:11px}
+  h1{font-size:clamp(19px,6vw,26px)}
+}
+
+/* Narrow-screen invoice paper: keep words whole and let the bank block stack */
+@media (max-width:560px){
+  .p-items.r5{font-size:10.2px}
+  .p-items.r5 th,.p-items.r5 td{padding:5px 3px}
+  .p-items td,.p-parties p,.p-bank-grid b,.p-meta b{overflow-wrap:break-word;word-break:normal;hyphens:none}
+  .p-bank-grid{grid-template-columns:1fr;gap:4px 0}
+  .p-bank-grid div{display:block}
+  .p-bank-grid span{display:block}
+  .p-meta{min-width:0;width:100%}
+  .p-head{gap:8px}
+}
+
+.formula code,details.json textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace}
+
+</style>
+<style id="pageStyle">@media print{@page{size:A4;margin:14mm}}</style>
+</head>
+<body>
+<header>
+  <span class="badge">Updated 17 December 2026</span>
+  <h1>Royalty invoice generator <span>from Excel</span></h1>
+  <p class="sub">Upload .xlsx, .xls or CSV · map five columns · total sales × royalty % minus withholding tax · A4 or US Letter · the file stays in your browser</p>
+</header>
+
+<main>
+  <section class="card lead">
+    <p><b>Upload the royalty statement your licensee sends, tell the page which column holds net sales and which holds the rate, and it prints the invoice that gets you paid.</b> The spreadsheet is read in the browser, so a statement with a title block, three header rows and a total line at the bottom still goes through once you pick the right row. Each line becomes net sales × royalty % = royalty fee, the lines are added, withholding tax comes off at the payer's rate, and the settlement period and bank details go on the same page.</p>
+  </section>
+
+  <section class="card quick" aria-labelledby="qa">
+    <h2 id="qa">Short answer</h2>
+    <p class="quick-p">A royalty invoice is the bill you send a licensee after it reports sales. Multiply net sales by the royalty rate on every line, add the lines, subtract the withholding tax the payer is obliged to take out, and show what is left as the amount due. This page does that from your spreadsheet in three steps: upload the file, confirm the column mapping, print or save as PDF.</p>
+    <p class="quick-facts"><span>Free</span><span>No sign-in</span><span>No upload</span><span>A4 and US Letter</span><span>Withholding tax built in</span></p>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <div class="layout">
+    <div>
+      <section class="card no-print" aria-labelledby="s1">
+        <h2 id="s1"><span class="n">1</span>Load the statement</h2>
+        <div class="modes" role="tablist" aria-label="Document type">
+          <button type="button" class="on" id="modeRoy" role="tab" aria-selected="true">Royalty settlement</button>
+          <button type="button" id="modeInv" role="tab" aria-selected="false">Plain invoice</button>
+        </div>
+        <div class="drop" id="drop">
+          <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xlsb,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+          <p>Drop an .xlsx, .xls, .xlsb or CSV here, or press to choose · UTF-8 and EUC-KR are detected automatically</p>
+        </div>
+
+        <div class="mapbox" id="mapbox" hidden>
+          <div class="map-head">
+            <span class="map-title" id="mapFile">Loaded file</span>
+            <span class="map-hint" id="mapInfo"></span>
+          </div>
+          <div class="grid2">
+            <div class="field only-xlsx">
+              <label for="sheet">Sheet</label>
+              <select id="sheet"></select>
+            </div>
+            <div class="field">
+              <label for="headRow">Header row</label>
+              <select id="headRow"></select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="mItem" id="mItemLabel">Product / title column</label>
+              <select id="mItem"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mCountry">Territory column</label>
+              <select id="mCountry"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mSales">Total sales column</label>
+              <select id="mSales"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mPct">Royalty % column</label>
+              <select id="mPct"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mTax">Withholding tax column</label>
+              <select id="mTax"></select>
+            </div>
+            <div class="field only-inv">
+              <label for="mQty">Quantity column</label>
+              <select id="mQty"></select>
+            </div>
+            <div class="field only-inv">
+              <label for="mPrice">Unit price column</label>
+              <select id="mPrice"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="royPct">Default rate when the file has no % column</label>
+              <input id="royPct" type="number" step="0.01" min="0" max="100" inputmode="decimal" value="10">
+            </div>
+          </div>
+          <div class="btns">
+            <button type="button" class="btn p" id="mapApply">Read with these columns</button>
+            <button type="button" class="btn s" id="mapAuto">Match columns again</button>
+          </div>
+          <p class="note" style="margin-bottom:0" id="mapPreviewNote">The first rows of the sheet. The row marked in yellow is the one read as the header.</p>
+          <div class="scroll"><table class="d raw" id="mapPreview"></table></div>
+        </div>
+
+        <div class="field" style="margin-top:10px">
+          <label for="paste">Or paste the statement as a table</label>
+          <textarea id="paste" spellcheck="false" placeholder="Title	Territory	Net Sales	Royalty Rate	Withholding Tax
+The Lantern Keeper	United States	48200	10	10
+The Lantern Keeper	United Kingdom	12800	10	10"></textarea>
+          <small>Copy the cell range in Excel or Google Sheets and paste it here. Comma CSV works in the same box.</small>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn p" id="pasteBtn">Read the pasted table</button>
+          <button type="button" class="btn s" id="sampleBtn">Load sample data</button>
+          <button type="button" class="btn s" id="csvBtn">Download sample statement</button>
+          <button type="button" class="btn s" id="clearBtn">Clear rows</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card no-print" aria-labelledby="s2">
+        <h2 id="s2"><span class="n">2</span>Tax and currency</h2>
+        <div class="field">
+          <label for="preset">Who pays you</label>
+          <select id="preset">
+            <option value="US">🇺🇸 United States · USD · Letter · W-8BEN treaty withholding</option>
+            <option value="EU">🇪🇺 European Union · EUR · A4 · VAT reverse charge</option>
+            <option value="GB">🇬🇧 United Kingdom · GBP · A4 · VAT reverse charge</option>
+            <option value="JP">🇯🇵 Japan · JPY · A4 · 10% treaty withholding</option>
+            <option value="KR">🇰🇷 South Korea · KRW · A4 · 22% withholding</option>
+          </select>
+          <small id="presetNote">US royalties to a foreign person carry 30% withholding until a W-8BEN claims a treaty.</small>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="taxRate">Rate (%)</label>
+            <input id="taxRate" type="number" step="0.01" min="0" max="100" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="taxLabel">Label on the invoice</label>
+            <input id="taxLabel" type="text" maxlength="46">
+          </div>
+          <div class="field">
+            <label for="taxMode">Tax treatment</label>
+            <select id="taxMode">
+              <option value="deduct">Deduct from the royalty (withholding)</option>
+              <option value="add">Add to the total (VAT, sales tax)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="docLang">Invoice language</label>
+            <select id="docLang">
+              <option value="en">English</option>
+              <option value="ko">Korean</option>
+              <option value="ja">Japanese</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="currency">Currency code</label>
+            <input id="currency" type="text" maxlength="3" style="text-transform:uppercase">
+          </div>
+          <div class="field">
+            <label for="symbol">Currency symbol</label>
+            <input id="symbol" type="text" maxlength="3">
+          </div>
+          <div class="field">
+            <label for="terms">Payment terms</label>
+            <input id="terms" type="text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="dueDays">Due after (days)</label>
+            <input id="dueDays" type="number" min="0" max="180" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="paperSize">Paper size</label>
+            <select id="paperSize">
+              <option value="A4">A4 (210 × 297 mm)</option>
+              <option value="Letter">US Letter (8.5 × 11 in)</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="json">
+          <summary>Advanced: edit the country rules as JSON</summary>
+          <textarea id="json" spellcheck="false"></textarea>
+          <div class="btns">
+            <button type="button" class="btn s" id="jsonApply">Apply JSON</button>
+            <button type="button" class="btn s" id="jsonReset">Back to the preset</button>
+          </div>
+          <p class="status" id="jsonStatus" role="status" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section class="card no-print" aria-labelledby="s3">
+        <h2 id="s3"><span class="n">3</span>Document details</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="invNo">Invoice number</label>
+            <input id="invNo" type="text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="po">Reference / PO</label>
+            <input id="po" type="text" maxlength="40" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label for="invDate">Invoice date</label>
+            <input id="invDate" type="date">
+          </div>
+          <div class="field">
+            <label for="dueDate">Due date</label>
+            <input id="dueDate" type="date">
+          </div>
+          <div class="field only-roy">
+            <label for="periodFrom">Settlement period from</label>
+            <input id="periodFrom" type="date">
+          </div>
+          <div class="field only-roy">
+            <label for="periodTo">Settlement period to</label>
+            <input id="periodTo" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="from">From (supplier)</label>
+          <textarea id="from" rows="4"></textarea>
+          <small>Legal name, address, and the tax or VAT number the licensee will ask for.</small>
+        </div>
+        <div class="field">
+          <label for="to" id="toLabel">Bill to (licensee)</label>
+          <textarea id="to" rows="4"></textarea>
+          <small>For an EU reverse charge invoice the buyer VAT ID has to be on the page, or their accounts team will reject it.</small>
+        </div>
+
+        <h3>Payment details</h3>
+        <div class="grid2">
+          <div class="field">
+            <label for="bankName">Bank</label>
+            <input id="bankName" type="text" maxlength="60" placeholder="Example Bank, N.A.">
+          </div>
+          <div class="field">
+            <label for="bankHolder">Account holder</label>
+            <input id="bankHolder" type="text" maxlength="60" placeholder="NORTHWIND STUDIO LTD.">
+          </div>
+          <div class="field">
+            <label for="bankAcct">Account / IBAN</label>
+            <input id="bankAcct" type="text" maxlength="60" placeholder="GB33 BUKB 2020 1555 5555 55">
+          </div>
+          <div class="field">
+            <label for="bankSwift">SWIFT / BIC</label>
+            <input id="bankSwift" type="text" maxlength="20" placeholder="BUKBGB22">
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">Notes on the invoice</label>
+          <textarea id="note" rows="3"></textarea>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="s4">
+        <h2 id="s4"><span class="n">4</span><span id="rowsTitle">Royalty lines</span></h2>
+        <div class="items" id="items"></div>
+        <div class="btns">
+          <button type="button" class="btn s" id="addRow">+ Add line</button>
+        </div>
+        <p class="note" id="rowsNote"></p>
+      </section>
+    </div>
+
+    <aside class="preview">
+      <div class="preview-bar no-print">
+        <span class="pv" id="pvNote">Preview · A4</span>
+        <div class="btns" style="margin:0">
+          <button type="button" class="btn p" id="printBtn">Print / save PDF</button>
+          <button type="button" class="btn s" id="copyBtn">Copy totals</button>
+        </div>
+      </div>
+      <div class="paper-wrap"><div class="paper" id="paper" lang="en"></div></div>
+      <p class="note no-print">In the print dialog choose “Save as PDF” for a file. Margins are set for A4 at 14 mm and for Letter at 12.7 mm.</p>
+    </aside>
+  </div>
+
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="calc">
+    <h2 id="calc">How the royalty and withholding figures are worked out</h2>
+    <div class="formula" role="group" aria-label="Formulas">
+      <code>royalty fee = net sales × royalty rate</code>
+      <code>subtotal = sum of every fee</code>
+      <code>withholding = subtotal × withholding rate</code>
+      <code>amount due = subtotal − withholding</code>
+    </div>
+    <p>That is the whole arithmetic, and it is why the column mapping matters more than the calculator. A statement that reports net sales in column D and a rate in column E gives the same total as one that reports gross sales and a rate in column E, and a different one from a statement where column D already holds the royalty amount. The preview shows sales, rate and fee side by side, so a column in the wrong place is visible as a fee that is the same as the sales figure or a rate that reads 48,200%.</p>
+    <p>Withholding tax is the licensee's obligation, not yours. The payer deducts it, remits it to its own tax office and sends you the difference, so the invoice should show both the gross royalty and the tax taken out; that paper is what you later use to claim a foreign tax credit or a refund. The rate is set by the payer's domestic law first and by a tax treaty second, and the treaty rate only applies when the payer holds your paperwork before the money moves: a W-8BEN or W-8BEN-E in the United States, Form 3 (様式 3) filed through the payer in Japan, a certificate of residence plus a relief claim in the United Kingdom and Korea.</p>
+    <p>Some contracts make the royalty tax-free for the licensor, meaning the licensee bears the tax and pays the gross amount. There the tax is added on top of the subtotal instead of subtracted, and the selector under Tax treatment is what switches between the two. Getting that direction wrong changes the amount due by twice the tax.</p>
+
+    <div class="scroll">
+      <table class="d">
+        <thead>
+          <tr>
+            <th>Payer</th>
+            <th>Domestic rate on royalties</th>
+            <th>Treaty relief</th>
+            <th>What the payer needs first</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>United States</b></td>
+            <td>30% of gross to a foreign person</td>
+            <td>Korea treaty: 10% for copyrights, 15% for patents and know-how</td>
+            <td>W-8BEN or W-8BEN-E with the treaty article and rate claimed; 1042-S follows</td>
+          </tr>
+          <tr>
+            <td><b>United Kingdom</b></td>
+            <td>20% on copyright, patent and design royalties</td>
+            <td>Korea treaty: 10%, and 2% on equipment rentals</td>
+            <td>Certificate of residence, DT-Company form or the treaty passport scheme</td>
+          </tr>
+          <tr>
+            <td><b>Germany</b></td>
+            <td>15% plus a 5.5% solidarity surcharge, 15.825% together</td>
+            <td>Usually 10% under the treaty</td>
+            <td>Exemption certificate from the BZSt before payment (Section 50c EStG)</td>
+          </tr>
+          <tr>
+            <td><b>Japan</b></td>
+            <td>20.42% including the reconstruction surtax</td>
+            <td>Korea treaty: 10% of gross, with no surtax added</td>
+            <td>Form 3 filed through the payer by the day before the first payment</td>
+          </tr>
+          <tr>
+            <td><b>South Korea</b></td>
+            <td>22%, being 20% income tax and 2% local income tax</td>
+            <td>10% to 15% under most treaties</td>
+            <td>Application for the reduced rate before payment; the US treaty leaves local tax on top (11.5% or 16.5%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">VAT is a separate question from withholding. A licence of copyright is usually outside the scope of VAT or exempt where the licensor is established, which is why the EU and UK presets print a reverse charge note at 0% and ask for the buyer's VAT ID. If your contract adds VAT instead, put the rate in and switch the treatment to add.</p>
+  </section>
+
+  <section class="card" aria-labelledby="trap">
+    <h2 id="trap">Where royalty statements usually break</h2>
+    <ul class="plain">
+      <li><b>Two or three title rows above the real header.</b> A quarterly statement often opens with “Royalty Report Q4 2026” and the licensee's name before the column names appear. The page scores the first 25 rows and preselects the most likely header, and the preview shows which row that is, so you can change it before a figure is used.</li>
+      <li><b>Rates saved as 0.12 because of the percent format.</b> Excel stores 12% as 0.12, so any value of 1 or below is read as a percentage and 0.12 becomes 12%. A contract rate that genuinely is below 1%, such as 0.5%, has to be typed back into the row by hand.</li>
+      <li><b>The total line read as another product.</b> Rows that start with Total, Subtotal, Grand total or their Korean and Japanese equivalents are skipped and counted separately. A product actually named “Total Sales” would be skipped with them, so add that line back manually.</li>
+      <li><b>One currency on the statement, another in the contract.</b> Convert before uploading and put the rate and its date in the notes. A second currency on the same invoice is the fastest way to get it sent back.</li>
+      <li><b>No buyer VAT ID on a reverse charge invoice.</b> The number has to be printed for the customer to account for the VAT itself. Without it the invoice is not valid and payment stalls at their accounts payable desk.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="assume">
+    <h2 id="assume">Assumptions and limitations</h2>
+    <div class="box">
+      <p style="margin:0 0 8px">The presets are the general rules in force on <b>17 December 2026</b>, not advice for your contract. Each figure depends on facts this page cannot see: residence, beneficial ownership, a permanent establishment, the limitation-on-benefits article and the principal purpose test that the multilateral instrument added to most treaties. A 10% treaty rate that one licensee accepts may be refused by another.</p>
+      <p style="margin:0 0 8px">The arithmetic is sales × rate plus or minus one tax line. A minimum guarantee, an advance still being recouped, stepped rates, splits between print, ebook and audio, returns reserves, exchange gains, and credits for tax already withheld in an earlier quarter are outside it. Change the row values to the figure you can defend and keep the contract clause that supports it next to the invoice.</p>
+      <p style="margin:0">Nothing is stored and nothing is filed. This page does not produce a W-8BEN, a Form 3, a DT-Company form, a certificate of residence or a Korean electronic tax invoice; those come from the tax office or your accountant. On a first cross-border royalty invoice, have the licensee confirm the rate and the form it wants before you send it, and keep the reply.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="faq">
+    <h2 id="faq">Questions people ask before the first invoice</h2>
+    <details class="faq"><summary>Can I upload an .xlsx royalty statement directly?</summary><div class="a">Yes. The page reads .xlsx, .xlsm, .xlsb and .xls with a spreadsheet engine that loads the first time you upload a file, and CSV or tab-separated text without it. Nothing is sent anywhere: the file is parsed in the browser tab. If the workbook has several sheets you pick one, then pick the header row and the five columns you need.</div></details>
+    <details class="faq"><summary>The statement has a title block above the header. Will it find the columns?</summary><div class="a">It tries. The first 25 rows are scored against the usual header words (Title, Product, Territory, Net Sales, Royalty Rate, Withholding Tax) and the best row is selected. You see the top rows of the sheet with the chosen header highlighted in yellow, so a wrong guess is visible before any number is used. Change the header row in the dropdown and the column list rebuilds.</div></details>
+    <details class="faq"><summary>How is the royalty fee calculated, and what about tiered rates or a minimum guarantee?</summary><div class="a">Fee = net sales × royalty rate, line by line, then the lines are added. That is all. A stepped contract (10% up to 50,000 copies, 12% after) only works if the statement already applied the steps, or if you load each tier as its own row. A minimum guarantee, an advance still being recouped, returns reserves and exchange-rate adjustments are not modelled; type the corrected figure into the row.</div></details>
+    <details class="faq"><summary>How do I handle withholding tax and Form W-8BEN?</summary><div class="a">Set Tax treatment to deduct from the royalty. The tax line is then subtracted from the royalty total and shown on the invoice, which is what the licensee will pay net. The rate belongs to the payer, not to you: 30% on US royalties to a foreign person until a W-8BEN or W-8BEN-E claiming a treaty is on file, 20.42% in Japan until Form 3 reaches the payer, 22% in Korea without a treaty claim. Enter the treaty rate once the paperwork is accepted and keep it beside the invoice.</div></details>
+    <details class="faq"><summary>What is the difference between royalty settlement and the plain invoice mode?</summary><div class="a">Royalty settlement multiplies sales by a rate and prints product, territory, sales, rate and fee. The plain invoice multiplies quantity by unit price. Both use the same country presets, bank block and paper size, so a month with royalties and services can go out as one royalty page plus one service page.</div></details>
+    <details class="faq"><summary>Can I print on US Letter instead of A4?</summary><div class="a">Yes. Paper size sits with the rest of the document settings: A4 (210 × 297 mm) or US Letter (8.5 × 11 in). It changes the preview width and the print page box together, and either fits a normal statement of 10 to 15 lines on one page. Longer statements continue onto a second page rather than shrinking to type nobody will read.</div></details>
+    <details class="faq"><summary>Is my royalty statement uploaded to a server?</summary><div class="a">No. The file is read with the browser File API, the spreadsheet engine is a static script, and there is no upload endpoint. Refresh the tab and everything is gone. To keep a copy, print to PDF.</div></details>
+    <details class="faq"><summary>The statement is in one currency and my contract in another. What now?</summary><div class="a">One invoice carries one currency. Convert the sales figures to the contract currency before you upload, or change the currency field and type the converted totals. The page does not fetch exchange rates, because a rate that moves under a figure you already sent is worse than a figure you fixed yourself. Write the rate and the date you used into the notes.</div></details>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT</span><h2 id="nsbTitle">After the invoice goes out</h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/invoice-tax-reserve/"><b>Invoice generator + quarterly tax set-aside</b><span>Printable invoice with the federal and self-employment tax to hold back, and the next 1040-ES date</span></a>
+      <a class="nsb-card" href="https://loodatools.com/rsu-withholding-gap/"><b>RSU / NSO / ESPP withholding gap</b><span>What the flat 22% leaves owing on equity income, and the safe-harbour payment that avoids a penalty</span></a>
+      <a class="nsb-card" href="https://loodatools.com/en/"><b>All English tools</b><span>Twenty-one browser tools for US tax, payroll, business filings and game markets</span></a>
+    </div>
+  </section>
+
+  <div class="idb">
+    <div class="idb-in">
+      <span class="idb-tag">💡 A statement that did not load</span>
+      <p class="idb-t">Tell us the column layout or the country format in one line and we will add it</p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <div class="idb-r">
+        <label class="idb-sr" for="idb-q">One-line report</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="e.g. Spotify-style statement puts net sales in column F">
+        <button class="idb-b" id="idb-btn" type="submit">Send</button>
+      </div>
+    </form>
+    <div class="idb-meta">
+      <span id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">Open the form directly</a>
+    </div>
+    <iframe name="idb-sink" id="idb-sink" title="Report delivery" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
+
+  <p class="eat-row"><span class="eat-tag">Page info</span>
+    <span><b>Publisher</b> LoodaTools</span>
+    <span><b>Last reviewed</b> <time datetime="2026-12-17">2026-12-17</time></span>
+    <span><b>Sources</b> IRS Publication 515 and the Korea–US treaty, Article 14 · Japan NTA No. 2884 and the Japan–Korea treaty, Article 12 · HMRC DT11352 and the 1996 UK–Korea convention · Korea Corporate Tax Act Article 98, Local Tax Act Article 103-52 · BZSt Section 50a EStG and the solidarity surcharge</span>
+  </p>
+
+  <details class="faq" style="margin-top:10px">
+    <summary>Revision history</summary>
+    <div class="a">
+      17 December 2026: English edition published. Built on the same engine as the Korean page, with five country presets, withholding tax deducted by default on the US, Japan and Korea presets, and a paper size switch between A4 and US Letter.<br>
+      17 December 2026: the Korean edition was rebuilt with .xlsx upload, sheet and header-row choice, five-column mapping and a royalty settlement mode; this page inherits that engine.
+    </div>
+  </details>
+
+  <footer>
+    © 2026 loodatools.com · Inputs are never sent to a server<br>
+    <a href="https://loodatools.com/en/">English tools</a><a href="https://loodatools.com/about/">About</a><a href="https://loodatools.com/contact/">Contact</a><a href="https://loodatools.com/privacy/">Privacy</a><a href="https://loodatools.com/terms/">Terms</a><a href="https://loodatools.com/global-invoice-generator/" hreflang="ko" lang="ko">한국어</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+var LABELS = {
+  en:{from:"From (supplier)",to:"Bill to",licensee:"Licensee",
+      no:"Invoice No.",date:"Invoice date",due:"Due date",terms:"Terms",po:"Reference",period:"Settlement period",
+      desc:"Description",qty:"Qty",price:"Unit price",amount:"Amount",
+      sub:"Subtotal",subRoy:"Royalty total",tax:"Tax",total:"Total due",note:"Notes",
+      product:"Product / title",country:"Territory",totalSales:"Total sales",royalty:"Royalty %",fee:"Royalty fee",
+      bank:"Payment details",bankName:"Bank",account:"Account / IBAN",swift:"SWIFT / BIC",holder:"Account holder",
+      wht:"Withholding tax"},
+  ko:{from:"공급자",to:"청구 대상",licensee:"라이선시 (업체)",
+      no:"청구서 번호",date:"작성일자",due:"입금 기한",terms:"결제 조건",po:"참조",period:"정산 기간",
+      desc:"품목",qty:"수량",price:"단가",amount:"금액",
+      sub:"공급가액",subRoy:"로열티 합계",tax:"세액",total:"합계",note:"비고",
+      product:"제품 · 품목",country:"국가",totalSales:"총 매출",royalty:"로열티 %",fee:"로열티액",
+      bank:"입금 계좌",bankName:"은행",account:"계좌번호 / IBAN",swift:"SWIFT / BIC",holder:"예금주",
+      wht:"원천세"},
+  ja:{from:"請求元",to:"請求先",licensee:"ライセンシー",
+      no:"請求書番号",date:"発行日",due:"支払期限",terms:"支払条件",po:"参照番号",period:"精算期間",
+      desc:"品目",qty:"数量",price:"単価",amount:"金額",
+      sub:"小計",subRoy:"ロイヤルティ合計",tax:"消費税",total:"合計（税込）",note:"備考",
+      product:"製品・タイトル",country:"国",totalSales:"総売上",royalty:"ロイヤルティ %",fee:"ロイヤルティ額",
+      bank:"振込先",bankName:"銀行",account:"口座番号 / IBAN",swift:"SWIFT / BIC",holder:"名義",
+      wht:"源泉税"}
+};
+
+var PRESETS = {
+  US:{
+    key:"US", lang:"en", currency:"USD", symbol:"$", decimals:2, locale:"en-US", paper:"Letter",
+    taxRate:0.10, taxLabel:"US withholding tax (W-8BEN, copyright)", terms:"Net 30", dueDays:30, taxMode:"deduct",
+    title:"COMMERCIAL INVOICE", sub:"Royalty settlement · United States",
+    note:"Withholding at 10% under Article 14(2) of the Korea-US treaty, which caps copyright royalties at 10% and patents or know-how at 15%. Form W-8BEN is on file with the licensee; without it the payer withholds 30%.",
+    help:"US payers withhold 30% on royalties to a foreign person until a W-8BEN claims a treaty; the Korea-US treaty caps copyrights at 10% and patents at 15%.",
+    from:"Northwind Studio Ltd.\n18 Sandan-ro, Danwon-gu\nAnsan-si, Gyeonggi-do 15400, Republic of Korea\nBusiness Reg. 123-81-00000",
+    to:"Harbor House Publishing LLC\n500 W 2nd St, Austin, TX 78701, USA\nEIN 00-0000000",
+    bank:{name:"Example Bank, N.A.", holder:"NORTHWIND STUDIO LTD.", acct:"000123456789", swift:"EXAMUS33"},
+    roy:[{desc:"The Lantern Keeper · ebook", country:"United States", sales:48200, pct:10, tax:""},
+         {desc:"The Lantern Keeper · paperback", country:"Canada", sales:12800, pct:10, tax:""},
+         {desc:"Harbor Lights · audiobook", country:"United Kingdom", sales:21500, pct:10, tax:""}],
+    items:[{desc:"Q4 platform licence royalty (US region)",qty:12,price:450},
+           {desc:"API integration and settlement support",qty:8,price:120},
+           {desc:"Localisation pack",qty:1,price:650}]
+  },
+  EU:{
+    key:"EU", lang:"en", currency:"EUR", symbol:"€", decimals:2, locale:"en-GB", paper:"A4",
+    taxRate:0, taxLabel:"VAT (reverse charge)", terms:"Net 14", dueDays:14, taxMode:"add",
+    title:"INVOICE", sub:"Royalty settlement · VAT reverse charge, EU B2B",
+    note:"Reverse charge: VAT to be accounted for by the recipient (Article 196, Council Directive 2006/112/EC). Buyer VAT ID shown above. No withholding applies to this royalty.",
+    help:"An EU business accounts for the VAT itself, so the line shows 0% with the reverse charge note and both VAT IDs. Germany still withholds 15.825% on royalties until an exemption certificate is issued.",
+    from:"Northwind Studio Ltd.\n18 Sandan-ro, Danwon-gu\nAnsan-si, Gyeonggi-do 15400, Republic of Korea\nVAT KR000000000",
+    to:"Nordic Digital GmbH\nFriedrichstrasse 112, 10117 Berlin, Germany\nVAT ID DE000000000",
+    bank:{name:"Example Bank (EU)", holder:"NORTHWIND STUDIO LTD.", acct:"DE89 3704 0044 0532 0130 00", swift:"COBADEFFXXX"},
+    roy:[{desc:"The Lantern Keeper · ebook", country:"Germany", sales:28400, pct:10, tax:""},
+         {desc:"Harbor Lights · paperback", country:"France", sales:9600, pct:10, tax:""}],
+    items:[{desc:"EU partner revenue share (December)",qty:1,price:2840},
+           {desc:"Dedicated SLA maintenance",qty:4,price:210}]
+  },
+  GB:{
+    key:"GB", lang:"en", currency:"GBP", symbol:"£", decimals:2, locale:"en-GB", paper:"A4",
+    taxRate:0.10, taxLabel:"UK withholding tax (treaty, 10%)", terms:"Net 30", dueDays:30, taxMode:"deduct",
+    title:"INVOICE", sub:"Royalty settlement · United Kingdom",
+    note:"UK withholding on copyright royalties is 20%, reduced to 10% under Article 12 of the Korea-UK convention once a certificate of residence and the relief claim reach the payer. VAT: the licence is outside UK VAT for a supplier established abroad and any VAT is accounted for by the recipient under the reverse charge (VAT Notice 741A).",
+    help:"UK payers withhold 20% on copyright, patent and design royalties, cut to 10% by the Korea-UK treaty (2% on equipment) after a residence certificate and relief claim.",
+    from:"Northwind Studio Ltd.\n18 Sandan-ro, Danwon-gu\nAnsan-si, Gyeonggi-do 15400, Republic of Korea\nVAT KR000000000",
+    to:"Thames Analytics Ltd\n22 Baker Street, London W1U 3BW, United Kingdom\nVAT No. GB000000000",
+    bank:{name:"Example Bank plc", holder:"NORTHWIND STUDIO LTD.", acct:"GB33 BUKB 2020 1555 5555 55", swift:"BUKBGB22"},
+    roy:[{desc:"The Lantern Keeper · ebook", country:"United Kingdom", sales:21000, pct:10, tax:""},
+         {desc:"Paper Foxes · game DLC", country:"Ireland", sales:4200, pct:12, tax:""}],
+    items:[{desc:"Q4 licensing fee (UK region)",qty:1,price:4200},
+           {desc:"Support hours",qty:6,price:95}]
+  },
+  JP:{
+    key:"JP", lang:"ja", currency:"JPY", symbol:"¥", decimals:0, locale:"ja-JP", paper:"A4",
+    taxRate:0.10, taxLabel:"源泉所得税", terms:"月末締め翌月末払い", dueDays:30, taxMode:"deduct",
+    title:"請求書", sub:"ロイヤルティ精算 · 適格請求書",
+    note:"登録番号 T1234567890123（適格請求書発行事業者）\n日韓租税条約第12条により源泉税率は10%。様式3は支払日の前日までに提出済み。\n振込手数料は貴社にてご負担願います。",
+    help:"Japan withholds 20.42% on royalties paid to a non-resident, or 10% under the Japan-Korea treaty once Form 3 reaches the payer; the treaty rate carries no surtax.",
+    from:"ノースウィンドスタジオ株式会社\n大韓民国 京畿道安山市 檀園区 産業路18\n事業者登録番号 123-81-00000",
+    to:"東京デジタル商事株式会社\n東京都渋谷区 1-2-3\n登録番号 T9876543210987",
+    bank:{name:"みずほ銀行 渋谷支店", holder:"NORTHWIND STUDIO LTD.", acct:"1234567", swift:"MHCBJPJT"},
+    roy:[{desc:"ランタン・キーパー · 電子書籍", country:"日本", sales:3200000, pct:10, tax:""},
+         {desc:"ペーパー・フォクシーズ · ゲーム", country:"日本", sales:1800000, pct:10, tax:""}],
+    items:[{desc:"12月度 提携プラットフォーム利用料",qty:1,price:320000},
+           {desc:"ローカライズ保守対応（時間単価）",qty:10,price:8500}]
+  },
+  KR:{
+    key:"KR", lang:"en", currency:"KRW", symbol:"₩", decimals:0, locale:"en-US", paper:"A4",
+    taxRate:0.22, taxLabel:"Korean withholding tax (20% + 2% local)", terms:"15 days from issue", dueDays:15, taxMode:"deduct",
+    title:"INVOICE", sub:"Royalty settlement · Korea",
+    note:"Korean withholding on royalties to a foreign licensor is 20% income tax plus 2% local income tax. A treaty rate applies only when the application for the reduced rate reaches the payer before payment, and under the US treaty the local tax is added on top. The Korean electronic tax invoice is issued separately.",
+    help:"A Korean payer withholds 22% on royalties to a foreign licensor (20% plus 2% local), cut to 10% to 15% by most treaties; under the US treaty local tax is added on top.",
+    from:"Northwind Studio Ltd.\n18 Sandan-ro, Danwon-gu\nAnsan-si, Gyeonggi-do 15400, Republic of Korea\nBusiness Reg. 123-81-00000",
+    to:"Hanbit Commerce Co., Ltd.\n100 Teheran-ro, Gangnam-gu, Seoul, Republic of Korea\nBusiness Reg. 000-00-00000",
+    bank:{name:"Kookmin Bank", holder:"NORTHWIND STUDIO LTD.", acct:"000-00-0000-000", swift:"CZNBKRSE"},
+    roy:[{desc:"The Lantern Keeper · Korean edition", country:"Korea", sales:6400000, pct:8, tax:""},
+         {desc:"Paper Foxes · game licence", country:"Korea", sales:1800000, pct:8, tax:""}],
+    items:[{desc:"December partner settlement",qty:1,price:3500000},
+           {desc:"Report automation customisation",qty:2,price:450000}]
+  }
+};
+
+var DEFAULT_BANK = {name:"", acct:"", swift:"", holder:""};
+var PAGE_CSS = {A4:"@media print{@page{size:A4;margin:14mm}}", Letter:"@media print{@page{size:letter;margin:12.7mm}}"};
+
+var R = null;
+var items = [];
+var mode = "roy";
+var fromDirty = false, noteDirty = false, dueManual = false, taxModeTouched = false;
+var TBL = null;
+
+function ev(name, params){
+  try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(e){}
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+function toNum(s){
+  if(s == null) return 0;
+  if(typeof s === "number") return isFinite(s) ? s : 0;
+  if(s instanceof Date) return 0;
+  var t = String(s).replace(/[₩$€£¥,\s%]/g, "").replace(/[^0-9.\-]/g, "");
+  var n = parseFloat(t);
+  return isFinite(n) ? n : 0;
+}
+function toPct(v, def){
+  if(v == null) return def;
+  if(String(v).trim() === "") return def;
+  var n = toNum(v);
+  if(!n) return def;
+  if(n > 0 && n <= 1) n = n * 100;
+  return n;
+}
+function fmtMoney(n){
+  var nf = new Intl.NumberFormat(R.locale || "en-US", {
+    minimumFractionDigits: R.decimals, maximumFractionDigits: R.decimals
+  });
+  var sign = n < 0 ? "-" : "";
+  return sign + (R.symbol || "") + nf.format(Math.abs(n));
+}
+function fmtPct(p){
+  var n = num(p);
+  var s = (Math.round(n * 100) / 100).toString();
+  return s + "%";
+}
+function fmtDate(v){
+  if(!v) return "";
+  var p = String(v).split("-");
+  if(p.length !== 3) return v;
+  var d = new Date(v + "T00:00:00");
+  if(isNaN(d)) return v;
+  try{
+    return new Intl.DateTimeFormat((R && R.locale) || "en-US", {year:"numeric", month:"short", day:"numeric"}).format(d);
+  }catch(e){ return v; }
+}
+function isoOf(d){
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function quarterRange(){
+  var t = new Date(), y = t.getFullYear(), q = Math.floor(t.getMonth()/3) + 1, m0 = (q-1)*3;
+  return {y:y, q:q, from:isoOf(new Date(y, m0, 1)), to:isoOf(new Date(y, m0+3, 0))};
+}
+function isTotal(s){
+  var v = String(s == null ? "" : s).trim();
+  if(!v) return false;
+  return /^(total|sub ?total|grand ?total|sum|summary|합\s*계|총\s*계|소\s*계|합計|小計|合計|計\b)/i.test(v);
+}
+function cellText(v){
+  if(v == null) return "";
+  if(v instanceof Date){
+    return v.getFullYear() + "-" + String(v.getMonth()+1).padStart(2,"0") + "-" + String(v.getDate()).padStart(2,"0");
+  }
+  return String(v).trim();
+}
+
+/* ---------- rule <-> fields ---------- */
+function setPaper(v, silent){
+  var pp = (v === "Letter") ? "Letter" : "A4";
+  var sel = $("paperSize");
+  if(sel && sel.value !== pp) sel.value = pp;
+  var st = $("pageStyle");
+  if(st) st.textContent = PAGE_CSS[pp];
+  try{ document.documentElement.style.setProperty("--paperw", pp === "Letter" ? "215.9mm" : "210mm"); }catch(e){}
+  if(!silent) updatePvNote();
+}
+function updatePvNote(){
+  if(!R) return;
+  var pp = ($("paperSize") && $("paperSize").value) || "A4";
+  $("pvNote").textContent = "Preview · " + (pp === "Letter" ? "US Letter" : "A4") + (mode === "roy" ? " · Royalty" : "") + " · " + (R.currency || "");
+}
+function syncRuleFields(){
+  $("taxRate").value = (R.taxRate * 100).toFixed(1).replace(/\.0$/, "");
+  $("taxLabel").value = R.taxLabel;
+  $("taxMode").value = R.taxMode || "add";
+  $("docLang").value = R.lang || "en";
+  $("currency").value = R.currency;
+  $("symbol").value = R.symbol;
+  $("terms").value = R.terms;
+  $("dueDays").value = R.dueDays;
+  $("presetNote").textContent = R.help || "";
+  updatePvNote();
+}
+function readRuleFields(){
+  R.taxRate = num($("taxRate").value) / 100;
+  R.taxLabel = $("taxLabel").value;
+  R.taxMode = $("taxMode").value;
+  R.lang = $("docLang").value || "en";
+  R.terms = $("terms").value;
+  R.dueDays = Math.max(0, Math.round(num($("dueDays").value)));
+  var cur = ($("currency").value || "").toUpperCase().slice(0,3);
+  if(cur){ R.currency = cur; R.decimals = (cur === "JPY" || cur === "KRW") ? 0 : 2; }
+  R.symbol = $("symbol").value;
+  if(!dueManual) autoDue();
+  refreshJson();
+  syncRuleFields();
+  renderPaper();
+}
+function refreshJson(){
+  var t = $("json");
+  if(document.activeElement === t) return;
+  t.value = JSON.stringify(R, null, 2);
+}
+function autoDue(){
+  var d = $("invDate").value;
+  if(!d){ return; }
+  var dt = new Date(d + "T00:00:00");
+  if(isNaN(dt)) return;
+  dt.setDate(dt.getDate() + R.dueDays);
+  $("dueDate").value = dt.toISOString().slice(0,10);
+}
+
+/* ---------- items ---------- */
+function renderRows(){
+  var box = $("items");
+  if(!box) return;
+  box.innerHTML = "";
+  var head = document.createElement("div");
+  if(mode === "roy"){
+    head.className = "rrow head";
+    head.innerHTML = '<span style="grid-area:d">Product / title</span><span style="grid-area:c">Territory</span><span style="grid-area:s">Total sales</span><span style="grid-area:p">Royalty %</span><span style="grid-area:a;text-align:right">Royalty fee</span>';
+  } else {
+    head.className = "irow head";
+    head.innerHTML = '<span style="grid-area:d">Description</span><span style="grid-area:q">Qty</span><span style="grid-area:p">Unit price</span><span style="grid-area:a;text-align:right">Amount</span>';
+  }
+  box.appendChild(head);
+  items.forEach(function(it, i){
+    var row = document.createElement("div");
+    if(mode === "roy"){
+      row.className = "rrow";
+      row.innerHTML =
+        '<input class="rdesc" data-i="' + i + '" data-k="desc" type="text" value="' + esc(it.desc) + '" placeholder="Product / title" aria-label="Product ' + (i+1) + '">' +
+        '<input class="rcountry" data-i="' + i + '" data-k="country" type="text" value="' + esc(it.country || "") + '" placeholder="Territory" aria-label="Territory ' + (i+1) + '">' +
+        '<input class="rsales" data-i="' + i + '" data-k="sales" type="number" step="any" inputmode="decimal" value="' + (it.sales == null || it.sales === "" ? "" : it.sales) + '" placeholder="Total sales" aria-label="Total sales ' + (i+1) + '">' +
+        '<input class="rpct" data-i="' + i + '" data-k="pct" type="number" step="any" min="0" max="100" inputmode="decimal" value="' + (it.pct == null || it.pct === "" ? "" : it.pct) + '" placeholder="Rate %" aria-label="Royalty rate ' + (i+1) + '">' +
+        '<span class="ramt">' + esc(fmtMoney(num(it.sales) * num(it.pct) / 100)) + '</span>' +
+        '<button class="idel" type="button" data-del="' + i + '" aria-label="Delete line ' + (i+1) + '">×</button>';
+    } else {
+      row.className = "irow";
+      row.innerHTML =
+        '<input class="idesc" data-i="' + i + '" data-k="desc" type="text" value="' + esc(it.desc) + '" placeholder="Description" aria-label="Description ' + (i+1) + '">' +
+        '<input class="iqty" data-i="' + i + '" data-k="qty" type="number" step="any" inputmode="decimal" value="' + (it.qty == null || it.qty === "" ? "" : it.qty) + '" placeholder="Qty" aria-label="Quantity ' + (i+1) + '">' +
+        '<input class="iprice" data-i="' + i + '" data-k="price" type="number" step="any" inputmode="decimal" value="' + (it.price == null || it.price === "" ? "" : it.price) + '" placeholder="Unit price" aria-label="Unit price ' + (i+1) + '">' +
+        '<span class="iamt">' + esc(fmtMoney(num(it.qty) * num(it.price))) + '</span>' +
+        '<button class="idel" type="button" data-del="' + i + '" aria-label="Delete item ' + (i+1) + '">×</button>';
+    }
+    box.appendChild(row);
+  });
+}
+function updateRowAmounts(){
+  var rows = $("items").querySelectorAll(mode === "roy" ? ".rrow:not(.head)" : ".irow:not(.head)");
+  for(var i = 0; i < rows.length; i++){
+    var a = rows[i].querySelector(mode === "roy" ? ".ramt" : ".iamt");
+    if(!a || !items[i]) continue;
+    a.textContent = mode === "roy"
+      ? fmtMoney(num(items[i].sales) * num(items[i].pct) / 100)
+      : fmtMoney(num(items[i].qty) * num(items[i].price));
+  }
+}
+
+/* ---------- totals ---------- */
+function rowTaxRate(it){
+  var t = (it.tax === "" || it.tax == null) ? 0 : num(it.tax);
+  if(t > 0) return t / 100;
+  return num(R.taxRate);
+}
+function hasRowTax(){
+  return items.some(function(it){ return it.tax !== "" && it.tax != null && num(it.tax) > 0; });
+}
+function totals(){
+  var sales = 0, sub = 0, tax = 0;
+  items.forEach(function(it){
+    if(mode === "roy"){
+      var s = num(it.sales), fee = s * num(it.pct) / 100;
+      sales += s;
+      sub += fee;
+      tax += fee * rowTaxRate(it);
+    } else {
+      var amt = num(it.qty) * num(it.price);
+      sub += amt;
+      tax += amt * num(R.taxRate);
+    }
+  });
+  var total = (R.taxMode === "deduct") ? sub - tax : sub + tax;
+  return {sales: sales, sub: sub, tax: tax, total: total};
+}
+
+/* ---------- paper ---------- */
+function docTitle(){
+  if(mode === "roy"){
+    if(R.lang === "ko") return "로열티 정산서";
+    if(R.lang === "ja") return "ロイヤルティ請求書";
+    return "ROYALTY INVOICE";
+  }
+  if(R.lang === "ko") return R.key === "KR" ? "청구서" : "인보이스";
+  if(R.lang === "ja") return "請求書";
+  return R.title || "INVOICE";
+}
+function docSub(){
+  if(mode === "roy"){
+    if(R.lang === "ko") return "로열티 정산 · " + (R.currency || "");
+    if(R.lang === "ja") return "ロイヤルティ精算 · " + (R.currency || "");
+    return "Royalty settlement · " + (R.currency || "");
+  }
+  return R.sub || "";
+}
+function bankHtml(L){
+  var rows = [
+    [L.bankName, $("bankName").value],
+    [L.holder, $("bankHolder").value],
+    [L.account, $("bankAcct").value],
+    [L.swift, $("bankSwift").value]
+  ].filter(function(r){ return String(r[1] || "").trim() !== ""; });
+  if(!rows.length) return "";
+  var g = rows.map(function(r){ return "<div><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
+  return '<div class="p-bank"><h3>' + esc(L.bank) + '</h3><div class="p-bank-grid">' + g + '</div></div>';
+}
+function renderPaper(){
+  if(!R) return;
+  var L = LABELS[R.lang] || LABELS.en;
+  var t = totals();
+  var p = $("paper");
+  p.lang = R.lang || "en";
+
+  var meta = '<div><span>' + esc(L.no) + '</span><b>' + esc($("invNo").value || "") + '</b></div>' +
+             '<div><span>' + esc(L.date) + '</span><b>' + esc(fmtDate($("invDate").value)) + '</b></div>' +
+             '<div><span>' + esc(L.due) + '</span><b>' + esc(fmtDate($("dueDate").value)) + '</b></div>';
+  if(mode === "roy" && ($("periodFrom").value || $("periodTo").value)){
+    meta += '<div><span>' + esc(L.period) + '</span><b>' + esc(fmtDate($("periodFrom").value) || "-") + ' – ' + esc(fmtDate($("periodTo").value) || "-") + '</b></div>';
+  }
+  meta += '<div><span>' + esc(L.terms) + '</span><b>' + esc(R.terms || "") + '</b></div>';
+  if($("po").value) meta += '<div><span>' + esc(L.po) + '</span><b>' + esc($("po").value) + '</b></div>';
+
+  var rows = "", i, it, amt;
+  if(mode === "roy"){
+    for(i = 0; i < items.length; i++){
+      it = items[i];
+      if(!it.desc && !num(it.sales)) continue;
+      rows += '<tr><td>' + esc(it.desc) + '</td><td>' + esc(it.country || "") + '</td>' +
+              '<td class="r">' + esc(fmtMoney(num(it.sales))) + '</td>' +
+              '<td class="r">' + esc(fmtPct(it.pct)) + '</td>' +
+              '<td class="r">' + esc(fmtMoney(num(it.sales) * num(it.pct) / 100)) + '</td></tr>';
+    }
+    if(!rows) rows = '<tr><td colspan="5" style="color:#9aa3ae">Royalty lines appear here once you add them.</td></tr>';
+  } else {
+    for(i = 0; i < items.length; i++){
+      it = items[i];
+      if(!it.desc && !num(it.price)) continue;
+      amt = num(it.qty) * num(it.price);
+      rows += '<tr><td>' + esc(it.desc) + '</td><td class="r">' + esc(it.qty) + '</td><td class="r">' +
+              esc(fmtMoney(num(it.price))) + '</td><td class="r">' + esc(fmtMoney(amt)) + '</td></tr>';
+    }
+    if(!rows) rows = '<tr><td colspan="4" style="color:#9aa3ae">Items appear here once you add them.</td></tr>';
+  }
+
+  var rate = num(R.taxRate) * 100;
+  var perRow = mode === "roy" && hasRowTax();
+  var taxName = (R.taxLabel || "") + (perRow ? "" : " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)");
+  var taxVal = (R.taxMode === "deduct") ? fmtMoney(-t.tax) : fmtMoney(t.tax);
+  var taxLbl = (R.taxMode === "deduct" && L.wht) ? (L.wht + (perRow ? "" : " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)")) : taxName;
+
+  var totalRows = "";
+  if(mode === "roy"){
+    totalRows += '<tr><td class="lbl">' + esc(L.totalSales) + '</td><td class="val">' + esc(fmtMoney(t.sales)) + '</td></tr>' +
+                 '<tr><td class="lbl">' + esc(L.subRoy || L.sub) + '</td><td class="val">' + esc(fmtMoney(t.sub)) + '</td></tr>';
+  } else {
+    totalRows += '<tr><td class="lbl">' + esc(L.sub) + '</td><td class="val">' + esc(fmtMoney(t.sub)) + '</td></tr>';
+  }
+  totalRows += '<tr><td class="lbl">' + esc(taxLbl) + '</td><td class="val">' + esc(taxVal) + '</td></tr>' +
+               '<tr class="grand"><td>' + esc(L.total) + '</td><td class="val">' + esc(fmtMoney(t.total)) + '</td></tr>';
+
+  var itemsTable;
+  if(mode === "roy"){
+    itemsTable = '<table class="p-items r5"><thead><tr><th>' + esc(L.product) + '</th><th>' + esc(L.country) + '</th>' +
+      '<th class="r">' + esc(L.totalSales) + '</th><th class="r">' + esc(L.royalty) + '</th><th class="r">' + esc(L.fee) + '</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>';
+  } else {
+    itemsTable = '<table class="p-items"><thead><tr><th>' + esc(L.desc) + '</th><th class="r">' + esc(L.qty) + '</th>' +
+      '<th class="r">' + esc(L.price) + '</th><th class="r">' + esc(L.amount) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  var noteVal = $("note").value;
+  var noteBlock = noteVal ? '<div class="p-note"><h3>' + esc(L.note) + '</h3><p>' + esc(noteVal) + '</p></div>' : "";
+
+  p.innerHTML =
+    '<div class="p-head"><div><div class="p-title">' + esc(docTitle()) + '</div>' +
+    '<div class="p-sub">' + esc(docSub()) + '</div></div>' +
+    '<div class="p-meta">' + meta + '</div></div>' +
+    '<div class="p-parties"><div><h3>' + esc(L.from) + '</h3><p>' + esc($("from").value) + '</p></div>' +
+    '<div><h3>' + esc(mode === "roy" ? L.licensee : L.to) + '</h3><p>' + esc($("to").value) + '</p></div></div>' +
+    itemsTable +
+    '<table class="p-totals"><tbody>' + totalRows + '</tbody></table>' +
+    bankHtml(L) + noteBlock +
+    '<div class="p-credit">Made with loodatools.com · royalty invoice generator</div>';
+}
+
+/* ---------- preset ---------- */
+function applyPreset(key, opts){
+  opts = opts || {};
+  var p = PRESETS[key] || PRESETS.US;
+  R = clone(p);
+  delete R.items; delete R.roy; delete R.bank; delete R.to; delete R.from; delete R.paper;
+  R.labels = LABELS[R.lang] || LABELS.en;
+  if(!fromDirty) $("from").value = p.from || "";
+  if(!noteDirty) $("note").value = p.note || "";
+  setPaper(p.paper || "A4", true);
+  if(opts.samples){
+    $("to").value = p.to || "";
+    var bk = p.bank || {};
+    $("bankName").value = bk.name || "";
+    $("bankHolder").value = bk.holder || "";
+    $("bankAcct").value = bk.acct || "";
+    $("bankSwift").value = bk.swift || "";
+    items = clone(mode === "roy" ? (p.roy || []) : (p.items || []));
+    renderRows();
+  }
+  syncRuleFields();
+  $("json").value = JSON.stringify(R, null, 2);
+  renderPaper();
+}
+
+/* ---------- table parsing ---------- */
+var KW = {
+  item:["title","product","item","description","desc","content","program","work","name","sku","제품","품목","상품","타이틀","항목","내역","品目","項目","タイトル","内容"],
+  country:["country","territory","market","region","nation","국가","지역","나라","국","国","地域","市場"],
+  sales:["total sales","net sales","gross sales","sales","revenue","turnover","매출액","매출","총매출","売上高","売上"],
+  pct:["royalty rate","royalty","royalties","percent","percentage","rate","요율","로열티율","로열티","率","百分"],
+  tax:["withholding","tax","vat","원천세","원천","세율","부가세","税率","税"],
+  qty:["quantity","qty","units","copies","수량","개수","数量","部数"],
+  price:["unit price","unit cost","price","단가","금액","価格","単価"]
+};
+function norm(v){ return String(v == null ? "" : v).toLowerCase().replace(/\s+/g," ").replace(/[()\[\]:：·]/g," ").trim(); }
+function scoreCell(v, list){
+  var s = 0;
+  for(var i = 0; i < list.length; i++){
+    var k = list[i];
+    if(v.indexOf(k) < 0) continue;
+    if(k.length <= 4 && v !== k){
+      var re = new RegExp("(^|[^a-z0-9가-힣])" + k + "([^a-z0-9가-힣]|$)");
+      if(!re.test(v)) continue;
+    }
+    if(k.length > s) s = k.length;
+  }
+  if(s < 3 && v.indexOf("%") >= 0 && v.length <= 8) s = 3;
+  return s;
+}
+function detectHeadRow(aoa){
+  var best = -1, bestScore = 0, limit = Math.min(aoa.length, 25);
+  var keys = ["item","country","sales","pct","tax","qty","price"];
+  for(var r = 0; r < limit; r++){
+    var row = aoa[r] || [], hits = 0, sc = 0;
+    for(var c = 0; c < row.length; c++){
+      var v = norm(row[c]);
+      if(!v || v.length > 48) continue;
+      var local = 0;
+      for(var ki = 0; ki < keys.length; ki++){
+        var s = scoreCell(v, KW[keys[ki]]);
+        if(s > local) local = s;
+      }
+      if(local > 0){ hits++; sc += local; }
+    }
+    if(hits >= 2 && sc > bestScore){ bestScore = sc; best = r; }
+  }
+  return best;
+}
+function looksRoyalty(cells){
+  for(var i = 0; i < (cells || []).length; i++){
+    if(/royalt|ロイヤル|로열티/i.test(String(cells[i] == null ? "" : cells[i]))) return true;
+  }
+  return false;
+}
+function splitLine(line, d){
+  var out = [], cur = "", q = false;
+  for(var i = 0; i < line.length; i++){
+    var c = line[i];
+    if(q){
+      if(c === '"'){ if(line[i+1] === '"'){ cur += '"'; i++; } else { q = false; } }
+      else cur += c;
+    } else {
+      if(c === '"') q = true;
+      else if(c === d){ out.push(cur); cur = ""; }
+      else cur += c;
+    }
+  }
+  out.push(cur);
+  return out.map(function(s){ return s.trim(); });
+}
+function detectDelim(line){
+  var best = "\t", n = -1;
+  ["\t", ";", "|", ","].forEach(function(d){
+    var c = line.split(d).length - 1;
+    if(c > n){ n = c; best = d; }
+  });
+  return n > 0 ? best : ",";
+}
+function textToAoa(text){
+  var lines = String(text).replace(/\r\n?/g, "\n").split("\n").filter(function(l){ return l.trim() !== ""; });
+  if(!lines.length) return [];
+  var d = detectDelim(lines.slice(0, 8).join("\n"));
+  return lines.map(function(l){ return splitLine(l, d); });
+}
+
+/* ---------- mapping UI ---------- */
+function colLetter(c){
+  var s = "", n = c;
+  do{ s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; }while(n >= 0);
+  return s;
+}
+function colLabel(c){
+  var head = "";
+  if(TBL && TBL.headRow >= 0){
+    var row = TBL.aoa[TBL.headRow] || [];
+    head = cellText(row[c]);
+    if(head.length > 22) head = head.slice(0, 22) + "…";
+  }
+  return colLetter(c) + (head ? " · " + head : "column");
+}
+function rowLabel(row, k){
+  var out = [];
+  row = row || [];
+  for(var i = 0; i < Math.min(row.length, k || 4); i++){
+    var v = cellText(row[i]);
+    if(v) out.push(v.length > 18 ? v.slice(0, 18) + "…" : v);
+  }
+  return out.join(" | ");
+}
+function fillHeadRows(){
+  var hr = $("headRow");
+  hr.innerHTML = "";
+  var o = document.createElement("option");
+  o.value = "-1"; o.textContent = "No header (data starts at row 1)";
+  hr.appendChild(o);
+  var lim = Math.min(TBL.aoa.length, 30);
+  for(var r = 0; r < lim; r++){
+    var oc = document.createElement("option");
+    oc.value = String(r);
+    oc.textContent = "Row " + (r+1) + " · " + (rowLabel(TBL.aoa[r]) || "(blank)");
+    hr.appendChild(oc);
+  }
+  hr.value = String(TBL.headRow);
+}
+function fillSelects(){
+  var ids = ["mItem","mCountry","mSales","mPct","mTax","mQty","mPrice"];
+  ids.forEach(function(id){
+    var s = $(id);
+    if(!s) return;
+    s.innerHTML = "";
+    var o = document.createElement("option");
+    o.value = "-1"; o.textContent = "None";
+    s.appendChild(o);
+    for(var c = 0; c < TBL.cols; c++){
+      var oc = document.createElement("option");
+      oc.value = String(c); oc.textContent = colLabel(c);
+      s.appendChild(oc);
+    }
+  });
+}
+function autoMap(forMode){
+  var md = forMode || mode;
+  var cols = (TBL.headRow >= 0) ? (TBL.aoa[TBL.headRow] || []) : [];
+  var n = TBL.cols;
+  var m = {item:-1,country:-1,sales:-1,pct:-1,tax:-1,qty:-1,price:-1};
+  var used = {};
+  var wanted = (md === "roy") ? ["sales","pct","item","country","tax"] : ["item","qty","price"];
+  wanted.forEach(function(k){
+    var best = -1, bs = 0;
+    for(var c = 0; c < n; c++){
+      if(used[c]) continue;
+      var v = norm(cols[c]);
+      if(!v) continue;
+      var s = scoreCell(v, KW[k]);
+      if(s > bs){ bs = s; best = c; }
+    }
+    if(best >= 0){ m[k] = best; used[best] = 1; }
+  });
+  if(!cols.length){
+    m.item = 0;
+    if(md === "roy"){ m.sales = n > 1 ? 1 : -1; }
+    else { m.qty = n > 1 ? 1 : -1; m.price = n > 2 ? 2 : -1; }
+  }
+  return m;
+}
+function setMapSelects(m){
+  ["mItem","mCountry","mSales","mPct","mTax","mQty","mPrice"].forEach(function(id){
+    var s = $(id);
+    if(s) s.value = String(m[id.replace("m","").toLowerCase()] != null ? m[id.replace("m","").toLowerCase()] : -1);
+  });
+}
+function readMapSelects(){
+  return {
+    item:+$("mItem").value, country:+$("mCountry").value, sales:+$("mSales").value,
+    pct:+$("mPct").value, tax:+$("mTax").value, qty:+$("mQty").value, price:+$("mPrice").value
+  };
+}
+function renderPreview(){
+  var aoa = TBL.aoa, n = TBL.cols, lim = Math.min(aoa.length, 8);
+  var head = "<thead><tr><th></th>";
+  for(var c = 0; c < n; c++) head += "<th>" + colLetter(c) + "</th>";
+  head += "</tr></thead>";
+  var body = "<tbody>";
+  for(var r = 0; r < lim; r++){
+    var row = aoa[r] || [];
+    body += '<tr class="' + (r === TBL.headRow ? "hl" : "") + '"><td>' + (r+1) + "</td>";
+    for(var c2 = 0; c2 < n; c2++){
+      var s = cellText(row[c2]);
+      if(s.length > 26) s = s.slice(0, 26) + "…";
+      body += "<td>" + esc(s) + "</td>";
+    }
+    body += "</tr>";
+  }
+  body += "</tbody>";
+  $("mapPreview").innerHTML = head + body;
+}
+function fail(msg){
+  $("status").className = "status err";
+  $("status").textContent = msg;
+}
+function applyMapping(auto){
+  if(!TBL || !TBL.aoa || !TBL.aoa.length) return;
+  var m = readMapSelects();
+  var ok = (mode === "roy") ? (m.sales >= 0 || m.item >= 0) : (m.item >= 0 && (m.price >= 0 || m.qty >= 0));
+  if(!ok){
+    if(auto){
+      $("status").className = "status";
+      $("status").textContent = "The table is loaded. Pick which column holds " + (mode === "roy" ? "the product and the total sales" : "the item and the unit price") + " below.";
+      return;
+    }
+    fail(mode === "roy" ? "A product column and a total sales column are required." : "An item column and a unit price column are required.");
+    return;
+  }
+  var aoa = TBL.aoa, h = TBL.headRow, defPct = num($("royPct").value);
+  var rows = [], totalRows = [], skipped = 0;
+  if(mode === "roy" && m.tax >= 0 && !taxModeTouched){
+    var hv = norm((aoa[h] || [])[m.tax]);
+    if(/withhold|원천/.test(hv)){
+      R.taxLabel = (R.lang === "ko") ? "원천세" : "Withholding tax";
+      R.taxMode = "deduct";
+      syncRuleFields();
+    }
+  }
+  for(var r = (h >= 0 ? h + 1 : 0); r < aoa.length; r++){
+    var row = aoa[r] || [];
+    var desc = m.item >= 0 ? cellText(row[m.item]) : "";
+    var country = m.country >= 0 ? cellText(row[m.country]) : "";
+    var rec;
+    if(mode === "roy"){
+      var sales = m.sales >= 0 ? toNum(row[m.sales]) : 0;
+      var pct = m.pct >= 0 ? toPct(row[m.pct], defPct) : defPct;
+      var tax = m.tax >= 0 ? toPct(row[m.tax], 0) : "";
+      rec = {desc:desc, country:country, sales:sales, pct:pct, tax:tax, qty:1, price:0};
+      if(isTotal(desc) || isTotal(country)){ if(desc || country || sales) totalRows.push(rec); continue; }
+      if(!desc && !country && !sales){ skipped++; continue; }
+      if(!desc) rec.desc = country || "Royalty";
+      rows.push(rec);
+    } else {
+      var qty = m.qty >= 0 ? toNum(row[m.qty]) : 1;
+      var price = m.price >= 0 ? toNum(row[m.price]) : 0;
+      rec = {desc:desc, country:country, sales:0, pct:0, tax:"", qty:(qty || 1), price:price};
+      if(isTotal(desc)){ if(desc || price) totalRows.push(rec); continue; }
+      if(!desc && !price){ skipped++; continue; }
+      if(!desc) rec.desc = "Item";
+      rows.push(rec);
+    }
+  }
+  if(!rows.length && totalRows.length) rows = totalRows;
+  if(!rows.length){
+    fail("No rows with values were found. Try another header row or column.");
+    return;
+  }
+  items = rows;
+  renderRows();
+  renderPaper();
+  var t = totals();
+  var msg = TBL.name + " · " + rows.length + " rows applied";
+  msg += (mode === "roy")
+    ? " · total sales " + fmtMoney(t.sales) + " · royalty " + fmtMoney(t.sub)
+    : " · total " + fmtMoney(t.sub);
+  if(skipped) msg += " · " + skipped + " blank rows skipped";
+  if(totalRows.length && rows !== totalRows) msg += " · " + totalRows.length + " total rows excluded";
+  $("status").className = "status";
+  $("status").textContent = msg;
+  ev("map_apply", {mode: mode, rows: rows.length});
+}
+
+/* ---------- xlsx loader ---------- */
+var XLSX_SRC = ["/global-invoice-generator/xlsx.full.min.js", "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"];
+var xlsxLoading = false, xlsxWait = [];
+function flushXLSX(ok){
+  var q = xlsxWait.slice();
+  xlsxWait = [];
+  q.forEach(function(fn){ try{ fn(ok); }catch(e){} });
+}
+function needXLSX(cb){
+  if(window.XLSX){ cb(true); return; }
+  xlsxWait.push(cb);
+  if(xlsxLoading) return;
+  xlsxLoading = true;
+  var i = 0;
+  (function next(){
+    if(i >= XLSX_SRC.length){ xlsxLoading = false; flushXLSX(false); return; }
+    var s = document.createElement("script");
+    s.src = XLSX_SRC[i++];
+    s.async = true;
+    s.onload = function(){ xlsxLoading = false; flushXLSX(!!window.XLSX); };
+    s.onerror = function(){ next(); };
+    document.head.appendChild(s);
+  })();
+}
+
+function loadTable(aoa, name){
+  if(!aoa || !aoa.length){ fail("The table has nothing to read."); return; }
+  TBL.aoa = aoa;
+  TBL.cols = aoa.reduce(function(mx, r){ return Math.max(mx, (r || []).length); }, 0);
+  TBL.headRow = detectHeadRow(aoa);
+  TBL.name = name;
+  $("mapFile").textContent = name;
+  $("mapInfo").textContent = aoa.length + " rows · " + TBL.cols + " columns";
+  $("mapbox").hidden = false;
+  fillSheetUI();
+  fillHeadRows();
+  fillSelects();
+  if(mode === "inv"){
+    var head = aoa[TBL.headRow] || [];
+    var royM = autoMap("roy"), invM = autoMap("inv");
+    var royConf = (royM.sales >= 0) && (royM.pct >= 0 || royM.tax >= 0);
+    var invConf = (invM.price >= 0);
+    if(looksRoyalty(head) || (royConf && !invConf)){
+      setMode("roy");
+      ev("mode_auto", {to:"roy"});
+    }
+  }
+  setMapSelects(autoMap());
+  renderPreview();
+  applyMapping(true);
+}
+function fillSheetUI(){
+  var hasSheets = !!(TBL.sheets && TBL.sheets.length);
+  document.querySelectorAll(".only-xlsx").forEach(function(el){ el.hidden = !hasSheets; });
+  var sh = $("sheet");
+  sh.innerHTML = "";
+  if(!hasSheets) return;
+  TBL.sheets.forEach(function(nm, i){
+    var o = document.createElement("option");
+    o.value = String(i); o.textContent = nm;
+    sh.appendChild(o);
+  });
+  sh.value = String(TBL.sheetIdx || 0);
+}
+function loadSheet(i){
+  if(!TBL || !TBL.wb) return;
+  TBL.sheetIdx = i;
+  var ws = TBL.wb.Sheets[TBL.sheets[i]];
+  var aoa = [];
+  try{ aoa = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:"", blankrows:true}); }catch(e){}
+  aoa = aoa || [];
+  var hasVals = aoa.some(function(r){
+    return (r || []).some(function(c){ return cellText(c) !== ""; });
+  });
+  if(!hasVals){
+    fail("The sheet \"" + TBL.sheets[i] + "\" is empty. Try another sheet.");
+    return;
+  }
+  loadTable(aoa, TBL.name.split(" · ")[0] + " · " + TBL.sheets[i]);
+}
+function readWorkbook(file){
+  var fr = new FileReader();
+  fr.onerror = function(){ fail("The file could not be read."); };
+  fr.onload = function(){
+    var wb;
+    try{
+      wb = XLSX.read(new Uint8Array(fr.result), {type:"array", cellDates:true});
+    }catch(e){
+      fail("The workbook could not be parsed (" + ((e && e.message) ? e.message : "unknown error") + "). This is usually a password-protected file or an .xls renamed by hand. Re-save it as .xlsx and try again.");
+      return;
+    }
+    var names = (wb.SheetNames || []).slice();
+    if(!names.length){ fail("This workbook has no sheets."); return; }
+    TBL = {kind:"xlsx", name:file.name, wb:wb, sheets:names, sheetIdx:0, aoa:[], cols:0, headRow:-1};
+    fillSheetUI();
+    loadSheet(0);
+    ev("xlsx_upload", {sheets:names.length});
+  };
+  fr.readAsArrayBuffer(file);
+}
+function readTextFile(file){
+  var fr = new FileReader();
+  fr.onerror = function(){ fail("The file could not be read."); };
+  fr.onload = function(){
+    var buf = fr.result;
+    var text = new TextDecoder("utf-8", {fatal:false}).decode(buf);
+    if(text.indexOf("\uFFFD") >= 0){
+      try{ text = new TextDecoder("euc-kr").decode(buf); }catch(e){}
+    }
+    var aoa = textToAoa(text);
+    if(!aoa.length){ fail("The table has nothing to read."); return; }
+    TBL = {kind:"text", name:file.name, sheets:null, aoa:[], cols:0, headRow:-1};
+    fillSheetUI();
+    loadTable(aoa, file.name);
+  };
+  fr.readAsArrayBuffer(file);
+}
+function readFile(file){
+  var name = String(file.name || "").toLowerCase();
+  if(/\.(xlsx|xlsm|xlsb|xls)$/.test(name)){
+    $("status").className = "status";
+    $("status").textContent = "Reading the workbook…";
+    needXLSX(function(ok){
+      if(!ok){
+        fail("The spreadsheet engine could not be downloaded. Check the connection, or save the file as CSV and upload that.");
+        return;
+      }
+      readWorkbook(file);
+    });
+    return;
+  }
+  if(/\.(csv|tsv|txt)$/.test(name)){ readTextFile(file); return; }
+  fail("That file type is not supported. Upload .xlsx, .xls, .xlsb or .csv.");
+}
+
+/* ---------- mode ---------- */
+function setMode(m){
+  mode = m;
+  $("modeInv").classList.toggle("on", m === "inv");
+  $("modeRoy").classList.toggle("on", m === "roy");
+  $("modeInv").setAttribute("aria-selected", m === "inv" ? "true" : "false");
+  $("modeRoy").setAttribute("aria-selected", m === "roy" ? "true" : "false");
+  document.querySelectorAll(".only-roy").forEach(function(el){ el.hidden = (m !== "roy"); });
+  document.querySelectorAll(".only-inv").forEach(function(el){ el.hidden = (m === "roy"); });
+  $("rowsTitle").textContent = (m === "roy") ? "Royalty lines" : "Invoice items";
+  $("rowsNote").textContent = (m === "roy")
+    ? "Total sales × royalty % = royalty fee. Values read from the file can be edited here."
+    : "Quantity × unit price = amount. Values read from the file can be edited here.";
+  $("toLabel").textContent = (m === "roy") ? "Bill to (licensee)" : "Bill to";
+  $("mItemLabel").textContent = (m === "roy") ? "Product / title column" : "Description column";
+  if(R) syncRuleFields();
+  renderRows();
+  renderPaper();
+}
+
+/* ---------- bindings ---------- */
+function bindFields(){
+  ["invNo","po","invDate","dueDate","from","to","note","bankName","bankHolder","bankAcct","bankSwift","periodFrom","periodTo"].forEach(function(id){
+    var el = $(id);
+    if(!el) return;
+    el.addEventListener("input", function(){
+      if(id === "from") fromDirty = true;
+      if(id === "note") noteDirty = true;
+      if(id === "dueDate") dueManual = $("dueDate").value !== "";
+      if(id === "invDate" && !dueManual) autoDue();
+      renderPaper();
+    });
+  });
+  ["taxRate","taxLabel","taxMode","docLang","currency","symbol","terms","dueDays"].forEach(function(id){
+    var el = $(id);
+    if(el) el.addEventListener("input", readRuleFields);
+  });
+}
+function bind() {
+$("preset").addEventListener("change", function(){
+  applyPreset(this.value, {});
+  ev("preset_change", { country: this.value });
+});
+$("taxMode").addEventListener("change", function(){ taxModeTouched = true; });
+
+$("modeInv").addEventListener("click", function(){
+  if(mode === "inv") return;
+  setMode("inv");
+  if(TBL){ setMapSelects(autoMap()); renderPreview(); applyMapping(true); }
+  ev("mode", {m:"inv"});
+});
+$("modeRoy").addEventListener("click", function(){
+  if(mode === "roy") return;
+  setMode("roy");
+  if(TBL){ setMapSelects(autoMap()); renderPreview(); applyMapping(true); }
+  ev("mode", {m:"roy"});
+});
+
+$("items").addEventListener("input", function(e){
+  var t = e.target;
+  if(!t.dataset || t.dataset.i === undefined) return;
+  var i = +t.dataset.i, k = t.dataset.k;
+  if(!items[i]) return;
+  items[i][k] = (k === "desc" || k === "country") ? t.value : (t.value === "" ? "" : toNum(t.value));
+  updateRowAmounts();
+  renderPaper();
+});
+$("items").addEventListener("click", function(e){
+  var b = e.target.closest("[data-del]");
+  if(!b) return;
+  items.splice(+b.dataset.del, 1);
+  renderRows();
+  renderPaper();
+});
+$("addRow").addEventListener("click", function(){
+  if(mode === "roy") items.push({desc:"", country:"", sales:0, pct:num($("royPct").value), tax:"", qty:1, price:0});
+  else items.push({desc:"", country:"", sales:0, pct:0, qty:1, price:0});
+  renderRows();
+  renderPaper();
+  var ins = $("items").querySelectorAll(mode === "roy" ? ".rdesc" : ".idesc");
+  if(ins.length) ins[ins.length - 1].focus();
+});
+
+$("sampleBtn").addEventListener("click", function(){
+  var key = $("preset").value;
+  fromDirty = false; noteDirty = false;
+  applyPreset(key, {samples:true});
+  if(mode === "roy"){
+    var r = quarterRange();
+    $("periodFrom").value = r.from;
+    $("periodTo").value = r.to;
+    $("invNo").value = "ROY-" + key + "-" + r.y + "Q" + r.q;
+  } else {
+    $("invNo").value = "INV-" + key + "-" + new Date().getFullYear() + "-01";
+  }
+  renderPaper();
+  $("status").className = "status";
+  $("status").textContent = "Sample data loaded. Replace the licensee details and the lines with your own.";
+  ev("sample_load", { country: key, mode: mode });
+});
+
+$("csvBtn").addEventListener("click", function(){
+  var csv = (mode === "roy")
+    ? "Product,Territory,Net Sales,Royalty Rate,Withholding Tax\nThe Lantern Keeper,United States,48200,10,10\nThe Lantern Keeper,Canada,12800,10,10\nHarbor Lights,United Kingdom,21500,10,10\n"
+    : "Item,Qty,Price\nQ4 license fee,10,450\nSupport hours,5,120\nSetup fee,1,500\n";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type:"text/csv;charset=utf-8;" }));
+  a.download = (mode === "roy") ? "royalty-statement-sample.csv" : "sample-sales-report.csv";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+});
+$("clearBtn").addEventListener("click", function(){
+  items = (mode === "roy") ? [{desc:"", country:"", sales:0, pct:num($("royPct").value), tax:"", qty:1, price:0}]
+                           : [{desc:"", country:"", sales:0, pct:0, qty:1, price:0}];
+  renderRows(); renderPaper();
+  $("status").className = "status";
+  $("status").textContent = "Rows cleared.";
+});
+
+/* 붙여넣기 */
+$("pasteBtn").addEventListener("click", function(){
+  var v = $("paste").value;
+  if(!v.trim()){
+    $("status").className = "status err";
+    $("status").textContent = "Nothing was pasted.";
+    return;
+  }
+  var aoa = textToAoa(v);
+  TBL = {kind:"text", name:"Pasted table", sheets:null, aoa:[], cols:0, headRow:-1};
+  fillSheetUI();
+  loadTable(aoa, "Pasted table");
+});
+
+/* 파일 */
+$("file").addEventListener("change", function(e){
+  if(e.target.files && e.target.files[0]) readFile(e.target.files[0]);
+});
+var drop = $("drop");
+["dragenter","dragover"].forEach(function(t){
+  drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.add("over"); });
+});
+["dragleave","drop"].forEach(function(t){
+  drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+});
+drop.addEventListener("drop", function(e){
+  if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+});
+
+/* 매핑 */
+$("sheet").addEventListener("change", function(){ loadSheet(+this.value); });
+$("headRow").addEventListener("change", function(){
+  if(!TBL) return;
+  TBL.headRow = +this.value;
+  fillSelects();
+  setMapSelects(autoMap());
+  renderPreview();
+});
+$("mapApply").addEventListener("click", function(){ applyMapping(false); });
+$("mapAuto").addEventListener("click", function(){
+  if(!TBL) return;
+  TBL.headRow = detectHeadRow(TBL.aoa);
+  $("headRow").value = String(TBL.headRow);
+  fillSelects();
+  setMapSelects(autoMap());
+  renderPreview();
+  applyMapping(true);
+});
+$("royPct").addEventListener("input", function(){
+  if(!TBL) return;
+  if($("mPct").value === "-1") applyMapping(true);
+});
+
+$("paperSize").addEventListener("change", function(){ setPaper(this.value); ev("paper_size", {size: this.value}); });
+$("printBtn").addEventListener("click", function(){
+  var t = totals();
+  ev("invoice_print", { mode: mode, country: $("preset").value, total: Math.round(t.total), currency: R.currency });
+  window.print();
+});
+$("copyBtn").addEventListener("click", function(){
+  var t = totals();
+  var line;
+  if(mode === "roy"){
+    line = ($("invNo").value || "ROYALTY") + " · " + $("to").value.split("\n")[0] + " · " +
+           fmtMoney(t.sales) + " × " + fmtPct((t.sales ? (t.sub / t.sales * 100) : 0)) + " = " + fmtMoney(t.sub) +
+           " (tax " + fmtMoney(t.tax) + ", total due " + fmtMoney(t.total) + ")";
+  } else {
+    line = ($("invNo").value || "INVOICE") + " · " + $("to").value.split("\n")[0] + " · " +
+           fmtMoney(t.sub) + " + " + fmtMoney(t.tax) + " = " + fmtMoney(t.total);
+  }
+  var done = function(){
+    $("copyBtn").textContent = "Copied";
+    setTimeout(function(){ $("copyBtn").textContent = "Copy totals"; }, 1600);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(line).then(done, function(){ alert(line); });
+  } else { alert(line); }
+});
+
+$("jsonApply").addEventListener("click", function(){
+  try{
+    var o = JSON.parse($("json").value);
+    R = Object.assign({}, R, o);
+    if(!R.labels) R.labels = LABELS[R.lang] || LABELS.en;
+    syncRuleFields();
+    renderPaper();
+    $("jsonStatus").className = "status";
+    $("jsonStatus").textContent = "Applied.";
+  }catch(err){
+    $("jsonStatus").className = "status err";
+    $("jsonStatus").textContent = "That is not valid JSON: " + err.message;
+  }
+});
+$("jsonReset").addEventListener("click", function(){
+  applyPreset($("preset").value, {});
+  $("jsonStatus").className = "status";
+  $("jsonStatus").textContent = "Back to the preset values.";
+});
+
+/* 제보 폼 */
+var f = $("idb-f");
+if(f){
+  f.addEventListener("submit", function(){
+    $("idb-btn").disabled = true;
+    $("idb-ok").textContent = "Sending.";
+    setTimeout(function(){
+      $("idb-btn").disabled = false;
+      $("idb-ok").textContent = "Report received. Thank you.";
+      f.reset();
+    }, 1500);
+  });
+}
+}
+
+/* init */
+(function init(){
+  var t = new Date();
+  var iso = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0");
+  $("invDate").value = iso;
+  $("from").value = "";
+  mode = "roy";
+  applyPreset("US", { samples:true });
+  var r = quarterRange();
+  $("periodFrom").value = r.from;
+  $("periodTo").value = r.to;
+  $("invNo").value = "ROY-US-" + r.y + "Q" + r.q;
+  autoDue();
+  bindFields();
+  bind();
+  setMode("roy");
+  renderPaper();
+})();
+})();
+</script>
+</body>
+</html>
