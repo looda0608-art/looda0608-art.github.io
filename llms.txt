@@ -13,7 +13,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy.html
 - Contact: looda0608@gmail.com
 - 50 live URLs as of 2026-12-17
-- English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the image and PDF tools on one English page (24 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
+- English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the image and PDF tools on one English page (23 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
 
