@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 커런시 계산기 — 엑잘·디바인 환산·거래소 수수료·제작 기대비용 | Path of Exile 2</title>
+<meta name="description" content="POE 2 커런시 계산기. 엑잘티드·신성한·카오스 오브를 포함한 보유 화폐 총액 환산, 화폐 거래소 매매 손익과 호가 괴리율 경고, 다단계 경유(A→B→C) 실수령액, 크래프팅 기대 시도·50/90/99% 비용과 완제품 직구 비교까지 한 화면에서 계산합니다. 1시간마다 시세 자동 갱신, 한국어·English.">
+<meta name="keywords" content="POE2 커런시 계산기, 패스오브엑자일2 화폐 계산기, 디바인 엑잘 환산, 신성한 오브 엑잘, 화폐 거래소 골드 수수료, POE2 크래프팅 기대값, Path of Exile 2 currency calculator, divine to exalted, poe2 crafting cost">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://loodatools.com/poe2-calc/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-calc/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-calc/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/poe2-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="POE2 커런시·크래프팅 계산기 — 환산·거래소 손익·제작 기대비용">
+<meta property="og:description" content="1 디바인 = 241.5 엑잘 기준(2026-12-17). 보유 화폐 총액, 거래소 호가 괴리율, 다단계 경유 실수령, 크래프팅 50/90/99% 비용과 직구 비교를 한 화면에서.">
+<meta property="og:url" content="https://loodatools.com/poe2-calc/">
+<meta property="og:image" content="https://loodatools.com/poe2-calc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POE2 커런시·크래프팅 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 커런시·크래프팅 계산기">
+<meta name="twitter:description" content="엑잘·디바인 환산, 거래소 골드 수수료·괴리율, 크래프팅 기대비용까지 한 화면 (KO/EN).">
+<meta name="twitter:image" content="https://loodatools.com/poe2-calc/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0d14'/%3E%3Ctext x='50' y='74' font-size='56' text-anchor='middle'%3E%F0%9F%92%A0%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "POE2 커런시·크래프팅 계산기 / PoE 2 Currency & Crafting Calculator",
+      "url": "https://loodatools.com/poe2-calc/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": ["ko", "en"],
+      "description": "Path of Exile 2 currency calculator: converts a stash of Exalted, Divine, Chaos, Regal, Alchemy and Vaal Orbs into one Divine/Exalted total, prices Currency Exchange spreads against the market rate with a divergence warning, computes multi-hop A→B→C conversions with gold fees and slippage, and compares crafting expected cost (geometric distribution, 50/90/99% ranges) against buying the finished item.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "보유 커런시 다중 환산 — 엑잘티드·신성한 오브 기준 총액",
+        "화폐 거래소 호가 괴리율 경고와 순수익·ROI·손익분기 매도가",
+        "다단계 경유(A→B→C) 최종 실수령액·직거래 대비 손실",
+        "크래프팅 기대 시도·기대 비용·50/90/99% 구간과 직구 판정",
+        "1시간 자동 시세 갱신, 실패 시 내장 프리셋 폴백, 시세 직접 수정",
+        "한국어/English 전환"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "POE2 커런시·크래프팅 계산기", "item": "https://loodatools.com/poe2-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "지금 1 디바인(신성한 오브)은 엑잘 몇 개인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 1시간마다 게임 내 화폐 거래소 체결 데이터를 받아 갱신합니다. 2026-12-17 기준 Conquerors of Wraeclast 리그에서 1 Divine = 약 241.5 Exalted이고, 페이지 첫 화면과 시세 패널에 마지막 갱신 시각이 표시됩니다. 시세는 리그 초반에 특히 빠르게 움직이므로 큰 거래 전에 화면의 갱신 시각을 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "화폐 거래소 골드 수수료는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주문을 등록할 때 획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 오브 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다. 실제 표시값은 거래 규모와 희귀도에 따라 달라질 수 있어 게임 내 주문 창의 숫자가 우선이며, 계산기에서는 시세 수정처럼 골드 값도 직접 바꿀 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주문을 취소하면 골드를 돌려받나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 주문을 직접 닫으면 아직 쓰지 않은 화폐는 돌아오지만 이미 낸 골드는 환불되지 않습니다. 같은 이유로 비율을 바꿔 여러 번 다시 등록하면 골드가 계속 소모되므로, 등록 전에 시장 비율과 경쟁 호가를 확인하는 편이 좋습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "크래프팅 기대 비용의 50%·90%·99%는 무슨 뜻인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "시도마다 성공 확률이 일정하다고 볼 때, 그 횟수 안에 한 번 이상 성공할 확률이 각각 50%, 90%, 99%가 되는 시도 횟수입니다. 기하분포의 정확한 공식으로 계산하며, 평균(기대 시도)은 1/p입니다. 운이 나쁜 구간을 보여 주기 때문에 예산을 잡을 때 평균보다 90% 값을 기준으로 삼는 편이 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "저확률(1/100 이하)에서도 값이 정확한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 확률을 근사하지 않고 기하분포의 닫힌 공식으로 계산하므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다. 화면의 시뮬레이션 버튼은 같은 조건을 실제로 반복 추출해 정확값과 비교하는 교차검증용이며, 표본 수와 오차를 함께 표시합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "시세 데이터는 어디서 오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "poe2scout 공개 API가 게임 내 화폐 거래소 체결을 집계한 값을 1시간마다 서버에서 받아 같은 사이트의 rates.json으로 저장합니다. 브라우저는 그 파일만 읽으므로 개인정보나 게임 계정 정보가 오가지 않습니다. 갱신에 실패하면 마지막으로 확인된 내장 프리셋을 사용하고 화면에 그 사실을 표시합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#080b11; --bg2:#0d121c; --panel:#111826; --panel2:#0e1522; --line:#223047;
+  --text:#e9eef7; --muted:#93a3ba; --dim:#6b7c94;
+  --gold:#f4b942; --gold2:#ffd479; --sky:#67cbff; --ok:#4ade80; --warn:#fbbf24; --bad:#fb7185;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:
+  radial-gradient(1000px 460px at 50% -160px,rgba(244,185,66,.10),transparent 70%),
+  radial-gradient(800px 400px at 90% 10%,rgba(103,203,255,.06),transparent 70%),
+  var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(8,11,17,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand .mark{font-size:18px}
+.tb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.live .dot{width:6px;height:6px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(251,191,36,.14)}
+.live.on .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(74,222,128,.14)}
+.live.off .dot{background:var(--warn)}
+.langbox{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px}
+.langbox button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:5px 11px;cursor:pointer}
+.langbox button.on{background:var(--gold);color:#231a00}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 10px}
+.hero{text-align:center;padding:8px 0 4px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--gold2);background:rgba(244,185,66,.10);border:1px solid rgba(244,185,66,.28);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:clamp(25px,4.3vw,38px);line-height:1.22;letter-spacing:-.025em;margin:0 0 12px}
+h1 .grad{color:var(--gold2);text-shadow:0 0 26px rgba(244,185,66,.28)}
+.lead{font-size:14.5px;color:var(--muted);max-width:760px;margin:0 auto 10px;line-height:1.72}
+.lead b{color:var(--text)}
+.meta{font-size:12px;color:var(--dim);margin:0 auto 16px;max-width:820px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.btn{font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:10px 15px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);transition:border-color .15s,background .15s}
+.btn:hover{border-color:#39527a}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#241a00}
+.btn.primary:hover{background:var(--gold2)}
+.btn.ghost{background:transparent}
+.ad-slot{margin:0}
+.ad-slot:not([hidden]){min-height:110px;margin:24px 0}
+.tabs{display:flex;gap:6px;margin:22px 0 14px;padding:4px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;font:inherit;font-size:13px;font-weight:800;color:var(--muted);background:transparent;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+.tab.on{background:linear-gradient(180deg,rgba(244,185,66,.22),rgba(244,185,66,.10));color:#ffe6b0;box-shadow:inset 0 0 0 1px rgba(244,185,66,.35)}
+.panel.slim{padding:14px 16px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;min-width:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{margin:0;font-size:15px;letter-spacing:-.01em}
+.ph .hint{font-size:11.5px;color:var(--dim)}
+.mini{font:inherit;font-size:12px;font-weight:700;color:var(--text);background:#162033;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.mini:hover{border-color:#39527a}
+.mini.ghost{background:transparent;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 16px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;font-weight:700;color:var(--muted)}
+.field .sub{font-size:11px;color:var(--dim);font-weight:400}
+input,select{font:inherit;font-size:14px;color:var(--text);background:#0b1220;border:1px solid #26354e;border-radius:9px;padding:10px 11px;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid rgba(244,185,66,.55);outline-offset:1px;border-color:var(--gold)}
+input[type=number]{font-variant-numeric:tabular-nums}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7d8ea6 50%),linear-gradient(135deg,#7d8ea6 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.inline{display:flex;gap:6px;min-width:0}
+.inline>*{min-width:0}
+.inline .val{flex:1 1 45%}
+.inline .cur{flex:1 1 55%}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px 36px;gap:8px;align-items:center}
+.row .del{font:inherit;font-size:13px;color:var(--dim);background:transparent;border:1px solid transparent;border-radius:8px;height:38px;cursor:pointer}
+.row .del:hover{color:var(--bad);border-color:rgba(251,113,133,.4)}
+.rowbar{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.result{background:linear-gradient(180deg,rgba(244,185,66,.07),rgba(255,255,255,0)),var(--panel)}
+.big{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
+.subline{font-size:13px;color:var(--muted);margin:6px 0 0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0 0}
+.kpi div{background:#0c1320;border:1px solid #1d2941;border-radius:11px;padding:10px 12px;min-width:0}
+.kpi .k{font-size:11px;color:var(--dim);font-weight:700;margin-bottom:3px}
+.kpi .v{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi .v small{font-size:11px;color:var(--muted);font-weight:600;margin-left:4px}
+.tscroll{overflow-x:auto;margin:12px 0 0;border:1px solid #1d2941;border-radius:11px}
+table{border-collapse:collapse;width:100%;font-size:12.6px;min-width:440px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #182237;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:11px;color:var(--dim);font-weight:700;background:#0c1421;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+td .ic{display:inline-block;margin-right:6px;color:var(--gold)}
+.badgeRow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;border:1px solid}
+.pill.ok{color:var(--ok);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.10)}
+.pill.warn{color:var(--warn);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.10)}
+.pill.bad{color:var(--bad);border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.12)}
+.pill.neutral{color:var(--muted);border-color:var(--line);background:#101a2a}
+.pill.info{color:var(--sky);border-color:rgba(103,203,255,.35);background:rgba(103,203,255,.10)}
+.verdict{margin:14px 0 0;padding:12px 14px;border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.55;border:1px solid}
+.verdict.good{background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.32);color:#bbf7d0}
+.verdict.bad{background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.32);color:#fecdd3}
+.verdict.warn{background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.32);color:#fde68a}
+.note{font-size:11.8px;color:var(--dim);line-height:1.65;margin:10px 0 0}
+details.rates summary{cursor:pointer;font-weight:800;font-size:13.5px;list-style:none;display:flex;align-items:center;gap:8px}
+details.rates summary::-webkit-details-marker{display:none}
+details.rates summary:before{content:"▸";color:var(--gold);font-size:12px}
+details.rates[open] summary:before{content:"▾"}
+.rateGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-top:12px;max-height:340px;overflow:auto;padding-right:4px}
+.rateGrid label{display:flex;align-items:center;gap:8px;background:#0b1220;border:1px solid #1d2941;border-radius:9px;padding:7px 9px;min-width:0}
+.rateGrid .nm{font-size:11.8px;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rateGrid input{width:82px;flex:0 0 auto;padding:6px 8px;font-size:12px;text-align:right}
+.steps{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:12.8px;color:var(--muted)}
+.step .n{width:22px;height:22px;border-radius:50%;background:#162033;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--gold)}
+.step b{color:var(--text)}
+.switch{display:inline-flex;background:#0b1220;border:1px solid var(--line);border-radius:999px;padding:2px}
+.switch button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.switch button.on{background:#22304a;color:var(--text)}
+.simwrap{margin-top:12px}
+.prog{height:6px;background:#162033;border-radius:999px;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--sky));transition:width .1s}
+.doc{margin-top:26px}
+.doc section{padding:22px 20px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;margin-bottom:14px}
+.doc h2{font-size:17px;margin:0 0 10px;color:var(--gold2);letter-spacing:-.01em}
+.doc h3{font-size:14px;margin:16px 0 6px;color:var(--text)}
+.doc p{font-size:13.4px;line-height:1.8;color:#b3c1d4;margin:0 0 10px}
+.doc ul,.doc ol{margin:0 0 10px;padding-left:20px;display:grid;gap:7px}
+.doc li{font-size:13.2px;line-height:1.75;color:#b3c1d4}
+.doc b{color:var(--text)}
+.doc .cmp td,.doc .cmp th{white-space:normal}
+.doc .cmp{min-width:520px}
+.faq details{border-top:1px solid #1b2740;padding:11px 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:800;font-size:13.5px;line-height:1.6;color:var(--text)}
+.faq .a p{margin:8px 0 0;font-size:13px;color:#a9b8cc}
+.bridge{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.bridge a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.bridge a:hover{border-color:var(--gold);text-decoration:none}
+.bridge a span{color:var(--dim);font-weight:600}
+.foot{margin:24px auto 30px;text-align:center;font-size:12.3px;color:var(--dim);line-height:1.9}
+.foot nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.foot a{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1b2740;color:var(--text);border:1px solid #38507a;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  .wrap{padding:20px 13px 8px}
+  .tb-in{padding:9px 13px}
+  .panel{padding:15px;border-radius:14px}
+  .row{grid-template-columns:minmax(0,1fr) 88px 32px;gap:6px}
+  .big{font-size:30px}
+  .doc section{padding:18px 15px}
+  table{min-width:420px}
+  .tab{font-size:11.2px;padding:10px 6px;letter-spacing:-.02em}
+  .tabs{gap:3px;padding:3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-in">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">💠</span><span data-ko="POE2 커런시 계산기" data-en="PoE 2 Currency Calculator">POE2 커런시 계산기</span></a>
+    <div class="tb-right">
+      <span class="live" id="livePill" title="rate status"><span class="dot" aria-hidden="true"></span><span id="liveText">시세 확인 중…</span></span>
+      <div class="langbox" role="group" aria-label="Language">
+        <button type="button" id="btnKo" class="on">한국어</button>
+        <button type="button" id="btnEn">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge" data-ko="POE 2 1.0 · Conquerors of Wraeclast 리그 대응" data-en="PoE 2 1.0 · Conquerors of Wraeclast">POE 2 1.0 · Conquerors of Wraeclast 리그 대응</span>
+    <h1><span data-ko="POE2 커런시·크래프팅 " data-en="PoE 2 Currency &amp; Crafting ">POE2 커런시·크래프팅 </span><span class="grad" data-ko="계산기" data-en="Calculator">계산기</span></h1>
+    <p class="lead" data-ko="<b>지금 1 디바인(신성한 오브)은 엑잘티드 오브 약 241.5개</b>입니다. 이 계산기는 그 시세를 기준으로 ① 보유 화폐 총액 환산 ② 화폐 거래소 교환 손익·호가 괴리 경고 ③ 크래프팅 기대비용과 완제품 직구 비교를 한 화면에서 끝냅니다. 입력값은 브라우저 안에서만 계산되고 서버로 보내지 않습니다." data-en="<b>One Divine Orb is about 241.5 Exalted Orbs right now.</b> This calculator turns that rate into the three answers PoE 2 players actually need: what your stash is worth, whether a Currency Exchange order beats the market rate after gold, and whether crafting a mod is cheaper than buying the finished item. Everything runs in your browser — no sign-up, nothing uploaded."><b>지금 1 디바인(신성한 오브)은 엑잘티드 오브 약 241.5개</b>입니다. 이 계산기는 그 시세를 기준으로 ① 보유 화폐 총액 환산 ② 화폐 거래소 교환 손익·호가 괴리 경고 ③ 크래프팅 기대비용과 완제품 직구 비교를 한 화면에서 끝냅니다. 입력값은 브라우저 안에서만 계산되고 서버로 보내지 않습니다.</p>
+    <p class="meta" id="metaLine">시세 출처: poe2scout (게임 내 화폐 거래소 체결) · 골드 수수료: poe2db (2026-12-17 확인)</p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnSample" data-ko="⚡ 예시로 시작" data-en="⚡ Try a sample">⚡ 예시로 시작</button>
+      <button type="button" class="btn" id="btnCopy" data-ko="📋 결과 복사" data-en="📋 Copy result">📋 결과 복사</button>
+      <button type="button" class="btn ghost" id="btnShare" data-ko="🔗 링크 공유" data-en="🔗 Share link">🔗 링크 공유</button>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <div class="tabs" role="tablist" aria-label="계산기 탭">
+    <button type="button" class="tab on" role="tab" data-tab="hold" aria-selected="true" data-ko="① 보유 화폐 환산" data-en="① Stash value">① 보유 화폐 환산</button>
+    <button type="button" class="tab" role="tab" data-tab="exch" aria-selected="false" data-ko="② 거래소 손익·수수료" data-en="② Exchange &amp; fees">② 거래소 손익·수수료</button>
+    <button type="button" class="tab" role="tab" data-tab="craft" aria-selected="false" data-ko="③ 크래프팅 vs 직구" data-en="③ Craft vs buy">③ 크래프팅 vs 직구</button>
+  </div>
+
+  <!-- ================= TAB 1 ================= -->
+  <section id="panel-hold" class="tabpanel" role="tabpanel" aria-label="보유 화폐 환산">
+    <div class="panel">
+      <div class="ph">
+        <h2 data-ko="내 보유 화폐" data-en="Your currencies">내 보유 화폐</h2>
+        <span class="hint" data-ko="줄을 추가해 여러 종을 한 번에" data-en="Add rows to total several currencies">줄을 추가해 여러 종을 한 번에</span>
+      </div>
+      <div class="rows" id="holdRows"></div>
+      <div class="rowbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="mini" id="btnAddRow" data-ko="+ 화폐 추가" data-en="+ Add currency">+ 화폐 추가</button>
+          <button type="button" class="mini ghost" id="btnClearHold" data-ko="비우기" data-en="Clear">비우기</button>
+        </div>
+        <button type="button" class="mini ghost" id="btnSampleHold" data-ko="예시 채우기" data-en="Fill sample">예시 채우기</button>
+      </div>
+    </div>
+
+    <div class="panel result" id="holdResultPanel">
+      <div class="ph"><h2 data-ko="총자산 (엑잘티드·디바인 기준)" data-en="Stash total in Exalted / Divine">총자산 (엑잘티드·디바인 기준)</h2></div>
+      <div id="holdOut"></div>
+    </div>
+
+    <details class="panel rates" id="ratesBox">
+      <summary data-ko="시세 직접 수정 · 데이터 출처" data-en="Edit rates · data source">시세 직접 수정 · 데이터 출처</summary>
+      <p class="note" id="rateSource"></p>
+      <div class="rateGrid" id="rateList"></div>
+      <div class="rowbar">
+        <button type="button" class="mini ghost" id="btnResetRates" data-ko="기본 시세로 복원" data-en="Reset to loaded rates">기본 시세로 복원</button>
+      </div>
+      <p class="note" data-ko="시세는 1시간마다 자동으로 받아오며, 거래 직전에는 게임 내 화폐 거래소의 시장 비율을 마지막으로 확인하세요. 위 칸을 고치면 이 브라우저에만 저장됩니다." data-en="Rates refresh hourly; before a real trade, check the in-game Currency Exchange one last time. Edits here are saved only in this browser.">시세는 1시간마다 자동으로 받아오며, 거래 직전에는 게임 내 화폐 거래소의 시장 비율을 마지막으로 확인하세요. 위 칸을 고치면 이 브라우저에만 저장됩니다.</p>
+    </details>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section id="panel-exch" class="tabpanel" role="tabpanel" aria-label="거래소 손익·수수료" hidden>
+    <div class="panel slim">
+      <div class="ph">
+        <h2 data-ko="골드 가치 환산 (선택)" data-en="Gold value (optional)">골드 가치 환산 (선택)</h2>
+        <span class="hint" data-ko="골드는 거래 불가 — 기회비용으로만 환산" data-en="Gold is untradeable — opportunity cost only">골드는 거래 불가 — 기회비용으로만 환산</span>
+      </div>
+      <div class="field" style="max-width:340px">
+        <label for="goldVal" data-ko="10,000 골드 = ? 엑잘티드" data-en="10,000 gold = ? Exalted">10,000 골드 = ? 엑잘티드</label>
+        <input type="number" id="goldVal" min="0" step="0.5" inputmode="decimal" value="0">
+        <span class="sub" data-ko="0으로 두면 골드를 비용에서 빼고 계산합니다. 초반 리그 기준 10,000골드 ≈ 6~8엑잘로 보는 사용자가 많습니다." data-en="Leave 0 to ignore gold in the cost. Many players value 10,000 gold at 6–8 Exalted early in a league.">0으로 두면 골드를 비용에서 빼고 계산합니다. 초반 리그 기준 10,000골드 ≈ 6~8엑잘로 보는 사용자가 많습니다.</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">
+        <h2 data-ko="A. 교환 손익 · 호가 괴리 경고" data-en="A. Exchange order vs market">A. 교환 손익 · 호가 괴리 경고</h2>
+        <button type="button" class="mini ghost" id="exSwap" data-ko="⇄ 방향 바꾸기" data-en="⇄ Swap sides">⇄ 방향 바꾸기</button>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="exFrom" data-ko="내가 낼 것 (I Have)" data-en="I pay (I Have)">내가 낼 것 (I Have)</label>
+          <select id="exFrom"></select>
+        </div>
+        <div class="field">
+          <label for="exTo" data-ko="받을 것 (I Want)" data-en="I get (I Want)">받을 것 (I Want)</label>
+          <select id="exTo"></select>
+        </div>
+        <div class="field">
+          <label for="exQty" data-ko="받을 수량" data-en="Amount to receive">받을 수량</label>
+          <input type="number" id="exQty" min="0" step="1" inputmode="decimal" value="5">
+        </div>
+        <div class="field">
+          <label for="exGoldEach" data-ko="골드 / 개 (받는 화폐 1개당)" data-en="Gold per item received">골드 / 개 (받는 화폐 1개당)</label>
+          <input type="number" id="exGoldEach" min="0" step="1" inputmode="numeric" value="800">
+          <span class="sub" data-ko="게임 주문 창에 뜬 숫자로 바꿀 수 있습니다." data-en="Change it to the number the order window shows.">게임 주문 창에 뜬 숫자로 바꿀 수 있습니다.</span>
+        </div>
+        <div class="field">
+          <label for="exMyRate"><span data-ko="내 호가 — 받는 것 1개당 낼 것" data-en="My rate — pay per 1 received">내 호가 — 받는 것 1개당 낼 것</span> <span class="sub" id="exUnitLabel"></span></label>
+          <input type="number" id="exMyRate" min="0" step="0.0001" inputmode="decimal">
+        </div>
+      </div>
+      <p class="note" id="exMarketLine"></p>
+      <div id="exOut"></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h2 data-ko="B. 다단계 경유 (A → B → C)" data-en="B. Multi-hop (A → B → C)">B. 다단계 경유 (A → B → C)</h2><span class="hint" data-ko="저가 화폐 ↔ 고가 화폐 직거래가 막힐 때" data-en="When low and high currencies have no direct pair">저가 화폐 ↔ 고가 화폐 직거래가 막힐 때</span></div>
+      <div class="grid2">
+        <div class="field"><label for="hopA" data-ko="보유 화폐 A" data-en="You hold A">보유 화폐 A</label><select id="hopA"></select></div>
+        <div class="field"><label for="hopAmt" data-ko="A 수량" data-en="Amount of A">A 수량</label><input type="number" id="hopAmt" min="0" step="1" inputmode="decimal" value="300"></div>
+        <div class="field"><label for="hopB" data-ko="경유 화폐 B" data-en="Hop currency B">경유 화폐 B</label><select id="hopB"></select></div>
+        <div class="field"><label for="hopC" data-ko="목표 화폐 C" data-en="Target C">목표 화폐 C</label><select id="hopC"></select></div>
+        <div class="field"><label for="hopR1"><span data-ko="A 1개 → B" data-en="1 A → B">A 1개 → B</span> <span class="sub">(auto)</span></label><input type="number" id="hopR1" min="0" step="0.0001" inputmode="decimal"></div>
+        <div class="field"><label for="hopR2"><span data-ko="B 1개 → C" data-en="1 B → C">B 1개 → C</span> <span class="sub">(auto)</span></label><input type="number" id="hopR2" min="0" step="0.0001" inputmode="decimal"></div>
+        <div class="field"><label for="hopSlip" data-ko="단계당 슬리피지 (%)" data-en="Slippage per step (%)">단계당 슬리피지 (%)</label><input type="number" id="hopSlip" min="0" max="50" step="0.1" inputmode="decimal" value="1.5"></div>
+      </div>
+      <div id="hopOut"></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h2 data-ko="C. 매물 가격 비교 (엑잘 vs 디바인)" data-en="C. Compare two listings">C. 매물 가격 비교 (엑잘 vs 디바인)</h2><span class="hint" data-ko="400엑잘 매물 vs 1디바인 매물" data-en="400 ex listing vs 1 div listing">400엑잘 매물 vs 1디바인 매물</span></div>
+      <div class="grid2">
+        <div class="field"><label data-ko="매물 1 가격" data-en="Listing 1 price">매물 1 가격</label>
+          <div class="inline"><input class="val" type="number" id="lstP1" min="0" step="0.01" inputmode="decimal" value="400"><select class="cur" id="lstC1"></select></div>
+        </div>
+        <div class="field"><label data-ko="매물 2 가격" data-en="Listing 2 price">매물 2 가격</label>
+          <div class="inline"><input class="val" type="number" id="lstP2" min="0" step="0.01" inputmode="decimal" value="1"><select class="cur" id="lstC2"></select></div>
+        </div>
+        <div class="field"><label for="lstMine" data-ko="내가 가진 화폐" data-en="Currency you hold">내가 가진 화폐</label><select id="lstMine"></select></div>
+        <div class="field"><label for="lstSpread" data-ko="환전 스프레드 (%)" data-en="Exchange spread (%)">환전 스프레드 (%)</label><input type="number" id="lstSpread" min="0" max="30" step="0.1" inputmode="decimal" value="2"></div>
+      </div>
+      <div id="lstOut"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 ================= -->
+  <section id="panel-craft" class="tabpanel" role="tabpanel" aria-label="크래프팅 vs 직구" hidden>
+    <div class="panel">
+      <div class="ph">
+        <h2 data-ko="목표 옵션 적중 확률" data-en="Chance to hit the mod">목표 옵션 적중 확률</h2>
+        <div class="switch" role="group" aria-label="probability input mode">
+          <button type="button" class="on" id="cmPct" data-ko="확률 %" data-en="Chance %">확률 %</button>
+          <button type="button" id="cmOne" data-ko="1 / N" data-en="1 in N">1 / N</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field" id="pctWrap"><label for="crPct" data-ko="시도 1회당 적중 확률 (%)" data-en="Hit chance per attempt (%)">시도 1회당 적중 확률 (%)</label><input type="number" id="crPct" min="0.001" max="100" step="0.01" inputmode="decimal" value="0.8"><span class="sub" data-ko="0.001%까지 입력할 수 있습니다(1/100,000)." data-en="Down to 0.001% (1 in 100,000).">0.001%까지 입력할 수 있습니다(1/100,000).</span></div>
+        <div class="field" id="oneWrap" hidden><label for="crOne" data-ko="기대 시도 횟수 (1 / N)" data-en="Expected attempts (1 in N)">기대 시도 횟수 (1 / N)</label><input type="number" id="crOne" min="1" step="1" inputmode="numeric" value="125"><span class="sub" data-ko="예: 1/125 = 0.8%" data-en="e.g. 1 in 125 = 0.8%">예: 1/125 = 0.8%</span></div>
+        <div class="field"><label data-ko="시도 1회 비용" data-en="Cost per attempt">시도 1회 비용</label>
+          <div class="inline"><input class="val" type="number" id="crCostVal" min="0" step="0.01" inputmode="decimal" value="1"><select class="cur" id="crCostCur"></select></div>
+        </div>
+        <div class="field"><label data-ko="완제품 직구 가격 (경매장)" data-en="Buy price (finished item)">완제품 직구 가격 (경매장)</label>
+          <div class="inline"><input class="val" type="number" id="crBuyVal" min="0" step="0.01" inputmode="decimal" value="30"><select class="cur" id="crBuyCur"></select></div>
+        </div>
+        <div class="field"><label for="crRecovery" data-ko="실패작 회수율 (%)" data-en="Recovered value per failure (%)">실패작 회수율 (%)</label><input type="number" id="crRecovery" min="0" max="95" step="1" inputmode="numeric" value="0"><span class="sub" data-ko="실패한 아이템을 되팔아 건지는 비율. 0이면 전액 손실로 계산합니다." data-en="Share of the attempt cost you resell. 0 = full loss.">실패한 아이템을 되팔아 건지는 비율. 0이면 전액 손실로 계산합니다.</span></div>
+        <div class="field"><label data-ko="예산 (선택)" data-en="Budget (optional)">예산 (선택)</label>
+          <div class="inline"><input class="val" type="number" id="crBudgetVal" min="0" step="0.1" inputmode="decimal" value="10"><select class="cur" id="crBudgetCur"></select></div>
+          <span class="sub" data-ko="이 예산 안에 성공할 확률을 계산합니다." data-en="Chance of success within this budget.">이 예산 안에 성공할 확률을 계산합니다.</span>
+        </div>
+      </div>
+      <div id="crOut"></div>
+      <div class="simwrap">
+        <button type="button" class="btn" id="btnSim" data-ko="🎲 10만 회 시뮬레이션으로 교차검증" data-en="🎲 Cross-check with a simulation">🎲 10만 회 시뮬레이션으로 교차검증</button>
+        <div class="prog" aria-hidden="true"><i id="simBar"></i></div>
+        <div id="simOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
+  <nav class="panel" aria-label="관련 계산기">
+    <div class="ph"><h2 data-ko="함께 쓰면 좋은 계산기" data-en="Tools that go with this one">함께 쓰면 좋은 계산기</h2><span class="hint" data-ko="같은 게임 시세·손익 계산기" data-en="Same-game price and profit tools">같은 게임 시세·손익 계산기</span></div>
+    <div class="bridge">
+      <a href="/d2r-calc/">디아2R 룬 큐빙·프레임 <span>→</span></a>
+      <a href="/ssalmuk-calc/">쌀먹 순수익·전기세 <span>→</span></a>
+      <a href="/wow-ah/">와우 경매장 시세 <span>→</span></a>
+      <a href="/wow-calc/">와우 골팟 분배 <span>→</span></a>
+      <a href="/silver-palace-calc/">가챠 천장 계산 <span>→</span></a>
+    </div>
+  </nav>
+
+  <!-- ================= 본문 ================= -->
+  <article class="doc">
+    <section>
+      <h2 data-ko="3줄 요약" data-en="The short answer">3줄 요약</h2>
+      <p data-ko="POE 2에는 고정 환율이 없습니다. 화폐 거래소의 체결 비율이 곧 시세이고, 리그 초반에는 하루에도 몇 번씩 움직입니다. 그래서 필요한 것은 시세 표가 아니라 <b>내 숫자로 다시 계산해 주는 도구</b>입니다." data-en="Path of Exile 2 has no fixed exchange rate. The Currency Exchange order book is the price, and it moves several times a day early in a league. What you need is not another price table but a tool that redoes the arithmetic with your numbers.">POE 2에는 고정 환율이 없습니다. 화폐 거래소의 체결 비율이 곧 시세이고, 리그 초반에는 하루에도 몇 번씩 움직입니다. 그래서 필요한 것은 시세 표가 아니라 <b>내 숫자로 다시 계산해 주는 도구</b>입니다.</p>
+      <ul>
+        <li data-ko="보유 화폐는 엑잘티드 오브를 기준 단위로 삼아 한 번에 디바인·엑잘 두 가지로 보여 줍니다. 거래는 대개 엑잘로 하지만, 큰 지출은 디바인으로 판단하기 때문입니다." data-en="Your stash is priced in Exalted Orbs (the unit small trades use) and shown in both Divine and Exalted, because big purchases are judged in Divine.">보유 화폐는 엑잘티드 오브를 기준 단위로 삼아 한 번에 디바인·엑잘 두 가지로 보여 줍니다. 거래는 대개 엑잘로 하지만, 큰 지출은 디바인으로 판단하기 때문입니다.</li>
+        <li data-ko="거래소 주문은 시장 비율과 내 호가의 차이(괴리율)를 % 로 보여 주고, 골드 수수료까지 더한 실질 단가를 계산합니다. 15% 이상 비싸게 사는 주문은 경고로 표시합니다." data-en="Each exchange order is checked against the market ratio: the divergence in percent plus the gold fee gives the real unit cost, and orders paying 15% or more above market get a warning.">거래소 주문은 시장 비율과 내 호가의 차이(괴리율)를 % 로 보여 주고, 골드 수수료까지 더한 실질 단가를 계산합니다. 15% 이상 비싸게 사는 주문은 경고로 표시합니다.</li>
+        <li data-ko="크래프팅은 평균(1/p)만 보면 절반은 예산을 넘깁니다. 50%·90%·99% 구간을 같이 봐야 운 나쁜 경우를 대비할 수 있습니다." data-en="For crafting, the average (1/p) is only half the story: the 50%, 90% and 99% ranges show how bad an unlucky run can get, which is what your budget should cover.">크래프팅은 평균(1/p)만 보면 절반은 예산을 넘깁니다. 50%·90%·99% 구간을 같이 봐야 운 나쁜 경우를 대비할 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-ko="사용법 — 3단계" data-en="How to use it">사용법 — 3단계</h2>
+      <p data-ko="① 창고에 있는 화폐를 줄별로 넣습니다. 디바인·엑잘·카오스만 넣어도 충분하고, 레갈·연금·바알처럼 자주 쌓이는 화폐를 더하면 총액이 정확해집니다." data-en="Step 1 — list the currencies in your stash row by row. Divine, Exalted and Chaos alone are enough; add Regal, Alchemy and Vaal to make the total exact.">① 창고에 있는 화폐를 줄별로 넣습니다. 디바인·엑잘·카오스만 넣어도 충분하고, 레갈·연금·바알처럼 자주 쌓이는 화폐를 더하면 총액이 정확해집니다.</p>
+      <p data-ko="② 사려는 물건이나 바꾸려는 화폐를 정하고, 게임 화면에 뜬 시장 비율과 내가 넣으려는 비율을 적습니다. 계산기는 두 비율의 차이를 % 로 바꿔 손해 폭을 엑잘·디바인으로 보여 줍니다." data-en="Step 2 — pick what you are buying or swapping, then enter the market ratio the game shows and the ratio you plan to place. The calculator converts the gap into a percent and into Exalted and Divine.">② 사려는 물건이나 바꾸려는 화폐를 정하고, 게임 화면에 뜬 시장 비율과 내가 넣으려는 비율을 적습니다. 계산기는 두 비율의 차이를 % 로 바꿔 손해 폭을 엑잘·디바인으로 보여 줍니다.</p>
+      <p data-ko="③ 제작을 고민 중이라면 목표 옵션의 1회 적중 확률과 시도 비용, 완제품 가격을 넣습니다. 평균 비용과 90% 구간 비용이 직구 가격보다 낮은지 바로 판정해 줍니다." data-en="Step 3 — if you are considering a craft, enter the per-attempt hit chance, the cost of one attempt and the price of the finished item. The tool tells you whether the average and the 90% case still come in under buying it.">③ 제작을 고민 중이라면 목표 옵션의 1회 적중 확률과 시도 비용, 완제품 가격을 넣습니다. 평균 비용과 90% 구간 비용이 직구 가격보다 낮은지 바로 판정해 줍니다.</p>
+      <h3 data-ko="수동 암산·시세 사이트와 비교" data-en="Compared with mental math and price sites">수동 암산·시세 사이트와 비교</h3>
+      <div class="tscroll">
+        <table class="cmp">
+          <thead><tr>
+            <th data-ko="확인하려는 것" data-en="Question">확인하려는 것</th>
+            <th data-ko="수동 암산" data-en="Mental math">수동 암산</th>
+            <th data-ko="시세 사이트" data-en="Price site">시세 사이트</th>
+            <th data-ko="이 계산기" data-en="This calculator">이 계산기</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td data-ko="내 창고 총액" data-en="Stash total">내 창고 총액</td>
+              <td data-ko="화폐마다 곱하고 더함 — 6종이면 6번" data-en="Multiply and add for each currency">화폐마다 곱하고 더함 — 6종이면 6번</td>
+              <td data-ko="화폐별 가격만 표시" data-en="Shows per-currency price only">화폐별 가격만 표시</td>
+              <td data-ko="수량 입력 즉시 디바인·엑잘 합계" data-en="Divine and Exalted total as you type">수량 입력 즉시 디바인·엑잘 합계</td>
+            </tr>
+            <tr>
+              <td data-ko="내 호가가 시장보다 얼마나 비싼가" data-en="How far my order is from market">내 호가가 시장보다 얼마나 비싼가</td>
+              <td data-ko="비율을 나눠 % 를 따로 계산" data-en="Divide the ratios and work out the percent">비율을 나눠 % 를 따로 계산</td>
+              <td data-ko="시장 비율만 있음" data-en="Market ratio only">시장 비율만 있음</td>
+              <td data-ko="괴리율 % + 경고 배지 자동" data-en="Divergence percent plus a warning badge">괴리율 % + 경고 배지 자동</td>
+            </tr>
+            <tr>
+              <td data-ko="골드 수수료 포함 실질 단가" data-en="Real unit cost including gold">골드 수수료 포함 실질 단가</td>
+              <td data-ko="화폐 1개당 골드를 따로 곱함" data-en="Multiply gold per item separately">화폐 1개당 골드를 따로 곱함</td>
+              <td data-ko="거의 다루지 않음" data-en="Rarely shown">거의 다루지 않음</td>
+              <td data-ko="수량×수수료 + 골드 가치 환산" data-en="Quantity × fee, valued in Exalted">수량×수수료 + 골드 가치 환산</td>
+            </tr>
+            <tr>
+              <td data-ko="저가 화폐를 고가로 바꿀 때 실수령" data-en="What actually arrives after a two-hop swap">저가 화폐를 고가로 바꿀 때 실수령</td>
+              <td data-ko="단계마다 반올림·수수료 누락 잦음" data-en="Rounding and fees get dropped per step">단계마다 반올림·수수료 누락 잦음</td>
+              <td data-ko="직접 페어만 표시" data-en="Direct pairs only">직접 페어만 표시</td>
+              <td data-ko="A→B→C 단계별 슬리피지·골드 반영" data-en="Per-step slippage and gold included">A→B→C 단계별 슬리피지·골드 반영</td>
+            </tr>
+            <tr>
+              <td data-ko="제작 기대비용 vs 직구" data-en="Craft cost vs buying">제작 기대비용 vs 직구</td>
+              <td data-ko="1/p 만 계산하고 끝" data-en="Stops at 1/p">1/p 만 계산하고 끝</td>
+              <td data-ko="모드 확률 도구는 별도·복잡" data-en="Mod-odds tools are separate and heavy">모드 확률 도구는 별도·복잡</td>
+              <td data-ko="평균 + 50/90/99% + 예산 성공확률" data-en="Average + 50/90/99% + budget odds">평균 + 50/90/99% + 예산 성공확률</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-ko="계산이 틀리기 쉬운 3가지" data-en="Three places the math usually goes wrong">계산이 틀리기 쉬운 3가지</h2>
+      <h3 data-ko="1. I Have / I Want 를 바꿔 넣는 실수" data-en="1. Swapping I Have and I Want">1. I Have / I Want 를 바꿔 넣는 실수</h3>
+      <p data-ko="거래소에서 &lsquo;가진 것&rsquo;과 &lsquo;원하는 것&rsquo;을 반대로 넣으면 같은 화폐라도 비율이 완전히 달라집니다. 예를 들어 엑잘로 디바인을 살 때와 디바인을 팔아 엑잘을 받을 때는 시장 비율이 서로 역수 관계가 아니라 <b>스프레드만큼 벌어진 두 개의 값</b>입니다. 급할 때 한쪽만 보고 반대쪽도 같은 값이라고 착각하면 그 차이만큼 손해를 봅니다." data-en="If you put the currency you own in the wrong slot, the same pair shows a completely different ratio. Buying Divine with Exalted and selling Divine for Exalted are not reciprocals but two prices separated by the spread; assuming they match is where the loss hides.">거래소에서 &lsquo;가진 것&rsquo;과 &lsquo;원하는 것&rsquo;을 반대로 넣으면 같은 화폐라도 비율이 완전히 달라집니다. 예를 들어 엑잘로 디바인을 살 때와 디바인을 팔아 엑잘을 받을 때는 시장 비율이 서로 역수 관계가 아니라 <b>스프레드만큼 벌어진 두 개의 값</b>입니다. 급할 때 한쪽만 보고 반대쪽도 같은 값이라고 착각하면 그 차이만큼 손해를 봅니다.</p>
+      <h3 data-ko="2. 골드 수수료와 취소 손실을 빼먹는 실수" data-en="2. Forgetting gold and cancelled orders">2. 골드 수수료와 취소 손실을 빼먹는 실수</h3>
+      <p data-ko="화폐 거래소는 주문을 등록할 때 골드를 차감하고, 주문을 닫아도 골드는 돌려주지 않습니다. 비율을 조금씩 바꿔 여러 번 다시 올리면 체결은 안 되고 골드만 사라집니다. 특히 고가 화폐일수록 1개당 골드가 커서(신성한 오브 800, 거울 25,000) 소량을 자주 바꾸는 것보다 <b>한 번에 모아 바꾸는 편</b>이 유리합니다." data-en="The Currency Exchange charges gold when an order is placed and never refunds it, even if you close the order. Re-listing with tiny ratio changes burns gold without filling. High-value currencies cost far more per item (Divine 800, Mirror 25,000), so batching one large order beats many small ones.">화폐 거래소는 주문을 등록할 때 골드를 차감하고, 주문을 닫아도 골드는 돌려주지 않습니다. 비율을 조금씩 바꿔 여러 번 다시 올리면 체결은 안 되고 골드만 사라집니다. 특히 고가 화폐일수록 1개당 골드가 커서(신성한 오브 800, 거울 25,000) 소량을 자주 바꾸는 것보다 <b>한 번에 모아 바꾸는 편</b>이 유리합니다.</p>
+      <h3 data-ko="3. 평균만 보고 예산을 잡는 실수" data-en="3. Budgeting on the average only">3. 평균만 보고 예산을 잡는 실수</h3>
+      <p data-ko="성공 확률 1%라면 기대 시도는 100회지만, 100회 안에 성공할 확률은 63.4%뿐입니다. 10명 중 3~4명은 100회를 넘깁니다. 90% 확률로 성공하려면 230회, 99%는 458회가 필요합니다. 그래서 제작 예산은 평균이 아니라 <b>90% 구간</b>을 기준으로 잡고, 그 금액이 완제품 가격보다 비싸면 직구하는 것이 합리적입니다." data-en="A 1% hit chance averages 100 attempts, but 100 attempts only succeed 63.4% of the time: three or four players in ten go past it. Reaching 90% needs 230 attempts and 99% needs 458. Budget for the 90% case, and if that exceeds the finished item's price, buy it.">성공 확률 1%라면 기대 시도는 100회지만, 100회 안에 성공할 확률은 63.4%뿐입니다. 10명 중 3~4명은 100회를 넘깁니다. 90% 확률로 성공하려면 230회, 99%는 458회가 필요합니다. 그래서 제작 예산은 평균이 아니라 <b>90% 구간</b>을 기준으로 잡고, 그 금액이 완제품 가격보다 비싸면 직구하는 것이 합리적입니다.</p>
+    </section>
+
+    <section>
+      <h2 data-ko="데이터·수수료 기준과 한계" data-en="Data, fees and limits">데이터·수수료 기준과 한계</h2>
+      <p data-ko="시세는 poe2scout 공개 API가 게임 내 화폐 거래소 체결을 집계한 값을 1시간마다 서버에서 받아 저장합니다. 브라우저는 같은 사이트의 rates.json만 읽기 때문에 게임 계정이나 개인정보가 오가지 않습니다. 갱신에 실패한 날에는 마지막으로 확인된 프리셋을 쓰고, 화면 상단에 그 사실과 기준 시각을 표시합니다. 이 때문에 화면의 숫자가 게임 접속 직후의 시장 비율과 몇 % 다를 수 있습니다." data-en="Prices come from the public poe2scout API, which aggregates in-game Currency Exchange fills; a server job stores a snapshot every hour and the browser only reads that same-site rates.json. When a refresh fails the page falls back to the last confirmed preset and says so at the top. Expect a few percent of drift from the live in-game ratio.">시세는 poe2scout 공개 API가 게임 내 화폐 거래소 체결을 집계한 값을 1시간마다 서버에서 받아 저장합니다. 브라우저는 같은 사이트의 rates.json만 읽기 때문에 게임 계정이나 개인정보가 오가지 않습니다. 갱신에 실패한 날에는 마지막으로 확인된 프리셋을 쓰고, 화면 상단에 그 사실과 기준 시각을 표시합니다.</p>
+      <p data-ko="골드 수수료는 poe2db의 화폐 거래소 표(2026-12-17 확인)를 기본값으로 넣었습니다. 실제 게임은 거래 규모와 희귀도에 따라 표시값이 달라지므로, 주문 직전에 게임 창에 뜬 숫자를 확인하고, 계산기에서는 ‘시세 직접 수정’의 시세와 교환 카드의 ‘골드/개’ 칸을 직접 고칠 수 있습니다. 이 도구는 비공식 팬 도구이며 Grinding Gear Games와 제휴하거나 보증받지 않았습니다." data-en="Gold fees default to poe2db's Currency Exchange table (checked 2026-12-17). The game scales the displayed fee with trade size and rarity, so confirm the number in the order window, and edit the rate under “Edit rates” or the “Gold per item” field in the exchange card if it differs. This is an unofficial fan tool, not affiliated with or endorsed by Grinding Gear Games.">골드 수수료는 poe2db의 화폐 거래소 표(2026-12-17 확인)를 기본값으로 넣었습니다. 실제 게임은 거래 규모와 희귀도에 따라 표시값이 달라지므로, 주문 직전에 게임 창에 뜬 숫자를 확인하고, 계산기에서는 ‘시세 직접 수정’의 시세와 교환 카드의 ‘골드/개’ 칸을 직접 고칠 수 있습니다. 이 계산기는 비공식 팬 도구이며 Grinding Gear Games와 제휴하거나 보증받지 않았습니다.</p>
+    </section>
+
+    <section class="faq">
+      <h2 data-ko="자주 묻는 질문" data-en="FAQ">자주 묻는 질문</h2>
+      <details open>
+        <summary data-ko="지금 1 디바인은 엑잘 몇 개인가요?" data-en="How many Exalted is one Divine right now?">지금 1 디바인은 엑잘 몇 개인가요?</summary>
+        <div class="a"><p data-ko="2026-12-17 기준 Conquerors of Wraeclast 리그에서 약 241.5엑잘입니다. 시세는 1시간마다 갱신되며 화면 상단과 첫 화면의 시세 패널에서 마지막 갱신 시각을 확인할 수 있습니다. 리그 초반에는 하루에도 여러 번 움직이므로 큰 거래 전에는 게임 내 거래소 비율을 마지막으로 확인하세요." data-en="About 241.5 Exalted in Conquerors of Wraeclast as of 2026-12-17. It refreshes hourly and the last update time is shown at the top; early-league rates move several times a day, so check the in-game exchange before a large trade.">2026-12-17 기준 Conquerors of Wraeclast 리그에서 약 241.5엑잘입니다. 시세는 1시간마다 갱신되며 화면 상단과 첫 화면의 시세 패널에서 마지막 갱신 시각을 확인할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary data-ko="화폐 거래소 골드 수수료는 얼마인가요?" data-en="What does the Currency Exchange gold fee cost?">화폐 거래소 골드 수수료는 얼마인가요?</summary>
+        <div class="a"><p data-ko="획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다. 거래 규모·희귀도에 따라 실제 값이 달라질 수 있어 게임 주문 창의 숫자가 우선입니다." data-en="Gold is charged per item received: Exalted 120, Chaos 160, Divine 800, Mirror of Kalandra 25,000 as published defaults. The in-game order window is authoritative because the fee scales with size and rarity.">획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다.</p></div>
+      </details>
+      <details>
+        <summary data-ko="주문을 취소하면 골드를 돌려받나요?" data-en="Is the gold refunded if I cancel an order?">주문을 취소하면 골드를 돌려받나요?</summary>
+        <div class="a"><p data-ko="아니요. 쓰지 않은 화폐는 돌아오지만 골드는 환불되지 않습니다. 비율을 바꿔 다시 등록할 때마다 골드가 또 나가므로, 등록 전에 시장 비율과 경쟁 호가를 확인하는 편이 좋습니다." data-en="No. Unused currency returns but the gold does not, and each re-listing costs gold again — check the market ratio and competing offers before you place the order.">아니요. 쓰지 않은 화폐는 돌아오지만 골드는 환불되지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary data-ko="50%·90%·99% 구간은 어떻게 계산하나요?" data-en="How are the 50% / 90% / 99% ranges calculated?">50%·90%·99% 구간은 어떻게 계산하나요?</summary>
+        <div class="a"><p data-ko="시도마다 성공 확률이 일정하다고 보고 기하분포의 정확한 공식(⌈ln(1−목표확률)/ln(1−p)⌉)으로 계산합니다. 근사나 표본이 아니므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다. 화면의 시뮬레이션은 같은 조건을 실제로 반복해 정확값과 비교하는 교차검증입니다." data-en="It uses the exact geometric-distribution quantile ⌈ln(1−target)/ln(1−p)⌉, not an approximation or a sample, so even 1-in-10,000 odds are exact. The simulation button re-runs the same process to cross-check those numbers.">시도마다 성공 확률이 일정하다고 보고 기하분포의 정확한 공식으로 계산합니다. 근사나 표본이 아니므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다.</p></div>
+      </details>
+      <details>
+        <summary data-ko="제작 vs 직구 판정은 무엇을 비교하나요?" data-en="What does craft-vs-buy compare?">제작 vs 직구 판정은 무엇을 비교하나요?</summary>
+        <div class="a"><p data-ko="평균 기대비용과 90% 구간 비용을 완제품 가격과 각각 비교합니다. 평균이 싸더라도 90% 구간이 완제품보다 비싸면 운 나쁜 경우 큰 손실이므로, 두 값을 함께 보여 주고 판정은 보수적으로 합니다. 손익분기 확률(시도 비용 ÷ 완제품 가격)도 함께 표시합니다." data-en="It compares both the average expected cost and the 90% case with the finished price. If the 90% case already exceeds the buy price, an unlucky run costs more than just buying, so the verdict is deliberately conservative. The break-even hit chance (cost ÷ buy price) is shown too.">평균 기대비용과 90% 구간 비용을 완제품 가격과 각각 비교합니다. 평균이 싸더라도 90% 구간이 완제품보다 비싸면 운 나쁜 경우 큰 손실이므로 보수적으로 판정합니다.</p></div>
+      </details>
+      <details>
+        <summary data-ko="계정 정보나 아이템이 서버로 가나요?" data-en="Is my account or item data sent anywhere?">계정 정보나 아이템이 서버로 가나요?</summary>
+        <div class="a"><p data-ko="아니요. 계산은 전부 브라우저에서 이뤄지고 입력값은 전송되지 않습니다. 페이지는 같은 사이트의 시세 파일만 읽으며, 방문 수 확인용 GA4 스크립트가 동작합니다. 게임 계정 로그인을 요구하지 않습니다." data-en="No. All calculations run in your browser and inputs are never uploaded. The page reads only the same-site rate file, and GA4 counts visits. It never asks for a game login.">아니요. 계산은 전부 브라우저에서 이뤄지고 입력값은 전송되지 않습니다. 페이지는 같은 사이트의 시세 파일만 읽고, 방문 수 확인용 GA4만 동작합니다.</p></div>
+      </details>
+    </section>
+
+  </article>
+
+  <!-- kmong-cta:start -->
+  <aside class="kmc" aria-label="크몽 실무 대행 안내">
+    <div class="kmc-in">
+      <span class="kmc-tag">크몽 실무 대행 · 생활자동화노트</span>
+      <p class="kmc-t">여기 없는 조건도 계산하고 싶다면</p>
+      <p class="kmc-d">원하는 계산·표를 엑셀·구글시트로 제작 15,000원부터 · 채널 인트로 영상도 15,000원부터</p>
+    </div>
+    <div class="kmc-act">
+      <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">맞춤 제작 보기 <span aria-hidden="true">→</span></a>
+      <a class="kmc-lnk" href="https://kmong.com/gig/917497" target="_blank" rel="noopener noreferrer">인트로 영상 보기</a>
+    </div>
+  </aside>
+  <style>
+  .kmc{max-width:1080px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#111c2e;border:1px solid #22304a;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+  .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+  .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7dd3fc;background:rgba(125,211,252,.12);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#f1f5f9;letter-spacing:-.01em;text-align:left}
+  .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#94a3b8;text-align:left}
+  .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+  .kmc-btn:hover{opacity:.85}
+  .kmc-lnk{font-size:12.5px;color:#94a3b8;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+  </style>
+  <!-- kmong-cta:end -->
+
+  <!-- ideabox:start -->
+<aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+  <div class="idb-in">
+    <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+    <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+    <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+  </div>
+  <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+    <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+    <div class="idb-row">
+      <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
+      <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+    </div>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+    </div>
+  </form>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{max-width:1080px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
+.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
+.idb-e{opacity:.85}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{color:inherit;opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var f=document.getElementById('idb-f');if(!f)return;
+  var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+      b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+      sk=document.getElementById('idb-sink');
+  var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+  f.addEventListener('submit',function(e){
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    pg.value=location.href;
+    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+  });
+  if(sk)sk.addEventListener('load',function(){
+    if(!b.disabled)return;
+    b.disabled=false;b.textContent=T.send;
+    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    try{f.reset();}catch(_){}
+    try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+  });
+})();
+</script>
+<!-- ideabox:end -->
+
+<!-- eat:start -->
+<aside class="eat" aria-label="운영 정보">
+  <p class="eat-row"><span class="eat-tag">운영 정보</span><span><b>운영</b> 생활자동화노트</span><span><b>최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b>참고 출처</b> poe2scout 공개 API · poe2db 화폐 거래소 수수료표 · 게임 내 표기값</span></p>
+  <p class="eat-note">게임사가 공개한 API·패치노트·게임 내 표기값을 기준으로 한 참고용 계산기입니다. 실제 거래·경매 결과와 차이가 있을 수 있으며, 입력한 값은 브라우저 안에서만 처리됩니다.</p>
+</aside>
+<style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
+<!-- eat:end -->
+
+  <footer class="foot">
+    <div data-ko="POE2 커런시·크래프팅 계산기 · 비공식 팬 도구 · 무료" data-en="PoE 2 currency &amp; crafting calculator · unofficial fan tool · free">POE2 커런시·크래프팅 계산기 · 비공식 팬 도구 · 무료</div>
+    <nav>
+      <a href="/" data-ko="웹툴 허브" data-en="Tool hub">웹툴 허브</a>
+      <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      <a href="/contact.html" data-ko="문의" data-en="Contact">문의</a>
+      <a href="/privacy.html" data-ko="개인정보" data-en="Privacy">개인정보</a>
+    </nav>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
