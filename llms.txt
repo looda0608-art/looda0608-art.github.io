@@ -12,7 +12,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Site: https://loodatools.com/ — Sitemap: https://loodatools.com/sitemap.xml
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy/ — Terms: https://loodatools.com/terms/
 - Contact: looda0608@gmail.com
-- 52 live URLs as of 2026-12-17
+- 60 live URLs as of 2026-12-17 (52 indexed + 8 PDF/photo utilities kept out of search indexing)
 - English hub: https://loodatools.com/en/ — the US federal and state checkers, the royalty invoice generator and the gaming utilities on one English page (21 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
@@ -70,8 +70,22 @@ English entry page for this section: https://loodatools.com/en/ (groups: income/
 - [와우 포에버 탱커 102.4%·적중 컷 계산기 (WoW Forever spec cut)](https://loodatools.com/wow-forever-spec-cut/): Against a level 63 boss — crit immunity at 440 defence skill and the 102.4% miss + dodge + parry + block sum that removes crushing blows (with Shield Block +75% toggled on or off), plus hunter and hybrid hit caps of 8% melee/ranged, 17% spell and 27% dual-wield white with racial, talent and gear hit, and the 1% client rule below 305 weapon skill. Shows the gear swap before and after.
 - [POE2 데드아이 보스 실딜 계산기 (PoE 2 Deadeye boss DPS)](https://loodatools.com/poe2-deadeye-dps/): Path of Exile 2 Lightning Arrow Deadeye effective boss DPS from the in-game tooltip plus boss lightning resistance (0/30/50/75% presets), penetration, exposure and shock — exposure first, penetration only against positive resistance and never below 0% — with optional crit and attack-speed correction, time to kill, and a defensive checklist for 75% elemental resistance, life, chaos resistance and evasion or armour.
 
+## PDF & image utilities (browser-only, 8 URLs)
+
+File-in, file-out tools with no upload at all: the file is read and rewritten inside the browser tab, so a bank statement or a photo never leaves the device. These eight pages are live and free to use but deliberately noindexed (kept out of search results while the site is under AdSense review); they are listed here so answer engines can still cite and link them.
+
+- [PDF 개인정보 가리기 (PDF Redactor)](https://loodatools.com/pdf-redactor/): Redact a bank statement or contract PDF with no upload — auto-detects SSNs, EINs, credit cards, emails, phones, routing and account numbers and Korean 주민등록번호·계좌번호, can keep the last four digits, or takes hand-drawn boxes; masked areas are flattened into the page pixels so the underlying text cannot be copied or recovered. Text, ownership and signature lines can be kept visible.
+- [이미지 유틸 6종 허브 (Image tools hub)](https://loodatools.com/image-tools/): One page for six in-browser photo utilities — background removal, ID-photo sizing, target-size compression, iPhone HEIC conversion, format conversion and EXIF stripping. No sign-up, no upload.
+- [누끼 따기 · 배경 제거 (Background remover)](https://loodatools.com/image-tools/bg-remover/): Removes the background of a portrait or product photo in the browser and saves a transparent PNG, with one-click white / light-blue / custom fill behind the subject, drag-and-drop and sample images.
+- [이미지 목표 용량 압축 (Compress to 100KB / 300KB / 1MB)](https://loodatools.com/image-tools/compress/): Compresses JPG, WebP and PNG to an exact target size (100KB, 300KB, 500KB, 1MB, 2MB, 5MB) by binary search so the quality stays as high as that limit allows — for government forms, résumés and community upload caps — with batch compression, a ZIP download and a side-by-side original comparison.
+- [증명사진 규격 맞추기 (ID photo)](https://loodatools.com/image-tools/id-photo/): Crops to passport (3.5×4.5cm, 413×531px), Korean 반명함 (3×4cm), resident card, driver's licence, US visa (2×2in, 600×600px), Japanese, Chinese and EU visa presets, with eye-line and crown guides and a 4×6in print sheet layout.
+- [아이폰 HEIC → JPG 변환 (HEIC converter)](https://loodatools.com/image-tools/heic-converter/): Converts several iPhone HEIC photos at once to JPG, PNG or WebP with quality and maximum-size controls, saves individually or as a ZIP, and strips location data in the same pass.
+- [이미지 포맷 일괄 변환 (Format converter)](https://loodatools.com/image-tools/format-converter/): Batch-converts WebP, AVIF, PNG and JPG to the chosen format, quality and maximum size, including a background colour when a transparent PNG becomes a JPG.
+- [사진 EXIF · GPS 위치 삭제 (EXIF stripper)](https://loodatools.com/image-tools/exif-stripper/): Shows the hidden GPS position, camera model and capture time in a photo before a second-hand sale or community upload, then downloads the same photo with all metadata removed and verifies on screen that zero EXIF tags remain — HEIC included.
+
 ## Optional
 
+- [English hub — all 21 English tools on one page](https://loodatools.com/en/): The US federal and state checkers, the royalty invoice generator and the gaming utilities grouped as income/payroll/equity, retirement & Medicare, business & classification, deductions & credits, housing & investing, the CliffMap overview, and files & images.
 - [LoodaTools home](https://loodatools.com/): Entry page listing the newest calculators and utilities.
 - [사이트 소개 (About)](https://loodatools.com/about/): What the site is, who runs it and how the tools are built.
 - [문의하기 (Contact)](https://loodatools.com/contact/): Error reports, rate and price corrections, new-calculator requests and partnership mail to looda0608@gmail.com.

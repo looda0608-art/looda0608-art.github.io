@@ -188,6 +188,21 @@ table.p-items .r{text-align:right;white-space:nowrap}
 .p-note h3{margin:0 0 3px;font-size:10.4px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em}
 .p-note p{margin:0;white-space:pre-line}
 .p-credit{margin-top:14px;text-align:right;font-size:10px;color:#9ca3af}
+/* ── Mobile Sticky Verdict Bar (≤700px) — the invoice total stays visible while editing ── */
+.mtot{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;gap:10px;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-top:1px solid var(--line2);box-shadow:0 -6px 20px rgba(15,39,69,.14);
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));cursor:pointer}
+.mtot.on{display:flex}
+.mtot .m-l{flex:1 1 auto;min-width:0}
+.mtot .m-k{display:block;font-size:10.4px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.mtot .m-v{display:block;font-size:19px;font-weight:900;color:var(--accent);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mtot .m-s{flex:0 0 auto;font-size:11.2px;color:var(--muted);text-align:right;line-height:1.4;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+body.mtot-open{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+@media (min-width:701px){.mtot{display:none!important}body.mtot-open{padding-bottom:40px}}
+@media print{.mtot{display:none!important}}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:#fff;padding:0;max-width:none}
@@ -1168,7 +1183,45 @@ function renderPaper(){
     '<table class="p-totals"><tbody>' + totalRows + '</tbody></table>' +
     bankHtml(L) + noteBlock +
     '<div class="p-credit">Made with loodatools.com · royalty invoice generator</div>';
+
+  updateSticky(t, L);
 }
+
+/* Mobile sticky total bar — hides when the invoice's totals table is on screen. */
+function updateSticky(t, L){
+  var bar = document.getElementById("mtot");
+  if(!bar) return;
+  var k = document.getElementById("mtotK"), v = document.getElementById("mtotV"), s = document.getElementById("mtotS");
+  if(k) k.textContent = L.total;
+  if(v) v.textContent = fmtMoney(t.total);
+  if(s) s.innerHTML = esc(L.sub + " " + fmtMoney(t.sub)) + "<br>" + esc(L.tax + " " + fmtMoney(t.tax));
+  syncSticky();
+}
+function syncSticky(){
+  var bar = document.getElementById("mtot");
+  if(!bar) return;
+  var tot = document.querySelector("#paper .p-totals");
+  var show = true;
+  if(tot){
+    var r = tot.getBoundingClientRect();
+    show = !(r.bottom > 0 && r.top < window.innerHeight - 72);
+  }
+  bar.classList.toggle("on", show);
+  document.body.classList.toggle("mtot-open", show);
+}
+window.addEventListener("scroll", syncSticky, {passive: true});
+window.addEventListener("resize", syncSticky);
+document.addEventListener("DOMContentLoaded", function(){
+  var bar = document.getElementById("mtot");
+  if(!bar) return;
+  bar.addEventListener("click", function(){
+    var p = document.getElementById("paper");
+    if(p) window.scrollTo({ top: p.getBoundingClientRect().top + window.pageYOffset - 8, behavior: "smooth" });
+  });
+  /* 첫 렌더가 이 스크립트 실행 중에 끝나 바가 "—"로 남을 수 있어 한 번 더 채웁니다 */
+  if(typeof R !== "undefined" && R) updateSticky(totals(), LABELS[R.lang] || LABELS.en);
+  else syncSticky();
+});
 
 /* ---------- preset ---------- */
 function applyPreset(key, opts){
@@ -1846,5 +1899,10 @@ if(f){
 })();
 })();
 </script>
+
+<div class="mtot" id="mtot" role="status" aria-live="polite" aria-label="Current invoice total">
+  <div class="m-l"><span class="m-k" id="mtotK">Total due</span><span class="m-v" id="mtotV">—</span></div>
+  <div class="m-s" id="mtotS">—</div>
+</div>
 </body>
 </html>
