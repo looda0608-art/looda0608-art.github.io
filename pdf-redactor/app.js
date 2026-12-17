@@ -20,7 +20,7 @@
       "s3-badge": "🔒 No upload · runs in your browser",
       "eat-tag": "About this tool",
       "eat-k-op": "Operated by",
-      "eat-v-op": "생활자동화노트",
+      "eat-v-op": "LoodaTools",
       "eat-k-date": "Last reviewed",
       "eat-k-src": "Sources",
       "eat-v-src": "Processed locally in your browser (0 bytes uploaded) · public PDF standards",
@@ -81,6 +81,7 @@
       'faq-10-q': 'Can I keep the last 4 digits when redacting a bank statement?',
       'faq-10-a': 'Yes. Drag a manual black box over the digits you want to hide and leave the last four visible, or use the auto-detect presets for full masking. The page is then flattened, so only what is visible in the image remains.',
       'footer-all': 'All tools', 'footer-privacy': 'Privacy', 'footer-note': 'PDF Redactor · runs locally in your browser · no upload, no sign-up · not a substitute for legal advice.',
+      'idb-aria': 'Request a tool or report a problem', 'idb-tag': '💡 Missing tool · broken page', 'idb-t': 'Tell us in one line what you need', 'idb-d': 'Anonymous, no sign-up · new tools are built from these requests', 'idb-e': 'Korean is fine too.', 'idb-q': 'The tool you want or the problem you hit', 'idb-ph': 'e.g. HSA contribution limit checker / the result is cut off', 'idb-btn': 'Send', 'idb-lnk': 'Open the form directly',
 
       'statusLoading': 'Reading the PDF in your browser…',
       'statusNoMatch': 'No preset matches found. Drag on a page to add a black box manually.',
@@ -103,7 +104,7 @@
       "s3-badge": "🔒 서버 업로드 0건 · 브라우저에서만 처리",
       "eat-tag": "운영 정보",
       "eat-k-op": "운영",
-      "eat-v-op": "생활자동화노트",
+      "eat-v-op": "LoodaTools",
       "eat-k-date": "최종 검토일",
       "eat-k-src": "참고 출처",
       "eat-v-src": "로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 PDF 표준",
@@ -164,6 +165,7 @@
       'faq-10-q': '은행 거래내역서에서 끝 4자리는 남길 수 있나요?',
       'faq-10-a': '네. 수동 박스로 숨길 숫자만 덮고 끝 4자리는 보이게 두거나, 자동 감지 프리셋으로 전체를 가리면 됩니다. 이후 페이지가 평탄화되어 이미지에 보이는 것만 남습니다.',
       'footer-all': '전체 도구', 'footer-privacy': '개인정보 처리방침', 'footer-note': 'PDF Redactor · 브라우저에서 로컬 실행 · 업로드 없음, 가입 없음 · 법률 자문을 대신하지 않습니다.',
+      'idb-aria': '원하는 툴 · 불편한 점 제보', 'idb-tag': '💡 원하는 툴 · 불편한 점', 'idb-t': '없는 계산기, 막힌 부분 — 한 줄로 알려 주세요', 'idb-d': '로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다', 'idb-e': 'No sign-up — one line is enough.', 'idb-q': '원하는 툴이나 불편한 점', 'idb-ph': '예) 전세대출 이자 계산기 / 결과가 잘려요', 'idb-btn': '보내기', 'idb-lnk': '폼에서 직접 보내기',
 
       'statusLoading': '브라우저에서 PDF를 읽는 중…',
       'statusNoMatch': '프리셋에 걸린 항목이 없습니다. 페이지 위를 드래그해 직접 검은 상자를 그려 보세요.',
@@ -232,6 +234,16 @@
       var k = nodes[i].getAttribute('data-i18n');
       var d = I18N[state.lang];
       if (d[k] != null) nodes[i].textContent = d[k];
+    }
+    var phNodes = document.querySelectorAll('[data-i18n-ph]');
+    for (var pi = 0; pi < phNodes.length; pi++) {
+      var pk = phNodes[pi].getAttribute('data-i18n-ph');
+      if (d[pk] != null) phNodes[pi].setAttribute('placeholder', d[pk]);
+    }
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var ai = 0; ai < ariaNodes.length; ai++) {
+      var ak = ariaNodes[ai].getAttribute('data-i18n-aria');
+      if (d[ak] != null) ariaNodes[ai].setAttribute('aria-label', d[ak]);
     }
     var htmlNodes = document.querySelectorAll('[data-i18n-html]');
     for (var j = 0; j < htmlNodes.length; j++) {

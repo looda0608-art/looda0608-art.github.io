@@ -27,7 +27,7 @@
 <meta name="twitter:title" content="PDF Redactor — truly remove personal data from a PDF, in your browser">
 <meta name="twitter:description" content="Free, no upload, no sign-up. US + Korean ID, card, email, phone and bank-number presets. Masked areas are flattened into pixels so the text is gone.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Crect x='7' y='12' width='18' height='12' rx='2' fill='%23f87171'/%3E%3Cpath d='M11 12V9a5 5 0 0 1 10 0v3' fill='none' stroke='%234fd1c5' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216183102">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -457,50 +457,26 @@
     <p class="footer-note" data-i18n="footer-note">PDF Redactor · runs locally in your browser · no upload, no sign-up · not a substitute for legal advice.</p>
   </div>
 
-  <!-- kmong-cta:start -->
-  <aside class="kmc" aria-label="Kmong services">
-    <div class="kmc-in">
-      <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
-      <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
-      <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
-    </div>
-    <div class="kmc-act">
-      <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
-      <a class="kmc-lnk" href="https://kmong.com/@생활자동화노트" target="_blank" rel="noopener noreferrer">All services</a>
-    </div>
-  </aside>
-  <style>
-  .kmc{max-width:1080px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#111c2e;border:1px solid #22304a;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
-  .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
-  .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7dd3fc;background:rgba(125,211,252,.12);border-radius:999px;padding:3px 9px;margin-bottom:8px}
-  .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#f1f5f9;letter-spacing:-.01em;text-align:left}
-  .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#94a3b8;text-align:left}
-  .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-  .kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
-  .kmc-btn:hover{opacity:.85}
-  .kmc-lnk{font-size:12.5px;color:#94a3b8;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-  </style>
-  <!-- kmong-cta:end -->
 <!-- ideabox:start -->
-<aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+<aside class="idb" aria-label="Request a tool or report a problem" data-i18n-aria="idb-aria">
   <div class="idb-in">
-    <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
-    <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
-    <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+    <span class="idb-tag" data-i18n="idb-tag">💡 Missing tool · broken page</span>
+    <p class="idb-t" data-i18n="idb-t">Tell us in one line what you need</p>
+    <p class="idb-d"><span data-i18n="idb-d">Anonymous, no sign-up · new tools are built from these requests</span><br><span class="idb-e" data-i18n="idb-e">Korean is fine too.</span></p>
   </div>
   <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
     <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
     <div class="idb-row">
-      <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
-      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
-      <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      <label class="idb-sr" for="idb-q" data-i18n="idb-q">The tool you want or the problem you hit</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" data-i18n-ph="idb-ph" placeholder="e.g. HSA contribution limit checker / the result is cut off">
+      <button class="idb-b" id="idb-btn" type="submit" data-i18n="idb-btn">Send</button>
     </div>
     <div class="idb-meta">
       <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
-      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer" data-i18n="idb-lnk">Open the form directly</a>
     </div>
   </form>
-  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Tool request form" aria-hidden="true" tabindex="-1"></iframe>
 </aside>
 <style>
 .idb{max-width:1080px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
@@ -533,17 +509,19 @@
   var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
       b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
       sk=document.getElementById('idb-sink');
-  var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+  var TEN={send:"Send",sending:"Sending…",done:"Received — thank you!",empty:"One line is enough."};
+  var TKO={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+  function TT(){return (document.documentElement.lang==='ko')?TKO:TEN;}
   f.addEventListener('submit',function(e){
-    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+    if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=TT().empty;q.focus();return;}
     pg.value=location.href;
-    b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+    b.disabled=true;b.textContent=TT().sending;ok.className='idb-ok';ok.textContent='';
     try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
   });
   if(sk)sk.addEventListener('load',function(){
     if(!b.disabled)return;
-    b.disabled=false;b.textContent=T.send;
-    ok.className='idb-ok idb-done';ok.textContent=T.done;
+    b.disabled=false;b.textContent=TT().send;
+    ok.className='idb-ok idb-done';ok.textContent=TT().done;
     try{f.reset();}catch(_){}
     try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
   });
@@ -552,18 +530,18 @@
 <!-- ideabox:end -->
 <!-- eat:start -->
 <aside class="eat">
-  <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 PDF 표준</span></span></p>
+  <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">About this tool</span><span><b data-i18n="eat-k-op">Operated by</b> <span data-i18n="eat-v-op">LoodaTools</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">로컬 브라우저 처리(파일 서버 업로드 0건) · 공개 PDF 표준</span></span></p>
   <p class="eat-note" data-i18n="eat-note">PDF는 브라우저 탭 안에서만 읽고 다시 써서 저장하며 서버로 전송되지 않습니다. 법률 자문이 아니므로 제출 전 결과를 미리보기로 확인하세요.</p>
 </aside>
-<style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
+<style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-row a{color:inherit;text-decoration:underline;text-underline-offset:2px}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
 <!-- eat:end -->
 
 
 </footer>
 
-<script src="vendor/pdf.min.js?v=20261216183102"></script>
-<script src="vendor/pdf-lib.min.js?v=20261216183102"></script>
-<script src="detector.js?v=20261216183102"></script>
-<script src="app.js?v=20261216183102"></script>
+<script src="vendor/pdf.min.js?v=20261217a"></script>
+<script src="vendor/pdf-lib.min.js?v=20261217a"></script>
+<script src="detector.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>
