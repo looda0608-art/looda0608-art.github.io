@@ -17,6 +17,7 @@ import base64
 import json
 import os
 import statistics
+import subprocess
 import sys
 import time
 import urllib.error
@@ -185,6 +186,66 @@ def aggregate(results):
     return realms, houses
 
 
+def _git(args, cwd, check=False):
+    r = subprocess.run(["git", *args], cwd=cwd, text=True, capture_output=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} :: {r.stderr.strip()}")
+    return r
+
+
+def publish_data(repo_root, rel_paths, retries=5):
+    """수집 결과를 커밋하고 main 에 올린다(수동 실행 때는 호출하지 않는다).
+
+    2026-12-17까지 워크플로 마지막 단계의 `git push` 가 하루 몇 번
+    `! [rejected] main -> main (fetch first)` 로 실패했다. 수집에 2~3분이 걸리는
+    동안 POE2 시세 갱신 등 다른 파이프라인이 먼저 main 에 push 해서 생기는
+    non-fast-forward 이고, 수집 결과는 매번 새로 만든 값이므로 최신 main 위에
+    다시 얹어 재시도하면 된다. (워크플로 파일 수정은 저장소 앱에 workflows
+    권한이 없어 막히므로 스크립트에서 처리한다. 이미 올렸다면 워크플로의
+    커밋 단계는 'no changes' 로 끝나 실행이 성공한다.)
+    """
+    if _git(["rev-parse", "--is-inside-work-tree"], repo_root).returncode != 0:
+        print("      ! git 저장소가 아니어서 커밋을 건너뜀", file=sys.stderr)
+        return False
+    _git(["config", "user.name", "wow-ah-bot"], repo_root)
+    _git(["config", "user.email", "actions@users.noreply.github.com"], repo_root)
+    _git(["add", *rel_paths], repo_root, check=True)
+    if _git(["diff", "--cached", "--quiet"], repo_root).returncode == 0:
+        print("      커밋할 변경 없음", flush=True)
+        return True
+
+    snapshot = {}
+    for rel in rel_paths:
+        with open(os.path.join(repo_root, rel), "rb") as f:
+            snapshot[rel] = f.read()
+
+    def commit():
+        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        _git(["commit", "-m", f"chore(wow-ah): 경매장 시세 자동 갱신 {stamp}"],
+             repo_root, check=True)
+
+    commit()
+    for attempt in range(1, retries + 1):
+        if _git(["push", "origin", "HEAD:main"], repo_root).returncode == 0:
+            print(f"      push 완료(시도 {attempt}회)", flush=True)
+            return True
+        print(f"      push 거부됨 · 최신 main 위에서 재시도 {attempt}/{retries}", flush=True)
+        time.sleep(2 * attempt)
+        if _git(["fetch", "--depth=1", "origin", "main"], repo_root).returncode != 0:
+            continue
+        _git(["reset", "--hard", "FETCH_HEAD"], repo_root, check=True)
+        for rel, blob in snapshot.items():
+            with open(os.path.join(repo_root, rel), "wb") as f:
+                f.write(blob)
+        _git(["add", *rel_paths], repo_root, check=True)
+        if _git(["diff", "--cached", "--quiet"], repo_root).returncode == 0:
+            print("      최신 main 에 같은 데이터가 이미 있음", flush=True)
+            return True
+        commit()
+    print("      ! 경매장 데이터 push 가 재시도 끝에 실패", file=sys.stderr)
+    return False
+
+
 def item_name(token, iid):
     d = api(f"{API}/data/wow/item/{iid}?namespace={NS_STATIC}&locale={LOCALE}", token,
             tries=2, timeout=60)
@@ -296,6 +357,15 @@ def main():
     left = len([i for i in need if str(i) not in names])
     print(f"[4/4] 완료 · 아이템 {total}종 · 이름 {len(names)}종(남음 {left}) · {time.time()-t0:.0f}s",
           flush=True)
+
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        repo_root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+        rels = [os.path.relpath(os.path.abspath(os.path.join(args.out, name)), repo_root)
+                for name in ("forever-kr.json", "items-ko.json")]
+        rels = [p.replace(os.sep, "/") for p in rels]
+        print("[publish] 수집 결과 커밋·푸시", flush=True)
+        if not publish_data(repo_root, rels):
+            sys.exit("경매장 데이터 push 실패")
 
 
 if __name__ == "__main__":
