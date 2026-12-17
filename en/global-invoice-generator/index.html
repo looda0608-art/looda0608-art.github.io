@@ -339,7 +339,7 @@ table.d td:first-child{white-space:normal}
 
   <section class="card quick" aria-labelledby="qa">
     <h2 id="qa">Short answer</h2>
-    <p class="quick-p">A royalty invoice is the bill you send a licensee after it reports sales. Multiply net sales by the royalty rate on every line, add the lines, subtract the withholding tax the payer is obliged to take out, and show what is left as the amount due. This page does that from your spreadsheet in three steps: upload the file, confirm the column mapping, print or save as PDF.</p>
+    <p class="quick-p">A royalty invoice is the bill you send a licensee after it reports sales. Multiply net sales by the royalty rate on every line, add the lines, subtract the withholding tax the payer is obliged to take out, and show what is left as the amount due. This page does that from your spreadsheet in three steps: upload the file, confirm the column mapping, print or save as PDF. It is free, needs no account or login, and the file never leaves the browser tab.</p>
     <p class="quick-facts"><span>Free</span><span>No sign-in</span><span>No upload</span><span>A4 and US Letter</span><span>Withholding tax built in</span></p>
   </section>
 
@@ -1026,6 +1026,13 @@ function rowTaxRate(it){
 function hasRowTax(){
   return items.some(function(it){ return it.tax !== "" && it.tax != null && num(it.tax) > 0; });
 }
+function uniformRowRate(){
+  var vals = items.filter(function(it){ return it.tax !== "" && it.tax != null && num(it.tax) > 0; })
+                  .map(function(it){ return num(it.tax); });
+  if(!vals.length) return null;
+  for(var i = 1; i < vals.length; i++){ if(Math.abs(vals[i] - vals[0]) > 1e-9) return null; }
+  return vals[0];
+}
 function totals(){
   var sales = 0, sub = 0, tax = 0;
   items.forEach(function(it){
@@ -1114,9 +1121,15 @@ function renderPaper(){
 
   var rate = num(R.taxRate) * 100;
   var perRow = mode === "roy" && hasRowTax();
-  var taxName = (R.taxLabel || "") + (perRow ? "" : " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)");
+  var effRate = perRow ? uniformRowRate() : null;
+  var shownRate = (effRate != null) ? effRate : rate;
+  var rateTxt = (shownRate % 1 ? shownRate.toFixed(1) : Math.round(shownRate)) + "%";
+  var showAdd = !/[()\d%]/.test(R.taxLabel || "") && (perRow ? (effRate != null) : (rate > 0));
+  var showDeduct = perRow ? (effRate != null) : (rate > 0);
   var taxVal = (R.taxMode === "deduct") ? fmtMoney(-t.tax) : fmtMoney(t.tax);
-  var taxLbl = (R.taxMode === "deduct" && L.wht) ? (L.wht + (perRow ? "" : " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)")) : taxName;
+  var taxLbl = (R.taxMode === "deduct" && L.wht)
+    ? (L.wht + (showDeduct ? " (" + rateTxt + ")" : ""))
+    : ((R.taxLabel || "") + (showAdd ? " (" + rateTxt + ")" : ""));
 
   var totalRows = "";
   if(mode === "roy"){
