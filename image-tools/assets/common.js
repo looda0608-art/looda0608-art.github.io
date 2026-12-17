@@ -66,23 +66,26 @@
   /* --- 사이트 공통 «💡 원하는 툴 · 불편한 점» 배너(ideabox)를 한·영으로 맞춘다.
      마크업은 공통 배너(다른 페이지와 동일)를 그대로 두고, 이 페이지에서만 문구를 바꾼다. --- */
   var IDB_EN = {
+    aria: 'Request a tool · report a problem',
     tag: '💡 Request a tool · report a problem',
-    title: 'A calculator that is missing, or a step that blocked you — one line is enough',
-    desc: 'No sign-in, sent anonymously · new tools come from these reports',
-    ph: 'e.g. jeonse loan interest calculator / the result gets cut off',
+    title: 'Missing a tool, or a problem?',
+    rl: 'One-line note',
+    desc: 'No sign-in, anonymous',
+    ph: 'e.g. resize a 3×4 ID photo / the result gets cut off',
     send: 'Send',
-    link: 'Open the form'
+    link: 'Open the form directly'
   };
   var IDB_MSG = {
     '보내기': 'Send', '보내는 중…': 'Sending…',
-    '접수됐습니다. 고맙습니다!': 'Received — thank you!',
-    '한 줄만 적어 주세요.': 'Please write one line.'
+    '접수됐습니다. 고맙습니다!': 'Got it — thank you!',
+    '한 줄만 적어 주세요.': 'Please write one line first.'
   };
 
   function localizeIdeaBox() {
     var box = document.querySelector('.idb');
     if (!box) return;
-    var tag = box.querySelector('.idb-tag'), ttl = box.querySelector('.idb-t'), d = box.querySelector('.idb-d'),
+    var tag = box.querySelector('.idb-tag'), ttl = box.querySelector('.idb-t'),
+        rl = box.querySelector('.idb-rl'), d = box.querySelector('.idb-d'),
         inp = box.querySelector('#idb-q'), lnk = box.querySelector('.idb-lnk');
     function keep(el, key, val) {
       if (!el) return;
@@ -95,8 +98,10 @@
     }
     keep(tag, 'orig', IDB_EN.tag);
     keep(ttl, 'orig', IDB_EN.title);
-    keep(d, 'origHtml', IDB_EN.desc);
+    keep(rl, 'orig', IDB_EN.rl);
+    keep(d, 'orig', IDB_EN.desc);
     keep(lnk, 'orig', IDB_EN.link);
+    if (lang === 'en') box.setAttribute('aria-label', IDB_EN.aria);
     if (inp) {
       if (inp.dataset.origPh == null) inp.dataset.origPh = inp.getAttribute('placeholder') || '';
       inp.setAttribute('placeholder', lang === 'en' ? IDB_EN.ph : inp.dataset.origPh);
