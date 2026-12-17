@@ -112,7 +112,10 @@ h3{font-size:14.5px;margin:14px 0 6px;color:var(--acc2)}
   background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
 .field input:focus,.field select:focus{outline:2px solid var(--acc)}
 .sw{display:flex;align-items:center;gap:8px;font-size:12.4px;font-weight:700;color:var(--muted);margin-top:2px}
-.sw input{width:auto;accent-color:var(--acc);transform:scale(1.15)}
+.sw input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:40px;height:23px;border-radius:999px;background:#2b3742;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--acc);border-color:var(--acc)}
+.sw input:checked::after{left:19px}
 .btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
 .btn{appearance:none;border:0;font:inherit;font-size:13px;font-weight:800;padding:11px 15px;border-radius:11px;cursor:pointer}
 .btn.p{background:var(--acc);color:#08111a}
