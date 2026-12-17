@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보우아마존 공속·패힛 컷 계산기 (디아2R 3.4·시즌16)</title>
+<meta name="description" content="활 베이스와 파나티시즘, 장비 공속만 넣으면 디아2R 보우아마존의 멀티샷·가이드 애로우 프레임, 스트레이프 5/3/7 시퀀스, 다음 프레임까지 남은 공속 %, 패힛 컷까지 0.1초 만에 계산합니다. EIAS 공식 그대로, 로그인·설치 없이 무료.">
+<meta name="keywords" content="보우아마존 공속, 디아2R 공속 계산기, 이터니티 보우아마존, 파나티시즘 공속, EIAS 계산, 스트레이프 프레임, 멀티샷 프레임, 그랜드 메이트론 보우, 마트리어컬 보우, 패힛 컷, 디아블로2 레저렉션 시즌16">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0b0a07">
+<link rel="canonical" href="https://loodatools.com/d2r-bowazon-ias/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg">
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="보우아마존 공속·패힛 컷 계산기">
+<meta property="og:title" content="보우아마존 공속·패힛 컷 계산기 (디아2R)">
+<meta property="og:description" content="활·파나티시즘·장비 공속 3개만 넣으면 멀티샷·스트레이프 프레임과 다음 컷까지 남은 공속이 바로 나옵니다.">
+<meta property="og:url" content="https://loodatools.com/d2r-bowazon-ias/">
+<meta property="og:image" content="https://loodatools.com/d2r-bowazon-ias/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="보우아마존 공속·패힛 컷 계산기 (디아2R)">
+<meta name="twitter:description" content="멀티샷·스트레이프 프레임과 다음 프레임까지 남은 공속을 3개 입력으로.">
+<meta name="twitter:image" content="https://loodatools.com/d2r-bowazon-ias/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%F0%9F%8F%B9%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "보우아마존 공속·패힛 컷 계산기 (디아2R)",
+      "alternateName": "D2R Bowazon IAS / FHR breakpoint calculator",
+      "url": "https://loodatools.com/d2r-bowazon-ias/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": ["ko-KR", "en-US"],
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "활 베이스(WSM)와 파나티시즘(광신) 레벨, 장비 합산 공속을 넣으면 EIAS 공식으로 멀티샷·가이드 애로우·스트레이프 프레임과 다음 프레임까지 남은 공속 %, 패힛(FHR) 컷을 계산합니다.",
+      "featureList": [
+        "EIAS = floor(120×IAS/(120+IAS)) + 스킬 공속 − WSM 공식 적용",
+        "멀티샷·가이드 애로우 프레임과 초당 발사 수",
+        "스트레이프 시퀀스(5/3/7 등)와 10발 소요 시간",
+        "다음 프레임까지 남은 공속 % 와 프레임별 필요 공속 표",
+        "아마존 패힛 0/6/13/20/32/52/86/174 컷",
+        "원클릭 예시·결과 요약 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "파나티시즘(광신)은 공속 계산에서 어떻게 더해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "장비 공속은 floor(120×IAS/(120+IAS))로 감쇠되지만, 파나티시즘의 스킬 공속은 감쇠 없이 그대로 더해집니다. 그래서 신뢰 용병 15레벨(33%)처럼 스킬 공속이 붙으면 같은 장비 공속이라도 프레임이 한두 단계 빨라집니다. 이 계산기는 EIAS = floor(120×IAS/(120+IAS)) + 스킬 공속 − WSM 공식을 그대로 씁니다."}},
+        {"@type": "Question", "name": "그랜드 메이트론 보우로 7프레임이 되려면 공속이 얼마나 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "그랜드 메이트론 보우는 WSM +10입니다. 파나티시즘이 없으면 298%가 필요해 사실상 불가능하고, 신뢰 용병 15레벨(33%)이 있으면 92%에서 7프레임이 됩니다. 마트리어컬 보우(WSM -10)는 같은 파나 14~15에서 44%로 7프레임이 나옵니다."}},
+        {"@type": "Question", "name": "스트레이프는 왜 멀티샷과 프레임이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "스트레이프는 한 번의 시퀀스로 여러 발을 쏘는 기술이라 첫 발·연속 발·마무리가 따로 계산됩니다. 그래서 5/3/7처럼 세 숫자로 표시되고, 같은 공속에서 멀티샷보다 훨씬 적은 공속으로 최고 속도에 도달합니다. 윈드포스(+10) 기준 80%에서 5/3/7, 120%에서 4/2/7, 157%에서 4/2/6이 됩니다."}},
+        {"@type": "Question", "name": "공속 1% 차이로 프레임이 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "바뀝니다. 프레임은 EIAS가 정수 문턱을 넘을 때만 줄어들기 때문에 91%와 92%처럼 1% 차이에서 한 프레임이 갈립니다. 이 계산기는 현재 프레임과 다음 프레임까지 남은 공속 %를 함께 보여 주므로, 장비를 바꿀 때 낭비되는 공속을 바로 알 수 있습니다."}},
+        {"@type": "Question", "name": "패힛(FHR) 컷도 같이 봐야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보우아마존은 맞고 나서 회복이 느리면 사냥 중 딜로스가 커집니다. 아마존 패힛은 0/6/13/20/32/52/86/174%에서 프레임이 줄어들며, 86%에서 5프레임, 174%에서 4프레임이 됩니다. 남는 장비 칸에 패힛을 넣을지 판단할 때 이 계산기의 패힛 칸을 같이 보세요."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://loodatools.com/"},
+        {"@type": "ListItem", "position": 2, "name": "보우아마존 공속·패힛 컷 계산기", "item": "https://loodatools.com/d2r-bowazon-ias/"}
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{--bg:#0b0a07;--panel:#15120c;--panel2:#110f0a;--line:#2a2318;--line2:#3a3020;
+  --text:#efe6d3;--muted:#a2977f;--gold:#f0c46a;--gold2:#ffd98a;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:940px;padding:14px 12px 40px;background:radial-gradient(900px 420px at 50% -160px,#2a2213 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#e3c07a}
+header{text-align:center;padding:4px 0 8px;position:relative}
+h1{font-size:clamp(19px,5.1vw,26px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.3}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:12.7px;margin:0}
+.langbtn{position:absolute;right:0;top:2px;appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--gold);
+  font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.lead{background:linear-gradient(180deg,#1b160d,#14110b);border:1px solid var(--line2)}
+.lead p{margin:0;font-size:14.2px;line-height:1.6}
+.lead b{color:var(--gold2)}
+h2{font-size:16.5px;margin:0 0 9px;letter-spacing:-.01em}
+h3{font-size:14.5px;margin:14px 0 6px;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.field{min-width:0}
+.field label{display:block;font-size:11.8px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.field input,.field select{width:100%;font:inherit;font-size:16px;font-weight:800;padding:11px 10px;border-radius:11px;
+  border:1px solid var(--line2);background:#0e0c08;color:var(--text);appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:0}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chip{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font:inherit;font-size:12px;font-weight:800;
+  padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--gold2);border-color:var(--gold)}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.btn{appearance:none;border:0;font:inherit;font-size:13px;font-weight:800;padding:11px 15px;border-radius:11px;cursor:pointer}
+.btn.p{background:#f0c46a;color:#241a00}
+.btn.s{background:#191510;color:var(--gold2);border:1px solid var(--line2)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.rbox{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 10px;min-width:0}
+.rbox .k{font-size:11.3px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}
+.rbox .v{font-size:clamp(20px,5.6vw,25px);font-weight:900;color:var(--gold2);line-height:1.1;letter-spacing:-.02em}
+.rbox .v small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0}
+.rbox .n{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.rbox.ok .v{color:var(--ok)}
+.rbox.warn .v{color:var(--warn)}
+.eias{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px;
+  background:#0f0d08;border:1px dashed var(--line2);border-radius:12px;padding:9px 11px;font-size:12.4px;color:var(--muted)}
+.eias b{color:var(--text);font-size:14px}
+table.d{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:8px}
+table.d th{font-size:11px;color:var(--muted);text-align:right;padding:0 5px 6px;font-weight:800;white-space:nowrap}
+table.d td{padding:7px 5px;border-top:1px solid #221c12;text-align:right;white-space:nowrap}
+table.d td:first-child,table.d th:first-child{text-align:left}
+table.d tr.cur td{background:#241d10;color:var(--gold2);font-weight:800}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:6px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cmp th{background:#191510;font-size:11.5px;color:var(--gold2)}
+.cmp td b{color:var(--gold2)}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+.guide p{font-size:13.6px;margin:0 0 9px;line-height:1.68}
+.guide ul,.guide ol{margin:0 0 10px;padding-left:19px;font-size:13.6px;line-height:1.68}
+.guide li{margin-bottom:4px}
+code{background:#0f0d08;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.4px;color:var(--gold2)}
+.formula{background:#0f0d08;border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font-size:13px;overflow-x:auto}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
+details summary{cursor:pointer;font-size:13.4px;font-weight:800;color:var(--gold2);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"Q ";color:var(--muted)}
+details .a{font-size:13px;color:var(--text);margin-top:7px;line-height:1.65}
+.ad-slot{margin:14px auto;min-height:0;padding:0 12px}
+.ad-slot:not([hidden]){min-height:280px;margin:18px auto}
+.nsb{margin:14px 0}
+.nsb-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nsb-k{font-size:10.5px;letter-spacing:.08em;font-weight:900;color:#2b1d00;background:var(--gold);border-radius:999px;padding:3px 8px}
+.nsb-h h2{margin:0;font-size:14px}
+.nsb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nsb-card{display:block;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.nsb-card b{display:block;font-size:12.6px;color:var(--gold2);margin-bottom:3px}
+.nsb-card span{display:block;font-size:11.4px;color:var(--muted);line-height:1.4}
+.eat-row{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.6px;color:var(--muted);border:1px solid var(--line);
+  background:var(--panel2);border-radius:11px;padding:9px 11px;margin:11px 0}
+.eat-tag{font-weight:900;color:var(--gold)}
+.eat-row b{color:var(--text)}
+footer{font-size:11.6px;color:var(--muted);text-align:center;line-height:1.6;margin-top:16px}
+footer a{margin:0 4px}
+/* 제보 배너 */
+.idb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:14px;padding:14px;margin:14px 0 6px}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;text-align:left;letter-spacing:-.01em}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-r{display:flex;gap:7px;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:#0e0c08;color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.45}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap}
+.idb-b:disabled{opacity:.6}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html[lang="en"] .ko{display:none}
+html[lang="ko"] .en{display:none}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr}
+  .nsb-grid{grid-template-columns:1fr}
+  .idb{padding:13px}
+  .idb-t{font-size:14.2px}
+  .langbtn{position:static;display:inline-block;margin:0 0 6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="langbtn" id="langBtn" type="button" aria-label="Language">EN</button>
+  <h1 id="h1">🏹 보우아마존 <span>공속·패힛 컷</span> 계산기</h1>
+  <p class="sub" id="sub">디아블로2 레저렉션 3.4 · 시즌16 / EIAS 공식 그대로 · 3개만 넣으면 10초</p>
+</header>
+
+<main>
+  <section class="card lead">
+    <p class="ko"><b>활·파나티시즘·장비 공속 세 개만 넣으면</b> 멀티샷·가이드 애로우 프레임, 스트레이프 시퀀스(5/3/7 등), 다음 프레임까지 남은 공속 %, 패힛 컷이 한 화면에서 바로 나옵니다. 계산은 게임 애니메이션에서 나온 EIAS 공식으로 이 브라우저 안에서만 돌고, 입력값은 저장도 전송도 하지 않습니다.</p>
+    <p class="en">Put in three values — bow base, Fanaticism level and your gear IAS — and you get Multishot / Guided Arrow frames, the Strafe sequence (5/3/7 and so on), the IAS still missing for the next frame and the FHR cut, all on one screen. The maths is the game's own EIAS formula and it runs only in this browser: nothing you type is stored or sent.</p>
+  </section>
+
+  <section class="card" aria-labelledby="calcH">
+    <h2 id="calcH"><span class="ko">공속·패힛 계산</span><span class="en">IAS &amp; FHR input</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="bow"><span class="ko">활 베이스 (무기 속도)</span><span class="en">Bow base (WSM)</span></label>
+        <select id="bow">
+          <option value="-10">마트리어컬 보우 (아마존) · -10</option>
+          <option value="10" selected>그랜드 메이트론 보우 (아마존) · +10</option>
+          <option value="10">하이드라 보우 / 윈드포스 · +10</option>
+          <option value="10">크루세이더 보우 · +10</option>
+          <option value="0">다이아몬드 보우 · 0</option>
+          <option value="0">쉐도우 보우 · 0</option>
+          <option value="0">워드 보우 · 0</option>
+          <option value="-10">그레이트 보우 · -10</option>
+          <option value="-10">블레이드 보우 · -10</option>
+          <option value="10">고딕 보우 · +10</option>
+          <option value="5">엣지 보우 · +5</option>
+          <option value="custom"><span class="ko">직접 입력</span><span class="en">Custom WSM</span></option>
+        </select>
+      </div>
+      <div class="field" id="wsmWrap" hidden>
+        <label for="wsm"><span class="ko">WSM 직접 입력 (−30 ~ +20)</span><span class="en">Custom WSM (−30 to +20)</span></label>
+        <input id="wsm" type="number" value="0" min="-30" max="20" step="5" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="fanat"><span class="ko">파나티시즘(광신) 레벨</span><span class="en">Fanaticism level</span></label>
+        <select id="fanat">
+          <option value="0" selected><span class="ko">없음 (0%)</span><span class="en">None (0%)</span></option>
+          <option value="12">12 레벨 (31%)</option>
+          <option value="13">13 레벨 (32%)</option>
+          <option value="14">14 레벨 (33%)</option>
+          <option value="15">15 레벨 (33%) · 신뢰</option>
+          <option value="16">16 레벨 (34%)</option>
+          <option value="20">20 레벨 (35%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="skill"><span class="ko">기타 스킬 공속 % (허슬·버스트 등)</span><span class="en">Other skill IAS % (Burst, Hustle)</span></label>
+        <input id="skill" type="number" value="0" min="0" max="80" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="ias"><span class="ko">장비 합산 공속 (%)</span><span class="en">Total gear IAS (%)</span></label>
+        <input id="ias" type="number" value="92" min="0" max="400" step="1" inputmode="numeric">
+        <div class="chips">
+          <button class="chip" type="button" data-ias="15">15</button>
+          <button class="chip" type="button" data-ias="35">35</button>
+          <button class="chip" type="button" data-ias="44">44</button>
+          <button class="chip" type="button" data-ias="50">50</button>
+          <button class="chip" type="button" data-ias="60">60</button>
+          <button class="chip" type="button" data-ias="80">80</button>
+          <button class="chip" type="button" data-ias="92">92</button>
+          <button class="chip" type="button" data-ias="142">142</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fhr"><span class="ko">패힛(FHR) %</span><span class="en">FHR (%)</span></label>
+        <input id="fhr" type="number" value="0" min="0" max="700" step="1" inputmode="numeric">
+        <div class="chips">
+          <button class="chip" type="button" data-fhr="20">20</button>
+          <button class="chip" type="button" data-fhr="32">32</button>
+          <button class="chip" type="button" data-fhr="52">52</button>
+          <button class="chip" type="button" data-fhr="86">86</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="res">
+      <div class="rbox" id="msBox">
+        <span class="k"><span class="ko">멀티샷 · 가이드</span><span class="en">Multishot · Guided</span></span>
+        <span class="v" id="msFrames">7<small> f</small></span>
+        <span class="n" id="msNote"></span>
+      </div>
+      <div class="rbox" id="stBox">
+        <span class="k"><span class="ko">스트레이프</span><span class="en">Strafe</span></span>
+        <span class="v" id="stSeq">5/3/7</span>
+        <span class="n" id="stNote"></span>
+      </div>
+      <div class="rbox" id="fhrBox">
+        <span class="k"><span class="ko">패힛 회복</span><span class="en">Hit recovery</span></span>
+        <span class="v" id="fhrFrames">11<small> f</small></span>
+        <span class="n" id="fhrNote"></span>
+      </div>
+    </div>
+    <div class="eias">
+      <span style="flex:1 1 auto"><span class="ko">유효 공속</span><span class="en">Effective IAS</span> <b id="eiasOut">75</b> · <span class="ko">스킬</span><span class="en">skill</span> <b id="skillOut">33</b> · <span class="ko">WSM</span><span class="en">WSM</span> <b id="wsmOut">+10</b></span>
+      <span id="msNext" style="color:var(--gold2);font-weight:800"></span>
+    </div>
+
+    <div class="btns">
+      <button class="btn p" id="sampleBtn" type="button"><span class="ko">예시 넣기 (신뢰 용병 15파나 + GMB)</span><span class="en">Try sample (Faith 15 + GMB)</span></button>
+      <button class="btn s" id="copyBtn" type="button"><span class="ko">결과 복사</span><span class="en">Copy summary</span></button>
+      <button class="btn s" id="resetBtn" type="button"><span class="ko">초기화</span><span class="en">Reset</span></button>
+    </div>
+    <p class="note"><span class="ko" id="copyNote">결과는 입력하는 즉시 갱신됩니다. 서버로 나가는 값은 없습니다.</span><span class="en">Results update as you type. Nothing leaves your device.</span></p>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="bpTableH">
+    <h2 id="bpTableH"><span class="ko">이 세팅의 프레임별 필요 공속</span><span class="en">IAS needed per frame for this setup</span></h2>
+    <div class="scroll">
+      <table class="d" id="bpTable">
+        <thead>
+          <tr>
+            <th><span class="ko">프레임</span><span class="en">Frames</span></th>
+            <th><span class="ko">초당 발사</span><span class="en">Per second</span></th>
+            <th><span class="ko">필요 공속</span><span class="en">IAS needed</span></th>
+            <th><span class="ko">필요 EIAS</span><span class="en">EIAS</span></th>
+          </tr>
+        </thead>
+        <tbody id="bpBody"></tbody>
+      </table>
+    </div>
+    <p class="note"><span class="ko">필요 공속은 장비 공속(IAS)만 셉니다. 파나티시즘·허슬 같은 스킬 공속은 이미 위에서 더해져 있습니다.</span><span class="en">“IAS needed” counts gear IAS only; Fanaticism and other skill IAS are already included above.</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="cmpH">
+    <h2 id="cmpH"><span class="ko">무거운 시뮬레이터 대신 10초 컷</span><span class="en">Ten seconds instead of a heavy simulator</span></h2>
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th><span class="ko">항목</span><span class="en">Item</span></th>
+          <th><span class="ko">캐릭터 플래너·시뮬레이터</span><span class="en">Character planner / simulator</span></th>
+          <th><span class="ko">엑셀·손계산</span><span class="en">Spreadsheet by hand</span></th>
+          <th><span class="ko">이 페이지</span><span class="en">This page</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ko">첫 화면까지</span><span class="en">Time to first result</span></td>
+          <td>수 MB 스크립트 · 수 초</td>
+          <td><span class="ko">파일 열고 공식 입력</span><span class="en">Open file, type formula</span></td>
+          <td><b><span class="ko">약 0.1초 · 50KB(전송 16KB)</span><span class="en">~0.1 s · 50 KB (16 KB gzipped)</span></b></td>
+        </tr>
+        <tr>
+          <td><span class="ko">입력</span><span class="en">Input</span></td>
+          <td><span class="ko">캐릭터 전체 세팅</span><span class="en">Whole character setup</span></td>
+          <td><span class="ko">EIAS 직접 계산</span><span class="en">EIAS by hand</span></td>
+          <td><b><span class="ko">활·파나·공속 3개</span><span class="en">Three values</span></b></td>
+        </tr>
+        <tr>
+          <td><span class="ko">출력</span><span class="en">Output</span></td>
+          <td><span class="ko">표 전체에서 눈으로 찾기</span><span class="en">Hunt the full table</span></td>
+          <td><span class="ko">현재 프레임만</span><span class="en">Current frame only</span></td>
+          <td><b><span class="ko">프레임+남은 공속+다음 컷</span><span class="en">Frame, missing IAS, next cut</span></b></td>
+        </tr>
+        <tr>
+          <td><span class="ko">폰(390px)</span><span class="en">Phone (390 px)</span></td>
+          <td><span class="ko">확대·가로 스크롤</span><span class="en">Zoom and side-scroll</span></td>
+          <td><span class="ko">사실상 불가</span><span class="en">Impractical</span></td>
+          <td><b><span class="ko">한 화면, 넘침 0</span><span class="en">One screen, no overflow</span></b></td>
+        </tr>
+        <tr>
+          <td><span class="ko">계정·로그인</span><span class="en">Account / login</span></td>
+          <td><span class="ko">필요한 경우 많음</span><span class="en">Often required</span></td>
+          <td>-</td>
+          <td><b><span class="ko">없음·무료</span><span class="en">None, free</span></b></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card guide lang-ko" aria-labelledby="gH">
+    <h2 id="gH">공식과 실전 요령</h2>
+    <p>디아블로2의 공격 속도는 초당 25프레임 애니메이션 위에서 정해집니다. 장비 공속은 그대로 더해지지 않고 <code>120×IAS/(120+IAS)</code>로 감쇠한 뒤, 파나티시즘 같은 스킬 공속이 감쇠 없이 더해지고, 무기 자체 속도(WSM)가 빠른 쪽은 +, 느린 쪽은 −로 붙습니다. 그래서 같은 92%라도 그랜드 메이트론 보우(+10)와 마트리어컬 보우(−10)의 결과가 두 단계나 달라집니다.</p>
+    <div class="formula">EIAS = floor(120 × IAS ÷ (120 + IAS)) + 스킬 공속 − WSM<br>프레임 = ceil(3584 ÷ floor(256 × (100 + EIAS) ÷ 100)) − 1 &nbsp;(아마존 활 공격 14프레임, 25fps)</div>
+    <p>예를 들어 신뢰 용병 15레벨 파나티시즘(+33%)에 그랜드 메이트론 보우(+10), 장비 공속 92%라면 <code>floor(120×92÷212)=52</code>, <code>52+33−10=75</code>로 EIAS 75가 되고 프레임 공식에서 7프레임, 초당 3.57발이 됩니다. 여기서 공속을 1%만 빼면 EIAS 74가 되어 8프레임으로 떨어집니다. 이 계산기가 “다음 프레임까지 남은 공속”을 같이 보여 주는 이유입니다.</p>
+    <h3>스트레이프는 표가 따로입니다</h3>
+    <p>스트레이프는 한 번의 시퀀스로 여러 발을 쏘기 때문에 첫 발·연속 발·마무리가 따로 계산됩니다. 그래서 5/3/7처럼 세 숫자로 표시하고, 멀티샷보다 훨씬 낮은 공속에서 최고 속도에 닿습니다. 윈드포스(+10) 기준 80%에서 5/3/7, 120%에서 4/2/7, 157%에서 4/2/6이 되고, 신뢰 15파나 그랜드 메이트론 보우는 50%에서 4/2/6까지 갑니다. 10발을 쏘는 시간은 첫 발 + 연속 발×9 + 마무리로 계산해 초당 발사 수를 함께 보여 줍니다.</p>
+    <h3>패힛(FHR)도 한 칸에</h3>
+    <p>아마존 패힛은 0/6/13/20/32/52/86/174%에서 프레임이 줄어들고, 86%에서 5프레임(0.20초), 174%에서 4프레임이 됩니다. 사냥 중 맞으면서 밀리는 시간이 길면 딜로스가 커지므로, 공속 컷을 맞춘 뒤 남는 장비 칸에 패힛을 넣을지 이 칸으로 바로 판단하세요.</p>
+    <h3>자주 하는 실수</h3>
+    <ul>
+      <li><b>무기 공속을 장비 공속에 또 더하기.</b> 무기는 WSM으로만 들어갑니다. 무기에 박은 공속 주얼은 장비 합산에 포함하세요.</li>
+      <li><b>파나티시즘을 장비 공속에 넣기.</b> 스킬 공속은 감쇠 없이 더해지므로 따로 넣어야 계산이 맞습니다.</li>
+      <li><b>프레임 표를 다른 무기 기준으로 보기.</b> 표는 WSM마다 다릅니다. 활 베이스를 먼저 고르세요.</li>
+    </ul>
+    <h3>값의 근거</h3>
+    <p>아마존 활 공격 애니메이션(AMA1BOW, 14 frames/direction)과 패힛(AMGHBOW) 프레임은 디아블로2 레저렉션 3.4 게임 데이터에서 나온 값이고, EIAS 감쇠식은 아마존 베이신이 정리한 엔진 규칙과 d2r.org 브레이크포인트 계산기가 같은 결과를 냅니다. 파나티시즘 공속은 12레벨 31%·13레벨 32%·14~15레벨 33%로 게임 스킬 표와 일치합니다.</p>
+  </section>
+
+  <section class="card guide lang-en" hidden aria-labelledby="gHEn">
+    <h2 id="gHEn">The formula and how to use it</h2>
+    <p>Diablo II runs attacks on 25-frame animations. Gear IAS is not added straight on: it is dimmed to <code>120×IAS/(120+IAS)</code>, then skill speed such as Fanaticism is added undimmed, and the weapon's own speed (WSM) is subtracted when slow or added when fast. That is why the same 92% IAS gives a different result on a Grand Matron Bow (+10) and a Matriarchal Bow (−10).</p>
+    <div class="formula">EIAS = floor(120 × IAS ÷ (120 + IAS)) + skill IAS − WSM<br>frames = ceil(3584 ÷ floor(256 × (100 + EIAS) ÷ 100)) − 1 &nbsp;(14-frame Amazon bow attack at 25 fps)</div>
+    <p>A Faith mercenary at level 15 Fanaticism (+33%) with a Grand Matron Bow (+10) and 92% gear IAS gives <code>floor(120×92÷212)=52</code>, <code>52+33−10=75</code> EIAS, which is 7 frames — 3.57 arrows a second. Drop one single percent of IAS and EIAS falls to 74, which is 8 frames. That is why the calculator shows the IAS still missing for the next frame instead of only the current frame.</p>
+    <h3>Strafe uses its own table</h3>
+    <p>Strafe fires a sequence, so the first arrow, the follow-up arrows and the recovery are counted separately and shown as three numbers such as 5/3/7. It reaches its fastest sequence at a much lower IAS than Multishot: Windforce (+10) is 5/3/7 at 80%, 4/2/7 at 120% and 4/2/6 at 157%, while a Faith Grand Matron Bow at level 15 reaches 4/2/6 at 50%. The time for a ten-arrow volley is first + follow-up×9 + recovery, and the page turns that into arrows per second.</p>
+    <h3>Hit recovery in the same box</h3>
+    <p>Amazon FHR steps are 0/6/13/20/32/52/86/174%, giving 5 frames (0.20 s) at 86% and 4 frames at 174%. If you get knocked around while shooting you lose damage, so use the FHR line to decide whether the spare socket goes into hit recovery after the IAS cut is met.</p>
+    <h3>Three common mistakes</h3>
+    <ul>
+      <li><b>Adding the weapon's IAS twice.</b> The weapon enters only as WSM; IAS jewels inside it belong in the gear total.</li>
+      <li><b>Mixing Fanaticism into gear IAS.</b> Skill IAS is added undimmed, so it needs its own field.</li>
+      <li><b>Reading a table made for another base.</b> Every WSM has its own cut-offs; pick the bow first.</li>
+    </ul>
+    <h3>Reading the breakpoint table</h3>
+    <p>The table under the calculator is built for the base and Fanaticism level you selected, not copied from a generic list. Each row gives the frame count, the attacks per second it produces and the gear IAS that reaches it. Compare that with the gear you actually own: a Faith Grand Matron Bow at level 15 reaches 7 frames at 92%, 8 frames at 46% and 9 frames at 22%, so the jump from 46 to 92 is expensive and only worth it if the rest of the build is finished. On a Matriarchal Bow the same 7 frames arrive at 44%, which is why the faster base is popular for physical bowazons despite lower weapon damage.</p>
+    <p>Breakpoints are not evenly spaced. Between 8 and 7 frames on a Grand Matron Bow the last step costs 46% of IAS on its own, while the first steps cost 22% and 24%. That is why the missing-IAS line matters more than the current frame: it tells you whether one jewel, one glove swap or a Cat's Eye amulet actually changes anything, or whether you are two percent short and gain nothing at all.</p>
+    <h3>Strafe in practice</h3>
+    <p>Strafe is the cheapest speed in the build. On a Windforce it reaches 5/3/7 at 80% gear IAS — roughly gloves and an amulet — while Multishot on the same bow is still at 10 frames. Push to 120% and Strafe is 4/2/7, but Multishot only reaches 9 frames at 147%. If you farm dense areas with Strafe and only use Multishot for cleanup, gearing for the Strafe cut and spending the rest on damage usually beats chasing the Multishot frame.</p>
+    <p>The three numbers are the first arrow, each follow-up arrow and the recovery at the end of the volley. A ten-arrow volley therefore takes first + 9 × follow-up + recovery frames; at 5/3/7 that is 39 frames, or 1.56 seconds, which the page prints as arrows per second. Remember that one target can only be hit by one strafe arrow every four frames, so a single boss takes fewer arrows than the volley fires — the volley time is still what you are locked into.</p>
+    <h3>Which base to pick</h3>
+    <p>A Grand Matron Bow has the highest damage of the Amazon bows but the slowest base (+10), so it asks for Faith or a very deep IAS stack. A Matriarchal Bow (−10) gives up a little damage and reaches every cut two steps earlier. A Hydra Bow and Windforce sit at +10 as well, which is why Windforce needs 89% for 9 frames and 147% for 8 frames without any aura. Pick the base first, then look at the table: the same gear can be capped on one bow and two frames short on another.</p>
+    <h3>Where the numbers come from</h3>
+    <p>Amazon bow attack (AMA1BOW, 14 frames/direction) and hit recovery (AMGHBOW) frames come from Diablo II: Resurrected 3.4 game data. The EIAS dimming rule matches the Amazon Basin engine notes and the d2r.org breakpoint tool, and Fanaticism speed (31% at level 12, 32% at 13, 33% at 14–15) matches the game's skill table.</p>
+  </section>
+
+  <section class="card" aria-labelledby="faqH">
+    <h2 id="faqH"><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2>
+    <div class="lang-ko">
+      <details><summary>파나티시즘(광신)은 공속 계산에서 어떻게 더해지나요?</summary><div class="a">장비 공속은 floor(120×IAS/(120+IAS))로 감쇠되지만, 파나티시즘의 스킬 공속은 감쇠 없이 그대로 더해집니다. 그래서 신뢰 용병 15레벨(33%)이 있으면 같은 장비 공속이라도 프레임이 한두 단계 빨라집니다.</div></details>
+      <details><summary>그랜드 메이트론 보우로 7프레임이 되려면 공속이 얼마나 필요한가요?</summary><div class="a">WSM +10이라 파나티시즘이 없으면 298%가 필요해 사실상 불가능합니다. 신뢰 용병 15레벨(33%)이 있으면 92%에서 7프레임이 됩니다. 마트리어컬 보우(−10)는 파나 14~15에서 44%로 7프레임입니다.</div></details>
+      <details><summary>스트레이프는 왜 멀티샷과 프레임이 다른가요?</summary><div class="a">한 번에 여러 발을 쏘는 시퀀스 기술이라 첫 발·연속 발·마무리가 따로 계산됩니다. 그래서 5/3/7처럼 세 숫자로 표시되고, 같은 공속에서 멀티샷보다 훨씬 적은 공속으로 최고 속도에 도달합니다.</div></details>
+      <details><summary>공속 1% 차이로 프레임이 바뀌나요?</summary><div class="a">바뀝니다. EIAS가 정수 문턱을 넘을 때만 프레임이 줄어서 91%와 92%처럼 1%에서 갈립니다. 이 계산기는 남은 공속 %를 함께 보여 주므로 낭비되는 공속을 바로 알 수 있습니다.</div></details>
+      <details><summary>패힛(FHR) 컷도 같이 봐야 하나요?</summary><div class="a">보우아마존은 맞고 나서 회복이 느리면 사냥 중 딜로스가 커집니다. 아마존 패힛은 0/6/13/20/32/52/86/174%에서 줄어들며 86%에서 5프레임, 174%에서 4프레임이 됩니다.</div></details>
+    </div>
+    <div class="lang-en" hidden>
+      <details><summary>How is Fanaticism counted in the IAS maths?</summary><div class="a">Gear IAS is dimmed by floor(120×IAS/(120+IAS)); skill speed from Fanaticism is added undimmed, which is why a level 15 Faith mercenary (33%) moves you one or two frame steps for the same gear.</div></details>
+      <details><summary>How much IAS does a Grand Matron Bow need for 7 frames?</summary><div class="a">With WSM +10 and no Fanaticism it takes 298%, which is not practical. With a level 15 Faith mercenary (33%) it takes 92%. A Matriarchal Bow (−10) gets there at 44% with level 14–15 Fanaticism.</div></details>
+      <details><summary>Why is Strafe different from Multishot?</summary><div class="a">Strafe fires a sequence, so the first arrow, the follow-ups and the recovery are counted separately and shown as three numbers (5/3/7). It reaches its fastest sequence at a much lower IAS.</div></details>
+      <details><summary>Does one percent of IAS really change a frame?</summary><div class="a">Yes. Frames only drop when EIAS crosses an integer cut-off, so 91% and 92% can differ by a whole frame. The page shows the missing IAS so you can see wasted speed.</div></details>
+      <details><summary>Should I check FHR too?</summary><div class="a">Yes. A slow recovery costs damage while you are being hit. Amazon FHR steps are 0/6/13/20/32/52/86/174%, with 5 frames at 86% and 4 at 174%.</div></details>
+    </div>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle"><span class="ko">이 결과 다음에 볼 도구</span><span class="en">Next tools</span></h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/d2r-calc/"><b>디아2R 통합 계산기</b><span class="ko">패캐·패힛·패블럭 전 클래스 프레임과 룬 큐빙 손익</span><span class="en">FCR/FHR/FBR for every class, rune cubing profit</span></a>
+      <a class="nsb-card" href="https://loodatools.com/wow-ah/"><b>와우 포에버 경매장</b><span class="ko">룬·재료 시세로 이터니티 제작 원가 확인</span><span class="en">Price the runes for your Faith or Infinity</span></a>
+      <a class="nsb-card" href="https://loodatools.com/poe2-deadeye-dps/"><b>POE2 데드아이 실딜</b><span class="ko">보스 저항·관통 반영 실딜 컷 계산</span><span class="en">Boss effective DPS for a Deadeye</span></a>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
+  <div class="idb">
+    <div class="idb-in">
+      <span class="idb-tag">💡 <span class="ko">원하는 툴 · 불편한 점</span><span class="en">Tool request · problem</span></span>
+      <p class="idb-t"><span class="ko">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</span><span class="en">A missing calculator or something broken — one line is enough</span></p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <div class="idb-r">
+        <label class="idb-sr" for="idb-q">한 줄 제보</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 재벌린 공속 컷 / 결과가 잘려요">
+        <button class="idb-b" id="idb-btn" type="submit"><span class="ko">보내기</span><span class="en">Send</span></button>
+      </div>
+    </form>
+    <div class="idb-meta">
+      <span id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer"><span class="ko">폼에서 직접 보내기</span><span class="en">Open the form</span></a>
+    </div>
+    <iframe name="idb-sink" id="idb-sink" title="제보 전송" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
+
+  <p class="eat-row"><span class="eat-tag"><span class="ko">운영 정보</span><span class="en">About this page</span></span>
+    <span><b><span class="ko">운영</span><span class="en">Operated by</span></b> 생활자동화노트</span>
+    <span><b><span class="ko">최종 검토일</span><span class="en">Last reviewed</span></b> <time datetime="2026-12-17">2026-12-17</time></span>
+    <span><b><span class="ko">참고 출처</span><span class="en">Sources</span></b> <span class="ko">디아블로2 레저렉션 3.4 게임 데이터(animdata·skills) · 아마존 베이신 EIAS 규칙 · 공개 브레이크포인트 표</span><span class="en">D2R 3.4 game data (animdata, skills) · Amazon Basin EIAS rule · published breakpoint tables</span></span>
+  </p>
+
+  <footer>
+    <span class="ko">© 2026 loodatools.com · 팬 제작 도구이며 Blizzard Entertainment와 무관합니다.</span>
+    <span class="en">© 2026 loodatools.com · Fan-made tool, not affiliated with Blizzard Entertainment.</span>
+    <br><a href="https://loodatools.com/">홈</a><a href="https://loodatools.com/privacy.html">개인정보처리방침</a><a href="https://loodatools.com/contact.html">문의</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var LANG='ko';
+  var FANAT={0:0,1:14,2:18,3:20,4:23,5:25,6:26,7:27,8:28,9:29,10:30,11:31,12:31,13:32,14:33,15:33,16:34,17:34,18:34,19:34,20:35};
+  // Amazon bow attack: 14 frames/direction at speed 256, starts frame 0 -> ceil(1400/(100+EIAS))-1
+  function eiasOf(ias,skill,wsm){var d=Math.floor(120*ias/(120+ias));var e=d+skill-wsm;return Math.max(-85,Math.min(75,e));}
+  // game integer maths: animation speed component is floored, then frames rounded up
+  function framesOf(e){var den=Math.floor(256*(100+e)/100);return Math.ceil(3584/den)-1;}
+  function t(ko,en){return LANG==='ko'?ko:en;}
+  var MAX_IAS=400;
+  function iasForEias(eias,skill,wsm){
+    // smallest gear IAS whose EIAS reaches the target
+    for(var i=0;i<=MAX_IAS;i++){ if(eiasOf(i,skill,wsm)>=eias) return i; }
+    return null;
+  }
+  // Strafe sequence cut-offs, EIAS -> "first/follow/recovery"
+  var STRAFE=[[58,'4/2/6'],[50,'4/2/7'],[38,'5/3/7'],[23,'5/3/8'],[11,'6/3/9'],[0,'6/3/10'],[-8,'7/4/11'],[-999,'7/4/12']];
+  function strafeOf(e){ for(var i=0;i<STRAFE.length;i++){ if(e>=STRAFE[i][0]) return STRAFE[i]; } return STRAFE[STRAFE.length-1]; }
+  // FHR: 0/6/13/20/32/52/86/174 (and 600) -> 11/10/9/8/7/6/5/4/3 frames
+  var FHR=[[0,11],[6,10],[13,9],[20,8],[32,7],[52,6],[86,5],[174,4],[600,3]];
+  function fhrOf(v){ var f=11; for(var i=0;i<FHR.length;i++){ if(v>=FHR[i][0]) f=FHR[i][1]; } return f; }
+  function fhrNext(v){ for(var i=0;i<FHR.length;i++){ if(v<FHR[i][0]) return FHR[i][0]; } return null; }
+
+  var $=function(id){return document.getElementById(id);};
+  var els={bow:$('bow'),wsm:$('wsm'),wsmWrap:$('wsmWrap'),fanat:$('fanat'),skill:$('skill'),ias:$('ias'),fhr:$('fhr')};
+
+  function num(el,def){var v=parseFloat(el.value);return isFinite(v)?v:def;}
+
+  function calc(){
+    var wsm=els.bow.value==='custom'?num(els.wsm,0):parseFloat(els.bow.value);
+    els.wsmWrap.hidden = els.bow.value!=='custom';
+    var fanat=FANAT[parseInt(els.fanat.value,10)]||0;
+    var skill=fanat+Math.max(0,num(els.skill,0));
+    var ias=Math.max(0,num(els.ias,0));
+    var e=eiasOf(ias,skill,wsm);
+    var f=framesOf(e);
+
+    $('eiasOut').textContent=e;
+    $('skillOut').textContent='+'+skill+'%';
+    $('wsmOut').textContent=(wsm>0?'+':'')+wsm;
+
+    $('msFrames').innerHTML=f+'<small> f</small>';
+    var dps=(25/f).toFixed(2);
+    var nextIas=null,nextFrame=null;
+    for(var nf=f-1;nf>=3;nf--){
+      // EIAS threshold for nf frames: smallest e whose frame count is <= nf
+      var lo=-85,hi=75,thr=null;
+      while(lo<=hi){var mid=Math.floor((lo+hi)/2); if(framesOf(mid)<=nf){thr=mid;hi=mid-1;}else{lo=mid+1;}}
+      if(thr!==null){
+        var needIas=iasForEias(thr,skill,wsm);
+        if(needIas!==null && needIas>ias){ nextIas=needIas; nextFrame=nf; break; }
+      }
+    }
+    var msNote=t(dps+'발/초 · EIAS '+e, dps+'/s · EIAS '+e);
+    if(f<=7){ msNote+=t(' · 최고 속도',' · max speed'); }
+    $('msNote').textContent=msNote;
+    if(nextIas!==null){
+      $('msNext').textContent=t('다음 '+nextFrame+'프레임까지 +'+(nextIas-ias)+'% 공속 (총 '+nextIas+'%)','+'+ (nextIas-ias)+'% IAS to '+nextFrame+'f (total '+nextIas+'%)');
+      $('msBox').className='rbox warn';
+    } else {
+      $('msNext').textContent=t('이 무기·파나로는 더 빠른 프레임 없음','No faster frame with this base');
+      $('msBox').className='rbox ok';
+    }
+
+    var st=strafeOf(e), seq=st[1].split('/').map(Number);
+    $('stSeq').textContent=st[1];
+    var volley=(seq[0]+seq[1]*9+seq[2])/25;
+    $('stNote').textContent=t('10발 '+volley.toFixed(2)+'초 · 초당 '+(10/volley).toFixed(1)+'발','10 arrows '+volley.toFixed(2)+'s · '+(10/volley).toFixed(1)+'/s');
+    var stNext=null;
+    for(var i=STRAFE.length-1;i>=0;i--){
+      if(STRAFE[i][0]>e){
+        var ni=iasForEias(STRAFE[i][0],skill,wsm);
+        if(ni!==null && ni>ias){ stNext=[ni,STRAFE[i][1]]; break; }
+      }
+    }
+    if(stNext){ $('stSeq').title=''; $('stNote').textContent += t(' · 다음 '+stNext[1]+'까지 +'+(stNext[0]-ias)+'%',' · +'+(stNext[0]-ias)+'% to '+stNext[1]); $('stBox').className='rbox warn'; }
+    else { $('stBox').className='rbox ok'; }
+
+    var fv=Math.max(0,num(els.fhr,0));
+    var ff=fhrOf(fv);
+    $('fhrFrames').innerHTML=ff+'<small> f</small>';
+    var fn=fhrNext(fv);
+    $('fhrNote').textContent = fn!==null ? t((ff*0.04).toFixed(2)+'초 · 다음 컷 '+fn+'% (+'+(fn-fv)+'%)', (ff*0.04).toFixed(2)+'s · next cut '+fn+'% (+'+(fn-fv)+'%)')
+                                      : t((ff*0.04).toFixed(2)+'초 · 최고 컷',' (min)');
+    $('fhrBox').className = fn!==null ? 'rbox warn' : 'rbox ok';
+
+    // breakpoint table
+    var rows=[];
+    for(var nf2=13;nf2>=7;nf2--){
+      var th=null,lo2=-85,hi2=75;
+      while(lo2<=hi2){var m=Math.floor((lo2+hi2)/2); if(framesOf(m)<=nf2){th=m;hi2=m-1;}else{lo2=m+1;}}
+      var need2=th===null?null:iasForEias(th,skill,wsm);
+      rows.push('<tr class="'+(f===nf2?'cur':'')+'"><td>'+nf2+' f</td><td>'+(25/nf2).toFixed(2)+'</td><td>'+(need2===null?'—':need2+'%')+'</td><td>'+(th===null?'—':th)+'</td></tr>');
+    }
+    $('bpBody').innerHTML=rows.join('');
+  }
+
+  ['change','input'].forEach(function(ev){
+    [els.bow,els.wsm,els.fanat,els.skill,els.ias,els.fhr].forEach(function(el){ el.addEventListener(ev,calc); });
+  });
+  document.querySelectorAll('[data-ias]').forEach(function(b){ b.addEventListener('click',function(){ els.ias.value=b.getAttribute('data-ias'); calc(); }); });
+  document.querySelectorAll('[data-fhr]').forEach(function(b){ b.addEventListener('click',function(){ els.fhr.value=b.getAttribute('data-fhr'); calc(); }); });
+
+  $('sampleBtn').addEventListener('click',function(){
+    els.bow.value='10'; els.fanat.value='15'; els.skill.value='0'; els.ias.value='92'; els.fhr.value='86'; calc();
+  });
+  $('resetBtn').addEventListener('click',function(){
+    els.bow.value='10'; els.fanat.value='0'; els.skill.value='0'; els.ias.value='0'; els.fhr.value='0'; calc();
+  });
+  $('copyBtn').addEventListener('click',function(){
+    var wsm=els.bow.value==='custom'?num(els.wsm,0):parseFloat(els.bow.value);
+    var txt=t('보우아마존 ') + 'WSM '+(wsm>0?'+':'')+wsm+', '+t('파나','fanat')+' '+els.fanat.value+', IAS '+els.ias.value+'% → '
+      + $('msFrames').textContent.trim()+'f ('+$('msNote').textContent+'), Strafe '+$('stSeq').textContent
+      + ', FHR '+els.fhr.value+'% → '+$('fhrFrames').textContent.trim()+'f';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ $('copyNote').textContent=t('복사했습니다. 붙여넣기만 하세요.','Copied.'); },
+        function(){ $('copyNote').textContent=txt; });
+    } else { $('copyNote').textContent=txt; }
+  });
+
+  // language
+  var langBtn=$('langBtn');
+  var KO_TITLE='보우아마존 공속·패힛 컷 계산기 (디아2R 3.4·시즌16)';
+  var EN_TITLE='D2R Bowazon IAS & FHR Breakpoint Calculator';
+  langBtn.addEventListener('click',function(){
+    LANG = LANG==='ko'?'en':'ko';
+    document.documentElement.lang=LANG;
+    document.title = LANG==='ko'?KO_TITLE:EN_TITLE;
+    langBtn.textContent = LANG==='ko'?'EN':'한국어';
+    $('h1').innerHTML = LANG==='ko'?'🏹 보우아마존 <span>공속·패힛 컷</span> 계산기':'🏹 Bowazon <span>IAS &amp; FHR</span> Calculator';
+    $('sub').textContent = LANG==='ko'?'디아블로2 레저렉션 3.4 · 시즌16 / EIAS 공식 그대로 · 3개만 넣으면 10초':'Diablo II Resurrected 3.4 · Season 16 / in-game EIAS formula · three values';
+    document.querySelectorAll('.lang-ko').forEach(function(n){ n.hidden = LANG!=='ko'; });
+    document.querySelectorAll('.lang-en').forEach(function(n){ n.hidden = LANG!=='en'; });
+    calc();
+  });
+
+  calc();
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('idb-f'); if(!f) return;
+  var b=document.getElementById('idb-btn'), ok=document.getElementById('idb-ok'), sk=document.getElementById('idb-sink');
+  var T={send:'보내기',sending:'보내는 중…',done:'접수됐습니다. 고맙습니다!',empty:'한 줄만 적어 주세요.'};
+  f.addEventListener('submit',function(e){
+    if(!document.getElementById('idb-q').value.trim()){ e.preventDefault(); ok.textContent=T.empty; return; }
+    b.disabled=true; b.textContent=T.sending; ok.textContent='';
+    var done=false;
+    function fin(){ if(done) return; done=true; b.disabled=false; b.textContent=T.send; ok.textContent=T.done; f.reset(); }
+    sk.addEventListener('load',fin);
+    setTimeout(fin,4000);
+  });
+})();
+</script>
+</body>
+</html>

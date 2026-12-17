@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 데드아이 라이트닝 애로우 보스 실딜 계산기</title>
+<meta name="description" content="패스 오브 엑자일 2 라이트닝 애로우 데드아이의 인게임 툴팁 DPS에 보스 번개 저항·관통·노출·감전을 반영한 실딜과 원소저항 75%·생명력·회피·혼돈저항 컷 체크리스트를 10초 만에 계산합니다. PoB 없이 폰에서, 로그인 없이 무료.">
+<meta name="keywords" content="POE2 데드아이, 라이트닝 애로우, 패스오브엑자일2 DPS 계산, 보스 저항 75, 번개 관통, 노출 20%, 감전 배율, 실딜 계산기, PoB 없이, 원소저항 75 컷">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#070b0b">
+<link rel="canonical" href="https://loodatools.com/poe2-deadeye-dps/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg">
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="POE2 데드아이 실딜 계산기">
+<meta property="og:title" content="POE2 데드아이 라이트닝 애로우 보스 실딜 계산기">
+<meta property="og:description" content="툴팁 DPS + 보스 저항·관통·노출·감전 → 진짜 보스 실딜과 방어 컷 체크리스트.">
+<meta property="og:url" content="https://loodatools.com/poe2-deadeye-dps/">
+<meta property="og:image" content="https://loodatools.com/poe2-deadeye-dps/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 데드아이 라이트닝 애로우 보스 실딜 계산기">
+<meta name="twitter:description" content="보스 저항·관통·노출·감전 반영 실딜을 10초 만에.">
+<meta name="twitter:image" content="https://loodatools.com/poe2-deadeye-dps/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070b0b'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "POE2 데드아이 라이트닝 애로우 보스 실딜 계산기",
+      "alternateName": "PoE 2 Deadeye Lightning Arrow boss DPS calculator",
+      "url": "https://loodatools.com/poe2-deadeye-dps/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": ["ko-KR", "en-US"],
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "인게임 툴팁 DPS에 보스 번개 저항, 관통, 노출, 감전을 적용해 실제 보스 유효 DPS를 계산하고 원소저항 75%·생명력·회피·혼돈저항 방어 컷 체크리스트를 함께 보여 줍니다.",
+      "featureList": [
+        "보스 저항 → 노출 → 관통 순서의 유효 저항 계산",
+        "관통은 0% 미만으로 내려가지 않는 규칙 반영",
+        "감전(Shock) 증가 피해 배율",
+        "선택 보정: 치명타 기대값·공격 속도 배율",
+        "보스 체력 입력 시 처치 시간(TTK)",
+        "원소저항 75%·생명력·회피·혼돈저항 컷 체크리스트"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "툴팁 DPS에 저항·관통을 어떻게 곱하나요?", "acceptedAnswer": {"@type": "Answer", "text": "노출과 저주로 저항을 먼저 낮춘 뒤, 남은 저항이 0보다 클 때만 관통을 뺍니다. 관통은 저항을 0% 아래로 내리지 못하므로, 노출만으로 이미 0% 이하가 됐다면 관통은 아무 효과가 없습니다. 최종 피해는 들어오는 피해 × (1 − 유효저항/100)입니다."}},
+        {"@type": "Question", "name": "보스 번개 저항은 몇 %로 잡아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "일반 몬스터는 0%, 맵 보스는 30%, 피나클 보스는 50%가 기준으로 쓰입니다. 75%는 저항 상한(최대 저항)을 가정한 최악의 경우입니다. 실제 보스별 저항이 다르면 직접 입력 칸에 넣으세요."}},
+        {"@type": "Question", "name": "감전은 몇 %로 계산해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 감전은 받는 피해 20% 증가이고, 감전 효과를 올리는 패시브·젬이 있으면 그만큼 커집니다. 이 계산기의 감전 칸에 실제로 적용되는 값을 넣으면 저항 계산 뒤에 (1 + 감전/100)로 곱해집니다."}},
+        {"@type": "Question", "name": "왜 PoB 대신 이 계산기를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "PoB는 정확하지만 PC 설치가 필요하고 폰에서는 무겁습니다. 이 페이지는 툴팁 DPS와 저항·관통·노출·감전 네 값만으로 보스 실딜을 0.1초에 보여 주고, 인게임에 안 뜨는 방어 컷(저항 75%·생명력·회피·혼돈저항)을 같이 점검합니다."}},
+        {"@type": "Question", "name": "툴팁 DPS에 치명타와 공격 속도가 이미 들어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "인게임 툴팁 DPS는 보통 치명타와 공격 속도를 포함합니다. 그래서 기본값은 보정 없음(1배)이고, 1타 피해처럼 다른 수치를 넣을 때만 치명타 확률·배율·공격 속도 배율을 직접 채워 곱하세요."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://loodatools.com/"},
+        {"@type": "ListItem", "position": 2, "name": "POE2 데드아이 실딜 계산기", "item": "https://loodatools.com/poe2-deadeye-dps/"}
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{--bg:#070b0b;--panel:#0e1616;--panel2:#0a1212;--line:#1e2c2c;--line2:#2d4141;
+  --text:#e6f2f0;--muted:#8fa8a5;--acc:#43e0c8;--acc2:#9df3e6;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:940px;padding:14px 12px 40px;background:radial-gradient(900px 420px at 50% -160px,#0f2a26 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#7fe8da}
+header{text-align:center;padding:4px 0 8px;position:relative}
+h1{font-size:clamp(18px,5vw,25px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.3}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);font-size:12.7px;margin:0}
+.langbtn{position:absolute;right:0;top:2px;appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--acc);
+  font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.lead{background:linear-gradient(180deg,#0e211f,#0b1515);border:1px solid var(--line2)}
+.lead p{margin:0;font-size:14.1px;line-height:1.62}
+.lead b{color:var(--acc2)}
+h2{font-size:16.5px;margin:0 0 9px;letter-spacing:-.01em}
+h3{font-size:14.5px;margin:14px 0 6px;color:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.field{min-width:0}
+.field label{display:block;font-size:11.8px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.field input,.field select{width:100%;font:inherit;font-size:16px;font-weight:800;padding:11px 10px;border-radius:11px;
+  border:1px solid var(--line2);background:#08100f;color:var(--text);appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.field input:focus,.field select:focus{outline:2px solid var(--acc)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chip{appearance:none;border:1px solid var(--line2);background:#0a1413;color:var(--muted);font:inherit;font-size:12px;font-weight:800;
+  padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{color:var(--acc2);border-color:var(--acc)}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.btn{appearance:none;border:0;font:inherit;font-size:13px;font-weight:800;padding:11px 15px;border-radius:11px;cursor:pointer}
+.btn.p{background:var(--acc);color:#04110f}
+.btn.s{background:#0b1615;color:var(--acc2);border:1px solid var(--line2)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.rbox{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 10px;min-width:0}
+.rbox.big{grid-column:1/-1;background:linear-gradient(135deg,#0f2521,#0b1717);border-color:#2c5c53}
+.rbox .k{font-size:11.4px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}
+.rbox .v{font-size:clamp(19px,5.2vw,24px);font-weight:900;color:var(--acc2);line-height:1.12;letter-spacing:-.02em;word-break:break-word}
+.rbox.big .v{font-size:clamp(24px,7vw,34px)}
+.rbox .v small{font-size:12px;color:var(--muted);font-weight:700}
+.rbox .n{display:block;font-size:11.6px;color:var(--muted);margin-top:5px;line-height:1.45}
+.rbox.ok{border-color:#2c5a41}.rbox.ok .v{color:var(--ok)}
+.rbox.no{border-color:#5a2c2c}.rbox.no .v{color:var(--bad)}
+.rbox.warn{border-color:#5a4a21}.rbox.warn .v{color:var(--warn)}
+.steps{font-size:12.4px;color:var(--muted);line-height:1.8;margin-top:10px;background:#08110f;border:1px dashed var(--line2);
+  border-radius:11px;padding:9px 11px;overflow-x:auto}
+.steps b{color:var(--acc2)}
+table.d{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:8px}
+table.d th{font-size:11px;color:var(--muted);text-align:right;padding:0 5px 6px;font-weight:800;white-space:nowrap}
+table.d td{padding:7px 5px;border-top:1px solid #16211f;text-align:right;white-space:nowrap}
+table.d td:first-child,table.d th:first-child{text-align:left;white-space:normal}
+.scroll{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:6px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cmp th{background:#0f1c1a;font-size:11.5px;color:var(--acc2)}
+.cmp td b{color:var(--acc2)}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+.guide p{font-size:13.6px;margin:0 0 9px;line-height:1.68}
+.guide ul,.guide ol{margin:0 0 10px;padding-left:19px;font-size:13.6px;line-height:1.68}
+.guide li{margin-bottom:4px}
+code{background:#08110f;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.4px;color:var(--acc2)}
+.formula{background:#08110f;border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font-size:13px;overflow-x:auto}
+.chk{display:grid;gap:7px;margin-top:8px}
+.chkrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:var(--panel2);
+  border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12.8px}
+.chkrow .nm{min-width:0}
+.chkrow .nm b{display:block;font-size:13px;color:var(--text)}
+.chkrow .nm span{font-size:11.4px;color:var(--muted)}
+.chkrow .badge{font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#143326;color:var(--ok)}
+.badge.no{background:#331a1a;color:var(--bad)}
+.badge.warn{background:#332a14;color:var(--warn)}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
+details summary{cursor:pointer;font-size:13.4px;font-weight:800;color:var(--acc2);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"Q ";color:var(--muted)}
+details .a{font-size:13px;margin-top:7px;line-height:1.65}
+.ad-slot{margin:14px auto;padding:0 12px;min-height:0}
+.ad-slot:not([hidden]){min-height:280px;margin:18px auto}
+.nsb{margin:14px 0}
+.nsb-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nsb-k{font-size:10.5px;letter-spacing:.08em;font-weight:900;color:#04110f;background:var(--acc);border-radius:999px;padding:3px 8px}
+.nsb-h h2{margin:0;font-size:14px}
+.nsb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nsb-card{display:block;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.nsb-card b{display:block;font-size:12.6px;color:var(--acc2);margin-bottom:3px}
+.nsb-card span{display:block;font-size:11.4px;color:var(--muted);line-height:1.4}
+.eat-row{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.6px;color:var(--muted);border:1px solid var(--line);
+  background:var(--panel2);border-radius:11px;padding:9px 11px;margin:11px 0}
+.eat-tag{font-weight:900;color:var(--acc)}
+.eat-row b{color:var(--text)}
+footer{font-size:11.6px;color:var(--muted);text-align:center;line-height:1.6;margin-top:16px}
+footer a{margin:0 4px}
+.idb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:14px;padding:14px;margin:14px 0 6px}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#231a00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;text-align:left}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-r{display:flex;gap:7px;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:#08100f;color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.45}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap}
+.idb-b:disabled{opacity:.6}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;min-height:17px}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html[lang="en"] .ko{display:none}
+html[lang="ko"] .en{display:none}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr}
+  .rbox.big{grid-column:auto}
+  .nsb-grid{grid-template-columns:1fr}
+  .chkrow{grid-template-columns:1fr auto}
+  .chkrow .nm{grid-column:1/-1}
+  .idb{padding:13px}.idb-t{font-size:14.2px}
+  .langbtn{position:static;display:inline-block;margin:0 0 6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="langbtn" id="langBtn" type="button" aria-label="Language">EN</button>
+  <h1 id="h1">⚡ POE2 <span>데드아이 실딜</span> 계산기</h1>
+  <p class="sub" id="sub">패스 오브 엑자일 2 · 라이트닝 애로우 · 보스 저항·관통·노출·감전 반영</p>
+</header>
+
+<main>
+  <section class="card lead">
+    <p class="ko"><b>툴팁 DPS는 보스 앞에서 그대로 나오지 않습니다.</b> 보스 저항이 50%면 같은 빌드도 절반만 들어가고, 관통은 저항이 0% 아래로 내려가면 아무 효과가 없습니다. 여기에 툴팁 DPS·보스 저항·관통·노출·감전 다섯 값만 넣으면 실제 보스 유효 DPS와, 인게임에 안 뜨는 방어 컷(원소저항 75%·생명력·회피·혼돈저항)까지 한 화면에서 10초 만에 확인할 수 있습니다.</p>
+    <p class="en"><b>Tooltip DPS is not what a boss takes.</b> A 50% resistant boss halves the same build, and penetration does nothing once resistance is already at or below zero. Five values — tooltip DPS, boss resistance, penetration, exposure and shock — give you the real effective DPS, plus the defensive cuts the game never shows you (75% elemental resistance, life, evasion, chaos resistance) on one screen in ten seconds.</p>
+  </section>
+
+  <section class="card" aria-labelledby="calcH">
+    <h2 id="calcH"><span class="ko">딜 입력</span><span class="en">Damage input</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="dps"><span class="ko">인게임 툴팁 DPS</span><span class="en">In-game tooltip DPS</span></label>
+        <input id="dps" type="number" value="120000" min="0" max="100000000" step="1000" inputmode="numeric">
+        <div class="chips">
+          <button class="chip" type="button" data-dps="50000">50K</button>
+          <button class="chip" type="button" data-dps="120000">120K</button>
+          <button class="chip" type="button" data-dps="300000">300K</button>
+          <button class="chip" type="button" data-dps="800000">800K</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="resPreset"><span class="ko">보스 번개 저항</span><span class="en">Boss lightning resistance</span></label>
+        <select id="resPreset">
+          <option value="0"><span class="ko">일반 몬스터 0%</span><span class="en">Normal 0%</span></option>
+          <option value="30"><span class="ko">맵 보스 30%</span><span class="en">Map boss 30%</span></option>
+          <option value="50" selected><span class="ko">피나클 보스 50%</span><span class="en">Pinnacle 50%</span></option>
+          <option value="75"><span class="ko">최대 저항 75%</span><span class="en">Max resistance 75%</span></option>
+          <option value="custom"><span class="ko">직접 입력</span><span class="en">Custom</span></option>
+        </select>
+      </div>
+      <div class="field" id="resWrap" hidden>
+        <label for="res"><span class="ko">저항 직접 입력 (%)</span><span class="en">Custom resistance (%)</span></label>
+        <input id="res" type="number" value="50" min="-200" max="90" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="pen"><span class="ko">번개 관통 (%)</span><span class="en">Lightning penetration (%)</span></label>
+        <input id="pen" type="number" value="30" min="0" max="100" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="expo"><span class="ko">노출 (Exposure, %)</span><span class="en">Exposure (%)</span></label>
+        <input id="expo" type="number" value="20" min="0" max="100" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="shock"><span class="ko">감전 (Shock, % 증가 피해)</span><span class="en">Shock (% increased damage taken)</span></label>
+        <input id="shock" type="number" value="20" min="0" max="100" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="hp"><span class="ko">보스 체력 (선택)</span><span class="en">Boss life (optional)</span></label>
+        <input id="hp" type="number" value="0" min="0" max="1000000000" step="100000" inputmode="numeric">
+      </div>
+    </div>
+
+    <details style="margin-top:10px">
+      <summary><span class="ko">툴팁이 아니라 1타 피해로 계산하기 (치명타·공속 보정)</span><span class="en">Calculate from hit damage (crit &amp; speed correction)</span></summary>
+      <div class="a" style="color:var(--muted);font-size:12px;margin-bottom:8px"><span class="ko">툴팁 DPS는 보통 치명타·공격 속도를 이미 포함합니다. 기본값(치명타 0%·공속 1배)을 그대로 두면 이중 계산이 없습니다.</span><span class="en">Tooltip DPS usually already includes crit and attack speed. Leave the defaults (0% crit, ×1 speed) to avoid double counting.</span></div>
+      <div class="grid">
+        <div class="field">
+          <label for="cc"><span class="ko">치명타 확률 (%)</span><span class="en">Crit chance (%)</span></label>
+          <input id="cc" type="number" value="0" min="0" max="100" step="0.1" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="cm"><span class="ko">치명타 피해 배율 (배)</span><span class="en">Crit damage multiplier (×)</span></label>
+          <input id="cm" type="number" value="2" min="1" max="10" step="0.05" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="spd"><span class="ko">공격 속도 배율 (×)</span><span class="en">Attack speed multiplier (×)</span></label>
+          <input id="spd" type="number" value="1" min="0.1" max="10" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+    </details>
+
+    <div class="res">
+      <div class="rbox big" id="edpsBox">
+        <span class="k"><span class="ko">보스 유효 DPS (실딜)</span><span class="en">Effective boss DPS</span></span>
+        <span class="v" id="edps">—</span>
+        <span class="n" id="edpsNote"></span>
+      </div>
+      <div class="rbox" id="resBox">
+        <span class="k"><span class="ko">유효 저항</span><span class="en">Effective resistance</span></span>
+        <span class="v" id="resOut">—</span>
+        <span class="n" id="resNote"></span>
+      </div>
+      <div class="rbox" id="multBox">
+        <span class="k"><span class="ko">저항 배율</span><span class="en">Resistance multiplier</span></span>
+        <span class="v" id="multOut">—</span>
+        <span class="n" id="multNote"></span>
+      </div>
+      <div class="rbox" id="ttkBox">
+        <span class="k"><span class="ko">처치 시간 (TTK)</span><span class="en">Time to kill</span></span>
+        <span class="v" id="ttkOut">—</span>
+        <span class="n" id="ttkNote"></span>
+      </div>
+      <div class="rbox" id="lossBox">
+        <span class="k"><span class="ko">무저항 대비 손실</span><span class="en">Loss vs 0% resistance</span></span>
+        <span class="v" id="lossOut">—</span>
+        <span class="n" id="lossNote"></span>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+
+    <div class="btns">
+      <button class="btn p" id="sampleBtn" type="button"><span class="ko">예시 넣기 (피나클 50%·관통 30·노출 20·감전 20)</span><span class="en">Try sample (pinnacle 50%, pen 30, exposure 20, shock 20)</span></button>
+      <button class="btn s" id="copyBtn" type="button"><span class="ko">결과 복사</span><span class="en">Copy summary</span></button>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="card" aria-labelledby="defH">
+    <h2 id="defH"><span class="ko">방어 컷 체크리스트 (인게임에 안 뜨는 값)</span><span class="en">Defensive cuts the game does not show</span></h2>
+    <div class="grid">
+      <div class="field">
+        <label for="life"><span class="ko">생명력</span><span class="en">Life</span></label>
+        <input id="life" type="number" value="2800" min="0" max="30000" step="50" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="lifeT"><span class="ko">생명력 목표</span><span class="en">Life target</span></label>
+        <input id="lifeT" type="number" value="3000" min="0" max="30000" step="50" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="ele"><span class="ko">원소 저항 최저값 (%)</span><span class="en">Lowest elemental resistance (%)</span></label>
+        <input id="ele" type="number" value="75" min="-200" max="200" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="chaos"><span class="ko">혼돈 저항 (%)</span><span class="en">Chaos resistance (%)</span></label>
+        <input id="chaos" type="number" value="0" min="-200" max="200" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="def"><span class="ko">회피 또는 방어도</span><span class="en">Evasion or armour</span></label>
+        <input id="def" type="number" value="8000" min="0" max="200000" step="100" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="defT"><span class="ko">회피·방어도 목표</span><span class="en">Evasion/armour target</span></label>
+        <input id="defT" type="number" value="10000" min="0" max="200000" step="100" inputmode="numeric">
+      </div>
+    </div>
+    <div class="chk" id="chk"></div>
+    <p class="note"><span class="ko">원소 저항 75%는 기본 상한입니다. 저항을 깎는 저주·노출을 맞는 경우를 대비해 75%를 넘겨 두는 것이 안전합니다.</span><span class="en">75% is the default elemental cap. Overcapping is safer against curses and exposure that lower resistance.</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="cmpH">
+    <h2 id="cmpH"><span class="ko">PoB·엑셀 대신 10초</span><span class="en">Ten seconds instead of PoB</span></h2>
+    <table class="cmp">
+      <thead><tr><th><span class="ko">항목</span><span class="en">Item</span></th><th>Path of Building</th><th><span class="ko">엑셀·머리 계산</span><span class="en">Spreadsheet / mental</span></th><th><span class="ko">이 페이지</span><span class="en">This page</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ko">설치</span><span class="en">Install</span></td><td><span class="ko">PC 전용, 수십 MB</span><span class="en">PC only, tens of MB</span></td><td>-</td><td><b><span class="ko">0.1초 · 49KB(전송 15KB)</span><span class="en">0.1 s · 49 KB (15 KB gzipped)</span></b></td></tr>
+        <tr><td><span class="ko">보스 저항 반영</span><span class="en">Boss resistance</span></td><td><span class="ko">설정에서 직접</span><span class="en">Set in config</span></td><td><span class="ko">순서 틀리기 쉬움</span><span class="en">Order is easy to get wrong</span></td><td><b><span class="ko">노출→관통 자동</span><span class="en">Exposure→pen automatic</span></b></td></tr>
+        <tr><td><span class="ko">방어 컷</span><span class="en">Defence cuts</span></td><td><span class="ko">별도 탭</span><span class="en">Separate tab</span></td><td><span class="ko">기준 없음</span><span class="en">No baseline</span></td><td><b><span class="ko">75%·생명력·혼돈 한 화면</span><span class="en">All on one screen</span></b></td></tr>
+        <tr><td><span class="ko">폰(390px)</span><span class="en">Phone (390 px)</span></td><td><span class="ko">불가</span><span class="en">No</span></td><td><span class="ko">불가</span><span class="en">No</span></td><td><b><span class="ko">한 화면, 넘침 0</span><span class="en">One screen, no overflow</span></b></td></tr>
+        <tr><td><span class="ko">계정·로그인</span><span class="en">Account</span></td><td>-</td><td>-</td><td><b><span class="ko">없음·무료</span><span class="en">None, free</span></b></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card guide lang-ko" aria-labelledby="gH">
+    <h2 id="gH">저항·관통·감전 계산 순서</h2>
+    <p>들어가는 피해는 <code>피해 × (1 − 유효저항÷100)</code>입니다. 유효저항은 노출·저주로 먼저 낮춘 뒤, 남은 값이 0보다 클 때만 관통을 뺍니다. 관통은 저항을 0% 아래로 내리지 못하므로, 노출 20%만으로 50% 저항 보스가 30%가 되면 관통 30%는 그 30%를 정확히 0으로 만들고 거기서 끝납니다. 관통을 40% 넣어도 더 좋아지지 않습니다.</p>
+    <div class="formula">유효저항 = 저항 − 노출 (저주 포함)<br>유효저항 &gt; 0 이면 유효저항 = max(유효저항 − 관통, 0)<br>최종 DPS = 툴팁 DPS × (1 − 유효저항÷100) × (1 + 감전÷100) × 치명타 배율 × 공격 속도 배율</div>
+    <p>예를 들어 툴팁 12만, 보스 저항 50%, 노출 20%, 관통 30%, 감전 20%라면 유효저항은 50−20=30, 30−30=0이 되어 저항 배율 1.0, 감전 배율 1.2로 실딜 14.4만이 됩니다. 같은 빌드로 노출이 없다면 유효저항 20%가 남아 9.6만으로 떨어집니다. 노출 유지가 딜의 3분의 1을 좌우한다는 뜻입니다.</p>
+    <h3>툴팁 DPS를 그대로 믿어도 되나</h3>
+    <p>인게임 툴팁은 치명타와 공격 속도를 포함합니다. 그래서 이 계산기의 보정 칸은 기본값이 “치명타 0%·공격 속도 1배”이고, 1타 피해처럼 다른 숫자를 넣을 때만 치명타 확률·배율·공속을 채워 곱합니다. 두 번 곱하면 실딜이 실제보다 커집니다.</p>
+    <h3>방어 컷은 왜 같이 보나</h3>
+    <p>데드아이는 회피와 생명력이 낮아 보스전에서 한 대에 죽기 쉽습니다. 원소저항 75%, 생명력 3,000, 혼돈저항 0% 이상, 회피·방어도 10,000을 기본선으로 두고 모자란 항목을 바로 확인하세요. 저주·노출로 저항이 깎이는 보스라면 저항을 75%보다 여유 있게 두는 편이 안전합니다.</p>
+    <h3>값의 근거</h3>
+    <p>관통이 저항을 0% 아래로 내리지 못한다는 규칙, 노출 기본 −20%, 저항 상한 75%·하한 −200%는 PoE2 공개 위키와 PoB 코드에서 확인되는 값입니다. 보스 저항 기본값(일반 0%, 맵 30%, 피나클 50%)도 PoB 설정 기본값과 같습니다.</p>
+  </section>
+
+  <section class="card guide lang-en" hidden aria-labelledby="gHEn">
+    <h2 id="gHEn">The order of resistance, penetration and shock</h2>
+    <p>Damage taken is <code>damage × (1 − effective resistance ÷ 100)</code>. Exposure and curses lower resistance first; only then does penetration come off the remainder, and only while it is above zero. Penetration cannot push resistance below 0%, so against a 50% boss with 20% exposure (30% left) a 30% penetration support takes exactly that 30% to zero — a 40% roll would not help further.</p>
+    <div class="formula">effective res = resistance − exposure (and curses)<br>if effective res &gt; 0: effective res = max(effective res − penetration, 0)<br>final DPS = tooltip DPS × (1 − res÷100) × (1 + shock÷100) × crit × speed</div>
+    <p>With a 120k tooltip, a 50% boss, 20% exposure, 30% penetration and 20% shock, resistance ends at 50−20−30 = 0%, giving 120k × 1.2 = 144k effective DPS. Drop exposure and 20% resistance remains, so the same build does 96k — exposure carries a third of the damage.</p>
+    <h3>Do you trust the tooltip?</h3>
+    <p>The in-game tooltip already includes crit and attack speed, so the correction fields default to no crit and ×1 speed. Fill them only when you are feeding in a per-hit number; multiplying twice inflates the result.</p>
+    <h3>Why the defensive checklist sits here</h3>
+    <p>A Deadeye has little life and relies on evasion, so one boss slam ends the fight. Use 75% elemental resistance, 3,000 life, at least 0% chaos resistance and 10,000 evasion or armour as the baseline and check the gap immediately. Against bosses that curse or expose you, keep resistance above the cap.</p>
+    <h3>Where the damage actually goes</h3>
+    <p>A Lightning Arrow Deadeye usually has three multipliers that matter against a boss: how much resistance is left, whether shock is up, and whether the volley is actually landing. The first is what this page computes. The second is a flat multiplier on the final hit and is easy to lose on a boss that phases or moves out of your arrows. The third is not a number at all — a Deadeye that has to dodge instead of shoot loses more DPS than any resistance roll, which is why the defensive checklist sits next to the damage result rather than in a separate article.</p>
+    <p>Resistance is worth checking before you buy gear. Going from 20% to 30% penetration against a 50% boss with 20% exposure changes nothing at all, because the resistance is already at zero; the same currency spent on shock effect or critical damage multiplies the whole hit. Conversely, if you drop exposure to fit another support gem, the effective resistance jumps back to 20% and you lose a sixth of your damage immediately.</p>
+    <h3>Building the checklist around your build</h3>
+    <p>The defaults are a starting point, not a rule: 75% elemental resistance is the cap, 3,000 life is a comfortable floor for pinnacle content, chaos resistance at 0% or better stops the worst chaos hits, and 10,000 evasion or armour is roughly where a Deadeye stops being one-shot by white packs. Raise the life target if you play hardcore or push deep into maps; lower it if you run a pure evasion setup with other layers. The page colours each row green, amber or red so the weakest link is obvious at a glance.</p>
+    <h3>Three mistakes this calculator is built to catch</h3>
+    <p>First, applying penetration before exposure. The game applies exposure and curses first and only then lets penetration eat what is left, so doing it the other way round overstates damage whenever both are used. Second, stacking penetration against a boss already at zero resistance. Third, multiplying crit and attack speed on top of a tooltip that already includes them — the correction fields default to neutral for exactly this reason.</p>
+    <h3>Where the numbers come from</h3>
+    <p>The rule that penetration stops at 0%, the default −20% exposure and the 75% cap with a −200% floor match the public PoE 2 wiki and Path of Building's code. The boss presets (0%, 30%, 50%) mirror PoB's defaults.</p>
+  </section>
+
+  <section class="card" aria-labelledby="faqH">
+    <h2 id="faqH"><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2>
+    <div class="lang-ko">
+      <details><summary>툴팁 DPS에 저항·관통을 어떻게 곱하나요?</summary><div class="a">노출·저주로 저항을 먼저 낮춘 뒤, 남은 저항이 0보다 클 때만 관통을 뺍니다. 관통은 0% 아래로 못 내리므로 노출만으로 0% 이하가 됐다면 관통은 효과가 없습니다.</div></details>
+      <details><summary>보스 번개 저항은 몇 %로 잡아야 하나요?</summary><div class="a">일반 0%, 맵 보스 30%, 피나클 50%가 기준입니다. 75%는 저항 상한을 가정한 최악의 경우이고, 실제 값이 다르면 직접 입력하세요.</div></details>
+      <details><summary>감전은 몇 %로 계산해야 하나요?</summary><div class="a">기본 감전은 받는 피해 20% 증가이고 감전 효과 투자만큼 커집니다. 실제 적용값을 넣으면 저항 계산 뒤에 곱해집니다.</div></details>
+      <details><summary>왜 PoB 대신 이 계산기를 쓰나요?</summary><div class="a">PoB는 PC 설치가 필요하고 폰에서 무겁습니다. 여기서는 툴팁과 네 값만으로 보스 실딜과 방어 컷을 0.1초에 봅니다.</div></details>
+      <details><summary>툴팁 DPS에 치명타와 공격 속도가 이미 들어 있나요?</summary><div class="a">보통 포함됩니다. 그래서 보정 기본값은 1배이고, 1타 피해를 넣을 때만 치명타·공속을 직접 채우세요.</div></details>
+    </div>
+    <div class="lang-en" hidden>
+      <details><summary>How do resistance and penetration apply to tooltip DPS?</summary><div class="a">Exposure and curses lower resistance first, then penetration comes off the remainder only while it is above 0%. Penetration cannot go below 0%, so it does nothing once exposure already took resistance to zero.</div></details>
+      <details><summary>What boss resistance should I use?</summary><div class="a">0% for normal monsters, 30% for map bosses, 50% for pinnacle bosses; 75% is the worst case at the resistance cap. Enter your own value if you know it.</div></details>
+      <details><summary>What shock value is right?</summary><div class="a">Base shock is 20% increased damage taken, scaled by shock effect. Enter the value you actually apply; it multiplies after the resistance step.</div></details>
+      <details><summary>Why not use PoB?</summary><div class="a">PoB needs a PC install and is heavy on a phone. This page turns a tooltip and four values into boss DPS and a defensive checklist in 0.1 s.</div></details>
+      <details><summary>Does the tooltip already include crit and speed?</summary><div class="a">Usually yes, which is why the correction defaults to ×1. Fill crit and speed only when you feed in hit damage.</div></details>
+    </div>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle"><span class="ko">이 결과 다음에 볼 도구</span><span class="en">Next tools</span></h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/d2r-bowazon-ias/"><b>보우아마존 공속 컷</b><span class="ko">같은 활 계열 빌드의 프레임 계산</span><span class="en">Frame cuts for the other bow build</span></a>
+      <a class="nsb-card" href="https://loodatools.com/wow-forever-spec-cut/"><b>와우 포에버 스펙 컷</b><span class="ko">탱커 면역·적중 컷 계산</span><span class="en">Tank immunity and hit caps</span></a>
+      <a class="nsb-card" href="https://loodatools.com/wow-retail-calc/"><b>와우 본섭 계산기</b><span class="ko">손님팟·경매장 수수료 계산</span><span class="en">Gold runs and auction fees</span></a>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
+  <div class="idb">
+    <div class="idb-in">
+      <span class="idb-tag">💡 <span class="ko">원하는 툴 · 불편한 점</span><span class="en">Tool request · problem</span></span>
+      <p class="idb-t"><span class="ko">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</span><span class="en">A missing calculator or something broken — one line is enough</span></p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <div class="idb-r">
+        <label class="idb-sr" for="idb-q">한 줄 제보</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 혼돈 저항 컷 / 결과가 잘려요">
+        <button class="idb-b" id="idb-btn" type="submit"><span class="ko">보내기</span><span class="en">Send</span></button>
+      </div>
+    </form>
+    <div class="idb-meta">
+      <span id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer"><span class="ko">폼에서 직접 보내기</span><span class="en">Open the form</span></a>
+    </div>
+    <iframe name="idb-sink" id="idb-sink" title="제보 전송" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
+
+  <p class="eat-row"><span class="eat-tag"><span class="ko">운영 정보</span><span class="en">About this page</span></span>
+    <span><b><span class="ko">운영</span><span class="en">Operated by</span></b> 생활자동화노트</span>
+    <span><b><span class="ko">최종 검토일</span><span class="en">Last reviewed</span></b> <time datetime="2026-12-17">2026-12-17</time></span>
+    <span><b><span class="ko">참고 출처</span><span class="en">Sources</span></b> <span class="ko">PoE2 공개 위키(저항·관통·노출) · Path of Building PoE2 기본 설정값 · 게임 내 툴팁</span><span class="en">Public PoE 2 wiki (resistance, penetration, exposure) · Path of Building PoE2 defaults · in-game tooltip</span></span>
+  </p>
+
+  <footer>
+    <span class="ko">© 2026 loodatools.com · 팬 제작 도구이며 Grinding Gear Games와 무관합니다.</span>
+    <span class="en">© 2026 loodatools.com · Fan-made tool, not affiliated with Grinding Gear Games.</span>
+    <br><a href="https://loodatools.com/">홈</a><a href="https://loodatools.com/privacy.html">개인정보처리방침</a><a href="https://loodatools.com/contact.html">문의</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var LANG='ko', $=function(id){return document.getElementById(id);};
+  function t(ko,en){return LANG==='ko'?ko:en;}
+  function n(id,d){var v=parseFloat($(id).value);return isFinite(v)?v:d;}
+  function comma(v){return Math.round(v).toLocaleString('en-US');}
+  function kfmt(v){
+    if(v>=1000000) return (v/1000000).toFixed(v>=10000000?1:2).replace(/\.0$/,'')+'M';
+    if(v>=1000) return (v/1000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'K';
+    return String(Math.round(v));
+  }
+  function fx(v,d){return v.toFixed(d===undefined?1:d).replace(/\.0+$/,'');}
+
+  function calc(){
+    var base=n('dps',0);
+    var res=$('resPreset').value==='custom'?n('res',0):parseFloat($('resPreset').value);
+    $('resWrap').hidden=$('resPreset').value!=='custom';
+    var pen=Math.max(0,n('pen',0)), expo=Math.max(0,n('expo',0)), shock=Math.max(0,n('shock',0));
+    var hp=n('hp',0);
+
+    // exposure (and curses) first, then penetration only against positive resistance
+    var afterExpo=res-expo;
+    var eff=afterExpo>0?Math.max(afterExpo-pen,0):afterExpo;
+    var resMult=(100-eff)/100;
+    if(resMult<0) resMult=0;
+
+    var cc=Math.max(0,n('cc',0))/100;
+    var cm=Math.max(1,n('cm',2));
+    var spd=Math.max(0.1,n('spd',1));
+    var critMult=1+cc*(cm-1);
+    var shockMult=1+shock/100;
+
+    var out=base*resMult*shockMult*critMult*spd;
+
+    $('edps').innerHTML=kfmt(out)+' <small>DPS</small>';
+    var parts=[];
+    parts.push('×'+fx(resMult,2)+t(' 저항',' res'));
+    if(shock>0) parts.push('×'+fx(shockMult,2)+t(' 감전',' shock'));
+    if(critMult!==1) parts.push('×'+fx(critMult,2)+t(' 치명타',' crit'));
+    if(spd!==1) parts.push('×'+fx(spd,2)+t(' 공속',' speed'));
+    $('edpsNote').textContent=t('툴팁 '+kfmt(base)+' '+parts.join(' '),'tooltip '+kfmt(base)+' '+parts.join(' '));
+    $('edpsBox').className='rbox big ok';
+
+    $('resOut').textContent=fx(eff,0)+'%';
+    if(afterExpo<=0){
+      $('resNote').textContent=t('노출로 이미 0% 이하 · 관통 무효','Exposure already took it to 0% or below; penetration wasted');
+      $('resBox').className='rbox warn';
+    } else if(afterExpo-pen<=0){
+      $('resNote').textContent=t('관통 '+fx(pen,0)+'%로 저항 0% 달성 (초과 '+fx(pen-afterExpo,0)+'% 낭비)','Penetration takes it to 0% ('+fx(pen-afterExpo,0)+'% wasted)');
+      $('resBox').className='rbox ok';
+    } else {
+      $('resNote').textContent=t('저항 '+fx(res,0)+' − 노출 '+fx(expo,0)+' − 관통 '+fx(pen,0),'res '+fx(res,0)+' − exposure '+fx(expo,0)+' − pen '+fx(pen,0));
+      $('resBox').className='rbox warn';
+    }
+
+    $('multOut').textContent='×'+fx(resMult,2);
+    $('multNote').textContent=t('저항으로 잃는 비율 '+fx((1-resMult)*100,1)+'%','Lost to resistance '+fx((1-resMult)*100,1)+'%');
+    $('multBox').className='rbox '+(resMult>=1?'ok':'warn');
+
+    var lossPct=(1-resMult)*100;
+    $('lossOut').textContent=(lossPct>0?'−':(lossPct<0?'+':''))+fx(Math.abs(lossPct),1)+'%';
+    $('lossNote').textContent=t('무저항(0%) 대비','Compared with 0% resistance');
+
+    if(hp>0 && out>0){
+      var ttk=hp/out;
+      $('ttkOut').innerHTML=fx(ttk,1)+' <small>s</small>';
+      $('ttkNote').textContent=t('보스 체력 '+comma(hp),'boss life '+comma(hp));
+      $('ttkBox').className='rbox '+(ttk<=30?'ok':'warn');
+    } else {
+      $('ttkOut').textContent='—';
+      $('ttkNote').textContent=t('보스 체력을 넣으면 계산','enter boss life');
+      $('ttkBox').className='rbox';
+    }
+
+    var calcLine=t('유효저항','Effective res')+': '+fx(res,0)+'% − '+fx(expo,0)+'% = '+fx(afterExpo,0)+'% → '
+      +(afterExpo>0?('− '+fx(pen,0)+'% = '+fx(eff,0)+'%'):t('0% 이하(관통 무효)','≤0% (pen wasted)'))
+      +' · '+t('배율','mult')+' ×'+fx(resMult,2)+' ×'+fx(shockMult,2)
+      +' · '+t('실딜','effective')+' '+comma(out);
+    $('steps').innerHTML=calcLine;
+
+    // checklist
+    var rows=[
+      ['life',t('생명력','Life'),n('life',0),n('lifeT',3000),'',true],
+      ['ele',t('원소 저항','Elemental resistance'),n('ele',0),75,'%',false],
+      ['chaos',t('혼돈 저항','Chaos resistance'),n('chaos',0),0,'%',false],
+      ['def',t('회피·방어도','Evasion / armour'),n('def',0),n('defT',10000),'',true]
+    ];
+    $('chk').innerHTML=rows.map(function(r){
+      var val=r[2], target=r[3], ok=val>=target, deficit=target-val;
+      var badge = ok ? '<span class="badge ok">'+t('통과','OK')+'</span>'
+        : '<span class="badge '+(val>=target*0.8?'warn':'no')+'">'+t('부족','Short')+'</span>';
+      var sub = ok ? t('목표 '+comma(target)+(r[4]||''),'target '+comma(target)+(r[4]||''))
+        : t(comma(deficit)+(r[4]||'')+' 모자람','need '+comma(deficit)+(r[4]||''));
+      return '<div class="chkrow"><div class="nm"><b>'+r[1]+'</b><span>'+sub+'</span></div>'
+        +'<div style="text-align:right;font-weight:800">'+comma(val)+(r[4]||'')+'</div>'+badge+'</div>';
+    }).join('');
+  }
+
+  ['input','change'].forEach(function(ev){
+    ['dps','resPreset','res','pen','expo','shock','hp','cc','cm','spd','life','lifeT','ele','chaos','def','defT'].forEach(function(id){
+      $(id).addEventListener(ev,calc);
+    });
+  });
+  document.querySelectorAll('[data-dps]').forEach(function(b){
+    b.addEventListener('click',function(){ $('dps').value=b.getAttribute('data-dps'); calc(); });
+  });
+  $('sampleBtn').addEventListener('click',function(){
+    $('dps').value='120000'; $('resPreset').value='50'; $('pen').value='30'; $('expo').value='20'; $('shock').value='20'; $('hp').value='0'; calc();
+  });
+  $('copyBtn').addEventListener('click',function(){
+    var txt=t('POE2 실딜 ','PoE2 effective ')+comma(n('dps',0))+' → '+$('edps').textContent.trim()
+      +' ('+$('steps').textContent+')';
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.replace(/\s+/g,' '));}
+  });
+
+  var langBtn=$('langBtn');
+  var KO_TITLE='POE2 데드아이 라이트닝 애로우 보스 실딜 계산기';
+  var EN_TITLE='PoE 2 Deadeye Lightning Arrow Boss DPS Calculator';
+  langBtn.addEventListener('click',function(){
+    LANG=LANG==='ko'?'en':'ko';
+    document.documentElement.lang=LANG;
+    document.title=LANG==='ko'?KO_TITLE:EN_TITLE;
+    langBtn.textContent=LANG==='ko'?'EN':'한국어';
+    document.getElementById('h1').innerHTML = LANG==='ko'?'⚡ POE2 <span>데드아이 실딜</span> 계산기':'⚡ PoE 2 <span>Deadeye DPS</span> Calculator';
+    document.getElementById('sub').textContent = LANG==='ko'?'패스 오브 엑자일 2 · 라이트닝 애로우 · 보스 저항·관통·노출·감전 반영':'Path of Exile 2 · Lightning Arrow · boss resistance, penetration, exposure and shock';
+    document.querySelectorAll('.lang-ko').forEach(function(x){x.hidden=LANG!=='ko';});
+    document.querySelectorAll('.lang-en').forEach(function(x){x.hidden=LANG!=='en';});
+    calc();
+  });
+
+  calc();
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('idb-f'); if(!f) return;
+  var b=document.getElementById('idb-btn'), ok=document.getElementById('idb-ok'), sk=document.getElementById('idb-sink');
+  var T={send:'보내기',sending:'보내는 중…',done:'접수됐습니다. 고맙습니다!',empty:'한 줄만 적어 주세요.'};
+  f.addEventListener('submit',function(e){
+    if(!document.getElementById('idb-q').value.trim()){ e.preventDefault(); ok.textContent=T.empty; return; }
+    b.disabled=true; b.textContent=T.sending; ok.textContent='';
+    var done=false;
+    function fin(){ if(done) return; done=true; b.disabled=false; b.textContent=T.send; ok.textContent=T.done; f.reset(); }
+    sk.addEventListener('load',fin); setTimeout(fin,4000);
+  });
+})();
+</script>
+</body>
+</html>
