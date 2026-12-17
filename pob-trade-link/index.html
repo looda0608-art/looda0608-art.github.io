@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PoB 거래소 검색 링크 생성기 — POE1·2 한·영 | LoodaTools</title>
+<meta name="description" content="Path of Building 빌드 코드를 붙여넣으면 장착 아이템별로 PoE 공식 거래소 검색 링크를 한 번에 만듭니다. PoE1·PoE2, 영문(pathofexile.com)·한글(카카오게임즈) 거래소 지원. 옵션 최소값과 수치 % 조절, 회원가입·설치 없이 브라우저에서만 처리.">
+<meta name="keywords" content="PoB 거래소 링크, Path of Building 거래소 검색, PoB 코드 아이템 검색, 패스오브엑자일 거래소 검색 링크 생성기, POE2 거래소 검색, poe trade search link generator, pob to trade, 한글 거래소 PoB, 카카오게임즈 거래소">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://loodatools.com/pob-trade-link/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/pob-trade-link/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/pob-trade-link/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/pob-trade-link/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="PoB 거래소 검색 링크 생성기 — 아이템별 시세 검색 한 번에">
+<meta property="og:description" content="PoB 빌드 코드를 넣으면 장비 12칸의 PoE 공식 거래소 검색 링크가 자동으로. PoE1·PoE2, 영문·한글 거래소, 옵션 최소값 자동 계산.">
+<meta property="og:url" content="https://loodatools.com/pob-trade-link/">
+<meta property="og:image" content="https://loodatools.com/pob-trade-link/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PoB 코드로 아이템별 PoE 거래소 검색 링크 만들기 — LoodaTools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PoB 거래소 검색 링크 생성기 — POE1·2 한·영">
+<meta name="twitter:description" content="PoB 코드 → 장비별 거래소 검색 링크. PoE1·PoE2, 영문·한글 거래소, 옵션 최소값 자동. 설치·가입 없음.">
+<meta name="twitter:image" content="https://loodatools.com/pob-trade-link/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0d14'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PoB 거래소 검색 링크 생성기 / PoB to Trade Search Link Generator",
+      "url": "https://loodatools.com/pob-trade-link/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": ["ko", "en"],
+      "browserRequirements": "Runs in any modern browser (DecompressionStream). No sign-up, no upload.",
+      "description": "Paste a Path of Building (PoB) build code and get an official Path of Exile trade search link for every equipped item. Supports PoE1 and PoE2 (PoB2) codes and both the global English trade site (pathofexile.com) and the Korean trade site (poe.kakaogames.com). Mods are matched to the official trade stat IDs, each with an editable minimum value and a roll-percentage slider.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "PoB · PoB2 코드 자동 판별 (base64 + zlib 해독, 브라우저 내)",
+        "장착 슬롯 12칸(무기·방어구·장신구·플라스크·호신부·기생체) 아이템별 링크",
+        "PoE1 / PoE2 × 영문 거래소 / 한글 거래소(카카오게임즈) 4가지 조합",
+        "옵션별 최소값 자동 계산 + 체크박스로 켜고 끄기, 롤의 50~100% 슬라이더",
+        "고유 아이템은 이름+베이스, 레어·매직은 베이스+옵션으로 검색",
+        "아이템 레벨(iLvl) 최소값 필터 옵션",
+        "전체 링크 복사 · 모두 새 탭에서 열기",
+        "회원가입·설치·서버 업로드 없음"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "PoB 거래소 검색 링크 생성기", "item": "https://loodatools.com/pob-trade-link/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "PoB 거래소 검색 링크 생성기는 무료인가요? 로그인이 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 무료이고 계정도 필요 없습니다. 코드 해독과 링크 생성은 브라우저 안에서만 이뤄집니다. 다만 링크를 눌러 열리는 공식 거래소는 Path of Exile 계정 로그인을 요구합니다(한글 거래소는 카카오게임즈 로그인). 거래소가 로그인을 요구하는 것은 GGG 쪽 정책이며, 링크에는 검색 조건만 담겨 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "PoE2(PoB2) 빌드 코드도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 코드를 풀었을 때 루트가 PathOfBuilding2이면 PoE2로 자동 판별하고, PoE2 거래소(trade2) 기준의 카테고리·옵션 ID로 링크를 만듭니다. PoE1 코드(PathOfBuilding)는 그대로 PoE1 거래소 링크가 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한글 거래소(카카오게임즈)에서도 검색되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 한글 거래소는 아이템 베이스 이름과 고유 이름을 한글로, 옵션은 공식 stat ID로 검색합니다. 이 도구는 공식 거래소 데이터의 영문·한글 목록을 짝지어 만든 번역표를 함께 싣고 있어 베이스와 고유 이름을 한글로 바꿔 넣습니다. 패치 직후 새로 추가된 베이스처럼 번역표에 없는 이름은 베이스 조건을 빼고 옵션 기준으로 검색하며, 카드에 안내가 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "옵션 수치(%)는 무엇을 뜻하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "내 아이템의 실제 옵션 수치를 100%로 두고, 검색할 최소값을 몇 %로 잡을지 정하는 값입니다. 100%면 '내 아이템과 같거나 더 좋은 옵션'을 찾고, 70%로 낮추면 조금 부족해도 더 싼 매물까지 함께 보입니다. 아이템마다 옵션별 최소값이 카드에 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "체크할 수 없는 옵션이 있는데 왜인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "거래소 검색은 숫자로 된 옵션 값으로만 필터를 만들 수 있습니다. '플라스크 사용 시 충전', '사용 시 ~', 각성·지도 고정 옵션처럼 거래소에 같은 문구가 없거나 수치가 없는 옵션은 자동 필터에서 제외하고 회색으로 표시합니다. 그런 옵션은 거래소 화면에서 직접 추가하면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "제 빌드 코드가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 코드는 사용자의 브라우저에서만 풀리고 링크로 만들어지며 서버로 보내지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있고, 빌드 코드·아이템 정보를 저장하지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0a0d14;--card:#121a2b;--card2:#162033;--line:#24314a;--text:#e8eefc;--muted:#93a2bd;--gold:#f5b942;--cyan:#6ee7ff;--green:#4ade80;--red:#f87171}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 520px at 50% -10%,#1a2338 0,var(--bg) 62%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;line-height:1.65;font-size:15px}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 40px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(10,13,20,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:7px;color:var(--text);text-decoration:none;font-weight:800;font-size:14.5px}
+.brand .mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2a1c00,#5b3b00);border:1px solid #8a5a00;font-size:14px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:12.5px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--text)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang-btn{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:var(--gold);color:#241a00}
+.hero{padding:26px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.35);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(23px,4.4vw,38px);line-height:1.22;letter-spacing:-.02em}
+h1 .hl{color:var(--gold)}
+.lede{margin:0 0 12px;font-size:15.5px;color:#cfdaf0;max-width:920px}
+.lede code,.guide code,.cmp code{background:rgba(110,231,255,.08);border:1px solid rgba(110,231,255,.22);border-radius:5px;padding:1px 5px;font-size:.92em;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:12px;font-weight:700;color:#c7d6f0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+h2{font-size:clamp(18px,2.4vw,23px);margin:0 0 6px;letter-spacing:-.015em}
+.sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.sec{margin-top:30px;scroll-margin-top:64px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.ad-slot{display:block;margin:26px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+label.fld{display:block;font-size:12.5px;font-weight:800;color:#cfdaf0;margin:0 0 6px}
+textarea#pt-code{width:100%;min-height:132px;resize:vertical;background:#0b101b;border:1px solid var(--line);border-radius:14px;color:#dbe6fb;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;padding:12px 13px}
+textarea#pt-code:focus{outline:none;border-color:#3b5279;box-shadow:0 0 0 3px rgba(110,231,255,.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{appearance:none;font:inherit;font-weight:800;font-size:14.5px;border-radius:12px;padding:12px 18px;cursor:pointer;border:1px solid transparent;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-main{background:linear-gradient(135deg,#ffd36b,#f59e0b);color:#221600;box-shadow:0 6px 20px rgba(245,185,66,.25)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:#3b5279}
+.btn-sm{font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:10px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin-top:14px}
+@media(max-width:820px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;flex-direction:column;gap:5px}
+.opt select,.opt input[type="checkbox"]{font:inherit}
+.opt select{background:#0b101b;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;font-size:13px;width:100%}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#cfdaf0;background:#0b101b;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.chk input{width:16px;height:16px;accent-color:var(--gold)}
+.pt-status{margin:12px 0 0;font-size:13px;color:var(--muted);min-height:20px}
+.pt-status.is-ok{color:var(--green)}
+.pt-status.is-err{color:var(--red)}
+.pt-summary{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--gold)}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.results{margin-top:16px;display:grid;gap:12px}
+.item{background:linear-gradient(180deg,#141d30,#101827);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.item-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.item-slot{font-size:11px;font-weight:800;color:#241a00;background:var(--gold);border-radius:999px;padding:2px 9px}
+.item-title{font-size:15.5px;font-weight:800;min-width:0}
+.item-base{color:var(--muted);font-weight:600;font-size:13px}
+.badge{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:#cfdaf0}
+.badge.r-unique{color:#f0b45a;border-color:#7a4f10;background:rgba(240,180,90,.1)}
+.badge.r-rare{color:#f2e07a;border-color:#6b6212;background:rgba(242,224,122,.08)}
+.badge.r-magic{color:#8fb8ff;border-color:#2f4a7d;background:rgba(143,184,255,.08)}
+.item-meta{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.mods{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px}
+.mod{display:flex;align-items:flex-start;gap:8px;font-size:12.8px;color:#d5e1f7;line-height:1.5}
+.mod input{margin-top:3px;width:15px;height:15px;accent-color:var(--gold);flex:0 0 auto}
+.mod-dot{width:15px;text-align:center;color:#4a5a78;flex:0 0 auto}
+.mod-text{min-width:0}
+.mod-val{color:var(--cyan);font-weight:800;font-size:11.5px;white-space:nowrap}
+.mod-tag{font-size:10px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.mod.is-off{color:#6b7a94}
+.mod.is-off .mod-text{text-decoration:none}
+.mod.is-ambig .mod-tag{color:#f0b45a;border-color:#7a4f10}
+.item-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item-warn{margin:0;font-size:11.5px;color:#f0b45a}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px}
+.step b{display:block;font-size:13px;color:var(--gold);margin-bottom:4px}
+.step p{margin:0;font-size:12.8px;color:#c7d6f0}
+.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.8px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{background:#0e1524;color:#cfdaf0;font-size:12px}
+.cmp td:first-child{color:var(--muted);white-space:nowrap}
+.cmp .yes{color:var(--green);font-weight:800}
+.cmp .no{color:var(--red)}
+.faq details{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";float:right;color:var(--muted)}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:8px 0 0;font-size:13px;color:#c7d6f0}
+.idb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:30px;background:linear-gradient(135deg,#101a2c,#0d1421);border:1px solid var(--line);border-radius:18px;padding:16px}
+.idb-in{flex:1 1 260px}
+.idb-tag{font-size:11px;font-weight:800;color:var(--gold)}
+.idb-t{margin:4px 0 2px;font-weight:800;font-size:15px}
+.idb-d{margin:0;font-size:12px;color:var(--muted)}
+.idb-e{color:#6b7a94}
+.idb-f{flex:2 1 420px}
+.idb-row{display:flex;gap:8px}
+.idb-i{flex:1;background:#0b101b;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font:inherit;font-size:13px}
+.idb-b{background:var(--gold);color:#241a00;border:0;border-radius:10px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer}
+.idb-meta{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:11.5px}
+.idb-ok{color:var(--green)}
+.idb-ok.idb-done{color:var(--green)}
+.idb-lnk{color:var(--muted)}
+.idb-sink{display:none}
+.eat{margin-top:22px;background:#0b101b;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.eat-row{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:11.5px;color:var(--muted)}
+.eat-tag{font-weight:800;color:#cfdaf0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.eat-row b{color:#cfdaf0;font-weight:800;margin-right:3px}
+.eat-note{margin:8px 0 0;font-size:11.5px;color:#6b7a94}
+.foot{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted)}
+.foot .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">🔍</span><span data-i18n="brand">PoB 거래소 링크</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="nav-calc">POE2 계산기</a>
+      <a href="#guide" data-i18n="nav-guide">사용법</a>
+      <a href="#faq" data-i18n="nav-faq">FAQ</a>
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <span class="eyebrow" data-i18n="eyebrow">PoB 코드 → 아이템별 거래소 검색 링크</span>
+    <h1 data-i18n-html="h1">PoB 코드만 붙여넣으면 <span class="hl">장비 12칸 거래소 검색 링크</span>가 한 번에</h1>
+    <p class="lede" data-i18n-html="lede">결론부터: Path of Building 빌드 코드를 넣고 리그와 거래소만 고르면, 장착한 장비마다 PoE 공식 거래소 검색 링크가 만들어집니다. 옵션은 아이템의 실제 수치를 최소값으로 넣고, 필요 없는 줄은 체크만 풀면 됩니다. <b>PoE1·PoE2</b>, <b>영문(pathofexile.com)·한글(카카오게임즈)</b> 거래소를 모두 지원하고, 코드 해독과 링크 생성은 전부 브라우저에서 끝납니다. 링크를 열면 거래소가 로그인을 요구합니다 — 검색은 본인 계정으로 실행됩니다.</p>
+    <ul class="chips">
+      <li data-i18n="chip1">PoE1 · PoE2 자동 판별</li>
+      <li data-i18n="chip2">영문 · 한글 거래소</li>
+      <li data-i18n="chip3">옵션 최소값 자동 계산</li>
+      <li data-i18n="chip4">회원가입 · 설치 없음</li>
+    </ul>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="sec" id="tool" aria-labelledby="tool-h">
+    <h2 id="tool-h" data-i18n="tool-h">PoB 코드 넣고 링크 뽑기</h2>
+    <p class="sub" data-i18n="tool-sub">Path of Building에서 Import/Export → Generate로 복사한 코드를 붙여넣으세요. pobb.in 링크는 코드가 아니라 주소라서, pobb.in 페이지의 코드를 복사해 넣어야 합니다.</p>
+    <div class="panel" id="pt-tool">
+      <label class="fld" for="pt-code" data-i18n="lbl-code">1. PoB 코드 붙여넣기</label>
+      <textarea id="pt-code" spellcheck="false" autocomplete="off" placeholder="eNq… / eNrt… 로 시작하는 Path of Building 코드" data-i18n-placeholder="ph-code"></textarea>
+      <div class="row">
+        <button type="button" class="btn btn-main" id="pt-go" data-i18n="btn-go">분석하고 링크 만들기</button>
+        <button type="button" class="btn btn-ghost" id="pt-sample" data-i18n="btn-sample">예시 코드로 체험</button>
+        <button type="button" class="btn btn-ghost" id="pt-copy-all" data-i18n="btn-copy-all">전체 링크 복사</button>
+        <button type="button" class="btn btn-ghost" id="pt-open-all" data-i18n="btn-open-all">모두 열기</button>
+      </div>
+      <div class="opts">
+        <div class="opt">
+          <label class="fld" for="pt-game" data-i18n="lbl-game">게임</label>
+          <select id="pt-game">
+            <option value="poe1">PoE1</option>
+            <option value="poe2" selected>PoE2</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label class="fld" for="pt-realm" data-i18n="lbl-realm">거래소</label>
+          <select id="pt-realm">
+            <option value="en" selected data-i18n="realm-en">영문 (pathofexile.com)</option>
+            <option value="ko" data-i18n="realm-ko">한글 (카카오게임즈)</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label class="fld" for="pt-league" data-i18n="lbl-league">리그</label>
+          <select id="pt-league"><option value="Standard">Standard</option></select>
+        </div>
+        <div class="opt">
+          <label class="fld" for="pt-pct" data-i18n="lbl-pct">옵션 수치</label>
+          <select id="pt-pct">
+            <option value="100" selected data-i18n="pct-100">100% (내 아이템과 같거나 더 좋게)</option>
+            <option value="85" data-i18n="pct-85">85% (조금 낮게)</option>
+            <option value="70" data-i18n="pct-70">70% (더 싼 매물까지)</option>
+            <option value="50" data-i18n="pct-50">50% (최저가 위주)</option>
+          </select>
+        </div>
+      </div>
+      <label class="chk" style="margin-top:10px"><input type="checkbox" id="pt-ilvl"><span data-i18n="lbl-ilvl">아이템 레벨(iLvl)도 최소값으로 넣기</span></label>
+      <p class="pt-status" id="pt-status" role="status" aria-live="polite"></p>
+      <p class="pt-summary" id="pt-summary" aria-live="polite"></p>
+      <p class="hint" data-i18n="hint-login">링크를 열면 거래소가 로그인을 요구할 수 있습니다. 로그인 상태라면 검색 조건이 그대로 채워진 결과가 뜹니다. 옵션을 더하거나 빼려면 거래소 화면에서 조절하세요.</p>
+    </div>
+    <div class="results" id="pt-results" hidden></div>
+  </section>
+
+  <section class="sec" id="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h" data-i18n="guide-h">사용법 3단계</h2>
+    <div class="steps">
+      <div class="step"><b data-i18n="s1-t">1. PoB에서 코드 복사</b><p data-i18n="s1-d">Path of Building(또는 PoB2) → Import/Export Build → Generate → 코드 복사. pobb.in·Maxroll 링크만 있다면 그 페이지의 코드를 복사하세요.</p></div>
+      <div class="step"><b data-i18n="s2-t">2. 붙여넣고 분석</b><p data-i18n="s2-d">코드를 넣고 [분석하고 링크 만들기]를 누르면 게임(PoE1/2)을 스스로 판별하고, 장착 슬롯의 아이템을 카드로 뽑습니다.</p></div>
+      <div class="step"><b data-i18n="s3-t">3. 검색 열기 · 복사</b><p data-i18n="s3-d">카드마다 [거래소 검색] 또는 [링크 복사]. 옵션 체크와 수치 %, 리그·거래소를 바꾸면 링크가 즉시 다시 만들어집니다.</p></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="margin:0 0 6px;font-size:15px" data-i18n="why-h">왜 아이템마다 따로 링크를 만드나요?</h3>
+      <p class="sub" style="margin:0" data-i18n="why-d">거래소 검색은 한 번에 한 아이템 조건만 담을 수 있습니다. 빌드 전체를 한 번에 검색하는 기능은 거래소에 없어서, 장비 칸마다 조건을 따로 만들어 열어 주는 방식이 가장 정확합니다. 이 도구는 슬롯 순서대로 링크를 정리해 주고, 전체 링크를 한 번에 복사할 수 있게 합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="compare" aria-labelledby="cmp-h">
+    <h2 id="cmp-h" data-i18n="cmp-h">PoB 내장 기능·수동 검색과 비교</h2>
+    <p class="sub" data-i18n="cmp-sub">같은 일을 세 가지 방법으로 할 때의 차이입니다.</p>
+    <table class="cmp">
+      <thead><tr><th data-i18n="cmp-c0">항목</th><th data-i18n="cmp-c1">이 도구</th><th data-i18n="cmp-c2">PoB 내장 거래 검색</th><th data-i18n="cmp-c3">거래소에서 손으로 검색</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="cmp-r1">설치</td><td class="yes" data-i18n="cmp-v1a">불필요(웹)</td><td data-i18n="cmp-v1b">PoB 설치 필요</td><td class="yes" data-i18n="cmp-v1c">불필요</td></tr>
+        <tr><td data-i18n="cmp-r2">장비 전체 링크</td><td class="yes" data-i18n="cmp-v2a">한 번에 카드로</td><td data-i18n="cmp-v2b">아이템마다 창 열어 계산</td><td class="no" data-i18n="cmp-v2c">한 칸씩 손으로</td></tr>
+        <tr><td data-i18n="cmp-r3">PoE2 코드</td><td class="yes" data-i18n="cmp-v3a">PoB2 자동 판별</td><td data-i18n="cmp-v3b">PoB2 별도 프로그램</td><td data-i18n="cmp-v3c">가능</td></tr>
+        <tr><td data-i18n="cmp-r4">한글 거래소</td><td class="yes" data-i18n="cmp-v4a">베이스·고유명 자동 번역</td><td data-i18n="cmp-v4b">영문 기준</td><td data-i18n="cmp-v4c">가능(직접 입력)</td></tr>
+        <tr><td data-i18n="cmp-r5">옵션 최소값</td><td class="yes" data-i18n="cmp-v5a">롤의 50~100% 선택</td><td class="yes" data-i18n="cmp-v5b">가중치 조절</td><td class="no" data-i18n="cmp-v5c">손으로 입력</td></tr>
+        <tr><td data-i18n="cmp-r6">모바일</td><td class="yes" data-i18n="cmp-v6a">동작</td><td class="no" data-i18n="cmp-v6b">PC 전용</td><td class="yes" data-i18n="cmp-v6c">동작</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <p class="sub" data-i18n="faq-sub">로그인, PoE2, 한글 거래소, 옵션 수치, 필터가 안 되는 옵션까지.</p>
+    <details open><summary data-i18n="q1">무료인가요? 로그인이 필요한가요?</summary><p data-i18n-html="a1">이 도구는 무료이고 계정도 필요 없습니다. 코드 해독과 링크 생성은 브라우저 안에서만 이뤄집니다. 다만 링크를 눌러 열리는 공식 거래소는 Path of Exile 계정 로그인을 요구합니다(한글 거래소는 카카오게임즈 로그인). 이는 GGG 쪽 정책이고, 링크에는 검색 조건만 담겨 있습니다.</p></details>
+    <details><summary data-i18n="q2">PoE2(PoB2) 코드도 되나요?</summary><p data-i18n-html="a2">네. 코드를 풀었을 때 루트가 <code>PathOfBuilding2</code>이면 PoE2로 자동 판별하고 PoE2 거래소(<code>trade2</code>) 기준으로 링크를 만듭니다. PoE1 코드는 그대로 PoE1 거래소 링크가 됩니다.</p></details>
+    <details><summary data-i18n="q3">한글 거래소에서도 검색되나요?</summary><p data-i18n-html="a3">네. 한글 거래소는 베이스 이름과 고유 이름을 한글로, 옵션은 공식 stat ID로 검색합니다. 이 도구는 공식 거래소 데이터의 영문·한글 목록을 짝지어 만든 번역표를 싣고 있어 이름을 한글로 바꿔 넣습니다. 패치 직후 새로 추가된 베이스처럼 번역표에 없는 이름은 베이스 조건을 빼고 옵션 기준으로 검색하며 카드에 안내가 표시됩니다.</p></details>
+    <details><summary data-i18n="q4">옵션 수치(%)는 무엇인가요?</summary><p data-i18n-html="a4">내 아이템의 실제 옵션 수치를 100%로 두고 검색 최소값을 몇 %로 잡을지 정하는 값입니다. 100%는 '내 아이템과 같거나 더 좋은 옵션', 70%는 조금 부족해도 더 싼 매물까지 함께 봅니다. 옵션별 최소값은 카드에 그대로 표시됩니다.</p></details>
+    <details><summary data-i18n="q5">체크할 수 없는 옵션이 있는데 왜인가요?</summary><p data-i18n-html="a5">거래소 필터는 숫자 값이 있는 옵션에만 만들 수 있습니다. 플라스크 충전·사용 조건, 각성 옵션처럼 거래소에 같은 문구가 없거나 수치가 없는 옵션은 자동 필터에서 빼고 회색으로 표시합니다. 그런 옵션은 거래소 화면에서 직접 추가하세요.</p></details>
+    <details><summary data-i18n="q6">빌드 코드가 서버로 전송되나요?</summary><p data-i18n-html="a6">아니요. 코드는 브라우저에서만 풀리고 링크로 만들어지며 서버로 보내지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></details>
+  </section>
+
+  <!-- ideabox:start -->
+  <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+    <div class="idb-in">
+      <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+      <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+      <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <div class="idb-row">
+        <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
+        <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      </div>
+      <div class="idb-meta">
+        <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+        <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+      </div>
+    </form>
+    <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+  </aside>
+  <script>
+  (function(){
+    var f=document.getElementById('idb-f');if(!f)return;
+    var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+        b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+        sk=document.getElementById('idb-sink');
+    var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+    f.addEventListener('submit',function(e){
+      if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+      pg.value=location.href;
+      b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+      try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+    });
+    if(sk)sk.addEventListener('load',function(){
+      if(!b.disabled)return;
+      b.disabled=false;b.textContent=T.send;
+      ok.className='idb-ok idb-done';ok.textContent=T.done;
+      try{f.reset();}catch(_){}
+      try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+    });
+  })();
+  </script>
+  <!-- ideabox:end -->
+  <!-- eat:start -->
+  <aside class="eat">
+    <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">GGG 공식 거래소 데이터(/api/trade/data/stats·items) · Path of Building Community 거래 검색 URL 형식 · 카카오게임즈 한글 거래소 데이터</span></span></p>
+    <p class="eat-note" data-i18n="eat-note">이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile은 Grinding Gear Games의 상표입니다. 빌드 코드는 브라우저에서만 처리되며 서버로 업로드되지 않습니다.</p>
+  </aside>
+  <!-- eat:end -->
+
+  <footer class="foot">
+    <div class="links">
+      <a href="/" data-i18n="f-hub">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="f-calc">POE2 커런시 계산기</a>
+      <a href="/poe2-loot-filter/" data-i18n="f-filter">POE2 루팅 필터</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools PoB 거래소 검색 링크 생성기 · 무료 · 브라우저에서만 처리, 업로드 없음</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    'meta-title': 'PoB 거래소 검색 링크 생성기 — POE1·2 한·영 | LoodaTools',
+    'meta-desc': 'Path of Building 빌드 코드를 붙여넣으면 장착 아이템별로 PoE 공식 거래소 검색 링크를 한 번에 만듭니다. PoE1·PoE2, 영문·한글(카카오게임즈) 거래소 지원. 옵션 최소값·수치 % 조절, 회원가입·설치 없이 브라우저에서만.',
+    'brand': 'PoB 거래소 링크',
+    'nav-all': '전체 도구',
+    'nav-calc': 'POE2 계산기',
+    'nav-guide': '사용법',
+    'nav-faq': 'FAQ',
+    'eyebrow': 'PoB 코드 → 아이템별 거래소 검색 링크',
+    'h1': 'PoB 코드만 붙여넣으면 <span class="hl">장비 12칸 거래소 검색 링크</span>가 한 번에',
+    'lede': '결론부터: Path of Building 빌드 코드를 넣고 리그와 거래소만 고르면, 장착한 장비마다 PoE 공식 거래소 검색 링크가 만들어집니다. 옵션은 아이템의 실제 수치를 최소값으로 넣고, 필요 없는 줄은 체크만 풀면 됩니다. <b>PoE1·PoE2</b>, <b>영문(pathofexile.com)·한글(카카오게임즈)</b> 거래소를 모두 지원하고, 코드 해독과 링크 생성은 전부 브라우저에서 끝납니다. 링크를 열면 거래소가 로그인을 요구합니다 — 검색은 본인 계정으로 실행됩니다.',
+    'chip1': 'PoE1 · PoE2 자동 판별',
+    'chip2': '영문 · 한글 거래소',
+    'chip3': '옵션 최소값 자동 계산',
+    'chip4': '회원가입 · 설치 없음',
+    'tool-h': 'PoB 코드 넣고 링크 뽑기',
+    'tool-sub': 'Path of Building에서 Import/Export → Generate로 복사한 코드를 붙여넣으세요. pobb.in 링크는 코드가 아니라 주소라서, pobb.in 페이지의 코드를 복사해 넣어야 합니다.',
+    'lbl-code': '1. PoB 코드 붙여넣기',
+    'ph-code': 'eNq… / eNrt… 로 시작하는 Path of Building 코드',
+    'btn-go': '분석하고 링크 만들기',
+    'btn-sample': '예시 코드로 체험',
+    'btn-copy-all': '전체 링크 복사',
+    'btn-open-all': '모두 열기',
+    'lbl-game': '게임',
+    'lbl-realm': '거래소',
+    'realm-en': '영문 (pathofexile.com)',
+    'realm-ko': '한글 (카카오게임즈)',
+    'lbl-league': '리그',
+    'lbl-pct': '옵션 수치',
+    'pct-100': '100% (내 아이템과 같거나 더 좋게)',
+    'pct-85': '85% (조금 낮게)',
+    'pct-70': '70% (더 싼 매물까지)',
+    'pct-50': '50% (최저가 위주)',
+    'lbl-ilvl': '아이템 레벨(iLvl)도 최소값으로 넣기',
+    'hint-login': '링크를 열면 거래소가 로그인을 요구할 수 있습니다. 로그인 상태라면 검색 조건이 그대로 채워진 결과가 뜹니다. 옵션을 더하거나 빼려면 거래소 화면에서 조절하세요.',
+    'guide-h': '사용법 3단계',
+    's1-t': '1. PoB에서 코드 복사',
+    's1-d': 'Path of Building(또는 PoB2) → Import/Export Build → Generate → 코드 복사. pobb.in·Maxroll 링크만 있다면 그 페이지의 코드를 복사하세요.',
+    's2-t': '2. 붙여넣고 분석',
+    's2-d': '코드를 넣고 [분석하고 링크 만들기]를 누르면 게임(PoE1/2)을 스스로 판별하고, 장착 슬롯의 아이템을 카드로 뽑습니다.',
+    's3-t': '3. 검색 열기 · 복사',
+    's3-d': '카드마다 [거래소 검색] 또는 [링크 복사]. 옵션 체크와 수치 %, 리그·거래소를 바꾸면 링크가 즉시 다시 만들어집니다.',
+    'why-h': '왜 아이템마다 따로 링크를 만드나요?',
+    'why-d': '거래소 검색은 한 번에 한 아이템 조건만 담을 수 있습니다. 빌드 전체를 한 번에 검색하는 기능은 거래소에 없어서, 장비 칸마다 조건을 따로 만들어 열어 주는 방식이 가장 정확합니다. 이 도구는 슬롯 순서대로 링크를 정리해 주고, 전체 링크를 한 번에 복사할 수 있게 합니다.',
+    'cmp-h': 'PoB 내장 기능·수동 검색과 비교',
+    'cmp-sub': '같은 일을 세 가지 방법으로 할 때의 차이입니다.',
+    'cmp-c0': '항목', 'cmp-c1': '이 도구', 'cmp-c2': 'PoB 내장 거래 검색', 'cmp-c3': '거래소에서 손으로 검색',
+    'cmp-r1': '설치', 'cmp-v1a': '불필요(웹)', 'cmp-v1b': 'PoB 설치 필요', 'cmp-v1c': '불필요',
+    'cmp-r2': '장비 전체 링크', 'cmp-v2a': '한 번에 카드로', 'cmp-v2b': '아이템마다 창 열어 계산', 'cmp-v2c': '한 칸씩 손으로',
+    'cmp-r3': 'PoE2 코드', 'cmp-v3a': 'PoB2 자동 판별', 'cmp-v3b': 'PoB2 별도 프로그램', 'cmp-v3c': '가능',
+    'cmp-r4': '한글 거래소', 'cmp-v4a': '베이스·고유명 자동 번역', 'cmp-v4b': '영문 기준', 'cmp-v4c': '가능(직접 입력)',
+    'cmp-r5': '옵션 최소값', 'cmp-v5a': '롤의 50~100% 선택', 'cmp-v5b': '가중치 조절', 'cmp-v5c': '손으로 입력',
+    'cmp-r6': '모바일', 'cmp-v6a': '동작', 'cmp-v6b': 'PC 전용', 'cmp-v6c': '동작',
+    'faq-h': '자주 묻는 질문',
+    'faq-sub': '로그인, PoE2, 한글 거래소, 옵션 수치, 필터가 안 되는 옵션까지.',
+    'q1': '무료인가요? 로그인이 필요한가요?',
+    'a1': '이 도구는 무료이고 계정도 필요 없습니다. 코드 해독과 링크 생성은 브라우저 안에서만 이뤄집니다. 다만 링크를 눌러 열리는 공식 거래소는 Path of Exile 계정 로그인을 요구합니다(한글 거래소는 카카오게임즈 로그인). 이는 GGG 쪽 정책이고, 링크에는 검색 조건만 담겨 있습니다.',
+    'q2': 'PoE2(PoB2) 코드도 되나요?',
+    'a2': '네. 코드를 풀었을 때 루트가 <code>PathOfBuilding2</code>이면 PoE2로 자동 판별하고 PoE2 거래소(<code>trade2</code>) 기준으로 링크를 만듭니다. PoE1 코드는 그대로 PoE1 거래소 링크가 됩니다.',
+    'q3': '한글 거래소에서도 검색되나요?',
+    'a3': '네. 한글 거래소는 베이스 이름과 고유 이름을 한글로, 옵션은 공식 stat ID로 검색합니다. 이 도구는 공식 거래소 데이터의 영문·한글 목록을 짝지어 만든 번역표를 싣고 있어 이름을 한글로 바꿔 넣습니다. 번역표에 없는 이름은 베이스 조건을 빼고 옵션 기준으로 검색하며 카드에 안내가 표시됩니다.',
+    'q4': '옵션 수치(%)는 무엇인가요?',
+    'a4': '내 아이템의 실제 옵션 수치를 100%로 두고 검색 최소값을 몇 %로 잡을지 정하는 값입니다. 100%는 "내 아이템과 같거나 더 좋은 옵션", 70%는 조금 부족해도 더 싼 매물까지 함께 봅니다. 옵션별 최소값은 카드에 그대로 표시됩니다.',
+    'q5': '체크할 수 없는 옵션이 있는데 왜인가요?',
+    'a5': '거래소 필터는 숫자 값이 있는 옵션에만 만들 수 있습니다. 플라스크 충전·사용 조건, 각성 옵션처럼 거래소에 같은 문구가 없거나 수치가 없는 옵션은 자동 필터에서 빼고 회색으로 표시합니다. 그런 옵션은 거래소 화면에서 직접 추가하세요.',
+    'q6': '빌드 코드가 서버로 전송되나요?',
+    'a6': '아니요. 코드는 브라우저에서만 풀리고 링크로 만들어지며 서버로 보내지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.',
+    'eat-tag': '운영 정보', 'eat-k-op': '운영', 'eat-v-op': '생활자동화노트', 'eat-k-date': '최종 검토일',
+    'eat-k-src': '참고 출처', 'eat-v-src': 'GGG 공식 거래소 데이터(/api/trade/data/stats·items) · Path of Building Community 거래 검색 URL 형식 · 카카오게임즈 한글 거래소 데이터',
+    'eat-note': '이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile은 Grinding Gear Games의 상표입니다. 빌드 코드는 브라우저에서만 처리되며 서버로 업로드되지 않습니다.',
+    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-filter': 'POE2 루팅 필터', 'f-privacy': '개인정보처리방침', 'f-contact': '문의',
+    'f-line': 'LoodaTools PoB 거래소 검색 링크 생성기 · 무료 · 브라우저에서만 처리, 업로드 없음',
+    'mod-nofilter': '자동 필터 불가',
+    'mod-ambig': '중복 옵션',
+    'open-trade': '거래소 검색',
+    'copy-link': '링크 복사',
+    'copied': '복사됨',
+    'warn-base': '한글 베이스명 번역표에 없어 베이스 조건을 뺐습니다(옵션 기준 검색).',
+    'warn-name': '한글 고유명 번역표에 없어 이름 조건을 뺐습니다.',
+    'summary': '장비 {slots}칸 · 옵션 {on}/{total}개를 검색 조건에 넣었습니다.',
+    'err-empty': 'PoB 코드를 먼저 붙여넣어 주세요.',
+    'loading': '코드를 풀고 거래소 옵션을 맞추는 중…',
+    'done': '{n}칸의 장비를 찾았습니다. 카드에서 링크를 열어 보세요.',
+    'err-code': '코드를 풀지 못했습니다. PoB 코드 전체가 복사됐는지 확인하세요.',
+    'err-browser': '이 브라우저는 코드 해독(DecompressionStream)을 지원하지 않습니다. 최신 Chrome·Edge·Safari·Firefox에서 열어 주세요.',
+    'err-format': 'PoB 빌드 형식이 아닙니다. Import/Export에서 복사한 빌드 코드인지 확인하세요.'
+  },
+  en: {
+    'meta-title': 'PoB to PoE Trade Search Link Generator — PoE1 & PoE2, EN/KO | LoodaTools',
+    'meta-desc': 'Paste a Path of Building code and get an official trade search link for every equipped item. PoE1 & PoE2, global (pathofexile.com) and Korean (Kakao Games) trade sites, editable min values, no sign-up.',
+    'brand': 'PoB trade links',
+    'nav-all': 'All tools',
+    'nav-calc': 'POE2 calculator',
+    'nav-guide': 'How to',
+    'nav-faq': 'FAQ',
+    'eyebrow': 'PoB code → trade search link per item',
+    'h1': 'Paste a PoB code, get <span class="hl">trade search links for every gear slot</span>',
+    'lede': 'Short version: paste a Path of Building build code, pick a league and a trade site, and you get an official Path of Exile trade search link for each equipped item. Each mod of the item becomes a minimum value you can tick on or off. Works with <b>PoE1 and PoE2</b> on both the <b>global (pathofexile.com)</b> and <b>Korean (Kakao Games)</b> trade sites. Decoding and link building happen entirely in your browser. The trade site itself asks you to sign in — the search then runs on your own account.',
+    'chip1': 'PoE1 · PoE2 auto-detect',
+    'chip2': 'Global & Korean trade site',
+    'chip3': 'Minimum values from your rolls',
+    'chip4': 'No sign-up, no install',
+    'tool-h': 'Build the links',
+    'tool-sub': 'Paste the code copied from Import/Export → Generate in Path of Building. A pobb.in link is a URL, not a code — copy the code shown on that page instead.',
+    'lbl-code': '1. Paste your PoB code',
+    'ph-code': 'Path of Building code starting with eNq… / eNrt…',
+    'btn-go': 'Decode and build links',
+    'btn-sample': 'Try a sample code',
+    'btn-copy-all': 'Copy all links',
+    'btn-open-all': 'Open all',
+    'lbl-game': 'Game',
+    'lbl-realm': 'Trade site',
+    'realm-en': 'Global (pathofexile.com)',
+    'realm-ko': 'Korean (Kakao Games)',
+    'lbl-league': 'League',
+    'lbl-pct': 'Roll threshold',
+    'pct-100': '100% (same or better)',
+    'pct-85': '85% (a bit lower)',
+    'pct-70': '70% (include cheaper)',
+    'pct-50': '50% (cheapest first)',
+    'lbl-ilvl': 'Also require the item level as a minimum',
+    'hint-login': 'The trade site may ask you to sign in. Once signed in, the search opens with every filter filled in. Add or drop filters on the trade page.',
+    'guide-h': 'How it works (3 steps)',
+    's1-t': '1. Copy the code in PoB',
+    's1-d': 'Path of Building (or PoB2) → Import/Export Build → Generate → copy. If you only have a pobb.in or Maxroll link, copy the code shown on that page.',
+    's2-t': '2. Paste and decode',
+    's2-d': 'Paste it and press Decode — the game (PoE1/2) is detected automatically and each equipped slot becomes a card.',
+    's3-t': '3. Open or copy',
+    's3-d': 'Use Open trade or Copy link on each card. Changing mods, the roll percentage, league or trade site rebuilds the links instantly.',
+    'why-h': 'Why one link per item?',
+    'why-d': 'A trade search can only hold the filters of one item. The trade site has no "search my whole build" feature, so the accurate way is one query per slot. This tool builds them in slot order and lets you copy every link at once.',
+    'cmp-h': 'Compared with PoB’s built-in search and doing it by hand',
+    'cmp-sub': 'The same job, three ways.',
+    'cmp-c0': 'Item', 'cmp-c1': 'This tool', 'cmp-c2': 'PoB built-in', 'cmp-c3': 'Manual search',
+    'cmp-r1': 'Install', 'cmp-v1a': 'None (web)', 'cmp-v1b': 'PoB required', 'cmp-v1c': 'None',
+    'cmp-r2': 'All gear links', 'cmp-v2a': 'All at once', 'cmp-v2b': 'One window per item', 'cmp-v2c': 'One slot at a time',
+    'cmp-r3': 'PoE2 codes', 'cmp-v3a': 'PoB2 auto-detected', 'cmp-v3b': 'Separate PoB2 app', 'cmp-v3c': 'Yes',
+    'cmp-r4': 'Korean trade site', 'cmp-v4a': 'Base/unique names translated', 'cmp-v4b': 'English only', 'cmp-v4c': 'Yes (type it)',
+    'cmp-r5': 'Minimum values', 'cmp-v5a': '50–100% of your roll', 'cmp-v5b': 'Weight tuning', 'cmp-v5c': 'Type by hand',
+    'cmp-r6': 'Mobile', 'cmp-v6a': 'Works', 'cmp-v6b': 'Desktop only', 'cmp-v6c': 'Works',
+    'faq-h': 'FAQ',
+    'faq-sub': 'Sign-in, PoE2, Korean trade site, roll percentage, mods that cannot be filtered.',
+    'q1': 'Is it free? Do I need an account?',
+    'a1': 'The tool is free and needs no account. Decoding and link building happen in your browser. The trade site the link opens does require a Path of Exile sign-in (Kakao Games for the Korean site) — that is GGG policy, and the link itself only carries the search filters.',
+    'q2': 'Does it work with PoE2 (PoB2) codes?',
+    'a2': 'Yes. If the decoded build root is <code>PathOfBuilding2</code> the tool detects PoE2 and builds <code>trade2</code> links. PoE1 codes produce PoE1 trade links.',
+    'q3': 'Does it work on the Korean trade site?',
+    'a3': 'Yes. The Korean site needs Korean base and unique names, and mods are matched by the official stat IDs. The tool ships a name table paired from the official English and Korean trade data. A name missing from that table (for example a base added by the newest patch) drops the base filter and searches by mods, with a note on the card.',
+    'q4': 'What does the roll percentage do?',
+    'a4': 'Your item’s actual roll is treated as 100%, and the threshold decides the minimum value put into the search. 100% finds the same or better mods; 70% also shows slightly weaker but cheaper listings. Each mod’s minimum is shown on the card.',
+    'q5': 'Why can’t some mods be ticked?',
+    'a5': 'Trade filters only work on mods with a numeric value. Flask charge/use conditions, awakening-style mods, or anything the trade site does not index under the same wording is shown greyed out; add those manually on the trade page.',
+    'q6': 'Is my build code uploaded?',
+    'a6': 'No. The code is decoded in your browser and never sent to a server. The page only carries a GA4 analytics script.',
+    'eat-tag': 'About', 'eat-k-op': 'Operated by', 'eat-v-op': '생활자동화노트', 'eat-k-date': 'Last reviewed',
+    'eat-k-src': 'Sources', 'eat-v-src': 'Official GGG trade data (/api/trade/data/stats·items) · Path of Building Community trade-query URL format · Kakao Games Korean trade data',
+    'eat-note': 'Unofficial fan tool, not affiliated with GGG, Grinding Gear Games or Kakao Games. Path of Exile is a trademark of Grinding Gear Games. Build codes are processed only in your browser.',
+    'f-hub': 'All tools', 'f-calc': 'POE2 currency calculator', 'f-filter': 'POE2 loot filter', 'f-privacy': 'Privacy', 'f-contact': 'Contact',
+    'f-line': 'LoodaTools PoB trade link generator · free · processed in your browser, nothing uploaded',
+    'mod-nofilter': 'no filter',
+    'mod-ambig': 'duplicate',
+    'open-trade': 'Open trade',
+    'copy-link': 'Copy link',
+    'copied': 'Copied',
+    'warn-base': 'Base name is not in the Korean name table, so the base filter was dropped (mod search only).',
+    'warn-name': 'Unique name is not in the Korean name table, so the name filter was dropped.',
+    'summary': '{slots} slots · {on}/{total} mods in the search.',
+    'err-empty': 'Paste a PoB code first.',
+    'loading': 'Decoding the code and matching trade mods…',
+    'done': 'Found {n} equipped slots — open the links on the cards.',
+    'err-code': 'Could not decode the code. Check that the whole PoB code was copied.',
+    'err-browser': 'This browser cannot decode the code (DecompressionStream). Use a current Chrome, Edge, Safari or Firefox.',
+    'err-format': 'This is not a PoB build. Copy the build code from Import/Export.'
+  }
+};
+</script>
+<script src="assets/common.js" defer></script>
+<script src="assets/pob.js" defer></script>
+</body>
+</html>
