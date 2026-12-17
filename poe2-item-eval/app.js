@@ -46,6 +46,7 @@
       sampleName: ['활 (무기)', '갑옷', '장화', '반지'],
       cleared: '지웠습니다.',
       notWeapon: '무기가 아니어서 DPS는 계산하지 않습니다.',
+      notGear: '장비(무기·방어구·장신구)가 아닌 아이템입니다 — 점수 판정을 하지 않습니다.',
       na: '—'
     },
     en: {
@@ -87,6 +88,7 @@
       sampleName: ['Bow (weapon)', 'Body armour', 'Boots', 'Ring'],
       cleared: 'Cleared.',
       notWeapon: 'Not a weapon — no DPS is calculated.',
+      notGear: 'Not a piece of gear (weapon, armour or jewellery) — no score is given.',
       na: '—'
     }
   };
@@ -409,6 +411,7 @@
     var hasDef = it.armourVal > 0 || it.evasion > 0 || it.esVal > 0;
     if (/bow|crossbow|wand|staff|sceptre|sword|axe|mace|spear|quarterstaff|dagger|claw|flail|trap|활|쇠뇌|마법봉|지팡이|셉터|검|도끼|둔기|창|육척봉|단검|발톱|도리깨|함정/i.test(cls)) it.kind = 'weapon';
     else if (/body armour|helmet|glove|boot|shield|buckler|focus|targe|armour|갑옷|투구|장갑|장화|방패|버클러|집중구/i.test(cls)) it.kind = 'armour';
+    else if (/currency|gem|waystone|map|runestone|화폐|젬|웨이스톤|지도|룬/i.test(cls) && !hasDamage && !hasDef) it.kind = 'other';
     else if (hasDamage) it.kind = 'weapon';
     else if (hasDef) it.kind = 'armour';
     else it.kind = 'accessory';
@@ -480,6 +483,10 @@
       if (!(pts > 0.05)) return;
       total += pts;
       parts.push({ key: key, label: label, pts: pts, raw: raw });
+    }
+    if (it.kind === 'other') {
+      it.score = null; it.verdict = 'na'; it.scoreParts = []; it.expectedDps = 0; it.dpsRatio = 0;
+      return;
     }
     if (it.flags.unidentified) {
       it.score = null; it.verdict = 'unid'; it.scoreParts = []; it.expectedDps = 0; it.dpsRatio = 0;
@@ -587,7 +594,7 @@
   function el(id) { return document.getElementById(id); }
   function pct(n) { return (Math.round(n * 10) / 10) + '%'; }
 
-  var VERDICT_CLASS = { vendor: 'v-vendor', campaign: 'v-campaign', mapping: 'v-mapping', endgame: 'v-endgame', unid: 'v-vendor' };
+  var VERDICT_CLASS = { vendor: 'v-vendor', campaign: 'v-campaign', mapping: 'v-mapping', endgame: 'v-endgame', unid: 'v-vendor', na: 'v-vendor' };
 
   function statRow(label, value, cls) {
     return '<div class="stat' + (cls ? ' ' + cls : '') + '"><span class="stat-k">' + esc(label) + '</span><span class="stat-v">' + value + '</span></div>';
@@ -611,12 +618,12 @@
     if (it.base && it.base !== it.name) html += '<p class="base">' + esc(it.base) + '</p>';
     html += '<p class="meta">' + esc(it.cls) + (it.rarityRaw ? ' · ' + esc(it.rarityRaw) : '') + (it.ilvl ? ' · ' + T('ilvl') + ' ' + it.ilvl : '') + (it.quality ? ' · ' + T('quality') + ' +' + it.quality + '%' : '') + '</p>';
     html += '</div>';
-    html += '<div class="verdict ' + VERDICT_CLASS[it.verdict] + '"><b>' + esc(it.verdict === 'unid' ? T('unidLabel') : T(it.verdict)) + '</b><small>' + esc(it.verdict === 'unid' ? T('vUnid') : T('v' + it.verdict.charAt(0).toUpperCase() + it.verdict.slice(1))) + '</small></div>';
+    html += '<div class="verdict ' + VERDICT_CLASS[it.verdict] + '"><b>' + esc(it.verdict === 'unid' ? T('unidLabel') : it.verdict === 'na' ? T('na') : T(it.verdict)) + '</b><small>' + esc(it.verdict === 'unid' ? T('vUnid') : it.verdict === 'na' ? '' : T('v' + it.verdict.charAt(0).toUpperCase() + it.verdict.slice(1))) + '</small></div>';
     html += '</div>';
 
     /* score */
     if (it.score == null) {
-      html += '<p class="note">' + esc(T('warnUnid')) + '</p>';
+      html += '<p class="note">' + esc(it.kind === 'other' ? T('notGear') : T('warnUnid')) + '</p>';
     } else {
       html += '<div class="score-wrap"><div class="score-num"><span>' + f1(it.score) + '</span><small>/ 100 · ' + esc(T('score')) + '</small></div><div class="score-track"><i style="width:' + Math.max(2, Math.min(100, it.score)) + '%"></i></div></div>';
     }
@@ -778,7 +785,8 @@
     /* recommendation */
     var delta = (b.score == null || a.score == null) ? 0 : b.score - a.score;
     var verdict = 'similar', msg = T('similarMsg'), vcls = 'v-mapping';
-    if (a.score == null || b.score == null) { verdict = 'similar'; msg = T('warnUnid'); vcls = 'v-vendor'; }
+    if (a.kind === 'other' || b.kind === 'other') { verdict = 'different'; msg = T('notGear'); vcls = 'v-vendor'; }
+    else if (a.score == null || b.score == null) { verdict = 'similar'; msg = T('warnUnid'); vcls = 'v-vendor'; }
     else if (!sameKind) { verdict = 'different'; msg = T('differentMsg'); vcls = 'v-vendor'; }
     else if (delta >= 5) { verdict = 'swap'; msg = T('swapMsg'); vcls = 'v-endgame'; }
     else if (delta <= -5) { verdict = 'keep'; msg = T('keepMsg'); vcls = 'v-campaign'; }
