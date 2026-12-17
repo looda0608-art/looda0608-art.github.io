@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 아이템 Ctrl+C 판독기 — DPS·저항 비교</title>
+<meta name="description" content="패스 오브 엑자일 2 아이템을 Ctrl+C로 복사해 붙여넣으면 1초 만에 판독합니다. 무기는 pDPS·eDPS·총 DPS, 방어구·장신구는 원소 저항 합계·카오스 저항·생명력·방어 수치와 유효 점수(상점행/캠페인용/매핑 입문/엔드게임 코어)를 판정하고, 1:1 교체 비교로 DPS·저항·생명력 증감을 한눈에 보여 줍니다. 한국어·영문 클라이언트 지원, 설치·로그인 없음.">
+<meta name="keywords" content="POE2 아이템 판독기, 패스오브엑자일2 아이템 감정, POE2 DPS 계산, POE2 아이템 비교, POE2 저항 계산, POE2 아이템 시세 판단, Path of Exile 2 item reader, poe2 item DPS calculator, poe2 item compare, exiled exchange 2 대체">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://loodatools.com/poe2-item-eval/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-item-eval/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-item-eval/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/poe2-item-eval/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="POE2 아이템 Ctrl+C 판독기 — DPS·저항 비교">
+<meta property="og:description" content="Ctrl+C 복사 → 붙여넣기 1초. 무기 pDPS·eDPS·총 DPS, 방어구 저항 합계·생명력·유효 점수 판정, 1:1 교체 비교까지. 한국어·영문 클라이언트 지원, 설치 없음.">
+<meta property="og:url" content="https://loodatools.com/poe2-item-eval/">
+<meta property="og:image" content="https://loodatools.com/poe2-item-eval/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POE 2 아이템 Ctrl+C 판독기 — DPS·저항·교체 판정">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 아이템 Ctrl+C 판독기 — DPS·저항 비교">
+<meta name="twitter:description" content="아이템을 붙여넣으면 DPS·저항·생명력과 유효 점수를 1초에 판정. 1:1 교체 비교 지원, 설치·로그인 없음.">
+<meta name="twitter:image" content="https://loodatools.com/poe2-item-eval/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0d14'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "POE2 아이템 Ctrl+C 판독기 / PoE 2 Item Clipboard Reader",
+      "url": "https://loodatools.com/poe2-item-eval/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": ["ko", "en"],
+      "browserRequirements": "Runs in any modern browser. No sign-up, no install, no upload, no external library.",
+      "description": "Paste an item copied in Path of Exile 2 with Ctrl+C (English or Korean Kakao Games client) and read it in one second: weapons get physical / elemental / chaos / total DPS from the tooltip, armour and jewellery get total elemental resistance, chaos resistance, life, total defences and a utility score with a tier verdict (vendor, campaign, early mapping, endgame core). A 1:1 upgrade comparison shows DPS, resistance and life deltas between the item you wear and a new drop or trade copy.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "Ctrl+C 텍스트 붙여넣기만으로 판독 — 설치·로그인·계정 연동 없음",
+        "한국어(카카오게임즈)·영문 클라이언트 자동 감지, Ctrl+Alt+C 고급 복사도 지원",
+        "무기: 물리 DPS·원소 DPS·카오스 DPS·총 DPS, 초당 공격 횟수·치명타 확률, 아이템 레벨 기대치 대비",
+        "방어구·장신구: 총 원소 저항 합계·카오스 저항·생명력·방어 수치 합계·이동 속도",
+        "유효 점수 0~100 + 상점행/캠페인용/매핑 입문/엔드게임 코어 4단계 판정과 점수 근거 표시",
+        "핵심 유효 옵션 하이라이트 — 점수에 반영된 옵션과 그 밖의 옵션 분리",
+        "1:1 교체 비교 — DPS·저항·생명력·방어 증감과 교체 추천/유지/보류 판정",
+        "활·갑옷·장화·반지 원클릭 예시 4종(한·영), 모바일 지원"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "POE2 아이템 판독기", "item": "https://loodatools.com/poe2-item-eval/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "게임에서 아이템을 어떻게 복사하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "인벤토리나 창고에서 아이템 위에 커서를 올린 채 Ctrl+C를 누르면 아이템 정보가 텍스트로 클립보드에 담깁니다. 그 상태로 이 페이지의 입력칸에 Ctrl+V로 붙여넣으면 됩니다. Ctrl+Alt+C(고급 아이템 정보)로 복사하면 옵션 등급·범위까지 함께 들어오는데, 이 판독기는 두 형식을 모두 읽습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한국어(카카오게임즈) 클라이언트도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 한국어 클라이언트의 복사 형식(아이템 종류:, 아이템 희귀도:, 물리 피해:, 치명타 명중 확률:, 초당 공격 횟수:, 요구 사항:, 홈:, 아이템 레벨:, 생명력 최대치 +, 화염 저항 +%)을 그대로 인식하고, 영문 클라이언트 텍스트도 같은 판독기로 처리합니다. 붙여넣은 텍스트에 한글이 있으면 한국어 형식으로 자동 판별합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "DPS는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "툴팁에 표시된 피해 범위의 평균값에 초당 공격 횟수를 곱합니다. 물리 DPS는 (물리 최소+최대)/2 × 초당 공격 횟수, 원소 DPS는 원소 피해 줄들의 평균 합에 같은 배율을 곱하고, 카오스까지 더해 총 DPS를 냅니다. 패시브 트리·스킬 젬·적 저항·관통은 반영하지 않는 '무기 자체 툴팁 DPS'입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "유효 점수와 4단계 판정은 무엇을 기준으로 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "생명력·총 원소 저항·카오스 저항·이동 속도·능력치·정신력·방어 수치·정확도·아이템 희귀도를 각각 상한을 두고 가중 합산해 0~100점으로 만듭니다. 25점 미만은 상점행, 25~45점 캠페인용, 45~65점 매핑 입문, 65점 이상 엔드게임 코어로 표시합니다. 무기는 아이템 레벨대 기대 DPS 대비 비율로 환산해 같은 4단계로 판정합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "시세도 알려 주나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 판독기는 아이템 성능만 계산하며 거래소 시세는 조회하지 않습니다. 가격이 필요하면 거래소 검색이나 시세 프로그램을 함께 쓰고, 이 툴은 '이 옵션이 쓸 만한가 / 지금 낀 것보다 나은가'를 1초에 판단하는 용도로 쓰세요. 거래소에 올릴 때 붙는 '메모: ~price' 줄은 등록 가격으로 따로 표시합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "붙여넣은 아이템 정보가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 판독은 전부 브라우저 안에서 자바스크립트로 이뤄지고 아이템 텍스트는 어디에도 저장·전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0a0d14;--card:#121a2b;--card2:#162033;--line:#24314a;--text:#e8eefc;--muted:#93a2bd;--gold:#f5b942;--cyan:#6ee7ff;--green:#4ade80;--red:#f87171;--purple:#c084fc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 520px at 50% -10%,#1a2338 0,var(--bg) 62%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#0d1420;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.92em}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(10,13,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:700;font-size:14px;white-space:nowrap}
+.brand .mark{font-size:19px}
+.nav{display:flex;align-items:center;gap:12px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang-btn{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:#1d2b45;color:var(--text)}
+.hero{padding:26px 0 6px}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.04em;color:var(--gold);border:1px solid #3a2f18;background:#1a1508;border-radius:999px;padding:3px 10px}
+h1{font-size:clamp(23px,4.6vw,34px);line-height:1.3;margin:12px 0 10px;letter-spacing:-.01em}
+h1 .hl{color:var(--gold)}
+.lede{color:#c3cee2;font-size:15px;margin:0 0 14px}
+.lede b{color:var(--text)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 6px}
+.chips li{font-size:12px;color:#b7c5da;border:1px solid var(--line);background:#101827;border-radius:999px;padding:4px 10px}
+.ad-slot{display:block;margin:26px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+.sec{margin:26px 0 0}
+h2{font-size:19px;margin:0 0 8px}
+h4{font-size:13px;margin:14px 0 6px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:14px}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.tab{flex:1 1 220px;background:#101827;border:1px solid var(--line);color:var(--muted);border-radius:11px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+.tab[aria-selected="true"]{background:#1b2942;border-color:#3d5a86;color:var(--text);box-shadow:inset 0 0 0 1px #3d5a8666}
+.tab small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.ta{width:100%;min-height:170px;resize:vertical;background:#0b1220;border:1px solid var(--line);border-radius:11px;color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;font-size:12.5px;line-height:1.55;padding:11px 12px}
+.ta:focus{outline:2px solid #35507a;outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.btn{background:#1b2942;border:1px solid #35507a;color:var(--text);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.btn:hover{background:#22334f}
+.btn-ghost{background:#101827;border-color:var(--line);color:var(--muted);font-weight:600}
+.btn-ghost:hover{color:var(--text)}
+.btn-mini{font-size:12px;padding:5px 10px;border-radius:8px}
+.status{font-size:12.5px;color:var(--gold);margin:8px 0 0}
+.empty-state{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#0d1420}
+#result,#cmp-result{margin-top:14px}
+.res-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border-left:4px solid var(--line);padding:2px 0 2px 12px}
+.res-head.rare{border-left-color:#f0d060}
+.res-head.magic{border-left-color:#8888ff}
+.res-head.unique{border-left-color:#c8793f}
+.res-head.normal{border-left-color:#c8c8c8}
+.res-id h3{margin:0;font-size:19px}
+.res-id .base{margin:0;color:var(--muted);font-size:13px}
+.res-id .meta{margin:2px 0 0;color:var(--muted);font-size:12px}
+.badge-kind{display:inline-block;font-size:11px;color:var(--gold);border:1px solid #3a2f18;background:#1a1508;border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.verdict{text-align:right;border-radius:11px;padding:8px 12px;border:1px solid var(--line);background:#101827;min-width:150px}
+.verdict b{display:block;font-size:16px}
+.verdict small{display:block;font-size:11.5px;color:var(--muted)}
+.verdict.v-vendor b{color:#93a2bd}
+.verdict.v-campaign b{color:#8ab4f8}
+.verdict.v-mapping b{color:var(--gold)}
+.verdict.v-endgame b{color:var(--green)}
+.verdict.v-endgame{border-color:#2b5c3d;background:#0f1c15}
+.verdict.v-mapping{border-color:#5a4a1c;background:#1a1508}
+.score-wrap{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.score-num{flex:0 0 auto}
+.score-num span{font-size:27px;font-weight:800;color:var(--text)}
+.score-num small{display:block;font-size:11.5px;color:var(--muted)}
+.score-track{flex:1;height:9px;background:#0b1220;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.score-track i{display:block;height:100%;background:linear-gradient(90deg,#3d6ea8,#6ee7ff)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:12px 0 0}
+.stat{background:#0e1626;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat-k{display:block;font-size:11.5px;color:var(--muted)}
+.stat-v{font-size:16px;font-weight:700}
+.stat.accent .stat-v{color:var(--gold)}
+.stat.big .stat-v{font-size:17px}
+.res-bars{margin:14px 0 0}
+.rb{display:grid;grid-template-columns:96px 62px 1fr;gap:8px;align-items:center;font-size:12px;margin-bottom:5px;color:var(--muted)}
+.rb i{display:block;height:7px;background:#0b1220;border:1px solid var(--line);border-radius:999px;overflow:hidden;position:relative;width:100%}
+.rb i::before{content:"";position:absolute;inset:0;width:inherit}
+.rb span.rb-v{text-align:right;font-weight:700;color:var(--text)}
+.rb .pos{color:var(--green)}
+.rb .neg{color:var(--red)}
+.rb i{background:linear-gradient(90deg,#2e7d54,#4ade80) no-repeat}
+.rb i.rb0{background:none;border-style:dashed;opacity:.35}
+.brk{margin:14px 0 0}
+.brk ul{list-style:none;margin:0;padding:0}
+.brk li{display:grid;grid-template-columns:130px 1fr 46px;gap:9px;align-items:center;font-size:12.5px;margin-bottom:4px;color:#c3cee2}
+.brk-track{height:7px;background:#0b1220;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.brk-track i{display:block;height:100%;background:linear-gradient(90deg,#8a6d2a,#f5b942)}
+.brk-v{text-align:right;color:var(--muted)}
+.mods{margin:16px 0 0}
+.mods .cnt{color:var(--muted);font-weight:400}
+.mods-h{font-size:11.5px;color:var(--muted);margin:10px 0 4px}
+.mod-list{list-style:none;margin:0;padding:0}
+.mod-list li{font-size:13px;padding:5px 0 5px 8px;border-left:2px solid var(--line);margin-bottom:3px;color:#cfd9ea;word-break:break-word}
+.mod-list.key li{border-left-color:#5b7fae;color:var(--text)}
+.mk{display:inline-block;font-size:10.5px;color:#0a0d14;background:#7fa6d6;border-radius:5px;padding:1px 6px;margin-right:7px;font-weight:700;vertical-align:1px}
+.mk-life,.mk-resTotal{background:#4ade80}
+.mk-ms,.mk-aps{background:#f5b942}
+.mk-resChaos{background:#c084fc}
+.mk-phys,.mk-ele,.mk-chaos{background:#f87171;color:#fff}
+.warns{list-style:none;margin:12px 0 0;padding:0}
+.warns li{font-size:12.5px;color:#f5c777;background:#1a1508;border:1px solid #3a2f18;border-radius:9px;padding:7px 10px;margin-bottom:6px}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.samples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.cmp-item{background:#0e1626;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cmp-item span{display:block;font-size:11px;color:var(--muted)}
+.cmp-item b{font-size:14px}
+.cmp-item small{display:block;font-size:11.5px;color:var(--muted)}
+.cmp-t{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-t th{font-size:11px;color:var(--muted);text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);font-weight:600}
+.cmp-t td{padding:6px;border-bottom:1px solid #1a2437}
+.cmp-t td.rk{color:var(--muted);font-size:12px;width:34%}
+.cmp-t td:nth-child(2),.cmp-t td:nth-child(3){text-align:right}
+.cmp-t td:last-child{text-align:right;font-weight:800;width:16%}
+.dpos{color:var(--green)}
+.dneg{color:var(--red)}
+.dz{color:var(--muted)}
+.cmp-verdict{margin:12px 0 0;border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:#101827}
+.cmp-verdict b{font-size:16px}
+.cmp-verdict p{margin:4px 0 0;color:#c3cee2;font-size:13px}
+.cmp-verdict ul{margin:8px 0 0;padding-left:18px;color:#f5c777;font-size:12.5px}
+.cmp-verdict.v-endgame{border-color:#2b5c3d;background:#0f1c15}
+.cmp-verdict.v-endgame b{color:var(--green)}
+.cmp-verdict.v-campaign{border-color:#2a3f60;background:#0f1620}
+.cmp-verdict.v-campaign b{color:#8ab4f8}
+.cmp-verdict.v-mapping b{color:var(--gold)}
+.cmp-verdict.v-vendor{border-color:#3a2f18;background:#1a1508}
+.cmp-verdict.v-vendor b{color:#f5c777}
+table.cmp2{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 0}
+table.cmp2 th,table.cmp2 td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+table.cmp2 th{background:#101827;font-size:12px;color:#c3cee2}
+table.cmp2 td.y{color:var(--green)}
+table.cmp2 td.n{color:var(--muted)}
+.limits{list-style:none;padding:0;margin:0}
+.limits li{font-size:13px;color:#c3cee2;padding:6px 0 6px 10px;border-left:2px solid var(--line);margin-bottom:4px}
+.faq details{border-top:1px solid var(--line);padding:10px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:14px}
+.faq details p{margin:8px 0 0;color:#c3cee2;font-size:13.5px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.kit a{display:block;background:#0e1626;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--text)}
+.kit a:hover{border-color:#35507a;text-decoration:none}
+.kit b{display:block;font-size:14px;color:var(--cyan)}
+.kit small{color:var(--muted);font-size:12px}
+.idb{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;align-items:center;background:linear-gradient(120deg,#141d2f,#101827);border:1px solid var(--line);border-radius:14px;padding:14px;margin:26px 0 0}
+@media(max-width:760px){.idb{grid-template-columns:1fr}}
+.idb-tag{font-size:11.5px;color:var(--gold)}
+.idb-t{margin:4px 0 2px;font-weight:700}
+.idb-d{margin:0;font-size:12px;color:var(--muted)}
+.idb-e{color:#7f8ea8}
+.idb-row{display:flex;gap:6px}
+.idb-i{flex:1;min-width:0;background:#0b1220;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;font-size:13px}
+.idb-b{background:#1b2942;border:1px solid #35507a;color:var(--text);border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.idb-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.idb-ok.idb-done{color:var(--green)}
+.idb-ok.idb-err{color:var(--red)}
+.idb-sink{display:none}
+.idb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.eat{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0 0;padding:12px 0}
+.eat-row{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--muted);margin:0}
+.eat-row b{color:#b7c5da;font-weight:700;margin-right:3px}
+.eat-tag{color:var(--gold);font-weight:700}
+.eat-note{font-size:11.5px;color:#7f8ea8;margin:6px 0 0}
+.foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0 0;font-size:12px;color:var(--muted)}
+.foot .links{display:flex;flex-wrap:wrap;gap:10px}
+.foot a{color:var(--muted)}
+.hide{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">⚔️</span><span data-i18n="brand">POE2 아이템 판독기</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="nav-calc">POE2 계산기</a>
+      <a href="/poe2-loot-filter/" data-i18n="nav-filter">루팅 필터</a>
+      <a href="#guide" data-i18n="nav-guide">사용법</a>
+      <a href="#faq" data-i18n="nav-faq">FAQ</a>
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <span class="eyebrow" data-i18n="eyebrow">POE 2 1.0 · 아이템 Ctrl+C 판독기</span>
+    <h1 data-i18n-html="h1">아이템 붙여넣으면 <span class="hl">DPS·저항·교체 판정까지 1초</span></h1>
+    <p class="lede" data-i18n-html="lede">결론부터: 아이템에 커서를 올리고 <b>Ctrl+C</b> → 이 페이지에 붙여넣으면 끝입니다. 무기는 <b>물리·원소·카오스·총 DPS</b>를 툴팁 수치로 바로 뽑고, 방어구·장신구는 <b>총 원소 저항 합계·카오스 저항·생명력·방어 수치</b>와 <b>유효 점수</b>(상점행/캠페인용/매핑 입문/엔드게임 코어)를 판정합니다. 지금 낀 템과 새로 먹은 템을 양쪽에 붙이면 <b>DPS·저항·생명력 증감과 교체 추천</b>까지 한 화면에 나옵니다. 한국어(카카오게임즈)·영문 클라이언트 모두 지원하고, 설치·로그인·계정 연동은 없습니다.</p>
+    <ul class="chips">
+      <li data-i18n="chip1">Ctrl+C 붙여넣기만</li>
+      <li data-i18n="chip2">pDPS·eDPS·총 DPS</li>
+      <li data-i18n="chip3">1:1 교체 비교</li>
+      <li data-i18n="chip4">한·영 자동 감지</li>
+      <li data-i18n="chip5">회원가입 없음</li>
+    </ul>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="sec" aria-labelledby="tool-h">
+    <h2 id="tool-h" data-i18n="tool-h">아이템 판독기</h2>
+    <p class="sub" data-i18n="tool-sub">탭을 고르고 칸에 붙여넣으세요. 입력하는 즉시 판독되고, 어디에도 저장·전송되지 않습니다.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" data-tab="one" aria-selected="true">
+        <span data-i18n="tab1">① 단일 아이템 판독</span><small data-i18n="tab1-s">DPS · 저항 · 유효 점수</small>
+      </button>
+      <button type="button" class="tab" role="tab" data-tab="cmp" aria-selected="false">
+        <span data-i18n="tab2">② 1:1 교체 비교</span><small data-i18n="tab2-s">현재 템 vs 새 템</small>
+      </button>
+    </div>
+
+    <div class="card" data-panel="one">
+      <label for="in-item" class="sub" style="display:block;margin-bottom:6px" data-i18n="paste-label">아이템 텍스트 (Ctrl+C 복사본 · Ctrl+Alt+C 고급 복사도 가능)</label>
+      <textarea class="ta" id="in-item" spellcheck="false" autocomplete="off" placeholder="Item Class: Bows&#10;Rarity: Rare&#10;...&#10;&#10;또는&#10;&#10;아이템 종류: 활&#10;아이템 희귀도: 희귀&#10;..." data-i18n-placeholder="paste-ph"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="btn-paste" data-i18n="btn-paste">클립보드에서 붙여넣기</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear" data-i18n="btn-clear">지우기</button>
+        <span class="status" id="status" hidden></span>
+      </div>
+      <div class="samples">
+        <span class="sub" style="margin:0 4px 0 0" data-i18n="samples-label">예시:</span>
+        <button type="button" class="btn btn-ghost btn-mini" data-sample="0" data-i18n="sample-0">활</button>
+        <button type="button" class="btn btn-ghost btn-mini" data-sample="1" data-i18n="sample-1">갑옷</button>
+        <button type="button" class="btn btn-ghost btn-mini" data-sample="2" data-i18n="sample-2">장화</button>
+        <button type="button" class="btn btn-ghost btn-mini" data-sample="3" data-i18n="sample-3">반지</button>
+        <button type="button" class="btn btn-ghost btn-mini" data-tab-jump="cmp" data-i18n="to-compare">비교 모드로 →</button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+    </div>
+
+    <div class="card" data-panel="cmp" hidden>
+      <p class="sub" data-i18n="cmp-sub" style="margin-top:0">왼쪽에 지금 끼고 있는 아이템, 오른쪽에 새로 먹은 아이템(또는 거래소 복붙)을 넣으세요. 무기끼리는 DPS, 방어구·장신구끼리는 저항·생명력·방어를 비교합니다.</p>
+      <div class="cmp-grid">
+        <div>
+          <label for="in-a" class="sub" style="display:block;margin:0 0 4px" data-i18n="cmp-a">지금 끼고 있는 템</label>
+          <textarea class="ta" id="in-a" spellcheck="false" autocomplete="off" style="min-height:150px" data-i18n-placeholder="paste-ph"></textarea>
+          <div class="row"><button type="button" class="btn btn-ghost btn-mini" data-paste-target="in-a" data-i18n="btn-paste">클립보드에서 붙여넣기</button></div>
+        </div>
+        <div>
+          <label for="in-b" class="sub" style="display:block;margin:0 0 4px" data-i18n="cmp-b">새로 먹은 템 · 거래소 템</label>
+          <textarea class="ta" id="in-b" spellcheck="false" autocomplete="off" style="min-height:150px" data-i18n-placeholder="paste-ph"></textarea>
+          <div class="row"><button type="button" class="btn btn-ghost btn-mini" data-paste-target="in-b" data-i18n="btn-paste">클립보드에서 붙여넣기</button></div>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="btn-cmp-demo" data-i18n="btn-demo">예시로 비교 채우기</button>
+      </div>
+      <div id="cmp-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h" data-i18n="guide-h">어떻게 읽는지 — 판독 기준</h2>
+    <p class="sub" data-i18n="guide-sub">점수는 만능 감정기가 아니라 '지금 팔 것인가, 낄 것인가'를 5초 안에 가르는 휴리스틱입니다. 근거를 같이 보여 주니 숫자보다 근거를 보세요.</p>
+    <div class="card">
+      <h4 data-i18n="g1-h">무기 — 툴팁 DPS</h4>
+      <p class="sub" data-i18n="g1-p">물리 DPS = (물리 최소+최대)/2 × 초당 공격 횟수. 원소 DPS는 원소 피해 줄의 평균 합, 카오스는 따로 더해 총 DPS를 냅니다. 아이템 레벨대 기대 DPS와 비교해 100%를 기준으로 판정합니다.</p>
+      <h4 data-i18n="g2-h">방어구·장신구 — 유효 점수</h4>
+      <p class="sub" data-i18n="g2-p">생명력(최대 120) · 총 원소 저항(최대 125%) · 카오스 저항(최대 33%) · 이동 속도(최대 30%) · 능력치 · 정신력 · 방어 수치 · 정확도 · 아이템 희귀도를 항목별 상한을 두고 가중 합산합니다. 카오스 저항이 마이너스면 감점합니다.</p>
+      <h4 data-i18n="g3-h">4단계 판정</h4>
+      <p class="sub" data-i18n="g3-p">상점행(25점 미만) · 캠페인용(25~45) · 매핑 입문(45~65) · 엔드게임 코어(65점 이상). 무기는 기대 DPS 대비 비율로 같은 4단계를 씁니다.</p>
+      <h4 data-i18n="g4-h">이 툴이 하지 않는 것</h4>
+      <ul class="limits">
+        <li data-i18n="g4-1">시세 조회 — 가격은 거래소·시세 프로그램에서 확인하세요.</li>
+        <li data-i18n="g4-2">패시브·스킬 젬·적 저항을 넣은 실제 딜 — 툴팁 DPS만 계산합니다. 보스 실딜은 <a href="/poe2-deadeye-dps/">데드아이 실딜 계산기</a>로 이어집니다.</li>
+        <li data-i18n="g4-3">빌드 적합성 — 같은 점수라도 내 빌드에 필요한 옵션(예: 소환수 피해)인지까지는 판단하지 않습니다.</li>
+        <li data-i18n="g4-4">제작 시뮬레이션 — 크래프팅 기대 비용은 <a href="/poe2-calc/">POE2 커런시 계산기</a>에서 다룹니다.</li>
+      </ul>
+    </div>
+
+    <h2 id="cmp2-h" style="margin-top:26px" data-i18n="cmp2-h">설치형 시세 프로그램과 무엇이 다른가</h2>
+    <p class="sub" data-i18n="cmp2-sub">시세를 보는 도구와 성능을 판독하는 도구는 쓰는 순간이 다릅니다. 둘은 경쟁이 아니라 앞뒤 순서입니다.</p>
+    <table class="cmp2">
+      <thead>
+        <tr><th data-i18n="c2-h1">항목</th><th>Exiled Exchange 2 (설치형)</th><th data-i18n="c2-h3">이 웹툴 (브라우저 1초)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-i18n="c2-r1">준비</td><td class="n" data-i18n="c2-a1">설치 + 게임 클라이언트 연동, PC 전용</td><td class="y" data-i18n="c2-b1">설치·로그인 없음, 휴대폰에서도 열림</td></tr>
+        <tr><td data-i18n="c2-r2">강점</td><td class="n" data-i18n="c2-a2">거래소 시세·매물 검색·가격 확인</td><td class="y" data-i18n="c2-b2">DPS·저항·생명력·유효 점수·교체 판정</td></tr>
+        <tr><td data-i18n="c2-r3">입력</td><td class="n" data-i18n="c2-a3">게임 위 오버레이 단축키(Ctrl+Alt+C)</td><td class="y" data-i18n="c2-b3">Ctrl+C 복사본을 붙여넣기 (고급 복사도 인식)</td></tr>
+        <tr><td data-i18n="c2-r4">한국어</td><td class="n" data-i18n="c2-a4">지원(일부 옵션 인식 이슈 이력)</td><td class="y" data-i18n="c2-b4">카카오 클라이언트 형식 전용 파서 포함</td></tr>
+        <tr><td data-i18n="c2-r5">비교</td><td class="n" data-i18n="c2-a5">가격 비교 중심</td><td class="y" data-i18n="c2-b5">현재 템 vs 새 템 성능 비교 중심</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec" aria-labelledby="kit-h">
+    <h2 id="kit-h" data-i18n="kit-h">POE2 툴 연결</h2>
+    <div class="kit">
+      <a href="/poe2-calc/"><b data-i18n="kit1-t">POE2 커런시 계산기</b><small data-i18n="kit1-d">엑잘·디바인 환산, 거래소 호가 괴리, 제작 vs 직구</small></a>
+      <a href="/poe2-loot-filter/"><b data-i18n="kit2-t">한국어 루팅 필터 생성기</b><small data-i18n="kit2-d">3단계 프리셋 → .filter 10초 다운로드</small></a>
+      <a href="/poe2-deadeye-dps/"><b data-i18n="kit3-t">데드아이 보스 실딜</b><small data-i18n="kit3-d">툴팁 DPS + 저항·관통·노출·감전 반영</small></a>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <!-- ideabox:start -->
+  <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+    <div class="idb-in">
+      <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+      <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+      <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <div class="idb-row">
+        <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 아이템 시세 예상도 붙여주세요 / 판독이 안 돼요">
+        <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      </div>
+      <div class="idb-meta">
+        <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+        <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+      </div>
+    </form>
+    <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+  </aside>
+  <script>
+  (function(){
+    var f=document.getElementById('idb-f');if(!f)return;
+    var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+        b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+        sk=document.getElementById('idb-sink');
+    var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+    f.addEventListener('submit',function(e){
+      if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+      pg.value=location.href;
+      b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+      try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+    });
+    if(sk)sk.addEventListener('load',function(){
+      if(!b.disabled)return;
+      b.disabled=false;b.textContent=T.send;
+      ok.className='idb-ok idb-done';ok.textContent=T.done;
+      try{f.reset();}catch(_){}
+      try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+    });
+  })();
+  </script>
+  <!-- ideabox:end -->
+  <!-- eat:start -->
+  <aside class="eat">
+    <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">GGG 아이템 텍스트 형식 · Exiled Exchange 2 한국어 복사본 사례 · PoE2DB 1.0 한국어 툴팁 · 인벤 POE2 게시판</span></span></p>
+    <p class="eat-note" data-i18n="eat-note">이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 붙여넣은 아이템 텍스트는 브라우저에서만 처리되며 서버로 전송되지 않습니다.</p>
+  </aside>
+  <!-- eat:end -->
+
+  <footer class="foot">
+    <div class="links">
+      <a href="/" data-i18n="f-hub">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="f-calc">POE2 커런시 계산기</a>
+      <a href="/poe2-loot-filter/" data-i18n="f-filter">루팅 필터</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools POE 2 아이템 판독기 · 무료 · 브라우저에서만 판독, 업로드 없음</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    'meta-title': 'POE2 아이템 Ctrl+C 판독기 — DPS·저항 비교',
+    'meta-desc': '패스 오브 엑자일 2 아이템을 Ctrl+C로 복사해 붙여넣으면 1초 만에 판독합니다. 무기는 pDPS·eDPS·총 DPS, 방어구·장신구는 원소 저항 합계·카오스 저항·생명력·방어 수치와 유효 점수를 판정하고, 1:1 교체 비교로 DPS·저항·생명력 증감을 한눈에 보여 줍니다. 한국어·영문 클라이언트 지원, 설치·로그인 없음.',
+    'brand': 'POE2 아이템 판독기',
+    'nav-all': '전체 도구', 'nav-calc': 'POE2 계산기', 'nav-filter': '루팅 필터', 'nav-guide': '사용법', 'nav-faq': 'FAQ',
+    'eyebrow': 'POE 2 1.0 · 아이템 Ctrl+C 판독기',
+    'h1': '아이템 붙여넣으면 <span class="hl">DPS·저항·교체 판정까지 1초</span>',
+    'lede': '결론부터: 아이템에 커서를 올리고 <b>Ctrl+C</b> → 이 페이지에 붙여넣으면 끝입니다. 무기는 <b>물리·원소·카오스·총 DPS</b>를 툴팁 수치로 바로 뽑고, 방어구·장신구는 <b>총 원소 저항 합계·카오스 저항·생명력·방어 수치</b>와 <b>유효 점수</b>(상점행/캠페인용/매핑 입문/엔드게임 코어)를 판정합니다. 지금 낀 템과 새로 먹은 템을 양쪽에 붙이면 <b>DPS·저항·생명력 증감과 교체 추천</b>까지 한 화면에 나옵니다. 한국어(카카오게임즈)·영문 클라이언트 모두 지원하고, 설치·로그인·계정 연동은 없습니다.',
+    'chip1': 'Ctrl+C 붙여넣기만', 'chip2': 'pDPS·eDPS·총 DPS', 'chip3': '1:1 교체 비교', 'chip4': '한·영 자동 감지', 'chip5': '회원가입 없음',
+    'tool-h': '아이템 판독기',
+    'tool-sub': '탭을 고르고 칸에 붙여넣으세요. 입력하는 즉시 판독되고, 어디에도 저장·전송되지 않습니다.',
+    'tab1': '① 단일 아이템 판독', 'tab1-s': 'DPS · 저항 · 유효 점수',
+    'tab2': '② 1:1 교체 비교', 'tab2-s': '현재 템 vs 새 템',
+    'paste-label': '아이템 텍스트 (Ctrl+C 복사본 · Ctrl+Alt+C 고급 복사도 가능)',
+    'paste-ph': 'Item Class: Bows\nRarity: Rare\n...\n\n또는\n\n아이템 종류: 활\n아이템 희귀도: 희귀\n...',
+    'btn-paste': '클립보드에서 붙여넣기', 'btn-clear': '지우기',
+    'samples-label': '예시:', 'sample-0': '활', 'sample-1': '갑옷', 'sample-2': '장화', 'sample-3': '반지',
+    'to-compare': '비교 모드로 →',
+    'btn-demo': '예시로 비교 채우기',
+    'cmp-sub': '왼쪽에 지금 끼고 있는 아이템, 오른쪽에 새로 먹은 아이템(또는 거래소 복붙)을 넣으세요. 무기끼리는 DPS, 방어구·장신구끼리는 저항·생명력·방어를 비교합니다.',
+    'cmp-a': '지금 끼고 있는 템', 'cmp-b': '새로 먹은 템 · 거래소 템',
+    'guide-h': '어떻게 읽는지 — 판독 기준',
+    'guide-sub': '점수는 만능 감정기가 아니라 \u0027지금 팔 것인가, 낄 것인가\u0027를 5초 안에 가르는 휴리스틱입니다. 근거를 같이 보여 주니 숫자보다 근거를 보세요.',
+    'g1-h': '무기 — 툴팁 DPS',
+    'g1-p': '물리 DPS = (물리 최소+최대)/2 × 초당 공격 횟수. 원소 DPS는 원소 피해 줄의 평균 합, 카오스는 따로 더해 총 DPS를 냅니다. 아이템 레벨대 기대 DPS와 비교해 100%를 기준으로 판정합니다.',
+    'g2-h': '방어구·장신구 — 유효 점수',
+    'g2-p': '생명력(최대 120) · 총 원소 저항(최대 125%) · 카오스 저항(최대 33%) · 이동 속도(최대 30%) · 능력치 · 정신력 · 방어 수치 · 정확도 · 아이템 희귀도를 항목별 상한을 두고 가중 합산합니다. 카오스 저항이 마이너스면 감점합니다.',
+    'g3-h': '4단계 판정',
+    'g3-p': '상점행(25점 미만) · 캠페인용(25~45) · 매핑 입문(45~65) · 엔드게임 코어(65점 이상). 무기는 기대 DPS 대비 비율로 같은 4단계를 씁니다.',
+    'g4-h': '이 툴이 하지 않는 것',
+    'g4-1': '시세 조회 — 가격은 거래소·시세 프로그램에서 확인하세요.',
+    'g4-2': '패시브·스킬 젬·적 저항을 넣은 실제 딜 — 툴팁 DPS만 계산합니다. 보스 실딜은 <a href="/poe2-deadeye-dps/">데드아이 실딜 계산기</a>로 이어집니다.',
+    'g4-3': '빌드 적합성 — 같은 점수라도 내 빌드에 필요한 옵션(예: 소환수 피해)인지까지는 판단하지 않습니다.',
+    'g4-4': '제작 시뮬레이션 — 크래프팅 기대 비용은 <a href="/poe2-calc/">POE2 커런시 계산기</a>에서 다룹니다.',
+    'cmp2-h': '설치형 시세 프로그램과 무엇이 다른가',
+    'cmp2-sub': '시세를 보는 도구와 성능을 판독하는 도구는 쓰는 순간이 다릅니다. 둘은 경쟁이 아니라 앞뒤 순서입니다.',
+    'c2-h1': '항목', 'c2-h3': '이 웹툴 (브라우저 1초)',
+    'c2-r1': '준비', 'c2-a1': '설치 + 게임 클라이언트 연동, PC 전용', 'c2-b1': '설치·로그인 없음, 휴대폰에서도 열림',
+    'c2-r2': '강점', 'c2-a2': '거래소 시세·매물 검색·가격 확인', 'c2-b2': 'DPS·저항·생명력·유효 점수·교체 판정',
+    'c2-r3': '입력', 'c2-a3': '게임 위 오버레이 단축키(Ctrl+Alt+C)', 'c2-b3': 'Ctrl+C 복사본을 붙여넣기 (고급 복사도 인식)',
+    'c2-r4': '한국어', 'c2-a4': '지원(일부 옵션 인식 이슈 이력)', 'c2-b4': '카카오 클라이언트 형식 전용 파서 포함',
+    'c2-r5': '비교', 'c2-a5': '가격 비교 중심', 'c2-b5': '현재 템 vs 새 템 성능 비교 중심',
+    'kit-h': 'POE2 툴 연결',
+    'kit1-t': 'POE2 커런시 계산기', 'kit1-d': '엑잘·디바인 환산, 거래소 호가 괴리, 제작 vs 직구',
+    'kit2-t': '한국어 루팅 필터 생성기', 'kit2-d': '3단계 프리셋 → .filter 10초 다운로드',
+    'kit3-t': '데드아이 보스 실딜', 'kit3-d': '툴팁 DPS + 저항·관통·노출·감전 반영',
+    'eat-tag': '운영 정보', 'eat-k-op': '운영', 'eat-v-op': '생활자동화노트', 'eat-k-date': '최종 검토일',
+    'eat-k-src': '참고 출처', 'eat-v-src': 'GGG 아이템 텍스트 형식 · Exiled Exchange 2 한국어 복사본 사례 · PoE2DB 1.0 한국어 툴팁 · 인벤 POE2 게시판',
+    'eat-note': '이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 붙여넣은 아이템 텍스트는 브라우저에서만 처리되며 서버로 전송되지 않습니다.',
+    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-filter': '루팅 필터', 'f-privacy': '개인정보처리방침', 'f-contact': '문의',
+    'f-line': 'LoodaTools POE 2 아이템 판독기 · 무료 · 브라우저에서만 판독, 업로드 없음'
+  },
+  en: {
+    'meta-title': 'PoE2 Item Ctrl+C Reader — DPS, Resistance & Upgrade Check',
+    'meta-desc': 'Paste an item copied with Ctrl+C in Path of Exile 2 and read it in one second: pDPS / eDPS / total DPS for weapons, total elemental resistance, chaos resistance, life, defences and a utility score for armour and jewellery, plus a 1:1 upgrade comparison of DPS, resistance and life. Korean and English clients, no install.',
+    'brand': 'PoE2 item reader',
+    'nav-all': 'All tools', 'nav-calc': 'PoE2 calculator', 'nav-filter': 'Loot filter', 'nav-guide': 'How to read', 'nav-faq': 'FAQ',
+    'eyebrow': 'Path of Exile 2 1.0 · item clipboard reader',
+    'h1': 'Paste an item — <span class="hl">DPS, resistances and upgrade verdict in one second</span>',
+    'lede': 'The short answer: hover an item in game, press <b>Ctrl+C</b>, paste it here. Weapons instantly give <b>physical, elemental, chaos and total DPS</b> from the tooltip; armour and jewellery give <b>total elemental resistance, chaos resistance, life and total defences</b> plus a <b>utility score</b> (vendor / campaign / early mapping / endgame core). Paste what you wear and a new drop side by side and you get <b>DPS, resistance and life deltas with a swap recommendation</b>. Works with the Korean (Kakao Games) and English clients, no install, no login, no account linking.',
+    'chip1': 'Ctrl+C paste only', 'chip2': 'pDPS · eDPS · total DPS', 'chip3': '1:1 upgrade compare', 'chip4': 'KO/EN auto-detect', 'chip5': 'No sign-up',
+    'tool-h': 'Item reader',
+    'tool-sub': 'Pick a tab and paste. Reading happens as you type, and nothing is stored or sent anywhere.',
+    'tab1': '① Single item read', 'tab1-s': 'DPS · resistances · score',
+    'tab2': '② 1:1 upgrade compare', 'tab2-s': 'What you wear vs something new',
+    'paste-label': 'Item text (Ctrl+C copy · Ctrl+Alt+C advanced copy also works)',
+    'paste-ph': 'Item Class: Bows\nRarity: Rare\n...',
+    'btn-paste': 'Paste from clipboard', 'btn-clear': 'Clear',
+    'samples-label': 'Samples:', 'sample-0': 'Bow', 'sample-1': 'Body armour', 'sample-2': 'Boots', 'sample-3': 'Ring',
+    'to-compare': 'Go to compare →',
+    'btn-demo': 'Fill with a demo pair',
+    'cmp-sub': 'Put what you wear on the left and the new drop (or a trade copy) on the right. Weapons compare DPS; armour and jewellery compare resistance, life and defences.',
+    'cmp-a': 'What you wear now', 'cmp-b': 'New drop · trade copy',
+    'guide-h': 'How to read the result',
+    'guide-sub': 'The score is not an oracle: it is a heuristic that answers "sell it or wear it" in five seconds. The breakdown is shown so you can judge the reasons, not just the number.',
+    'g1-h': 'Weapons — tooltip DPS',
+    'g1-p': 'Physical DPS = (min+max)/2 × attacks per second. Elemental DPS adds the average of every elemental damage line, chaos is added on top for the total. The verdict compares that total with the DPS expected at this item level.',
+    'g2-h': 'Armour and jewellery — utility score',
+    'g2-p': 'Life (cap 120), total elemental resistance (cap 125%), chaos resistance (cap 33%), movement speed (cap 30%), attributes, spirit, defences, accuracy and item rarity are capped per category and added with weights. Negative chaos resistance costs points.',
+    'g3-h': 'Four tiers',
+    'g3-p': 'Vendor (under 25), campaign (25–45), early mapping (45–65), endgame core (65+). Weapons use the same four tiers through the ratio to the expected DPS.',
+    'g4-h': 'What this tool does not do',
+    'g4-1': 'Prices — check the trade site or a price-check tool.',
+    'g4-2': 'Real damage with passives, gems and enemy resistance — only tooltip DPS is calculated. For boss damage use the <a href="/poe2-deadeye-dps/">Deadeye boss DPS calculator</a>.',
+    'g4-3': 'Build fit — a high score does not tell you whether the mods your build needs (e.g. minion damage) are on it.',
+    'g4-4': 'Crafting simulation — expected crafting cost lives in the <a href="/poe2-calc/">PoE2 currency calculator</a>.',
+    'cmp2-h': 'How it differs from an installed price checker',
+    'cmp2-sub': 'Reading prices and reading performance happen at different moments. They are sequential, not competing.',
+    'c2-h1': 'Aspect', 'c2-h3': 'This web tool (1 second in a browser)',
+    'c2-r1': 'Setup', 'c2-a1': 'Install + client hook, PC only', 'c2-b1': 'No install or login, works on a phone',
+    'c2-r2': 'Strength', 'c2-a2': 'Trade prices, listing search, price check', 'c2-b2': 'DPS, resistance, life, utility score, swap verdict',
+    'c2-r3': 'Input', 'c2-a3': 'Overlay hotkey on top of the game (Ctrl+Alt+C)', 'c2-b3': 'Paste the Ctrl+C copy (advanced copy understood)',
+    'c2-r4': 'Korean', 'c2-a4': 'Supported (some mod-recognition issues in its history)', 'c2-b4': 'Dedicated parser for the Kakao client format',
+    'c2-r5': 'Comparison', 'c2-a5': 'Price comparison first', 'c2-b5': 'Current item vs new item performance first',
+    'kit-h': 'Other PoE2 tools',
+    'kit1-t': 'PoE2 currency calculator', 'kit1-d': 'Exalt/divine conversion, trade gap, craft vs buy',
+    'kit2-t': 'Korean loot filter generator', 'kit2-d': 'Three presets → .filter in 10 seconds',
+    'kit3-t': 'Deadeye boss DPS', 'kit3-d': 'Tooltip DPS + resistance, penetration, exposure, shock',
+    'eat-tag': 'About this tool', 'eat-k-op': 'Operated by', 'eat-v-op': '생활자동화노트 (Life Automation Note)', 'eat-k-date': 'Last reviewed',
+    'eat-k-src': 'Sources', 'eat-v-src': 'GGG item text format · Exiled Exchange 2 Korean copy samples · PoE2DB 1.0 Korean tooltips · Inven PoE 2 board',
+    'eat-note': 'Unofficial fan tool, not affiliated with GGG, Grinding Gear Games or Kakao Games. Path of Exile 2 is a trademark of Grinding Gear Games. Pasted item text is processed in your browser only and never uploaded.',
+    'f-hub': 'All tools', 'f-calc': 'PoE2 currency calculator', 'f-filter': 'Loot filter', 'f-privacy': 'Privacy', 'f-contact': 'Contact',
+    'f-line': 'LoodaTools PoE 2 item reader · free · read in your browser, nothing uploaded'
+  }
+};
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<script src="assets/common.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  /* "비교 모드로 →" jumps to the compare tab */
+  var j=document.querySelector('[data-tab-jump]');
+  if(j)j.addEventListener('click',function(){
+    var t=document.querySelector('[data-tab="'+j.getAttribute('data-tab-jump')+'"]');
+    if(t)t.click();
+  });
+})();
+</script>
+</body>
+</html>
