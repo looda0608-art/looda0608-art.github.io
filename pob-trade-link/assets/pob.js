@@ -250,7 +250,7 @@
   /* ---------- query ---------- */
   function round1(n) { return Math.round(n * 10) / 10; }
 
-  function buildQuery(row, cfg) {
+  function buildQuery(row, cfg, mode) {
     var it = row.item, q = { query: { status: { option: 'online' } }, sort: { price: 'asc' } };
     var warn = [];
     var rarity = (it.rarity || '').toLowerCase();
@@ -277,6 +277,11 @@
       q.query.filters.type_filters = { filters: tf };
     }
     var stats = [], ors = [];
+    if (mode === 'base') {
+      var bq = { query: q.query, sort: { price: 'asc' } };
+      var league0 = cfg.league || 'Standard';
+      return { url: HOST[cfg.realm] + PATH[cfg.game] + encodeURIComponent(league0) + '?q=' + encodeURIComponent(JSON.stringify(bq)), warn: warn, filters: 0 };
+    }
     (it.mods || []).forEach(function (mod) {
       if (!mod.ids || !mod.checked) return;
       var val = null;
@@ -456,6 +461,13 @@
         copyText(url, copy);
       });
       acts.appendChild(open);
+      var cheap = document.createElement('a');
+      cheap.className = 'btn btn-ghost btn-sm';
+      cheap.target = '_blank';
+      cheap.rel = 'noopener noreferrer';
+      cheap.textContent = t('open-cheap');
+      cheap.setAttribute('data-cheap', idx);
+      acts.appendChild(cheap);
       acts.appendChild(copy);
       var warnBox = document.createElement('p');
       warnBox.className = 'item-warn';
@@ -478,6 +490,8 @@
         a.href = res.url;
         a.removeAttribute('aria-disabled');
       }
+      var ch = document.querySelector('[data-cheap="' + idx + '"]');
+      if (ch) ch.href = buildQuery(row, cfg, 'base').url;
       var w = el('warn-' + idx);
       if (w) {
         var msgs = [];

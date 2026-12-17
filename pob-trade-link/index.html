@@ -296,6 +296,7 @@ textarea#pt-code:focus{outline:none;border-color:#3b5279;box-shadow:0 0 0 3px rg
       <label class="chk" style="margin-top:10px"><input type="checkbox" id="pt-ilvl"><span data-i18n="lbl-ilvl">아이템 레벨(iLvl)도 최소값으로 넣기</span></label>
       <p class="pt-status" id="pt-status" role="status" aria-live="polite"></p>
       <p class="pt-summary" id="pt-summary" aria-live="polite"></p>
+      <p class="hint" data-i18n="hint-zero">옵션을 모두 100%로 걸면 매물이 거의 없어 0건이 흔합니다. 그럴 때는 카드의 [최저가(베이스만)] 링크를 쓰거나, 옵션 체크를 풀고 수치를 70%로 낮춰 보세요.</p>
       <p class="hint" data-i18n="hint-login">링크를 열면 거래소가 로그인을 요구할 수 있습니다. 로그인 상태라면 검색 조건이 그대로 채워진 결과가 뜹니다. 옵션을 더하거나 빼려면 거래소 화면에서 조절하세요.</p>
     </div>
     <div class="results" id="pt-results" hidden></div>
@@ -442,7 +443,8 @@ window.PAGE_I18N = {
     'pct-70': '70% (더 싼 매물까지)',
     'pct-50': '50% (최저가 위주)',
     'lbl-ilvl': '아이템 레벨(iLvl)도 최소값으로 넣기',
-    'hint-login': '링크를 열면 거래소가 로그인을 요구할 수 있습니다. 로그인 상태라면 검색 조건이 그대로 채워진 결과가 뜹니다. 옵션을 더하거나 빼려면 거래소 화면에서 조절하세요.',
+    'hint-zero': '옵션을 모두 100%로 걸면 매물이 거의 없어 0건이 흔합니다. 그럴 때는 카드의 [최저가(베이스만)] 링크를 쓰거나, 옵션 체크를 풀고 수치를 70%로 낮춰 보세요.',
+    'hint-login': '링크를 열면 거래소가 로그인을 요구할 수 있습니다. 로그인 상태라면 검색 조건이 그대로 채워진 결과가 뜹니다. 모든 옵션을 100% 기준으로 걸면 매물이 거의 없어 0건이 흔하니, 그럴 때는 [최저가(베이스만)]을 누르거나 옵션 체크를 풀고 수치를 낮춰 보세요.',
     'guide-h': '사용법 3단계',
     's1-t': '1. PoB에서 코드 복사',
     's1-d': 'Path of Building(또는 PoB2) → Import/Export Build → Generate → 코드 복사. pobb.in·Maxroll 링크만 있다면 그 페이지의 코드를 복사하세요.',
@@ -482,7 +484,8 @@ window.PAGE_I18N = {
     'f-line': 'LoodaTools PoB 거래소 검색 링크 생성기 · 무료 · 브라우저에서만 처리, 업로드 없음',
     'mod-nofilter': '자동 필터 불가',
     'mod-ambig': '중복 옵션',
-    'open-trade': '거래소 검색',
+    'open-trade': '옵션 검색',
+    'open-cheap': '최저가(베이스만)',
     'copy-link': '링크 복사',
     'copied': '복사됨',
     'warn-base': '한글 베이스명 번역표에 없어 베이스 조건을 뺐습니다(옵션 기준 검색).',
@@ -529,7 +532,8 @@ window.PAGE_I18N = {
     'pct-70': '70% (include cheaper)',
     'pct-50': '50% (cheapest first)',
     'lbl-ilvl': 'Also require the item level as a minimum',
-    'hint-login': 'The trade site may ask you to sign in. Once signed in, the search opens with every filter filled in. Add or drop filters on the trade page.',
+    'hint-zero': 'With every mod at its 100% roll you will often see zero listings. Use the Cheapest (base only) link on the card, or untick mods and lower the threshold to 70%.',
+    'hint-login': 'The trade site may ask you to sign in. Once signed in, the search opens with every filter filled in. With every mod at its 100% roll you will often see zero listings — then use Cheapest (base only) or untick mods and lower the threshold.',
     'guide-h': 'How it works (3 steps)',
     's1-t': '1. Copy the code in PoB',
     's1-d': 'Path of Building (or PoB2) → Import/Export Build → Generate → copy. If you only have a pobb.in or Maxroll link, copy the code shown on that page.',
@@ -569,7 +573,8 @@ window.PAGE_I18N = {
     'f-line': 'LoodaTools PoB trade link generator · free · processed in your browser, nothing uploaded',
     'mod-nofilter': 'no filter',
     'mod-ambig': 'duplicate',
-    'open-trade': 'Open trade',
+    'open-trade': 'Search with mods',
+    'open-cheap': 'Cheapest (base only)',
     'copy-link': 'Copy link',
     'copied': 'Copied',
     'warn-base': 'Base name is not in the Korean name table, so the base filter was dropped (mod search only).',
