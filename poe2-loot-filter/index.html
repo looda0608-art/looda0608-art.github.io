@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 루팅 필터 생성기 — 한국어 10초 초경량 .filter | LoodaTools</title>
+<meta name="description" content="패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 3단계 프리셋(캠페인·매핑·엔드게임)을 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.">
+<meta name="keywords" content="POE2 루팅 필터, 패스오브엑자일2 아이템 필터, POE2 필터 생성기, 네버싱크 필터, 필터블레이드 대체, POE2 1.0 필터, 루팅 필터 한국어, Path of Exile 2 loot filter, poe2 loot filter generator, filterblade alternative">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://loodatools.com/poe2-loot-filter/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-loot-filter/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-loot-filter/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/poe2-loot-filter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="POE2 루팅 필터 생성기 — 한국어 10초 초경량 .filter">
+<meta property="og:description" content="프리셋 1번 클릭 → 색·글자 크기·빛기둥·소리 취향대로 → .filter 파일 다운로드. FilterBlade 없이 10초, PoE 2 1.0 공식 문법 검증.">
+<meta property="og:url" content="https://loodatools.com/poe2-loot-filter/">
+<meta property="og:image" content="https://loodatools.com/poe2-loot-filter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POE 2 한국어 루팅 필터 생성기 — 10초 만에 .filter 다운로드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 루팅 필터 생성기 — 한국어 10초 초경량 .filter">
+<meta name="twitter:description" content="프리셋 1번 클릭 → 색·글자 크기·빛기둥·효과음 → Looda_POE2_Filter.filter 즉시 다운로드. 회원가입 없음, 100% 브라우저.">
+<meta name="twitter:image" content="https://loodatools.com/poe2-loot-filter/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0d14'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%92%A0%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "POE 2 한국어 루팅 필터 생성기 / PoE 2 Loot Filter Generator",
+      "url": "https://loodatools.com/poe2-loot-filter/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": ["ko", "en"],
+      "browserRequirements": "Runs in any modern browser. No sign-up, no upload, no external library.",
+      "description": "A lightweight Korean-first loot filter generator for Path of Exile 2 (1.0). Pick one of three one-click presets (Campaign/Beginner, Mapping/Intermediate, Endgame/Fast farming), customise text, border and background colours, font size (18-45), light beam (PlayEffect), minimap icon and alert sound (1-16, with Web Audio preview) for top currency, regular currency, Waystones, Uncut Gems, Uniques, Gold and junk hiding, watch a live ground-drop preview, then download Looda_POE2_Filter.filter. Only verified PoE 2 1.0 filter grammar is emitted.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "원클릭 3단계 프리셋 — 캠페인/입문자, 매핑/중수, 엔드게임/고속 파밍",
+        "카테고리별 한국어 커스텀 — 글자·테두리·배경색, 글자 크기 18~45, 빛기둥(PlayEffect 11색), 미니맵 아이콘(크기 0~2·색·모양), 효과음 1~16 + 웹오디오 미리듣기",
+        "실시간 드롭 미리보기 — 바닥 라벨(색·테두리·크기)과 빛기둥을 즉시 반영",
+        "Looda_POE2_Filter.filter 원클릭 다운로드 (UTF-8, BOM 없음) + 한국어 적용 경로 안내",
+        "PoE 2 1.0 공식 문법만 출력 — Class == \"Stackable Currency\", Waystones, Rarity Unique, SetFontSize 18~45, PlayAlertSound 1~16, MinimapIcon, PlayEffect",
+        "잡템 숨기기(일반·매직·레어 장비), 저가 커런시·14티어 미만 웨이스트 숨기기, 퀄리티·홈 장비 강조 토글",
+        "한국어 / English 전환, 회원가입·서버 업로드 없음"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "POE 2 루팅 필터 생성기", "item": "https://loodatools.com/poe2-loot-filter/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "POE2 루팅 필터 생성기는 무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 무료이고 회원가입도 없습니다. 설정과 .filter 파일 생성은 브라우저 안에서만 이뤄지며, 파일 다운로드 외에는 아무 데이터도 서버로 전송되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한국어(카카오게임즈) 클라이언트에서도 작동하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "FilterBlade(네버싱크)와 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "필터 파일(.filter)은 어디에 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PC 기준 내 문서\\My Games\\Path of Exile 2\\ 폴더에 Looda_POE2_Filter.filter를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 OneDrive\\Documents\\My Games\\Path of Exile 2\\일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "필터가 제대로 적용됐는지 어떻게 확인하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "최신 1.0 패치에서도 안전하게 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "생성에 쓰는 클래스와 베이스 이름은 GGG 공식 필터 문서와 네버싱크 PoE2 필터 1.0.1a에서 확인한 것만 사용합니다. 1.0에서 Shields가 Tower Shields·Crest Shields·Targes로 나뉘고 Currency가 Stackable Currency로 바뀐 점도 반영했습니다. 패치로 아이템 이름이 바뀌면 목록을 갱신합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "제 설정이 서버에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 고른 색·크기·프리셋은 사용자의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0a0d14;--card:#121a2b;--card2:#162033;--line:#24314a;--text:#e8eefc;--muted:#93a2bd;--gold:#f5b942;--cyan:#6ee7ff;--green:#4ade80;--red:#f87171}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 520px at 50% -10%,#1a2338 0,var(--bg) 62%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;line-height:1.65;font-size:15px}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 40px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(10,13,20,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:7px;color:var(--text);text-decoration:none;font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+.brand .mark{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#2a1c00,#5b3b00);border:1px solid #8a5a00;font-size:14px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;font-size:12.5px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--text)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang-btn{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;cursor:pointer;letter-spacing:.02em}
+.lang-btn[aria-pressed="true"]{background:var(--gold);color:#241a00}
+.hero{padding:26px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.35);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(23px,4.4vw,38px);line-height:1.22;letter-spacing:-.02em}
+h1 .hl{color:var(--gold)}
+.lede{margin:0 0 12px;font-size:15.5px;color:#cfdaf0;max-width:900px}
+.lede code,.guide code,.syn code{background:rgba(110,231,255,.08);border:1px solid rgba(110,231,255,.22);border-radius:5px;padding:1px 5px;font-size:.92em;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:12px;font-weight:700;color:#c7d6f0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+h2{font-size:clamp(18px,2.4vw,23px);margin:0 0 6px;letter-spacing:-.015em}
+.sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+section{scroll-margin-top:64px}
+.sec{margin-top:30px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.ad-slot{display:block;margin:26px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+
+/* live preview */
+.pv-wrap{margin-top:8px}
+.pv-ground{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px 22px;flex-wrap:wrap;min-height:230px;padding:22px 14px 24px;border-radius:18px;border:1px solid var(--line);background:
+  radial-gradient(600px 140px at 50% 100%,rgba(110,231,255,.07),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 44px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 44px),
+  linear-gradient(180deg,#0c1220,#080b12)}
+.pv-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:120px;position:relative;padding-top:86px}
+.pv-beam{position:absolute;top:0;left:50%;transform:translateX(-50%);width:16px;height:88px;border-radius:8px;filter:blur(1.5px);opacity:.85}
+.pv-label{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:.01em;border-style:solid;border-width:2px;border-radius:5px;padding:5px 11px;white-space:nowrap;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.75);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.pv-cat{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.pv-icon{position:absolute;top:74px;right:calc(50% - 76px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55)}
+.pv-off .pv-label{opacity:.32;text-decoration:line-through;border-style:dashed}
+.pv-sound{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* presets */
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.preset{appearance:none;text-align:left;font:inherit;color:var(--text);background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:16px;padding:15px 15px 13px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.preset:hover{border-color:#3b5279;transform:translateY(-1px)}
+.preset[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,185,66,.22),0 8px 24px rgba(0,0,0,.35)}
+.preset .p-ico{font-size:22px;display:block;margin-bottom:4px}
+.preset .p-name{display:block;font-size:15.5px;font-weight:800;margin-bottom:4px}
+.preset .p-desc{display:block;font-size:12.5px;color:var(--muted);line-height:1.55}
+.preset .p-badge{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;color:#241a00;background:var(--gold);border-radius:999px;padding:2px 8px}
+
+/* download */
+.dl-box{margin-top:14px;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap}
+.btn{appearance:none;font:inherit;font-weight:800;font-size:14.5px;border-radius:12px;padding:12px 18px;cursor:pointer;border:1px solid transparent;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.985)}
+.btn-main{background:linear-gradient(135deg,#ffd36b,#f59e0b);color:#221600;box-shadow:0 6px 20px rgba(245,185,66,.25)}
+.btn-main:hover{opacity:.93}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:#3b5279}
+.dl-status{font-size:12.5px;color:var(--muted);min-width:200px;flex:1 1 240px}
+.dl-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+details.code{margin-top:12px;background:#0b101b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.code summary{cursor:pointer;padding:11px 14px;font-size:13px;font-weight:800;color:#cfdaf0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary::after{content:"＋";color:var(--muted)}
+details.code[open] summary::after{content:"－"}
+details.code pre{margin:0;padding:12px 14px 14px;border-top:1px solid var(--line);overflow:auto;max-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.55;color:#c9d6ee;white-space:pre;tab-size:4}
+
+/* category cards */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.cat.is-off{opacity:.72}
+.cat-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px}
+.cat-dot{width:14px;height:14px;border-radius:4px;margin-top:4px;border:2px solid;flex:0 0 auto}
+.cat-head h3{margin:0;font-size:15px;letter-spacing:-.01em}
+.cat-head p{margin:2px 0 0;font-size:11.8px;color:var(--muted);line-height:1.45}
+.cat-show{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
+.cat-show input{width:16px;height:16px;accent-color:#f5b942}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld.wide{grid-column:span 2}
+.fld.full{grid-column:1/-1}
+.fld>span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+.fld input[type=color]{width:100%;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.fld select,.fld input[type=number]{width:100%;height:34px;background:#0d1422;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;padding:0 7px}
+.fld input[type=range]{width:100%;accent-color:#f5b942;height:34px}
+.size-row{display:flex;align-items:center;gap:8px}
+.size-row output{min-width:28px;text-align:center;font-weight:800;font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
+.sound-row{display:flex;gap:6px;align-items:stretch}
+.sound-row select{flex:1 1 auto;min-width:0}
+.snd-btn{appearance:none;font:inherit;font-size:12px;font-weight:800;border:1px solid #3b5279;background:#16233c;color:var(--cyan);border-radius:8px;padding:0 10px;cursor:pointer;white-space:nowrap;height:34px}
+.snd-btn:hover{background:#1c2d4d}
+.snd-btn:disabled{opacity:.45;cursor:default}
+.icon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sound-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+
+/* junk */
+.junk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.junk-item{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0d1422;cursor:pointer}
+.junk-item input{width:17px;height:17px;margin-top:2px;accent-color:#f5b942;flex:0 0 auto}
+.junk-item b{display:block;font-size:13px}
+.junk-item span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* guide */
+.guide-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;padding:11px 13px;background:#0b101b;border:1px solid var(--line);border-radius:12px}
+.guide-path code{font-size:13.5px;font-weight:700;color:#ffd98a;border-color:rgba(245,185,66,.3);background:rgba(245,185,66,.07)}
+.guide-path .btn-ghost{padding:8px 12px;font-size:12.5px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:7px}
+.steps li{position:relative;padding-left:30px;font-size:13.5px;color:#d4deef}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.45);color:var(--gold);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.notes li{font-size:12.5px;color:var(--muted);padding-left:14px;position:relative;line-height:1.6}
+.notes li::before{content:"·";position:absolute;left:3px;color:var(--gold);font-weight:900}
+.notes b{color:#cfdaf0}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0b101b}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.8px;min-width:720px}
+table.cmp th,table.cmp td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+table.cmp thead th{background:#101a2c;font-size:12px;letter-spacing:.01em;color:#cfdaf0;white-space:nowrap}
+table.cmp thead th.this{color:#241a00;background:var(--gold)}
+table.cmp tbody th{width:132px;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+table.cmp td.this{background:rgba(245,185,66,.07);color:#f2e7cd;font-weight:600}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+.tbl-note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+
+/* research list */
+.res{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.res li{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#0d1422;font-size:13px;color:#cfd9ec;line-height:1.6}
+.res b{color:#ffe2a3}
+.syn ul{margin:8px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13px;color:#cfd9ec}
+.syn li b{color:#ffe2a3}
+
+/* faq */
+.faq details{background:#0d1422;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:7px}
+.faq details summary{cursor:pointer;list-style:none;padding:12px 0;font-size:13.8px;font-weight:800;display:flex;gap:8px;align-items:flex-start}
+.faq details summary::-webkit-details-marker{display:none}
+.faq details summary::before{content:"Q";color:var(--gold);font-size:12px;font-weight:900;border:1px solid rgba(245,185,66,.5);border-radius:6px;padding:0 5px;line-height:1.5;flex:0 0 auto}
+.faq details p{margin:0 0 13px 27px;font-size:13px;color:#c3cee3;line-height:1.7}
+
+/* ideabox (shared) */
+.idb{max-width:1120px;margin:14px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:inherit;text-align:left;letter-spacing:-.01em}
+.idb-d{margin:0;font-size:12.6px;line-height:1.6;color:inherit;opacity:.72;text-align:left}
+.idb-e{opacity:.85}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid #f59e0b;outline-offset:1px}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{color:inherit;opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:16px;margin:12px auto 8px}.idb-t{font-size:14.2px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+
+/* eat */
+.eat{max-width:1120px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}
+.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}
+.eat-row b{font-weight:700;opacity:.68;margin-right:4px}
+.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}
+.eat-row time{font-variant-numeric:tabular-nums}
+.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}
+@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}
+
+.foot{margin-top:18px;padding:16px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.foot .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--text)}
+
+@media(max-width:820px){
+  .presets{grid-template-columns:1fr}
+  .cats{grid-template-columns:1fr}
+  .junk-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .wrap{padding:0 12px 32px}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld.wide{grid-column:span 2}
+  .icon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pv-ground{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6px;align-items:end;padding:12px 8px 14px;min-height:0}
+  .pv-item{min-width:0;padding-top:54px}
+  .pv-beam{height:56px !important;top:0 !important}
+  .pv-label{font-size:calc(var(--fs, 22px) * .64) !important}
+  .pv-icon{top:44px;right:2px}
+  .btn{width:100%;text-align:center}
+  .dl-box .btn{flex:1 1 100%}
+  .panel{padding:14px 13px}
+  .cat{padding:12px 11px 10px}
+  .size-row{flex-wrap:nowrap}
+  .sound-row{flex-wrap:wrap}
+  .sound-row .snd-btn{width:100%;height:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">💎</span><span data-i18n="brand">POE2 필터 생성기</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="nav-calc">POE2 계산기</a>
+      <a href="#guide" data-i18n="nav-guide">적용 방법</a>
+      <a href="#faq" data-i18n="nav-faq">FAQ</a>
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <span class="eyebrow" data-i18n="eyebrow">POE 2 1.0 · 한국어 루팅 필터 생성기</span>
+    <h1 data-i18n-html="h1">10초 만에 끝내는 <span class="hl">POE 2 한국어 루팅 필터 생성기</span></h1>
+    <p class="lede" data-i18n-html="lede">결론부터: 필터블레이드(FilterBlade)를 열 필요 없습니다. 프리셋 하나 고르고 색·글자 크기·빛기둥·효과음만 바꾼 다음 <b>Looda_POE2_Filter.filter</b> 파일 하나를 내려받아 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 넣으면 끝, 약 10초입니다. 버튼·설명·프리셋은 전부 한국어이고, 파일 안의 Class·BaseType은 PoE 2 1.0 공식 영문 문법만 씁니다. 카카오게임즈 한국어 클라이언트에서도 그대로 동작합니다.</p>
+    <ul class="chips">
+      <li data-i18n="chip1">3단계 원클릭 프리셋</li>
+      <li data-i18n="chip2">실시간 드롭 미리보기</li>
+      <li data-i18n="chip3">효과음 1~16 미리듣기</li>
+      <li data-i18n="chip4">회원가입 없음 · 100% 브라우저</li>
+    </ul>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="pv-wrap sec" id="preview-sec" aria-labelledby="pv-h">
+    <h2 id="pv-h" data-i18n="pv-h">실시간 드롭 미리보기</h2>
+    <p class="sub" data-i18n="pv-hint">설정을 바꾸면 바닥에 떨어진 아이템 이름표(글자색·테두리·배경·크기)와 빛기둥이 바로 바뀝니다.</p>
+    <div class="pv-ground" id="pv-ground" aria-live="polite"></div>
+  </section>
+
+  <section class="sec" id="preset-sec" aria-labelledby="pre-h">
+    <h2 id="pre-h" data-i18n="pre-h">1. 프리셋 고르기 — 한 번 클릭</h2>
+    <p class="sub" data-i18n="pre-sub">진행 단계에 맞는 프리셋을 누르면 아래 색·크기·숨김 설정이 한 번에 맞춰집니다. 누른 뒤 각 항목을 더 손봐도 됩니다.</p>
+    <div class="presets" id="presets" role="group" aria-label="Presets">
+      <button type="button" class="preset" data-preset="campaign" aria-pressed="true">
+        <span class="p-ico" aria-hidden="true">🌱</span>
+        <span class="p-name" data-i18n="pre-campaign-name">🌱 캠페인/입문자</span>
+        <span class="p-desc" data-i18n="pre-campaign-desc">기본 골드·스킬젬·저티어 커런시까지 전부 표시. 아무것도 숨기지 않아 처음 시작할 때 안전합니다.</span>
+      </button>
+      <button type="button" class="preset" data-preset="mapping" aria-pressed="false">
+        <span class="p-ico" aria-hidden="true">⚔️</span>
+        <span class="p-name" data-i18n="pre-mapping-name">⚔️ 매핑/중수</span>
+        <span class="p-desc" data-i18n="pre-mapping-desc">일반·매직 잡템을 숨기고 웨이스트·고급 커런시·퀄리티/홈 장비를 강조. 맵을 돌기 시작한 단계에 맞춥니다.</span>
+      </button>
+      <button type="button" class="preset" data-preset="endgame" aria-pressed="false">
+        <span class="p-ico" aria-hidden="true">💎</span>
+        <span class="p-name" data-i18n="pre-endgame-name">💎 엔드게임/고속 파밍</span>
+        <span class="p-desc" data-i18n="pre-endgame-desc">저가 커런시·잡레어·14티어 미만 웨이스트를 숨기고 디바인·엑잘티드·최상위 웨이스트·고유만 크게 강조.</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec panel" id="dl-sec" aria-labelledby="dl-h">
+    <h2 id="dl-h" data-i18n="dl-h">2. .filter 파일 내려받기</h2>
+    <p class="sub" data-i18n="dl-sub">지금 설정으로 Looda_POE2_Filter.filter 파일을 만듭니다. UTF-8, BOM 없음, 확장자 .filter.</p>
+    <div class="dl-box">
+      <button type="button" class="btn btn-main" id="btn-download">⬇ <span data-i18n="dl-btn">Looda_POE2_Filter.filter 내려받기</span></button>
+      <button type="button" class="btn btn-ghost" id="btn-copy"><span data-i18n="dl-copy">필터 코드 복사</span></button>
+      <button type="button" class="btn btn-ghost" id="btn-reset"><span data-i18n="dl-reset">기본값으로</span></button>
+      <span class="dl-status" id="dl-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="dl-note" data-i18n="dl-note">파일 이름은 언제나 Looda_POE2_Filter.filter 하나로 내려받습니다. 새 프리셋으로 바꿨다면 다시 내려받아 같은 폴더에 덮어쓰면 됩니다.</p>
+    <details class="code" id="code-details">
+      <summary><span data-i18n="dl-code-h">생성된 .filter 코드 보기</span></summary>
+      <pre id="filter-out" tabindex="0"></pre>
+    </details>
+  </section>
+
+  <section class="sec" id="custom-sec" aria-labelledby="cat-h">
+    <h2 id="cat-h" data-i18n="cat-h">3. 카테고리별 한국어 커스텀</h2>
+    <p class="sub" data-i18n="cat-sub">각 카테고리의 표시 여부, 글자·테두리·배경색, 글자 크기(18~45), 빛기둥 색, 미니맵 아이콘, 효과음 번호(1~16)를 바꿔 보세요. 바꾸는 즉시 위 미리보기와 .filter 코드에 반영됩니다.</p>
+    <div class="cats" id="cats"></div>
+    <p class="sound-note" data-i18n="sound-note">※ 미리듣기 버튼은 브라우저가 합성한 참고용 톤입니다. 게임 내 실제 효과음과는 다르며, 생성되는 파일에는 PlayAlertSound 번호와 볼륨만 기록됩니다.</p>
+  </section>
+
+  <section class="sec panel" id="junk-sec" aria-labelledby="junk-h">
+    <h2 id="junk-h" data-i18n="junk-h">4. 잡템 숨기기 · 고급 설정</h2>
+    <p class="sub" data-i18n="junk-sub">캠페인에서는 모두 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.</p>
+    <div class="junk-grid" id="junk">
+      <label class="junk-item"><input type="checkbox" data-junk="hideGear"><span><b data-i18n="j-gear">잡템 숨기기 — 일반·매직 장비</b><span data-i18n="j-gear-d">Normal·Magic 등급 장비(무기·방어구·장신구)를 숨깁니다.</span></span></label>
+      <label class="junk-item"><input type="checkbox" data-junk="hideRareGear"><span><b data-i18n="j-rare">레어 장비도 숨기기</b><span data-i18n="j-rare-d">Rare 등급 장비까지 숨깁니다(엔드게임 고속 파밍용). 고유는 유지됩니다.</span></span></label>
+      <label class="junk-item"><input type="checkbox" data-junk="hideLowCurrency"><span><b data-i18n="j-lowcur">저가 커런시 숨기기</b><span data-i18n="j-lowcur-d">진화·확장의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.</span></span></label>
+      <label class="junk-item"><input type="checkbox" data-junk="hideLowWaystone"><span><b data-i18n="j-lowway">14티어 미만 웨이스트 숨기기</b><span data-i18n="j-lowway-d">WaystoneTier 14 이상만 크게 표시하고 13 이하는 숨깁니다.</span></span></label>
+      <label class="junk-item"><input type="checkbox" data-junk="qualityGear"><span><b data-i18n="j-qual">퀄리티·홈 장비 강조</b><span data-i18n="j-qual-d">일반·매직 장비 중 퀄리티 15% 이상 또는 홈 2개 이상을 눈에 띄게 표시합니다.</span></span></label>
+    </div>
+  </section>
+
+  <section class="sec panel guide" id="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h" data-i18n="guide-h">5. 적용 방법 — 30초면 끝</h2>
+    <p class="sub" data-i18n="guide-sub">PC(스팀·카카오게임즈 한국어 클라이언트 모두 같은 경로) 기준입니다.</p>
+    <div class="guide-path">
+      <code id="path-code">내 문서\My Games\Path of Exile 2\</code>
+      <button type="button" class="btn btn-ghost" id="btn-copy-path"><span data-i18n="guide-copy">경로 복사</span></button>
+    </div>
+    <ol class="steps">
+      <li data-i18n-html="guide-s1">위에서 내려받은 <code>Looda_POE2_Filter.filter</code> 파일을 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 그대로 넣습니다. 압축 해제는 없습니다.</li>
+      <li data-i18n-html="guide-s2">폴더가 안 보이면 게임에서 <b>ESC → 설정 → 게임 → 아이템 필터</b> 오른쪽의 📁 폴더 아이콘을 누르세요. 게임이 실제로 읽는 폴더가 바로 열립니다.</li>
+      <li data-i18n-html="guide-s3">설정의 아이템 필터 목록에서 <b>Looda_POE2_Filter</b>를 고르고 <b>새로고침(저장)</b>을 누릅니다.</li>
+      <li data-i18n-html="guide-s4">채팅창에 초록색 <b>Item Filter loaded successfully</b>가 뜨면 적용 완료입니다. 바닥 이름표의 색·크기·빛기둥이 바뀌는지 확인하세요.</li>
+      <li data-i18n-html="guide-s5">게임 중 <b>Alt</b> 키를 누르고 있으면 필터로 숨긴 아이템까지 잠시 볼 수 있습니다. <b>Z</b> 키는 바닥 이름표 전체 표시 토글입니다.</li>
+    </ol>
+    <ul class="notes">
+      <li data-i18n-html="note-korean"><b>한국어(카카오게임즈) 클라이언트:</b> 폴더 경로와 필터 문법이 같습니다. 파일 안의 Class·BaseType은 게임 엔진이 영문 내부 이름으로 판별하므로 영문 그대로 두어야 하며, 화면에는 한국어 아이템 이름이 그대로 나옵니다.</li>
+      <li data-i18n-html="note-onedrive"><b>원드라이브를 쓰는 경우:</b> 내 문서가 <code>OneDrive\Documents</code>로 옮겨져 있을 수 있습니다. 위 2번의 폴더 아이콘으로 여는 것이 가장 정확합니다.</li>
+      <li data-i18n-html="note-steam"><b>스팀(Proton)·스팀덱:</b> <code>~/.local/share/Steam/steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/Documents/My Games/Path of Exile 2/</code> 폴더에 넣습니다.</li>
+      <li data-i18n-html="note-console"><b>PS5·Xbox:</b> PC 파일을 직접 넣는 대신 공식 홈페이지의 아이템 필터 팔로우(구독)를 씁니다. 이 생성기는 PC용 <code>.filter</code> 파일 전용입니다.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="compare" aria-labelledby="cmp-h">
+    <h2 id="cmp-h" data-i18n="cmp-h">FilterBlade · 한국 편집기와 비교</h2>
+    <p class="sub" data-i18n="cmp-sub">인기 필터와 편집기들의 실제 불편점을 조사해, "처음 쓰는 사람이 10초 안에 내 필터를 갖는 것"에 맞춘 표입니다.</p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="cmp-th0">비교 항목</th>
+            <th scope="col" class="this" data-i18n="cmp-th1">LoodaTools 이 생성기</th>
+            <th scope="col" data-i18n="cmp-th2">FilterBlade (NeverSink)</th>
+            <th scope="col" data-i18n="cmp-th3">한국 커뮤니티 필터 편집기</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="cmp-r1-k">UI 언어</th><td class="this" data-i18n="cmp-r1-a">완전 한국어(버튼·설명·프리셋) + 한·영 토글</td><td data-i18n="cmp-r1-b">영문 전용</td><td data-i18n="cmp-r1-c">한국어(편집기마다 번역 편차)</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r2-k">첫 필터까지</th><td class="this" data-i18n="cmp-r2-a">프리셋 1번 클릭 → 다운로드, 약 10초</td><td data-i18n="cmp-r2-b">엄격도 선택 → Customize → Export 등 수 분</td><td data-i18n="cmp-r2-c">네버싱크 파일 가져오기 → 규칙 편집, 수 분</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r3-k">화면·로딩</th><td class="this" data-i18n="cmp-r3-a">바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩</td><td data-i18n="cmp-r3-b">편집 화면·로드 시뮬레이터 등 다단계 무거운 UI</td><td data-i18n="cmp-r3-c">대부분 정적 HTML 한 페이지</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 6분류 + 잡템 숨김: 색 3종·크기·빛기둥·아이콘·소리</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r5-k">회원가입·계정</th><td class="this" data-i18n="cmp-r5-a">불필요(브라우저 localStorage에만 저장)</td><td data-i18n="cmp-r5-b">저장·동기화에 계정/로그인 필요</td><td data-i18n="cmp-r5-c">편집기마다 다름(로그인 저장 있는 곳도 있음)</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r6-k">모바일</th><td class="this" data-i18n="cmp-r6-a">지원 — 같은 화면에서 탭으로 편집</td><td data-i18n="cmp-r6-b">데스크톱 권장</td><td data-i18n="cmp-r6-c">지원 편차</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r7-k">1.0 문법 검증</th><td class="this" data-i18n="cmp-r7-a">공식 문서 + NeverSink 1.0.1a 목록 대조, 전수 자동 파서 검수</td><td data-i18n="cmp-r7-b">1.0 대응(방대한 룰셋, 작성자 업데이트)</td><td data-i18n="cmp-r7-c">작성자 관리에 따라 구버전 클래스 위험</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r8-k">시세 연동 등급</th><td class="this" data-i18n="cmp-r8-a">없음 — 핵심 분류만 단순 유지</td><td data-i18n="cmp-r8-b">리그·시세 기반 자동 등급 갱신이 강점</td><td data-i18n="cmp-r8-c">작성자 업데이트에 의존</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note" data-i18n="cmp-note">정직하게: FilterBlade는 방대한 룰셋과 시세 기반 등급을 직접 다루는 데 강합니다. 이 생성기는 "처음 필터를 쓰는 사람"이 10초 안에 자기만의 색·소리를 가진 필터를 얻도록 핵심만 담았습니다. 시세 자동 등급이 필요하면 네버싱크 필터를 공식 홈페이지에서 팔로우해 병행하세요.</p>
+  </section>
+
+  <section class="sec" id="research" aria-labelledby="res-h">
+    <h2 id="res-h" data-i18n="res-h">인기 필터, 어디가 불편했나 — 조사해서 바꾼 것</h2>
+    <p class="sub" data-i18n="res-sub">2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.</p>
+    <ul class="res">
+      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 6개 카테고리 카드 한 화면으로 정리했습니다.</li>
+      <li data-i18n-html="res2"><b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.</li>
+      <li data-i18n-html="res3"><b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 효과음 번호(1~16)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.</li>
+      <li data-i18n-html="res4"><b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 18~45를 벗어나면 거부됩니다. → 이 툴은 1.0.1a 기준 목록만 출력하고, 프리셋 3종 전부를 자동 파서로 검수했습니다.</li>
+      <li data-i18n-html="res5"><b>한국어 클라이언트에서 영문 내부명을 써야 하는 점:</b> 화면은 한국어인데 필터 파일은 영문 Class·BaseType이어야 해서 처음엔 헷갈립니다. → 이 툴은 UI·설명·경로 안내는 완전 한국어, 파일 구문만 공식 영문으로 출력합니다.</li>
+      <li data-i18n-html="res6"><b>7단계 엄격도 중 고르기 어려움·니치 베이스 숨김:</b> 네버싱크는 입문~고속 파밍까지 7단계가 있어 초보가 고르기 어렵고, 너무 엄격하면 쓸 만한 베이스까지 숨겨집니다. → 이 툴은 3단계 프리셋과 항목별 표시 토글만 둡니다.</li>
+    </ul>
+  </section>
+
+  <section class="sec panel syn" id="syntax" aria-labelledby="syn-h">
+    <h2 id="syn-h" data-i18n="syn-h">왜 이 파일은 "Failed to load item filter"가 안 나나</h2>
+    <p class="sub" data-i18n="syn-p">생성기는 보수적으로, PoE 2 1.0 공식 필터 문서와 NeverSink PoE2 필터 1.0.1a 파일에서 실제로 확인한 클래스·베이스 이름과 지시어만 출력합니다.</p>
+    <ul>
+      <li data-i18n-html="syn1"><b>공식 클래스만:</b> <code>Stackable Currency</code>, <code>Waystones</code>, <code>Rarity Unique</code>, <code>Rarity Normal Magic Rare</code>, 장비 26개 클래스(예: <code>Body Armours</code>, <code>Rings</code>, <code>Tower Shields</code>, <code>Crest Shields</code>, <code>Targes</code>). 1.0에서 없어진 <code>Currency</code>·<code>Shields</code>·<code>MapTier</code> 같은 PoE 1 전용 구문은 넣지 않습니다.</li>
+      <li data-i18n-html="syn2"><b>값 범위를 지킵니다:</b> <code>SetFontSize</code> 18~45(슬라이더로 고정), 색 <code>R G B A</code> 0~255, <code>PlayAlertSound</code> 번호 1~16·볼륨 0~300, <code>MinimapIcon</code> 크기 0~2·색 11종·모양 12종, <code>PlayEffect</code> 색 11종.</li>
+      <li data-i18n-html="syn3"><b>따옴표·줄 구조:</b> 모든 문자열은 ASCII 직선 따옴표 <code>"</code>로만 감싸고, <code>Show</code>/<code>Hide</code> 블록마다 조건 → 지시어 순서를 지키며, 주석은 <code>#</code>으로만 씁니다.</li>
+      <li data-i18n-html="syn4"><b>한국어 클라이언트 호환:</b> 게임 엔진은 클라이언트 언어와 무관하게 영문 내부 이름으로 판별하므로, 파일 안에는 영문만 넣고 화면에는 한국어 이름이 표시됩니다.</li>
+      <li data-i18n-html="syn5"><b>자동 검수:</b> 프리셋 3종의 <code>.filter</code> 출력을 파서로 전수 검사해 규칙 밖 키워드·범위 위반·따옴표 불일치·BOM 유무를 0건으로 확인한 뒤 배포합니다.</li>
+    </ul>
+  </section>
+
+  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문 (FAQ)</h2>
+    <p class="sub" data-i18n="faq-sub">한국어 클라이언트, 설치 경로, 오류 대처, FilterBlade 비교까지 한 번에 정리했습니다.</p>
+    <details open><summary data-i18n="q1">POE2 루팅 필터 생성기는 무료인가요?</summary><p data-i18n-html="a1">네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄지며, 파일 다운로드 외에는 아무 데이터도 서버로 전송되지 않습니다.</p></details>
+    <details><summary data-i18n="q2">한국어(카카오게임즈) 클라이언트에서도 작동하나요?</summary><p data-i18n-html="a2">네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.</p></details>
+    <details><summary data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</summary><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></details>
+    <details><summary data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</summary><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></details>
+    <details><summary data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</summary><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></details>
+    <details><summary data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</summary><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다.</p></details>
+    <details><summary data-i18n="q7">필터가 제대로 적용됐는지 어떻게 확인하나요?</summary><p data-i18n="a7">게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다.</p></details>
+    <details><summary data-i18n="q8">최신 1.0 패치에서도 안전하게 쓸 수 있나요?</summary><p data-i18n="a8">생성에 쓰는 클래스와 베이스 이름은 GGG 공식 필터 문서와 네버싱크 PoE2 필터 1.0.1a에서 확인한 것만 사용합니다. 1.0에서 Shields가 Tower Shields·Crest Shields·Targes로 나뉘고 Currency가 Stackable Currency로 바뀐 점도 반영했습니다. 패치로 아이템 이름이 바뀌면 목록을 갱신합니다.</p></details>
+    <details><summary data-i18n="q9">제 설정이 서버에 저장되나요?</summary><p data-i18n="a9">아니요. 고른 색·크기·프리셋은 사용자의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></details>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <!-- ideabox:start -->
+  <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+    <div class="idb-in">
+      <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
+      <p class="idb-t">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</p>
+      <p class="idb-d">로그인 없이 익명으로 접수됩니다 · 새 툴은 이 제보에서 만듭니다<br><span class="idb-e" lang="en">No sign-up &mdash; one line is enough.</span></p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <div class="idb-row">
+        <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기 / 결과가 잘려요">
+        <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      </div>
+      <div class="idb-meta">
+        <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+        <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+      </div>
+    </form>
+    <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="원하는 툴 · 불편한 점 제보" aria-hidden="true" tabindex="-1"></iframe>
+  </aside>
+  <script>
+  (function(){
+    var f=document.getElementById('idb-f');if(!f)return;
+    var q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+        b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),
+        sk=document.getElementById('idb-sink');
+    var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+    f.addEventListener('submit',function(e){
+      if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+      pg.value=location.href;
+      b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+      try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+    });
+    if(sk)sk.addEventListener('load',function(){
+      if(!b.disabled)return;
+      b.disabled=false;b.textContent=T.send;
+      ok.className='idb-ok idb-done';ok.textContent=T.done;
+      try{f.reset();}catch(_){}
+      try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+    });
+  })();
+  </script>
+  <!-- ideabox:end -->
+  <!-- eat:start -->
+  <aside class="eat">
+    <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">GGG 공식 아이템 필터 문서 · NeverSink PoE2 필터 1.0.1a · PoE2Loot · POE2GG · 인벤 POE2 게시판</span></span></p>
+    <p class="eat-note" data-i18n="eat-note">이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 필터 파일은 브라우저에서만 생성되며 서버로 업로드되지 않습니다.</p>
+  </aside>
+  <!-- eat:end -->
+
+  <footer class="foot">
+    <div class="links">
+      <a href="/" data-i18n="f-hub">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="f-calc">POE2 커런시 계산기</a>
+      <a href="/d2r-calc/" data-i18n="f-d2r">디아2R 계산기</a>
+      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/contact.html" data-i18n="f-contact">문의</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools POE 2 루팅 필터 생성기 · 무료 · 브라우저에서만 생성, 업로드 없음</div>
+  </footer>
+</main>
+
+<script>
+window.PAGE_I18N = {
+  ko: {
+    'meta-title': 'POE2 루팅 필터 생성기 — 한국어 10초 초경량 .filter | LoodaTools',
+    'meta-desc': '패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 3단계 프리셋(캠페인·매핑·엔드게임)을 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.',
+    'brand': 'POE2 필터 생성기',
+    'nav-all': '전체 도구',
+    'nav-calc': 'POE2 계산기',
+    'nav-guide': '적용 방법',
+    'nav-faq': 'FAQ',
+    'eyebrow': 'POE 2 1.0 · 한국어 루팅 필터 생성기',
+    'h1': '10초 만에 끝내는 <span class="hl">POE 2 한국어 루팅 필터 생성기</span>',
+    'lede': '결론부터: 필터블레이드(FilterBlade)를 열 필요 없습니다. 프리셋 하나 고르고 색·글자 크기·빛기둥·효과음만 바꾼 다음 <b>Looda_POE2_Filter.filter</b> 파일 하나를 내려받아 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 넣으면 끝, 약 10초입니다. 버튼·설명·프리셋은 전부 한국어이고, 파일 안의 Class·BaseType은 PoE 2 1.0 공식 영문 문법만 씁니다. 카카오게임즈 한국어 클라이언트에서도 그대로 동작합니다.',
+    'chip1': '3단계 원클릭 프리셋',
+    'chip2': '실시간 드롭 미리보기',
+    'chip3': '효과음 1~16 미리듣기',
+    'chip4': '회원가입 없음 · 100% 브라우저',
+
+    'pv-h': '실시간 드롭 미리보기',
+    'pv-hint': '설정을 바꾸면 바닥에 떨어진 아이템 이름표(글자색·테두리·배경·크기)와 빛기둥이 바로 바뀝니다.',
+    'pv-hidden': '숨김',
+    'pv-beam-none': '빛기둥 없음',
+
+    'pre-h': '1. 프리셋 고르기 — 한 번 클릭',
+    'pre-sub': '진행 단계에 맞는 프리셋을 누르면 아래 색·크기·숨김 설정이 한 번에 맞춰집니다. 누른 뒤 각 항목을 더 손봐도 됩니다.',
+    'pre-campaign-name': '🌱 캠페인/입문자',
+    'pre-campaign-desc': '기본 골드·스킬젬·저티어 커런시까지 전부 표시. 아무것도 숨기지 않아 처음 시작할 때 안전합니다.',
+    'pre-mapping-name': '⚔️ 매핑/중수',
+    'pre-mapping-desc': '일반·매직 잡템을 숨기고 웨이스트·고급 커런시·퀄리티/홈 장비를 강조. 맵을 돌기 시작한 단계에 맞춥니다.',
+    'pre-endgame-name': '💎 엔드게임/고속 파밍',
+    'pre-endgame-desc': '저가 커런시·잡레어·14티어 미만 웨이스트를 숨기고 디바인·엑잘티드·최상위 웨이스트·고유만 크게 강조.',
+
+    'dl-h': '2. .filter 파일 내려받기',
+    'dl-sub': '지금 설정으로 Looda_POE2_Filter.filter 파일을 만듭니다. UTF-8, BOM 없음, 확장자 .filter.',
+    'dl-btn': 'Looda_POE2_Filter.filter 내려받기',
+    'dl-copy': '필터 코드 복사',
+    'dl-copied': '복사됨 ✓',
+    'dl-reset': '기본값으로',
+    'dl-status': '현재: {preset} · 규칙 {rules}개 · {kb} KB · UTF-8(BOM 없음)',
+    'dl-note': '파일 이름은 언제나 Looda_POE2_Filter.filter 하나로 내려받습니다. 새 프리셋으로 바꿨다면 다시 내려받아 같은 폴더에 덮어쓰면 됩니다.',
+    'dl-code-h': '생성된 .filter 코드 보기',
+
+    'cat-h': '3. 카테고리별 한국어 커스텀',
+    'cat-sub': '각 카테고리의 표시 여부, 글자·테두리·배경색, 글자 크기(18~45), 빛기둥 색, 미니맵 아이콘, 효과음 번호(1~16)를 바꿔 보세요. 바꾸는 즉시 위 미리보기와 .filter 코드에 반영됩니다.',
+    'f-text': '글자색',
+    'f-border': '테두리색',
+    'f-bg': '배경색',
+    'f-size': '글자 크기 (18~45)',
+    'f-effect': '빛기둥 (PlayEffect)',
+    'f-icon': '미니맵 아이콘',
+    'f-icon-size': '아이콘 크기',
+    'f-icon-color': '아이콘 색',
+    'f-icon-shape': '아이콘 모양',
+    'f-sound': '효과음 (1~16)',
+    'f-volume': '볼륨',
+    'f-preview': '미리듣기',
+    'f-show': '표시',
+    'opt-none': '없음',
+    'cat.top.name': '최상위 커런시',
+    'cat.top.desc': '미러·디바인·히네코라의 자물쇠·퍼펙트 주얼러 등 최고가 화폐',
+    'cat.currency.name': '일반 커런시',
+    'cat.currency.desc': '엑잘티드·카오스·바알·제왕·연금술 등 제작용 화폐',
+    'cat.waystone.name': '웨이스트 (지도)',
+    'cat.waystone.desc': '지도 입장에 쓰는 웨이스트. 14티어 이상 필터링 가능',
+    'cat.uncut.name': '언컷 젬',
+    'cat.uncut.desc': '언컷 스킬·서포트·스피릿 젬',
+    'cat.unique.name': '고유 (유니크)',
+    'cat.unique.desc': '고유 등급 아이템 (Rarity Unique)',
+    'cat.gold.name': '골드',
+    'cat.gold.desc': '바닥에 떨어진 골드 더미 (BaseType Gold)',
+    'pv.top': '디바인 오브',
+    'pv.currency': '엑잘티드 오브',
+    'pv.waystone': '웨이스톤 T15',
+    'pv.uncut': '언컷 스킬 젬',
+    'pv.unique': '고유 아이템',
+    'pv.gold': '골드',
+    'color.Red': '빨강', 'color.Green': '초록', 'color.Blue': '파랑', 'color.Brown': '갈색', 'color.White': '흰색', 'color.Yellow': '노랑', 'color.Cyan': '청록', 'color.Grey': '회색', 'color.Orange': '주황', 'color.Pink': '분홍', 'color.Purple': '보라',
+    'shape.Circle': '원', 'shape.Diamond': '다이아', 'shape.Hexagon': '육각형', 'shape.Square': '사각형', 'shape.Star': '별', 'shape.Triangle': '삼각형', 'shape.Cross': '십자', 'shape.Moon': '초승달', 'shape.Raindrop': '물방울', 'shape.Kite': '연', 'shape.Pentagon': '오각형', 'shape.UpsideDownHouse': '거꾸로 집',
+    'icon.none': '없음', 'icon.0': '0 · 큼', 'icon.1': '1 · 중간', 'icon.2': '2 · 작음',
+    'vol.100': '100 (작게)', 'vol.200': '200 (중간)', 'vol.300': '300 (최대)',
+    'sound-note': '※ 미리듣기 버튼은 브라우저가 합성한 참고용 톤입니다. 게임 내 실제 효과음과는 다르며, 생성되는 파일에는 PlayAlertSound 번호와 볼륨만 기록됩니다.',
+
+    'junk-h': '4. 잡템 숨기기 · 고급 설정',
+    'junk-sub': '캠페인에서는 모두 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.',
+    'j-gear': '잡템 숨기기 — 일반·매직 장비',
+    'j-gear-d': 'Normal·Magic 등급 장비(무기·방어구·장신구)를 숨깁니다.',
+    'j-rare': '레어 장비도 숨기기',
+    'j-rare-d': 'Rare 등급 장비까지 숨깁니다(엔드게임 고속 파밍용). 고유는 유지됩니다.',
+    'j-lowcur': '저가 커런시 숨기기',
+    'j-lowcur-d': '진화·확장의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.',
+    'j-lowway': '14티어 미만 웨이스트 숨기기',
+    'j-lowway-d': 'WaystoneTier 14 이상만 크게 표시하고 13 이하는 숨깁니다.',
+    'j-qual': '퀄리티·홈 장비 강조',
+    'j-qual-d': '일반·매직 장비 중 퀄리티 15% 이상 또는 홈 2개 이상을 눈에 띄게 표시합니다.',
+
+    'guide-h': '5. 적용 방법 — 30초면 끝',
+    'guide-sub': 'PC(스팀·카카오게임즈 한국어 클라이언트 모두 같은 경로) 기준입니다.',
+    'guide-copy': '경로 복사',
+    'guide-copied': '복사됨 ✓',
+    'guide-s1': '위에서 내려받은 <code>Looda_POE2_Filter.filter</code> 파일을 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 그대로 넣습니다. 압축 해제는 없습니다.',
+    'guide-s2': '폴더가 안 보이면 게임에서 <b>ESC → 설정 → 게임 → 아이템 필터</b> 오른쪽의 📁 폴더 아이콘을 누르세요. 게임이 실제로 읽는 폴더가 바로 열립니다.',
+    'guide-s3': '설정의 아이템 필터 목록에서 <b>Looda_POE2_Filter</b>를 고르고 <b>새로고침(저장)</b>을 누릅니다.',
+    'guide-s4': '채팅창에 초록색 <b>Item Filter loaded successfully</b>가 뜨면 적용 완료입니다. 바닥 이름표의 색·크기·빛기둥이 바뀌는지 확인하세요.',
+    'guide-s5': '게임 중 <b>Alt</b> 키를 누르고 있으면 필터로 숨긴 아이템까지 잠시 볼 수 있습니다. <b>Z</b> 키는 바닥 이름표 전체 표시 토글입니다.',
+    'note-korean': '<b>한국어(카카오게임즈) 클라이언트:</b> 폴더 경로와 필터 문법이 같습니다. 파일 안의 Class·BaseType은 게임 엔진이 영문 내부 이름으로 판별하므로 영문 그대로 두어야 하며, 화면에는 한국어 아이템 이름이 그대로 나옵니다.',
+    'note-onedrive': '<b>원드라이브를 쓰는 경우:</b> 내 문서가 <code>OneDrive\\Documents</code>로 옮겨져 있을 수 있습니다. 위 2번의 폴더 아이콘으로 여는 것이 가장 정확합니다.',
+    'note-steam': '<b>스팀(Proton)·스팀덱:</b> <code>~/.local/share/Steam/steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/Documents/My Games/Path of Exile 2/</code> 폴더에 넣습니다.',
+    'note-console': '<b>PS5·Xbox:</b> PC 파일을 직접 넣는 대신 공식 홈페이지의 아이템 필터 팔로우(구독)를 씁니다. 이 생성기는 PC용 <code>.filter</code> 파일 전용입니다.',
+
+    'cmp-h': 'FilterBlade · 한국 편집기와 비교',
+    'cmp-sub': '인기 필터와 편집기들의 실제 불편점을 조사해, "처음 쓰는 사람이 10초 안에 내 필터를 갖는 것"에 맞춘 표입니다.',
+    'cmp-th0': '비교 항목', 'cmp-th1': 'LoodaTools 이 생성기', 'cmp-th2': 'FilterBlade (NeverSink)', 'cmp-th3': '한국 커뮤니티 필터 편집기',
+    'cmp-r1-k': 'UI 언어', 'cmp-r1-a': '완전 한국어(버튼·설명·프리셋) + 한·영 토글', 'cmp-r1-b': '영문 전용', 'cmp-r1-c': '한국어(편집기마다 번역 편차)',
+    'cmp-r2-k': '첫 필터까지', 'cmp-r2-a': '프리셋 1번 클릭 → 다운로드, 약 10초', 'cmp-r2-b': '엄격도 선택 → Customize → Export 등 수 분', 'cmp-r2-c': '네버싱크 파일 가져오기 → 규칙 편집, 수 분',
+    'cmp-r3-k': '화면·로딩', 'cmp-r3-a': '바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩', 'cmp-r3-b': '편집 화면·로드 시뮬레이터 등 다단계 무거운 UI', 'cmp-r3-c': '대부분 정적 HTML 한 페이지',
+    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 6분류 + 잡템 숨김: 색 3종·크기·빛기둥·아이콘·소리', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
+    'cmp-r5-k': '회원가입·계정', 'cmp-r5-a': '불필요(브라우저 localStorage에만 저장)', 'cmp-r5-b': '저장·동기화에 계정/로그인 필요', 'cmp-r5-c': '편집기마다 다름(로그인 저장 있는 곳도 있음)',
+    'cmp-r6-k': '모바일', 'cmp-r6-a': '지원 — 같은 화면에서 탭으로 편집', 'cmp-r6-b': '데스크톱 권장', 'cmp-r6-c': '지원 편차',
+    'cmp-r7-k': '1.0 문법 검증', 'cmp-r7-a': '공식 문서 + NeverSink 1.0.1a 목록 대조, 전수 자동 파서 검수', 'cmp-r7-b': '1.0 대응(방대한 룰셋, 작성자 업데이트)', 'cmp-r7-c': '작성자 관리에 따라 구버전 클래스 위험',
+    'cmp-r8-k': '시세 연동 등급', 'cmp-r8-a': '없음 — 핵심 분류만 단순 유지', 'cmp-r8-b': '리그·시세 기반 자동 등급 갱신이 강점', 'cmp-r8-c': '작성자 업데이트에 의존',
+    'cmp-note': '정직하게: FilterBlade는 방대한 룰셋과 시세 기반 등급을 직접 다루는 데 강합니다. 이 생성기는 "처음 필터를 쓰는 사람"이 10초 안에 자기만의 색·소리를 가진 필터를 얻도록 핵심만 담았습니다. 시세 자동 등급이 필요하면 네버싱크 필터를 공식 홈페이지에서 팔로우해 병행하세요.',
+
+    'res-h': '인기 필터, 어디가 불편했나 — 조사해서 바꾼 것',
+    'res-sub': '2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.',
+    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 6개 카테고리 카드 한 화면으로 정리했습니다.',
+    'res2': '<b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.',
+    'res3': '<b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 효과음 번호(1~16)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.',
+    'res4': '<b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 18~45를 벗어나면 거부됩니다. → 이 툴은 1.0.1a 기준 목록만 출력하고, 프리셋 3종 전부를 자동 파서로 검수했습니다.',
+    'res5': '<b>한국어 클라이언트에서 영문 내부명을 써야 하는 점:</b> 화면은 한국어인데 필터 파일은 영문 Class·BaseType이어야 해서 처음엔 헷갈립니다. → 이 툴은 UI·설명·경로 안내는 완전 한국어, 파일 구문만 공식 영문으로 출력합니다.',
+    'res6': '<b>7단계 엄격도 중 고르기 어려움·니치 베이스 숨김:</b> 네버싱크는 입문~고속 파밍까지 7단계가 있어 초보가 고르기 어렵고, 너무 엄격하면 쓸 만한 베이스까지 숨겨집니다. → 이 툴은 3단계 프리셋과 항목별 표시 토글만 둡니다.',
+
+    'syn-h': '왜 이 파일은 "Failed to load item filter"가 안 나나',
+    'syn-p': '생성기는 보수적으로, PoE 2 1.0 공식 필터 문서와 NeverSink PoE2 필터 1.0.1a 파일에서 실제로 확인한 클래스·베이스 이름과 지시어만 출력합니다.',
+    'syn1': '<b>공식 클래스만:</b> <code>Stackable Currency</code>, <code>Waystones</code>, <code>Rarity Unique</code>, <code>Rarity Normal Magic Rare</code>, 장비 26개 클래스(예: <code>Body Armours</code>, <code>Rings</code>, <code>Tower Shields</code>, <code>Crest Shields</code>, <code>Targes</code>). 1.0에서 없어진 <code>Currency</code>·<code>Shields</code>·<code>MapTier</code> 같은 PoE 1 전용 구문은 넣지 않습니다.',
+    'syn2': '<b>값 범위를 지킵니다:</b> <code>SetFontSize</code> 18~45(슬라이더로 고정), 색 <code>R G B A</code> 0~255, <code>PlayAlertSound</code> 번호 1~16·볼륨 0~300, <code>MinimapIcon</code> 크기 0~2·색 11종·모양 12종, <code>PlayEffect</code> 색 11종.',
+    'syn3': '<b>따옴표·줄 구조:</b> 모든 문자열은 ASCII 직선 따옴표 <code>"</code>로만 감싸고, <code>Show</code>/<code>Hide</code> 블록마다 조건 → 지시어 순서를 지키며, 주석은 <code>#</code>으로만 씁니다.',
+    'syn4': '<b>한국어 클라이언트 호환:</b> 게임 엔진은 클라이언트 언어와 무관하게 영문 내부 이름으로 판별하므로, 파일 안에는 영문만 넣고 화면에는 한국어 이름이 표시됩니다.',
+    'syn5': '<b>자동 검수:</b> 프리셋 3종의 <code>.filter</code> 출력을 파서로 전수 검사해 규칙 밖 키워드·범위 위반·따옴표 불일치·BOM 유무를 0건으로 확인한 뒤 배포합니다.',
+
+    'faq-h': '자주 묻는 질문 (FAQ)',
+    'faq-sub': '한국어 클라이언트, 설치 경로, 오류 대처, FilterBlade 비교까지 한 번에 정리했습니다.',
+    'q1': 'POE2 루팅 필터 생성기는 무료인가요?',
+    'a1': '네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄지며, 파일 다운로드 외에는 아무 데이터도 서버로 전송되지 않습니다.',
+    'q2': '한국어(카카오게임즈) 클라이언트에서도 작동하나요?',
+    'a2': '네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.',
+    'q3': 'FilterBlade(네버싱크)와 무엇이 다른가요?',
+    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
+    'q4': '필터 파일(.filter)은 어디에 넣나요?',
+    'a4': 'PC 기준 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.',
+    'q5': "게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?",
+    'a5': '이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.',
+    'q6': '빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?',
+    'a6': '카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다.',
+    'q7': '필터가 제대로 적용됐는지 어떻게 확인하나요?',
+    'a7': "게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다.",
+    'q8': '최신 1.0 패치에서도 안전하게 쓸 수 있나요?',
+    'a8': '생성에 쓰는 클래스와 베이스 이름은 GGG 공식 필터 문서와 네버싱크 PoE2 필터 1.0.1a에서 확인한 것만 사용합니다. 1.0에서 Shields가 Tower Shields·Crest Shields·Targes로 나뉘고 Currency가 Stackable Currency로 바뀐 점도 반영했습니다. 패치로 아이템 이름이 바뀌면 목록을 갱신합니다.',
+    'q9': '제 설정이 서버에 저장되나요?',
+    'a9': '아니요. 고른 색·크기·프리셋은 사용자의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.',
+
+    'eat-tag': '운영 정보',
+    'eat-k-op': '운영', 'eat-v-op': '생활자동화노트',
+    'eat-k-date': '최종 검토일',
+    'eat-k-src': '참고 출처',
+    'eat-v-src': 'GGG 공식 아이템 필터 문서 · NeverSink PoE2 필터 1.0.1a · PoE2Loot · POE2GG · 인벤 POE2 게시판',
+    'eat-note': '이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 필터 파일은 브라우저에서만 생성되며 서버로 업로드되지 않습니다.',
+
+    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-d2r': '디아2R 계산기', 'f-privacy': '개인정보처리방침', 'f-contact': '문의',
+    'f-line': 'LoodaTools POE 2 루팅 필터 생성기 · 무료 · 브라우저에서만 생성, 업로드 없음'
+  },
+
+  en: {
+    'meta-title': 'PoE 2 Loot Filter Generator — Free Korean-English Builder, Instant .filter | LoodaTools',
+    'meta-desc': 'Free Path of Exile 2 (1.0) loot filter generator. Pick one of three presets (Campaign, Mapping, Endgame), recolour top currency, regular currency, Waystones, Uncut Gems, Uniques and Gold, set font size 18-45, light beams, minimap icons and alert sounds 1-16, then download Looda_POE2_Filter.filter in 10 seconds. Verified PoE 2 filter grammar, no sign-up.',
+    'brand': 'PoE 2 Filter Builder',
+    'nav-all': 'All tools',
+    'nav-calc': 'PoE 2 calculator',
+    'nav-guide': 'How to install',
+    'nav-faq': 'FAQ',
+    'eyebrow': 'PoE 2 1.0 · Loot filter generator',
+    'h1': 'The <span class="hl">PoE 2 loot filter generator</span> that takes 10 seconds',
+    'lede': 'Bottom line: you do not need to open FilterBlade. Pick one preset, tweak colours, font size, light beam and alert sound if you like, then download a single <b>Looda_POE2_Filter.filter</b> file into <code>Documents\\My Games\\Path of Exile 2\\</code> — about 10 seconds. The interface is fully translated, and the file uses only verified PoE 2 1.0 official English filter grammar. It works on the Korean (Kakao Games) client too, because the game engine reads English internal class and base names while showing Korean item names on screen.',
+    'chip1': '3 one-click presets',
+    'chip2': 'Live ground-drop preview',
+    'chip3': 'Alert sounds 1-16 with preview',
+    'chip4': 'No sign-up · 100% in your browser',
+
+    'pv-h': 'Live drop preview',
+    'pv-hint': 'Change any setting and the ground labels (text, border, background, size) and light beams update instantly.',
+    'pv-hidden': 'Hidden',
+    'pv-beam-none': 'No beam',
+
+    'pre-h': '1. Pick a preset — one click',
+    'pre-sub': 'Click the preset that matches your progress and the colours, sizes and hiding options below adjust together. You can still fine-tune any item afterwards.',
+    'pre-campaign-name': '🌱 Campaign / Beginner',
+    'pre-campaign-desc': 'Shows everything, including gold, uncut gems and low-tier currency. Nothing is hidden, so it is safe for a first character.',
+    'pre-mapping-name': '⚔️ Mapping / Intermediate',
+    'pre-mapping-desc': 'Hides Normal and Magic gear clutter and highlights Waystones, higher currency and quality / socket gear. Built for early mapping.',
+    'pre-endgame-name': '💎 Endgame / Fast farming',
+    'pre-endgame-desc': 'Hides low-value currency, junk rares and Waystones below Tier 14; only Divine, Exalted, top Waystones and Uniques stay large.',
+
+    'dl-h': '2. Download the .filter file',
+    'dl-sub': 'Builds Looda_POE2_Filter.filter from your current settings. UTF-8, no BOM, .filter extension.',
+    'dl-btn': 'Download Looda_POE2_Filter.filter',
+    'dl-copy': 'Copy filter code',
+    'dl-copied': 'Copied ✓',
+    'dl-reset': 'Reset to defaults',
+    'dl-status': 'Now: {preset} · {rules} rules · {kb} KB · UTF-8 (no BOM)',
+    'dl-note': 'The file is always named Looda_POE2_Filter.filter. If you switch presets, download again and overwrite the old file in the same folder.',
+    'dl-code-h': 'View the generated .filter code',
+
+    'cat-h': '3. Customise each category in plain language',
+    'cat-sub': 'For every category you can toggle visibility, set text, border and background colours, font size (18-45), light beam colour, minimap icon and alert sound number (1-16). Changes appear immediately in the preview and the .filter code.',
+    'f-text': 'Text colour',
+    'f-border': 'Border colour',
+    'f-bg': 'Background',
+    'f-size': 'Font size (18-45)',
+    'f-effect': 'Light beam (PlayEffect)',
+    'f-icon': 'Minimap icon',
+    'f-icon-size': 'Icon size',
+    'f-icon-color': 'Icon colour',
+    'f-icon-shape': 'Icon shape',
+    'f-sound': 'Alert sound (1-16)',
+    'f-volume': 'Volume',
+    'f-preview': 'Preview',
+    'f-show': 'Show',
+    'opt-none': 'None',
+    'cat.top.name': 'Top currency',
+    'cat.top.desc': 'Mirror of Kalandra, Divine Orb, Hinekora\'s Lock, Perfect Jeweller\'s Orb and other top-value currency',
+    'cat.currency.name': 'Regular currency',
+    'cat.currency.desc': 'Exalted, Chaos, Vaal, Regal, Alchemy and other crafting currency',
+    'cat.waystone.name': 'Waystones (maps)',
+    'cat.waystone.desc': 'Waystones used to open maps; can filter Tier 14+',
+    'cat.uncut.name': 'Uncut gems',
+    'cat.uncut.desc': 'Uncut Skill, Support and Spirit Gems',
+    'cat.unique.name': 'Unique items',
+    'cat.unique.desc': 'Unique-rarity items (Rarity Unique)',
+    'cat.gold.name': 'Gold',
+    'cat.gold.desc': 'Gold piles on the ground (BaseType Gold)',
+    'pv.top': 'Divine Orb',
+    'pv.currency': 'Exalted Orb',
+    'pv.waystone': 'Waystone T15',
+    'pv.uncut': 'Uncut Skill Gem',
+    'pv.unique': 'Unique Item',
+    'pv.gold': 'Gold',
+    'color.Red': 'Red', 'color.Green': 'Green', 'color.Blue': 'Blue', 'color.Brown': 'Brown', 'color.White': 'White', 'color.Yellow': 'Yellow', 'color.Cyan': 'Cyan', 'color.Grey': 'Grey', 'color.Orange': 'Orange', 'color.Pink': 'Pink', 'color.Purple': 'Purple',
+    'shape.Circle': 'Circle', 'shape.Diamond': 'Diamond', 'shape.Hexagon': 'Hexagon', 'shape.Square': 'Square', 'shape.Star': 'Star', 'shape.Triangle': 'Triangle', 'shape.Cross': 'Cross', 'shape.Moon': 'Moon', 'shape.Raindrop': 'Raindrop', 'shape.Kite': 'Kite', 'shape.Pentagon': 'Pentagon', 'shape.UpsideDownHouse': 'UpsideDownHouse',
+    'icon.none': 'None', 'icon.0': '0 · Large', 'icon.1': '1 · Medium', 'icon.2': '2 · Small',
+    'vol.100': '100 (quiet)', 'vol.200': '200 (medium)', 'vol.300': '300 (max)',
+    'sound-note': 'Note: the Preview button plays a reference tone synthesised by your browser, not the in-game sound. The generated file only stores the PlayAlertSound number and volume.',
+
+    'junk-h': '4. Junk filter · advanced',
+    'junk-sub': 'Leave all of these off during the campaign and switch them on one by one from mapping onward. Every option uses verified PoE 2 1.0 classes and conditions only.',
+    'j-gear': 'Hide junk — Normal & Magic gear',
+    'j-gear-d': 'Hides Normal and Magic equipment (weapons, armour, jewellery).',
+    'j-rare': 'Also hide Rare gear',
+    'j-rare-d': 'Hides Rare-rarity equipment as well (for fast endgame farming). Uniques stay visible.',
+    'j-lowcur': 'Hide low-value currency',
+    'j-lowcur-d': 'Hides low-value currency such as Transmutation/Augmentation Orbs, shards and Scrolls of Wisdom.',
+    'j-lowway': 'Hide Waystones below Tier 14',
+    'j-lowway-d': 'Shows WaystoneTier 14 and above large, hides Tier 1-13.',
+    'j-qual': 'Highlight quality & socket gear',
+    'j-qual-d': 'Flags Normal and Magic gear with 15%+ quality or 2+ sockets so it stands out.',
+
+    'guide-h': '5. How to apply — 30 seconds',
+    'guide-sub': 'PC instructions (the same folder works for the Steam client and the Korean Kakao Games client).',
+    'guide-copy': 'Copy path',
+    'guide-copied': 'Copied ✓',
+    'guide-s1': 'Put the downloaded <code>Looda_POE2_Filter.filter</code> file straight into <code>Documents\\My Games\\Path of Exile 2\\</code>. No unzip step.',
+    'guide-s2': 'If you cannot find the folder, open the game and click <b>ESC → Options → Game → Item Filter</b>, then the 📁 folder icon on the right. The exact folder the game reads will open.',
+    'guide-s3': 'In Options, choose <b>Looda_POE2_Filter</b> from the Item Filter list and press <b>Refresh (Save)</b>.',
+    'guide-s4': 'A green <b>Item Filter loaded successfully</b> line in chat confirms the load. Ground labels should change colour, size and beam immediately.',
+    'guide-s5': 'Hold <b>Alt</b> in game to briefly reveal items hidden by the filter. <b>Z</b> toggles all ground labels on and off.',
+    'note-korean': '<b>Korean (Kakao Games) client:</b> the folder path and filter grammar are identical. Class and BaseType inside the file must stay in English internal names — the engine matches on them regardless of client language, and Korean item names are still shown on screen.',
+    'note-onedrive': '<b>Using OneDrive:</b> Windows may redirect Documents to <code>OneDrive\\Documents</code>. Opening the folder from the folder icon in step 2 is the most reliable way.',
+    'note-steam': '<b>Steam (Proton) / Steam Deck:</b> put the file in <code>~/.local/share/Steam/steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/Documents/My Games/Path of Exile 2/</code>.',
+    'note-console': '<b>PS5 / Xbox:</b> consoles use the official website item-filter follow (subscribe) feature instead of local files. This generator produces PC .filter files only.',
+
+    'cmp-h': 'How it compares with FilterBlade and Korean editors',
+    'cmp-sub': 'A comparison built from real complaints about popular filters and editors, tuned to one goal: getting a beginner their own working filter in 10 seconds.',
+    'cmp-th0': 'Item', 'cmp-th1': 'This LoodaTools generator', 'cmp-th2': 'FilterBlade (NeverSink)', 'cmp-th3': 'Korean community filter editors',
+    'cmp-r1-k': 'UI language', 'cmp-r1-a': 'Korean-first UI (buttons, docs, presets) plus EN toggle', 'cmp-r1-b': 'English only', 'cmp-r1-c': 'Korean (translation quality varies)',
+    'cmp-r2-k': 'Time to first filter', 'cmp-r2-a': 'One preset click → download, about 10 seconds', 'cmp-r2-b': 'Strictness → Customize → Export, several minutes', 'cmp-r2-c': 'Import NeverSink → edit rules, several minutes',
+    'cmp-r3-k': 'Weight & loading', 'cmp-r3-a': 'Vanilla HTML/CSS/JS, zero external libraries, instant load', 'cmp-r3-b': 'Multi-screen heavy UI (customizer, loot simulator)', 'cmp-r3-c': 'Mostly static single-page HTML',
+    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '6 core categories + junk hiding: 3 colours, size, beam, icon, sound', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
+    'cmp-r5-k': 'Account needed', 'cmp-r5-a': 'No — settings stay in browser localStorage', 'cmp-r5-b': 'Account / login required to save and sync', 'cmp-r5-c': 'Varies (some require login to save)',
+    'cmp-r6-k': 'Mobile', 'cmp-r6-a': 'Yes — edit by tap in the same screen', 'cmp-r6-b': 'Desktop recommended', 'cmp-r6-c': 'Varies',
+    'cmp-r7-k': '1.0 grammar validation', 'cmp-r7-a': 'Matches official docs + NeverSink 1.0.1a lists; full automated parser check', 'cmp-r7-b': '1.0 ready (huge rule set maintained by the author)', 'cmp-r7-c': 'Risk of outdated class names depending on the maintainer',
+    'cmp-r8-k': 'Economy-driven tiers', 'cmp-r8-a': 'None — only core categories, kept simple', 'cmp-r8-b': 'League and economy-based tier updates are its strength', 'cmp-r8-c': 'Depends on the author\'s updates',
+    'cmp-note': 'Honest note: FilterBlade is stronger when you want to drill into a huge rule set with economy-driven tiers. This generator keeps only the essentials so a first-time filter user gets their own colours and sounds in 10 seconds. If you want automatic economy tiers, follow NeverSink\'s filter on the official website alongside this one.',
+
+    'res-h': 'What is painful in popular filters — and what we changed',
+    'res-sub': 'Research as of 2026-12-17: NeverSink\'s own public poll, Inven PoE 2 board, DCinside PoE 2 gallery, Korean Tistory install guides, PoE2Loot, poe2lootfilters and POE2GG guides.',
+    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with six category cards.',
+    'res2': '<b>Editing filter code by hand in Notepad for three hours:</b> a Korean guide describes breaking colours just trying to change one sound. → Here you use colour pickers, sliders and a live drop preview.',
+    'res3': '<b>High friction for sound changes:</b> changing one sound in FilterBlade means an account and Export steps. → Here you pick alert sound 1-16, volume, preview it and download instantly.',
+    'res4': '<b>Old filters failing after the 1.0 syntax change:</b> in 1.0, Shields split into Tower Shields, Crest Shields and Targes, Currency became Stackable Currency, and SetFontSize outside 18-45 is rejected. → This tool emits only 1.0.1a-verified names and every preset is checked by an automated parser.',
+    'res5': '<b>English internal names on a Korean client:</b> the screen is Korean but the filter file must use English Class and BaseType, which confuses newcomers. → The UI, docs and paths are Korean; only the file syntax stays in official English.',
+    'res6': '<b>Seven strictness tiers and hidden niche bases:</b> choosing among seven tiers is hard for beginners, and very strict tiers can hide useful bases. → This tool offers three presets plus per-category visibility toggles.',
+
+    'syn-h': 'Why this file will not throw "Failed to load item filter"',
+    'syn-p': 'The generator is deliberately conservative: it only emits class names, base names and directives actually confirmed in GGG\'s official item-filter documentation and NeverSink\'s PoE 2 filter 1.0.1a.',
+    'syn1': '<b>Official classes only:</b> <code>Stackable Currency</code>, <code>Waystones</code>, <code>Rarity Unique</code>, <code>Rarity Normal Magic Rare</code> and 26 equipment classes (e.g. <code>Body Armours</code>, <code>Rings</code>, <code>Tower Shields</code>, <code>Crest Shields</code>, <code>Targes</code>). PoE 1-only syntax such as <code>Currency</code>, <code>Shields</code> or <code>MapTier</code> is never written.',
+    'syn2': '<b>Ranges are enforced:</b> <code>SetFontSize</code> 18-45 (the slider cannot leave the range), colours <code>R G B A</code> 0-255, <code>PlayAlertSound</code> id 1-16 with volume 0-300, <code>MinimapIcon</code> size 0-2 with 11 colours and 12 shapes, <code>PlayEffect</code> with 11 colours.',
+    'syn3': '<b>Quotes and block layout:</b> every string uses straight ASCII double quotes, every <code>Show</code> / <code>Hide</code> block lists conditions before directives, and comments start with <code>#</code> only.',
+    'syn4': '<b>Korean client compatible:</b> the engine matches English internal names regardless of client language, so the file stays English and the screen shows Korean names.',
+    'syn5': '<b>Automated check:</b> the generated <code>.filter</code> output of all three presets is run through a parser that checks unknown keywords, out-of-range values, quote balance and the absence of a BOM before release.',
+
+    'faq-h': 'Frequently asked questions',
+    'faq-sub': 'Korean client, install path, error handling and the FilterBlade comparison in one place.',
+    'q1': 'Is the PoE 2 loot filter generator free?',
+    'a1': 'Yes. It is free and needs no sign-up. Settings and <code>.filter</code> generation happen inside your browser; nothing is sent to a server except the file download itself.',
+    'q2': 'Does it work on the Korean (Kakao Games) client?',
+    'a2': 'Yes. The PoE 2 filter engine matches items by English internal names (Class, BaseType, Rarity) regardless of client language. The UI is Korean while the file syntax stays official English, so Korean item names are still shown on screen in the Kakao Games client.',
+    'q3': 'How is this different from FilterBlade (NeverSink)?',
+    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only six core categories (top currency, regular currency, Waystones, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
+    'q4': 'Where do I put the .filter file?',
+    'a4': 'On PC, put Looda_POE2_Filter.filter into <code>Documents\\My Games\\Path of Exile 2\\</code>. If OneDrive moved your Documents, it may be <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>; the surest way is to click the folder icon next to Item Filter in ESC → Options → Game and drop the file into the folder that opens.',
+    'q5': 'What if the game says "Failed to load item filter"?',
+    'a5': 'This generator only outputs PoE 2 1.0 official grammar and class / base names confirmed in NeverSink 1.0.1a, so its files are built not to fail. If another filter fails, the usual causes are old class names (Currency, Shields) or a BaseType removed in 1.0. Check the line number in the error and switch to an up-to-date filter.',
+    'q6': 'How do light beams, minimap icons and alert sounds work?',
+    'a6': 'For each category you choose one of 11 PlayEffect beam colours, a MinimapIcon (size 0-2, 11 colours, 12 shapes) and a PlayAlertSound number 1-16 with volume; the generator writes them into the .filter file. The preview button plays a reference tone synthesised by the browser, not the actual in-game sound.',
+    'q7': 'How can I tell the filter is active?',
+    'a7': 'Select Looda_POE2_Filter in Options → Item Filter and press Refresh (Save). A green "Item Filter loaded successfully" line appears in chat, and ground labels change size, border and beams. Hold Alt to briefly reveal hidden items.',
+    'q8': 'Is it safe after the latest 1.0 patches?',
+    'a8': 'Every class and base name used comes from GGG\'s official filter docs and NeverSink\'s PoE 2 filter 1.0.1a. The 1.0 changes (Shields split into Tower Shields, Crest Shields and Targes; Currency became Stackable Currency) are reflected. When a patch renames items, the list is updated.',
+    'q9': 'Is my setup stored on a server?',
+    'a9': 'No. Your colours, sizes and preset are saved only in your browser localStorage and never sent to a server. The page only includes a GA4 script for visit statistics.',
+
+    'eat-tag': 'About this tool',
+    'eat-k-op': 'Operated by', 'eat-v-op': '생활자동화노트 (Life Automation Note)',
+    'eat-k-date': 'Last reviewed',
+    'eat-k-src': 'Sources',
+    'eat-v-src': 'GGG official item filter docs · NeverSink PoE 2 filter 1.0.1a · PoE2Loot · POE2GG · Inven PoE 2 board',
+    'eat-note': 'This is an unofficial fan tool, not affiliated with GGG, Grinding Gear Games or Kakao Games. Path of Exile 2 is a trademark of Grinding Gear Games. The filter file is generated in your browser and never uploaded.',
+
+    'f-hub': 'All tools', 'f-calc': 'PoE 2 currency calculator', 'f-d2r': 'D2R calculator', 'f-privacy': 'Privacy', 'f-contact': 'Contact',
+    'f-line': 'LoodaTools PoE 2 Loot Filter Generator · free · generated in your browser, nothing uploaded'
+  }
+};
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+
+<script src="assets/common.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ------------------------------------------------------------------ *
+ *  Verified PoE 2 1.0 data (checked against GGG item-filter docs and
+ *  NeverSink PoE 2 filter 1.0.1a). Do not add names without a source.
+ * ------------------------------------------------------------------ */
+var EFFECT_COLORS = ['Red','Green','Blue','Brown','White','Yellow','Cyan','Grey','Orange','Pink','Purple'];
+var ICON_SHAPES  = ['Circle','Diamond','Hexagon','Square','Star','Triangle','Cross','Moon','Raindrop','Kite','Pentagon','UpsideDownHouse'];
+var ICON_GLYPH   = {Circle:'●',Diamond:'◆',Hexagon:'⬢',Square:'■',Star:'★',Triangle:'▲',Cross:'✚',Moon:'☾',Raindrop:'💧',Kite:'◇',Pentagon:'⬟',UpsideDownHouse:'⌂'};
+var COLOR_HEX    = {Red:'#ff4d4d',Green:'#4ade80',Blue:'#60a5fa',Brown:'#b07a4a',White:'#f8fafc',Yellow:'#fde047',Cyan:'#22d3ee',Grey:'#94a3b8',Orange:'#fb923c',Pink:'#f472b6',Purple:'#c084fc'};
+
+var GEAR_CLASSES = ['Amulets','Belts','Body Armours','Boots','Bows','Bucklers','Crest Shields','Crossbows','Daggers','Foci','Gloves','Helmets','One Hand Maces','One Hand Swords','Quarterstaves','Quivers','Rings','Sceptres','Spears','Staves','Talismans','Targes','Tower Shields','Traps','Two Hand Maces','Two Hand Swords','Wands'];
+
+var TOP_CURRENCY = ['Mirror of Kalandra','Divine Orb',"Hinekora's Lock",'Perfect Exalted Orb',"Perfect Jeweller's Orb",'Perfect Chaos Orb','Vaal Cultivation Orb','Fracturing Orb','Orb of Extraction','Orb of Annulment','Perfect Regal Orb','Greater Chaos Orb','Crystallised Corruption'];
+var CURRENCY_CORE = ['Exalted Orb','Greater Exalted Orb','Chaos Orb','Vaal Orb','Regal Orb','Greater Regal Orb','Orb of Alchemy','Orb of Chance',"Gemcutter's Prism","Artificer's Orb","Lesser Jeweller's Orb","Greater Jeweller's Orb",'Perfect Orb of Augmentation','Perfect Orb of Transmutation','Greater Orb of Augmentation','Greater Orb of Transmutation'];
+var CURRENCY_LOW = ['Scroll of Wisdom','Orb of Transmutation','Orb of Augmentation',"Armourer's Scrap","Blacksmith's Whetstone","Glassblower's Bauble",'Chance Shard','Alchemy Shard','Regal Shard',"Artificer's Shard",'Transmutation Shard',"Arcanist's Etcher"];
+var UNCUT_GEMS = ['Uncut Skill Gem','Uncut Support Gem','Uncut Spirit Gem'];
+
+var CATS = ['top','currency','waystone','uncut','unique','gold'];
+var CAT_META = {
+  top:      { icon:'💎', accent:'#FF8A00' },
+  currency: { icon:'🪙', accent:'#B8862B' },
+  waystone: { icon:'🗺️', accent:'#2B6CB0' },
+  uncut:    { icon:'🧪', accent:'#1F9D55' },
+  unique:   { icon:'🧡', accent:'#F97316' },
+  gold:     { icon:'💰', accent:'#D4AF37' }
+};
+var PRESET_NAMES = {
+  campaign: { ko:'🌱 캠페인/입문자', en:'🌱 Campaign / Beginner', file:'Campaign / Beginner' },
+  mapping:  { ko:'⚔️ 매핑/중수', en:'⚔️ Mapping / Intermediate', file:'Mapping / Intermediate' },
+  endgame:  { ko:'💎 엔드게임/고속 파밍', en:'💎 Endgame / Fast farming', file:'Endgame / Fast farming' }
+};
+var FILE_NAME = 'Looda_POE2_Filter.filter';
+var STORE_KEY = 'looda.poe2filter.v1';
+
+function baseCats(){
+  return {
+    top:      { show:true, text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300 },
+    currency: { show:true, text:'#FFD27F', border:'#B8862B', bg:'#2A1E0A', size:36, effect:'Yellow', iconSize:'1', iconColor:'Yellow', iconShape:'Circle',   sound:2, volume:300 },
+    waystone: { show:true, text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300 },
+    uncut:    { show:true, text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300 },
+    unique:   { show:true, text:'#FFA657', border:'#F97316', bg:'#2B1200', size:40, effect:'Orange', iconSize:'0', iconColor:'Orange', iconShape:'Star',     sound:7, volume:300 },
+    gold:     { show:true, text:'#FFE9A8', border:'#D4AF37', bg:'#2A2200', size:28, effect:'None',   iconSize:'2', iconColor:'Yellow', iconShape:'Circle',   sound:1, volume:300 }
+  };
+}
+function baseJunk(){
+  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false };
+}
+function makeState(preset){
+  var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk() };
+  if (preset === 'mapping'){
+    s.junk.hideGear = true;
+    s.junk.qualityGear = true;
+    s.cats.currency.size = 38;
+    s.cats.waystone.size = 36;
+    s.cats.unique.size = 42;
+  } else if (preset === 'endgame'){
+    s.junk.hideGear = true;
+    s.junk.hideRareGear = true;
+    s.junk.hideLowCurrency = true;
+    s.junk.hideLowWaystone = true;
+    s.junk.qualityGear = false;
+    s.cats.currency.size = 40;
+    s.cats.waystone.size = 38;
+    s.cats.uncut.size = 30;
+    s.cats.unique.size = 45;
+    s.cats.gold.size = 22;
+  }
+  return s;
+}
+
+/* -------------------------- filter builder -------------------------- */
+function hexToRgb(hex){
+  var h = String(hex || '#ffffff').replace('#','');
+  if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+  if (isNaN(r)) r = 255; if (isNaN(g)) g = 255; if (isNaN(b)) b = 255;
+  r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
+  return r + ' ' + g + ' ' + b + ' 255';
+}
+function clampSize(n){ n = Math.round(Number(n)); if (isNaN(n)) n = 30; return Math.max(18, Math.min(45, n)); }
+function q(list){ return list.map(function(x){ return '"' + x + '"'; }).join(' '); }
+
+function styleActions(c){
+  var a = [];
+  a.push('SetFontSize ' + clampSize(c.size));
+  a.push('SetTextColor ' + hexToRgb(c.text));
+  a.push('SetBorderColor ' + hexToRgb(c.border));
+  a.push('SetBackgroundColor ' + hexToRgb(c.bg));
+  if (c.sound && Number(c.sound) >= 1 && Number(c.sound) <= 16){
+    var vol = Math.max(0, Math.min(300, Number(c.volume) || 0));
+    a.push('PlayAlertSound ' + Math.round(Number(c.sound)) + ' ' + Math.round(vol));
+  }
+  if (c.effect && c.effect !== 'None' && EFFECT_COLORS.indexOf(c.effect) >= 0) a.push('PlayEffect ' + c.effect);
+  if (c.iconSize === '0' || c.iconSize === '1' || c.iconSize === '2'){
+    var ic = EFFECT_COLORS.indexOf(c.iconColor) >= 0 ? c.iconColor : 'White';
+    var is = ICON_SHAPES.indexOf(c.iconShape) >= 0 ? c.iconShape : 'Circle';
+    a.push('MinimapIcon ' + c.iconSize + ' ' + ic + ' ' + is);
+  }
+  return a;
+}
+function hideActions(){ return ['SetFontSize 18','SetBackgroundColor 20 20 0 0']; }
+
+function pushBlock(L, kind, comment, conds, actions){
+  L.push(kind + (comment ? ' # ' + comment : ''));
+  for (var i=0;i<conds.length;i++) L.push('    ' + conds[i]);
+  for (var j=0;j<actions.length;j++) L.push('    ' + actions[j]);
+  L.push('');
+}
+
+function buildFilter(st){
+  var L = [];
+  var pname = (PRESET_NAMES[st.preset] || PRESET_NAMES.campaign).file;
+  L.push('# ===========================================================================');
+  L.push('#  Looda PoE2 Loot Filter');
+  L.push('#  Preset   : ' + pname);
+  L.push('#  Built on : ' + new Date().toISOString().slice(0,10) + ' UTC');
+  L.push('#  Source   : https://loodatools.com/poe2-loot-filter/');
+  L.push('#  Game     : Path of Exile 2 1.0+');
+  L.push('#  Syntax   : GGG official item-filter docs + NeverSink PoE2 filter 1.0.1a');
+  L.push('#             (Class / BaseType / Rarity stay in official English)');
+  L.push('# ===========================================================================');
+  L.push('');
+
+  // 1. Top currency
+  var c = st.cats.top;
+  if (c.show) pushBlock(L, 'Show', 'Top currency (Mirror, Divine, Perfect ...)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY)], styleActions(c));
+  else pushBlock(L, 'Hide', 'Top currency (hidden by user)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY)], hideActions());
+
+  // 2. Regular currency (low tier included unless hidden)
+  c = st.cats.currency;
+  var curList = CURRENCY_CORE.concat(st.junk.hideLowCurrency ? [] : CURRENCY_LOW);
+  if (c.show) pushBlock(L, 'Show', 'Regular currency', ['Class == "Stackable Currency"','BaseType == ' + q(curList)], styleActions(c));
+  else pushBlock(L, 'Hide', 'Regular currency (hidden by user)', ['Class == "Stackable Currency"','BaseType == ' + q(CURRENCY_CORE.concat(CURRENCY_LOW))], hideActions());
+
+  // 3. Waystones
+  c = st.cats.waystone;
+  if (!c.show){
+    pushBlock(L, 'Hide', 'Waystones (hidden by user)', ['Class == "Waystones"'], hideActions());
+  } else if (st.junk.hideLowWaystone){
+    pushBlock(L, 'Show', 'Waystones - Tier 14+', ['WaystoneTier >= 14','Class == "Waystones"'], styleActions(c));
+    pushBlock(L, 'Hide', 'Waystones - Tier 1-13 hidden', ['WaystoneTier <= 13','Class == "Waystones"'], hideActions());
+  } else {
+    pushBlock(L, 'Show', 'Waystones - all tiers', ['Class == "Waystones"','WaystoneTier >= 1'], styleActions(c));
+  }
+
+  // 4. Uncut gems
+  c = st.cats.uncut;
+  if (c.show) pushBlock(L, 'Show', 'Uncut gems (Skill, Support, Spirit)', ['BaseType == ' + q(UNCUT_GEMS)], styleActions(c));
+  else pushBlock(L, 'Hide', 'Uncut gems (hidden by user)', ['BaseType == ' + q(UNCUT_GEMS)], hideActions());
+
+  // 5. Uniques
+  c = st.cats.unique;
+  if (c.show) pushBlock(L, 'Show', 'Unique items', ['Rarity Unique'], styleActions(c));
+  else pushBlock(L, 'Hide', 'Unique items (hidden by user)', ['Rarity Unique'], hideActions());
+
+  // 6. Gold
+  c = st.cats.gold;
+  if (c.show) pushBlock(L, 'Show', 'Gold piles', ['BaseType == "Gold"'], styleActions(c));
+  else pushBlock(L, 'Hide', 'Gold piles (hidden by user)', ['BaseType == "Gold"'], hideActions());
+
+  // 7. Quality / socket gear highlight (optional)
+  if (st.junk.qualityGear){
+    pushBlock(L, 'Show', 'Normal / Magic gear with Quality 15%+', ['Rarity Normal Magic','Quality >= 15','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 170 170 170 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
+    pushBlock(L, 'Show', 'Normal / Magic gear with 2+ sockets', ['Rarity Normal Magic','Sockets >= 2','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 120 190 255 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
+  }
+
+  // 8. Low-value currency hidden
+  if (st.junk.hideLowCurrency){
+    pushBlock(L, 'Hide', 'Low-value currency hidden', ['Class == "Stackable Currency"','BaseType == ' + q(CURRENCY_LOW)], hideActions());
+  }
+
+  // 9. Junk gear hidden
+  if (st.junk.hideGear || st.junk.hideRareGear){
+    var rar = st.junk.hideRareGear ? 'Normal Magic Rare' : 'Normal Magic';
+    pushBlock(L, 'Hide', 'Junk gear hidden (' + rar + ')', ['Rarity ' + rar,'Class == ' + q(GEAR_CLASSES)], hideActions());
+  }
+
+  L.push('# End of Looda PoE2 Loot Filter');
+  return L.join('\n') + '\n';
+}
+
+/* ------------------------------ state ------------------------------- */
+var state = makeState('campaign');
+try {
+  var raw = localStorage.getItem(STORE_KEY);
+  if (raw){
+    var saved = JSON.parse(raw);
+    if (saved && saved.preset && PRESET_NAMES[saved.preset] && saved.cats && saved.junk){
+      var base = makeState(saved.preset);
+      for (var i=0;i<CATS.length;i++){
+        var id = CATS[i];
+        if (saved.cats[id]) for (var k in base.cats[id]) if (saved.cats[id][k] !== undefined) base.cats[id][k] = saved.cats[id][k];
+      }
+      for (var jk in base.junk) if (saved.junk[jk] !== undefined) base.junk[jk] = !!saved.junk[jk];
+      state = base;
+    }
+  }
+} catch(e){}
+
+function saveState(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+}
+function T(k){ return (window.Looda && window.Looda.t) ? window.Looda.t(k) : k; }
+function lang(){ return (window.Looda && window.Looda.lang) ? window.Looda.lang() : 'ko'; }
+
+/* ------------------------------ DOM -------------------------------- */
+var $cats = document.getElementById('cats');
+var $pv = document.getElementById('pv-ground');
+var $out = document.getElementById('filter-out');
+var $status = document.getElementById('dl-status');
+var $presets = document.getElementById('presets');
+var $junk = document.getElementById('junk');
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function optionList(items, cur, labelFn){
+  return items.map(function(v){
+    return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(labelFn(v)) + '</option>';
+  }).join('');
+}
+
+function renderCats(){
+  var html = '';
+  CATS.forEach(function(id){
+    var c = state.cats[id], m = CAT_META[id];
+    html += '<article class="cat' + (c.show ? '' : ' is-off') + '" data-cat="' + id + '">';
+    html += '<div class="cat-head"><span class="cat-dot" style="background:' + c.bg + ';border-color:' + c.border + '" aria-hidden="true"></span>';
+    html += '<div><h3>' + m.icon + ' ' + esc(T('cat.' + id + '.name')) + '</h3><p>' + esc(T('cat.' + id + '.desc')) + '</p></div>';
+    html += '<label class="cat-show"><input type="checkbox" data-k="show"' + (c.show ? ' checked' : '') + '><span>' + esc(T('f-show')) + '</span></label></div>';
+
+    html += '<div class="cat-grid">';
+    html += '<label class="fld"><span>' + esc(T('f-text')) + '</span><input type="color" data-k="text" value="' + esc(c.text) + '"></label>';
+    html += '<label class="fld"><span>' + esc(T('f-border')) + '</span><input type="color" data-k="border" value="' + esc(c.border) + '"></label>';
+    html += '<label class="fld"><span>' + esc(T('f-bg')) + '</span><input type="color" data-k="bg" value="' + esc(c.bg) + '"></label>';
+
+    html += '<label class="fld wide"><span>' + esc(T('f-size')) + '</span><div class="size-row"><input type="range" min="18" max="45" step="1" data-k="size" value="' + clampSize(c.size) + '" aria-label="' + esc(T('f-size')) + '"><output data-out="size">' + clampSize(c.size) + '</output></div></label>';
+
+    html += '<label class="fld"><span>' + esc(T('f-effect')) + '</span><select data-k="effect">' +
+      '<option value="None"' + (c.effect === 'None' ? ' selected' : '') + '>' + esc(T('opt-none')) + '</option>' +
+      optionList(EFFECT_COLORS, c.effect, function(v){ return T('color.' + v) + ' (' + v + ')'; }) + '</select></label>';
+
+    html += '<label class="fld"><span>' + esc(T('f-icon-size')) + '</span><select data-k="iconSize">' +
+      '<option value="None"' + (c.iconSize === 'None' ? ' selected' : '') + '>' + esc(T('icon.none')) + '</option>' +
+      '<option value="0"' + (c.iconSize === '0' ? ' selected' : '') + '>' + esc(T('icon.0')) + '</option>' +
+      '<option value="1"' + (c.iconSize === '1' ? ' selected' : '') + '>' + esc(T('icon.1')) + '</option>' +
+      '<option value="2"' + (c.iconSize === '2' ? ' selected' : '') + '>' + esc(T('icon.2')) + '</option>' +
+      '</select></label>';
+
+    html += '<label class="fld"><span>' + esc(T('f-icon-color')) + '</span><select data-k="iconColor">' +
+      optionList(EFFECT_COLORS, c.iconColor, function(v){ return T('color.' + v) + ' (' + v + ')'; }) + '</select></label>';
+
+    html += '<label class="fld"><span>' + esc(T('f-icon-shape')) + '</span><select data-k="iconShape">' +
+      optionList(ICON_SHAPES, c.iconShape, function(v){ return T('shape.' + v) + ' (' + v + ')'; }) + '</select></label>';
+
+    html += '<div class="fld wide"><span>' + esc(T('f-sound')) + '</span><div class="sound-row"><select data-k="sound" aria-label="' + esc(T('f-sound')) + '">' +
+      '<option value="0"' + (!c.sound ? ' selected' : '') + '>' + esc(T('opt-none')) + '</option>' +
+      (function(){ var o=''; for (var n=1;n<=16;n++) o += '<option value="' + n + '"' + (Number(c.sound) === n ? ' selected' : '') + '>' + n + '번 (' + n + ')</option>'; return o; })() +
+      '</select><select data-k="volume" aria-label="' + esc(T('f-volume')) + '">' +
+      '<option value="100"' + (Number(c.volume) === 100 ? ' selected' : '') + '>' + esc(T('vol.100')) + '</option>' +
+      '<option value="200"' + (Number(c.volume) === 200 ? ' selected' : '') + '>' + esc(T('vol.200')) + '</option>' +
+      '<option value="300"' + (Number(c.volume) === 300 ? ' selected' : '') + '>' + esc(T('vol.300')) + '</option>' +
+      '</select><button type="button" class="snd-btn" data-act="preview"' + (!c.sound ? ' disabled' : '') + '>' + esc(T('f-preview')) + ' ▶</button></div></div>';
+
+    html += '</div></article>';
+  });
+  $cats.innerHTML = html;
+}
+
+function renderPreview(){
+  var html = '';
+  CATS.forEach(function(id){
+    var c = state.cats[id];
+    var label = T('pv.' + id);
+    var sizePx = Math.round(11 + (clampSize(c.size) - 18) * 0.95);
+    var beam = '';
+    if (c.show && c.effect && c.effect !== 'None' && COLOR_HEX[c.effect]){
+      var bh = Math.min(96, Math.max(34, Math.round(sizePx * 2.1)));
+      beam = '<span class="pv-beam" style="height:' + bh + 'px;top:' + (86 - bh) + 'px;background:linear-gradient(to top,' + COLOR_HEX[c.effect] + ',rgba(0,0,0,0));box-shadow:0 0 14px ' + COLOR_HEX[c.effect] + '"></span>';
+    }
+    var icon = '';
+    if (c.show && (c.iconSize === '0' || c.iconSize === '1' || c.iconSize === '2')){
+      var s = c.iconSize === '0' ? 26 : c.iconSize === '1' ? 21 : 17;
+      var col = COLOR_HEX[c.iconColor] || '#fff';
+      icon = '<span class="pv-icon" style="width:' + s + 'px;height:' + s + 'px;color:' + col + ';border-color:' + col + '" aria-hidden="true">' + (ICON_GLYPH[c.iconShape] || '●') + '</span>';
+    }
+    var snd = (c.show && c.sound) ? ('♪ ' + T('f-sound') + ' ' + c.sound + (c.volume ? ' · ' + c.volume : '')) : '';
+    html += '<div class="pv-item' + (c.show ? '' : ' pv-off') + '" data-pv="' + id + '">' + beam +
+      '<div style="position:relative">' + icon +
+      '<div class="pv-label" style="color:' + c.text + ';border-color:' + c.border + ';background:' + c.bg + ';--fs:' + sizePx + 'px;font-size:var(--fs)">' + esc(c.show ? label : (label + ' · ' + T('pv-hidden'))) + '</div></div>' +
+      '<div class="pv-cat">' + esc(T('cat.' + id + '.name')) + '</div>' +
+      (snd ? '<div class="pv-sound">' + esc(snd) + '</div>' : '') +
+      '</div>';
+  });
+  $pv.innerHTML = html;
+}
+
+function renderJunk(){
+  var boxes = $junk.querySelectorAll('input[data-junk]');
+  for (var i=0;i<boxes.length;i++) boxes[i].checked = !!state.junk[boxes[i].getAttribute('data-junk')];
+}
+
+function renderPresets(){
+  var btns = $presets.querySelectorAll('.preset');
+  for (var i=0;i<btns.length;i++){
+    var on = btns[i].getAttribute('data-preset') === state.preset;
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
+function countRules(text){
+  var m = text.match(/^(Show|Hide)\b/gm);
+  return m ? m.length : 0;
+}
+
+function refreshOutput(){
+  var text = buildFilter(state);
+  $out.textContent = text;
+  var kb = (new Blob([text]).size / 1024).toFixed(1);
+  var pn = PRESET_NAMES[state.preset][lang() === 'en' ? 'en' : 'ko'];
+  $status.textContent = T('dl-status').replace('{preset}', pn).replace('{rules}', countRules(text)).replace('{kb}', kb);
+  return text;
+}
+
+function refreshAll(){
+  renderCats(); renderJunk(); renderPresets(); renderPreview(); refreshOutput();
+}
+
+function applyPreset(id){
+  if (!PRESET_NAMES[id]) return;
+  state = makeState(id);
+  saveState();
+  refreshAll();
+  try { if (window.gtag) gtag('event', 'preset_select', { preset: id }); } catch(e){}
+}
+
+/* ------------------------------ events ------------------------------ */
+$presets.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.preset') : null;
+  if (b) applyPreset(b.getAttribute('data-preset'));
+});
+
+$cats.addEventListener('input', function(e){
+  var el = e.target;
+  var card = el.closest ? el.closest('.cat') : null;
+  if (!card) return;
+  var id = card.getAttribute('data-cat'), c = state.cats[id], k = el.getAttribute('data-k');
+  if (!c || !k) return;
+  if (k === 'show') c.show = !!el.checked;
+  else if (k === 'size'){ c.size = clampSize(el.value); var o = card.querySelector('[data-out="size"]'); if (o) o.textContent = c.size; }
+  else if (k === 'sound'){ c.sound = Number(el.value) || 0; var pb = card.querySelector('.snd-btn'); if (pb) pb.disabled = !c.sound; }
+  else if (k === 'volume') c.volume = Number(el.value) || 300;
+  else c[k] = el.value;
+  if (k === 'show') card.classList.toggle('is-off', !c.show);
+  if (k === 'text' || k === 'border' || k === 'bg'){
+    var dot = card.querySelector('.cat-dot');
+    if (dot) dot.style.background = c.bg, dot.style.borderColor = c.border;
+  }
+  saveState();
+  renderPreview();
+  refreshOutput();
+});
+$cats.addEventListener('change', function(e){
+  if (e.target && e.target.getAttribute && e.target.getAttribute('data-k') === 'show'){
+    // handled in input; this keeps behavior consistent across browsers
+    var card = e.target.closest ? e.target.closest('.cat') : null;
+    if (card){ var id = card.getAttribute('data-cat'); state.cats[id].show = !!e.target.checked; card.classList.toggle('is-off', !e.target.checked); saveState(); renderPreview(); refreshOutput(); }
+  }
+});
+
+$cats.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('[data-act="preview"]') : null;
+  if (!btn) return;
+  var card = btn.closest('.cat'); if (!card) return;
+  var c = state.cats[card.getAttribute('data-cat')];
+  if (c && c.sound) playPreview(Number(c.sound), Number(c.volume) || 300);
+});
+
+$junk.addEventListener('change', function(e){
+  var k = e.target.getAttribute && e.target.getAttribute('data-junk');
+  if (!k) return;
+  state.junk[k] = !!e.target.checked;
+  if (k === 'hideRareGear' && e.target.checked && !state.junk.hideGear){
+    state.junk.hideGear = true;
+    var g = $junk.querySelector('input[data-junk="hideGear"]'); if (g) g.checked = true;
+  }
+  if (k === 'hideGear' && !e.target.checked && state.junk.hideRareGear){
+    state.junk.hideRareGear = false;
+    var r = $junk.querySelector('input[data-junk="hideRareGear"]'); if (r) r.checked = false;
+  }
+  saveState();
+  renderPreview();
+  refreshOutput();
+});
+
+document.getElementById('btn-download').addEventListener('click', function(){
+  var text = refreshOutput();
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = FILE_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  try { if (window.gtag) gtag('event', 'filter_download', { preset: state.preset }); } catch(e){}
+});
+
+function copyText(text, btn, doneKey){
+  var done = function(){
+    if (!btn) return;
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = T(doneKey || 'dl-copied');
+    setTimeout(function(){ btn.textContent = old; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, cb){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); if (cb) cb();
+  } catch(e){}
+}
+
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var text = refreshOutput();
+  copyText(text, document.querySelector('#btn-copy span'), 'dl-copied');
+});
+document.getElementById('btn-reset').addEventListener('click', function(){
+  applyPreset(state.preset || 'campaign');
+  try { localStorage.removeItem(STORE_KEY); } catch(e){}
+  refreshAll();
+});
+document.getElementById('btn-copy-path').addEventListener('click', function(){
+  var p = document.getElementById('path-code').textContent;
+  copyText(p, document.querySelector('#btn-copy-path span'), 'guide-copied');
+});
+
+/* ------------------------------ sound preview ------------------------ */
+var audioCtx = null;
+function playPreview(num, vol){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    var notes = [392,440,494,523,587,659,698,784,880,988,1047,1175,1319,1397,1568,1760];
+    var base = notes[(Math.max(1, Math.min(16, num)) - 1) % notes.length];
+    var gainVal = Math.min(0.35, Math.max(0.02, (Math.max(0, Math.min(300, vol)) / 300) * 0.3));
+    var t0 = audioCtx.currentTime;
+    [1, 1.5].forEach(function(mult, idx){
+      var osc = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      osc.type = idx === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(base * mult, t0 + idx * 0.07);
+      g.gain.setValueAtTime(0.0001, t0 + idx * 0.07);
+      g.gain.exponentialRampToValueAtTime(gainVal * (idx === 0 ? 1 : 0.55), t0 + idx * 0.07 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.07 + 0.26);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t0 + idx * 0.07); osc.stop(t0 + idx * 0.07 + 0.3);
+    });
+  } catch(e){}
+}
+
+/* ------------------------------ i18n hook ---------------------------- */
+if (window.Looda && window.Looda.onLang){
+  window.Looda.onLang(function(){ refreshAll(); });
+}
+refreshAll();
+
+/* debug / test API */
+window.__poe2Filter = {
+  getState: function(){ return JSON.parse(JSON.stringify(state)); },
+  build: function(){ return buildFilter(state); },
+  buildPreset: function(id){ return buildFilter(makeState(id)); },
+  applyPreset: applyPreset,
+  refresh: refreshAll
+};
+
+})();
+</script>
+</body>
+</html>

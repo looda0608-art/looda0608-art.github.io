@@ -25,7 +25,7 @@ The larger calculators each have their own repository under this account and are
 | Category | Hub | Tools |
 |---|---|---|
 | 🇰🇷 생활·세금·금융 | https://loodatools.com/life-calc/ | 2026 vs 2027 실수령·연말정산 시뮬레이터, 혼인신고 손익분기, 연말정산, 2027 실수령·프리랜서 2.2%, 청년미래적금, 시급제 실수령, 전월세·주담대, 취득세·중개보수, 공모주 배정, 퇴직금·실업급여, 라이더 보험 |
-| 🎮 게임 시세·유틸 | https://loodatools.com/wow-calc/ | 와우 골팟·적중 캡, 와우 본섭, 디아2R, 쌀먹 순수익, 실버 팰리스 가챠, 와우 포에버 경매장 |
+| 🎮 게임 시세·유틸 | https://loodatools.com/wow-calc/ | 와우 골팟·적중 캡, 와우 본섭, 디아2R, 쌀먹 순수익, 실버 팰리스 가챠, 와우 포에버 경매장, POE2 루팅 필터·커런시 |
 | 🇺🇸 미국 고RPM 세금·B2B | https://loodatools.com/en/ | Roth·IRMAA, RSU withholding, W-2 vs 1099, Schedule 1-A + W-4, ACA MAGI cliff, QBI·보너스 감가상각, STR loophole, 529·§25F, LLC vs S-Corp, DOL 근로자 분류, CA·CO AMT, tax-loss harvesting, CliffMap, PlanCliff, 청구서 생성기 |
 | 📄 문서·보안 | https://loodatools.com/pdf-redactor/ | PDF 개인정보 자동 마스킹, 무가입 청구서 생성기 + 분기 세액 적립 |
 | 🖼️ 이미지·사진 유틸 | https://loodatools.com/image-tools/ | AI 배경 제거(투명 PNG), 증명사진·여권·미국 비자 규격, 목표 용량 압축(일괄 ZIP), HEIC 변환, 포맷 변환, EXIF(GPS) 삭제 |
@@ -51,6 +51,7 @@ The larger calculators each have their own repository under this account and are
 [쌀먹 순수익 계산기](https://loodatools.com/ssalmuk-calc/) ·
 [실버 팰리스 가챠](https://loodatools.com/silver-palace-calc/) ·
 [PDF 개인정보 마스킹](https://loodatools.com/pdf-redactor/) ·
+[POE2 루팅 필터 생성기](https://loodatools.com/poe2-loot-filter/) ·
 [이미지 유틸](https://loodatools.com/image-tools/)
 
 **English (US tax & B2B)**

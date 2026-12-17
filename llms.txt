@@ -12,8 +12,8 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Site: https://loodatools.com/ — Sitemap: https://loodatools.com/sitemap.xml
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy.html
 - Contact: looda0608@gmail.com
-- 51 live URLs as of 2026-12-17
-- English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the image and PDF tools on one English page (24 tools in 8 groups, no sign-up). The Korean hub is https://loodatools.com/.
+- 52 live URLs as of 2026-12-17
+- English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the image and PDF tools on one English page (25 tools in 8 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
 
@@ -50,7 +50,7 @@ English entry page for this section: https://loodatools.com/en/ (groups: income/
 - [CliffMap — 2026 US federal tax cliffs](https://loodatools.com/cliffmap/): Every 2026 federal tax cliff on one interactive chart — SALT phase-down, 50% AMT exemption phase-out, the QBI band, IRMAA, NIIT, the 0.9% Medicare surtax, the child tax credit and the ACA 400% cliff — showing what the next $1,000 really costs.
 - [PlanCliff — Health Plan Cost Curve](https://loodatools.com/plancliff/): Up to three health plans compared on one curve from $0 to $150,000 of care (premium, deductible, coinsurance, out-of-pocket maximum), with 2026 HSA/FSA tax savings, employer HSA deposits and break-even points.
 
-## Gaming market & gacha utilities (8 tools)
+## Gaming market & gacha utilities (9 tools)
 
 - [와우 포에버 경매장 시세 (WoW Forever Auction House)](https://loodatools.com/wow-ah/): Korean item-name search over KR auction-house prices refreshed hourly without an addon — PvP and PvE realms, Alliance / Horde / neutral (Blackwater) lowest, median and quantity together, cross-faction arbitrage ranking after the 15% neutral cut, 150 Artisan's Contracts as net cost after quest gold, and 30 misplaced supply crates.
 - [와우 포에버 스탯 EP·계약서·보급품](https://loodatools.com/wow-forever-tools/): Weapon skill 300 / 305 / 308 glancing damage, miss, dodge and hit caps for level 60 against a level 63 boss, crit and hit converted to attack-power EP for gear comparison, plus contract and supply-crate gold-per-reputation tables.
@@ -60,6 +60,7 @@ English entry page for this section: https://loodatools.com/en/ (groups: income/
 - [쌀먹 계산기 (Mobile-game gold farming)](https://loodatools.com/ssalmuk-calc/): Korean MMORPG gold-farming net income — in-game exchange fee 5%, broker fee, and 24-hour PC electricity (KEPCO residential progressive tiers plus 13.7% VAT and fund) per account and device, with the break-even diamonds (Odin, Lineage M/W/2M, Night Crows, Lord Nine presets).
 - [실버 팰리스 가챠 계산기 (Silver Palace Gacha)](https://loodatools.com/silver-palace-calc/): Pity thresholds (limited character 100, limited companion 80, standard 80, debut 50 pulls), the 0.4% 5-star base rate, 160 Reactor Crystals per pull, 50% / 80% / 90% probability ranges, KRW spend expectation and days left from the currency on hand.
 - [POE2 커런시·크래프팅 계산기 (Path of Exile 2 Currency & Crafting)](https://loodatools.com/poe2-calc/): Exalted / Divine / Chaos stash total from hourly in-game Currency Exchange rates, divergence warning when an order pays 15%+ above market, gold fee per item, two-hop A→B→C routing with slippage, listing comparison across currencies, and crafting expected cost with exact geometric 50/90/99% ranges plus a 100k-trial cross-check against buying the finished item.
+- [POE2 한국어 루팅 필터 생성기 (Path of Exile 2 Loot Filter Generator)](https://loodatools.com/poe2-loot-filter/): Korean-first 10-second loot filter builder for PoE 2 1.0 — three presets (Campaign, Mapping, Endgame), per-category text/border/background colours, font size 18-45, PlayEffect light beam, MinimapIcon, PlayAlertSound 1-16 with Web Audio preview, live ground-drop preview, junk hiding (Normal/Magic/Rare gear, low-value currency, Waystones below Tier 14) and quality/socket gear highlights; emits only verified PoE 2 1.0 grammar and downloads Looda_POE2_Filter.filter (UTF-8, no BOM).
 
 ## PDF & document tools (2 tools)
 
