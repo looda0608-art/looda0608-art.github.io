@@ -24,5 +24,7 @@ https://loodatools.com/wow-ah/
 `.github/workflows/update-wow-ah.yml`이 1시간마다 `scripts/fetch_wow_ah.py`를 실행해 데이터를 커밋합니다.
 필요한 저장소 시크릿: `BLIZZARD_CLIENT_ID`, `BLIZZARD_CLIENT_SECRET` (값은 코드·로그에 남기지 않습니다).
 
+수집에 2~3분이 걸리는 동안 POE2 시세 갱신 등 다른 파이프라인이 먼저 `main`에 push하면 워크플로 마지막 단계의 `git push`가 `! [rejected] (fetch first)`로 거부됩니다(2026-12-17 하루 4회 실패). 데이터는 매 실행 새로 만드는 값이므로 `GITHUB_ACTIONS=true`일 때 스크립트가 직접 커밋·푸시하고, 거부되면 최신 `main`으로 reset한 뒤 결과를 다시 얹어 최대 5회 재시도합니다(다른 파이프라인 커밋은 보존). 이미 올라갔으면 워크플로의 커밋 단계는 `no changes`로 끝납니다.
+
 ## 면책
 팬 제작 비공식 도구입니다. 경매장·아이템 데이터는 Blizzard Entertainment 게임 데이터 API를 사용하며, Blizzard와 제휴·후원 관계가 없습니다.
