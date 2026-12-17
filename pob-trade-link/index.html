@@ -282,6 +282,7 @@ textarea#pt-code:focus{outline:none;border-color:#3b5279;box-shadow:0 0 0 3px rg
         <div class="opt">
           <label class="fld" for="pt-league" data-i18n="lbl-league">리그</label>
           <select id="pt-league"><option value="Standard">Standard</option></select>
+          <input id="pt-league-custom" type="text" hidden placeholder="리그 이름 직접 입력" data-i18n-placeholder="ph-league" style="background:#0b101b;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;font-size:13px;width:100%;margin-top:6px">
         </div>
         <div class="opt">
           <label class="fld" for="pt-pct" data-i18n="lbl-pct">옵션 수치</label>
@@ -438,6 +439,8 @@ window.PAGE_I18N = {
     'realm-ko': '한글 (카카오게임즈)',
     'lbl-league': '리그',
     'lbl-pct': '옵션 수치',
+    'ph-league': '리그 이름 직접 입력 (예: 새 리그 영문명)',
+    'custom-league': '직접 입력…',
     'pct-100': '100% (내 아이템과 같거나 더 좋게)',
     'pct-85': '85% (조금 낮게)',
     'pct-70': '70% (더 싼 매물까지)',
@@ -527,6 +530,8 @@ window.PAGE_I18N = {
     'realm-ko': 'Korean (Kakao Games)',
     'lbl-league': 'League',
     'lbl-pct': 'Roll threshold',
+    'ph-league': 'Type the league name (English id)',
+    'custom-league': 'Other (type it)…',
     'pct-100': '100% (same or better)',
     'pct-85': '85% (a bit lower)',
     'pct-70': '70% (include cheaper)',

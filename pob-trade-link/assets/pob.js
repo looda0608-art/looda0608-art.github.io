@@ -344,6 +344,10 @@
       o.textContent = (lang === 'ko' && realm === 'ko') ? (L.text + ' (' + L.id + ')') : L.text;
       sel.appendChild(o);
     });
+    var custom = document.createElement('option');
+    custom.value = '__custom__';
+    custom.textContent = t('custom-league');
+    sel.appendChild(custom);
     var first = list.length ? list[0].id : 'Standard';
     var keep = state.cfg.league;
     var has = list.some(function (L) { return L.id === keep; });
@@ -574,7 +578,16 @@
       n.addEventListener('change', function () {
         if (id === 'pt-game') { state.cfg.game = n.value; renderLeagues(); }
         if (id === 'pt-realm') { state.cfg.realm = n.value; renderLeagues(); }
-        if (id === 'pt-league') state.cfg.league = n.value;
+        if (id === 'pt-league') {
+          var box = el('pt-league-custom');
+          if (n.value === '__custom__') {
+            if (box) { box.hidden = false; box.value = box.value || state.cfg.league; box.focus(); }
+            if (box && box.value) state.cfg.league = box.value.trim();
+          } else {
+            if (box) box.hidden = true;
+            state.cfg.league = n.value;
+          }
+        }
         if (id === 'pt-pct') state.cfg.pct = parseInt(n.value, 10) || 100;
         if (state.built) {
           if (id === 'pt-game' && state.built.game !== state.cfg.game) {
@@ -588,6 +601,12 @@
           refreshLinks();
         }
       });
+    });
+    var customLeague = el('pt-league-custom');
+    if (customLeague) customLeague.addEventListener('input', function () {
+      var v = customLeague.value.trim();
+      if (v) state.cfg.league = v;
+      refreshLinks();
     });
     var ilvl = el('pt-ilvl');
     if (ilvl) ilvl.addEventListener('change', function () { state.cfg.useIlvl = ilvl.checked; refreshLinks(); });
