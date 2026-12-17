@@ -12,7 +12,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Site: https://loodatools.com/ — Sitemap: https://loodatools.com/sitemap.xml
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy/ — Terms: https://loodatools.com/terms/
 - Contact: looda0608@gmail.com
-- 50 live URLs as of 2026-12-17
+- 51 live URLs as of 2026-12-17
 - English hub: https://loodatools.com/en/ — the 16 US federal and state checkers plus the gaming utilities on one English page (20 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
@@ -29,6 +29,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - [부동산 취득세·중개보수 계산기](https://loodatools.com/life-calc/property-fee/): 2026 acquisition tax (1–3% one home, 8% second home in a regulated zone, 12% three homes or corporation), local education and rural special taxes, first-home reduction ₩2M / ₩3M, legal brokerage caps (sale 0.4–0.7%, lease 0.3–0.6%), housing bond discount and stamp tax.
 - [공모주 배정 계산기](https://loodatools.com/life-calc/ipo/): Korean IPO share allocation — equal (50%) and proportional shares from deposit and competition ratio, break-even sale price including the ₩2,000 fee and 0.20% securities transaction tax, and +30% / +60% / +100% / +300% profit scenarios.
 - [라이더 유상운송보험 계산기](https://loodatools.com/life-calc/rider-insurance/): Delivery-rider paid-transport insurance (mandatory since 2026-12-03) — hourly policy (e.g. ₩690/h) vs annual premium break-even, discounts up to 11%, and real hourly income at 3.3% → 2.2% withholding.
+- [글로벌 매출 → 국가별 인보이스 생성기](https://loodatools.com/global-invoice-generator/): Sales-report CSV or a pasted Excel range becomes an invoice in the buyer's currency and tax preset — US export 0%, EU reverse charge, Japan 10% with the T+13 qualified-invoice number, UK 20% VAT, Korea 10% — with editable items, A4 print and PDF save, all in the browser.
 
 ## US tax, finance & compliance checkers (16 tools)
 
