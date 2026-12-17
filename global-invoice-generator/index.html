@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>글로벌 매출 리포트 → 국가별 인보이스 생성기 (수출 세율·VAT·CSV·엑셀, 무료)</title>
-<meta name="description" content="해외 협력사 매출 리포트 CSV나 엑셀 표를 붙여넣으면 미국·EU·일본·영국·한국 5개국 세율과 통화로 인보이스가 바로 나옵니다. 금액과 세액 자동 계산, 인쇄와 PDF 저장, 로그인 없이 무료. 파일은 서버로 보내지 않고 브라우저 안에서만 처리합니다.">
-<meta name="keywords" content="인보이스 생성기, 글로벌 인보이스, 수출 인보이스, 부가세 계산, 역과세 인보이스, 적격청구서, VAT 인보이스, CSV 인보이스, 엑셀 인보이스, 청구서 만들기, commercial invoice, invoice generator">
+<title>엑셀 로열티 리포트 → 인보이스 생성기 (열 매핑·로열티 %·xlsx 업로드, 무료)</title>
+<meta name="description" content="로열티 리포트 엑셀(.xlsx·.xls·.xlsb)이나 CSV를 그대로 올리고 열(컬럼)만 골라 매핑하면 총매출 × 로열티 %로 인보이스가 나옵니다. 국가별 세율·통화, 원천세, 입금 계좌까지 넣어 A4 인쇄와 PDF 저장. 로그인 없이 무료, 파일은 서버로 보내지 않고 브라우저 안에서만 처리합니다.">
+<meta name="keywords" content="로열티 인보이스, 로열티 정산서, royalty invoice, 엑셀 인보이스, xlsx 인보이스, 열 매핑, 인보이스 생성기, 글로벌 인보이스, 수출 인보이스, 역과세 인보이스, 적격청구서, VAT 인보이스, CSV 인보이스, 청구서 만들기, commercial invoice, invoice generator">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#f7f5f0">
@@ -14,16 +14,16 @@
 <meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="loodatools">
-<meta property="og:title" content="글로벌 매출 → 국가별 인보이스 생성기 (수출 세율·CSV)">
-<meta property="og:description" content="매출 리포트 CSV·엑셀 표를 붙여넣으면 미국·EU·일본·영국·한국 세율과 통화로 인보이스가 바로 나옵니다. 인쇄·PDF 저장, 서버 전송 없음.">
+<meta property="og:title" content="엑셀 로열티 리포트 → 인보이스 생성기 (열 매핑·로열티 %)">
+<meta property="og:description" content="로열티 리포트 엑셀을 올리고 열만 고르면 총매출 × 로열티 %로 인보이스. 국가별 세율·원천세·입금 계좌까지, A4 인쇄·PDF 저장, 서버 전송 없음.">
 <meta property="og:url" content="https://loodatools.com/global-invoice-generator/">
 <meta property="og:image" content="https://loodatools.com/global-invoice-generator/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="글로벌 매출 → 국가별 인보이스 생성기">
-<meta name="twitter:description" content="CSV·엑셀 표를 붙여넣으면 국가별 세율·통화로 인보이스와 PDF가 바로. 브라우저 안에서만 처리.">
+<meta name="twitter:title" content="엑셀 로열티 리포트 → 인보이스 생성기">
+<meta name="twitter:description" content="엑셀(.xlsx) 로열티 리포트를 올리고 열만 고르면 인보이스와 PDF가 바로. 브라우저 안에서만 처리.">
 <meta name="twitter:image" content="https://loodatools.com/global-invoice-generator/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d3a63'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='%23fff'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "글로벌 매출 리포트 → 국가별 인보이스 생성기",
+      "name": "엑셀 로열티 리포트 → 인보이스 생성기",
       "alternateName": "Global sales report to invoice generator",
       "url": "https://loodatools.com/global-invoice-generator/",
       "applicationCategory": "BusinessApplication",
@@ -41,18 +41,21 @@
       "datePublished": "2026-12-17",
       "dateModified": "2026-12-17",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-      "description": "해외 협력사 매출 리포트 CSV나 엑셀 표를 붙여넣으면 미국·EU·일본·영국·한국 5개국 세율과 통화 프리셋으로 인보이스를 만들고 인쇄하거나 PDF로 저장합니다. 모든 처리는 브라우저 안에서만 이뤄집니다.",
+      "description": "로열티 리포트 엑셀(.xlsx·.xls·.xlsb)이나 CSV를 브라우저에서 읽고, 시트와 머리글 줄, 열(컬럼)을 직접 매핑해 총매출 × 로열티 %로 인보이스를 만듭니다. 국가별 세율·통화·원천세·입금 계좌를 넣어 A4로 인쇄하거나 PDF로 저장하며, 모든 처리는 브라우저 안에서만 이뤄집니다.",
       "featureList": [
-        "미국·EU·일본·영국·한국 5개국 세율·통화 프리셋과 JSON 규칙 수정",
-        "CSV 파일 업로드(UTF-8/EUC-KR 자동 감지)와 엑셀 표 붙여넣기",
-        "항목 추가·수정·삭제와 세율 즉시 반영",
-        "A4 인쇄 및 PDF 저장",
-        "금액·세액 자동 계산과 천 단위 구분"
+        "엑셀(.xlsx·.xls·.xlsb) 직접 업로드와 시트 선택, CSV(UTF-8/EUC-KR) 자동 감지",
+        "머리글 줄 선택과 품목·국가·매출·로열티 %·세율 열 직접 매핑(자동 추정)",
+        "총매출 × 로열티 % 로열티 정산 모드와 원천세 차감 처리",
+        "정산 기간, 입금 계좌(은행·계좌/IBAN·SWIFT·예금주), 국가별 세율·통화 프리셋",
+        "A4 한 장 인쇄 및 PDF 저장, 금액·세액 자동 계산"
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {"@type": "Question", "name": "엑셀 파일(.xlsx)을 그대로 올려도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. .xlsx·.xlsm·.xlsb·.xls를 브라우저에서 직접 읽습니다. 파일은 서버로 가지 않고, 처음 엑셀을 올릴 때만 읽기 엔진을 내려받습니다. 시트가 여러 개면 시트를 골라서 읽고, 어느 줄이 머리글인지, 어느 열이 매출이고 어느 열이 요율인지 화면에서 고를 수 있습니다."}},
+        {"@type": "Question", "name": "국가마다 리포트 형식이 다른데 매번 열을 골라야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음에는 자동으로 맞춰 봅니다. 머리글에서 Product·Title·Net Sales·Royalty Rate 같은 글자를 찾아 열을 잡고, 못 찾으면 표의 첫 줄들을 보여 주며 직접 고르게 합니다. 같은 회사 리포트를 계속 쓸 때는 한 번만 맞추면 됩니다."}},
+        {"@type": "Question", "name": "로열티 정산 모드는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "일반 인보이스가 수량 × 단가라면 로열티 정산은 총매출 × 로열티 %입니다. 행마다 제품과 국가, 총매출, 요율을 넣으면 로열티액이 계산되고, 정산 기간과 원천세, 입금 계좌가 함께 들어간 청구서가 만들어집니다. 엑셀 없이 손으로 넣어도 같은 결과가 나옵니다."}},
         {"@type": "Question", "name": "엑셀에서 복사한 표를 그대로 붙여넣어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "됩니다. 엑셀이나 구글 스프레드시트에서 셀 범위를 복사해 붙여넣으면 탭으로 나뉜 표를 그대로 읽습니다. 첫 줄이 품목·수량·단가 같은 머리글이면 자동으로 건너뛰고, 머리글이 없으면 첫 줄부터 금액으로 계산합니다. 쉼표 CSV도 같은 칸에서 처리합니다."}},
         {"@type": "Question", "name": "CSV 인코딩이 EUC-KR이어도 읽히나요?", "acceptedAnswer": {"@type": "Answer", "text": "읽힙니다. 파일을 올릴 때 UTF-8로 먼저 해석하고 깨진 글자가 나오면 EUC-KR로 다시 읽습니다. 엑셀에서 CSV(쉼표로 분리)로 저장한 한글 파일이 여기에 해당합니다. 그래도 깨지면 엑셀에서 범위를 복사해 붙여넣는 쪽이 안전합니다."}},
         {"@type": "Question", "name": "세금계산서와 인보이스는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "세금계산서는 한국 부가가치세법상 적법한 증빙으로 국세청 전자세금계산서로 발행하고, 인보이스는 해외 거래에서 쓰는 상업 청구서입니다. 해외 협력사에는 인보이스로 금액을 청구하고 국내 거래는 전자세금계산서를 따로 발행합니다. 이 페이지가 만드는 문서는 인보이스와 청구서이며 세금계산서를 대신하지 않습니다."}},
@@ -230,6 +233,47 @@ footer a{margin:0 5px;color:#3a4453}
 .idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
 .idb-lnk{color:inherit;opacity:.66;text-decoration:underline;text-underline-offset:2px}
 .idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.layout>div{min-width:0}
+.card{min-width:0}
+.scroll{max-width:100%}
+.modes{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:12px}
+.modes button{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:800;color:var(--muted);padding:9px 4px;border-radius:9px;cursor:pointer}
+.modes button.on{background:var(--accent);color:#fff}
+.mapbox{margin-top:10px;border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:11px 12px;min-width:0}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.map-title{font-size:12.9px;font-weight:800;color:var(--accent2);word-break:break-all}
+.map-hint{font-size:11.3px;color:var(--muted)}
+.mapbox .field label{font-size:11.2px}
+.mapbox select{font-size:13.4px;padding:9px 10px}
+table.raw{border-collapse:collapse;font-size:10.7px;margin-top:6px}
+table.raw th,table.raw td{border:1px solid var(--line);padding:3px 5px;white-space:nowrap;max-width:132px;overflow:hidden;text-overflow:ellipsis}
+table.raw th{background:#e9eef6;color:var(--accent2);font-weight:800}
+table.raw tr.hl td{background:#fff6df}
+/* 항목·로열티 행: 좁은 폭에서도 열이 뭉개지지 않게 2줄 배치 */
+.irow,.rrow{display:grid;gap:6px 6px;align-items:center}
+.irow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px 28px;grid-template-areas:"d d d x" "q p a ."}
+.rrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 62px 80px;grid-template-areas:"d d d x" "c s p a"}
+.irow input,.rrow input{width:100%;font:inherit;font-size:13.5px;padding:8px 9px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink)}
+.irow input:focus,.rrow input:focus{outline:2px solid var(--accent);outline-offset:0}
+.irow .idesc{grid-area:d}.irow .iqty{grid-area:q}.irow .iprice{grid-area:p}
+.irow .iamt{grid-area:a;text-align:right}
+.rrow .rdesc{grid-area:d}.rrow .rcountry{grid-area:c}.rrow .rsales{grid-area:s}.rrow .rpct{grid-area:p}
+.rrow .ramt{grid-area:a;text-align:right}
+.irow .iamt,.rrow .ramt{font-size:12.4px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irow .idel,.rrow .idel{grid-area:x;justify-self:end}
+.irow .idel,.rrow .idel{appearance:none;border:1px solid var(--line2);background:#fff;color:var(--bad);border-radius:8px;
+  width:28px;height:30px;font-size:15px;line-height:1;cursor:pointer}
+.irow.head,.rrow.head{display:grid;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.paper-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.p-items.r5{font-size:11.4px}
+table.p-items.r5 th,table.p-items.r5 td{padding:6px 5px}
+.p-bank{margin-top:12px;padding:10px 12px;background:#f8fafc;border:1px solid #e6eaef;border-radius:8px}
+.p-bank h3{margin:0 0 5px;font-size:10.4px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em}
+.p-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:11.6px}
+.p-bank-grid div{display:flex;gap:6px;min-width:0}
+.p-bank-grid span{color:#6b7280;flex:0 0 auto}
+.p-bank-grid b{font-weight:700;color:#14181d;overflow-wrap:anywhere}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -241,14 +285,14 @@ footer a{margin:0 5px;color:#3a4453}
 </head>
 <body>
 <header>
-  <span class="badge">2026-12-17 기준</span>
-  <h1>글로벌 매출 리포트 → 국가별 <span>인보이스 생성기</span></h1>
-  <p class="sub">미국·EU·일본·영국·한국 5개국 프리셋 · CSV 업로드와 엑셀 붙여넣기 · 파일은 서버로 가지 않습니다</p>
+  <span class="badge">2026-12-17 업데이트</span>
+  <h1>엑셀 로열티 리포트 → <span>인보이스 생성기</span></h1>
+  <p class="sub">.xlsx 업로드와 열(컬럼) 직접 매핑 · 로열티 % 정산 · 미국·EU·일본·영국·한국 세율 · 파일은 서버로 가지 않습니다</p>
 </header>
 
 <main>
   <section class="card lead">
-    <p><b>매출 리포트 CSV나 엑셀 표를 붙여넣으면 협력사 국가의 세율과 통화로 인보이스가 바로 나옵니다.</b> 머리글 줄은 알아서 건너뛰고, 금액과 세액은 천 단위로 계산해 인쇄 화면에서 PDF로 저장합니다. 파일 해석과 계산은 이 브라우저 안에서만 돌고, 입력한 값은 어디로도 보내지 않습니다.</p>
+    <p><b>나라마다 제각각인 로열티 리포트를 그대로 올리고, 어느 열이 매출이고 어느 열이 요율인지만 골라 주면 청구서가 됩니다.</b> 엑셀(.xlsx·.xls·.xlsb)이나 CSV를 브라우저에서 바로 읽어 시트와 머리글 줄, 열을 화면에서 맞추고, 총매출에 로열티 %를 곱해 A4 한 장 청구서로 인쇄합니다. 파일 형식이 계속 달라도 업체명·총매출·요율·입금 계좌를 손으로 넣어 바로 출력할 수 있습니다. 올린 파일은 어디로도 전송되지 않습니다.</p>
   </section>
 
   <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
@@ -256,29 +300,91 @@ footer a{margin:0 5px;color:#3a4453}
   <div class="layout">
     <div>
       <section class="card no-print" aria-labelledby="s1">
-        <h2 id="s1"><span class="n">1</span>매출 리포트 넣기</h2>
-        <div class="drop" id="drop">
-          <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv">
-          <p>CSV 파일을 끌어다 놓거나 눌러서 고르세요 · UTF-8과 EUC-KR을 자동으로 구분합니다</p>
+        <h2 id="s1"><span class="n">1</span>리포트 읽기</h2>
+        <div class="modes" role="tablist" aria-label="문서 종류">
+          <button type="button" class="on" id="modeInv" role="tab" aria-selected="true">일반 인보이스</button>
+          <button type="button" id="modeRoy" role="tab" aria-selected="false">로열티 정산</button>
         </div>
+        <div class="drop" id="drop">
+          <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xlsb,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+          <p>엑셀(.xlsx·.xls·.xlsb)이나 CSV를 끌어다 놓거나 눌러서 고르세요 · UTF-8과 EUC-KR을 자동으로 구분합니다</p>
+        </div>
+
+        <div class="mapbox" id="mapbox" hidden>
+          <div class="map-head">
+            <span class="map-title" id="mapFile">불러온 파일</span>
+            <span class="map-hint" id="mapInfo"></span>
+          </div>
+          <div class="grid2">
+            <div class="field only-xlsx">
+              <label for="sheet">시트</label>
+              <select id="sheet"></select>
+            </div>
+            <div class="field">
+              <label for="headRow">머리글 줄</label>
+              <select id="headRow"></select>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="mItem" id="mItemLabel">품목 · 제품 열</label>
+              <select id="mItem"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mCountry">국가 열</label>
+              <select id="mCountry"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mSales">매출(Total Sales) 열</label>
+              <select id="mSales"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mPct">로열티 % 열</label>
+              <select id="mPct"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="mTax">세율 열</label>
+              <select id="mTax"></select>
+            </div>
+            <div class="field only-inv">
+              <label for="mQty">수량 열</label>
+              <select id="mQty"></select>
+            </div>
+            <div class="field only-inv">
+              <label for="mPrice">단가 · 금액 열</label>
+              <select id="mPrice"></select>
+            </div>
+            <div class="field only-roy">
+              <label for="royPct">엑셀에 요율이 없을 때 기본 %</label>
+              <input id="royPct" type="number" step="0.01" min="0" max="100" inputmode="decimal" value="10">
+            </div>
+          </div>
+          <div class="btns">
+            <button type="button" class="btn p" id="mapApply">이 열로 불러오기</button>
+            <button type="button" class="btn s" id="mapAuto">자동으로 다시 맞추기</button>
+          </div>
+          <p class="note" style="margin-bottom:0" id="mapPreviewNote">표의 첫 줄들입니다. 노란 줄이 머리글로 잡힌 줄입니다.</p>
+          <div class="scroll"><table class="d raw" id="mapPreview"></table></div>
+        </div>
+
         <div class="field" style="margin-top:10px">
           <label for="paste">또는 엑셀 표를 그대로 붙여넣기</label>
-          <textarea id="paste" spellcheck="false" placeholder="품목	수량	단가
-Q4 라이선스	12	450
-API 연동 지원	8	120"></textarea>
-          <small>엑셀에서 셀 범위를 복사한 그대로 붙여넣고 아래 버튼을 누르세요. 쉼표 CSV도 읽습니다.</small>
+          <textarea id="paste" spellcheck="false" placeholder="Title	Territory	Net Sales	Royalty Rate
+Q4 라이선스	Vietnam	48200	12
+API 연동 지원	Thailand	12800	12"></textarea>
+          <small>엑셀에서 셀 범위를 복사한 그대로 붙여넣고 아래 버튼을 누르세요. 쉼표 CSV도 같은 방식으로 읽습니다.</small>
         </div>
         <div class="btns">
           <button type="button" class="btn p" id="pasteBtn">붙여넣은 표 읽기</button>
           <button type="button" class="btn s" id="sampleBtn">샘플 채우기</button>
-          <button type="button" class="btn s" id="csvBtn">샘플 CSV 받기</button>
-          <button type="button" class="btn s" id="clearBtn">항목 비우기</button>
+          <button type="button" class="btn s" id="csvBtn">샘플 리포트 받기</button>
+          <button type="button" class="btn s" id="clearBtn">행 비우기</button>
         </div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </section>
 
       <section class="card no-print" aria-labelledby="s2">
-        <h2 id="s2"><span class="n">2</span>국가 규칙</h2>
+        <h2 id="s2"><span class="n">2</span>국가·세금 규칙</h2>
         <div class="field">
           <label for="preset">국가 프리셋</label>
           <select id="preset">
@@ -293,11 +399,26 @@ API 연동 지원	8	120"></textarea>
         <div class="grid2">
           <div class="field">
             <label for="taxRate">세율 (%)</label>
-            <input id="taxRate" type="number" step="0.1" min="0" max="30" inputmode="decimal">
+            <input id="taxRate" type="number" step="0.1" min="0" max="100" inputmode="decimal">
           </div>
           <div class="field">
             <label for="taxLabel">세금 표기</label>
             <input id="taxLabel" type="text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="taxMode">세금 처리</label>
+            <select id="taxMode">
+              <option value="add">합계에 더하기 (VAT·부가세)</option>
+              <option value="deduct">로열티에서 빼기 (원천세)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="docLang">문서 언어</label>
+            <select id="docLang">
+              <option value="en">English</option>
+              <option value="ko">한국어</option>
+              <option value="ja">日本語</option>
+            </select>
           </div>
           <div class="field">
             <label for="currency">통화 코드</label>
@@ -340,12 +461,20 @@ API 연동 지원	8	120"></textarea>
             <input id="po" type="text" maxlength="40" placeholder="선택">
           </div>
           <div class="field">
-            <label for="invDate">작성일</label>
+            <label for="invDate">작성일 (Invoice Date)</label>
             <input id="invDate" type="date">
           </div>
           <div class="field">
-            <label for="dueDate">입금 기한</label>
+            <label for="dueDate">입금 기한 (Due Date)</label>
             <input id="dueDate" type="date">
+          </div>
+          <div class="field only-roy">
+            <label for="periodFrom">정산 기간 시작</label>
+            <input id="periodFrom" type="date">
+          </div>
+          <div class="field only-roy">
+            <label for="periodTo">정산 기간 끝</label>
+            <input id="periodTo" type="date">
           </div>
         </div>
         <div class="field">
@@ -354,22 +483,43 @@ API 연동 지원	8	120"></textarea>
           <small>회사명, 주소, 사업자등록번호나 VAT 번호를 줄바꿈으로 넣으세요.</small>
         </div>
         <div class="field">
-          <label for="to">청구 대상 (Bill To)</label>
+          <label for="to" id="toLabel">청구 대상 (Bill To)</label>
           <textarea id="to" rows="4"></textarea>
           <small>EU는 구매자 VAT 번호, 영국은 UK VAT 번호가 있으면 함께 적습니다.</small>
         </div>
-        <div class="field">
-          <label for="note">입금 계좌 · 비고</label>
-          <textarea id="note" rows="4"></textarea>
-        </div>
 
-        <h3>항목</h3>
-        <div class="items" id="items">
-          <div class="irow head"><span>품목 설명</span><span>수량</span><span>단가</span><span style="text-align:right">금액</span><span></span></div>
+        <h3>입금 계좌 (Bank details)</h3>
+        <div class="grid2">
+          <div class="field">
+            <label for="bankName">은행명</label>
+            <input id="bankName" type="text" maxlength="60" placeholder="KB국민은행 / Kookmin Bank">
+          </div>
+          <div class="field">
+            <label for="bankHolder">예금주</label>
+            <input id="bankHolder" type="text" maxlength="60" placeholder="ACME KOREA CO., LTD.">
+          </div>
+          <div class="field">
+            <label for="bankAcct">계좌번호 / IBAN</label>
+            <input id="bankAcct" type="text" maxlength="60" placeholder="000-00-0000-000">
+          </div>
+          <div class="field">
+            <label for="bankSwift">SWIFT / BIC</label>
+            <input id="bankSwift" type="text" maxlength="20" placeholder="CZNBKRSE">
+          </div>
         </div>
+        <div class="field">
+          <label for="note">비고</label>
+          <textarea id="note" rows="3"></textarea>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="s4">
+        <h2 id="s4"><span class="n">4</span><span id="rowsTitle">항목</span></h2>
+        <div class="items" id="items"></div>
         <div class="btns">
-          <button type="button" class="btn s" id="addRow">+ 항목 추가</button>
+          <button type="button" class="btn s" id="addRow">+ 행 추가</button>
         </div>
+        <p class="note" id="rowsNote"></p>
       </section>
     </div>
 
@@ -381,7 +531,7 @@ API 연동 지원	8	120"></textarea>
           <button type="button" class="btn s" id="copyBtn">합계 복사</button>
         </div>
       </div>
-      <div class="paper" id="paper" lang="ko"></div>
+      <div class="paper-wrap"><div class="paper" id="paper" lang="ko"></div></div>
       <p class="note no-print">인쇄 대화상자에서 대상을 'PDF로 저장'으로 고르면 그대로 파일이 됩니다. 용지 여백은 A4 기준 14mm로 잡혀 있습니다.</p>
     </aside>
   </div>
@@ -452,10 +602,10 @@ API 연동 지원	8	120"></textarea>
   <section class="card" aria-labelledby="trap">
     <h2 id="trap">실무에서 자주 걸리는 곳</h2>
     <ul class="plain">
-      <li><b>엑셀 금액에 쉼표가 섞여 있을 때.</b> 1,250,000처럼 저장된 값은 그대로 읽어 숫자로 바꿉니다. 다만 단가 칸에 원화 기호나 '약' 같은 글자가 붙어 있으면 숫자만 남겨 계산합니다.</li>
-      <li><b>품목 줄이 아니라 합계 줄까지 복사했을 때.</b> 마지막 '합계' 행이 하나의 품목으로 들어가 금액이 두 배가 됩니다. 붙여넣기 전에 합계 행을 빼거나, 들어온 뒤 항목 목록에서 지우세요.</li>
+      <li><b>머리글 위에 제목 줄이 두세 개 있는 리포트.</b> 로열티 리포트는 첫 줄이 'Royalty Report Q4' 같은 제목인 경우가 많습니다. 그래서 파일을 올리면 표의 첫 몇 줄을 보여 주고, 어느 줄이 머리글인지 직접 고를 수 있게 했습니다. 잘못 잡으면 금액이 0이 되니 미리보기에서 노란 줄을 확인하세요.</li>
+      <li><b>요율이 0.12처럼 소수로 저장된 파일.</b> 로열티 요율 12%를 엑셀 서식 때문에 0.12로 저장한 경우가 있습니다. 1 이하 값은 퍼센트로 바꿔 읽으므로 0.12는 12%가 됩니다. 실제 요율이 0.5%처럼 1보다 작은 계약이면 표에서 직접 0.5로 고치세요.</li>
+      <li><b>마지막 합계 줄까지 같이 읽혔을 때.</b> 'Total', '합계'로 시작하는 줄은 자동으로 건너뜁니다. 다만 이름이 'Total Sales'인 제품이 있다면 그 줄도 합계로 보고 빠지니, 그때는 표에서 행을 하나 추가해 직접 넣으세요.</li>
       <li><b>EU 인보이스에 구매자 VAT 번호가 빠졌을 때.</b> 역과세를 적용하려면 상대 VAT 번호가 문서에 있어야 합니다. 상대 회계에서 처리가 반려되면 결제가 한 달씩 밀립니다.</li>
-      <li><b>환율을 문서에 적지 않았을 때.</b> USD·EUR·JPY 인보이스는 통화 금액만 적히므로, 원화 장부에 반영할 때 쓴 환율과 기준일을 비고란에 한 줄 남겨 두면 나중에 맞추기 쉽습니다.</li>
     </ul>
   </section>
 
@@ -463,17 +613,20 @@ API 연동 지원	8	120"></textarea>
     <h2 id="assume">계산 기준과 한계</h2>
     <div class="box">
       <p style="margin:0 0 6px">세율과 표기 규칙은 <b>2026-12-17</b> 기준 일반 규칙을 프리셋으로 넣은 것입니다. 미국 sales tax는 주와 카운티마다 다르고 디지털 용역 과세 여부도 주마다 갈립니다. EU 회원국별 표준세율, 일본 경감세율 8% 대상 품목, 영국 VAT 등록 의무는 거래마다 판단이 달라집니다.</p>
+      <p style="margin:0 0 6px">로열티 금액은 <b>총매출 × 로열티 %</b>로만 계산합니다. 계약서에 최소보증금(mínimum guarantee), 구간별 차등 요율, 반품·환율 조정이 있으면 그 조정은 여기서 하지 않으니 계산된 금액을 표에서 직접 고쳐 쓰세요. 원천세를 빼는 경우 세금 처리를 '로열티에서 빼기'로 바꾸면 합계에서 차감됩니다.</p>
       <p style="margin:0">이 페이지는 문서 작성을 돕는 도구이며 세무·법률 조언이 아닙니다. 세율 칸과 JSON은 직접 고칠 수 있으니 실제 신고 기준은 국세청, 일본 국세청, 영국 HMRC, EU 지침 원문에서 확인하세요. 입력값은 저장되지 않으므로 새로고침하면 사라집니다.</p>
     </div>
   </section>
 
   <section class="card" aria-labelledby="faq">
     <h2 id="faq">자주 묻는 질문</h2>
-    <details class="faq"><summary>엑셀에서 복사한 표를 그대로 붙여넣어도 되나요?</summary><div class="a">됩니다. 엑셀이나 구글 스프레드시트에서 셀 범위를 복사해 붙여넣으면 탭으로 나뉜 표를 그대로 읽습니다. 첫 줄이 품목·수량·단가 같은 머리글이면 자동으로 건너뛰고, 머리글이 없으면 첫 줄부터 금액으로 계산합니다. 쉼표 CSV도 같은 칸에서 처리합니다.</div></details>
+    <details class="faq"><summary>엑셀 파일(.xlsx)을 그대로 올려도 되나요?</summary><div class="a">됩니다. .xlsx·.xlsm·.xlsb·.xls를 브라우저에서 직접 읽습니다. 파일은 서버로 가지 않고, 처음 엑셀을 올릴 때만 읽기 엔진을 내려받습니다. 시트가 여러 개면 시트를 골라서 읽고, 어느 줄이 머리글인지, 어느 열이 매출이고 어느 열이 요율인지 화면에서 고를 수 있습니다.</div></details>
+    <details class="faq"><summary>국가마다 리포트 형식이 다른데 매번 열을 골라야 하나요?</summary><div class="a">처음에는 자동으로 맞춰 봅니다. 머리글에서 Product·Title·Net Sales·Royalty Rate 같은 글자를 찾아 열을 잡고, 못 찾으면 표의 첫 줄들을 보여 주며 직접 고르게 합니다. 같은 회사 리포트를 계속 쓸 때는 한 번만 맞추면 되고, 값은 저장되지 않으니 새로 열 때 다시 골라 주세요.</div></details>
+    <details class="faq"><summary>로열티 정산 모드는 무엇이 다른가요?</summary><div class="a">일반 인보이스가 수량 × 단가라면, 로열티 정산은 총매출 × 로열티 %입니다. 행마다 제품과 국가, 총매출, 요율을 넣으면 로열티액이 계산되고, 아래에 정산 기간과 원천세, 입금 계좌가 함께 들어간 청구서가 만들어집니다. 엑셀 없이 손으로 넣어도 같은 결과가 나옵니다.</div></details>
     <details class="faq"><summary>CSV 인코딩이 EUC-KR이어도 읽히나요?</summary><div class="a">읽힙니다. 파일을 올릴 때 UTF-8로 먼저 해석하고 깨진 글자가 나오면 EUC-KR로 다시 읽습니다. 엑셀에서 CSV(쉼표로 분리)로 저장한 한글 파일이 여기에 해당합니다. 그래도 깨지면 엑셀에서 범위를 복사해 붙여넣는 쪽이 안전합니다.</div></details>
     <details class="faq"><summary>세금계산서와 인보이스는 무엇이 다른가요?</summary><div class="a">세금계산서는 한국 부가가치세법상 적법한 증빙으로 국세청 전자세금계산서로 발행하고, 인보이스는 해외 거래에서 쓰는 상업 청구서입니다. 해외 협력사에는 인보이스로 금액을 청구하고 국내 거래는 전자세금계산서를 따로 발행합니다. 이 페이지가 만드는 문서는 인보이스와 청구서이며 세금계산서를 대신하지 않습니다.</div></details>
     <details class="faq"><summary>한국 사업자가 미국·일본 협력사에 청구할 때도 세율이 10%인가요?</summary><div class="a">아닙니다. 국내 거래는 부가세 10%지만 한국에서 해외로 제공하는 용역은 영세율 0%가 적용됩니다. 일본 법인에 제공하는 B2B 용역도 통상 일본 소비세 과세 대상이 아니어서 0%로 두고 일본 쪽에서 필요하면 수취인이 직접 처리합니다. 미국은 연방 부가세가 없고 주별 sales tax만 있어 수출 용역은 대부분 0%입니다. 거래 구조가 다르면 세율 칸을 직접 고치세요.</div></details>
-    <details class="faq"><summary>EU 역과세 인보이스에 꼭 넣어야 하는 문구가 있나요?</summary><div class="a">구매자 VAT 번호와 Reverse charge 문구, 그리고 VAT Directive 2006/112/EC Article 196 근거가 들어가야 합니다. EU 프리셋을 고르면 구매자 정보란과 결제 정보란에 그 문구가 자동으로 들어갑니다. 번호가 빠지면 상대 회계에서 역과세 처리가 반려되는 일이 있습니다.</div></details>
+    <details class="faq"><summary>EU 역과세 인보이스에 꼭 넣어야 하는 문구가 있나요?</summary><div class="a">구매자 VAT 번호와 Reverse charge 문구, 그리고 VAT Directive 2006/112/EC Article 196 근거가 들어가야 합니다. EU 프리셋을 고르면 구매자 정보란과 비고란에 그 문구가 자동으로 들어갑니다. 번호가 빠지면 상대 회계에서 역과세 처리가 반려되는 일이 있습니다.</div></details>
     <details class="faq"><summary>만든 인보이스는 어디에 저장되나요?</summary><div class="a">저장되지 않습니다. 파일과 입력값은 브라우저 메모리에서만 처리되고 서버로 보내지 않으며 새로고침하면 사라집니다. 보관하려면 인쇄 화면에서 PDF로 저장을 골라 내 컴퓨터에 파일로 남기세요.</div></details>
   </section>
 
@@ -489,12 +642,12 @@ API 연동 지원	8	120"></textarea>
   <div class="idb">
     <div class="idb-in">
       <span class="idb-tag">💡 원하는 툴 · 불편한 점</span>
-      <p class="idb-t">필요한 나라 양식이나 안 맞는 CSV 형식, 한 줄로 알려 주세요</p>
+      <p class="idb-t">엑셀 열이 안 잡히거나 나라별 양식이 필요하면 한 줄로 알려 주세요</p>
     </div>
     <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
       <div class="idb-r">
         <label class="idb-sr" for="idb-q">한 줄 제보</label>
-        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 베트남 인보이스 양식 / 품목 줄이 안 읽혀요">
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 베트남 리포트 열이 안 잡혀요">
         <button class="idb-b" id="idb-btn" type="submit">보내기</button>
       </div>
     </form>
@@ -514,7 +667,8 @@ API 연동 지원	8	120"></textarea>
   <details class="faq" style="margin-top:10px">
     <summary>업데이트 기록</summary>
     <div class="a">
-      2026-12-17 첫 배포. 미국·EU·일본·영국·한국 5개국 프리셋, CSV 업로드와 엑셀 표 붙여넣기, 항목 편집, A4 인쇄와 PDF 저장을 넣었습니다. 같은 날 EU 역과세 문구와 일본 적격청구서 등록번호 기본값을 보강했습니다.
+      2026-12-17 첫 배포. 미국·EU·일본·영국·한국 5개국 프리셋, CSV 업로드와 엑셀 표 붙여넣기, 항목 편집, A4 인쇄와 PDF 저장을 넣었습니다. 같은 날 EU 역과세 문구와 일본 적격청구서 등록번호 기본값을 보강했습니다.<br>
+      2026-12-17 업데이트(v2). 실제 엑셀 파일(.xlsx·.xls·.xlsb) 직접 업로드와 시트 선택, 머리글 줄 선택, 열(컬럼) 직접 매핑을 넣었습니다. 총매출·로열티 %·세율로 정산하는 로열티 정산 모드, 정산 기간과 입금 계좌(은행·계좌/IBAN·SWIFT·예금주), 원천세 차감 처리를 추가했습니다. 인벤 사용자 피드백으로 올린 수정입니다.
     </div>
   </details>
 
@@ -530,20 +684,35 @@ API 연동 지원	8	120"></textarea>
 var $ = function(id){ return document.getElementById(id); };
 
 var LABELS = {
-  en:{from:"From (Supplier)",to:"Bill To",no:"Invoice No.",date:"Date",due:"Due date",terms:"Terms",po:"Reference",
-      desc:"Description",qty:"Qty",price:"Unit price",amount:"Amount",sub:"Subtotal",tax:"Tax",total:"Total due",note:"Payment details"},
-  ja:{from:"請求元",to:"請求先",no:"請求書番号",date:"発行日",due:"支払期限",terms:"支払条件",po:"参照番号",
-      desc:"品目",qty:"数量",price:"単価",amount:"金額",sub:"小計",tax:"消費税",total:"合計（税込）",note:"振込先・備考"},
-  ko:{from:"공급자",to:"청구 대상",no:"청구서 번호",date:"작성일자",due:"입금 기한",terms:"결제 조건",po:"참조",
-      desc:"품목",qty:"수량",price:"단가",amount:"금액",sub:"공급가액",tax:"세액",total:"합계",note:"입금 계좌 · 비고"}
+  en:{from:"From (Supplier)",to:"Bill To",licensee:"Licensee",
+      no:"Invoice No.",date:"Invoice date",due:"Due date",terms:"Terms",po:"Reference",period:"Settlement period",
+      desc:"Description",qty:"Qty",price:"Unit price",amount:"Amount",
+      sub:"Subtotal",subRoy:"Royalty total",tax:"Tax",total:"Total due",note:"Notes",
+      product:"Product / Title",country:"Country",totalSales:"Total sales",royalty:"Royalty %",fee:"Royalty fee",
+      bank:"Payment details",bankName:"Bank",account:"Account / IBAN",swift:"SWIFT / BIC",holder:"Account holder",
+      wht:"Withholding tax"},
+  ko:{from:"공급자",to:"청구 대상",licensee:"라이선시 (업체)",
+      no:"청구서 번호",date:"작성일자",due:"입금 기한",terms:"결제 조건",po:"참조",period:"정산 기간",
+      desc:"품목",qty:"수량",price:"단가",amount:"금액",
+      sub:"공급가액",subRoy:"로열티 합계",tax:"세액",total:"합계",note:"비고",
+      product:"제품 · 품목",country:"국가",totalSales:"총 매출",royalty:"로열티 %",fee:"로열티액",
+      bank:"입금 계좌",bankName:"은행",account:"계좌번호 / IBAN",swift:"SWIFT / BIC",holder:"예금주",
+      wht:"원천세"},
+  ja:{from:"請求元",to:"請求先",licensee:"ライセンシー",
+      no:"請求書番号",date:"発行日",due:"支払期限",terms:"支払条件",po:"参照番号",period:"精算期間",
+      desc:"品目",qty:"数量",price:"単価",amount:"金額",
+      sub:"小計",subRoy:"ロイヤルティ合計",tax:"消費税",total:"合計（税込）",note:"備考",
+      product:"製品・タイトル",country:"国",totalSales:"総売上",royalty:"ロイヤルティ %",fee:"ロイヤルティ額",
+      bank:"振込先",bankName:"銀行",account:"口座番号 / IBAN",swift:"SWIFT / BIC",holder:"名義",
+      wht:"源泉税"}
 };
 
 var PRESETS = {
   US:{
     key:"US", lang:"en", currency:"USD", symbol:"$", decimals:2, locale:"en-US",
-    taxRate:0, taxLabel:"Sales tax (export, zero-rated)", terms:"Net 30", dueDays:30,
+    taxRate:0, taxLabel:"Sales tax (export, zero-rated)", terms:"Net 30", dueDays:30, taxMode:"add",
     title:"COMMERCIAL INVOICE", sub:"Export of services · United States",
-    note:"Payment by SWIFT wire transfer (USD)\nBank: Kookmin Bank · SWIFT CZNBKRSE · Acct 000-00-0000-000\nW-8BEN-E on file. Services are performed in Korea.",
+    note:"W-8BEN-E on file. Services are performed in Korea.",
     help:"미국은 연방 부가세가 없고 수출 용역은 주 sales tax 대상에서 대개 빠집니다.",
     from:"Acme Korea Co., Ltd.\n18 Sandan-ro, Danwon-gu, Ansan-si\nGyeonggi-do 15400, Republic of Korea\nBusiness Reg. 123-81-00000",
     to:"Northstar Commerce LLC\n500 W 2nd St, Austin, TX 78701, USA\nEIN 00-0000000",
@@ -553,9 +722,9 @@ var PRESETS = {
   },
   EU:{
     key:"EU", lang:"en", currency:"EUR", symbol:"€", decimals:2, locale:"en-US",
-    taxRate:0, taxLabel:"VAT (reverse charge)", terms:"Net 14", dueDays:14,
+    taxRate:0, taxLabel:"VAT (reverse charge)", terms:"Net 14", dueDays:14, taxMode:"add",
     title:"INVOICE", sub:"VAT reverse charge · EU B2B services",
-    note:"Reverse charge: VAT to be accounted for by the recipient (Article 196, Council Directive 2006/112/EC).\nBuyer VAT ID must be shown above.\nBank: Kookmin Bank · SWIFT CZNBKRSE · IBAN on request",
+    note:"Reverse charge: VAT to be accounted for by the recipient (Article 196, Council Directive 2006/112/EC).\nBuyer VAT ID must be shown above.",
     help:"EU는 구매자가 부가세를 신고하는 역과세라 0%로 두고 양쪽 VAT 번호를 적습니다.",
     from:"Acme Korea Co., Ltd.\n18 Sandan-ro, Danwon-gu, Ansan-si\nGyeonggi-do 15400, Republic of Korea\nBusiness Reg. 123-81-00000",
     to:"Nordic Digital GmbH\nFriedrichstrasse 112, 10117 Berlin, Germany\nVAT ID DE000000000",
@@ -564,9 +733,9 @@ var PRESETS = {
   },
   JP:{
     key:"JP", lang:"ja", currency:"JPY", symbol:"¥", decimals:0, locale:"ja-JP",
-    taxRate:0.10, taxLabel:"消費税", terms:"月末締め翌月末払い", dueDays:30,
+    taxRate:0.10, taxLabel:"消費税", terms:"月末締め翌月末払い", dueDays:30, taxMode:"add",
     title:"請求書", sub:"適格請求書 · インボイス制度",
-    note:"登録番号 T1234567890123（適格請求書発行事業者）\n振込手数料は貴社にてご負担願います。\n三菱UFJ銀行 外貨送金対応",
+    note:"登録番号 T1234567890123（適格請求書発行事業者）\n振込手数料は貴社にてご負担願います。",
     help:"일본 소비세 10%는 일본 내 거래 기준입니다. 한국에서 일본 법인에 주는 B2B 용역은 통상 0%입니다.",
     from:"株式会社アクメコリア\n大韓民国 京畿道安山市 檀園区 産業路18\n事業者登録番号 123-81-00000",
     to:"東京デジタル商事株式会社\n東京都渋谷区 1-2-3\n登録番号 T9876543210987",
@@ -575,9 +744,9 @@ var PRESETS = {
   },
   GB:{
     key:"GB", lang:"en", currency:"GBP", symbol:"£", decimals:2, locale:"en-GB",
-    taxRate:0.20, taxLabel:"VAT", terms:"Net 30", dueDays:30,
+    taxRate:0.20, taxLabel:"VAT", terms:"Net 30", dueDays:30, taxMode:"add",
     title:"INVOICE", sub:"United Kingdom · VAT",
-    note:"VAT reverse charge: where the place of supply is the UK, the recipient accounts for VAT to HMRC.\nUK VAT No. GB000000000 · Payment by BACS or SWIFT\nBank: Kookmin Bank · SWIFT CZNBKRSE",
+    note:"VAT reverse charge: where the place of supply is the UK, the recipient accounts for VAT to HMRC.\nUK VAT No. GB000000000",
     help:"영국은 표준 VAT 20%입니다. 해외 공급자와의 B2B 용역은 역과세로 처리되는 경우가 많습니다.",
     from:"Acme Korea Co., Ltd.\n18 Sandan-ro, Danwon-gu, Ansan-si\nGyeonggi-do 15400, Republic of Korea\nBusiness Reg. 123-81-00000",
     to:"Thames Analytics Ltd\n22 Baker Street, London W1U 3BW, United Kingdom\nVAT No. GB000000000",
@@ -586,9 +755,9 @@ var PRESETS = {
   },
   KR:{
     key:"KR", lang:"ko", currency:"KRW", symbol:"₩", decimals:0, locale:"ko-KR",
-    taxRate:0.10, taxLabel:"부가가치세", terms:"발행 후 15일 이내", dueDays:15,
+    taxRate:0.10, taxLabel:"부가가치세", terms:"발행 후 15일 이내", dueDays:15, taxMode:"add",
     title:"청구서", sub:"국내 협력사 정산용",
-    note:"입금 계좌: 국민은행 000-00-0000-000\n전자세금계산서는 별도로 발행합니다.",
+    note:"전자세금계산서는 별도로 발행합니다.",
     help:"한국은 국내 거래 10%입니다. 해외로 제공하는 용역은 영세율 0%가 적용됩니다.",
     from:"(주)에이씨엠 코리아\n경기도 안산시 단원구 산단로 18\n사업자등록번호 123-81-00000",
     to:"주식회사 한빛커머스\n서울특별시 강남구 테헤란로 100\n사업자등록번호 000-00-00000",
@@ -597,9 +766,13 @@ var PRESETS = {
   }
 };
 
-var R = null;                 // effective rule
-var items = [];               // [{desc,qty,price}]
-var fromDirty = false, noteDirty = false, dueManual = false;
+var DEFAULT_BANK = {name:"KB국민은행 (Kookmin Bank)", acct:"000-00-0000-000", swift:"CZNBKRSE", holder:"ACME KOREA CO., LTD."};
+
+var R = null;
+var items = [];
+var mode = "inv";
+var fromDirty = false, noteDirty = false, dueManual = false, taxModeTouched = false;
+var TBL = null;
 
 function ev(name, params){
   try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(e){}
@@ -613,9 +786,19 @@ function esc(s){
 function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
 function toNum(s){
   if(s == null) return 0;
-  var t = String(s).replace(/[₩$€£¥,\s]/g, "").replace(/[^0-9.\-]/g, "");
+  if(typeof s === "number") return isFinite(s) ? s : 0;
+  if(s instanceof Date) return 0;
+  var t = String(s).replace(/[₩$€£¥,\s%]/g, "").replace(/[^0-9.\-]/g, "");
   var n = parseFloat(t);
   return isFinite(n) ? n : 0;
+}
+function toPct(v, def){
+  if(v == null) return def;
+  if(String(v).trim() === "") return def;
+  var n = toNum(v);
+  if(!n) return def;
+  if(n > 0 && n <= 1) n = n * 100;
+  return n;
 }
 function fmtMoney(n){
   var nf = new Intl.NumberFormat(R.locale || "en-US", {
@@ -624,27 +807,48 @@ function fmtMoney(n){
   var sign = n < 0 ? "-" : "";
   return sign + (R.symbol || "") + nf.format(Math.abs(n));
 }
+function fmtPct(p){
+  var n = num(p);
+  var s = (Math.round(n * 100) / 100).toString();
+  return s + "%";
+}
 function fmtDate(v){
   if(!v) return "";
-  var p = v.split("-");
+  var p = String(v).split("-");
   if(p.length !== 3) return v;
   return p[0] + "-" + p[1] + "-" + p[2];
+}
+function isTotal(s){
+  var v = String(s == null ? "" : s).trim();
+  if(!v) return false;
+  return /^(total|sub ?total|grand ?total|sum|summary|합\s*계|총\s*계|소\s*계|합計|小計|合計|計\b)/i.test(v);
+}
+function cellText(v){
+  if(v == null) return "";
+  if(v instanceof Date){
+    return v.getFullYear() + "-" + String(v.getMonth()+1).padStart(2,"0") + "-" + String(v.getDate()).padStart(2,"0");
+  }
+  return String(v).trim();
 }
 
 /* ---------- rule <-> fields ---------- */
 function syncRuleFields(){
   $("taxRate").value = (R.taxRate * 100).toFixed(1).replace(/\.0$/, "");
   $("taxLabel").value = R.taxLabel;
+  $("taxMode").value = R.taxMode || "add";
+  $("docLang").value = R.lang || "en";
   $("currency").value = R.currency;
   $("symbol").value = R.symbol;
   $("terms").value = R.terms;
   $("dueDays").value = R.dueDays;
   $("presetNote").textContent = R.help || "";
-  $("pvNote").textContent = "미리보기 · A4 · " + R.currency;
+  $("pvNote").textContent = "미리보기 · A4 · " + (mode === "roy" ? "로열티 · " : "") + R.currency;
 }
 function readRuleFields(){
   R.taxRate = num($("taxRate").value) / 100;
   R.taxLabel = $("taxLabel").value;
+  R.taxMode = $("taxMode").value;
+  R.lang = $("docLang").value || "en";
   R.terms = $("terms").value;
   R.dueDays = Math.max(0, Math.round(num($("dueDays").value)));
   var cur = ($("currency").value || "").toUpperCase().slice(0,3);
@@ -652,6 +856,7 @@ function readRuleFields(){
   R.symbol = $("symbol").value;
   if(!dueManual) autoDue();
   refreshJson();
+  syncRuleFields();
   renderPaper();
 }
 function refreshJson(){
@@ -671,35 +876,110 @@ function autoDue(){
 /* ---------- items ---------- */
 function renderRows(){
   var box = $("items");
-  box.innerHTML = '<div class="irow head"><span>품목 설명</span><span>수량</span><span>단가</span><span style="text-align:right">금액</span><span></span></div>';
+  if(!box) return;
+  box.innerHTML = "";
+  var head = document.createElement("div");
+  if(mode === "roy"){
+    head.className = "rrow head";
+    head.innerHTML = '<span style="grid-area:d">제품 · 품목</span><span style="grid-area:c">국가</span><span style="grid-area:s">총매출</span><span style="grid-area:p">로열티 %</span><span style="grid-area:a;text-align:right">로열티액</span>';
+  } else {
+    head.className = "irow head";
+    head.innerHTML = '<span style="grid-area:d">품목 설명</span><span style="grid-area:q">수량</span><span style="grid-area:p">단가</span><span style="grid-area:a;text-align:right">금액</span>';
+  }
+  box.appendChild(head);
   items.forEach(function(it, i){
     var row = document.createElement("div");
-    row.className = "irow";
-    row.innerHTML =
-      '<input class="idesc" data-i="' + i + '" data-k="desc" type="text" value="' + esc(it.desc) + '" placeholder="품목 설명" aria-label="품목 설명 ' + (i+1) + '">' +
-      '<input class="iqty" data-i="' + i + '" data-k="qty" type="number" step="any" inputmode="decimal" value="' + it.qty + '" placeholder="수량" aria-label="수량 ' + (i+1) + '">' +
-      '<input class="iprice" data-i="' + i + '" data-k="price" type="number" step="any" inputmode="decimal" value="' + it.price + '" placeholder="단가" aria-label="단가 ' + (i+1) + '">' +
-      '<span class="iamt">' + esc(fmtMoney((num(it.qty) * num(it.price)))) + '</span>' +
-      '<button class="idel" type="button" data-del="' + i + '" aria-label="' + (i+1) + '번 항목 삭제">×</button>';
+    if(mode === "roy"){
+      row.className = "rrow";
+      row.innerHTML =
+        '<input class="rdesc" data-i="' + i + '" data-k="desc" type="text" value="' + esc(it.desc) + '" placeholder="제품 · 품목" aria-label="제품 ' + (i+1) + '">' +
+        '<input class="rcountry" data-i="' + i + '" data-k="country" type="text" value="' + esc(it.country || "") + '" placeholder="국가" aria-label="국가 ' + (i+1) + '">' +
+        '<input class="rsales" data-i="' + i + '" data-k="sales" type="number" step="any" inputmode="decimal" value="' + (it.sales == null || it.sales === "" ? "" : it.sales) + '" placeholder="총매출" aria-label="총매출 ' + (i+1) + '">' +
+        '<input class="rpct" data-i="' + i + '" data-k="pct" type="number" step="any" min="0" max="100" inputmode="decimal" value="' + (it.pct == null || it.pct === "" ? "" : it.pct) + '" placeholder="요율 %" aria-label="로열티 요율 ' + (i+1) + '">' +
+        '<span class="ramt">' + esc(fmtMoney(num(it.sales) * num(it.pct) / 100)) + '</span>' +
+        '<button class="idel" type="button" data-del="' + i + '" aria-label="' + (i+1) + '번 행 삭제">×</button>';
+    } else {
+      row.className = "irow";
+      row.innerHTML =
+        '<input class="idesc" data-i="' + i + '" data-k="desc" type="text" value="' + esc(it.desc) + '" placeholder="품목 설명" aria-label="품목 설명 ' + (i+1) + '">' +
+        '<input class="iqty" data-i="' + i + '" data-k="qty" type="number" step="any" inputmode="decimal" value="' + (it.qty == null || it.qty === "" ? "" : it.qty) + '" placeholder="수량" aria-label="수량 ' + (i+1) + '">' +
+        '<input class="iprice" data-i="' + i + '" data-k="price" type="number" step="any" inputmode="decimal" value="' + (it.price == null || it.price === "" ? "" : it.price) + '" placeholder="단가" aria-label="단가 ' + (i+1) + '">' +
+        '<span class="iamt">' + esc(fmtMoney(num(it.qty) * num(it.price))) + '</span>' +
+        '<button class="idel" type="button" data-del="' + i + '" aria-label="' + (i+1) + '번 항목 삭제">×</button>';
+    }
     box.appendChild(row);
   });
 }
 function updateRowAmounts(){
-  var rows = $("items").querySelectorAll(".irow:not(.head)");
+  var rows = $("items").querySelectorAll(mode === "roy" ? ".rrow:not(.head)" : ".irow:not(.head)");
   for(var i = 0; i < rows.length; i++){
-    var a = rows[i].querySelector(".iamt");
-    if(a && items[i]) a.textContent = fmtMoney(num(items[i].qty) * num(items[i].price));
+    var a = rows[i].querySelector(mode === "roy" ? ".ramt" : ".iamt");
+    if(!a || !items[i]) continue;
+    a.textContent = mode === "roy"
+      ? fmtMoney(num(items[i].sales) * num(items[i].pct) / 100)
+      : fmtMoney(num(items[i].qty) * num(items[i].price));
   }
 }
 
-/* ---------- paper ---------- */
+/* ---------- totals ---------- */
+function rowTaxRate(it){
+  var t = (it.tax === "" || it.tax == null) ? 0 : num(it.tax);
+  if(t > 0) return t / 100;
+  return num(R.taxRate);
+}
+function hasRowTax(){
+  return items.some(function(it){ return it.tax !== "" && it.tax != null && num(it.tax) > 0; });
+}
 function totals(){
-  var sub = 0;
-  items.forEach(function(it){ sub += num(it.qty) * num(it.price); });
-  var tax = sub * num(R.taxRate);
-  return { sub: sub, tax: tax, total: sub + tax };
+  var sales = 0, sub = 0, tax = 0;
+  items.forEach(function(it){
+    if(mode === "roy"){
+      var s = num(it.sales), fee = s * num(it.pct) / 100;
+      sales += s;
+      sub += fee;
+      tax += fee * rowTaxRate(it);
+    } else {
+      var amt = num(it.qty) * num(it.price);
+      sub += amt;
+      tax += amt * num(R.taxRate);
+    }
+  });
+  var total = (R.taxMode === "deduct") ? sub - tax : sub + tax;
+  return {sales: sales, sub: sub, tax: tax, total: total};
+}
+
+/* ---------- paper ---------- */
+function docTitle(){
+  if(mode === "roy"){
+    if(R.lang === "ko") return "로열티 정산서";
+    if(R.lang === "ja") return "ロイヤルティ請求書";
+    return "ROYALTY INVOICE";
+  }
+  if(R.lang === "ko") return R.key === "KR" ? "청구서" : "인보이스";
+  if(R.lang === "ja") return "請求書";
+  return R.title || "INVOICE";
+}
+function docSub(){
+  if(mode === "roy"){
+    if(R.lang === "ko") return "로열티 정산 · " + (R.currency || "");
+    if(R.lang === "ja") return "ロイヤルティ精算 · " + (R.currency || "");
+    return "Royalty settlement · " + (R.currency || "");
+  }
+  return R.sub || "";
+}
+function bankHtml(L){
+  var rows = [
+    [L.bankName, $("bankName").value],
+    [L.holder, $("bankHolder").value],
+    [L.account, $("bankAcct").value],
+    [L.swift, $("bankSwift").value]
+  ].filter(function(r){ return String(r[1] || "").trim() !== ""; });
+  if(!rows.length) return "";
+  var g = rows.map(function(r){ return "<div><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></div>"; }).join("");
+  return '<div class="p-bank"><h3>' + esc(L.bank) + '</h3><div class="p-bank-grid">' + g + '</div></div>';
 }
 function renderPaper(){
+  if(!R) return;
   var L = LABELS[R.lang] || LABELS.en;
   var t = totals();
   var p = $("paper");
@@ -707,36 +987,73 @@ function renderPaper(){
 
   var meta = '<div><span>' + esc(L.no) + '</span><b>' + esc($("invNo").value || "") + '</b></div>' +
              '<div><span>' + esc(L.date) + '</span><b>' + esc(fmtDate($("invDate").value)) + '</b></div>' +
-             '<div><span>' + esc(L.due) + '</span><b>' + esc(fmtDate($("dueDate").value)) + '</b></div>' +
-             '<div><span>' + esc(L.terms) + '</span><b>' + esc(R.terms || "") + '</b></div>';
+             '<div><span>' + esc(L.due) + '</span><b>' + esc(fmtDate($("dueDate").value)) + '</b></div>';
+  if(mode === "roy" && ($("periodFrom").value || $("periodTo").value)){
+    meta += '<div><span>' + esc(L.period) + '</span><b>' + esc(fmtDate($("periodFrom").value) || "-") + ' ~ ' + esc(fmtDate($("periodTo").value) || "-") + '</b></div>';
+  }
+  meta += '<div><span>' + esc(L.terms) + '</span><b>' + esc(R.terms || "") + '</b></div>';
   if($("po").value) meta += '<div><span>' + esc(L.po) + '</span><b>' + esc($("po").value) + '</b></div>';
 
-  var rows = "";
-  items.forEach(function(it){
-    if(!it.desc && !num(it.price)) return;
-    var amt = num(it.qty) * num(it.price);
-    rows += '<tr><td>' + esc(it.desc) + '</td><td class="r">' + esc(it.qty) + '</td><td class="r">' +
-            esc(fmtMoney(num(it.price))) + '</td><td class="r">' + esc(fmtMoney(amt)) + '</td></tr>';
-  });
-  if(!rows) rows = '<tr><td colspan="4" style="color:#9aa3ae">품목을 넣으면 여기에 표시됩니다.</td></tr>';
+  var rows = "", i, it, amt;
+  if(mode === "roy"){
+    for(i = 0; i < items.length; i++){
+      it = items[i];
+      if(!it.desc && !num(it.sales)) continue;
+      rows += '<tr><td>' + esc(it.desc) + '</td><td>' + esc(it.country || "") + '</td>' +
+              '<td class="r">' + esc(fmtMoney(num(it.sales))) + '</td>' +
+              '<td class="r">' + esc(fmtPct(it.pct)) + '</td>' +
+              '<td class="r">' + esc(fmtMoney(num(it.sales) * num(it.pct) / 100)) + '</td></tr>';
+    }
+    if(!rows) rows = '<tr><td colspan="5" style="color:#9aa3ae">행을 넣으면 여기에 표시됩니다.</td></tr>';
+  } else {
+    for(i = 0; i < items.length; i++){
+      it = items[i];
+      if(!it.desc && !num(it.price)) continue;
+      amt = num(it.qty) * num(it.price);
+      rows += '<tr><td>' + esc(it.desc) + '</td><td class="r">' + esc(it.qty) + '</td><td class="r">' +
+              esc(fmtMoney(num(it.price))) + '</td><td class="r">' + esc(fmtMoney(amt)) + '</td></tr>';
+    }
+    if(!rows) rows = '<tr><td colspan="4" style="color:#9aa3ae">품목을 넣으면 여기에 표시됩니다.</td></tr>';
+  }
 
-  var rate = (num(R.taxRate) * 100);
-  var taxName = (R.taxLabel || "") + " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)";
+  var rate = num(R.taxRate) * 100;
+  var perRow = mode === "roy" && hasRowTax();
+  var taxName = (R.taxLabel || "") + (perRow ? "" : " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)");
+  var taxVal = (R.taxMode === "deduct") ? fmtMoney(-t.tax) : fmtMoney(t.tax);
+  var taxLbl = (R.taxMode === "deduct" && L.wht) ? (L.wht + (perRow ? "" : " (" + (rate % 1 ? rate.toFixed(1) : rate) + "%)")) : taxName;
+
+  var totalRows = "";
+  if(mode === "roy"){
+    totalRows += '<tr><td class="lbl">' + esc(L.totalSales) + '</td><td class="val">' + esc(fmtMoney(t.sales)) + '</td></tr>' +
+                 '<tr><td class="lbl">' + esc(L.subRoy || L.sub) + '</td><td class="val">' + esc(fmtMoney(t.sub)) + '</td></tr>';
+  } else {
+    totalRows += '<tr><td class="lbl">' + esc(L.sub) + '</td><td class="val">' + esc(fmtMoney(t.sub)) + '</td></tr>';
+  }
+  totalRows += '<tr><td class="lbl">' + esc(taxLbl) + '</td><td class="val">' + esc(taxVal) + '</td></tr>' +
+               '<tr class="grand"><td>' + esc(L.total) + '</td><td class="val">' + esc(fmtMoney(t.total)) + '</td></tr>';
+
+  var itemsTable;
+  if(mode === "roy"){
+    itemsTable = '<table class="p-items r5"><thead><tr><th>' + esc(L.product) + '</th><th>' + esc(L.country) + '</th>' +
+      '<th class="r">' + esc(L.totalSales) + '</th><th class="r">' + esc(L.royalty) + '</th><th class="r">' + esc(L.fee) + '</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>';
+  } else {
+    itemsTable = '<table class="p-items"><thead><tr><th>' + esc(L.desc) + '</th><th class="r">' + esc(L.qty) + '</th>' +
+      '<th class="r">' + esc(L.price) + '</th><th class="r">' + esc(L.amount) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  var noteVal = $("note").value;
+  var noteBlock = noteVal ? '<div class="p-note"><h3>' + esc(L.note) + '</h3><p>' + esc(noteVal) + '</p></div>' : "";
 
   p.innerHTML =
-    '<div class="p-head"><div><div class="p-title">' + esc(R.title || "INVOICE") + '</div>' +
-    '<div class="p-sub">' + esc(R.sub || "") + '</div></div>' +
+    '<div class="p-head"><div><div class="p-title">' + esc(docTitle()) + '</div>' +
+    '<div class="p-sub">' + esc(docSub()) + '</div></div>' +
     '<div class="p-meta">' + meta + '</div></div>' +
     '<div class="p-parties"><div><h3>' + esc(L.from) + '</h3><p>' + esc($("from").value) + '</p></div>' +
-    '<div><h3>' + esc(L.to) + '</h3><p>' + esc($("to").value) + '</p></div></div>' +
-    '<table class="p-items"><thead><tr><th>' + esc(L.desc) + '</th><th class="r">' + esc(L.qty) + '</th>' +
-    '<th class="r">' + esc(L.price) + '</th><th class="r">' + esc(L.amount) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<table class="p-totals"><tbody>' +
-    '<tr><td class="lbl">' + esc(L.sub) + '</td><td class="val">' + esc(fmtMoney(t.sub)) + '</td></tr>' +
-    '<tr><td class="lbl">' + esc(taxName) + '</td><td class="val">' + esc(fmtMoney(t.tax)) + '</td></tr>' +
-    '<tr class="grand"><td>' + esc(L.total) + '</td><td class="val">' + esc(fmtMoney(t.total)) + '</td></tr>' +
-    '</tbody></table>' +
-    '<div class="p-note"><h3>' + esc(L.note) + '</h3><p>' + esc($("note").value) + '</p></div>' +
+    '<div><h3>' + esc(mode === "roy" ? L.licensee : L.to) + '</h3><p>' + esc($("to").value) + '</p></div></div>' +
+    itemsTable +
+    '<table class="p-totals"><tbody>' + totalRows + '</tbody></table>' +
+    bankHtml(L) + noteBlock +
     '<div class="p-credit">Made with loodatools.com · global-invoice-generator</div>';
 }
 
@@ -760,6 +1077,55 @@ function applyPreset(key, opts){
 }
 
 /* ---------- table parsing ---------- */
+var KW = {
+  item:["title","product","item","description","desc","content","program","work","name","sku","제품","품목","상품","타이틀","항목","내역","品目","項目","タイトル","内容"],
+  country:["country","territory","market","region","nation","국가","지역","나라","국","国","地域","市場"],
+  sales:["total sales","net sales","gross sales","sales","revenue","turnover","매출액","매출","총매출","売上高","売上"],
+  pct:["royalty rate","royalty","royalties","percent","percentage","rate","요율","로열티율","로열티","率","百分"],
+  tax:["withholding","tax","vat","원천세","원천","세율","부가세","税率","税"],
+  qty:["quantity","qty","units","copies","수량","개수","数量","部数"],
+  price:["unit price","unit cost","price","단가","금액","価格","単価"]
+};
+function norm(v){ return String(v == null ? "" : v).toLowerCase().replace(/\s+/g," ").replace(/[()\[\]:：·]/g," ").trim(); }
+function scoreCell(v, list){
+  var s = 0;
+  for(var i = 0; i < list.length; i++){
+    var k = list[i];
+    if(v.indexOf(k) < 0) continue;
+    if(k.length <= 4 && v !== k){
+      var re = new RegExp("(^|[^a-z0-9가-힣])" + k + "([^a-z0-9가-힣]|$)");
+      if(!re.test(v)) continue;
+    }
+    if(k.length > s) s = k.length;
+  }
+  if(s < 3 && v.indexOf("%") >= 0 && v.length <= 8) s = 3;
+  return s;
+}
+function detectHeadRow(aoa){
+  var best = -1, bestScore = 0, limit = Math.min(aoa.length, 25);
+  var keys = ["item","country","sales","pct","tax","qty","price"];
+  for(var r = 0; r < limit; r++){
+    var row = aoa[r] || [], hits = 0, sc = 0;
+    for(var c = 0; c < row.length; c++){
+      var v = norm(row[c]);
+      if(!v || v.length > 48) continue;
+      var local = 0;
+      for(var ki = 0; ki < keys.length; ki++){
+        var s = scoreCell(v, KW[keys[ki]]);
+        if(s > local) local = s;
+      }
+      if(local > 0){ hits++; sc += local; }
+    }
+    if(hits >= 2 && sc > bestScore){ bestScore = sc; best = r; }
+  }
+  return best;
+}
+function looksRoyalty(cells){
+  for(var i = 0; i < (cells || []).length; i++){
+    if(/royalt|ロイヤル|로열티/i.test(String(cells[i] == null ? "" : cells[i]))) return true;
+  }
+  return false;
+}
 function splitLine(line, d){
   var out = [], cur = "", q = false;
   for(var i = 0; i < line.length; i++){
@@ -784,76 +1150,386 @@ function detectDelim(line){
   });
   return n > 0 ? best : ",";
 }
-var HEAD_DESC = /^(item|items|description|desc|product|name|품목|항목|제품|상품|내용|品目|項目|내역)/i;
-var HEAD_QTY  = /^(qty|quantity|수량|개수|수|数量|個数)/i;
-var HEAD_PRICE= /^(price|unit ?price|unit price|단가|금액|amount|unit|単価|価格)/i;
-function looksHeader(cells){
-  var hasD = cells.some(function(c){ return HEAD_DESC.test(c); });
-  var hasQ = cells.some(function(c){ return HEAD_QTY.test(c); });
-  var hasP = cells.some(function(c){ return HEAD_PRICE.test(c); });
-  return hasD && (hasQ || hasP);
+function textToAoa(text){
+  var lines = String(text).replace(/\r\n?/g, "\n").split("\n").filter(function(l){ return l.trim() !== ""; });
+  if(!lines.length) return [];
+  var d = detectDelim(lines.slice(0, 8).join("\n"));
+  return lines.map(function(l){ return splitLine(l, d); });
 }
-function parseTable(text){
-  var raw = String(text).replace(/\r\n?/g, "\n").split("\n").filter(function(l){ return l.trim() !== ""; });
-  if(!raw.length) return { rows: [], note: "빈 내용" };
-  var d = detectDelim(raw.slice(0, 8).join("\n"));
-  var table = raw.map(function(l){ return splitLine(l, d); });
-  var hasHead = looksHeader(table[0]);
-  var idx = { d: 0, q: 1, p: 2 };
-  if(hasHead){
-    var h = table[0].map(function(c){ return c.toLowerCase(); });
-    var find = function(re){
-      for(var i = 0; i < h.length; i++){ if(re.test(h[i])) return i; }
-      return -1;
-    };
-    var di = find(HEAD_DESC), qi = find(HEAD_QTY), pi = find(HEAD_PRICE);
-    if(di >= 0) idx.d = di;
-    if(qi >= 0) idx.q = qi;
-    if(pi >= 0) idx.p = pi;
-    table = table.slice(1);
+
+/* ---------- mapping UI ---------- */
+function colLetter(c){
+  var s = "", n = c;
+  do{ s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; }while(n >= 0);
+  return s;
+}
+function colLabel(c){
+  var head = "";
+  if(TBL && TBL.headRow >= 0){
+    var row = TBL.aoa[TBL.headRow] || [];
+    head = cellText(row[c]);
+    if(head.length > 22) head = head.slice(0, 22) + "…";
   }
-  var rows = [], skipped = 0;
-  table.forEach(function(r){
-    var desc = r[idx.d] || "";
-    var qty = toNum(r[idx.q]);
-    var price = toNum(r[idx.p]);
-    if(!desc && !qty && !price){ skipped++; return; }
-    if(!desc){ skipped++; return; }
-    rows.push({ desc: desc, qty: (qty || 1), price: price });
-  });
-  return { rows: rows, head: hasHead, delim: d, skipped: skipped };
+  return colLetter(c) + (head ? " · " + head : "열");
 }
-function setItems(rows, label, source){
+function rowLabel(row, k){
+  var out = [];
+  row = row || [];
+  for(var i = 0; i < Math.min(row.length, k || 4); i++){
+    var v = cellText(row[i]);
+    if(v) out.push(v.length > 18 ? v.slice(0, 18) + "…" : v);
+  }
+  return out.join(" | ");
+}
+function fillHeadRows(){
+  var hr = $("headRow");
+  hr.innerHTML = "";
+  var o = document.createElement("option");
+  o.value = "-1"; o.textContent = "머리글 없음 (첫 줄부터 데이터)";
+  hr.appendChild(o);
+  var lim = Math.min(TBL.aoa.length, 30);
+  for(var r = 0; r < lim; r++){
+    var oc = document.createElement("option");
+    oc.value = String(r);
+    oc.textContent = (r+1) + "행 · " + (rowLabel(TBL.aoa[r]) || "(빈 줄)");
+    hr.appendChild(oc);
+  }
+  hr.value = String(TBL.headRow);
+}
+function fillSelects(){
+  var ids = ["mItem","mCountry","mSales","mPct","mTax","mQty","mPrice"];
+  ids.forEach(function(id){
+    var s = $(id);
+    if(!s) return;
+    s.innerHTML = "";
+    var o = document.createElement("option");
+    o.value = "-1"; o.textContent = "없음";
+    s.appendChild(o);
+    for(var c = 0; c < TBL.cols; c++){
+      var oc = document.createElement("option");
+      oc.value = String(c); oc.textContent = colLabel(c);
+      s.appendChild(oc);
+    }
+  });
+}
+function autoMap(forMode){
+  var md = forMode || mode;
+  var cols = (TBL.headRow >= 0) ? (TBL.aoa[TBL.headRow] || []) : [];
+  var n = TBL.cols;
+  var m = {item:-1,country:-1,sales:-1,pct:-1,tax:-1,qty:-1,price:-1};
+  var used = {};
+  var wanted = (md === "roy") ? ["sales","pct","item","country","tax"] : ["item","qty","price"];
+  wanted.forEach(function(k){
+    var best = -1, bs = 0;
+    for(var c = 0; c < n; c++){
+      if(used[c]) continue;
+      var v = norm(cols[c]);
+      if(!v) continue;
+      var s = scoreCell(v, KW[k]);
+      if(s > bs){ bs = s; best = c; }
+    }
+    if(best >= 0){ m[k] = best; used[best] = 1; }
+  });
+  if(!cols.length){
+    m.item = 0;
+    if(md === "roy"){ m.sales = n > 1 ? 1 : -1; }
+    else { m.qty = n > 1 ? 1 : -1; m.price = n > 2 ? 2 : -1; }
+  }
+  return m;
+}
+function setMapSelects(m){
+  ["mItem","mCountry","mSales","mPct","mTax","mQty","mPrice"].forEach(function(id){
+    var s = $(id);
+    if(s) s.value = String(m[id.replace("m","").toLowerCase()] != null ? m[id.replace("m","").toLowerCase()] : -1);
+  });
+}
+function readMapSelects(){
+  return {
+    item:+$("mItem").value, country:+$("mCountry").value, sales:+$("mSales").value,
+    pct:+$("mPct").value, tax:+$("mTax").value, qty:+$("mQty").value, price:+$("mPrice").value
+  };
+}
+function renderPreview(){
+  var aoa = TBL.aoa, n = TBL.cols, lim = Math.min(aoa.length, 8);
+  var head = "<thead><tr><th></th>";
+  for(var c = 0; c < n; c++) head += "<th>" + colLetter(c) + "</th>";
+  head += "</tr></thead>";
+  var body = "<tbody>";
+  for(var r = 0; r < lim; r++){
+    var row = aoa[r] || [];
+    body += '<tr class="' + (r === TBL.headRow ? "hl" : "") + '"><td>' + (r+1) + "</td>";
+    for(var c2 = 0; c2 < n; c2++){
+      var s = cellText(row[c2]);
+      if(s.length > 26) s = s.slice(0, 26) + "…";
+      body += "<td>" + esc(s) + "</td>";
+    }
+    body += "</tr>";
+  }
+  body += "</tbody>";
+  $("mapPreview").innerHTML = head + body;
+}
+function fail(msg){
+  $("status").className = "status err";
+  $("status").textContent = msg;
+}
+function applyMapping(auto){
+  if(!TBL || !TBL.aoa || !TBL.aoa.length) return;
+  var m = readMapSelects();
+  var ok = (mode === "roy") ? (m.sales >= 0 || m.item >= 0) : (m.item >= 0 && (m.price >= 0 || m.qty >= 0));
+  if(!ok){
+    if(auto){
+      $("status").className = "status";
+      $("status").textContent = "표는 읽었습니다. 아래에서 어느 열이 " + (mode === "roy" ? "품목과 매출" : "품목과 단가") + "인지 골라 주세요.";
+      return;
+    }
+    fail(mode === "roy" ? "품목 열과 매출(Total Sales) 열은 꼭 골라야 합니다." : "품목 열과 단가 열은 꼭 골라야 합니다.");
+    return;
+  }
+  var aoa = TBL.aoa, h = TBL.headRow, defPct = num($("royPct").value);
+  var rows = [], totalRows = [], skipped = 0;
+  if(mode === "roy" && m.tax >= 0 && !taxModeTouched){
+    var hv = norm((aoa[h] || [])[m.tax]);
+    if(/withhold|원천/.test(hv)){
+      R.taxLabel = (R.lang === "ko") ? "원천세" : "Withholding tax";
+      R.taxMode = "deduct";
+      syncRuleFields();
+    }
+  }
+  for(var r = (h >= 0 ? h + 1 : 0); r < aoa.length; r++){
+    var row = aoa[r] || [];
+    var desc = m.item >= 0 ? cellText(row[m.item]) : "";
+    var country = m.country >= 0 ? cellText(row[m.country]) : "";
+    var rec;
+    if(mode === "roy"){
+      var sales = m.sales >= 0 ? toNum(row[m.sales]) : 0;
+      var pct = m.pct >= 0 ? toPct(row[m.pct], defPct) : defPct;
+      var tax = m.tax >= 0 ? toPct(row[m.tax], 0) : "";
+      rec = {desc:desc, country:country, sales:sales, pct:pct, tax:tax, qty:1, price:0};
+      if(isTotal(desc) || isTotal(country)){ if(desc || country || sales) totalRows.push(rec); continue; }
+      if(!desc && !country && !sales){ skipped++; continue; }
+      if(!desc) rec.desc = country || "Royalty";
+      rows.push(rec);
+    } else {
+      var qty = m.qty >= 0 ? toNum(row[m.qty]) : 1;
+      var price = m.price >= 0 ? toNum(row[m.price]) : 0;
+      rec = {desc:desc, country:country, sales:0, pct:0, tax:"", qty:(qty || 1), price:price};
+      if(isTotal(desc)){ if(desc || price) totalRows.push(rec); continue; }
+      if(!desc && !price){ skipped++; continue; }
+      if(!desc) rec.desc = "Item";
+      rows.push(rec);
+    }
+  }
+  if(!rows.length && totalRows.length) rows = totalRows;
   if(!rows.length){
-    $("status").className = "status err";
-    $("status").textContent = "읽을 수 있는 행이 없습니다. 품목·수량·단가 순서인지 확인해 주세요.";
-    return false;
+    fail("값이 있는 행을 찾지 못했습니다. 머리글 줄과 열 선택을 바꿔 보세요.");
+    return;
   }
   items = rows;
   renderRows();
   renderPaper();
+  var t = totals();
+  var msg = TBL.name + " · " + rows.length + "행 적용";
+  msg += (mode === "roy")
+    ? " · 총매출 " + fmtMoney(t.sales) + " · 로열티 " + fmtMoney(t.sub)
+    : " · 합계 " + fmtMoney(t.sub);
+  if(skipped) msg += " · 빈 줄 " + skipped + "개 건너뜀";
+  if(totalRows.length && rows !== totalRows) msg += " · 합계 줄 " + totalRows.length + "개 제외";
   $("status").className = "status";
-  $("status").textContent = label + " · " + rows.length + "건 적용";
-  ev(source === "file" ? "csv_upload" : "csv_paste", { rows: rows.length });
-  return true;
+  $("status").textContent = msg;
+  ev("map_apply", {mode: mode, rows: rows.length});
+}
+
+/* ---------- xlsx loader ---------- */
+var XLSX_SRC = ["xlsx.full.min.js", "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"];
+var xlsxLoading = false, xlsxWait = [];
+function flushXLSX(ok){
+  var q = xlsxWait.slice();
+  xlsxWait = [];
+  q.forEach(function(fn){ try{ fn(ok); }catch(e){} });
+}
+function needXLSX(cb){
+  if(window.XLSX){ cb(true); return; }
+  xlsxWait.push(cb);
+  if(xlsxLoading) return;
+  xlsxLoading = true;
+  var i = 0;
+  (function next(){
+    if(i >= XLSX_SRC.length){ xlsxLoading = false; flushXLSX(false); return; }
+    var s = document.createElement("script");
+    s.src = XLSX_SRC[i++];
+    s.async = true;
+    s.onload = function(){ xlsxLoading = false; flushXLSX(!!window.XLSX); };
+    s.onerror = function(){ next(); };
+    document.head.appendChild(s);
+  })();
+}
+
+function loadTable(aoa, name){
+  if(!aoa || !aoa.length){ fail("표에 읽을 내용이 없습니다."); return; }
+  TBL.aoa = aoa;
+  TBL.cols = aoa.reduce(function(mx, r){ return Math.max(mx, (r || []).length); }, 0);
+  TBL.headRow = detectHeadRow(aoa);
+  TBL.name = name;
+  $("mapFile").textContent = name;
+  $("mapInfo").textContent = aoa.length + "줄 · " + TBL.cols + "열";
+  $("mapbox").hidden = false;
+  fillSheetUI();
+  fillHeadRows();
+  fillSelects();
+  if(mode === "inv"){
+    var head = aoa[TBL.headRow] || [];
+    var royM = autoMap("roy"), invM = autoMap("inv");
+    var royConf = (royM.sales >= 0) && (royM.pct >= 0 || royM.tax >= 0);
+    var invConf = (invM.price >= 0);
+    if(looksRoyalty(head) || (royConf && !invConf)){
+      setMode("roy");
+      ev("mode_auto", {to:"roy"});
+    }
+  }
+  setMapSelects(autoMap());
+  renderPreview();
+  applyMapping(true);
+}
+function fillSheetUI(){
+  var hasSheets = !!(TBL.sheets && TBL.sheets.length);
+  document.querySelectorAll(".only-xlsx").forEach(function(el){ el.hidden = !hasSheets; });
+  var sh = $("sheet");
+  sh.innerHTML = "";
+  if(!hasSheets) return;
+  TBL.sheets.forEach(function(nm, i){
+    var o = document.createElement("option");
+    o.value = String(i); o.textContent = nm;
+    sh.appendChild(o);
+  });
+  sh.value = String(TBL.sheetIdx || 0);
+}
+function loadSheet(i){
+  if(!TBL || !TBL.wb) return;
+  TBL.sheetIdx = i;
+  var ws = TBL.wb.Sheets[TBL.sheets[i]];
+  var aoa = [];
+  try{ aoa = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:"", blankrows:true}); }catch(e){}
+  aoa = aoa || [];
+  var hasVals = aoa.some(function(r){
+    return (r || []).some(function(c){ return cellText(c) !== ""; });
+  });
+  if(!hasVals){
+    fail("'" + TBL.sheets[i] + "' 시트에 값이 없습니다. 다른 시트를 골라 보세요.");
+    return;
+  }
+  loadTable(aoa, TBL.name.split(" · ")[0] + " · " + TBL.sheets[i]);
+}
+function readWorkbook(file){
+  var fr = new FileReader();
+  fr.onerror = function(){ fail("파일을 읽지 못했습니다."); };
+  fr.onload = function(){
+    var wb;
+    try{
+      wb = XLSX.read(new Uint8Array(fr.result), {type:"array", cellDates:true});
+    }catch(e){
+      fail("엑셀 구조를 해석하지 못했습니다(" + ((e && e.message) ? e.message : "알 수 없는 오류") + "). 암호가 걸린 파일이거나 .xls를 이름만 바꾼 경우가 많습니다. 엑셀에서 .xlsx로 다시 저장해 올려 보세요.");
+      return;
+    }
+    var names = (wb.SheetNames || []).slice();
+    if(!names.length){ fail("이 파일에는 시트가 없습니다."); return; }
+    TBL = {kind:"xlsx", name:file.name, wb:wb, sheets:names, sheetIdx:0, aoa:[], cols:0, headRow:-1};
+    fillSheetUI();
+    loadSheet(0);
+    ev("xlsx_upload", {sheets:names.length});
+  };
+  fr.readAsArrayBuffer(file);
+}
+function readTextFile(file){
+  var fr = new FileReader();
+  fr.onerror = function(){ fail("파일을 읽지 못했습니다."); };
+  fr.onload = function(){
+    var buf = fr.result;
+    var text = new TextDecoder("utf-8", {fatal:false}).decode(buf);
+    if(text.indexOf("\uFFFD") >= 0){
+      try{ text = new TextDecoder("euc-kr").decode(buf); }catch(e){}
+    }
+    var aoa = textToAoa(text);
+    if(!aoa.length){ fail("표에 읽을 내용이 없습니다."); return; }
+    TBL = {kind:"text", name:file.name, sheets:null, aoa:[], cols:0, headRow:-1};
+    fillSheetUI();
+    loadTable(aoa, file.name);
+  };
+  fr.readAsArrayBuffer(file);
+}
+function readFile(file){
+  var name = String(file.name || "").toLowerCase();
+  if(/\.(xlsx|xlsm|xlsb|xls)$/.test(name)){
+    $("status").className = "status";
+    $("status").textContent = "엑셀 읽는 중…";
+    needXLSX(function(ok){
+      if(!ok){
+        fail("엑셀 읽기 엔진을 내려받지 못했습니다. 인터넷 연결을 확인하거나 엑셀에서 CSV로 저장해 올려 주세요.");
+        return;
+      }
+      readWorkbook(file);
+    });
+    return;
+  }
+  if(/\.(csv|tsv|txt)$/.test(name)){ readTextFile(file); return; }
+  fail("지원하지 않는 형식입니다. .xlsx·.xls·.xlsb·.csv 파일을 올려 주세요.");
+}
+
+/* ---------- mode ---------- */
+function setMode(m){
+  mode = m;
+  $("modeInv").classList.toggle("on", m === "inv");
+  $("modeRoy").classList.toggle("on", m === "roy");
+  $("modeInv").setAttribute("aria-selected", m === "inv" ? "true" : "false");
+  $("modeRoy").setAttribute("aria-selected", m === "roy" ? "true" : "false");
+  document.querySelectorAll(".only-roy").forEach(function(el){ el.hidden = (m !== "roy"); });
+  document.querySelectorAll(".only-inv").forEach(function(el){ el.hidden = (m === "roy"); });
+  $("rowsTitle").textContent = (m === "roy") ? "로열티 정산 행" : "항목";
+  $("rowsNote").textContent = (m === "roy")
+    ? "총매출 × 로열티 % = 로열티액. 엑셀에서 불러온 값도 여기서 바로 고칩니다."
+    : "수량 × 단가 = 금액. 엑셀에서 불러온 값도 여기서 바로 고칩니다.";
+  $("toLabel").textContent = (m === "roy") ? "라이선시 · 업체명 (Licensee)" : "청구 대상 (Bill To)";
+  $("mItemLabel").textContent = (m === "roy") ? "제품 · 품목 열" : "품목 열";
+  if(R) syncRuleFields();
+  renderRows();
+  renderPaper();
 }
 
 /* ---------- bindings ---------- */
-["invNo","po","invDate","dueDate","from","to","note"].forEach(function(id){
-  $(id).addEventListener("input", function(){
-    if(id === "from") fromDirty = true;
-    if(id === "note") noteDirty = true;
-    if(id === "dueDate") dueManual = $("dueDate").value !== "";
-    if(id === "invDate" && !dueManual) autoDue();
-    renderPaper();
+function bindFields(){
+  ["invNo","po","invDate","dueDate","from","to","note","bankName","bankHolder","bankAcct","bankSwift","periodFrom","periodTo"].forEach(function(id){
+    var el = $(id);
+    if(!el) return;
+    el.addEventListener("input", function(){
+      if(id === "from") fromDirty = true;
+      if(id === "note") noteDirty = true;
+      if(id === "dueDate") dueManual = $("dueDate").value !== "";
+      if(id === "invDate" && !dueManual) autoDue();
+      renderPaper();
+    });
   });
-});
-["taxRate","taxLabel","currency","symbol","terms","dueDays"].forEach(function(id){
-  $(id).addEventListener("input", readRuleFields);
-});
+  ["taxRate","taxLabel","taxMode","docLang","currency","symbol","terms","dueDays"].forEach(function(id){
+    var el = $(id);
+    if(el) el.addEventListener("input", readRuleFields);
+  });
+}
+function bind() {
 $("preset").addEventListener("change", function(){
   applyPreset(this.value, {});
   ev("preset_change", { country: this.value });
+});
+$("taxMode").addEventListener("change", function(){ taxModeTouched = true; });
+
+$("modeInv").addEventListener("click", function(){
+  if(mode === "inv") return;
+  setMode("inv");
+  if(TBL){ setMapSelects(autoMap()); renderPreview(); applyMapping(true); }
+  ev("mode", {m:"inv"});
+});
+$("modeRoy").addEventListener("click", function(){
+  if(mode === "roy") return;
+  setMode("roy");
+  if(TBL){ setMapSelects(autoMap()); renderPreview(); applyMapping(true); }
+  ev("mode", {m:"roy"});
 });
 
 $("items").addEventListener("input", function(e){
@@ -861,7 +1537,7 @@ $("items").addEventListener("input", function(e){
   if(!t.dataset || t.dataset.i === undefined) return;
   var i = +t.dataset.i, k = t.dataset.k;
   if(!items[i]) return;
-  items[i][k] = (k === "desc") ? t.value : toNum(t.value);
+  items[i][k] = (k === "desc" || k === "country") ? t.value : (t.value === "" ? "" : toNum(t.value));
   updateRowAmounts();
   renderPaper();
 });
@@ -873,57 +1549,70 @@ $("items").addEventListener("click", function(e){
   renderPaper();
 });
 $("addRow").addEventListener("click", function(){
-  items.push({ desc: "", qty: 1, price: 0 });
+  if(mode === "roy") items.push({desc:"", country:"", sales:0, pct:num($("royPct").value), tax:"", qty:1, price:0});
+  else items.push({desc:"", country:"", sales:0, pct:0, qty:1, price:0});
   renderRows();
   renderPaper();
-  var ins = $("items").querySelectorAll(".idesc");
+  var ins = $("items").querySelectorAll(mode === "roy" ? ".rdesc" : ".idesc");
   if(ins.length) ins[ins.length - 1].focus();
 });
 
 $("sampleBtn").addEventListener("click", function(){
   var key = $("preset").value;
   fromDirty = false; noteDirty = false;
-  applyPreset(key, { samples: true });
+  applyPreset(key, {samples:true});
   $("invNo").value = "INV-" + key + "-202612-01";
+  if(mode === "roy"){
+    items = [
+      {desc:"Seoul Blade · Q4 royalty", country:"Vietnam", sales:48200, pct:12, tax:"", qty:1, price:0},
+      {desc:"Seoul Blade · Q4 royalty", country:"Thailand", sales:12800, pct:12, tax:"", qty:1, price:0},
+      {desc:"Puzzle Garden · Q4 royalty", country:"Indonesia", sales:21500, pct:10, tax:"", qty:1, price:0}
+    ];
+    var y = new Date().getFullYear();
+    if(!$("periodFrom").value) $("periodFrom").value = y + "-10-01";
+    if(!$("periodTo").value) $("periodTo").value = y + "-12-31";
+    $("invNo").value = "ROY-" + key + "-2026Q4";
+    renderRows();
+  }
   renderPaper();
   $("status").className = "status";
-  $("status").textContent = "샘플 데이터를 넣었습니다. 협력사 정보와 항목을 실제 값으로 바꿔 쓰세요.";
-  ev("sample_load", { country: key });
+  $("status").textContent = "샘플 데이터를 넣었습니다. 협력사 정보와 행을 실제 값으로 바꿔 쓰세요.";
+  ev("sample_load", { country: key, mode: mode });
 });
+
 $("csvBtn").addEventListener("click", function(){
-  var csv = "Item,Qty,Price\nQ4 license fee,10,450\nSupport hours,5,120\nSetup fee,1,500\n";
+  var csv = (mode === "roy")
+    ? "Product,Territory,Net Sales,Royalty Rate,Withholding Tax\nSeoul Blade Q4,Vietnam,48200,12,10\nSeoul Blade Q4,Thailand,12800,12,10\nPuzzle Garden Q4,Indonesia,21500,10,10\n"
+    : "Item,Qty,Price\nQ4 license fee,10,450\nSupport hours,5,120\nSetup fee,1,500\n";
   var a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
-  a.download = "sample-sales-report.csv";
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type:"text/csv;charset=utf-8;" }));
+  a.download = (mode === "roy") ? "royalty-report-sample.csv" : "sample-sales-report.csv";
   a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 });
 $("clearBtn").addEventListener("click", function(){
-  items = [{ desc: "", qty: 1, price: 0 }];
+  items = (mode === "roy") ? [{desc:"", country:"", sales:0, pct:num($("royPct").value), tax:"", qty:1, price:0}]
+                           : [{desc:"", country:"", sales:0, pct:0, qty:1, price:0}];
   renderRows(); renderPaper();
   $("status").className = "status";
-  $("status").textContent = "항목을 비웠습니다.";
-});
-$("pasteBtn").addEventListener("click", function(){
-  var v = $("paste").value;
-  if(!v.trim()){ $("status").className = "status err"; $("status").textContent = "붙여넣은 내용이 없습니다."; return; }
-  var r = parseTable(v);
-  setItems(r.rows, "붙여넣은 표", "paste");
+  $("status").textContent = "행을 비웠습니다.";
 });
 
-function readFile(file){
-  var fr = new FileReader();
-  fr.onload = function(){
-    var buf = fr.result;
-    var text = new TextDecoder("utf-8", { fatal: false }).decode(buf);
-    if(text.indexOf("\uFFFD") >= 0){
-      try{ text = new TextDecoder("euc-kr").decode(buf); }catch(e){}
-    }
-    var r = parseTable(text);
-    setItems(r.rows, file.name + " (구분자 " + (r.delim === "\t" ? "탭" : r.delim) + ")", "file");
-  };
-  fr.readAsArrayBuffer(file);
-}
+/* 붙여넣기 */
+$("pasteBtn").addEventListener("click", function(){
+  var v = $("paste").value;
+  if(!v.trim()){
+    $("status").className = "status err";
+    $("status").textContent = "붙여넣은 내용이 없습니다.";
+    return;
+  }
+  var aoa = textToAoa(v);
+  TBL = {kind:"text", name:"붙여넣은 표", sheets:null, aoa:[], cols:0, headRow:-1};
+  fillSheetUI();
+  loadTable(aoa, "붙여넣은 표");
+});
+
+/* 파일 */
 $("file").addEventListener("change", function(e){
   if(e.target.files && e.target.files[0]) readFile(e.target.files[0]);
 });
@@ -938,15 +1627,46 @@ drop.addEventListener("drop", function(e){
   if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
 });
 
+/* 매핑 */
+$("sheet").addEventListener("change", function(){ loadSheet(+this.value); });
+$("headRow").addEventListener("change", function(){
+  if(!TBL) return;
+  TBL.headRow = +this.value;
+  fillSelects();
+  setMapSelects(autoMap());
+  renderPreview();
+});
+$("mapApply").addEventListener("click", function(){ applyMapping(false); });
+$("mapAuto").addEventListener("click", function(){
+  if(!TBL) return;
+  TBL.headRow = detectHeadRow(TBL.aoa);
+  $("headRow").value = String(TBL.headRow);
+  fillSelects();
+  setMapSelects(autoMap());
+  renderPreview();
+  applyMapping(true);
+});
+$("royPct").addEventListener("input", function(){
+  if(!TBL) return;
+  if($("mPct").value === "-1") applyMapping(true);
+});
+
 $("printBtn").addEventListener("click", function(){
   var t = totals();
-  ev("invoice_print", { country: $("preset").value, total: Math.round(t.total), currency: R.currency });
+  ev("invoice_print", { mode: mode, country: $("preset").value, total: Math.round(t.total), currency: R.currency });
   window.print();
 });
 $("copyBtn").addEventListener("click", function(){
   var t = totals();
-  var line = ($("invNo").value || "INVOICE") + " · " + $("to").value.split("\n")[0] + " · " +
-             fmtMoney(t.sub) + " + " + fmtMoney(t.tax) + " = " + fmtMoney(t.total);
+  var line;
+  if(mode === "roy"){
+    line = ($("invNo").value || "ROYALTY") + " · " + $("to").value.split("\n")[0] + " · " +
+           fmtMoney(t.sales) + " × " + fmtPct((t.sales ? (t.sub / t.sales * 100) : 0)) + " = " + fmtMoney(t.sub) +
+           " (세액 " + fmtMoney(t.tax) + ", 합계 " + fmtMoney(t.total) + ")";
+  } else {
+    line = ($("invNo").value || "INVOICE") + " · " + $("to").value.split("\n")[0] + " · " +
+           fmtMoney(t.sub) + " + " + fmtMoney(t.tax) + " = " + fmtMoney(t.total);
+  }
   var done = function(){
     $("copyBtn").textContent = "복사됨";
     setTimeout(function(){ $("copyBtn").textContent = "합계 복사"; }, 1600);
@@ -989,15 +1709,24 @@ if(f){
     }, 1500);
   });
 }
+}
 
 /* init */
 (function init(){
   var t = new Date();
   var iso = t.getFullYear() + "-" + String(t.getMonth()+1).padStart(2,"0") + "-" + String(t.getDate()).padStart(2,"0");
   $("invDate").value = iso;
-  applyPreset("US", { samples: true });
+  $("from").value = "";
+  applyPreset("US", { samples:true });
   $("invNo").value = "INV-US-" + iso.replace(/-/g,"").slice(0,6) + "-01";
+  if(!$("bankName").value) $("bankName").value = DEFAULT_BANK.name;
+  if(!$("bankHolder").value) $("bankHolder").value = DEFAULT_BANK.holder;
+  if(!$("bankAcct").value) $("bankAcct").value = DEFAULT_BANK.acct;
+  if(!$("bankSwift").value) $("bankSwift").value = DEFAULT_BANK.swift;
   autoDue();
+  bindFields();
+  bind();
+  setMode("inv");
   renderPaper();
 })();
 })();
