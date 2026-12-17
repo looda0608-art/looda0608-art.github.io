@@ -322,6 +322,10 @@ table.d td:first-child{white-space:normal}
 
 .formula code,details.json textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace}
 
+/* the preview column must be allowed to shrink below the paper width */
+.layout > aside{min-width:0}
+.preview{min-width:0}
+
 </style>
 <style id="pageStyle">@media print{@page{size:A4;margin:14mm}}</style>
 </head>
