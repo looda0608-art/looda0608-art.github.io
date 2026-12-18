@@ -207,13 +207,14 @@
     var trig = D.querySelector('#langBtn, .langbtn, #btnEn, #langSwitch');
     if (trig && trig.parentNode) {
       var c = trig.cloneNode(true);
-      trig.parentNode.replaceChild(c, trig);
-      c.setAttribute('id', 'i18n-trigger');
-      c.textContent = EN ? '한국어' : 'EN';
-      c.setAttribute('aria-label', EN ? '한국어로 보기' : 'View in English');
       c.setAttribute('data-i18n-ignore', '');
       c.addEventListener('click', function () { goto(EN ? 'ko' : 'en'); });
-      tip(trig.parentNode, c);
+      trig.parentNode.replaceChild(c, trig);
+      if (/^(BUTTON)$/.test(c.tagName)) {
+        c.textContent = EN ? '한국어' : 'EN';
+        c.setAttribute('aria-label', EN ? '한국어로 보기' : 'View in English');
+      }
+      tip(c.parentNode, c);
       return;
     }
 
