@@ -1,0 +1,1034 @@
+{
+ "meta": {
+  "source": "https://d2r.org/data/terror-zones (Diablo II: Resurrected build 3.4.95032)",
+  "tierBasis": "인벤·트레디아 공포의 영역 등급(아이템·경험치), Maxroll, diablo2.io, d2db 커뮤니티 티어리스트를 종합해 S/A/B/C 4단계로 압축",
+  "patch": "3.4.95032",
+  "season": 16,
+  "updated": "2026-12-18",
+  "immunityNote": "Hell 난이도에서 각 지역 몬스터 풀에 등장하는 면역 계열(개체 수 아님)"
+ },
+ "zones": [
+  {
+   "slug": "arcane-sanctuary",
+   "ko": "하렘 · 비전의 성역",
+   "en": "Harem & Arcane Sanctuary",
+   "act": 2,
+   "tier": "B",
+   "hell": [
+    78,
+    79
+   ],
+   "immunities": [
+    "fire",
+    "cold",
+    "lightning",
+    "physical",
+    "poison"
+   ],
+   "areasEn": [
+    "Arcane Sanctuary",
+    "Harem Level 1",
+    "Harem Level 2",
+    "Palace Cellar Level 1",
+    "Palace Cellar Level 2",
+    "Palace Cellar Level 3"
+   ],
+   "areasKo": [
+    "비전의 성역",
+    "하렘 1층",
+    "하렘 2층",
+    "궁전 지하 1층",
+    "궁전 지하 2층",
+    "궁전 지하 3층"
+   ],
+   "tipKo": "하렘·궁전 지하까지 포함돼 경로가 길고 정예가 흩어져 있다.",
+   "tipEn": "Harem, Palace Cellar and Arcane Sanctuary — long route with scattered elites."
+  },
+  {
+   "slug": "arreat-plateau",
+   "ko": "아리앗 고원 · 아케론의 구덩이",
+   "en": "Arreat Plateau & Pit of Acheron",
+   "act": 5,
+   "tier": "C",
+   "hell": [
+    81,
+    85
+   ],
+   "immunities": [
+    "fire",
+    "cold",
+    "poison",
+    "lightning",
+    "physical",
+    "magic"
+   ],
+   "areasEn": [
+    "Arreat Plateau",
+    "Pit of Acheron"
+   ],
+   "areasKo": [
+    "아리앗 고원",
+    "아케론의 구덩이"
+   ],
+   "tipKo": "아리앗 고원·아케론의 구덩이. 밀도가 고르지 않다.",
+   "tipEn": "Arreat Plateau and Pit of Acheron — uneven density."
+  },
+  {
+   "slug": "barracks",
+   "ko": "병영 · 감옥",
+   "en": "Barracks & Jail",
+   "act": 1,
+   "tier": "A",
+   "hell": [
+    70,
+    71
+   ],
+   "immunities": [
+    "fire",
+    "cold",
+    "poison",
+    "physical",
+    "lightning"
+   ],
+   "areasEn": [
+    "Barracks",
+    "Jail Level 1",
+    "Jail Level 2",
+    "Jail Level 3"
+   ],
+   "areasKo": [
+    "병영",
+    "감옥 1층",
+    "감옥 2층",
+    "감옥 3층"
+   ],
+   "tipKo": "감옥 3층과 병영. 좁은 동선이지만 정예 비중이 높다.",
+   "tipEn": "Jail 1–3 and Barracks — narrow but elite-heavy."
+  },
+  {
+   "slug": "black-marsh",
+   "ko": "검은 습지 · 잊힌 탑",
+   "en": "Black Marsh & Forgotten Tower",
+   "act": 1,
+   "tier": "S",
+   "hell": [
+    69,
+    81
+   ],
+   "immunities": [
+    "fire",
+    "lightning",
+    "poison",
+    "cold",
+    "physical"
+   ],
+   "areasEn": [
+    "Black Marsh",
+    "Hole Level 1",
+    "Hole Level 2",
+    "Forgotten Tower",
+    "Tower Cellar Level 1",
+    "Tower Cellar Level 2",
+    "Tower Cellar Level 3",
+    "Tower Cellar Level 4",
+    "Tower Cellar Level 5"
+   ],
+   "areasKo": [
+    "검은 습지",
+    "구렁 1층",
+    "구렁 2층",
+    "잊힌 탑",
+    "탑 지하 1층",
+    "탑 지하 2층",
+    "탑 지하 3층",
+    "탑 지하 4층",
+    "탑 지하 5층"
+   ],
+   "tipKo": "잊힌 탑 5층·구렁까지 한 묶음. 카운테스 룬 파밍과 경험치를 같이 노린다.",
+   "tipEn": "Tower Cellars 1–5 and the Hole in one go — Countess rune runs plus XP."
+  },
+  {
+   "slug": "blood-moor",
+   "ko": "핏빛 황무지 · 악의 소굴",
+   "en": "Blood Moor & Den of Evil",
+   "act": 1,
+   "tier": "C",
+   "hell": [
+    67,
+    79
+   ],
+   "immunities": [
+    "cold",
+    "fire"
+   ],
+   "areasEn": [
+    "Blood Moor",
+    "Den of Evil"
+   ],
+   "areasKo": [
+    "핏빛 황무지",
+    "악의 소굴"
+   ],
+   "tipKo": "초반 지역. 밀도·동선 모두 최하라 파밍 시간은 아깝다.",
+   "tipEn": "Starting zone. Lowest density and layout — skip."
+  },
+  {
+   "slug": "bloody-foothills",
+   "ko": "핏빛 언덕 · 혹한의 고산지",
+   "en": "Bloody Foothills & Frigid Highlands",
+   "act": 5,
+   "tier": "B",
+   "hell": [
+    80,
+    85
+   ],
+   "immunities": [
+    "fire",
+    "cold",
+    "lightning",
+    "poison",
+    "physical"
+   ],
+   "areasEn": [
+    "Bloody Foothills",
+    "Frigid Highlands",
+    "Abaddon"
+   ],
+   "areasKo": [
+    "핏빛 언덕",
+    "혹한의 고산지",
+    "아바돈"
+   ],
+   "tipKo": "핏빛 언덕·혹한의 고산지·아바돈. 줄타기 보스 3명과 정예가 나온다.",
+   "tipEn": "Bloody Foothills, Frigid Highlands and Abaddon — three hill bosses."
+  },
+  {
+   "slug": "burial-grounds",
+   "ko": "매장지 · 묘실 · 영묘",
+   "en": "Burial Grounds, Crypt & Mausoleum",
+   "act": 1,
+   "tier": "C",
+   "hell": [
+    80,
+    85
+   ],
+   "immunities": [
+    "lightning"
+   ],
+   "areasEn": [
+    "Burial Grounds",
+    "Crypt",
+    "Mausoleum"
+   ],
+   "areasKo": [
+    "매장지",
+    "묘실",
+    "영묘"
+   ],
+   "tipKo": "무덤 세 곳이 흩어져 있어 이동 시간이 길다.",
+   "tipEn": "Three spread-out tombs mean lots of running."
+  },
+  {
+   "slug": "cathedral",
+   "ko": "대성당 · 지하 묘지",
+   "en": "Cathedral & Catacombs",
+   "act": 1,
+   "tier": "S",
+   "hell": [
+    72,
+    73
+   ],
+   "immunities": [
+    "fire",
+    "lightning",
+    "physical",
+    "cold"
+   ],
+   "areasEn": [
+    "Cathedral",
+    "Catacombs Level 1",
+    "Catacombs Level 2",
+    "Catacombs Level 3",
+    "Catacombs Level 4",
+    "Inner Cloister"
+   ],
+   "areasKo": [
+    "대성당",
+    "지하 묘지 1층",
+    "지하 묘지 2층",
+    "지하 묘지 3층",
+    "지하 묘지 4층",
+    "내부 회랑"
+   ],
+   "tipKo": "대성당·지하 묘지 4층·내부 회랑. 안다리엘과 정예 밀도가 최상급이다.",
+   "tipEn": "Cathedral, Catacombs 1–4 and Inner Cloister — top-tier density and Andariel."
+  },
+  {
+   "slug": "city-of-the-damned",
+   "ko": "저주받은 자들의 도시 · 불길의 강",
+   "en": "City of the Damned & River of Flame",
+   "act": 4,
+   "tier": "A",
+   "hell": [
+    84,
+    85
+   ],
+   "immunities": [
+    "lightning",
+    "poison",
+    "cold",
+    "fire"
+   ],
+   "areasEn": [
+    "City of the Damned",
+    "River of Flame"
+   ],
+   "areasKo": [
+    "저주받은 자들의 도시",
+    "불길의 강"
+   ],
+   "tipKo": "저주받은 자들의 도시·불길의 강. 헵하스토와 정예가 쏠쏠하다.",
+   "tipEn": "City of the Damned and River of Flame — Hephasto and elites."
+  },
+  {
+   "slug": "cold-plains",
+   "ko": "차가운 평야 · 동굴",
+   "en": "Cold Plains & Cave",
+   "act": 1,
+   "tier": "A",
+   "hell": [
+    68,
+    78
+   ],
+   "immunities": [
+    "lightning",
+    "cold",
+    "fire"
+   ],
+   "areasEn": [
+    "Cold Plains",
+    "Cave Level 1",
+    "Cave Level 2"
+   ],
+   "areasKo": [
+    "차가운 평야",
+    "동굴 1층",
+    "동굴 2층"
+   ],
+   "tipKo": "동굴 2층까지 짧고 정예가 꾸준해 초·중반 파밍에 무난하다.",
+   "tipEn": "Short run through Cave 1–2 with steady elites."
+  },
+  {
+   "slug": "crystalline-passage",
+   "ko": "수정 동굴 · 얼어붙은 강",
+   "en": "Crystalline Passage & Frozen River",
+   "act": 5,
+   "tier": "A",
+   "hell": [
+    82,
+    83
+   ],
+   "immunities": [
+    "cold",
+    "poison",
+    "physical",
+    "lightning",
+    "fire"
+   ],
+   "areasEn": [
+    "Crystalline Passage",
+    "Frozen River"
+   ],
+   "areasKo": [
+    "수정 동굴",
+    "얼어붙은 강"
+   ],
+   "tipKo": "수정 동굴·얼어붙은 강. 프로즌스타인과 정예가 꾸준하다.",
+   "tipEn": "Crystalline Passage and Frozen River — Frozenstein and steady elites."
+  },
+  {
+   "slug": "dark-wood",
+   "ko": "어둠숲 · 지하 통로",
+   "en": "Dark Wood & Underground Passage",
+   "act": 1,
+   "tier": "B",
+   "hell": [
+    68,
+    85
+   ],
+   "immunities": [
+    "fire",
+    "cold",
+    "poison",
+    "lightning"
+   ],
+   "areasEn": [
+    "Dark Wood",
+    "Underground Passage Level 1",
+    "Underground Passage Level 2"
+   ],
+   "areasKo": [
+    "어둠숲",
+    "지하 통로 1층",
+    "지하 통로 2층"
+   ],
+   "tipKo": "지하 통로 1~2층 동선이 짧아 무난하게 한 바퀴 돌 수 있다.",
+   "tipEn": "Compact Underground Passage loop — a solid middle pick."
+  },
+  {
+   "slug": "dry-hills",
+   "ko": "메마른 언덕 · 망자의 전당",
+   "en": "Dry Hills & Halls of the Dead",
+   "act": 2,
+   "tier": "A",
+   "hell": [
+    76,
+    82
+   ],
+   "immunities": [
+    "cold",
+    "fire",
+    "lightning",
+    "poison"
+   ],
+   "areasEn": [
+    "Dry Hills",
+    "Halls of the Dead Level 1",
+    "Halls of the Dead Level 2",
+    "Halls of the Dead Level 3"
+   ],
+   "areasKo": [
+    "메마른 언덕",
+    "망자의 전당 1층",
+    "망자의 전당 2층",
+    "망자의 전당 3층"
+   ],
+   "tipKo": "망자의 전당 3층까지 정예가 꾸준해 안정적이다.",
+   "tipEn": "Halls of the Dead 1–3 with steady elites."
+  },
+  {
+   "slug": "durance-of-hate-level-1",
+   "ko": "증오의 억류지",
+   "en": "Durance of Hate",
+   "act": 3,
+   "tier": "A",
+   "hell": [
+    83,
+    83
+   ],
+   "immunities": [
+    "poison",
+    "cold",
+    "lightning"
+   ],
+   "areasEn": [
+    "Durance of Hate Level 1",
+    "Durance of Hate Level 2",
+    "Durance of Hate Level 3"
+   ],
+   "areasKo": [
+    "증오의 억류지 1층",
+    "증오의 억류지 2층",
+    "증오의 억류지 3층"
+   ],
+   "tipKo": "증오의 억류지 1~3층. 메피스토 동선이 짧아 아이템 파밍에 좋다.",
+   "tipEn": "Durance 1–3 — short Mephisto route for item farming."
+  },
+  {
+   "slug": "far-oasis",
+   "ko": "머나먼 오아시스 · 구더기 굴",
+   "en": "Far Oasis & Maggot Lair",
+   "act": 2,
+   "tier": "C",
+   "hell": [
+    76,
+    85
+   ],
+   "immunities": [
+    "lightning",
+    "poison",
+    "physical"
+   ],
+   "areasEn": [
+    "Far Oasis",
+    "Maggot Lair Level 1",
+    "Maggot Lair Level 2",
+    "Maggot Lair Level 3"
+   ],
+   "areasKo": [
+    "머나먼 오아시스",
+    "구더기 굴 1층",
+    "구더기 굴 2층",
+    "구더기 굴 3층"
+   ],
+   "tipKo": "구더기 굴이 길고 꼬여 있어 효율이 떨어진다.",
+   "tipEn": "Maggot Lair is long and winding — low efficiency."
+  },
+  {
+   "slug": "flayer-jungle",
+   "ko": "약탈자 밀림 · 약탈자 소굴",
+   "en": "Flayer Jungle & Flayer Dungeon",
+   "act": 3,
+   "tier": "S",
+   "hell": [
+    80,
+    85
+   ],
+   "immunities": [
+    "poison",
+    "lightning",
+    "cold",
+    "fire",
+    "physical"
+   ],
+   "areasEn": [
+    "Flayer Jungle",
+    "Flayer Dungeon Level 1",
+    "Flayer Dungeon Level 2",
+    "Flayer Dungeon Level 3",
+    "Swampy Pit Level 1",
+    "Swampy Pit Level 2",
+    "Swampy Pit Level 3"
+   ],
+   "areasKo": [
+    "약탈자 밀림",
+    "약탈자 소굴 1층",
+    "약탈자 소굴 2층",
+    "약탈자 소굴 3층",
+    "습한 구덩이 1층",
+    "습한 구덩이 2층",
+    "습한 구덩이 3층"
+   ],
+   "tipKo": "밀림·소굴·습한 구덩이까지 밀도가 최상급인 경험치 구간이다.",
+   "tipEn": "Jungle, Dungeon and Swampy Pit — top-tier XP density."
+  },
+  {
+   "slug": "frozen-tundra",
+   "ko": "얼어붙은 동토 · 지옥불 구덩이",
+   "en": "Frozen Tundra & Infernal Pit",
+   "act": 5,
+   "tier": "C",
+   "hell": [
+    81,
+    85
+   ],
+   "immunities": [
+    "fire",
+    "poison",
+    "cold",
+    "lightning",
+    "physical"
+   ],
+   "areasEn": [
+    "Frozen Tundra",
+    "Infernal Pit"
+   ],
+   "areasKo": [
+    "얼어붙은 동토",
+    "지옥불 구덩이"
+   ],
+   "tipKo": "얼어붙은 동토·지옥불 구덩이. 신규 구간이지만 밀도는 평범하다.",
+   "tipEn": "Frozen Tundra and Infernal Pit — newer areas with average density."
+  },
+  {
+   "slug": "glacial-trail",
+   "ko": "빙하의 길 · 부랑자의 동굴",
+   "en": "Glacial Trail & Drifter Cavern",
+   "act": 5,
+   "tier": "A",
+   "hell": [
+    83,
+    85
+   ],
+   "immunities": [
+    "cold",
+    "poison",
+    "lightning",
+    "physical",
+    "fire"
+   ],
+   "areasEn": [
+    "Glacial Trail",
+    "Drifter Cavern"
+   ],
+   "areasKo": [
+    "빙하의 길",
+    "부랑자의 동굴"
+   ],
+   "tipKo": "빙하의 길·부랑자의 동굴. 본소우 브레이커와 정예가 나온다.",
+   "tipEn": "Glacial Trail and Drifter Cavern — Bonesaw Breaker and elites."
+  },
+  {
+   "slug": "great-marsh",
+   "ko": "거대 습지",
+   "en": "Great Marsh",
+   "act": 3,
+   "tier": "B",
+   "hell": [
+    80,
+    80
+   ],
+   "immunities": [
+    "fire",
+    "cold",
+    "lightning"
+   ],
+   "areasEn": [
+    "Great Marsh"
+   ],
+   "areasKo": [
+    "거대 습지"
+   ],
+   "tipKo": "단일 지역이지만 넓고 밀도가 낮은 편이다.",
+   "tipEn": "Single, widespread zone with modest density."
+  },
+  {
+   "slug": "kurast-bazaar",
+   "ko": "쿠라스트 시장 · 하부/상부 쿠라스트",
+   "en": "Kurast Bazaar & Kurast",
+   "act": 3,
+   "tier": "S",
+   "hell": [
+    80,
+    85
+   ],
+   "immunities": [
+    "cold",
+    "lightning",
+    "poison",
+    "fire",
+    "magic",
+    "physical"
+   ],
+   "areasEn": [
+    "Kurast Bazaar",
+    "Lower Kurast",
+    "Upper Kurast",
+    "Kurast Causeway",
+    "Sewers Level 1",
+    "Sewers Level 2",
+    "Ruined Temple",
+    "Disused Fane",
+    "Forgotten Reliquary",
+    "Forgotten Temple",
+    "Ruined Fane",
+    "Disused Reliquary"
+   ],
+   "areasKo": [
+    "쿠라스트 시장",
+    "하부 쿠라스트",
+    "상부 쿠라스트",
+    "쿠라스트 둑길",
+    "하수도 1층",
+    "하수도 2층",
+    "허물어진 사원",
+    "버려진 교회당",
+    "잊힌 성물실",
+    "잊힌 사원",
+    "허물어진 교회당",
+    "버려진 성물실"
+   ],
+   "tipKo": "쿠라스트 시장·하부/상부·사원 12개 지역이 한 묶음으로 강력하다.",
+   "tipEn": "Twelve Kurast areas in one window — one of the strongest clusters."
+  },
+  {
+   "slug": "lost-city",
+   "ko": "잊힌 도시 · 고대 토굴",
+   "en": "Lost City & Ancient Tunnels",
+   "act": 2,
+   "tier": "A",
+   "hell": [
+    77,
+    85
+   ],
+   "immunities": [
+    "cold",
+    "fire",
+    "magic",
+    "lightning",
+    "poison"
+   ],
+   "areasEn": [
+    "Lost City",
+    "Valley of Snakes",
+    "Claw Viper Temple Level 1",
+    "Claw Viper Temple Level 2",
+    "Ancient Tunnels"
+   ],
+   "areasKo": [
+    "잊힌 도시",
+    "뱀의 골짜기",
+    "발톱 독사 사원 1층",
+    "발톱 독사 사원 2층",
+    "고대 토굴"
+   ],
+   "tipKo": "잊힌 도시·고대 토굴·뱀의 골짜기. 고대 토굴은 면역이 적어 빌드를 덜 가린다.",
+   "tipEn": "Lost City, Ancient Tunnels and Valley of Snakes — few immunities in the Tunnels."
+  },
+  {
+   "slug": "nihlathaks-temple",
+   "ko": "니흘라탁의 사원",
+   "en": "Nihlathak's Temple & Halls",
+   "act": 5,
+   "tier": "A",
+   "hell": [
+    83,
+    84
+   ],
+   "immunities": [
+    "lightning",
+    "poison",
+    "cold",
+    "fire",
+    "physical",
+    "magic"
+   ],
+   "areasEn": [
+    "Nihlathak's Temple",
+    "Halls of Anguish",
+    "Halls of Pain",
+    "Halls of Vaught"
+   ],
+   "areasKo": [
+    "니흘라탁의 사원",
+    "고뇌의 전당",
+    "고통의 전당",
+    "보트의 전당"
+   ],
+   "tipKo": "니흘라탁 사원·전당 4곳. 피들스킨과 니흘라탁을 빠르게 본다.",
+   "tipEn": "Temple plus three Halls — quick Pindleskin and Nihlathak."
+  },
+  {
+   "slug": "outer-steppes",
+   "ko": "평원 외곽 · 절망의 평원",
+   "en": "Outer Steppes & Plains of Despair",
+   "act": 4,
+   "tier": "A",
+   "hell": [
+    82,
+    83
+   ],
+   "immunities": [
+    "lightning",
+    "fire",
+    "cold",
+    "poison"
+   ],
+   "areasEn": [
+    "Outer Steppes",
+    "Plains of Despair"
+   ],
+   "areasKo": [
+    "평원 외곽",
+    "절망의 평원"
+   ],
+   "tipKo": "평원 외곽·절망의 평원. 이주얼과 정예 밀도가 좋다.",
+   "tipEn": "Outer Steppes and Plains of Despair — Izual plus solid elites."
+  },
+  {
+   "slug": "rocky-waste",
+   "ko": "바위투성이 황무지 · 바위 무덤",
+   "en": "Rocky Waste & Stony Tomb",
+   "act": 2,
+   "tier": "S",
+   "hell": [
+    75,
+    85
+   ],
+   "immunities": [
+    "lightning",
+    "cold",
+    "fire",
+    "poison"
+   ],
+   "areasEn": [
+    "Rocky Waste",
+    "Stony Tomb Level 1",
+    "Stony Tomb Level 2"
+   ],
+   "areasKo": [
+    "바위투성이 황무지",
+    "바위 무덤 1층",
+    "바위 무덤 2층"
+   ],
+   "tipKo": "바위 무덤 2층과 황무지가 한 묶음. 동선 대비 밀도가 좋다.",
+   "tipEn": "Stony Tomb 1–2 plus the wasteland — strong density for the route."
+  },
+  {
+   "slug": "sewers-level-1",
+   "ko": "하수도",
+   "en": "Lut Gholein Sewers",
+   "act": 2,
+   "tier": "A",
+   "hell": [
+    74,
+    75
+   ],
+   "immunities": [
+    "fire",
+    "poison",
+    "cold"
+   ],
+   "areasEn": [
+    "Sewers Level 1",
+    "Sewers Level 2",
+    "Sewers Level 3"
+   ],
+   "areasKo": [
+    "하수도 1층",
+    "하수도 2층",
+    "하수도 3층"
+   ],
+   "tipKo": "2막 하수도 3층. 라다먼트와 정예 위주로 동선이 짧다.",
+   "tipEn": "Act 2 Sewers 1–3 — short route, Radament and elites."
+  },
+  {
+   "slug": "spider-forest",
+   "ko": "거미 숲 · 거미 동굴",
+   "en": "Spider Forest & Spider Cavern",
+   "act": 3,
+   "tier": "A",
+   "hell": [
+    79,
+    85
+   ],
+   "immunities": [
+    "lightning",
+    "poison",
+    "cold",
+    "fire"
+   ],
+   "areasEn": [
+    "Spider Forest",
+    "Arachnid Lair",
+    "Spider Cavern"
+   ],
+   "areasKo": [
+    "거미 숲",
+    "독거미 둥지",
+    "거미 동굴"
+   ],
+   "tipKo": "거미 숲·동굴·독거미 둥지. 번개 면역이 적어 번개 빌드가 편하다.",
+   "tipEn": "Spider Forest, Cavern and Arachnid Lair — few lightning immunes."
+  },
+  {
+   "slug": "stony-field",
+   "ko": "바위 벌판 · 트리스트럼",
+   "en": "Stony Field & Tristram",
+   "act": 1,
+   "tier": "C",
+   "hell": [
+    68,
+    76
+   ],
+   "immunities": [
+    "lightning",
+    "poison",
+    "cold",
+    "fire"
+   ],
+   "areasEn": [
+    "Stony Field",
+    "Tristram"
+   ],
+   "areasKo": [
+    "바위 벌판",
+    "트리스트럼"
+   ],
+   "tipKo": "트리스트럼은 좁고 바위 벌판은 넓어 밀도가 고르지 않다.",
+   "tipEn": "Tristram is small; the open Stony Field drags density down."
+  },
+  {
+   "slug": "tal-rashas-tomb",
+   "ko": "신비술사의 협곡 · 탈 라샤의 무덤",
+   "en": "Canyon of the Magi & Tal Rasha's Tomb",
+   "act": 2,
+   "tier": "S",
+   "hell": [
+    79,
+    80
+   ],
+   "immunities": [
+    "cold",
+    "poison",
+    "physical",
+    "lightning",
+    "magic",
+    "fire"
+   ],
+   "areasEn": [
+    "Tal Rasha's Tomb",
+    "Tal Rasha's Chamber",
+    "Canyon of the Magi"
+   ],
+   "areasKo": [
+    "탈 라샤의 무덤",
+    "탈 라샤의 방",
+    "신비술사의 협곡"
+   ],
+   "tipKo": "경험치·아이템 모두 최상위. 일곱 무덤을 차례로 도는 대표 사냥터다.",
+   "tipEn": "Top-tier XP and drops — sweep all seven tombs."
+  },
+  {
+   "slug": "tamoe-highland",
+   "ko": "타모 고원 · 구덩이",
+   "en": "Tamoe Highland & The Pit",
+   "act": 1,
+   "tier": "S",
+   "hell": [
+    69,
+    85
+   ],
+   "immunities": [
+    "cold",
+    "lightning",
+    "fire",
+    "poison"
+   ],
+   "areasEn": [
+    "Tamoe Highland",
+    "Outer Cloister",
+    "Pit Level 1",
+    "Pit Level 2",
+    "Monastery Gate"
+   ],
+   "areasKo": [
+    "타모 고원",
+    "외부 회랑",
+    "구덩이 1층",
+    "구덩이 2층",
+    "수도원 정문"
+   ],
+   "tipKo": "구덩이 1~2층 정예 밀도가 핵심. 외부 회랑에서 진입이 빠르다.",
+   "tipEn": "The Pit Levels 1–2 carry elite density; quick from Outer Cloister."
+  },
+  {
+   "slug": "the-ancients-way",
+   "ko": "고대인의 길 · 얼음 지하실",
+   "en": "The Ancients' Way & Icy Cellar",
+   "act": 5,
+   "tier": "B",
+   "hell": [
+    82,
+    85
+   ],
+   "immunities": [
+    "cold",
+    "lightning",
+    "poison",
+    "physical"
+   ],
+   "areasEn": [
+    "The Ancients' Way",
+    "Icy Cellar"
+   ],
+   "areasKo": [
+    "고대인의 길",
+    "얼음 지하실"
+   ],
+   "tipKo": "고대인의 길·얼음 지하실. 스냅칩 섀터와 정예가 전부다.",
+   "tipEn": "The Ancients' Way and Icy Cellar — Snapchip Shatter and elites."
+  },
+  {
+   "slug": "the-chaos-sanctuary",
+   "ko": "혼돈의 성역",
+   "en": "The Chaos Sanctuary",
+   "act": 4,
+   "tier": "S",
+   "hell": [
+    85,
+    85
+   ],
+   "immunities": [
+    "lightning",
+    "cold",
+    "fire"
+   ],
+   "areasEn": [
+    "The Chaos Sanctuary"
+   ],
+   "areasKo": [
+    "혼돈의 성역"
+   ],
+   "tipKo": "봉인 보스 3명+디아블로. 경험치·아이템 모두 최상위 사냥터다.",
+   "tipEn": "Three seal bosses plus Diablo — best-in-class XP and loot."
+  },
+  {
+   "slug": "the-secret-cow-level",
+   "ko": "비밀의 젖소방 (카우방)",
+   "en": "The Secret Cow Level",
+   "act": 1,
+   "tier": "S",
+   "hell": [
+    81,
+    81
+   ],
+   "immunities": [],
+   "areasEn": [
+    "The Secret Cow Level"
+   ],
+   "areasKo": [
+    "비밀의 젖소방"
+   ],
+   "tipKo": "젖소 떼 밀도 최상급. 넓은 광역기와 화염·번개·독 빌드가 빠르다.",
+   "tipEn": "Best pure density in the game for AoE fire, lightning or poison builds."
+  },
+  {
+   "slug": "travincal",
+   "ko": "트라빈칼",
+   "en": "Travincal",
+   "act": 3,
+   "tier": "S",
+   "hell": [
+    82,
+    82
+   ],
+   "immunities": [
+    "cold"
+   ],
+   "areasEn": [
+    "Travincal"
+   ],
+   "areasKo": [
+    "트라빈칼"
+   ],
+   "tipKo": "의회원 3명을 짧은 동선으로 반복. 룬·장비 아이템 파밍의 정석.",
+   "tipEn": "Short Council loop — the classic rune and gear target."
+  },
+  {
+   "slug": "worldstone-keep-level-1",
+   "ko": "세계석 성채 · 파괴의 왕좌",
+   "en": "Worldstone Keep & Throne of Destruction",
+   "act": 5,
+   "tier": "S",
+   "hell": [
+    85,
+    85
+   ],
+   "immunities": [
+    "poison",
+    "cold",
+    "fire",
+    "lightning",
+    "magic",
+    "physical"
+   ],
+   "areasEn": [
+    "Worldstone Keep Level 1",
+    "Worldstone Keep Level 2",
+    "Worldstone Keep Level 3",
+    "Throne of Destruction",
+    "The Worldstone Chamber"
+   ],
+   "areasKo": [
+    "세계석 성채 1층",
+    "세계석 성채 2층",
+    "세계석 성채 3층",
+    "파괴의 왕좌",
+    "세계석 보관실"
+   ],
+   "tipKo": "세계석 성채 3층·파괴의 왕좌·보관실. 바알런 최상급 사냥터다.",
+   "tipEn": "Worldstone Keep 1–3, Throne and Chamber — the Baal run standard."
+  }
+ ]
+}

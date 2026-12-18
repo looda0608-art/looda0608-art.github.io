@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디아2R 공포의 영역 실시간 트래커 — 현재·다음 TZ, S티어 알림 (3.4·시즌16)</title>
+<meta name="description" content="디아블로2 레저렉션 공포의 영역(테러존)을 실시간으로 확인하는 무료 트래커. 지금 열린 공포의 영역과 다음 예정 구역, 남은 시간 카운트다운, S/A/B/C 티어 배지, 22 Nights of Terror 이벤트, S티어 브라우저 알림까지 한 화면에. 로그인·설치 없이 무료.">
+<meta name="keywords" content="디아2R 공포의 영역, 디아블로2 레저렉션 테러존, 공포의 영역 트래커, 테러존 실시간, 공포의 영역 시간표, 디아2 공포의 영역 티어, 공포의 영역 S티어, 카우방 테러존, 혼돈의 성역 테러존, 세계석 성채 테러존, 22 Nights of Terror, 공포의 밤 이벤트, 래더 시즌 16, 패치 3.4, d2r terror zone tracker">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0b0a07">
+<link rel="canonical" href="https://loodatools.com/d2r-tz/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg">
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="디아2R 공포의 영역 실시간 트래커">
+<meta property="og:title" content="디아2R 공포의 영역 실시간 트래커 — 현재·다음 TZ, S티어 알림">
+<meta property="og:description" content="지금 열린 공포의 영역과 다음 구역, 남은 시간, S/A/B/C 티어를 한 화면에. S티어가 뜨면 브라우저 알림과 소리로 알려 줍니다.">
+<meta property="og:url" content="https://loodatools.com/d2r-tz/">
+<meta property="og:image" content="https://loodatools.com/d2r-tz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="디아2R 공포의 영역 실시간 트래커 — 현재·다음 구역, S티어 알림">
+<meta name="twitter:image" content="https://loodatools.com/d2r-tz/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="디아2R 공포의 영역 실시간 트래커 — 현재·다음 TZ, S티어 알림">
+<meta name="twitter:description" content="현재·다음 테러존, 남은 시간, S/A/B/C 티어, S티어 알림. 로그인 없이 무료.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%98%88%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "디아2R 공포의 영역 실시간 트래커",
+      "alternateName": "D2R Terror Zone Tracker (KR) — current & next zone, tier badge, S-tier alert",
+      "url": "https://loodatools.com/d2r-tz/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": ["ko-KR", "en-US"],
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "디아블로 II: 레저렉션 3.4(래더 시즌 16)의 공포의 영역(테러존)을 실시간으로 보여 주는 무료 웹 트래커. 지금 열린 구역과 다음 예정 구역, 남은 시간 카운트다운, S/A/B/C 티어 배지, 22 Nights of Terror 이벤트 안내, S티어 및 지정 구역 브라우저 알림(소리 포함)을 제공합니다.",
+      "featureList": [
+        "현재 공포의 영역(구역·지역·막·티어)과 다음 예정 구역",
+        "다음 로테이션까지 남은 시간 카운트다운(서버 시각 기준 보정)",
+        "S/A/B/C 티어 배지와 34개 구역 티어표(막별 필터)",
+        "S티어·A티어 이상·지정 구역 브라우저 알림과 소리",
+        "22 Nights of Terror(공포의 22일 밤) 이벤트 기간·효과 안내",
+        "최근 12구간 공포의 영역 이력",
+        "한국어·영어 전환(?lang=en)",
+        "d2r.org 공개 트래커 데이터 5분 자동 갱신"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "공포의 영역은 몇 분마다 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "온라인 공포의 영역은 매시 정각(:00)과 30분(:30), 30분마다 바뀝니다. 단 2026년 12월 16일 04:00 ~ 2027년 1월 7일 04:00(KST)의 22 Nights of Terror 이벤트 기간에는 인기 19개 구역(7개 묶음)이 하루 종일 열려 있고, 매일 04:00(KST)에 창이 갱신됩니다."}},
+        {"@type": "Question", "name": "이 트래커의 데이터는 어디서 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "d2r.org의 공개 공포의 영역 트래커 API(게임 서버에서 판독한 공포의 영역 프레임과 배틀넷 공지)를 GitHub Actions가 5분마다 받아 data/tz.json으로 저장하고, 이 페이지가 60초마다 다시 읽습니다. Blizzard 공식 API가 아니므로 반영에 몇 분의 지연이 있을 수 있고, 인게임 /terrorized 명령어가 최종 기준입니다."}},
+        {"@type": "Question", "name": "싱글플레이(오프라인) 공포의 영역도 보이나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 페이지는 온라인 공포의 영역만 다룹니다. 싱글플레이(오프라인) 공포의 영역은 로컬 시드와 컴퓨터 시계로 따로 정해져 온라인 일정과 다릅니다."}},
+        {"@type": "Question", "name": "공포의 영역은 어떻게 켜나요?", "acceptedAnswer": {"@type": "Answer", "text": "확장팩 캐릭터로 해당 난이도의 바알을 쓰러뜨린 뒤, 게임 생성 화면에서 공포의 영역 옵션을 켜면 됩니다. 게임에 들어가면 대화창에 현재 구역이 표시되고, 가까운 순간이동진 이름이 보라색으로 바뀝니다."}},
+        {"@type": "Question", "name": "공포의 영역에서 몬스터 레벨과 드랍은 얼마나 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "몬스터 레벨은 게임 생성자 레벨 +2, 또는 지역 고유 레벨 중 높은 쪽으로 오르며 난이도별 상한이 있습니다(노말 45, 나이트메어 71, 지옥 96). 챔피언은 +4(최대 47/73/98), 유니크는 +5(최대 48/74/99)입니다. 경험치는 +25%가 붙고, 드랍 테이블(TC)이 오른 몬스터 레벨에 맞춰져 낮은 지역에서도 고레벨 아이템이 나옵니다."}},
+        {"@type": "Question", "name": "티어(S/A/B/C)는 무슨 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "경험치와 아이템 효율에 대한 커뮤니티 티어리스트(인벤·트레디아 등급, Maxroll, diablo2.io, d2db)를 종합해 S/A/B/C 4단계로 압축한 참고값입니다. 내 빌드의 면역 계열에 따라 C티어가 S티어보다 빠를 수도 있으니, 지옥 면역 계열을 함께 확인하세요."}},
+        {"@type": "Question", "name": "S티어 알림은 어떻게 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "알림 카드에서 '알림 켜기'를 누르고 브라우저 알림 권한을 허용하면, 이 페이지가 열려 있는 동안 60초마다 데이터를 다시 읽어 새로 열린 구역이 S티어(또는 직접 고른 구역)일 때 브라우저 알림과 소리로 알려 줍니다. 모바일 브라우저는 백그라운드 탭 알림을 제한할 수 있습니다."}},
+        {"@type": "Question", "name": "22 Nights of Terror 이벤트는 언제까지인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 15일 11:00 PST(한국 시간 12월 16일 04:00)부터 2027년 1월 6일 11:00 PST(한국 시간 1월 7일 04:00)까지입니다. 이벤트 기간에는 공포의 영역 경험치 +25% 추가, 영웅 매직 파인드 +250, 인기 19개 구역(7개 묶음) 하루 종일 개방이 적용되며, 끝나면 30분 로테이션이 재개됩니다."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://loodatools.com/"},
+        {"@type": "ListItem", "position": 2, "name": "디아2R 공포의 영역 실시간 트래커", "item": "https://loodatools.com/d2r-tz/"}
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{--bg:#0b0a07;--panel:#15120c;--panel2:#110f0a;--line:#2a2318;--line2:#3a3020;
+  --text:#efe6d3;--muted:#a2977f;--gold:#f0c46a;--gold2:#ffd98a;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82;
+  --s:#ffcf5a;--a:#b79cff;--b:#6fd6c8;--c:#9aa3ad;--red:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:960px;padding:14px 12px 40px;background:radial-gradient(900px 420px at 50% -160px,#2a2213 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#e3c07a}
+header{text-align:center;padding:2px 0 8px;position:relative}
+.topline{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;min-height:26px}
+.badge{font-size:11.3px;font-weight:800;color:var(--gold2);border:1px solid var(--line2);background:var(--panel2);border-radius:999px;padding:3px 10px}
+.badge em{font-style:normal;color:var(--muted);font-weight:700}
+.langbtn{position:absolute;right:0;top:0;appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--gold);
+  font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
+h1{font-size:clamp(19px,5.1vw,27px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.3}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:12.7px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.lead{background:linear-gradient(180deg,#1b160d,#14110b);border:1px solid var(--line2)}
+.lead p{margin:0;font-size:14.2px;line-height:1.6}
+.lead b{color:var(--gold2)}
+h2{font-size:16.5px;margin:0 0 9px;letter-spacing:-.01em}
+h3{font-size:14.5px;margin:14px 0 6px;color:var(--gold2)}
+.statusbar{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 2px 6px}
+.live{display:inline-flex;align-items:center;gap:5px;color:var(--ok);font-weight:800}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 0 rgba(126,226,168,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(126,226,168,.55)}70%{box-shadow:0 0 0 7px rgba(126,226,168,0)}100%{box-shadow:0 0 0 0 rgba(126,226,168,0)}}
+.live.off{color:var(--warn)}.live.off i{background:var(--warn);animation:none}
+.statusbar .sp{flex:1 1 auto}
+.mini{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--gold2);font:inherit;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer}
+.mini:hover{border-color:var(--gold)}
+.cur-top{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.cur-top h2{margin:0;font-size:17px}
+.eventpill{font-size:11.5px;font-weight:900;color:#2a1400;background:linear-gradient(90deg,#ffcf5a,#ff9d6b);border-radius:999px;padding:3px 10px}
+.cdrow{display:flex;align-items:flex-end;gap:10px 16px;flex-wrap:wrap;margin:6px 0 4px}
+.cdbox{background:#0f0d08;border:1px solid var(--line2);border-radius:14px;padding:10px 14px;min-width:190px;flex:1 1 230px}
+.cdk{display:block;font-size:11.3px;color:var(--muted);font-weight:800;letter-spacing:.01em}
+.cdv{display:block;font-size:clamp(30px,8.2vw,42px);font-weight:900;color:var(--gold2);line-height:1.08;letter-spacing:-.02em}
+.cdv small{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0}
+.cdn{display:block;font-size:11.6px;color:var(--muted);margin-top:3px}
+.pbar{height:6px;background:#1a160e;border-radius:999px;overflow:hidden;margin:8px 0 2px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0c46a,#e0653b);border-radius:999px;transition:width .5s linear}
+.nowbar{margin:8px 0 2px;font-size:12.8px;color:var(--text);background:#1a1409;border:1px dashed #5a4520;border-radius:11px;padding:8px 10px;line-height:1.5}
+.nowbar b{color:var(--gold2)}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:9px;margin-top:10px}
+.zcard{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0}
+.zcard.t-S{border-color:#6b5320;background:linear-gradient(180deg,#1d1609,#13100a)}
+.zcard.t-A{border-color:#3d355c}
+.ztop{display:flex;gap:9px;align-items:center;margin-bottom:6px}
+.tbadge{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#120e04;background:var(--c)}
+.tbadge.S{background:linear-gradient(160deg,#ffe08a,#e9a13a);box-shadow:0 0 14px rgba(240,196,106,.4)}
+.tbadge.A{background:linear-gradient(160deg,#d2c2ff,#9a7bf0);color:#120c24}
+.tbadge.B{background:linear-gradient(160deg,#a5eee2,#4fb7a8);color:#06201d}
+.tbadge.C{background:linear-gradient(160deg,#c3cad2,#8b95a1);color:#14181c}
+.tbadge.sm{width:22px;height:22px;border-radius:6px;font-size:12.5px;box-shadow:none}
+.znam{min-width:0}
+.znam h3{margin:0;font-size:14.4px;color:var(--text);line-height:1.3;letter-spacing:-.01em}
+.t-S .znam h3{color:var(--gold2)}
+.zen{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.chip{font-size:11px;font-weight:700;color:#d9cdb4;background:#17130c;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.zmeta{font-size:11.5px;color:var(--muted);line-height:1.45}
+.ztip{font-size:12.3px;color:#d6c9ae;margin:5px 0 0;line-height:1.5}
+.nextcard{background:var(--panel2);border:1px dashed var(--line2);border-radius:13px;padding:11px 12px;margin-top:4px}
+.nexthead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.nexthead h2{margin:0;font-size:15px}
+.nextin{font-size:12.3px;color:var(--gold2);font-weight:800}
+.eventbox{background:linear-gradient(180deg,#20180b,#14110b);border:1px solid #6b5320;border-radius:13px;padding:11px 12px;margin-top:10px;font-size:12.7px;line-height:1.6}
+.eventbox b{color:var(--gold2)}
+.eventbox ul{margin:5px 0 0;padding-left:18px}
+.eventbox li{margin-bottom:2px}
+.tierfilter{display:flex;gap:5px;flex-wrap:wrap;margin:2px 0 8px}
+.fbtn{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
+.fbtn.on{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.trow{display:grid;grid-template-columns:34px minmax(0,1.5fr) 44px minmax(0,2fr) 84px;gap:7px;align-items:center;padding:7px 4px;border-top:1px solid #221c12;font-size:12.5px}
+.trow.hd{font-size:11px;color:var(--muted);font-weight:800;border-top:0;padding-bottom:3px}
+.trow.isnow{background:#241d10;border-radius:9px}
+.trow .tn{min-width:0;font-weight:800;color:var(--text)}
+.trow .tn small{display:block;font-weight:600;color:var(--muted);font-size:10.8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .ta{color:var(--muted);font-size:12px}
+.trow .ti{font-size:12.5px;letter-spacing:.5px;white-space:nowrap}
+.trow .tt{color:#c9bea8;font-size:11.8px;line-height:1.4;min-width:0}
+.nowtag{display:inline-block;font-size:10px;font-weight:900;color:#2a1400;background:var(--gold);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.hist{margin-top:2px}
+.hrow{display:flex;gap:8px;align-items:baseline;padding:6px 2px;border-top:1px solid #221c12;font-size:12.3px;flex-wrap:wrap}
+.hrow:first-child{border-top:0}
+.htime{color:var(--muted);font-size:11.5px;min-width:88px;font-variant-numeric:tabular-nums}
+.hzones{display:flex;flex-wrap:wrap;gap:4px 8px;min-width:0}
+.hz{display:inline-flex;gap:4px;align-items:center}
+.hrow.cur .htime{color:var(--gold2);font-weight:800}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{appearance:none;border:0;font:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:11px;cursor:pointer}
+.btn.p{background:#f0c46a;color:#241a00}
+.btn.s{background:#191510;color:var(--gold2);border:1px solid var(--line2)}
+.btn:disabled{opacity:.55}
+.nstate{font-size:12px;color:var(--muted)}
+.nstate.ok{color:var(--ok)}.nstate.warn{color:var(--warn)}
+.opts{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:9px;font-size:12.8px}
+.opts label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;color:var(--text)}
+.opts input{accent-color:var(--gold)}
+.watchwrap{margin-top:8px}
+.watchwrap summary{font-size:12.8px}
+.watchgrid{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.wchip{display:inline-flex;gap:4px;align-items:center;font-size:11.3px;font-weight:700;color:#d9cdb4;background:#17130c;border:1px solid var(--line);border-radius:999px;padding:3px 8px;cursor:pointer;user-select:none}
+.wchip.on{border-color:var(--gold);color:var(--gold2);background:#211a0d}
+.wchip input{display:none}
+.guide p{font-size:13.6px;margin:0 0 9px;line-height:1.68}
+.guide ul,.guide ol{margin:0 0 10px;padding-left:19px;font-size:13.6px;line-height:1.68}
+.guide li{margin-bottom:4px}
+code{background:#0f0d08;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.4px;color:var(--gold2)}
+table.d{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:8px}
+table.d th{font-size:11px;color:var(--muted);text-align:right;padding:0 5px 6px;font-weight:800;white-space:nowrap}
+table.d td{padding:7px 5px;border-top:1px solid #221c12;text-align:right;white-space:nowrap}
+table.d td:first-child,table.d th:first-child{text-align:left}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
+details summary{cursor:pointer;font-size:13.4px;font-weight:800;color:var(--gold2);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"Q ";color:var(--muted)}
+details .a{font-size:13px;color:var(--text);margin-top:7px;line-height:1.65}
+.ad-slot{margin:14px auto;min-height:0;padding:0 12px}
+.ad-slot:not([hidden]){min-height:280px;margin:18px auto}
+.nsb{margin:14px 0}
+.nsb-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nsb-k{font-size:10.5px;letter-spacing:.08em;font-weight:900;color:#2b1d00;background:var(--gold);border-radius:999px;padding:3px 8px}
+.nsb-h h2{margin:0;font-size:14px}
+.nsb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nsb-card{display:block;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.nsb-card b{display:block;font-size:12.6px;color:var(--gold2);margin-bottom:3px}
+.nsb-card span{display:block;font-size:11.4px;color:var(--muted);line-height:1.4}
+.eat-row{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.6px;color:var(--muted);border:1px solid var(--line);
+  background:var(--panel2);border-radius:11px;padding:9px 11px;margin:11px 0}
+.eat-tag{font-weight:900;color:var(--gold)}
+.eat-row b{color:var(--text)}
+footer{font-size:11.6px;color:var(--muted);text-align:center;line-height:1.7;margin-top:16px}
+footer a{margin:0 5px}
+.idb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:14px;padding:14px;margin:14px 0 6px}
+.idb-in{flex:1 1 300px;min-width:0;text-align:left}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;text-align:left;letter-spacing:-.01em}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-r{display:flex;gap:7px;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:#0e0c08;color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.45}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap}
+.idb-b:disabled{opacity:.6}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skel{color:var(--muted);font-size:13px;padding:8px 2px}
+html[lang="en"] .ko{display:none}
+html[lang="ko"] .en{display:none}
+@media (max-width:640px){
+  .trow{grid-template-columns:28px minmax(0,1fr) auto;row-gap:2px}
+  .trow .ti{grid-column:3;font-size:11px;white-space:normal;text-align:right;max-width:86px;line-height:1.3}
+  .trow .tt{grid-column:2 / span 2;font-size:11.3px}
+  .trow.hd .tt,.trow.hd .ti{display:none}
+  .nsb-grid{grid-template-columns:1fr}
+  .langbtn{position:static;display:inline-block;margin:0}
+  .topline{justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <span class="badge"><span class="ko">기준일 <time datetime="2026-12-18">2026-12-18</time> · 패치 3.4 · 래더 시즌 16</span><span class="en">Updated <time datetime="2026-12-18">2026-12-18</time> · Patch 3.4 · Ladder Season 16</span></span>
+    <button class="langbtn" id="langBtn" type="button" aria-label="Language">EN</button>
+  </div>
+  <h1><span class="ko">😈 디아2R <span style="color:var(--gold)">공포의 영역</span> 실시간 트래커</span><span class="en">😈 D2R <span style="color:var(--gold)">Terror Zone</span> Live Tracker</span></h1>
+  <p class="sub"><span class="ko">현재·다음 공포의 영역과 남은 시간 · S/A/B/C 티어 · S티어 브라우저 알림</span><span class="en">Current &amp; next Terror Zone, countdown, S/A/B/C tiers, S-tier browser alerts</span></p>
+</header>
+
+<main>
+  <section class="card lead">
+    <p class="ko"><b>지금 공포의 영역이 어디인지, 다음은 몇 분 뒤인지 한 화면에서 봅니다.</b> 디아블로 II: 레저렉션 3.4(래더 시즌 16)의 온라인 공포의 영역(테러존)을 d2r.org 공개 트래커에서 5분마다 받아 보여 주고, 22 Nights of Terror 이벤트 기간에는 하루 종일 열린 19개 인기 구역을 7개 묶음으로 표시합니다. S티어가 열리면 브라우저 알림과 소리로 알려 주고, 34개 구역 티어표와 사냥터 추천까지 같이 봅니다.</p>
+    <p class="en"><b>See which Terror Zone is live right now — and when the next one starts.</b> This tracker reads D2R.ORG's public Terror Zone tracker every 5 minutes for Diablo II: Resurrected 3.4 (Ladder Season 16), including the 22 Nights of Terror event where 19 popular areas stay open all day as 7 groups. Turn on browser alerts for S-tier zones, check the 34-zone tier table and the farming notes below.</p>
+  </section>
+
+  <div class="statusbar">
+    <span class="live" id="liveBadge"><i></i><span id="liveTxt">연결 중…</span></span>
+    <span id="updatedAt">–</span>
+    <span class="sp"></span>
+    <button class="mini" id="refreshBtn" type="button"><span class="ko">↻ 새로고침</span><span class="en">↻ Refresh</span></button>
+  </div>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="card" id="curCard" aria-labelledby="curH" aria-live="polite">
+    <div class="cur-top">
+      <h2 id="curH"><span class="ko">🔥 지금 공포의 영역</span><span class="en">🔥 Live Terror Zone</span></h2>
+      <span class="eventpill" id="eventPill" hidden><span class="ko">🎄 22 Nights of Terror 진행 중</span><span class="en">🎄 22 Nights of Terror live</span></span>
+      <span class="sp" style="flex:1"></span>
+      <button class="mini" id="copyBtn" type="button"><span class="ko">결과 복사</span><span class="en">Copy summary</span></button>
+    </div>
+    <div class="cdrow">
+      <div class="cdbox">
+        <span class="cdk" id="cdLabel">다음 교체까지</span>
+        <span class="cdv" id="countdown">--:--:--</span>
+        <span class="cdn" id="cdNote">–</span>
+      </div>
+      <div class="cdbox" style="background:#0d0c0a">
+        <span class="cdk"><span class="ko">지금 열린 구역</span><span class="en">Zones open now</span></span>
+        <span class="cdv" id="curCount" style="font-size:26px">–</span>
+        <span class="cdn" id="curTopTier">–</span>
+      </div>
+    </div>
+    <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+    <div class="nowbar" id="nowbar" hidden></div>
+    <div class="zgrid" id="curZones"><p class="skel">불러오는 중…</p></div>
+    <div class="eventbox" id="eventBox" hidden></div>
+  </section>
+
+  <section class="card" id="nextCard" aria-labelledby="nextH">
+    <div class="nexthead">
+      <h2 id="nextH"><span class="ko">⏭ 다음 공포의 영역</span><span class="en">⏭ Next Terror Zone</span></h2>
+      <span class="nextin" id="nextIn">–</span>
+    </div>
+    <div id="nextBody"><p class="skel">–</p></div>
+  </section>
+
+  <section class="card" id="notifyCard" aria-labelledby="notifyH">
+    <h2 id="notifyH"><span class="ko">🔔 S티어 알림</span><span class="en">🔔 S-tier alerts</span></h2>
+    <p class="note" style="margin-top:0"><span class="ko">이 페이지가 열려 있는 동안 60초마다 데이터를 다시 읽어, 새로 열린 구역이 S티어(또는 고른 구역)이면 브라우저 알림과 소리로 알려 줍니다. 브라우저 알림 권한을 허용해야 하며, 모바일 브라우저는 백그라운드 탭 알림을 제한할 수 있습니다.</span><span class="en">While this page is open it re-reads the data every 60 seconds and sends a browser notification with a sound when a newly opened zone is S-tier (or a zone you picked). You need to allow notifications; mobile browsers may limit alerts from background tabs.</span></p>
+    <div class="btns">
+      <button class="btn p" id="notifyBtn" type="button"><span class="ko">🔔 알림 켜기</span><span class="en">🔔 Enable alerts</span></button>
+      <button class="btn s" id="testBtn" type="button"><span class="ko">테스트 알림</span><span class="en">Test alert</span></button>
+      <span class="nstate" id="notifyState" role="status" aria-live="polite"></span>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="optS" checked><span class="ko">S티어 뜨면 알림</span><span class="en">Alert on S-tier</span></label>
+      <label><input type="checkbox" id="optA"><span class="ko">A티어 이상도 알림</span><span class="en">Also A-tier</span></label>
+      <label><input type="checkbox" id="optNext" checked><span class="ko">다음 차례 S티어 미리 알림</span><span class="en">Warn when S-tier is up next</span></label>
+      <label><input type="checkbox" id="optSound" checked><span class="ko">소리</span><span class="en">Sound</span></label>
+    </div>
+    <details class="watchwrap" id="watchWrap">
+      <summary><span class="ko">직접 고른 구역만 알림 받기 (선택)</span><span class="en">Watch only zones you pick (optional)</span></summary>
+      <div class="watchgrid" id="watchGrid"></div>
+      <p class="note" id="watchNote"></p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="tierH" id="tiers">
+    <h2 id="tierH"><span class="ko">🏆 공포의 영역 티어표 (패치 3.4 · 34개 구역)</span><span class="en">🏆 Terror Zone tier table (Patch 3.4 · 34 zones)</span></h2>
+    <div class="tierfilter" id="tierFilter" role="group" aria-label="Tier filter"></div>
+    <div class="trow hd">
+      <span><span class="ko">티어</span><span class="en">Tier</span></span>
+      <span><span class="ko">구역</span><span class="en">Zone</span></span>
+      <span style="text-align:right"><span class="ko">막</span><span class="en">Act</span></span>
+      <span><span class="ko">한 줄 평가</span><span class="en">Why</span></span>
+      <span style="text-align:right"><span class="ko">지옥 면역</span><span class="en">Hell immunes</span></span>
+    </div>
+    <div id="tierBody"><p class="skel">–</p></div>
+    <p class="note"><span class="ko">티어는 경험치·아이템 효율에 대한 커뮤니티 티어리스트(인벤·트레디아 등급, Maxroll, diablo2.io, d2db)를 종합해 S/A/B/C 4단계로 압축한 참고값입니다. 면역 아이콘은 지옥 난이도에서 그 구역 몬스터 풀에 등장하는 면역 계열(🔥화염 ❄️냉기 ⚡번개 🧪독 🗡️물리 ✨마법)이며, 개체 수가 아닙니다. 내 빌드에 따라 C티어가 더 빠를 수 있습니다.</span><span class="en">Tiers are a S/A/B/C summary of community efficiency rankings (Inven/Tradia grades, Maxroll, diablo2.io, d2db). The immunity icons list the damage types present among Hell monsters in that zone (🔥fire ❄️cold ⚡lightning 🧪poison 🗡️physical ✨magic), not counts. Your build can clear a C-tier zone faster than an S-tier one.</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="histH">
+    <h2 id="histH"><span class="ko">🕘 최근 공포의 영역</span><span class="en">🕘 Recent Terror Zones</span></h2>
+    <div class="hist" id="histBody"><p class="skel">–</p></div>
+    <p class="note" id="histNote"></p>
+  </section>
+
+  <section class="card guide" aria-labelledby="guideH">
+    <h2 id="guideH"><span class="ko">📖 공포의 영역, 이렇게 돌아갑니다</span><span class="en">📖 How Terror Zones work</span></h2>
+    <div class="ko">
+      <p><b>공포의 영역(Terror Zone)은 디아블로 II: 레저렉션 2.5 패치에서 추가된 시스템입니다.</b> 확장팩 캐릭터로 해당 난이도의 바알을 쓰러뜨리면 그 난이도에서 공포의 영역을 켤 수 있고, 켠 게임에서는 30분마다(매시 :00와 :30) 지정된 구역 하나 또는 인접 구역 묶음이 공포에 물든 지역이 됩니다. 같은 시간에 만들어진 온라인 게임은 지역·소프트코어/하드코어·래더/비래더를 가리지 않고 모두 같은 곳이 공포의 영역입니다. 싱글플레이(오프라인)는 로컬 시드와 컴퓨터 시계로 따로 정해지므로 이 페이지의 온라인 일정과 다릅니다.</p>
+      <p><b>몬스터 레벨은 게임 생성자(플레이어)의 레벨 +2, 또는 자기 지역 고유 레벨 중 높은 쪽</b>으로 올라가며 난이도별 상한이 있습니다(노말 45, 나이트메어 71, 지옥 96). 챔피언은 +4, 유니크는 +5까지 오릅니다. 경험치는 기본 +25%가 붙고, 아이템은 올라간 몬스터 레벨에 맞는 드랍 테이블(TC)을 쓰기 때문에 1막의 낮은 지역도 지옥 후반급 아이템을 떨어뜨릴 수 있습니다. 그래서 공포의 영역은 단순한 경험치 구간이 아니라 <b>파괴 부적 사냥터</b>이기도 합니다 — 지옥 난이도에서 아이템 레벨 75 이상 몬스터는 공포의 영역이 아닌 곳에서도 잠복하는 파괴 부적(선더드 참)을 떨어뜨리고, 공포의 영역에서는 공포의 전령(Herald)이 추가로 떨어뜨릴 확률이 있습니다. 전령은 잡을 때마다 위험해지니 등장을 알리는 표식을 보고 대응하세요.</p>
+      <p><b>22 Nights of Terror(공포의 22일 밤) 이벤트</b>가 2026년 12월 15일 11:00 PST(한국 시간 12월 16일 04:00)부터 2027년 1월 6일 11:00 PST(한국 시간 1월 7일 04:00)까지 열려 있습니다. 이벤트 기간에는 ① 공포의 영역 경험치가 +25% 더 붙고 ② 영웅 전체에 매직 파인드 +250이 더해지며 ③ 인기 19개 구역이 7개 묶음으로 하루 종일 열려 있습니다. 이벤트 중에는 30분 로테이션 대신 매일 04:00(KST)에 창이 갱신되며, 이벤트가 끝나면 30분 로테이션이 다시 시작됩니다.</p>
+      <p><b>S티어 사냥터를 고르는 법.</b> 혼돈의 성역(봉인 보스 3명+디아블로, 정예 밀도와 접근성 최상), 세계석 성채·파괴의 왕좌(85 지역 정예, 바알런과 동선이 겹침), 탈 라샤의 무덤(신비술사의 협곡과 일곱 무덤, 경험치 최상), 대성당·지하 묘지(안다리엘과 짧은 4층 동선), 비밀의 젖소방(압도적인 몹 밀도로 룬·소켓 재료), 약탈자 밀림(밀림·소굴·습한 구덩이), 타모 고원·구덩이(정예 밀도), 쿠라스트 시장(하부·상부·사원 12개 지역), 검은 습지·잊힌 탑(카운테스 룬), 트라빈칼(의회원 룬), 바위투성이 황무지·바위 무덤이 대표적입니다. 다만 지옥 면역 계열을 꼭 확인하세요. 예를 들어 세계석 성채는 6가지 면역이 모두 등장하므로 단일 원소 빌드는 면역을 깨는 수단(파괴 부적·무한 등)이 필요합니다.</p>
+      <p><b>데이터 출처와 한계.</b> 이 페이지는 d2r.org가 게임 서버에서 판독한 공포의 영역 프레임과 배틀넷 공지를 공개 트래커 API로 받아, GitHub Actions가 5분마다 <code>data/tz.json</code>에 저장한 것을 60초마다 다시 읽습니다. Blizzard 공식 API가 아니며 반영에 몇 분의 지연이 있을 수 있습니다. 게임 안에서 <code>/terrorized</code>를 입력해 확인하는 값이 항상 최종 기준입니다.</p>
+    </div>
+    <div class="en">
+      <p><b>Terror Zones arrived in Diablo II: Resurrected patch 2.5.</b> After a character beats Baal on a difficulty (expansion classes), you can tick Terror Zones on when creating a game. Every 30 minutes (on the hour and half hour) one zone — or a cluster of neighbouring zones — becomes terrorized. Every online game created in the same window shares the same zone, across region, softcore/hardcore and ladder/non-ladder. Single-player (offline) uses a local seed and your computer clock, so its schedule is different from this online tracker.</p>
+      <p><b>Monster level is your game creator's level +2, or the zone's own level if higher</b>, capped per difficulty (Normal 45, Nightmare 71, Hell 96). Champions go +4 and uniques +5. Monsters give +25% experience and drop from treasure classes matching their raised level, so a low Act I zone can drop end-game items. Hell monsters of item level 75+ can also drop the six Sundered Charms (Latent) anywhere, and inside a Terror Zone a Herald that spawns while you kill has an extra chance to drop one. Heralds grow more dangerous each time you meet one.</p>
+      <p><b>22 Nights of Terror</b> runs from 11:00 a.m. PST on December 15, 2026 (04:00 KST, Dec 16) to 11:00 a.m. PST on January 6, 2027 (04:00 KST, Jan 7). During the event: Terror Zones grant an extra +25% experience, every hero gains +250% Magic Find, and 19 popular areas stay open all day as 7 groups. The window rolls over once a day at 04:00 KST (19:00 UTC) instead of every 30 minutes; the normal 30-minute rotation returns when the event ends.</p>
+      <p><b>Top picks.</b> Chaos Sanctuary (three seal bosses plus Diablo), Worldstone Keep &amp; Throne of Destruction (level 85 elites on the Baal route), Tal Rasha's Tomb with Canyon of the Magi (best XP), Cathedral &amp; Catacombs (Andariel, short six-area run), The Secret Cow Level (highest raw density for runes and bases), Flayer Jungle, Tamoe Highland &amp; The Pit, Kurast Bazaar (twelve areas in one window), Black Marsh &amp; Forgotten Tower (Countess runes), Travincal (Council runes) and Rocky Waste &amp; Stony Tomb. Always check Hell immunities: Worldstone Keep, for example, has all six immunity types, so a single-element build needs a sunder charm or Conviction/Infinity.</p>
+      <p><b>Source and limits.</b> D2R.ORG reads the Terror Zone frame from the game server and the Battle.net notice; this page reads their public tracker through GitHub Actions every 5 minutes (<code>data/tz.json</code>) and re-reads it every 60 seconds. It is not an official Blizzard API, so the feed can lag by a few minutes. The in-game <code>/terrorized</code> command is always the final word.</p>
+    </div>
+
+    <h3><span class="ko">난이도별 공포의 영역 몬스터 레벨</span><span class="en">Terrorized monster levels by difficulty</span></h3>
+    <div class="scroll">
+      <table class="d">
+        <thead><tr><th><span class="ko">구분</span><span class="en">Type</span></th><th><span class="ko">노말</span><span class="en">Normal</span></th><th><span class="ko">나이트메어</span><span class="en">Nightmare</span></th><th><span class="ko">지옥</span><span class="en">Hell</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="ko">일반 몬스터</span><span class="en">Base</span></td><td>+2 · ≤45</td><td>+2 · ≤71</td><td>+2 · ≤96</td></tr>
+          <tr><td><span class="ko">챔피언</span><span class="en">Champion</span></td><td>+4 · ≤47</td><td>+4 · ≤73</td><td>+4 · ≤98</td></tr>
+          <tr><td><span class="ko">유니크</span><span class="en">Unique</span></td><td>+5 · ≤48</td><td>+5 · ≤74</td><td>+5 · ≤99</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><span class="ko">경험치 +25%(이벤트 기간 추가 +25%), 해골·챔피언·유니크의 아이템 레벨은 챔피언 +2·유니크 +3 규칙을 따릅니다. 공포의 영역이 끝나기 3분·2분·1분 전에는 화면에 경고 문구가 표시됩니다.</span><span class="en">+25% experience (an extra +25% during the event); champion drops use +2 item level and unique drops +3. In-game warnings appear at 3, 2 and 1 minutes before a zone ends.</span></p>
+  </section>
+
+  <section class="card guide" aria-labelledby="faqH">
+    <h2 id="faqH"><span class="ko">❓ 자주 묻는 질문</span><span class="en">❓ FAQ</span></h2>
+    <div class="ko">
+      <details><summary>공포의 영역은 몇 분마다 바뀌나요?</summary><div class="a">온라인 공포의 영역은 매시 정각(:00)과 30분(:30), 30분마다 바뀝니다. 단 22 Nights of Terror 이벤트 기간(2026-12-16 04:00 ~ 2027-01-07 04:00 KST)에는 인기 19개 구역(7개 묶음)이 하루 종일 열려 있고, 매일 04:00(KST)에 다음 창으로 넘어갑니다. 이벤트가 끝나면 30분 로테이션이 재개됩니다.</div></details>
+      <details><summary>데이터가 실제 게임과 조금 다를 때가 있는데 왜인가요?</summary><div class="a">이 트래커의 원본은 d2r.org가 게임 서버에서 판독한 공포의 영역 정보와 배틀넷 공지입니다. 그 값이 공개 API에 반영되기까지, 그리고 이 페이지가 5분 주기로 받아 오기까지 시간이 걸려 경계 시각 직후에는 직전 구역이 잠깐 남아 있을 수 있습니다. 게임 안 <code>/terrorized</code> 명령어가 항상 최종 기준입니다.</div></details>
+      <details><summary>싱글플레이(오프라인) 공포의 영역도 보이나요?</summary><div class="a">아니요. 이 페이지는 온라인 공포의 영역만 다룹니다. 싱글플레이(오프라인) 공포의 영역은 로컬 시드와 컴퓨터 시계로 따로 정해져 온라인 일정과 다릅니다.</div></details>
+      <details><summary>공포의 영역은 어떻게 켜나요?</summary><div class="a">확장팩 캐릭터로 해당 난이도의 바알을 쓰러뜨린 뒤, 게임 생성 화면에서 공포의 영역 옵션을 켜면 됩니다. 게임에 들어가면 대화창에 현재 구역이 표시되고, 현재 공포의 영역에 가장 가까운 순간이동진 이름이 보라색으로 바뀝니다.</div></details>
+      <details><summary>티어(S/A/B/C)는 무슨 기준인가요?</summary><div class="a">경험치와 아이템 효율에 대한 커뮤니티 티어리스트(인벤·트레디아 등급, Maxroll, diablo2.io, d2db)를 종합해 S/A/B/C 4단계로 압축한 참고값입니다. 내 빌드의 면역 계열에 따라 C티어가 S티어보다 빠를 수도 있으니 티어표의 지옥 면역 아이콘을 함께 확인하세요.</div></details>
+      <details><summary>S티어 알림은 어떻게 받나요?</summary><div class="a">위 알림 카드에서 '알림 켜기'를 누르고 브라우저 알림 권한을 허용하면, 이 페이지가 열려 있는 동안 60초마다 데이터를 다시 읽어 새로 열린 구역이 S티어(또는 직접 고른 구역)일 때 브라우저 알림과 소리로 알려 줍니다. 컴퓨터·안드로이드 Chrome에서는 소리가 납니다. 아이폰 사파리는 웹 알림에 제약이 있고, 모바일 브라우저는 백그라운드 탭 알림을 제한할 수 있으니 탭을 켜 둔 채로 쓰는 것이 가장 확실합니다.</div></details>
+      <details><summary>공포의 전령(Herald)과 파괴 부적은 뭔가요?</summary><div class="a">공포의 전령은 지옥 난이도 공포의 영역에서 등장할 수 있는 추격형 적으로, 마주칠 때마다 위험해집니다. 대신 파괴 부적(선더드 참)을 추가로 떨어뜨릴 확률이 있습니다. 파괴 부적은 지옥 난이도의 아이템 레벨 75 이상 몬스터라면 공포의 영역 밖에서도 떨어집니다.</div></details>
+      <details><summary>이 페이지에서 룬워드나 장비도 계산할 수 있나요?</summary><div class="a">네. 아래 '다음에 볼 도구'에서 디아2R 통합 계산기(패캐·패힛·공속 프레임·룬 큐빙·카오스 큐브 CP)와 보우아마존 공속·패힛 컷 계산기로 이어집니다. 공포의 영역에서 나온 룬으로 무엇을 만들 수 있는지 바로 확인해 보세요.</div></details>
+    </div>
+    <div class="en">
+      <details><summary>How often does the Terror Zone change?</summary><div class="a">Online Terror Zones rotate every 30 minutes, on the hour and half hour. During 22 Nights of Terror (04:00 KST Dec 16 – 04:00 KST Jan 7) the 19 popular areas stay open all day as 7 groups and roll over once a day at 04:00 KST (19:00 UTC). The 30-minute rotation returns afterwards.</div></details>
+      <details><summary>Why does the tracker sometimes differ from my game?</summary><div class="a">The source is D2R.ORG's reading of the game server's Terror Zone frame and the Battle.net notice. It takes a moment to reach their public API, and this page pulls it every 5 minutes, so a zone can briefly linger right after a boundary. The in-game <code>/terrorized</code> command is always the final word.</div></details>
+      <details><summary>Is single-player (offline) covered?</summary><div class="a">No. This page tracks online Terror Zones only. Offline zones are derived from a local seed and your computer's clock, so they follow a separate schedule.</div></details>
+      <details><summary>How do I turn Terror Zones on?</summary><div class="a">Beat Baal on that difficulty with an expansion character, then tick Terror Zones when creating a game. Inside the game the chat shows the current zone, and the nearest waypoint name turns purple.</div></details>
+      <details><summary>What do the S/A/B/C tiers mean?</summary><div class="a">They compress community efficiency rankings (Inven/Tradia grades, Maxroll, diablo2.io, d2db) into four steps. Check the Hell immunity icons: for your build a C-tier zone can be faster than an S-tier one.</div></details>
+      <details><summary>How do the S-tier alerts work?</summary><div class="a">Press "Enable alerts" above and allow browser notifications. While the page stays open it re-reads the data every 60 seconds and sends a notification with a sound when a newly opened zone is S-tier (or one you picked). Mobile browsers may limit alerts from background tabs, so keeping the tab open is the reliable way.</div></details>
+      <details><summary>What are Heralds and Sundered Charms?</summary><div class="a">In Hell Terror Zones a Herald can spawn; it grows more dangerous each time you meet it, and has an extra chance to drop a Sundered Charm. Hell monsters with item level 75+ can drop Latent Sundered Charms anywhere, not only in Terror Zones.</div></details>
+      <details><summary>Can I calculate runewords or gear here too?</summary><div class="a">Yes — the "Next tools" cards below link to the D2R all-in-one calculator (FCR/FHR/IAS frames, rune cubing, Chaos Cube CP) and the bowazon IAS/FHR calculator.</div></details>
+    </div>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle"><span class="ko">이 결과 다음에 볼 도구</span><span class="en">Next tools</span></h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="https://loodatools.com/d2r-calc/"><b>디아2R 통합 계산기</b><span class="ko">패캐·패힛·패블럭 전 클래스 프레임, 룬 큐빙 손익, 카오스 큐브 CP</span><span class="en">FCR/FHR/FBR frames for every class, rune cubing profit, Chaos Cube CP</span></a>
+      <a class="nsb-card" href="https://loodatools.com/d2r-bowazon-ias/"><b>보우아마존 공속·패힛 컷 계산기</b><span class="ko">활·파나티시즘·장비 공속으로 멀티샷·스트레이프 프레임과 패힛 컷</span><span class="en">Bowazon IAS and FHR breakpoints from three values</span></a>
+      <a class="nsb-card" href="https://loodatools.com/"><b>loodatools 전체 웹툴</b><span class="ko">생활·세금·게임·이미지 유틸을 한 페이지에서</span><span class="en">All free calculators and file tools</span></a>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
+
+  <div class="idb">
+    <div class="idb-in">
+      <span class="idb-tag">💡 <span class="ko">원하는 툴 · 불편한 점</span><span class="en">Tool request · problem</span></span>
+      <p class="idb-t"><span class="ko">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</span><span class="en">A missing calculator or something broken — one line is enough</span></p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <div class="idb-r">
+        <label class="idb-sr" for="idb-q">한 줄 제보</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 하드코어 일정도 / 글자가 잘려요">
+        <button class="idb-b" id="idb-btn" type="submit"><span class="ko">보내기</span><span class="en">Send</span></button>
+      </div>
+    </form>
+    <div class="idb-meta">
+      <span id="idb-ok" role="status" aria-live="polite"></span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer"><span class="ko">폼에서 직접 보내기</span><span class="en">Open the form</span></a>
+    </div>
+    <iframe name="idb-sink" id="idb-sink" title="제보 전송" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
+
+  <p class="eat-row"><span class="eat-tag"><span class="ko">운영 정보</span><span class="en">About this page</span></span>
+    <span><b><span class="ko">운영</span><span class="en">Operated by</span></b> 생활자동화노트</span>
+    <span><b><span class="ko">최종 검토일</span><span class="en">Last reviewed</span></b> <time datetime="2026-12-18">2026-12-18</time></span>
+    <span><b><span class="ko">참고 출처</span><span class="en">Sources</span></b> <span class="ko"><a href="https://d2r.org/trackers/terror-zones" target="_blank" rel="noopener noreferrer">d2r.org Terror Zone Tracker</a> · Blizzard 22 Nights of Terror · 인벤·트레디아 커뮤니티 티어</span><span class="en"><a href="https://d2r.org/trackers/terror-zones" target="_blank" rel="noopener noreferrer">d2r.org Terror Zone Tracker</a> · Blizzard 22 Nights of Terror · community tier lists</span></span>
+  </p>
+
+  <details class="faq" style="margin-top:10px">
+    <summary>업데이트 기록</summary>
+    <div class="a">2026-12-18 첫 배포. d2r.org 공개 트래커 API를 GitHub Actions로 5분마다 받아 data/tz.json으로 반영하는 실시간 트래커(현재·다음 구역, 남은 시간, 22 Nights of Terror 안내), 34개 구역 S/A/B/C 티어표와 지옥 면역, S티어·지정 구역 브라우저 알림(소리 포함), 한국어·영어 전환(?lang=en)을 넣었습니다.</div>
+  </details>
+
+  <footer>
+    <span class="ko">© 2026 loodatools.com · 팬 제작 도구이며 Blizzard Entertainment와 무관합니다. 데이터 출처: <a href="https://d2r.org/trackers/terror-zones" target="_blank" rel="noopener noreferrer">D2R.ORG</a></span>
+    <span class="en">© 2026 loodatools.com · Fan-made tool, not affiliated with Blizzard Entertainment. Data: <a href="https://d2r.org/trackers/terror-zones" target="_blank" rel="noopener noreferrer">D2R.ORG</a></span>
+    <br><a href="https://loodatools.com/about/">소개</a><a href="https://loodatools.com/contact/">문의</a><a href="https://loodatools.com/privacy/">개인정보처리방침</a><a href="https://loodatools.com/terms/">이용약관</a><a href="https://loodatools.com/">홈</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var LANG = (new URLSearchParams(location.search).get("lang") === "en") ? "en" : "ko";
+function t(ko, en){ return LANG === "ko" ? ko : en; }
+var TIER_ORDER = {S:0, A:1, B:2, C:3};
+var ACT_ROMAN = {1:"I",2:"II",3:"III",4:"IV",5:"V"};
+var ACT_KO = {1:"1막",2:"2막",3:"3막",4:"4막",5:"5막"};
+var IMM = {fire:["🔥","화염","Fire"], cold:["❄️","냉기","Cold"], lightning:["⚡","번개","Lightning"], poison:["🧪","독","Poison"], physical:["🗡️","물리","Physical"], magic:["✨","마법","Magic"]};
+
+var ZONES = [];              // data/zones.json zones
+var META = {};               // slug -> zone
+var AREA_KO = {};            // en area -> ko
+var DATA = null;             // data/tz.json
+var OFFSET = 0;              // serverNow - local clock
+var lastFetch = 0;
+var fastPoll = null;
+var tierFilter = "ALL";
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+function loadJSON(url){
+  return fetch(url, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+}
+function serverNow(){ return Date.now() + OFFSET; }
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  $("langBtn").textContent = LANG === "ko" ? "EN" : "한국어";
+  document.title = LANG === "ko"
+    ? "디아2R 공포의 영역 실시간 트래커 — 현재·다음 TZ, S티어 알림 (3.4·시즌16)"
+    : "D2R Terror Zone Tracker — current & next zone, countdown, S-tier alerts";
+}
+
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function kstParts(ms){
+  var d = new Date(ms + 9 * 3600 * 1000);
+  return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds()};
+}
+function kstClock(ms, withSec){
+  var p = kstParts(ms);
+  return pad(p.h) + ":" + pad(p.mi) + (withSec ? ":" + pad(p.s) : "") + " KST";
+}
+function kstDate(ms){
+  var p = kstParts(ms);
+  return LANG === "ko" ? (p.mo + "월 " + p.d + "일") : (["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][p.mo-1] + " " + p.d);
+}
+function kstFull(ms){ return kstDate(ms) + " " + kstClock(ms, false); }
+function hms(remMs){
+  var total = Math.max(0, Math.floor(remMs / 1000));
+  var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+  return pad(h) + ":" + pad(m) + ":" + pad(s);
+}
+
+function areaName(en){ return LANG === "ko" ? (AREA_KO[en] || en) : en; }
+function zoneKoEn(z){
+  var m = META[z.slug];
+  if(m) return {ko:m.ko, en:m.en, tier:m.tier, act:m.act, hell:m.hell, imm:m.immunities, tipKo:m.tipKo, tipEn:m.tipEn, areasKo:m.areasKo, areasEn:m.areasEn};
+  var areas = (z.areas || []);
+  return {ko:z.name || z.slug, en:z.name || z.slug, tier:null, act:z.act || null, hell:null, imm:[], tipKo:"", tipEn:"",
+          areasKo:areas.map(function(a){ return AREA_KO[a] || a; }), areasEn:areas};
+}
+function actLabel(act){ return LANG === "ko" ? (ACT_KO[act] || (act + "막")) : ("Act " + (ACT_ROMAN[act] || act)); }
+function immLabel(list){
+  if(!list || !list.length) return t("없음", "none");
+  return list.map(function(k){ return IMM[k] ? (IMM[k][0] + " " + t(IMM[k][1], IMM[k][2])) : k; }).join(" · ");
+}
+function immIcons(list){
+  if(!list || !list.length) return "—";
+  return list.map(function(k){ return IMM[k] ? IMM[k][0] : k; }).join(" ");
+}
+
+function tierBadge(tier, sm){
+  if(!tier) return '<span class="tbadge' + (sm ? ' sm' : '') + ' C">?</span>';
+  return '<span class="tbadge ' + tier + (sm ? ' sm' : '') + '" title="' + tier + ' tier">' + tier + '</span>';
+}
+
+function zoneCard(z){
+  var i = zoneKoEn(z);
+  var areas = i.areasKo && i.areasKo.length ? i.areasKo : i.areasEn;
+  var chips = "";
+  var max = 8;
+  for(var k = 0; k < Math.min(areas.length, max); k++) chips += '<span class="chip">' + esc(LANG === "ko" ? areas[k] : (i.areasEn[k] || areas[k])) + '</span>';
+  if(areas.length > max) chips += '<span class="chip">+' + (areas.length - max) + '</span>';
+  var meta = "";
+  if(i.hell) meta += t("지옥 지역 레벨 " + (i.hell[0] === i.hell[1] ? i.hell[0] : i.hell[0] + "–" + i.hell[1]) + " → 최대 96", "Hell area level " + (i.hell[0] === i.hell[1] ? i.hell[0] : i.hell[0] + "–" + i.hell[1]) + " → up to 96");
+  if(i.imm && i.imm.length) meta += (meta ? " · " : "") + t("면역 ", "Immunes ") + immLabel(i.imm);
+  var tip = LANG === "ko" ? i.tipKo : i.tipEn;
+  return '<article class="zcard t-' + (i.tier || "C") + '">'
+    + '<div class="ztop">' + tierBadge(i.tier) + '<div class="znam"><h3>' + esc(LANG === "ko" ? i.ko : i.en) + '</h3>'
+    + '<span class="zen">' + esc(LANG === "ko" ? i.en : i.ko) + (i.act ? " · " + actLabel(i.act) : "") + '</span></div></div>'
+    + (chips ? '<div class="chips">' + chips + '</div>' : '')
+    + (meta ? '<div class="zmeta">' + esc(meta) + '</div>' : '')
+    + (tip ? '<p class="ztip">' + esc(tip) + '</p>' : '')
+    + '</article>';
+}
+
+function render(){
+  if(!DATA) return;
+  var cur = DATA.current, nxt = DATA.next, ev = !!DATA.event;
+  $("eventPill").hidden = !ev;
+  $("eventBox").hidden = !ev;
+  if(ev){
+    var evUntil = cur.until;
+    $("eventBox").innerHTML = '<b>' + t("🎄 22 Nights of Terror (공포의 22일 밤) 진행 중", "🎄 22 Nights of Terror is live") + '</b><br>'
+      + t("12월 16일 04:00 ~ 1월 7일 04:00 KST. 인기 19개 구역이 7개 묶음으로 하루 종일 열려 있고, 매일 04:00(KST)에 창이 갱신됩니다. 이벤트 기간에는 공포의 영역 경험치 +25% 추가, 영웅 매직 파인드 +250이 함께 적용됩니다. 이벤트 종료 후 30분 로테이션이 재개됩니다.",
+          "Dec 16 04:00 – Jan 7 04:00 KST. 19 popular areas stay open all day as 7 groups, rolling over daily at 04:00 KST. Extra +25% Terror Zone experience and +250% Magic Find apply. The 30-minute rotation returns when the event ends.")
+      + '<ul><li>' + t("이 창의 종료: ", "This window ends: ") + esc(kstFull(evUntil)) + '</li>'
+      + '<li>' + t("이벤트 종료: 2027년 1월 7일 04:00 KST", "Event ends: Jan 7, 2027 04:00 KST") + '</li></ul>';
+  }
+
+  // current zones
+  var cz = cur.zones || [];
+  var html = "";
+  for(var i = 0; i < cz.length; i++) html += zoneCard(cz[i]);
+  $("curZones").innerHTML = html;
+  $("curCount").textContent = cz.length + t("곳", cz.length === 1 ? " zone" : " zones");
+  var tiers = cz.map(function(z){ return (META[z.slug] || {}).tier; }).filter(Boolean);
+  var sZones = cz.filter(function(z){ return (META[z.slug] || {}).tier === "S"; });
+  var aZones = cz.filter(function(z){ return (META[z.slug] || {}).tier === "A"; });
+  if(sZones.length){
+    $("curTopTier").textContent = t("S티어 " + sZones.length + "곳 포함", sZones.length + " S-tier open");
+    $("nowbar").hidden = false;
+    $("nowbar").innerHTML = t("지금 열린 <b>S티어</b>: ", "<b>S-tier</b> live now: ")
+      + sZones.map(function(z){ return "<b>" + esc(zoneKoEn(z).ko) + "</b>"; }).join(" · ")
+      + (aZones.length ? " <span style='color:var(--muted)'>" + t("/ A티어 ", "/ A-tier ") + aZones.length + t("곳", "") + "</span>" : "");
+  } else if(aZones.length){
+    $("curTopTier").textContent = t("A티어 " + aZones.length + "곳", aZones.length + " A-tier");
+    $("nowbar").hidden = false;
+    $("nowbar").innerHTML = t("지금 열린 <b>A티어</b>: ", "<b>A-tier</b> live now: ")
+      + aZones.map(function(z){ return "<b>" + esc(zoneKoEn(z).ko) + "</b>"; }).join(" · ");
+  } else {
+    $("curTopTier").textContent = tiers.length ? t("S·A티어 없음", "No S/A tier") : t("티어 정보 없음", "No tier data");
+    $("nowbar").hidden = true;
+  }
+
+  // next
+  var nz = (nxt && nxt.zones) || [];
+  var same = nz.length && cz.length && nz.length === cz.length && nz.every(function(z, k){ return cz[k] && z.slug === cz[k].slug; });
+  var nh = "";
+  if(!nz.length){
+    nh = '<p class="skel">' + t("다음 구역 정보가 아직 없습니다.", "No next-zone data yet.") + '</p>';
+  } else if(same){
+    nh = '<div class="nextcard"><div class="nexthead"><span class="nextin" style="color:var(--text);font-weight:700">'
+      + t("이벤트 기간에는 같은 " + nz.length + "개 묶음이 다시 열립니다", "During the event the same " + nz.length + " groups open again")
+      + '</span></div><div class="chips" style="margin-top:6px">'
+      + nz.map(function(z){ var zz = zoneKoEn(z); return '<span class="chip">' + (zz.tier ? zz.tier + ' ' : '') + esc(LANG === "ko" ? zz.ko : zz.en) + '</span>'; }).join('')
+      + '</div><p class="note" style="margin-top:6px">' + t("다음 창 시작: ", "Next window starts: ") + esc(nxt.from ? kstFull(nxt.from) : "–") + '</p></div>';
+  } else {
+    nh = '<div class="zgrid">' + nz.map(zoneCard).join('') + '</div>';
+  }
+  $("nextBody").innerHTML = nh;
+
+  renderTiers();
+  renderHistory();
+  tick();
+  setLiveBadge(true);
+}
+
+function renderTiers(){
+  var body = $("tierBody");
+  var list = ZONES.slice().sort(function(a, b){
+    if(TIER_ORDER[a.tier] !== TIER_ORDER[b.tier]) return TIER_ORDER[a.tier] - TIER_ORDER[b.tier];
+    return (a.act - b.act) || (TIER_ORDER[a.tier] - TIER_ORDER[b.tier]) || a.slug.localeCompare(b.slug);
+  });
+  var curSlugs = {};
+  if(DATA && DATA.current && DATA.current.zones) DATA.current.zones.forEach(function(z){ curSlugs[z.slug] = 1; });
+  var out = "";
+  list.forEach(function(z){
+    if(tierFilter !== "ALL" && z.tier !== tierFilter) return;
+    var now = !!curSlugs[z.slug];
+    out += '<div class="trow' + (now ? ' isnow' : '') + '">'
+      + '<span>' + tierBadge(z.tier, true) + '</span>'
+      + '<span class="tn">' + esc(LANG === "ko" ? z.ko : z.en) + (now ? '<span class="nowtag">' + t("지금", "NOW") + '</span>' : '')
+      + '<small>' + esc(LANG === "ko" ? z.en : z.ko) + ' · ' + z.areasEn.length + t("개 지역", " areas") + '</small></span>'
+      + '<span class="ta" style="text-align:right">' + actLabel(z.act) + '</span>'
+      + '<span class="tt">' + esc(LANG === "ko" ? z.tipKo : z.tipEn) + '</span>'
+      + '<span class="ti" style="text-align:right" title="' + esc(immLabel(z.immunities)) + '">' + immIcons(z.immunities) + '</span>'
+      + '</div>';
+  });
+  body.innerHTML = out || ('<p class="skel">' + t("해당 티어가 없습니다.", "No zones in this tier.") + '</p>');
+}
+
+function renderFilter(){
+  var f = $("tierFilter"), out = "";
+  [["ALL", t("전체", "All")], ["S", "S"], ["A", "A"], ["B", "B"], ["C", "C"]].forEach(function(x){
+    out += '<button class="fbtn' + (tierFilter === x[0] ? ' on' : '') + '" type="button" data-tier="' + x[0] + '">' + x[1] + '</button>';
+  });
+  f.innerHTML = out;
+  Array.prototype.forEach.call(f.querySelectorAll(".fbtn"), function(b){
+    b.addEventListener("click", function(){ tierFilter = b.getAttribute("data-tier"); renderFilter(); renderTiers(); });
+  });
+}
+
+function renderHistory(){
+  var rec = (DATA && DATA.recent) || [];
+  var curFrom = DATA && DATA.current ? DATA.current.from : null;
+  var out = "";
+  rec.forEach(function(r){
+    var zs = r.zones || [];
+    var items = zs.map(function(z){ var i = zoneKoEn(z); return '<span class="hz">' + (i.tier ? tierBadge(i.tier, true) : '') + esc(LANG === "ko" ? i.ko : i.en) + '</span>'; }).join('');
+    var isCur = curFrom === r.from;
+    out += '<div class="hrow' + (isCur ? ' cur' : '') + '">'
+      + '<span class="htime">' + esc(r.from ? kstFull(r.from) : "–") + (isCur ? ' · ' + t("지금", "now") : '') + '</span>'
+      + '<span class="hzones">' + items + (zs.length > 1 ? ' <span class="chip">' + zs.length + t("개 묶음", " groups") + '</span>' : '') + '</span>'
+      + '</div>';
+  });
+  $("histBody").innerHTML = out || ('<p class="skel">' + t("이력이 없습니다.", "No history yet.") + '</p>');
+  $("histNote").textContent = t("d2r.org가 게임 서버에서 본 최근 12구간(이벤트 기간에는 하루 단위 창). 시각은 한국 시간(KST)입니다.", "The last 12 windows D2R.ORG saw in game (daily windows during the event). Times are KST (UTC+9).");
+}
+
+function setLiveBadge(ok){
+  var b = $("liveBadge");
+  b.className = "live" + (ok ? "" : " off");
+  $("liveTxt").textContent = ok ? t("실시간 연동", "Live feed") : t("연결 지연", "Feed delayed");
+}
+
+function tick(){
+  if(!DATA) return;
+  var now = serverNow();
+  var cur = DATA.current;
+  var rem = cur.until - now;
+  $("cdLabel").textContent = DATA.event ? t("이벤트 창 교체까지", "Until the next event window") : t("다음 교체까지", "Until next rotation");
+  if(rem > 0){
+    $("countdown").textContent = hms(rem);
+    $("cdNote").textContent = kstFull(cur.until) + t("에 교체", " rotation");
+  } else {
+    $("countdown").textContent = "00:00:00";
+    $("cdNote").textContent = t("새 구역 데이터를 기다리는 중… (데이터 반영: ", "Waiting for the new zone data… (feed updated ") + kstClock(DATA.serverNow || Date.now(), true) + ")";
+    if(!fastPoll) fastPoll = setInterval(refreshTz, 15000);
+  }
+  var span = (cur.until - cur.from) || 1;
+  var pct = Math.max(0, Math.min(100, ((now - cur.from) / span) * 100));
+  $("pbar").style.width = pct.toFixed(1) + "%";
+  if(DATA.next && DATA.next.from){
+    var nrem = DATA.next.from - now;
+    $("nextIn").textContent = nrem > 0
+      ? t("시작까지 " + hms(nrem), "starts in " + hms(nrem))
+      : t("곧 시작", "starting now");
+  }
+  var up = DATA.fetchedAt ? Date.parse(DATA.fetchedAt) : 0;
+  if(up){
+    $("updatedAt").textContent = t("데이터 반영 ", "Feed updated ") + kstClock(DATA.serverNow || up, true);
+  }
+  var staleMin = up ? (Date.now() - up) / 60000 : 999;
+  if(staleMin > 20) setLiveBadge(false);
+}
+
+function refreshTz(){
+  lastFetch = Date.now();
+  return loadJSON("data/tz.json?t=" + Date.now()).then(function(d){
+    DATA = d;
+    var f = Date.parse(d.fetchedAt || "");
+    OFFSET = (d.serverNow && isFinite(f)) ? (d.serverNow - f) : 0;
+    if(fastPoll && DATA.current && DATA.current.until > serverNow()){ clearInterval(fastPoll); fastPoll = null; }
+    render();
+    evaluateAlerts(d);
+  }).catch(function(){
+    setLiveBadge(false);
+    if(!DATA) $("curZones").innerHTML = '<p class="skel">' + t("데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.", "Could not load the data. Please refresh in a moment.") + '</p>';
+  });
+}
+
+/* ---------- alerts ---------- */
+var OPTS_KEY = "d2rtz_opts_v1", NOTI_KEY = "d2rtz_notified_v1";
+function loadOpts(){
+  try { var o = JSON.parse(localStorage.getItem(OPTS_KEY) || "{}"); return {s:o.s !== false, a:!!o.a, next:o.next !== false, sound:o.sound !== false, watch:Array.isArray(o.watch) ? o.watch : []}; }
+  catch(e){ return {s:true, a:false, next:true, sound:true, watch:[]}; }
+}
+function saveOpts(o){ try { localStorage.setItem(OPTS_KEY, JSON.stringify(o)); } catch(e){} }
+var audioCtx = null;
+function beep(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    var now = audioCtx.currentTime;
+    [0, 0.18, 0.36].forEach(function(off, idx){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle"; o.frequency.value = idx === 2 ? 880 : 660;
+      g.gain.setValueAtTime(0.0001, now + off);
+      g.gain.exponentialRampToValueAtTime(0.18, now + off + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.16);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now + off); o.stop(now + off + 0.17);
+    });
+  } catch(e){}
+}
+function matchesZones(zones, o){
+  for(var i = 0; i < zones.length; i++){
+    var slug = zones[i].slug, m = META[slug];
+    if(o.watch.indexOf(slug) !== -1) return zones[i];
+    if(m && m.tier === "S" && o.s) return zones[i];
+    if(m && m.tier === "A" && o.a) return zones[i];
+  }
+  return null;
+}
+function notify(title, body){
+  try {
+    var n = new Notification(title, {body: body, icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%98%88%3C/text%3E%3C/svg%3E", tag: "d2rtz-" + Date.now()});
+    n.onclick = function(){ window.focus(); n.close(); };
+  } catch(e){}
+}
+function alreadyNotified(key){
+  try { var s = JSON.parse(localStorage.getItem(NOTI_KEY) || "{}"); return !!s[key]; } catch(e){ return false; }
+}
+function markNotified(key){
+  try {
+    var s = JSON.parse(localStorage.getItem(NOTI_KEY) || "{}"), keys = Object.keys(s);
+    if(keys.length > 40) s = {};
+    s[key] = Date.now(); localStorage.setItem(NOTI_KEY, JSON.stringify(s));
+  } catch(e){}
+}
+function evaluateAlerts(d){
+  if(!("Notification" in window) || Notification.permission !== "granted") return;
+  var o = loadOpts();
+  if(!(o.s || o.a || (o.watch && o.watch.length))) return;
+  var cur = d.current || {}, nxt = d.next || {};
+  var cz = cur.zones || [];
+  var hit = matchesZones(cz, o);
+  if(hit){
+    var key = "cur:" + cur.from + ":" + hit.slug;
+    if(!alreadyNotified(key)){
+      markNotified(key);
+      var info = zoneKoEn(hit);
+      var tier = info.tier || "";
+      var names = cz.map(function(z){ return zoneKoEn(z)[LANG === "ko" ? "ko" : "en"]; }).join(", ");
+      notify((tier ? "😈 " + tier + "티어" : "😈") + " " + t("공포의 영역: ", "Terror Zone: ") + (LANG === "ko" ? info.ko : info.en),
+        t("지금 열린 구역 — ", "Open now — ") + names + " (" + (cur.until ? kstFull(cur.until) : "") + t("까지)", ")"));
+      if(o.sound) beep();
+    }
+    return;
+  }
+  if(d.event) return; // 이벤트 기간에는 다음 창도 같은 묶음이라 예고 알림 생략
+  var nz = nxt.zones || [];
+  if(o.next && nz.length){
+    var nh = matchesZones(nz, o);
+    if(nh){
+      var nkey = "next:" + nxt.from + ":" + nh.slug;
+      if(!alreadyNotified(nkey)){
+        markNotified(nkey);
+        var ni = zoneKoEn(nh);
+        notify("⏭ " + t("곧 공포의 영역: ", "Up next: ") + (LANG === "ko" ? ni.ko : ni.en),
+          (ni.tier ? ni.tier + t("티어", " tier") + " · " : "") + (nxt.from ? kstFull(nxt.from) : ""));
+        if(o.sound) beep();
+      }
+    }
+  }
+}
+
+function notifyStateText(){
+  var el = $("notifyState");
+  if(!("Notification" in window)){
+    el.className = "nstate warn"; el.textContent = t("이 브라우저는 웹 알림을 지원하지 않습니다. 페이지를 열어 두면 화면으로만 표시됩니다.", "This browser does not support web notifications.");
+    return;
+  }
+  if(Notification.permission === "granted"){
+    el.className = "nstate ok"; el.textContent = t("알림 허용됨 ✓ — 새 S티어가 뜨면 알려 드립니다.", "Notifications allowed ✓ — we will alert you on a new S-tier.");
+    $("notifyBtn").disabled = true;
+    $("notifyBtn").innerHTML = '<span class="ko">🔔 알림 켜짐 ✓</span><span class="en">🔔 Alerts on ✓</span>';
+  } else if(Notification.permission === "denied"){
+    el.className = "nstate warn"; el.textContent = t("브라우저에서 알림이 차단돼 있습니다. 주소창 왼쪽 사이트 설정에서 알림을 허용해 주세요.", "Notifications are blocked. Allow them in the site settings next to the address bar.");
+  } else {
+    el.className = "nstate"; el.textContent = t("아직 알림 권한이 없습니다.", "Notification permission not granted yet.");
+  }
+}
+
+function buildWatch(){
+  var o = loadOpts(), g = $("watchGrid"), out = "";
+  ZONES.slice().sort(function(a,b){ return (a.act - b.act) || (TIER_ORDER[a.tier] - TIER_ORDER[b.tier]); }).forEach(function(z){
+    var on = o.watch.indexOf(z.slug) !== -1;
+    out += '<label class="wchip' + (on ? ' on' : '') + '" data-slug="' + z.slug + '">' + tierBadge(z.tier, true) + '<span>' + esc(LANG === "ko" ? z.ko : z.en) + '</span><input type="checkbox"' + (on ? ' checked' : '') + '></label>';
+  });
+  g.innerHTML = out;
+  Array.prototype.forEach.call(g.querySelectorAll(".wchip"), function(el){
+    el.addEventListener("click", function(ev){
+      ev.preventDefault();
+      var slug = el.getAttribute("data-slug"), oo = loadOpts();
+      var k = oo.watch.indexOf(slug);
+      if(k === -1) oo.watch.push(slug); else oo.watch.splice(k, 1);
+      saveOpts(oo); buildWatch(); updateWatchNote();
+    });
+  });
+  updateWatchNote();
+}
+function updateWatchNote(){
+  var o = loadOpts();
+  $("watchNote").textContent = o.watch.length
+    ? t(o.watch.length + "개 구역을 고르면 S/A 설정과 상관없이 그 구역이 열릴 때 알려 드립니다.", o.watch.length + " picked zone(s) will alert when they open, regardless of the S/A toggles.")
+    : t("고른 구역이 없으면 위의 S티어·A티어 설정으로만 알림이 갑니다.", "With none picked, alerts follow the S-tier / A-tier toggles above.");
+}
+function syncOptsUI(){
+  var o = loadOpts();
+  $("optS").checked = o.s; $("optA").checked = o.a; $("optNext").checked = o.next; $("optSound").checked = o.sound;
+}
+function bindOpts(){
+  ["optS","optA","optNext","optSound"].forEach(function(id){
+    $(id).addEventListener("change", function(){
+      var o = loadOpts();
+      o.s = $("optS").checked; o.a = $("optA").checked; o.next = $("optNext").checked; o.sound = $("optSound").checked;
+      saveOpts(o);
+    });
+  });
+}
+
+/* ---------- events ---------- */
+function bindUI(){
+  $("langBtn").addEventListener("click", function(){
+    var p = new URLSearchParams(location.search);
+    if(LANG === "ko") p.set("lang", "en"); else p.delete("lang");
+    var q = p.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+    LANG = LANG === "ko" ? "en" : "ko";
+    applyLang(); renderFilter(); buildWatch(); notifyStateText();
+    if(DATA){ render(); }
+  });
+  $("refreshBtn").addEventListener("click", function(){ refreshTz(); });
+  $("copyBtn").addEventListener("click", function(){
+    if(!DATA) return;
+    var cz = DATA.current.zones || [];
+    var txt = t("지금 공포의 영역: ", "Terror Zone now: ") + cz.map(function(z){ var i = zoneKoEn(z); return (i.tier ? "[" + i.tier + "] " : "") + (LANG === "ko" ? i.ko : i.en); }).join(", ")
+      + (DATA.current.until ? " · " + kstFull(DATA.current.until) + t("까지", " left") : "");
+    function done(){ var b = $("copyBtn"); var old = b.innerHTML; b.textContent = t("복사됨 ✓", "Copied ✓"); setTimeout(function(){ b.innerHTML = old; }, 1400); }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){});
+  });
+  $("notifyBtn").addEventListener("click", function(){
+    if(!("Notification" in window)){ notifyStateText(); return; }
+    if(Notification.permission === "granted"){ notifyStateText(); return; }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    Notification.requestPermission().then(function(){ notifyStateText(); }).catch(function(){ notifyStateText(); });
+  });
+  $("testBtn").addEventListener("click", function(){
+    if("Notification" in window && Notification.permission === "granted"){
+      notify("😈 " + t("테스트 알림", "Test alert"), t("공포의 영역 알림이 이렇게 도착합니다.", "This is how a Terror Zone alert arrives."));
+    }
+    var o = loadOpts(); if(o.sound) beep();
+    var el = $("notifyState");
+    if(!("Notification" in window) || Notification.permission !== "granted"){
+      el.className = "nstate warn"; el.textContent = t("알림 권한을 먼저 허용해 주세요. (소리만 재생했습니다)", "Allow notification permission first. (Sound played only)");
+    }
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && Date.now() - lastFetch > 30000) refreshTz();
+  });
+}
+
+function init(){
+  applyLang();
+  bindUI();
+  syncOptsUI();
+  bindOpts();
+  notifyStateText();
+  renderFilter();
+  loadJSON("data/zones.json").then(function(d){
+    ZONES = d.zones || [];
+    ZONES.forEach(function(z){ META[z.slug] = z; z.areasEn.forEach(function(a, k){ if(z.areasKo[k]) AREA_KO[a] = z.areasKo[k]; }); });
+    buildWatch();
+    return refreshTz();
+  }).catch(function(){
+    return refreshTz();
+  });
+  setInterval(refreshTz, 60000);
+  setInterval(tick, 1000);
+}
+
+/* 제보 폼 */
+(function(){
+  var f = document.getElementById("idb-f"); if(!f) return;
+  var b = document.getElementById("idb-btn"), ok = document.getElementById("idb-ok"), sk = document.getElementById("idb-sink");
+  var T = {send:"보내기", sending:"보내는 중…", done:"접수됐습니다. 고맙습니다!", empty:"한 줄만 적어 주세요."};
+  f.addEventListener("submit", function(e){
+    if(!document.getElementById("idb-q").value.trim()){ e.preventDefault(); ok.textContent = T.empty; return; }
+    b.disabled = true; b.textContent = T.sending; ok.textContent = "";
+    var done = false;
+    function fin(){ if(done) return; done = true; b.disabled = false; b.textContent = T.send; ok.textContent = T.done; f.reset(); }
+    sk.addEventListener("load", fin);
+    setTimeout(fin, 4000);
+  });
+})();
+
+init();
+})();
+</script>
+</body>
+</html>

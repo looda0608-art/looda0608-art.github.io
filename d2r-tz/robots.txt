@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loodatools.com/d2r-tz/sitemap.xml

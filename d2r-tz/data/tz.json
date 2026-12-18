@@ -1,0 +1,651 @@
+{
+ "source": "d2r.org",
+ "sourceName": "D2R.ORG Terror Zone Tracker",
+ "sourceUrl": "https://d2r.org/trackers/terror-zones",
+ "apiUrl": "https://d2r.org/api/trackers/terror-zones",
+ "fetchedAt": "2026-12-18T02:25:30Z",
+ "serverNow": 1797560730910,
+ "slotMs": 1800000,
+ "slot": 1797559200000,
+ "endsAt": 1797620400000,
+ "lastReportAt": 1797555711444,
+ "lastReportIso": "2026-12-18T01:01:51Z",
+ "event": true,
+ "current": {
+  "slot": 1797559200000,
+  "from": 1797534000000,
+  "until": 1797620400000,
+  "name": "7 zones at once",
+  "act": null,
+  "forecast": true,
+  "reports": 1,
+  "zones": [
+   {
+    "slug": "cathedral",
+    "name": "Catacombs",
+    "act": 1,
+    "areas": [
+     "Catacombs Level 1",
+     "Catacombs Level 2",
+     "Catacombs Level 3",
+     "Catacombs Level 4"
+    ]
+   },
+   {
+    "slug": "the-secret-cow-level",
+    "name": "The Secret Cow Level",
+    "act": 1,
+    "areas": [
+     "The Secret Cow Level"
+    ]
+   },
+   {
+    "slug": "stony-field",
+    "name": "Tristram",
+    "act": 1,
+    "areas": [
+     "Tristram"
+    ]
+   },
+   {
+    "slug": "durance-of-hate-level-1",
+    "name": "Durance of Hate",
+    "act": 3,
+    "areas": [
+     "Durance of Hate Level 1",
+     "Durance of Hate Level 2",
+     "Durance of Hate Level 3"
+    ]
+   },
+   {
+    "slug": "the-chaos-sanctuary",
+    "name": "The Chaos Sanctuary",
+    "act": 4,
+    "areas": [
+     "The Chaos Sanctuary"
+    ]
+   },
+   {
+    "slug": "nihlathaks-temple",
+    "name": "Nihlathak's Temple",
+    "act": 5,
+    "areas": [
+     "Nihlathak's Temple",
+     "Halls of Anguish",
+     "Halls of Pain",
+     "Halls of Vaught"
+    ]
+   },
+   {
+    "slug": "worldstone-keep-level-1",
+    "name": "Worldstone Keep",
+    "act": 5,
+    "areas": [
+     "Worldstone Keep Level 1",
+     "Worldstone Keep Level 2",
+     "Worldstone Keep Level 3",
+     "Throne of Destruction",
+     "The Worldstone Chamber"
+    ]
+   }
+  ]
+ },
+ "next": {
+  "slot": 1797620400000,
+  "from": 1797620400000,
+  "until": 1797622200000,
+  "name": "7 zones at once",
+  "act": null,
+  "forecast": true,
+  "reports": 1,
+  "zones": [
+   {
+    "slug": "cathedral",
+    "name": "Catacombs",
+    "act": 1,
+    "areas": [
+     "Catacombs Level 1",
+     "Catacombs Level 2",
+     "Catacombs Level 3",
+     "Catacombs Level 4"
+    ]
+   },
+   {
+    "slug": "the-secret-cow-level",
+    "name": "The Secret Cow Level",
+    "act": 1,
+    "areas": [
+     "The Secret Cow Level"
+    ]
+   },
+   {
+    "slug": "stony-field",
+    "name": "Tristram",
+    "act": 1,
+    "areas": [
+     "Tristram"
+    ]
+   },
+   {
+    "slug": "durance-of-hate-level-1",
+    "name": "Durance of Hate",
+    "act": 3,
+    "areas": [
+     "Durance of Hate Level 1",
+     "Durance of Hate Level 2",
+     "Durance of Hate Level 3"
+    ]
+   },
+   {
+    "slug": "the-chaos-sanctuary",
+    "name": "The Chaos Sanctuary",
+    "act": 4,
+    "areas": [
+     "The Chaos Sanctuary"
+    ]
+   },
+   {
+    "slug": "nihlathaks-temple",
+    "name": "Nihlathak's Temple",
+    "act": 5,
+    "areas": [
+     "Nihlathak's Temple",
+     "Halls of Anguish",
+     "Halls of Pain",
+     "Halls of Vaught"
+    ]
+   },
+   {
+    "slug": "worldstone-keep-level-1",
+    "name": "Worldstone Keep",
+    "act": 5,
+    "areas": [
+     "Worldstone Keep Level 1",
+     "Worldstone Keep Level 2",
+     "Worldstone Keep Level 3",
+     "Throne of Destruction",
+     "The Worldstone Chamber"
+    ]
+   }
+  ]
+ },
+ "recent": [
+  {
+   "slot": 1797534000000,
+   "from": 1797534000000,
+   "until": 1797620400000,
+   "name": "7 zones at once",
+   "act": null,
+   "forecast": true,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "cathedral",
+     "name": "Catacombs",
+     "act": 1,
+     "areas": [
+      "Catacombs Level 1",
+      "Catacombs Level 2",
+      "Catacombs Level 3",
+      "Catacombs Level 4"
+     ]
+    },
+    {
+     "slug": "the-secret-cow-level",
+     "name": "The Secret Cow Level",
+     "act": 1,
+     "areas": [
+      "The Secret Cow Level"
+     ]
+    },
+    {
+     "slug": "stony-field",
+     "name": "Tristram",
+     "act": 1,
+     "areas": [
+      "Tristram"
+     ]
+    },
+    {
+     "slug": "durance-of-hate-level-1",
+     "name": "Durance of Hate",
+     "act": 3,
+     "areas": [
+      "Durance of Hate Level 1",
+      "Durance of Hate Level 2",
+      "Durance of Hate Level 3"
+     ]
+    },
+    {
+     "slug": "the-chaos-sanctuary",
+     "name": "The Chaos Sanctuary",
+     "act": 4,
+     "areas": [
+      "The Chaos Sanctuary"
+     ]
+    },
+    {
+     "slug": "nihlathaks-temple",
+     "name": "Nihlathak's Temple",
+     "act": 5,
+     "areas": [
+      "Nihlathak's Temple",
+      "Halls of Anguish",
+      "Halls of Pain",
+      "Halls of Vaught"
+     ]
+    },
+    {
+     "slug": "worldstone-keep-level-1",
+     "name": "Worldstone Keep",
+     "act": 5,
+     "areas": [
+      "Worldstone Keep Level 1",
+      "Worldstone Keep Level 2",
+      "Worldstone Keep Level 3",
+      "Throne of Destruction",
+      "The Worldstone Chamber"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797445800000,
+   "from": 1797445800000,
+   "until": 1797534000000,
+   "name": "7 zones at once",
+   "act": null,
+   "forecast": true,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "cathedral",
+     "name": "Catacombs",
+     "act": 1,
+     "areas": [
+      "Catacombs Level 1",
+      "Catacombs Level 2",
+      "Catacombs Level 3",
+      "Catacombs Level 4"
+     ]
+    },
+    {
+     "slug": "the-secret-cow-level",
+     "name": "The Secret Cow Level",
+     "act": 1,
+     "areas": [
+      "The Secret Cow Level"
+     ]
+    },
+    {
+     "slug": "stony-field",
+     "name": "Tristram",
+     "act": 1,
+     "areas": [
+      "Tristram"
+     ]
+    },
+    {
+     "slug": "durance-of-hate-level-1",
+     "name": "Durance of Hate",
+     "act": 3,
+     "areas": [
+      "Durance of Hate Level 1",
+      "Durance of Hate Level 2",
+      "Durance of Hate Level 3"
+     ]
+    },
+    {
+     "slug": "the-chaos-sanctuary",
+     "name": "The Chaos Sanctuary",
+     "act": 4,
+     "areas": [
+      "The Chaos Sanctuary"
+     ]
+    },
+    {
+     "slug": "nihlathaks-temple",
+     "name": "Nihlathak's Temple",
+     "act": 5,
+     "areas": [
+      "Nihlathak's Temple",
+      "Halls of Anguish",
+      "Halls of Pain",
+      "Halls of Vaught"
+     ]
+    },
+    {
+     "slug": "worldstone-keep-level-1",
+     "name": "Worldstone Keep",
+     "act": 5,
+     "areas": [
+      "Worldstone Keep Level 1",
+      "Worldstone Keep Level 2",
+      "Worldstone Keep Level 3",
+      "Throne of Destruction",
+      "The Worldstone Chamber"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797435000000,
+   "from": 1797435000000,
+   "until": 1797445800000,
+   "name": "7 zones at once",
+   "act": null,
+   "forecast": true,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "cathedral",
+     "name": "Catacombs",
+     "act": 1,
+     "areas": [
+      "Catacombs Level 1",
+      "Catacombs Level 2",
+      "Catacombs Level 3",
+      "Catacombs Level 4"
+     ]
+    },
+    {
+     "slug": "the-secret-cow-level",
+     "name": "The Secret Cow Level",
+     "act": 1,
+     "areas": [
+      "The Secret Cow Level"
+     ]
+    },
+    {
+     "slug": "stony-field",
+     "name": "Tristram",
+     "act": 1,
+     "areas": [
+      "Tristram"
+     ]
+    },
+    {
+     "slug": "durance-of-hate-level-1",
+     "name": "Durance of Hate",
+     "act": 3,
+     "areas": [
+      "Durance of Hate Level 1",
+      "Durance of Hate Level 2",
+      "Durance of Hate Level 3"
+     ]
+    },
+    {
+     "slug": "the-chaos-sanctuary",
+     "name": "The Chaos Sanctuary",
+     "act": 4,
+     "areas": [
+      "The Chaos Sanctuary"
+     ]
+    },
+    {
+     "slug": "nihlathaks-temple",
+     "name": "Nihlathak's Temple",
+     "act": 5,
+     "areas": [
+      "Nihlathak's Temple",
+      "Halls of Anguish",
+      "Halls of Pain",
+      "Halls of Vaught"
+     ]
+    },
+    {
+     "slug": "worldstone-keep-level-1",
+     "name": "Worldstone Keep",
+     "act": 5,
+     "areas": [
+      "Worldstone Keep Level 1",
+      "Worldstone Keep Level 2",
+      "Worldstone Keep Level 3",
+      "Throne of Destruction",
+      "The Worldstone Chamber"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797361200000,
+   "from": 1797361200000,
+   "until": 1797435000000,
+   "name": "7 zones at once",
+   "act": null,
+   "forecast": true,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "cathedral",
+     "name": "Catacombs",
+     "act": 1,
+     "areas": [
+      "Catacombs Level 1",
+      "Catacombs Level 2",
+      "Catacombs Level 3",
+      "Catacombs Level 4"
+     ]
+    },
+    {
+     "slug": "the-secret-cow-level",
+     "name": "The Secret Cow Level",
+     "act": 1,
+     "areas": [
+      "The Secret Cow Level"
+     ]
+    },
+    {
+     "slug": "stony-field",
+     "name": "Tristram",
+     "act": 1,
+     "areas": [
+      "Tristram"
+     ]
+    },
+    {
+     "slug": "durance-of-hate-level-1",
+     "name": "Durance of Hate",
+     "act": 3,
+     "areas": [
+      "Durance of Hate Level 1",
+      "Durance of Hate Level 2",
+      "Durance of Hate Level 3"
+     ]
+    },
+    {
+     "slug": "the-chaos-sanctuary",
+     "name": "The Chaos Sanctuary",
+     "act": 4,
+     "areas": [
+      "The Chaos Sanctuary"
+     ]
+    },
+    {
+     "slug": "nihlathaks-temple",
+     "name": "Nihlathak's Temple",
+     "act": 5,
+     "areas": [
+      "Nihlathak's Temple",
+      "Halls of Anguish",
+      "Halls of Pain",
+      "Halls of Vaught"
+     ]
+    },
+    {
+     "slug": "worldstone-keep-level-1",
+     "name": "Worldstone Keep",
+     "act": 5,
+     "areas": [
+      "Worldstone Keep Level 1",
+      "Worldstone Keep Level 2",
+      "Worldstone Keep Level 3",
+      "Throne of Destruction",
+      "The Worldstone Chamber"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797359400000,
+   "from": 1797359400000,
+   "until": 1797361200000,
+   "name": "Spider Forest",
+   "act": 3,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "spider-forest",
+     "name": "Spider Forest",
+     "act": 3,
+     "areas": [
+      "Spider Forest",
+      "Arachnid Lair",
+      "Spider Cavern"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797357600000,
+   "from": 1797357600000,
+   "until": 1797359400000,
+   "name": "Arreat Plateau",
+   "act": 5,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "arreat-plateau",
+     "name": "Arreat Plateau",
+     "act": 5,
+     "areas": [
+      "Arreat Plateau",
+      "Pit of Acheron"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797355800000,
+   "from": 1797355800000,
+   "until": 1797357600000,
+   "name": "Burial Grounds",
+   "act": 1,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "burial-grounds",
+     "name": "Burial Grounds",
+     "act": 1,
+     "areas": [
+      "Burial Grounds",
+      "Crypt",
+      "Mausoleum"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797354000000,
+   "from": 1797354000000,
+   "until": 1797355800000,
+   "name": "Great Marsh",
+   "act": 3,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "great-marsh",
+     "name": "Great Marsh",
+     "act": 3,
+     "areas": [
+      "Great Marsh"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797352200000,
+   "from": 1797352200000,
+   "until": 1797354000000,
+   "name": "Travincal",
+   "act": 3,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "travincal",
+     "name": "Travincal",
+     "act": 3,
+     "areas": [
+      "Travincal"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797350400000,
+   "from": 1797350400000,
+   "until": 1797352200000,
+   "name": "The Chaos Sanctuary",
+   "act": 4,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "the-chaos-sanctuary",
+     "name": "The Chaos Sanctuary",
+     "act": 4,
+     "areas": [
+      "The Chaos Sanctuary"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797348600000,
+   "from": 1797348600000,
+   "until": 1797350400000,
+   "name": "Durance of Hate Level 1",
+   "act": 3,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "durance-of-hate-level-1",
+     "name": "Durance of Hate",
+     "act": 3,
+     "areas": [
+      "Durance of Hate Level 1",
+      "Durance of Hate Level 2",
+      "Durance of Hate Level 3"
+     ]
+    }
+   ]
+  },
+  {
+   "slot": 1797346800000,
+   "from": 1797346800000,
+   "until": 1797348600000,
+   "name": "Rocky Waste",
+   "act": 2,
+   "forecast": false,
+   "reports": 1,
+   "zones": [
+    {
+     "slug": "rocky-waste",
+     "name": "Rocky Waste",
+     "act": 2,
+     "areas": [
+      "Rocky Waste",
+      "Stony Tomb Level 1",
+      "Stony Tomb Level 2"
+     ]
+    }
+   ]
+  }
+ ]
+}
