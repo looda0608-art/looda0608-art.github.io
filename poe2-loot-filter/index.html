@@ -1291,7 +1291,7 @@ function renderCats(){
 
     html += '<div class="fld wide"><span>' + esc(T('f-sound')) + '</span><div class="sound-row"><select data-k="sound" aria-label="' + esc(T('f-sound')) + '">' +
       '<option value="0"' + (!c.sound ? ' selected' : '') + '>' + esc(T('opt-none')) + '</option>' +
-      (function(){ var o=''; for (var n=1;n<=16;n++) o += '<option value="' + n + '"' + (Number(c.sound) === n ? ' selected' : '') + '>' + n + '번 (' + n + ')</option>'; return o; })() +
+      (function(){ var o=''; for (var n=1;n<=16;n++) o += '<option value="' + n + '"' + (Number(c.sound) === n ? ' selected' : '') + '>' + n + (window.Looda && Looda.lang() === 'en' ? ' (' : '번 (') + n + ')</option>'; return o; })() +
       '</select><select data-k="volume" aria-label="' + esc(T('f-volume')) + '">' +
       '<option value="100"' + (Number(c.volume) === 100 ? ' selected' : '') + '>' + esc(T('vol.100')) + '</option>' +
       '<option value="200"' + (Number(c.volume) === 200 ? ' selected' : '') + '>' + esc(T('vol.200')) + '</option>' +
