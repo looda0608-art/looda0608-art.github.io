@@ -204,6 +204,8 @@
     (D.head || D.documentElement).appendChild(st);
 
     /* 페이지에 이미 있는 언어 버튼을 쓰고(기존 핸들러는 떼어낸다), 없으면 칩을 새로 붙인다 */
+    /* KO/EN 두 버튼을 함께 가진 페이지는 자체 스위치가 있으니 건드리지 않는다 */
+    if (D.getElementById('btnKo') && D.getElementById('btnEn')) { tip(D.body.firstChild ? D.body : D.body, null); return; }
     var trig = D.querySelector('#langBtn, .langbtn, #btnEn, #langSwitch');
     if (trig && trig.parentNode) {
       var c = trig.cloneNode(true);
