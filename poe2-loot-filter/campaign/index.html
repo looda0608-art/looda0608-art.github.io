@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 캠페인 루팅 필터 — 액트 1~6 구간별 추천·복사·다운로드 | LoodaTools</title>
+<meta name="description" content="패스 오브 엑자일 2(1.0) 캠페인 육성 구간별 루팅 필터 추천. 액트 1~2는 아무것도 숨기지 않고 스킬 젬·언컷 젬·골드·플라스크·저가 커런시를 표시, 액트 3~4는 퀄리티 15%·소켓 2개 이상 장비를 강조, 액트 5~6은 흰색(일반) 잡 장비만 숨깁니다. 구간별 바닥 미리보기와 .filter 코드 복사·다운로드까지. 로그인·설치 없이 무료.">
+<meta name="keywords" content="POE2 캠페인 루팅 필터, 패스오브엑자일2 초반 필터 추천, POE2 액트 초반 필터, POE2 필터 처음, POE2 필터 캠페인, POE2 언컷 젬 필터, POE2 액트별 필터, POE2 캠페인 프리셋, POE2 플라스크 필터, POE2 1.0 필터">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://loodatools.com/poe2-loot-filter/campaign/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="POE2 캠페인 루팅 필터 — 액트 1~6 구간별 추천·복사·다운로드">
+<meta property="og:description" content="액트 1~2는 아무것도 숨기지 않고, 액트 3~4는 퀄리티·소켓 장비를 강조, 액트 5~6은 흰색 잡 장비만 숨김. 구간별 필터 미리보기·복사·다운로드.">
+<meta property="og:url" content="https://loodatools.com/poe2-loot-filter/campaign/">
+<meta property="og:image" content="https://loodatools.com/poe2-loot-filter/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POE2 캠페인 루팅 필터 — 액트 1~6 구간별 추천">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 캠페인 루팅 필터 — 액트 1~6 구간별 추천">
+<meta name="twitter:description" content="액트 1~2 / 3~4 / 5~6 구간별 캠페인 필터 미리보기·복사·다운로드. PoE 2 1.0 공식 문법만.">
+<meta name="twitter:image" content="https://loodatools.com/poe2-loot-filter/og.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0d14'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "POE2 캠페인 루팅 필터 — 액트 1~6 구간별 추천",
+      "alternateName": "PoE 2 campaign loot filter by act — preview, copy, download",
+      "url": "https://loodatools.com/poe2-loot-filter/campaign/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "패스 오브 엑자일 2(1.0) 캠페인 육성 구간(액트 1~2 / 3~4 / 5~6)별로 추천하는 루팅 필터를 미리 보고 복사·다운로드하는 무료 도구. 액트 1~2는 아무것도 숨기지 않고 골드·언컷 젬·플라스크·저가 커런시를 표시하며, 액트 3~4는 퀄리티 15% 이상·소켓 2개 이상 장비를 강조하고, 액트 5~6은 흰색(일반) 잡 장비만 숨깁니다. PoE 2 1.0 공식 영문 필터 문법만 출력하며 Looda_POE2_Campaign.filter로 내려받습니다.",
+      "featureList": [
+        "캠페인 3구간(액트 1~2 · 3~4 · 5~6)별 추천 필터 즉시 전환",
+        "구간별 바닥 드롭 미리보기(글자색·테두리·크기·빛기둥·숨김)",
+        "생명·마나 플라스크와 스킬 젬(언컷 젬) 표시",
+        "퀄리티 15% 이상·소켓 2개 이상 장비 강조(액트 3~4부터)",
+        "흰색(일반) 잡 장비 숨김(액트 5~6)",
+        "Looda_POE2_Campaign.filter 복사·다운로드 (UTF-8, BOM 없음)",
+        "본툴 POE2 루팅 필터 생성기와 캠페인 프리셋 연결"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/"},
+        {"@type": "ListItem", "position": 2, "name": "POE 2 루팅 필터 생성기", "item": "https://loodatools.com/poe2-loot-filter/"},
+        {"@type": "ListItem", "position": 3, "name": "캠페인 루팅 필터", "item": "https://loodatools.com/poe2-loot-filter/campaign/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "캠페인 중에 잡템을 숨기면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "액트 1~4에서는 숨기지 않는 편이 안전합니다. 캠페인에서는 저레벨 베이스 장비와 퀄리티·소켓 장비가 아직 쓸모 있고, 상점에 팔면 골드가 됩니다. 이 페이지의 액트 1~2·액트 3~4 필터는 아무것도 숨기지 않고, 액트 5~6에서부터 흰색(일반) 장비만 숨깁니다."}},
+        {"@type": "Question", "name": "언컷 젬은 무조건 보여야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "캠페인에서는 그렇습니다. Uncut Skill Gem·Uncut Support Gem·Uncut Spirit Gem은 스킬·보조·영혼 젬을 직접 잘라 쓰는 성장 재료라 놓치면 빌드가 멈춥니다. 세 구간 모두 초록 글자와 빛기둥으로 크게 표시하고, 본툴의 매핑 프리셋에서도 표시가 유지됩니다."}},
+        {"@type": "Question", "name": "액트 몇부터 매핑 프리셋으로 바꾸나요?", "acceptedAnswer": {"@type": "Answer", "text": "액트 6을 클리어하고 웨이스톤으로 엔드게임에 들어가는 시점이 기준입니다. 액트 5~6까지는 이 페이지의 캠페인 필터를 쓰고, 웨이스톤을 돌기 시작하면 본툴 루팅 필터 생성기의 매핑/중수 프리셋으로 바꿔 일반·매직 잡템을 숨기세요."}},
+        {"@type": "Question", "name": "캠페인 필터에서 소리·빛기둥은 어떻게 두는 게 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "최상위 커런시·고유 아이템·언컷 젬은 빛기둥과 효과음으로 크게, 일반 커런시는 빛기둥과 작은 소리로, 골드와 플라스크는 소리 없이 글자와 미니맵 아이콘만으로 충분합니다. 액트 1~2에서 소리가 너무 자주 울리면 본툴 캠페인 프리셋에서 소리를 줄이고 색·크기·효과음도 거기서 바꿀 수 있습니다."}},
+        {"@type": "Question", "name": "필터를 넣었는데 적용이 안 되면?", "acceptedAnswer": {"@type": "Answer", "text": "Looda_POE2_Campaign.filter 파일이 게임이 읽는 폴더에 있는지 확인하세요. 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 누르면 실제 폴더가 열립니다. 목록에서 Looda_POE2_Campaign을 고르고 새로고침을 누른 뒤, 채팅창에 초록색 Item Filter loaded successfully가 뜨는지 확인하세요. 폴더에 파일이 보이지 않으면 게임을 한 번 껐다 켜면 목록에 나타납니다."}}
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{--bg:#0a0d14;--card:#121a2b;--card2:#162033;--line:#24314a;--text:#e8eefc;--muted:#93a2bd;--gold:#f5b942;--cyan:#6ee7ff;--green:#4ade80;--red:#f87171}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 520px at 50% -10%,#1a2338 0,var(--bg) 62%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;line-height:1.65;font-size:15px}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 40px}
+.crumb{font-size:12px;color:var(--muted);margin:14px 0 6px;line-height:1.6}
+.crumb a{color:#c7d6f0;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--gold);background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.35);border-radius:999px;padding:3px 11px;margin-bottom:8px}
+h1{margin:0 0 10px;font-size:clamp(22px,4.4vw,36px);line-height:1.24;letter-spacing:-.02em}
+h1 .hl{color:var(--gold)}
+.lede{margin:0 0 12px;font-size:15.2px;color:#cfdaf0;max-width:920px}
+.lede code,.guide code,.dl-note code{background:rgba(110,231,255,.08);border:1px solid rgba(110,231,255,.22);border-radius:5px;padding:1px 5px;font-size:.92em;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:12px;font-weight:700;color:#c7d6f0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+h2{font-size:clamp(18px,2.4vw,23px);margin:0 0 6px;letter-spacing:-.015em}
+h3{font-size:15px;margin:16px 0 6px;color:#ffe2a3}
+p{margin:0 0 10px}
+.sub{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.sec{margin-top:26px}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.ad-slot{display:block;margin:26px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stage{appearance:none;text-align:left;font:inherit;color:var(--text);background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.stage:hover{border-color:#3b5279;transform:translateY(-1px)}
+.stage[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,185,66,.22),0 8px 24px rgba(0,0,0,.35)}
+.stage .s-ico{font-size:22px;display:block;margin-bottom:4px}
+.stage .s-name{display:block;font-size:15.5px;font-weight:800;margin-bottom:4px}
+.stage .s-desc{display:block;font-size:12.4px;color:var(--muted);line-height:1.55}
+.stage-note{margin:12px 0 0;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#0d1422;font-size:13px;color:#cfdaf0;line-height:1.65}
+.stage-note b{color:#ffe2a3}
+.pv-wrap{margin-top:14px}
+.pv-ground{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:14px 20px;flex-wrap:wrap;min-height:230px;padding:22px 14px 24px;border-radius:18px;border:1px solid var(--line);background:
+  radial-gradient(600px 140px at 50% 100%,rgba(110,231,255,.07),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 44px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 44px),
+  linear-gradient(180deg,#0c1220,#080b12)}
+.pv-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:118px;position:relative;padding-top:86px}
+.pv-beam{position:absolute;top:0;left:50%;transform:translateX(-50%);width:16px;height:88px;border-radius:8px;filter:blur(1.5px);opacity:.85}
+.pv-label{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:.01em;border-style:solid;border-width:2px;border-radius:5px;padding:5px 11px;white-space:nowrap;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.75);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.pv-cat{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em;text-align:center}
+.pv-icon{position:absolute;top:74px;right:calc(50% - 76px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55)}
+.pv-off .pv-label{opacity:.32;text-decoration:line-through;border-style:dashed}
+.pv-sound{font-size:10px;color:var(--muted);margin-top:3px}
+.pv-plain .pv-label{opacity:.72;border-style:dashed}
+.dl-box{margin-top:14px;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap}
+.btn{appearance:none;font:inherit;font-weight:800;font-size:14.5px;border-radius:12px;padding:12px 18px;cursor:pointer;border:1px solid transparent;transition:opacity .15s,transform .1s;text-decoration:none;display:inline-block;text-align:center}
+.btn:active{transform:scale(.985)}
+.btn-main{background:linear-gradient(135deg,#ffd36b,#f59e0b);color:#221600;box-shadow:0 6px 20px rgba(245,185,66,.25)}
+.btn-main:hover{opacity:.93}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:#3b5279}
+.dl-status{font-size:12.5px;color:var(--muted);min-width:200px;flex:1 1 240px}
+.dl-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+details.code{margin-top:12px;background:#0b101b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.code summary{cursor:pointer;padding:11px 14px;font-size:13px;font-weight:800;color:#cfdaf0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary::after{content:"＋";color:var(--muted)}
+details.code[open] summary::after{content:"－"}
+details.code pre{margin:0;padding:12px 14px 14px;border-top:1px solid var(--line);overflow:auto;max-height:380px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.55;color:#c9d6ee;white-space:pre;tab-size:4}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0b101b}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.8px;min-width:720px}
+table.cmp th,table.cmp td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+table.cmp thead th{background:#101a2c;font-size:12px;letter-spacing:.01em;color:#cfdaf0;white-space:nowrap}
+table.cmp tbody th{width:150px;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+table.cmp td.yes{background:rgba(245,185,66,.07);color:#f2e7cd;font-weight:600}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+.tbl-note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.guide-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;padding:11px 13px;background:#0b101b;border:1px solid var(--line);border-radius:12px}
+.guide-path code{font-size:13.5px;font-weight:700;color:#ffd98a;border-color:rgba(245,185,66,.3);background:rgba(245,185,66,.07)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:7px}
+.steps li{position:relative;padding-left:30px;font-size:13.5px;color:#d4deef}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.45);color:var(--gold);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.notes{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.notes li{font-size:12.5px;color:var(--muted);padding-left:14px;position:relative;line-height:1.6}
+.notes li::before{content:"·";position:absolute;left:3px;color:var(--gold);font-weight:900}
+.notes b{color:#cfdaf0}
+.kings{margin:0;padding-left:18px;display:grid;gap:5px;font-size:13.2px;color:#cfd9ec}
+.kings b{color:#ffe2a3}
+.nsb{margin-top:14px;padding:14px;border:1px solid #3a3320;border-radius:14px;background:linear-gradient(180deg,#141c2e,#0e1421)}
+.nsb-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.nsb-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#f2cf7a;border:1px solid #6b5222;border-radius:999px;padding:2px 8px}
+.nsb-h h2{margin:0;font-size:14.5px;font-weight:800;color:#f3e9d2}
+.nsb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.nsb-card{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#131b2c;color:#efe4cc;text-decoration:none}
+.nsb-card:hover{border-color:var(--gold)}
+.nsb-card b{font-size:13px;font-weight:800;color:#f3e9d2}
+.nsb-card span{font-size:11.8px;color:var(--muted);line-height:1.45}
+.faq details{background:#0d1422;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:7px}
+.faq details summary{cursor:pointer;list-style:none;padding:12px 0;font-size:13.8px;font-weight:800;display:flex;gap:8px;align-items:flex-start}
+.faq details summary::-webkit-details-marker{display:none}
+.faq details summary::before{content:"Q";color:var(--gold);font-size:12px;font-weight:900;border:1px solid rgba(245,185,66,.5);border-radius:6px;padding:0 5px;line-height:1.5;flex:0 0 auto}
+.faq details p{margin:0 0 13px 27px;font-size:13px;color:#c3cee3;line-height:1.7}
+.idb{max-width:1120px;margin:14px auto 10px;padding:16px 18px;box-sizing:border-box;display:flex;gap:14px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(127,127,127,.08);border:1px dashed rgba(127,127,127,.5);border-radius:16px;text-align:left;position:relative}
+.idb-in{flex:1 1 300px;min-width:0}
+.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.idb-t{margin:0;font-size:14.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.idb-f{flex:1 1 340px;min-width:0;margin:0}
+.idb-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13.5px;padding:11px 13px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.12);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap}
+.idb-b:disabled{opacity:.6}
+.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;line-height:1.5;min-height:17px}
+.idb-ok{opacity:.85}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:14px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+.eat{max-width:1120px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;text-align:center;line-height:1.55}
+.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}
+.eat-row b{font-weight:700;opacity:.68;margin-right:4px}
+.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);opacity:.9}
+.eat-row time{font-variant-numeric:tabular-nums}
+.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}
+@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}
+details.upd{margin-top:10px;background:#0d1422;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.upd summary{cursor:pointer;font-weight:800;font-size:13px}
+details.upd .a{margin-top:7px;font-size:12.4px;color:var(--muted);line-height:1.7}
+.foot{margin-top:18px;padding:16px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.foot .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:var(--text)}
+@media(max-width:820px){.stages{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .wrap{padding:0 12px 32px}
+  .pv-ground{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6px;align-items:end;padding:12px 8px 14px;min-height:0}
+  .pv-item{min-width:0;padding-top:54px}
+  .pv-beam{height:56px !important;top:0 !important}
+  .pv-label{font-size:calc(var(--fs, 22px) * .64) !important}
+  .pv-icon{top:44px;right:2px}
+  .btn{width:100%;text-align:center}
+  .dl-box .btn{flex:1 1 100%}
+  .panel{padding:14px 13px}
+}
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
+width:100%;max-width:1140px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:inherit;text-align:left}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-chips::-webkit-scrollbar-track{background:transparent}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:2px}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+html[lang="en"] .ltb .ltb-ko,.ltb[data-lang="en"] .ltb-ko{display:none}
+html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
+@media (max-width:640px){.ltb{margin-top:10px;padding:0 10px}.ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}.ltb .ltb-lbl{font-size:11px}.ltb .ltb-a{font-size:12px;padding:6px 9px}}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ltb:nav -->
+<nav class="ltb" id="ltb-nav" aria-label="POE2 툴 모음 — 같은 시리즈 도구">
+<div class="ltb-in">
+<span class="ltb-lbl" data-ko="POE2 툴 모음" data-en="PoE 2 tools"><span class="ltb-ko">POE2 툴 모음</span><span class="ltb-en">PoE 2 tools</span></span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/poe2-calc/" data-ko-href="/poe2-calc/" data-en-href="/poe2-calc/?lang=en"><span class="ltb-ko">커런시</span><span class="ltb-en">Currency</span></a>
+<a class="ltb-a" href="/poe2-loot-filter/" data-ko-href="/poe2-loot-filter/" data-en-href="/poe2-loot-filter/?lang=en" aria-current="page"><span class="ltb-ko">루팅 필터</span><span class="ltb-en">Loot filter</span></a>
+<a class="ltb-a" href="/poe2-item-eval/" data-ko-href="/poe2-item-eval/" data-en-href="/poe2-item-eval/?lang=en"><span class="ltb-ko">아이템 판독</span><span class="ltb-en">Item check</span></a>
+<a class="ltb-a" href="/pob-trade-link/" data-ko-href="/pob-trade-link/" data-en-href="/pob-trade-link/?lang=en"><span class="ltb-ko">PoB 링크</span><span class="ltb-en">PoB link</span></a>
+<a class="ltb-a" href="/poe2-campaign-check/" data-ko-href="/poe2-campaign-check/" data-en-href="/poe2-campaign-check/?lang=en"><span class="ltb-ko">캠페인</span><span class="ltb-en">Campaign</span></a>
+<a class="ltb-a" href="/poe2-deadeye-dps/"><span class="ltb-ko">실딜</span><span class="ltb-en">DPS</span></a>
+</div>
+<a class="ltb-a ltb-hub" href="/" data-ko-href="/" data-en-href="/en/"><span class="ltb-ko">전체 도구</span><span class="ltb-en">All tools</span></a>
+</div>
+</nav>
+<script>(function(){var n=document.getElementById('ltb-nav');if(!n)return;
+function pick(){var l=(document.documentElement.lang||'').toLowerCase();return l.indexOf('en')===0?'en':'ko';}
+function apply(){var g=pick();n.setAttribute('data-lang',g);
+var t=n.querySelector('.ltb-lbl');if(t){var k=t.getAttribute('data-ko'),e=t.getAttribute('data-en');t.textContent=g==='en'?e:k;n.setAttribute('aria-label',(g==='en'?e:k)+' — related tools');}
+var as=n.querySelectorAll('a[data-en-href]');for(var i=0;i<as.length;i++){as[i].setAttribute('href',g==='en'?as[i].getAttribute('data-en-href'):as[i].getAttribute('data-ko-href'));}
+var c=document.getElementById('ltb-chips'),a=c&&c.querySelector('[aria-current="page"]');if(a&&c.scrollWidth>c.clientWidth+4){c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}}
+apply();
+try{new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
+document.addEventListener('click',function(){setTimeout(apply,40);},true);
+document.addEventListener('DOMContentLoaded',apply);window.addEventListener('load',apply);
+})();</script>
+<!-- /ltb:nav -->
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="/poe2-loot-filter/">POE 2 루팅 필터 생성기</a> › <span aria-current="page">캠페인 루팅 필터</span></nav>
+    <span class="eyebrow">POE 2 1.0 · 캠페인(액트 1~6) 루팅 필터</span>
+    <h1>POE2 캠페인(액트 초반) <span class="hl">루팅 필터</span> — 숨기면 안 되는 것부터</h1>
+    <p class="lede">캠페인 육성 구간에서는 아이템을 거르는 필터가 아니라, 놓치면 손해인 것을 <b>표시</b>하는 필터가 필요합니다. <b>액트 1~2</b>는 아무것도 숨기지 않고 골드·스킬 젬(언컷 젬)·플라스크·저가 커런시까지 전부 표시, <b>액트 3~4</b>는 퀄리티 15% 이상·소켓 2개 이상 장비를 추가로 강조, <b>액트 5~6</b>은 흰색(일반) 잡 장비만 숨기는 구간별 추천 필터를 한 화면에 모았습니다. 구간을 고르면 바닥 미리보기와 <code>.filter</code> 코드가 바로 바뀌고, 복사하거나 내려받아 그대로 쓸 수 있습니다. 로그인·설치 없이 브라우저에서만 생성합니다.</p>
+    <ul class="chips">
+      <li>3구간 추천 — 액트 1~2 · 3~4 · 5~6</li>
+      <li>바닥 미리보기 · 복사 · 다운로드</li>
+      <li>PoE 2 1.0 공식 문법만 출력</li>
+      <li>회원가입 없음 · 100% 브라우저</li>
+    </ul>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="sec panel" id="stage-sec" aria-labelledby="stage-h">
+    <h2 id="stage-h">1. 내 캠페인 구간 고르기 — 액트 1~2 / 액트 3~4 / 액트 5~6</h2>
+    <p class="sub">구간을 누르면 추천 규칙·바닥 미리보기·필터 코드가 함께 바뀝니다. 그대로 내려받아 같은 폴더에 덮어쓰며 구간을 넘기세요.</p>
+    <div class="stages" id="stages" role="group" aria-label="캠페인 구간">
+      <button type="button" class="stage" data-stage="a12" aria-pressed="true">
+        <span class="s-ico" aria-hidden="true">🌱</span>
+        <span class="s-name">액트 1~2</span>
+        <span class="s-desc">아무것도 숨기지 않습니다. 골드·언컷 젬·플라스크·저가 커런시까지 전부 표시.</span>
+      </button>
+      <button type="button" class="stage" data-stage="a34" aria-pressed="false">
+        <span class="s-ico" aria-hidden="true">🌿</span>
+        <span class="s-name">액트 3~4</span>
+        <span class="s-desc">숨김 없음 + 퀄리티 15% 이상·소켓 2개 이상 장비 강조를 추가합니다.</span>
+      </button>
+      <button type="button" class="stage" data-stage="a56" aria-pressed="false">
+        <span class="s-ico" aria-hidden="true">🔥</span>
+        <span class="s-name">액트 5~6</span>
+        <span class="s-desc">흰색(일반) 잡 장비만 숨깁니다. 매직·레어·퀄리티·소켓 장비는 유지.</span>
+      </button>
+    </div>
+    <div class="stage-note" id="stageNote" aria-live="polite"><b>🌱 액트 1~2</b> — 아무것도 숨기지 않습니다. 최상위 커런시·일반 커런시(저가 12종 포함)·언컷 젬·고유·골드·생명/마나 플라스크를 모두 표시합니다. 퀄리티·소켓 장비는 따로 강조하지 않습니다.</div>
+    <div class="pv-wrap">
+      <h3 style="margin:14px 0 6px">이 구간에서 바닥에 떨어진 아이템은 이렇게 보입니다</h3>
+      <div class="pv-ground" id="pv-ground" aria-live="polite"></div>
+    </div>
+    <div class="dl-box">
+      <button type="button" class="btn btn-main" id="btn-download">⬇ 이 구간 필터 내려받기</button>
+      <button type="button" class="btn btn-ghost" id="btn-copy">필터 코드 복사</button>
+      <a class="btn btn-ghost" href="/poe2-loot-filter/?preset=campaign">본툴에서 색·소리 바꾸기 →</a>
+      <span class="dl-status" id="dl-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="dl-note">파일 이름은 <code>Looda_POE2_Campaign.filter</code> 하나로 내려받습니다. 구간이 바뀌면 다시 내려받아 같은 폴더에 덮어쓰면 됩니다. 본툴이 만드는 <code>Looda_POE2_Filter.filter</code>와 나란히 두고 게임 설정 목록에서 골라 쓰세요.</p>
+    <details class="code" id="code-details">
+      <summary>생성된 .filter 코드 보기</summary>
+      <pre id="filter-out" tabindex="0"></pre>
+    </details>
+  </section>
+
+  <section class="sec panel" id="cmp-sec" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">2. 구간별로 무엇을 숨기고 무엇을 강조하나</h2>
+    <p class="sub">세 구간 모두 <b>숨김 규칙은 액트 5~6의 흰색(일반) 장비 하나뿐</b>입니다. 아래 표의 색·크기·효과음은 이 페이지가 만드는 필터의 기본값이고, 색·소리·크기는 본툴에서 자유롭게 바꿀 수 있습니다.</p>
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">🌱 액트 1~2</th><th scope="col">🌿 액트 3~4</th><th scope="col">🔥 액트 5~6</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">최상위 커런시<br>(디바인·미러·퍼펙트 엑잘 등 13종)</th><td class="yes">크게 강조 — 45pt · 빛기둥 빨강 · 소리 6</td><td class="yes">동일 — 45pt · 빛기둥 빨강 · 소리 6</td><td class="yes">동일 — 45pt · 빛기둥 빨강 · 소리 6</td></tr>
+          <tr><th scope="row">일반 커런시 + 저가 커런시</th><td>표시 — 36pt · 빛기둥 노랑 · 소리 2 (저가 12종 포함)</td><td>표시 — 36pt · 빛기둥 노랑 · 소리 2 (저가 12종 포함)</td><td>표시 — 36pt · 빛기둥 노랑 · 소리 2 (저가 커런시 아직 숨기지 않음)</td></tr>
+          <tr><th scope="row">언컷 젬<br>(Uncut Skill · Support · Spirit Gem)</th><td class="yes">강조 — 34pt · 빛기둥 초록 · 소리 5</td><td class="yes">동일 — 34pt · 빛기둥 초록 · 소리 5</td><td class="yes">동일 — 34pt · 빛기둥 초록 · 소리 5</td></tr>
+          <tr><th scope="row">고유 아이템</th><td class="yes">강조 — 40pt · 빛기둥 주황 · 소리 7</td><td class="yes">동일 — 40pt · 빛기둥 주황 · 소리 7</td><td class="yes">동일 — 40pt · 빛기둥 주황 · 소리 7</td></tr>
+          <tr><th scope="row">골드</th><td>표시 — 28pt · 미니맵 노랑</td><td>표시 — 28pt · 미니맵 노랑</td><td>표시 — 28pt · 미니맵 노랑</td></tr>
+          <tr><th scope="row">생명·마나 플라스크</th><td>표시 — 30pt · 소리 없음</td><td>표시 — 30pt · 소리 없음</td><td>표시 — 30pt · 소리 없음</td></tr>
+          <tr><th scope="row">퀄리티 15%+ / 소켓 2개+ 장비<br>(일반·매직)</th><td>기본 표시 (규칙 없음)</td><td class="yes">강조 — 30pt · 흰 테두리 · 미니맵 사각형</td><td class="yes">강조 — 30pt (숨김 규칙보다 먼저 적용)</td></tr>
+          <tr><th scope="row">흰색(일반) 잡 장비</th><td>표시</td><td>표시</td><td><b style="color:#f87171">숨김</b> — Hide 규칙 적용</td></tr>
+          <tr><th scope="row">매직·레어 장비</th><td>표시</td><td>표시</td><td>표시 (숨기지 않음)</td></tr>
+          <tr><th scope="row">웨이스톤 티어 숨김 · 저가 커런시 숨김</th><td>꺼짐</td><td>꺼짐</td><td>꺼짐</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">숨김은 <b>흰색(일반) 장비</b>만 대상으로 하며, 퀄리티·소켓 강조 규칙이 숨김보다 먼저 있어 퀄리티 15% 이상·소켓 2개 이상 장비는 액트 5~6에서도 그대로 보입니다. 아이템 등급은 게임의 일반(Normal)·매직(Magic)·레어(Rare)·고유(Unique) 표기를 따릅니다.</p>
+  </section>
+
+  <section class="sec panel" id="must-sec" aria-labelledby="must-h">
+    <h2 id="must-h">3. 캠페인에서 숨기면 안 되는 것 — 다섯 가지</h2>
+    <h3>① 스킬 젬 · 언컷 젬</h3>
+    <p><code>Uncut Skill Gem</code>·<code>Uncut Support Gem</code>·<code>Uncut Spirit Gem</code>은 캠페인에서 스킬·보조·영혼 젬을 직접 잘라 쓰는 성장 재료입니다. 한두 개만 놓쳐도 스킬 슬롯과 보조 슬롯이 비어 빌드가 멈추므로, 세 구간 모두 초록 글자·초록 빛기둥·효과음 5로 크게 표시합니다. 스킬 젬을 다 채운 뒤에도 남는 언컷 젬은 거래·제작에 쓰이니 캠페인 내내 보이게 두는 편이 좋습니다.</p>
+    <h3>② 골드</h3>
+    <p>골드는 상점 구매와 장비 개조, 웨이스톤과 각종 비용에 계속 나갑니다. 캠페인에서는 골드 더미를 화면에서 놓치면 그냥 사라지므로 <code>BaseType == "Gold"</code> 규칙으로 골드만 따로 표시하고 미니맵에 노란 아이콘을 띄웁니다.</p>
+    <h3>③ 저가 커런시 12종</h3>
+    <p>지혜의 스크롤(Scroll of Wisdom), 변화의 오브(Orb of Transmutation), 증폭의 오브(Orb of Augmentation), 갑옷 제작자의 조각(Armourer's Scrap), 대장장이의 숫돌(Blacksmith's Whetstone), 유리공의 구슬(Glassblower's Bauble), 우연의 파편(Chance Shard), 연금술 파편(Alchemy Shard), 레갈 파편(Regal Shard), 제작술사 파편(Artificer's Shard), 변화 파편(Transmutation Shard), 비전술사 에처(Arcanist's Etcher)입니다. 캠페인에서는 이 재료들로 장비를 바꿔 끼우고 수리하기 때문에, 본툴의 매핑·엔드게임 프리셋에서 숨길 수 있는 항목이지만 캠페인 세 구간에서는 <b>하나도 숨기지 않습니다.</b> (한국어 이름은 클라이언트 표기에 따라 조금 다를 수 있습니다.)</p>
+    <h3>④ 생명·마나 플라스크</h3>
+    <p>생명 플라스크와 마나 플라스크는 액트가 올라갈수록 더 높은 등급의 베이스가 떨어집니다. 상점에서 사는 것보다 주워서 갈아끼우는 편이 빠르므로, 캠페인 내내 <code>Class == "Life Flasks" "Mana Flasks"</code> 규칙으로 연한 파란 글자·30pt로 표시합니다. 소리와 빛기둥은 붙이지 않아 다른 강조를 방해하지 않습니다.</p>
+    <h3>⑤ 퀄리티 15% 이상 · 소켓 2개 이상 장비</h3>
+    <p>액트 3~4부터는 일반·매직 장비 가운데 <code>Quality &gt;= 15</code>이거나 <code>Sockets &gt;= 2</code>인 것을 흰 테두리·미니맵 사각형으로 강조합니다. 퀄리티·소켓 장비는 수집·제작 재료로 쓸모가 있어 액트 5~6에서 흰색 잡 장비를 숨길 때도 이 강조 규칙을 숨김 규칙보다 위에 둡니다.</p>
+  </section>
+
+  <section class="sec panel" id="why-sec" aria-labelledby="why-h">
+    <h2 id="why-h">4. 액트별 추천 — 왜 이렇게 나누나</h2>
+    <ul class="kings">
+      <li><b>액트 1~2 — 아무것도 숨기지 않음.</b> 캐릭터가 처음 굴러가는 구간이라 어떤 드롭이든 몇 판 만에 골드·재료·장비가 됩니다. 숨김 규칙을 하나도 넣지 않고 최상위 커런시·일반 커런시(저가 포함)·언컷 젬·고유·골드·플라스크를 모두 표시합니다.</li>
+      <li><b>액트 3~4 — 퀄리티·소켓 장비 강조를 추가.</b> 숨기는 항목은 여전히 없고, 일반·매직 장비 중 퀄리티 15% 이상 또는 소켓 2개 이상만 흰 테두리와 미니맵 사각형으로 눈에 띄게 만듭니다.</li>
+      <li><b>액트 5~6 — 흰색(일반) 잡 장비만 숨김.</b> 화면에 잡 장비가 넘치기 시작하는 구간입니다. 매직·레어 장비, 플라스크, 언컷 젬, 퀄리티·소켓 장비는 그대로 두고 흰색(일반) 장비만 숨겨 바닥을 정리합니다.</li>
+    </ul>
+    <h3>캠페인 → 매핑 전환 시점</h3>
+    <p>액트 6을 클리어하고 웨이스톤으로 엔드게임에 들어가는 시점이 캠페인 필터를 벗는 자리입니다. 그때는 <a href="/poe2-loot-filter/">본툴 POE2 루팅 필터 생성기</a>의 <b>⚔️ 매핑/중수</b> 프리셋으로 바꿔 일반·매직 잡템을 숨기고 웨이스톤·고급 커런시·퀄리티/홈 장비를 강조하세요. 액트 5~6에서 흰색 장비를 먼저 숨기고 싶다면 이 페이지의 액트 5~6 필터가 딱 그 중간 다리 역할을 합니다.</p>
+  </section>
+
+  <section class="sec panel guide" id="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h">5. 적용 방법 — 30초면 끝</h2>
+    <div class="guide-path">
+      <code id="path-code">내 문서\My Games\Path of Exile 2\</code>
+    </div>
+    <ol class="steps">
+      <li>위에서 <b>Looda_POE2_Campaign.filter</b>를 내려받아 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 그대로 넣습니다.</li>
+      <li>폴더가 안 보이면 게임에서 <b>ESC → 설정 → 게임 → 아이템 필터</b> 오른쪽의 📁 폴더 아이콘을 누르세요. 게임이 실제로 읽는 폴더가 열립니다.</li>
+      <li>아이템 필터 목록에서 <b>Looda_POE2_Campaign</b>을 고르고 <b>새로고침(저장)</b>을 누릅니다.</li>
+      <li>채팅창에 초록색 <b>Item Filter loaded successfully</b>가 뜨면 적용 완료입니다.</li>
+      <li>게임 중 <b>Alt</b> 키를 누르고 있으면 숨긴 아이템까지 잠시 볼 수 있습니다.</li>
+    </ol>
+    <ul class="notes">
+      <li><b>한국어(카카오게임즈) 클라이언트:</b> 폴더 경로와 필터 문법이 같습니다. 파일 안의 Class·BaseType은 게임 엔진이 영문 내부 이름으로 판별하므로 영문 그대로 두어야 하며, 화면에는 한국어 아이템 이름이 그대로 표시됩니다.</li>
+      <li><b>원드라이브를 쓰는 경우:</b> 내 문서가 <code>OneDrive\Documents</code>로 옮겨져 있을 수 있습니다. 2번의 폴더 아이콘으로 여는 것이 가장 정확합니다.</li>
+      <li><b>본툴과 함께 쓰는 경우:</b> 이 페이지의 파일 이름은 <code>Looda_POE2_Campaign.filter</code>, 본툴의 파일 이름은 <code>Looda_POE2_Filter.filter</code>로 서로 다릅니다. 목록에서 골라 쓰면 됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="nsb" aria-labelledby="nsbTitle">
+    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle">이 필터 다음에 볼 도구</h2></div>
+    <div class="nsb-grid">
+      <a class="nsb-card" href="/poe2-loot-filter/"><b>POE2 루팅 필터 생성기 (본툴)</b><span>캠페인·매핑·엔드게임 3단계 프리셋, 색·글자 크기·빛기둥·효과음 1~16 커스텀</span></a>
+      <a class="nsb-card" href="/poe2-campaign-check/"><b>POE2 캠페인 영구보상 체크리스트</b><span>6막 29개 영구보상 체크 + 저항·능력치 룬 소켓 테트리스</span></a>
+      <a class="nsb-card" href="/poe2-item-eval/"><b>POE2 아이템 Ctrl+C 판독기</b><span>한·영 클라이언트 아이템을 붙여 넣어 pDPS·생명력·저항·유효 점수 판정</span></a>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">❓ 자주 묻는 질문 (캠페인 편)</h2>
+    <details open><summary>캠페인 중에 잡템을 숨기면 안 되나요?</summary><p>액트 1~4에서는 숨기지 않는 편이 안전합니다. 캠페인에서는 저레벨 베이스 장비와 퀄리티·소켓 장비가 아직 쓸모 있고, 상점에 팔면 골드가 됩니다. 이 페이지의 액트 1~2·액트 3~4 필터는 아무것도 숨기지 않고, 액트 5~6에서부터 흰색(일반) 장비만 숨깁니다.</p></details>
+    <details><summary>언컷 젬은 무조건 보여야 하나요?</summary><p>캠페인에서는 그렇습니다. <code>Uncut Skill Gem</code>·<code>Uncut Support Gem</code>·<code>Uncut Spirit Gem</code>은 스킬·보조·영혼 젬을 직접 잘라 쓰는 성장 재료라 놓치면 빌드가 멈춥니다. 세 구간 모두 초록 글자와 빛기둥으로 크게 표시하고, 본툴의 매핑 프리셋에서도 표시가 유지됩니다.</p></details>
+    <details><summary>액트 몇부터 매핑 프리셋으로 바꾸나요?</summary><p>액트 6을 클리어하고 웨이스톤으로 엔드게임에 들어가는 시점이 기준입니다. 액트 5~6까지는 이 페이지의 캠페인 필터를 쓰고, 웨이스톤을 돌기 시작하면 본툴 <a href="/poe2-loot-filter/">루팅 필터 생성기</a>의 <b>매핑/중수</b> 프리셋으로 바꿔 일반·매직 잡템을 숨기세요.</p></details>
+    <details><summary>캠페인 필터에서 소리·빛기둥은 어떻게 두는 게 좋나요?</summary><p>최상위 커런시·고유 아이템·언컷 젬은 빛기둥과 효과음으로 크게, 일반 커런시는 빛기둥과 작은 소리로, 골드와 플라스크는 소리 없이 글자와 미니맵 아이콘만으로 충분합니다. 액트 1~2에서 소리가 너무 자주 울리면 <a href="/poe2-loot-filter/?preset=campaign">본툴 캠페인 프리셋</a>에서 소리를 줄이고, 색·크기·효과음도 거기서 바꿀 수 있습니다.</p></details>
+    <details><summary>필터를 넣었는데 적용이 안 되면?</summary><p><code>Looda_POE2_Campaign.filter</code> 파일이 게임이 읽는 폴더에 있는지 확인하세요. 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 누르면 실제 폴더가 열립니다. 목록에서 <b>Looda_POE2_Campaign</b>을 고르고 새로고침을 누른 뒤, 채팅창에 초록색 <b>Item Filter loaded successfully</b>가 뜨는지 확인하세요. 폴더에 파일이 보이지 않으면 게임을 한 번 껐다 켜면 목록에 나타납니다.</p></details>
+  </section>
+
+  <!-- ideabox:start -->
+  <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+    <div class="idb-in">
+      <span class="idb-tag">💡 한 줄 제보</span>
+      <p class="idb-t">틀린 내용이나 불편한 점, 원하는 필터 기능이 있나요?</p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <div class="idb-row">
+        <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 액트 4부터 흰 장비 숨겨도 되나요?">
+        <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      </div>
+    </form>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <span class="idb-d">로그인 없이 익명 접수</span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+    </div>
+    <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="제보 전송" aria-hidden="true" tabindex="-1"></iframe>
+  </aside>
+  <script>
+  (function(){
+    var f=document.getElementById('idb-f'),q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+        b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),sk=document.getElementById('idb-sink');
+    if(!f||!q)return;
+    var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+    f.addEventListener('submit',function(e){
+      if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+      pg.value=location.href;b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+      try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+    });
+    if(sk)sk.addEventListener('load',function(){
+      if(!b.disabled)return;
+      b.disabled=false;b.textContent=T.send;ok.className='idb-ok idb-done';ok.textContent=T.done;
+      try{f.reset();}catch(_){}
+      try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+    });
+  })();
+  </script>
+  <!-- ideabox:end -->
+
+  <aside class="eat" aria-label="운영 정보">
+    <p class="eat-row"><span class="eat-tag">운영 정보</span><span><b>운영</b> 생활자동화노트</span><span><b>최종 검토일</b> <time datetime="2026-12-18">2026-12-18</time></span><span><b>참고 출처</b> GGG 공식 아이템 필터 문서 · NeverSink PoE2 필터 1.0.1a</span></p>
+    <p class="eat-note">이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 필터 파일은 브라우저에서만 생성되며 서버로 업로드되지 않습니다.</p>
+  </aside>
+
+  <details class="upd">
+    <summary>업데이트 기록</summary>
+    <div class="a">2026-12-18 첫 배포. 캠페인 3구간(액트 1~2 · 3~4 · 5~6)별 추천 필터, 구간별 바닥 미리보기, 생명·마나 플라스크 표시, 퀄리티 15%·소켓 2개 장비 강조(액트 3~4부터), 흰색(일반) 장비 숨김(액트 5~6), Looda_POE2_Campaign.filter 복사·다운로드, 본툴 캠페인 프리셋 연결을 넣었습니다.</div>
+  </details>
+
+  <footer class="foot">
+    <div class="links">
+      <a href="/">전체 도구</a>
+      <a href="/poe2-loot-filter/">POE2 루팅 필터 생성기</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+    </div>
+    <div>LoodaTools POE 2 캠페인 루팅 필터 · 무료 · 브라우저에서만 생성, 업로드 없음</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* Verified PoE 2 1.0 names — same whitelist as the main generator (NeverSink PoE2 1.0.1a + GGG docs) */
+var EFFECT_COLORS = ['Red','Green','Blue','Brown','White','Yellow','Cyan','Grey','Orange','Pink','Purple'];
+var ICON_SHAPES  = ['Circle','Diamond','Hexagon','Square','Star','Triangle','Cross','Moon','Raindrop','Kite','Pentagon','UpsideDownHouse'];
+var ICON_GLYPH   = {Circle:'●',Diamond:'◆',Hexagon:'⬢',Square:'■',Star:'★',Triangle:'▲',Cross:'✚',Moon:'☾',Raindrop:'💧',Kite:'◇',Pentagon:'⬟',UpsideDownHouse:'⌂'};
+var COLOR_HEX    = {Red:'#ff4d4d',Green:'#4ade80',Blue:'#60a5fa',Brown:'#b07a4a',White:'#f8fafc',Yellow:'#fde047',Cyan:'#22d3ee',Grey:'#94a3b8',Orange:'#fb923c',Pink:'#f472b6',Purple:'#c084fc'};
+var GEAR_CLASSES = ['Amulets','Belts','Body Armours','Boots','Bows','Bucklers','Crest Shields','Crossbows','Daggers','Foci','Gloves','Helmets','One Hand Maces','One Hand Swords','Quarterstaves','Quivers','Rings','Sceptres','Spears','Staves','Talismans','Targes','Tower Shields','Traps','Two Hand Maces','Two Hand Swords','Wands'];
+var TOP_CURRENCY = ['Mirror of Kalandra','Divine Orb',"Hinekora's Lock",'Perfect Exalted Orb',"Perfect Jeweller's Orb",'Perfect Chaos Orb','Vaal Cultivation Orb','Fracturing Orb','Orb of Extraction','Orb of Annulment','Perfect Regal Orb','Greater Chaos Orb','Crystallised Corruption'];
+var CURRENCY_CORE = ['Exalted Orb','Greater Exalted Orb','Chaos Orb','Vaal Orb','Regal Orb','Greater Regal Orb','Orb of Alchemy','Orb of Chance',"Gemcutter's Prism","Artificer's Orb","Lesser Jeweller's Orb","Greater Jeweller's Orb",'Perfect Orb of Augmentation','Perfect Orb of Transmutation','Greater Orb of Augmentation','Greater Orb of Transmutation'];
+var CURRENCY_LOW = ['Scroll of Wisdom','Orb of Transmutation','Orb of Augmentation',"Armourer's Scrap","Blacksmith's Whetstone","Glassblower's Bauble",'Chance Shard','Alchemy Shard','Regal Shard',"Artificer's Shard",'Transmutation Shard',"Arcanist's Etcher"];
+var UNCUT_GEMS = ['Uncut Skill Gem','Uncut Support Gem','Uncut Spirit Gem'];
+var FILE_NAME = 'Looda_POE2_Campaign.filter';
+
+var STYLE = {
+  top:      { text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300 },
+  currency: { text:'#FFD27F', border:'#B8862B', bg:'#2A1E0A', size:36, effect:'Yellow', iconSize:'1', iconColor:'Yellow', iconShape:'Circle',   sound:2, volume:300 },
+  waystone: { text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300 },
+  uncut:    { text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300 },
+  unique:   { text:'#FFA657', border:'#F97316', bg:'#2B1200', size:40, effect:'Orange', iconSize:'0', iconColor:'Orange', iconShape:'Star',     sound:7, volume:300 },
+  gold:     { text:'#FFE9A8', border:'#D4AF37', bg:'#2A2200', size:28, effect:'None',   iconSize:'2', iconColor:'Yellow', iconShape:'Circle',   sound:1, volume:300 },
+  flask:    { text:'#BFE9FF', border:'#3E8FD0', bg:'#0C1B2E', size:30, effect:'None',   iconSize:'None', iconColor:'White', iconShape:'Circle',  sound:0, volume:0 }
+};
+var QGEAR_STYLE = { text:'#FFFFFF', border:'#AAAAAA', bg:'#141414', size:30, effect:'None', iconSize:'2', iconColor:'White', iconShape:'Square', sound:0, volume:0 };
+
+var STAGES = {
+  a12: {
+    ko: '액트 1~2', file: 'Campaign - Act 1-2', quality:false, hideNormal:false,
+    note: '<b>🌱 액트 1~2</b> — 아무것도 숨기지 않습니다. 최상위 커런시·일반 커런시(저가 12종 포함)·언컷 젬·고유·골드·생명/마나 플라스크를 모두 표시합니다. 퀄리티·소켓 장비는 따로 강조하지 않습니다.'
+  },
+  a34: {
+    ko: '액트 3~4', file: 'Campaign - Act 3-4', quality:true, hideNormal:false,
+    note: '<b>🌿 액트 3~4</b> — 숨김은 여전히 없고, 일반·매직 장비 중 퀄리티 15% 이상 또는 소켓 2개 이상 장비를 흰 테두리·미니맵 사각형으로 강조합니다.'
+  },
+  a56: {
+    ko: '액트 5~6', file: 'Campaign - Act 5-6', quality:true, hideNormal:true,
+    note: '<b>🔥 액트 5~6</b> — 흰색(일반) 잡 장비만 숨깁니다. 매직·레어 장비, 퀄리티 15%·소켓 2개 이상 장비, 플라스크, 언컷 젬, 커런시, 골드는 그대로 표시합니다.'
+  }
+};
+
+function hexToRgb(hex){
+  var h = String(hex || '#ffffff').replace('#','');
+  if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+  if (isNaN(r)) r = 255; if (isNaN(g)) g = 255; if (isNaN(b)) b = 255;
+  return r + ' ' + g + ' ' + b + ' 255';
+}
+function clampSize(n){ n = Math.round(Number(n)); if (isNaN(n)) n = 30; return Math.max(18, Math.min(45, n)); }
+function q(list){ return list.map(function(x){ return '"' + x + '"'; }).join(' '); }
+function styleActions(c){
+  var a = [];
+  a.push('SetFontSize ' + clampSize(c.size));
+  a.push('SetTextColor ' + hexToRgb(c.text));
+  a.push('SetBorderColor ' + hexToRgb(c.border));
+  a.push('SetBackgroundColor ' + hexToRgb(c.bg));
+  if (c.sound && Number(c.sound) >= 1 && Number(c.sound) <= 16){
+    a.push('PlayAlertSound ' + Math.round(Number(c.sound)) + ' ' + Math.round(Number(c.volume) || 0));
+  }
+  if (c.effect && c.effect !== 'None' && EFFECT_COLORS.indexOf(c.effect) >= 0) a.push('PlayEffect ' + c.effect);
+  if (c.iconSize === '0' || c.iconSize === '1' || c.iconSize === '2'){
+    var ic = EFFECT_COLORS.indexOf(c.iconColor) >= 0 ? c.iconColor : 'White';
+    var is = ICON_SHAPES.indexOf(c.iconShape) >= 0 ? c.iconShape : 'Circle';
+    a.push('MinimapIcon ' + c.iconSize + ' ' + ic + ' ' + is);
+  }
+  return a;
+}
+function hideActions(){ return ['SetFontSize 18','SetBackgroundColor 20 20 0 0']; }
+function pushBlock(L, kind, comment, conds, actions){
+  L.push(kind + (comment ? ' # ' + comment : ''));
+  for (var i=0;i<conds.length;i++) L.push('    ' + conds[i]);
+  for (var j=0;j<actions.length;j++) L.push('    ' + actions[j]);
+  L.push('');
+}
+
+function buildFilter(stageId){
+  var st = STAGES[stageId] || STAGES.a12;
+  var L = [];
+  L.push('# ===========================================================================');
+  L.push('#  Looda PoE2 Campaign Loot Filter');
+  L.push('#  Preset   : ' + st.file);
+  L.push('#  Built on : ' + new Date().toISOString().slice(0,10) + ' UTC');
+  L.push('#  Source   : https://loodatools.com/poe2-loot-filter/campaign/');
+  L.push('#  Game     : Path of Exile 2 1.0+');
+  L.push('#  Syntax   : GGG official item-filter docs + NeverSink PoE2 filter 1.0.1a');
+  L.push('#             (Class / BaseType / Rarity stay in official English)');
+  L.push('# ===========================================================================');
+  L.push('');
+
+  pushBlock(L, 'Show', 'Top currency (Mirror, Divine, Perfect ...)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY)], styleActions(STYLE.top));
+  pushBlock(L, 'Show', 'Regular currency (low tier included for campaign)', ['Class == "Stackable Currency"','BaseType == ' + q(CURRENCY_CORE.concat(CURRENCY_LOW))], styleActions(STYLE.currency));
+  pushBlock(L, 'Show', 'Waystones - all tiers', ['Class == "Waystones"','WaystoneTier >= 1'], styleActions(STYLE.waystone));
+  pushBlock(L, 'Show', 'Uncut gems (Skill, Support, Spirit)', ['BaseType == ' + q(UNCUT_GEMS)], styleActions(STYLE.uncut));
+  pushBlock(L, 'Show', 'Unique items', ['Rarity Unique'], styleActions(STYLE.unique));
+  pushBlock(L, 'Show', 'Gold piles', ['BaseType == "Gold"'], styleActions(STYLE.gold));
+  pushBlock(L, 'Show', 'Life and Mana flasks (upgrade bases while leveling)', ['Class == "Life Flasks" "Mana Flasks"'], styleActions(STYLE.flask));
+
+  if (st.quality){
+    pushBlock(L, 'Show', 'Normal / Magic gear with Quality 15%+', ['Rarity Normal Magic','Quality >= 15','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 170 170 170 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
+    pushBlock(L, 'Show', 'Normal / Magic gear with 2+ sockets', ['Rarity Normal Magic','Sockets >= 2','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 120 190 255 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
+  }
+  if (st.hideNormal){
+    pushBlock(L, 'Hide', 'Normal (white) gear hidden from Act 5-6', ['Rarity Normal','Class == ' + q(GEAR_CLASSES)], hideActions());
+  }
+
+  L.push('# End of Looda PoE2 Campaign Loot Filter');
+  return L.join('\n') + '\n';
+}
+
+/* ---------------- state / DOM ---------------- */
+var stageId = 'a12';
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function countRules(text){ var m = text.match(/^(Show|Hide)\b/gm); return m ? m.length : 0; }
+
+var PV_ITEMS = [
+  { key:'top',      cat:'top',      label:'Divine Orb',            sub:'최상위 커런시' },
+  { key:'currency', cat:'currency', label:'Exalted Orb',           sub:'일반 커런시 (+저가)' },
+  { key:'uncut',    cat:'uncut',    label:'Uncut Skill Gem',       sub:'언컷 젬' },
+  { key:'unique',   cat:'unique',   label:'고유 아이템',            sub:'고유' },
+  { key:'flask',    cat:'flask',    label:'Life Flask',            sub:'생명·마나 플라스크' },
+  { key:'gold',     cat:'gold',     label:'Gold',                  sub:'골드' },
+  { key:'qgear',    cat:'qgear',    label:'퀄리티 15% 장비',        sub:'퀄리티·소켓 강조' },
+  { key:'junk',     cat:'junk',     label:'흰색(일반) 잡 장비',     sub:'흰색 장비' }
+];
+
+function previewMode(key, st){
+  if (key === 'qgear') return st.quality ? 'show' : 'plain';
+  if (key === 'junk')  return st.hideNormal ? 'hide' : 'plain';
+  return 'show';
+}
+
+function renderPreview(){
+  var st = STAGES[stageId];
+  var html = '';
+  PV_ITEMS.forEach(function(it){
+    var mode = previewMode(it.key, st);
+    var style = it.cat === 'qgear' ? QGEAR_STYLE : (STYLE[it.cat] || STYLE.top);
+    var labelTxt = it.label;
+    var sizePx, color, border, bg, note, beam = '', icon = '', cls = 'pv-item', snd = '';
+    if (mode === 'show'){
+      sizePx = Math.round(11 + (clampSize(style.size) - 18) * 0.95);
+      color = style.text; border = style.border; bg = style.bg;
+      note = it.sub;
+      if (style.effect && style.effect !== 'None' && COLOR_HEX[style.effect]){
+        var bh = Math.min(96, Math.max(34, Math.round(sizePx * 2.1)));
+        beam = '<span class="pv-beam" style="height:'+bh+'px;top:'+(86-bh)+'px;background:linear-gradient(to top,'+COLOR_HEX[style.effect]+',rgba(0,0,0,0));box-shadow:0 0 14px '+COLOR_HEX[style.effect]+'"></span>';
+      }
+      if (style.iconSize === '0' || style.iconSize === '1' || style.iconSize === '2'){
+        var s = style.iconSize === '0' ? 26 : style.iconSize === '1' ? 21 : 17;
+        var col = COLOR_HEX[style.iconColor] || '#fff';
+        icon = '<span class="pv-icon" style="width:'+s+'px;height:'+s+'px;color:'+col+';border-color:'+col+'" aria-hidden="true">'+(ICON_GLYPH[style.iconShape] || '●')+'</span>';
+      }
+      if (style.sound) snd = '♪ 효과음 ' + style.sound + ' · ' + style.volume;
+      if (it.key === 'qgear') note = '퀄리티 15%+ / 소켓 2+ 강조';
+    } else if (mode === 'hide'){
+      cls = 'pv-item pv-off';
+      sizePx = 18; color = '#C8C8C8'; border = '#555'; bg = 'rgba(20,20,20,.85)';
+      note = '숨김 (Hide)';
+    } else {
+      cls = 'pv-item pv-plain';
+      sizePx = 17; color = '#C8C8C8'; border = '#555'; bg = 'rgba(20,20,20,.85)';
+      note = it.key === 'qgear' ? '기본 표시 (강조 규칙 없음)' : '기본 표시 (필터 규칙 없음)';
+    }
+    html += '<div class="'+cls+'" data-pv="'+it.key+'">' + beam +
+      '<div style="position:relative">' + icon +
+      '<div class="pv-label" style="color:'+color+';border-color:'+border+';background:'+bg+';--fs:'+sizePx+'px;font-size:var(--fs)">' + esc(labelTxt) + '</div></div>' +
+      '<div class="pv-cat">' + esc(note) + '</div>' +
+      (snd ? '<div class="pv-sound">' + esc(snd) + '</div>' : '') +
+      '</div>';
+  });
+  $('#pv-ground').innerHTML = html;
+}
+
+function refresh(){
+  var st = STAGES[stageId];
+  var text = buildFilter(stageId);
+  $('#filter-out').textContent = text;
+  $('#stageNote').innerHTML = st.note;
+  var btns = document.querySelectorAll('#stages .stage');
+  for (var i=0;i<btns.length;i++){
+    var on = btns[i].getAttribute('data-stage') === stageId;
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var kb = (new Blob([text]).size / 1024).toFixed(1);
+  $('#dl-status').textContent = '현재: ' + st.ko + ' · 규칙 ' + countRules(text) + '개 · ' + kb + ' KB · UTF-8(BOM 없음)';
+  renderPreview();
+}
+
+function setStage(id){
+  if (!STAGES[id]) return;
+  stageId = id;
+  refresh();
+  try { if (window.gtag) gtag('event', 'campaign_stage_select', { stage: id }); } catch(e){}
+}
+
+function copyText(text, btn, doneMsg){
+  var done = function(){
+    if (!btn) return;
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = doneMsg || '복사했습니다';
+    setTimeout(function(){ btn.textContent = old; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, cb){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); if (cb) cb();
+  } catch(e){}
+}
+
+$('#stages').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.stage') : null;
+  if (b) setStage(b.getAttribute('data-stage'));
+});
+
+$('#btn-download').addEventListener('click', function(){
+  var text = buildFilter(stageId);
+  var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = FILE_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  try { if (window.gtag) gtag('event', 'campaign_filter_download', { stage: stageId }); } catch(e){}
+});
+
+$('#btn-copy').addEventListener('click', function(){
+  copyText(buildFilter(stageId), $('#btn-copy'), '필터 코드를 복사했습니다');
+});
+
+refresh();
+
+/* debug / test API */
+window.__poe2Campaign = {
+  getStage: function(){ return stageId; },
+  setStage: setStage,
+  build: function(id){ return buildFilter(id || stageId); }
+};
+
+})();
+</script>
+</body>
+</html>

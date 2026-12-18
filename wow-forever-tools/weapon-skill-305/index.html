@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>와우 포에버 무기 숙련 305 — 300·305·308 강타 피해 차이 한 표 | LoodaTools</title>
+<meta name="description" content="와우 포에버 1.60.1에서 무기 숙련 300·305·308의 차이를 한 표로 정리합니다. 강타(글랜싱) 피해 65%→85%→95%, 미스 8%→6%, 적중 캡 9%→6%→5.7%에 회피·무막까지 계산하는 무료 미니 계산기와, 포에버에서 305를 올리는 방법(종족 전문화는 사라지고 장비 +1~+4를 합산)까지. 로그인·설치 없이 무료.">
+<meta name="keywords" content="와우 포에버 무기 숙련 305, 포에버 무기 숙련 305 308 차이, 무기 숙련 305 글랜싱, 포에버 무기숙련 300 305, 무기 숙련 몇까지 올려야, 포에버 무기 숙련 올리는 법, 강타 피해, 적중 캡 9% 6%, 쌍수 무기 숙련, 와우 포에버 무기 숙련 장비, 에지마스터 손보호대 포에버">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0b0a07">
+<link rel="canonical" href="https://loodatools.com/wow-forever-tools/weapon-skill-305/">
+<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
+<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="포에버 무기 숙련 305 계산기">
+<meta property="og:title" content="와우 포에버 무기 숙련 305 — 300·305·308 강타 피해 차이 한 표">
+<meta property="og:description" content="강타 피해 65%→85%→95%, 적중 캡 9%→6%→5.7%. 내 조건으로 300·305·308 DPS 차이를 계산하고, 포에버에서 305를 올리는 장비 세팅까지.">
+<meta property="og:url" content="https://loodatools.com/wow-forever-tools/weapon-skill-305/">
+<meta property="og:image" content="https://loodatools.com/wow-forever-tools/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="와우 포에버 무기 숙련 305 — 300·305·308 강타 피해 차이">
+<meta name="twitter:image" content="https://loodatools.com/wow-forever-tools/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와우 포에버 무기 숙련 305 — 300·305·308 강타 피해 차이 한 표">
+<meta name="twitter:description" content="무기 숙련 300·305·308 강타 피해·적중 캡·DPS 차이 계산 + 포에버 305 세팅 방법.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='72' font-size='52' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "와우 포에버 무기 숙련 305 계산기 — 300·305·308 강타 피해 차이",
+      "alternateName": "WoW Forever weapon skill 305 vs 300 vs 308 — glancing damage, hit cap and DPS gap",
+      "url": "https://loodatools.com/wow-forever-tools/weapon-skill-305/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "description": "와우 포에버(1.60.1) 63레벨 레이드 보스 기준으로 무기 숙련 300~315의 강타(글랜싱) 피해·미스·회피·무막·적중 캡을 계산하고, 300·305·308의 DPS와 전투력 등가(EP) 차이를 한 표로 비교합니다. 무기 숙련 305 세팅(종족 전문화 폐지, 장비 +1~+4)과 쌍수(+19% 평타 미스) 토글을 포함합니다.",
+      "featureList": [
+        "무기 숙련 300~315 즉시 계산 — 강타 피해, 미스, 회피, 무막, 적중 캡",
+        "300·305·308 비교표 — DPS, 300 대비 DPS, 전투력 등가(EP)",
+        "필요 적중 캡과 캡까지 남은 적중 표시",
+        "쌍수(평타 미스 +19%) 토글과 특수 공격 비중 반영",
+        "본툴 스탯 EP 비교기로 같은 조건(?ws=..&hit=..#ep) 딥링크",
+        "결과 복사, 로그인·설치 없음"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://loodatools.com/"},
+        {"@type": "ListItem", "position": 2, "name": "와우 포에버 스탯 EP 계산기", "item": "https://loodatools.com/wow-forever-tools/"},
+        {"@type": "ListItem", "position": 3, "name": "무기 숙련 305", "item": "https://loodatools.com/wow-forever-tools/weapon-skill-305/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "무기 숙련 305와 308은 얼마나 차이나요?", "acceptedAnswer": {"@type": "Answer", "text": "63레벨 보스 기준으로 305에서 308로 가면 강타 피해가 85%에서 95%로 10%p 오르고, 미스·회피·무막이 각각 0.3%p 내려가며 적중 캡은 6.0%에서 5.7%로 내려갑니다. 기본 조건(무기 DPS 60·전투력 1400·치명타 25%·적중 9%)에서 DPS 차이는 180.3에서 184.3(+4.0, +2.22%)이고, 300에서 305로 갈 때의 +7.8(+4.55%)보다 작습니다."}},
+        {"@type": "Question", "name": "포에버에서 무기 숙련 305는 어떻게 올리나요?", "acceptedAnswer": {"@type": "Answer", "text": "포에버에서는 종족 무기 전문화가 없어져 종족 보너스로는 올릴 수 없습니다. 60레벨 기본 상한 300까지만 무기를 쓰며 채우고, 그 위 5점은 무기 숙련이 붙은 장비(+1~+4)를 여러 부위에서 합쳐 채웁니다. 클래식에서 +7이던 에지마스터의 손보호대는 포에버에서 +1로 줄었습니다."}},
+        {"@type": "Question", "name": "무기 숙련 300이면 적중은 몇 % 맞춰야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "63레벨 레이드 보스 상대 특수 공격 기준으로, 300에서는 미스 8%에 게임이 장비·특성의 적중 첫 1%를 무시하는 규칙이 붙어 적중 캡이 9%입니다. 305가 되면 그 무시가 사라져 캡이 6%로 내려가고, 305~308에서는 1점마다 0.1%p씩 더 내려갑니다."}},
+        {"@type": "Question", "name": "쌍수 무기도 305가 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 무기 종류마다 숙련이 따로 있어도 63레벨 보스 상대 강타 피해와 적중 캡의 계단은 같습니다. 다만 쌍수는 평타 미스가 +19% 붙어 평타 비중이 낮아지고 1 전투력이 바꾸는 DPS도 낮아지므로, 같은 조건에서 300→305의 EP 이득은 한 자루(+97 AP)보다 쌍수(+107 AP)가 조금 더 큽니다."}},
+        {"@type": "Question", "name": "탱커도 무기 숙련 305와 방어 숙련 440을 같이 봐야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "탱커는 방어 숙련 440으로 63레벨 보스의 치명타를 0%로 만드는 것이 먼저이고, 그다음이 무기 숙련과 적중입니다. 방어 숙련 440을 맞춘 뒤에도 적중이 캡(305면 6%)에 못 미치면 어그로 유지가 흔들리므로 두 값을 함께 보고 장비를 고르세요."}}
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{--bg:#0b0a07;--panel:#15120c;--panel2:#110f0a;--line:#2a2318;--line2:#3a3020;
+  --text:#efe6d3;--muted:#a2977f;--gold:#f0c46a;--gold2:#ffd98a;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:940px;padding:14px 12px 40px;background:radial-gradient(900px 420px at 50% -160px,#2a2213 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#e3c07a}
+header.top{text-align:center;padding:4px 0 6px}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--gold);background:rgba(240,196,106,.1);border:1px solid rgba(240,196,106,.35);border-radius:999px;padding:3px 11px;margin-bottom:8px}
+.crumb{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.6}
+.crumb a{color:#cbb98f;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:clamp(19px,5.1vw,27px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.3}
+h1 .hl{color:var(--gold)}
+.sub{color:var(--muted);font-size:12.7px;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 14px;margin-bottom:12px}
+h2{font-size:16.5px;margin:0 0 9px;line-height:1.35}
+h3{font-size:13.6px;margin:14px 0 7px;color:var(--gold2)}
+p{margin:0 0 9px}
+p:last-child{margin-bottom:0}
+.lead p{font-size:14.2px;line-height:1.72}
+.mini{font-size:11.9px;color:var(--muted);line-height:1.65}
+.ad-slot{margin:14px auto;min-height:0;padding:0 12px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px;margin:18px auto}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+label.f{display:block;font-size:11.5px;color:var(--muted);margin:0 0 4px;font-weight:700}
+input,select{font:inherit;font-size:14px;color:var(--text);background:#0d0b07;border:1px solid var(--line2);border-radius:10px;padding:10px 11px;width:100%;outline:none}
+input:focus,select:focus{border-color:#8a6a2a;box-shadow:0 0 0 3px rgba(138,106,42,.16)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:720px){.fields{grid-template-columns:repeat(4,1fr)}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line2);background:#1a150d;color:#e6d9c0;font:inherit;font-size:13px;font-weight:800;padding:10px 14px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.gold{background:linear-gradient(180deg,#b98a1f,#8a6512);border-color:#d9a83a;color:#fff6dd}
+.btn.sm{padding:8px 11px;font-size:12.2px;border-radius:9px}
+.cards4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}
+@media(min-width:720px){.cards4{grid-template-columns:repeat(4,1fr)}}
+.rbox{background:#100d08;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.rbox b{display:block;font-size:19px;color:var(--gold2);font-weight:900;letter-spacing:-.01em}
+.rbox span{font-size:11.4px;color:var(--muted);line-height:1.45;display:block}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.c{width:100%;border-collapse:collapse;font-size:12.8px}
+table.c th{font-size:11px;color:var(--muted);text-align:right;font-weight:800;padding:0 5px 7px;white-space:nowrap}
+table.c th:first-child{text-align:left}
+table.c td{padding:7px 5px;border-top:1px solid #221c12;text-align:right;white-space:nowrap}
+table.c td:first-child{text-align:left;white-space:normal}
+table.c tr.hl td{background:rgba(240,196,106,.07)}
+table.c tr.hl td:first-child{color:var(--gold2);font-weight:800}
+table.static td{white-space:normal;line-height:1.55;vertical-align:top}
+table.static td.wrap{white-space:normal}
+table.static th{white-space:normal;line-height:1.4;vertical-align:bottom}
+.note{background:#100d08;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12.6px;color:#d9cdb2;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}}
+.ex{background:#110e09;border:1px solid var(--line);border-radius:13px;padding:12px 12px 11px}
+.ex h3{margin:0 0 7px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--line2);color:#cbbfa4;background:#14110b}
+.badge.good{color:#0b1a10;background:var(--ok);border-color:transparent}
+.badge.warn{color:#1b1405;background:var(--warn);border-color:transparent}
+nav.rel{display:grid;grid-template-columns:1fr;gap:8px;margin-top:4px}
+nav.rel a{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#14110b;border:1px solid var(--line);border-radius:12px;padding:12px 13px;text-decoration:none;color:#e6d9c0;font-size:13.4px;font-weight:800;line-height:1.45}
+nav.rel a span{color:#6e6250;font-size:18px;flex:0 0 auto}
+@media(min-width:720px){nav.rel{grid-template-columns:1fr}}
+.faqsec h2{font-size:16px;margin:0 0 8px;color:var(--gold2)}
+.faqsec details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.faqsec summary{cursor:pointer;font-weight:800;font-size:13.8px;line-height:1.45;color:var(--text)}
+.faqsec .a{margin-top:8px;font-size:13px;line-height:1.72;color:var(--muted)}
+.faqsec .a p{margin:0}
+.idb{display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px auto 10px;padding:11px 13px;border:1px dashed rgba(127,127,127,.45);border-radius:14px;background:rgba(127,127,127,.06);text-align:left}
+.idb-in{flex:1 1 240px;min-width:0}
+.idb-tag{display:inline-block;font-size:11px;font-weight:800;color:#2b1d00;background:#f59e0b;border-radius:999px;padding:2px 9px;margin-bottom:5px}
+.idb-t{margin:0;font-size:13.2px;font-weight:700;line-height:1.45}
+.idb-f{flex:1 1 300px;min-width:0;margin:0}
+.idb-row{display:flex;gap:7px;flex-wrap:wrap}
+.idb-i{flex:1 1 180px;min-width:0;font:inherit;font-size:13px;padding:10px 11px;border-radius:10px;border:1px solid var(--line2);background:#100d08;color:var(--text);line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.45}
+.idb-b{font:inherit;font-size:12.5px;font-weight:800;padding:10px 15px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap}
+.idb-b:disabled{opacity:.6}
+.idb-meta{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:11.5px;line-height:1.5;min-height:17px}
+.idb-ok{opacity:.9}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:var(--muted);opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:10px 11px}.idb-i{flex:1 1 100%}.idb-b{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;text-align:center;line-height:1.55}
+.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}
+.eat-row b{font-weight:700;opacity:.68;margin-right:4px}
+.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);opacity:.9}
+.eat-row time{font-variant-numeric:tabular-nums}
+.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}
+@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}
+footer{margin-top:16px;font-size:12px;color:#8b8170;text-align:center;line-height:1.9}
+footer a{margin:0 5px;color:#e3c07a;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#1a150d;border:1px solid var(--line2);color:#efe6d3;font-size:13px;font-weight:800;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+details.upd{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+details.upd summary{cursor:pointer;font-weight:800;font-size:13px}
+details.upd .a{margin-top:7px;font-size:12.4px;color:var(--muted);line-height:1.7}
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
+width:100%;max-width:1140px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:inherit;text-align:left}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-chips::-webkit-scrollbar-track{background:transparent}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:2px}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+html[lang="en"] .ltb .ltb-ko,.ltb[data-lang="en"] .ltb-ko{display:none}
+html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
+@media (max-width:640px){.ltb{margin-top:10px;padding:0 10px}.ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}.ltb .ltb-lbl{font-size:11px}.ltb .ltb-a{font-size:12px;padding:6px 9px}}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="eyebrow">와우 포에버 1.60.1 · 최종 갱신 2026-12-18</span>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="/wow-forever-tools/">와우 포에버 스탯 EP 계산기</a> › <span aria-current="page">무기 숙련 305</span></nav>
+  <h1>와우 포에버 <span class="hl">무기 숙련 305</span> — 300·305·308 강타 피해 차이 한 표</h1>
+  <p class="sub">63레벨 레이드 보스(방어 숙련 315) 기준 · 강타 피해 65% → 85% → 95% · 적중 캡 9% → 6% → 5.7%</p>
+</header>
+
+<!-- ltb:nav -->
+<nav class="ltb" id="ltb-nav" aria-label="와우 포에버 — 같은 시리즈 도구">
+<div class="ltb-in">
+<span class="ltb-lbl" data-ko="와우 포에버" data-en="WoW Forever"><span class="ltb-ko">와우 포에버</span><span class="ltb-en">WoW Forever</span></span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/wow-ah/"><span class="ltb-ko">경매장</span><span class="ltb-en">Auction</span></a>
+<a class="ltb-a" href="/wow-forever-tools/" aria-current="page"><span class="ltb-ko">스탯 EP</span><span class="ltb-en">Stats EP</span></a>
+<a class="ltb-a" href="/wow-forever-spec-cut/"><span class="ltb-ko">탱컷</span><span class="ltb-en">Caps</span></a>
+<a class="ltb-a" href="/wow-calc/"><span class="ltb-ko">골팟 분배</span><span class="ltb-en">Gold split</span></a>
+<a class="ltb-a" href="/wow-undermine-crate/"><span class="ltb-ko">언더마인 상자</span><span class="ltb-en">Crate</span></a>
+</div>
+<a class="ltb-a ltb-hub" href="/" data-ko-href="/" data-en-href="/en/"><span class="ltb-ko">전체 도구</span><span class="ltb-en">All tools</span></a>
+</div>
+</nav>
+<script>(function(){var n=document.getElementById('ltb-nav');if(!n)return;
+function pick(){var l=(document.documentElement.lang||'').toLowerCase();return l.indexOf('en')===0?'en':'ko';}
+function apply(){var g=pick();n.setAttribute('data-lang',g);
+var t=n.querySelector('.ltb-lbl');if(t){var k=t.getAttribute('data-ko'),e=t.getAttribute('data-en');t.textContent=g==='en'?e:k;n.setAttribute('aria-label',(g==='en'?e:k)+' — related tools');}
+var as=n.querySelectorAll('a[data-en-href]');for(var i=0;i<as.length;i++){as[i].setAttribute('href',g==='en'?as[i].getAttribute('data-en-href'):as[i].getAttribute('data-ko-href'));}
+var c=document.getElementById('ltb-chips'),a=c&&c.querySelector('[aria-current="page"]');if(a&&c.scrollWidth>c.clientWidth+4){c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}}
+apply();
+try{new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
+document.addEventListener('click',function(){setTimeout(apply,40);},true);
+document.addEventListener('DOMContentLoaded',apply);window.addEventListener('load',apply);
+})();</script>
+<!-- /ltb:nav -->
+
+<main>
+  <section class="panel lead" aria-labelledby="lead-h">
+    <h2 id="lead-h" style="position:absolute;left:-9999px">결론</h2>
+    <p><b>결론부터 — 무기 숙련 300과 305의 차이는 강타(글랜싱) 피해 65%→85%와 적중 캡 9%→6%입니다.</b> 63레벨 레이드 보스(방어 숙련 315)를 상대로 평타의 40%는 강타로 들어가는데, 무기 숙련 300에서는 그 강타가 65% 피해로 깎이고 305부터는 85%로 들어갑니다. 게다가 305 미만에서는 게임이 장비·특성의 적중 첫 1%를 무시해서 실제 적중 캡이 1%p 더 높습니다(300 → 9%, 305 → 6%). 두 효과를 합치면 기본 조건(무기 DPS 60 · 전투력 1400 · 치명타 25% · 적중 9%)에서 300→305가 <b>DPS 172.5 → 180.3(+7.8, +4.55%)</b>, 전투력 등가(EP)로 <b>+97 AP</b>입니다.</p>
+    <p>305와 308의 차이는 강타 85%→95%, 미스 6.0%→5.7%, 회피·무막 각 0.3%p, 적중 캡 6.0%→5.7%입니다. 같은 조건에서 DPS는 180.3 → 184.3(+4.0, +2.22%)으로 오르지만 300→305만큼의 계단은 아닙니다. 그래서 실전에서는 <b>305까지 먼저 맞추고, 308은 남는 장비가 있을 때</b> 노리는 순서가 일반적입니다. 아래 계산기에 내 무기 DPS·전투력·적중을 넣으면 지금 숙련과 300·305·308의 차이를 바로 계산합니다.</p>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="panel" id="calc" aria-labelledby="calc-h">
+    <h2 id="calc-h">🧮 무기 숙련 305 미니 계산기 — 300·305·308 DPS 차이</h2>
+    <p class="mini">무기 숙련(300~315)과 적중·치명타·전투력·무기 DPS를 넣으면 강타 패널티·필요 적중 캡·DPS 차이를 즉시 계산합니다. 계산식과 상수는 본툴 <a href="/wow-forever-tools/">포에버 스탯 EP 비교기</a>와 같습니다(14 전투력 = 평타 1 DPS, 63레벨 보스 방어 숙련 315, 강타 확률 40%).</p>
+    <div class="fields">
+      <div><label class="f" for="ws">무기 숙련 (300~315)</label><input type="number" id="ws" value="305" min="300" max="315" step="1" inputmode="numeric"></div>
+      <div><label class="f" for="hitg">장비 적중 (%)</label><input type="number" id="hitg" value="9" min="0" max="20" step="0.5" inputmode="decimal"></div>
+      <div><label class="f" for="crit">치명타 (%)</label><input type="number" id="crit" value="25" min="0" max="80" step="0.5" inputmode="decimal"></div>
+      <div><label class="f" for="ap">전투력</label><input type="number" id="ap" value="1400" min="0" max="6000" step="10" inputmode="numeric"></div>
+      <div><label class="f" for="wdps">무기 공격력 (DPS)</label><input type="number" id="wdps" value="60" min="1" max="200" step="0.1" inputmode="decimal"></div>
+      <div><label class="f" for="dw">쌍수 여부</label><select id="dw"><option value="0">한 자루 (쌍수 아님)</option><option value="1">쌍수 (평타 미스 +19%)</option></select></div>
+      <div><label class="f" for="ytime">특수 공격 비중 (%)</label><input type="number" id="ytime" value="45" min="0" max="100" step="5" inputmode="numeric"></div>
+    </div>
+    <div class="bar">
+      <button type="button" class="btn sm" id="btnSingle">한 자루 기본값</button>
+      <button type="button" class="btn sm" id="btnDw">쌍수 기본값</button>
+      <button type="button" class="btn sm" id="btnCopy">📋 결과 복사</button>
+      <a class="btn gold sm" id="openMain" href="/wow-forever-tools/?ws=305&amp;hit=9&amp;crit=25&amp;ap=1400&amp;wdps=60&amp;dw=0&amp;y=45#ep">본툴에서 같은 조건 열기 →</a>
+    </div>
+    <div class="cards4">
+      <div class="rbox"><b id="oGlance">—</b><span>강타(글랜싱) 피해 — 평타의 40%에 적용</span></div>
+      <div class="rbox"><b id="oCap">—</b><span>필요 적중 캡 (63레벨 보스 특수 공격)</span></div>
+      <div class="rbox"><b id="oNeed">—</b><span>적중 캡까지 남은 적중</span></div>
+      <div class="rbox"><b id="oDps">—</b><span>현재 기대 DPS (평타·특수 가중)</span></div>
+    </div>
+    <h3>내 조건 공격 테이블</h3>
+    <div class="scroll"><table class="c" id="tblNow"><thead><tr><th>항목</th><th>값</th><th>설명</th></tr></thead><tbody></tbody></table></div>
+    <h3>300 · 305 · 308 비교</h3>
+    <div class="scroll"><table class="c" id="tblCmp"><thead><tr><th>무기 숙련</th><th>미스</th><th>회피</th><th>무막</th><th>강타 피해</th><th>적중 캡</th><th>DPS</th><th>300 대비 DPS</th><th>300 대비 EP</th></tr></thead><tbody></tbody></table></div>
+    <p class="mini" id="cmpNote" style="margin-top:8px"></p>
+    <p class="mini">EP는 본툴과 같은 식으로, 지금 입력한 무기 숙련에서 14 전투력 = 평타 1 DPS 관계를 써서 계산한 <b>모델 기반 추정치</b>입니다. 특성·무기 종류·전투 시간에 따라 실제 값은 달라지니 장비 비교의 상대 지표로 쓰세요. 쌍수는 평타 미스가 +19% 붙습니다(쌍수 숙련 특성 미적용 기준).</p>
+  </section>
+
+  <section class="panel" id="table" aria-labelledby="table-h">
+    <h2 id="table-h">📋 무기 숙련 300·305·308 한 표 — 강타 피해와 적중 캡</h2>
+    <p class="mini">63레벨 보스(방어 숙련 315), 보스 뒤에서 공격 기준입니다. 강타 확률은 무기 숙련과 무관하게 평타의 40%로 고정이고, 바뀌는 것은 강타 피해와 미스·회피·무막·적중 캡입니다.</p>
+    <div class="scroll"><table class="c static">
+      <thead><tr><th>무기 숙련</th><th>강타 피해</th><th>미스</th><th>회피</th><th>무막</th><th>적중 캡 (필요 적중)</th><th>이 구간에서 얻는 것</th></tr></thead>
+      <tbody>
+        <tr><td><b>300</b> (60레벨 기본 상한)</td><td>65%</td><td>8.0%</td><td>6.5%</td><td>14.0%</td><td><b>9.0%</b></td><td>적중 첫 1% 무시 규칙이 붙는 마지막 지점</td></tr>
+        <tr><td>301</td><td>69%</td><td>7.8%</td><td>6.4%</td><td>13.9%</td><td>8.8%</td><td>1점당 강타 +4%p</td></tr>
+        <tr><td>302</td><td>73%</td><td>7.6%</td><td>6.3%</td><td>13.8%</td><td>8.6%</td><td>1점당 강타 +4%p</td></tr>
+        <tr><td>303</td><td>77%</td><td>7.4%</td><td>6.2%</td><td>13.7%</td><td>8.4%</td><td>1점당 강타 +4%p</td></tr>
+        <tr><td>304</td><td>81%</td><td>7.2%</td><td>6.1%</td><td>13.6%</td><td>8.2%</td><td>1점당 강타 +4%p</td></tr>
+        <tr class="hl"><td><b>305</b></td><td><b>85%</b></td><td><b>6.0%</b></td><td><b>6.0%</b></td><td><b>13.5%</b></td><td><b>6.0%</b></td><td>계단: 미스 −1.2%p · 캡 −2.2%p (적중 1% 무시 해제)</td></tr>
+        <tr><td>306</td><td>89%</td><td>5.9%</td><td>5.9%</td><td>13.4%</td><td>5.9%</td><td>1점당 강타 +4%p</td></tr>
+        <tr><td>307</td><td>93%</td><td>5.8%</td><td>5.8%</td><td>13.3%</td><td>5.8%</td><td>1점당 강타 +4%p</td></tr>
+        <tr><td><b>308</b></td><td><b>95%</b></td><td>5.7%</td><td>5.7%</td><td>13.2%</td><td>5.7%</td><td>강타 상한 95% 도달</td></tr>
+        <tr><td>309~315</td><td>95%</td><td>5.6~5.0%</td><td>5.6~5.0%</td><td>13.1~12.5%</td><td>5.6~5.0%</td><td>강타 추가 없음 · 미스·회피만 1점당 0.1%p</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:10px"><b>표 읽는 법.</b> 300~304 구간에서는 1점마다 강타 피해 +4%p, 미스와 적중 캡 −0.2%p, 회피·무막 −0.1%p입니다. 305에서 미스 공식의 구간(방어 숙련 − 무기 숙련이 11 이상일 때와 10 이하일 때)이 바뀌면서 미스가 7.2%→6.0%, 적중 캡이 8.2%→6.0%로 계단처럼 떨어집니다. 305~308 구간은 1점마다 강타 +4%p, 미스·적중 캡·회피 −0.1%p, 무막 −0.1%p이고, 308에서 강타 피해가 95% 상한에 닿습니다.</p>
+    <p><b>강타가 왜 이렇게 큰가.</b> 보스 상대 평타의 40%는 치명타가 터지지 않는 강타로 강제로 바뀝니다. 그 40%가 들어가는 피해가 65%에서 85%로 오르면 평타 한 대의 기대값이 그대로 올라갑니다. 기본 조건(적중 9% · 치명타 25% · 한 자루)에서 평타 기대 계수는 1.015 → 1.100으로 <b>+8.4%</b>, 여기에 적중 캡이 9%→6%로 내려가 적중 장비 3%p를 다른 스탯으로 돌릴 수 있는 몫까지 더해집니다. 회피·무막이 각 0.5%p씩 내려가는 것은 덤입니다.</p>
+  </section>
+
+  <section class="panel" id="examples" aria-labelledby="ex-h">
+    <h2 id="ex-h">🧪 예시 두 가지 — 한 자루와 쌍수</h2>
+    <p class="mini">본툴 계산기가 2026-12-18 기준으로 내놓는 값 그대로입니다. 두 예시 모두 무기 DPS 60 · 전투력 1400 · 치명타 25% · 적중 9% · 특수 공격 비중 45% 조건입니다.</p>
+    <div class="grid2">
+      <div class="ex">
+        <h3>① 한 자루 (양손·한손, 쌍수 아님)</h3>
+        <div class="scroll"><table class="c static">
+          <thead><tr><th>무기 숙련</th><th>강타 피해</th><th>DPS</th><th>300 대비</th><th>300 대비 EP</th></tr></thead>
+          <tbody>
+            <tr><td>300</td><td>65%</td><td>172.5</td><td>—</td><td>—</td></tr>
+            <tr class="hl"><td>305</td><td>85%</td><td>180.3</td><td>+7.8 (+4.55%)</td><td>+97 AP</td></tr>
+            <tr><td>308</td><td>95%</td><td>184.3</td><td>+11.8 (+6.86%)</td><td>+147 AP</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini" style="margin-top:7px">300→305: <b>DPS 172.5 → 180.3 (+7.8, +4.55%) · +97 AP</b>. 305→308 구간만 따지면 +4.0 DPS(+2.22%), 약 +50 AP입니다.</p>
+      </div>
+      <div class="ex">
+        <h3>② 쌍수 (한 손 무기 두 자루, 평타 미스 +19%)</h3>
+        <div class="scroll"><table class="c static">
+          <thead><tr><th>무기 숙련</th><th>강타 피해</th><th>DPS</th><th>300 대비</th><th>300 대비 EP</th></tr></thead>
+          <tbody>
+            <tr><td>300</td><td>65%</td><td>155.8</td><td>—</td><td>—</td></tr>
+            <tr class="hl"><td>305</td><td>85%</td><td>163.6</td><td>+7.8 (+5.03%)</td><td>+107 AP</td></tr>
+            <tr><td>308</td><td>95%</td><td>167.6</td><td>+11.8 (+7.60%)</td><td>+162 AP</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mini" style="margin-top:7px">300→305: <b>DPS 155.8 → 163.6 (+7.8, +5.03%) · +107 AP</b>. 쌍수는 평타 미스가 19% 붙어 평타 비중이 낮아지지만, 1 AP가 바꾸는 DPS(0.073)도 낮아져 EP 이득은 오히려 조금 커집니다.</p>
+      </div>
+    </div>
+    <p style="margin-top:10px">두 예시에서 적중을 9%로 둔 점이 중요합니다. 305의 적중 캡은 6%라서 9% 중 3%p는 캡 밖에서 아무 일도 하지 않습니다. 300에서 캡(9%)을 겨우 맞춘 장비라면 305로 올린 뒤 적중 3%p를 치명타·전투력 장비로 바꿀 수 있어 실제 이득은 위 표보다 더 커집니다. 반대로 305로 올렸는데 적중이 6%에 못 미치면, 올린 강타 이득이 미스로 다시 깎이므로 <b>무기 숙련과 적중을 한 세트로</b> 맞춰야 합니다.</p>
+  </section>
+
+  <section class="panel" id="howto" aria-labelledby="how-h">
+    <h2 id="how-h">🛠️ 무기 숙련 305 세팅 — 포에버에서는 종족이 아니라 장비로 올립니다</h2>
+    <p>와우 포에버 1.60.1에서는 무기 숙련의 작동 방식(60레벨 기본 상한 300, 305·308 구간 효과)은 클래식 그대로지만, <b>종족 무기 전문화가 사라지고 장비가 주는 무기 숙련이 크게 줄었습니다.</b> 클래식에서는 인간이 검·둔기 +5, 오크가 도끼 +5로 종족만으로 305를 맞췄습니다. 포에버에서는 인간이 무정함(치명타율 1%), 드워프가 Artisan's Precision(적중률 1%), 오크가 지휘(사냥꾼·흑마법사 소환수 피해 5%)처럼 무기 종류와 무관한 능력치를 받습니다. 그래서 300까지는 해당 무기를 쓰며 채우고, 그 위 5점은 무기 숙련이 붙은 장비(+1~+4)를 여러 부위에서 합쳐야 합니다. 대표적으로 클래식에서 +7이던 에지마스터의 손보호대는 포에버에서 +1로 줄었습니다.</p>
+    <div class="scroll"><table class="c static">
+      <thead><tr><th>무기 종류</th><th>클래식 종족 보너스</th><th>포에버에서는</th><th>305를 맞추는 법</th></tr></thead>
+      <tbody>
+        <tr><td>도검 (한손·양손)</td><td>인간 +5</td><td>무정함 — 치명타율 1% (무기 무관)</td><td>장비 무기 숙련(도검) 합계 5점</td></tr>
+        <tr><td>둔기 (한손·양손)</td><td>인간 +5</td><td>무정함으로 통합</td><td>장비 무기 숙련(둔기) 합계 5점</td></tr>
+        <tr><td>도끼 (한손·양손)</td><td>오크 +5</td><td>지휘 — 소환수 피해 5%</td><td>장비 무기 숙련(도끼) 합계 5점</td></tr>
+        <tr><td>단검</td><td>없음 (전 종족 0)</td><td>변동 없음</td><td>클래식처럼 장비로만. 장비당 +1~+4라 여러 부위 필요</td></tr>
+        <tr><td>총기</td><td>드워프 +5</td><td>Artisan's Precision — 적중률 1%</td><td>장비 무기 숙련(총기) 합계 5점</td></tr>
+        <tr><td>활 · 투척</td><td>트롤 +5</td><td>없음</td><td>장비 무기 숙련 합계 5점</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mini" style="margin-top:7px">종족 특성 변경은 2026-10-26(미국) 개발자 노트, 장비 수치(+1~+4)는 포에버 게임 데이터 집계 기준입니다. 실제 게임 내 툴팁이 항상 우선합니다.</p>
+    <h3>305와 308 사이에서 고르는 법</h3>
+    <p>무기 숙련 5점(300→305)은 강타 20%p·적중 캡 3%p·미스 2%p를 한꺼번에 주는 큰 계단이지만, 3점(305→308)은 강타 10%p에 미스·적중 캡 0.3%p가 전부입니다. 장비 한 부위를 무기 숙련에 내주면서 잃는 힘·치명타·적중이 그 이득보다 크다면 <b>305에서 멈추는 편이 낫습니다.</b> 특히 305를 넘기면 적중 캡이 6% 이하로 내려가므로, 적중 9%처럼 캡을 넘는 장비는 다른 스탯으로 바꾸는 것이 먼저입니다.</p>
+    <p class="mini">참고: 포에버의 새 능력치인 <b>숙련(Expertise)</b>은 상대의 회피·무막 확률을 낮추는 스탯으로 무기 숙련과는 다른 값입니다. 이름이 비슷해 혼동하기 쉽습니다.</p>
+  </section>
+
+  <section class="panel" id="next" aria-labelledby="next-h">
+    <h2 id="next-h">➡️ 이어서 볼 도구</h2>
+    <nav class="rel">
+      <a href="/wow-forever-tools/?ws=305&amp;hit=9&amp;crit=25&amp;ap=1400&amp;wdps=60&amp;dw=0&amp;y=45#ep">⚔️ 포에버 스탯 EP 비교기 — 무기 숙련 305 프리셋으로 열기 <span>→</span></a>
+      <a href="/wow-forever-spec-cut/">🛡️ 탱커 102.4%·방어 숙련 440·적중 컷 계산기 <span>→</span></a>
+      <a href="/wow-ah/">💬 포에버 경매장 시세 조회기 <span>→</span></a>
+    </nav>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <section class="faqsec" aria-labelledby="faq-h">
+    <h2 id="faq-h">❓ 자주 묻는 질문</h2>
+    <details open>
+      <summary>무기 숙련 305와 308은 얼마나 차이나요?</summary>
+      <div class="a"><p>63레벨 보스 기준으로 305에서 308로 가면 강타 피해가 85%에서 95%로 10%p 오르고, 미스·회피·무막이 각각 0.3%p 내려가며 적중 캡은 6.0%에서 5.7%로 내려갑니다. 기본 조건(무기 DPS 60·전투력 1400·치명타 25%·적중 9%)에서 DPS 차이는 180.3에서 184.3(+4.0, +2.22%)이고, 300에서 305로 갈 때의 +7.8(+4.55%)보다 작습니다.</p></div>
+    </details>
+    <details>
+      <summary>포에버에서 무기 숙련 305는 어떻게 올리나요?</summary>
+      <div class="a"><p>포에버에서는 종족 무기 전문화가 없어져 종족 보너스로는 올릴 수 없습니다. 60레벨 기본 상한 300까지만 무기를 쓰며 채우고, 그 위 5점은 무기 숙련이 붙은 장비(+1~+4)를 여러 부위에서 합쳐 채웁니다. 클래식에서 +7이던 에지마스터의 손보호대는 포에버에서 +1로 줄었습니다.</p></div>
+    </details>
+    <details>
+      <summary>무기 숙련 300이면 적중은 몇 % 맞춰야 하나요?</summary>
+      <div class="a"><p>63레벨 레이드 보스 상대 특수 공격 기준으로, 300에서는 미스 8%에 게임이 장비·특성의 적중 첫 1%를 무시하는 규칙이 붙어 적중 캡이 9%입니다. 305가 되면 그 무시가 사라져 캡이 6%로 내려가고, 305~308에서는 1점마다 0.1%p씩 더 내려갑니다.</p></div>
+    </details>
+    <details>
+      <summary>쌍수 무기도 305가 기준인가요?</summary>
+      <div class="a"><p>네. 무기 종류마다 숙련이 따로 있어도 63레벨 보스 상대 강타 피해와 적중 캡의 계단은 같습니다. 다만 쌍수는 평타 미스가 +19% 붙어 평타 비중이 낮아지고 1 전투력이 바꾸는 DPS도 낮아지므로, 같은 조건에서 300→305의 EP 이득은 한 자루(+97 AP)보다 쌍수(+107 AP)가 조금 더 큽니다.</p></div>
+    </details>
+    <details>
+      <summary>탱커도 무기 숙련 305와 방어 숙련 440을 같이 봐야 하나요?</summary>
+      <div class="a"><p>탱커는 방어 숙련 440으로 63레벨 보스의 치명타를 0%로 만드는 것이 먼저이고, 그다음이 무기 숙련과 적중입니다. 방어 숙련 440을 맞춘 뒤에도 적중이 캡(305면 6%)에 못 미치면 어그로 유지가 흔들리므로 두 값을 함께 보고 장비를 고르세요. 방어 숙련 계산은 <a href="/wow-forever-spec-cut/">탱커 102.4%·적중 컷 계산기</a>에서 이어집니다.</p></div>
+    </details>
+  </section>
+
+  <!-- ideabox:start -->
+  <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+    <div class="idb-in">
+      <span class="idb-tag">💡 한 줄 제보</span>
+      <p class="idb-t">틀린 수치나 불편한 점, 없는 계산기가 있나요?</p>
+    </div>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <div class="idb-row">
+        <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 무기 숙련 308 세팅 장비 목록">
+        <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      </div>
+    </form>
+    <div class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <span class="idb-d">로그인 없이 익명 접수</span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+    </div>
+    <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="제보 전송" aria-hidden="true" tabindex="-1"></iframe>
+  </aside>
+  <script>
+  (function(){
+    var row=document.getElementById('idb-f'),q=document.getElementById('idb-q'),pg=document.getElementById('idb-pg'),
+        b=document.getElementById('idb-btn'),ok=document.getElementById('idb-ok'),sk=document.getElementById('idb-sink');
+    if(!row||!q)return;
+    var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+    row.addEventListener('submit',function(e){
+      if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+      pg.value=location.href;b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+      try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+    });
+    if(sk)sk.addEventListener('load',function(){
+      if(!b.disabled)return;
+      b.disabled=false;b.textContent=T.send;ok.className='idb-ok idb-done';ok.textContent=T.done;
+      try{row.reset();}catch(_){}
+      try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+    });
+  })();
+  </script>
+  <!-- ideabox:end -->
+
+  <aside class="eat" aria-label="운영 정보">
+    <p class="eat-row"><span class="eat-tag">운영 정보</span><span><b>운영</b> 생활자동화노트</span><span><b>최종 검토일</b> <time datetime="2026-12-18">2026-12-18</time></span><span><b>참고 출처</b> 포에버 개발자 노트 · 게임 공식 API · 게임 내 표기값</span></p>
+    <p class="eat-note">팬이 만든 비공식 계산기입니다. 계산 결과는 모델 기반 추정치이며 실제 게임 수치와 다를 수 있습니다. 입력한 값은 브라우저 안에서만 처리되며 서버로 보내지 않습니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다.</p>
+  </aside>
+
+  <details class="upd">
+    <summary>업데이트 기록</summary>
+    <div class="a">2026-12-18 첫 배포. 무기 숙련 300~315 미니 계산기(강타 피해·미스·회피·무막·적중 캡·DPS·EP), 300·305·308 비교표, 예시 2종(한 자루·쌍수), 포에버 305 세팅(종족 전문화 폐지 → 장비 +1~+4 합산), FAQ 5문항, 본툴 스탯 EP 비교기 딥링크를 넣었습니다.</div>
+  </details>
+
+  <footer>
+    <div>© 2026 loodatools.com · 팬 제작 무료 도구(비공식)</div>
+    <div><a href="/">웹툴 모음</a><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  function $(s){ return document.querySelector(s); }
+  function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove("on"); },1800); }
+
+  /* ===== 본툴(wow-forever-tools)과 같은 상수·같은 식 ===== */
+  var GLANCE = {300:0.65,301:0.69,302:0.73,303:0.77,304:0.81,305:0.85,306:0.89,307:0.93,308:0.95};
+  function glanceDmg(ws){ if(ws<=300) return 0.65; if(ws>=308) return 0.95; return GLANCE[Math.round(ws)]||0.95; }
+  function missP(ws){ var d=315-ws; return d>=11 ? 5+d*0.2 : 5+d*0.1; }
+  function hitCap(ws){ var d=315-ws; return missP(ws) + (d>10?1:0); }
+  function dodgeP(ws){ return Math.max(0, 6.5-(ws-300)*0.1); }
+  function parryP(ws){ return Math.max(0, 14-(ws-300)*0.1); }
+  function table(ws,dw,hitGear,critGear,ytime){
+    var miss=missP(ws), cap=hitCap(ws);
+    var missEff=Math.max(0, miss-Math.max(0,hitGear-(cap-miss)));
+    if(dw) missEff=Math.min(99, missEff+19);
+    var dodge=dodgeP(ws), parry=parryP(ws), glance=40, gd=glanceDmg(ws);
+    var crit=Math.max(0, critGear-3);
+    var whiteHit=Math.max(0,100-missEff-dodge-glance-crit);
+    var white=(whiteHit*1 + crit*2 + glance*gd)/100;
+    var yMiss=Math.max(0,miss-Math.max(0,hitGear-(cap-miss)));
+    var yHit=Math.max(0,100-yMiss-dodge-crit);
+    var yellow=(yHit*1+crit*2)/100;
+    var critCap=Math.max(0,100-missEff-dodge-glance);
+    var w=ytime/100;
+    var total=white*(1-w)+yellow*w;
+    return {miss:miss,cap:cap,missEff:missEff,dodge:dodge,parry:parry,glance:glance,gd:gd,crit:crit,
+            white:white,yellow:yellow,total:total,critCap:critCap,whiteHit:whiteHit,yHit:yHit};
+  }
+  function num(id, lo, hi, dflt){
+    var v=Number($(id).value); if(isNaN(v)) v=dflt;
+    if(v<lo) v=lo; if(v>hi) v=hi; return v;
+  }
+  function readV(){
+    return {
+      ws: Math.round(num("#ws",300,315,305)),
+      hit: num("#hitg",0,20,9),
+      crit: num("#crit",0,80,25),
+      ap: num("#ap",0,6000,1400),
+      wdps: num("#wdps",1,200,60),
+      dw: $("#dw").value==="1",
+      ytime: num("#ytime",0,100,45)
+    };
+  }
+  function row(a,b,c){ return "<tr><td>"+a+"</td><td>"+b+"</td><td class=\"mini\" style=\"white-space:normal\">"+c+"</td></tr>"; }
+
+  function mainUrl(v){
+    return "/wow-forever-tools/?ws="+v.ws+"&hit="+v.hit+"&crit="+v.crit+"&ap="+v.ap+
+      "&wdps="+v.wdps+"&dw="+(v.dw?"1":"0")+"&y="+v.ytime+"#ep";
+  }
+
+  function render(){
+    var v=readV();
+    var t=table(v.ws,v.dw,v.hit,v.crit,v.ytime);
+    var base=v.wdps+v.ap/14;
+    var dps=base*t.total;
+    var dPerAP=t.total/14;
+    var t300=table(300,v.dw,v.hit,v.crit,v.ytime);
+    var t305=table(305,v.dw,v.hit,v.crit,v.ytime);
+    var t308=table(308,v.dw,v.hit,v.crit,v.ytime);
+
+    var need=Math.max(0, t.cap - v.hit);
+    var over=Math.max(0, v.hit - t.cap);
+    $("#oGlance").textContent=(t.gd*100).toFixed(0)+"%";
+    $("#oCap").textContent=t.cap.toFixed(1)+"%";
+    $("#oNeed").textContent = need>0 ? ("+"+need.toFixed(1)+"%p") : ("충족" + (over>0 ? (" ("+over.toFixed(1)+"%p 초과)") : ""));
+    $("#oDps").textContent=dps.toFixed(1);
+
+    $("#tblNow").querySelector("tbody").innerHTML =
+      row("미스 확률", t.missEff.toFixed(2)+"%", "장비 적중 "+v.hit+"% 반영"+(v.dw?" · 쌍수 +19%":""))+
+      row("적중 캡", t.cap.toFixed(2)+"%", t.cap>t.miss ? "305 미만 → 게임이 적중 1% 무시" : "305 이상 → 무시 없음")+
+      row("회피(피함)", t.dodge.toFixed(2)+"%", "무기 숙련 1당 −0.1%")+
+      row("무막(막음)", t.parry.toFixed(2)+"%", "정면 공격만 해당")+
+      row("강타 확률", "40%", "평타 한정 · 확률은 숙련 무관")+
+      row("강타 피해", (t.gd*100).toFixed(0)+"%", "무기 숙련 "+v.ws+" 기준")+
+      row("치명타", t.crit.toFixed(1)+"%", "보스 상대 −3% 반영")+
+      row("치명타 상한", t.critCap.toFixed(1)+"%", "이 이상은 평타 치명타가 밀려남")+
+      row("평타 기대 계수", t.white.toFixed(3), "1.00 = 노미스·노강타")+
+      row("특수 공격 기대 계수", t.yellow.toFixed(3), "특수 공격 비중 "+v.ytime+"%");
+
+    var rows=[
+      {ws:300, t:t300, cur:false},
+      {ws:305, t:t305, cur:false},
+      {ws:308, t:t308, cur:false}
+    ];
+    var html="";
+    rows.forEach(function(r){
+      var tt=r.t;
+      var d=r.ws===300 ? "—" : ((base*(tt.total-t300.total)>=0?"+":"")+(base*(tt.total-t300.total)).toFixed(1)+" ("+(tt.total>=t300.total?"+":"")+((tt.total/t300.total-1)*100).toFixed(2)+"%)");
+      var ep=r.ws===300 ? "—" : ((base*(tt.total-t300.total)/dPerAP>=0?"+":"")+(base*(tt.total-t300.total)/dPerAP).toFixed(0)+" AP");
+      html+="<tr"+(r.ws===v.ws?' class="hl"':'')+"><td>"+r.ws+(r.ws===v.ws?" (지금)":"")+"</td><td>"+tt.missEff.toFixed(1)+"%</td><td>"+tt.dodge.toFixed(1)+"%</td><td>"+tt.parry.toFixed(1)+"%</td><td>"+(tt.gd*100).toFixed(0)+"%</td><td>"+tt.cap.toFixed(1)+"%</td><td>"+(base*tt.total).toFixed(1)+"</td><td>"+d+"</td><td>"+ep+"</td></tr>";
+    });
+    $("#tblCmp").querySelector("tbody").innerHTML=html;
+
+    var to305=base*(t305.total-t.total), to308=base*(t308.total-t.total);
+    var note="";
+    if(v.ws<305){
+      note="지금 입력한 무기 숙련 "+v.ws+" 기준으로: 305로 올리면 DPS "+dps.toFixed(1)+" → "+(base*t305.total).toFixed(1)+" (+"+to305.toFixed(1)+", +"+((t305.total/t.total-1)*100).toFixed(2)+"%), 308로 올리면 +"+to308.toFixed(1)+" (+"+((t308.total/t.total-1)*100).toFixed(2)+"%).";
+    } else if(v.ws===305){
+      note="지금은 무기 숙련 305입니다. 308로 올리면 DPS "+dps.toFixed(1)+" → "+(base*t308.total).toFixed(1)+" (+"+to308.toFixed(1)+", +"+((t308.total/t.total-1)*100).toFixed(2)+"%), 300까지 내려가면 "+(base*t300.total).toFixed(1)+" (−"+(base*(t.total-t300.total)).toFixed(1)+").";
+    } else {
+      note="지금은 무기 숙련 "+v.ws+"입니다. 305까지 내려가면 DPS "+(base*t305.total).toFixed(1)+" ("+(to305>=0?"+":"")+to305.toFixed(1)+"), 300까지 내려가면 "+(base*t300.total).toFixed(1)+" ("+(base*(t300.total-t.total)).toFixed(1)+").";
+    }
+    $("#cmpNote").textContent=note;
+    $("#openMain").setAttribute("href", mainUrl(v));
+  }
+
+  function setPreset(dw){
+    $("#ws").value=305; $("#hitg").value=9; $("#crit").value=25; $("#ap").value=1400;
+    $("#wdps").value=60; $("#dw").value=dw?"1":"0"; $("#ytime").value=45;
+    render();
+    toast(dw?"쌍수 기본값을 넣었습니다":"한 자루 기본값을 넣었습니다");
+  }
+
+  function summary(){
+    var v=readV(), t=table(v.ws,v.dw,v.hit,v.crit,v.ytime), base=v.wdps+v.ap/14;
+    var t300=table(300,v.dw,v.hit,v.crit,v.ytime), t305=table(305,v.dw,v.hit,v.crit,v.ytime), t308=table(308,v.dw,v.hit,v.crit,v.ytime);
+    var L=[];
+    L.push("[와우 포에버 무기 숙련 "+v.ws+"] 적중 "+v.hit+"% · 치명타 "+v.crit+"% · 전투력 "+v.ap+" · 무기 DPS "+v.wdps+" · 특수 "+v.ytime+"%"+(v.dw?" · 쌍수":""));
+    L.push("강타 피해 "+(t.gd*100).toFixed(0)+"% · 미스 "+t.missEff.toFixed(2)+"% · 적중 캡 "+t.cap.toFixed(1)+"% · 회피 "+t.dodge.toFixed(1)+"% · 무막 "+t.parry.toFixed(1)+"% · 기대 DPS "+((base*t.total).toFixed(1)));
+    L.push("DPS 300→305: "+(base*t300.total).toFixed(1)+" → "+(base*t305.total).toFixed(1)+" (+"+(base*(t305.total-t300.total)).toFixed(1)+")");
+    L.push("DPS 305→308: "+(base*t305.total).toFixed(1)+" → "+(base*t308.total).toFixed(1)+" (+"+(base*(t308.total-t305.total)).toFixed(1)+")");
+    L.push("※ 본툴과 같은 식의 모델 기반 추정치 · https://loodatools.com/wow-forever-tools/weapon-skill-305/");
+    return L.join("\n");
+  }
+  function copyText(text, msg){
+    var done=function(){ toast(msg||"복사했습니다"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else fallback(text, done);
+  }
+  function fallback(text, done){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.cssText="position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("복사에 실패했습니다"); }
+    document.body.removeChild(ta);
+  }
+
+  $("#btnSingle").addEventListener("click", function(){ setPreset(false); });
+  $("#btnDw").addEventListener("click", function(){ setPreset(true); });
+  $("#btnCopy").addEventListener("click", function(){ copyText(summary(), "결과를 복사했습니다"); });
+  ["#ws","#hitg","#crit","#ap","#wdps","#dw","#ytime"].forEach(function(sel){
+    $(sel).addEventListener("input", render);
+    $(sel).addEventListener("change", render);
+  });
+  $("#ws").addEventListener("blur", function(){ this.value=Math.round(num("#ws",300,315,305)); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

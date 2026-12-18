@@ -440,6 +440,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
         <span class="p-desc" data-i18n="pre-endgame-desc">저가 커런시·잡레어·14티어 미만 웨이스트를 숨기고 디바인·엑잘티드·최상위 웨이스트·고유만 크게 강조.</span>
       </button>
     </div>
+    <p class="dl-note" style="margin-top:10px">액트 1~2·3~4·5~6 캠페인 구간별 추천 필터(플라스크 표시·퀄리티/소켓 강조·흰색 장비 숨김)를 미리 보고 바로 내려받으려면 <a href="/poe2-loot-filter/campaign/">POE2 캠페인 루팅 필터</a>.</p>
   </section>
 
   <section class="sec panel" id="dl-sec" aria-labelledby="dl-h">
@@ -1494,6 +1495,7 @@ function playPreview(num, vol){
 if (window.Looda && window.Looda.onLang){
   window.Looda.onLang(function(){ refreshAll(); });
 }
+try { var pq = new URLSearchParams(location.search).get('preset'); if (pq && PRESET_NAMES[pq]) { state = makeState(pq); saveState(); } } catch(e){}
 refreshAll();
 
 /* debug / test API */
