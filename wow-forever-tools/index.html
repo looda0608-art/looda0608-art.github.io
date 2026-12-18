@@ -190,6 +190,33 @@ footer a{color:#e3c07a;text-decoration:none}
 .faqsec .a{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
 .faqsec .a p{margin:0}
 </style>
+<style id="ltb-css">
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,var(--teal,var(--brand,#4cc9a8)));
+width:100%;max-width:1140px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:inherit;text-align:left}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-chips::-webkit-scrollbar-track{background:transparent}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:2px}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+html[lang="en"] .ltb .ltb-ko,.ltb[data-lang="en"] .ltb-ko{display:none}
+html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
+@media (max-width:640px){
+ .ltb{margin-top:10px;padding:0 10px}
+ .ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}
+ .ltb .ltb-lbl{font-size:11px}
+ .ltb .ltb-a{font-size:12px;padding:6px 9px}
+}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -202,6 +229,31 @@ footer a{color:#e3c07a;text-decoration:none}
     <span class="rnote" id="rnote">PvP 서버 시세 기준</span>
   </div>
 </header>
+<!-- ltb:nav -->
+<nav class="ltb" id="ltb-nav" aria-label="와우 포에버 — 같은 시리즈 도구">
+<div class="ltb-in">
+<span class="ltb-lbl" data-ko="와우 포에버" data-en="WoW Forever"><span class="ltb-ko">와우 포에버</span><span class="ltb-en">WoW Forever</span></span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/wow-ah/"><span class="ltb-ko">경매장</span><span class="ltb-en">Auction</span></a>
+<a class="ltb-a" href="/wow-forever-tools/" aria-current="page"><span class="ltb-ko">스탯 EP</span><span class="ltb-en">Stats EP</span></a>
+<a class="ltb-a" href="/wow-forever-spec-cut/" data-ko-href="/wow-forever-spec-cut/" data-en-href="/wow-forever-spec-cut/?lang=en"><span class="ltb-ko">탱컷</span><span class="ltb-en">Caps</span></a>
+<a class="ltb-a" href="/wow-calc/"><span class="ltb-ko">골팟 분배</span><span class="ltb-en">Gold split</span></a>
+<a class="ltb-a" href="/wow-undermine-crate/"><span class="ltb-ko">언더마인 상자</span><span class="ltb-en">Crate</span></a>
+</div>
+<a class="ltb-a ltb-hub" href="/" data-ko-href="/" data-en-href="/en/"><span class="ltb-ko">전체 도구</span><span class="ltb-en">All tools</span></a>
+</div>
+</nav>
+<script>(function(){var n=document.getElementById('ltb-nav');if(!n)return;
+function pick(){try{var q=new URLSearchParams(location.search).get('lang');var l=(q||document.documentElement.lang||'').toLowerCase();if(l.indexOf('en')===0)return 'en';if(l.indexOf('ko')===0)return 'ko';}catch(e){}return 'ko';}
+function apply(){var g=pick();n.setAttribute('data-lang',g);
+var t=n.querySelector('.ltb-lbl');if(t){var k=t.getAttribute('data-ko'),e=t.getAttribute('data-en');t.textContent=g==='en'?e:k;n.setAttribute('aria-label',(g==='en'?e:k)+' — related tools');}
+var as=n.querySelectorAll('a[data-en-href]');for(var i=0;i<as.length;i++){as[i].setAttribute('href',g==='en'?as[i].getAttribute('data-en-href'):as[i].getAttribute('data-ko-href'));}
+var c=document.getElementById('ltb-chips'),a=c&&c.querySelector('[aria-current="page"]');if(a&&c.scrollWidth>c.clientWidth+4){c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}}
+apply();
+try{new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
+document.addEventListener('click',function(){setTimeout(apply,40);},true);
+})();</script>
+<!-- /ltb:nav -->
 
 <div class="tabs" role="tablist">
   <button class="tab on" data-tab="ep" role="tab" aria-selected="true"><b>🎯</b>스탯 EP</button>
@@ -282,6 +334,11 @@ footer a{color:#e3c07a;text-decoration:none}
         <span class="nsb-body"><b>골팟 분배·풀도핑 계산기</b><span>골드 분배와 도핑·물약 원가를 넣어 실제 수익을 계산</span></span>
         <span class="nsb-go">바로 가기 →</span>
       </a>
+      <a class="nsb-card" href="https://loodatools.com/wow-undermine-crate/">
+        <span class="nsb-ico">📦</span>
+        <span class="nsb-body"><b>언더마인 상자 장부 (다른 상자)</b><span>손상된 언더마인 보급품 상자 — 빛바랜 언더마인화 5개 손익·내 상자 장부·상점 비교</span></span>
+        <span class="nsb-go">바로 가기 →</span>
+      </a>
     </div>
   </section>
 </section>
@@ -325,7 +382,7 @@ footer a{color:#e3c07a;text-decoration:none}
 <section id="tab-crate" hidden>
   <div class="panel">
     <h2>📦 잘못 놓인 보급품 30종 — 상인의 호의 효율</h2>
-    <p class="mini" style="margin:0 0 10px">빈 상자 값 + <b>가장 싼 묶음 재료값</b> − 골드 보상을 <b>호의 1개당 골드</b>로 바꿔 싼 순서로 보여 줍니다. 상자 30종·묶음 96개 전부 공식 한국어 이름입니다. 항목을 펼치면 빈 상자·최저 묶음·총비용과 호의가 나옵니다.</p>
+    <p class="mini" style="margin:0 0 10px">빈 상자 값 + <b>가장 싼 묶음 재료값</b> − 골드 보상을 <b>호의 1개당 골드</b>로 바꿔 싼 순서로 보여 줍니다. 상자 30종·묶음 96개 전부 공식 한국어 이름입니다. 항목을 펼치면 빈 상자·최저 묶음·총비용과 호의가 나옵니다.<br>⚠️ 이 페이지의 <b>잘못 놓인 보급품 상자(Waylaid Supply Crate)</b>와 <b>손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개)</b>는 서로 다른 상자입니다. 후자의 손익·기대값·내 상자 장부는 <a href="/wow-undermine-crate/">📦 언더마인 상자 장부</a>에서 계산하세요.</p>
     <div class="bar" style="margin:0 0 10px">
       <select id="cFac" style="flex:1 1 130px;width:auto"><option value="alliance">얼라이언스 시세</option><option value="horde">호드 시세</option><option value="blackwater">검은바다 시세</option></select>
       <select id="cRank" style="flex:1 1 118px;width:auto"><option value="">전체 등급</option><option value="초급">초급 (10레벨)</option><option value="수습">수습 (10레벨)</option><option value="숙련">숙련 (20레벨)</option><option value="전문">전문 (35레벨)</option></select>
@@ -373,7 +430,8 @@ footer a{color:#e3c07a;text-decoration:none}
     <p class="mini">
       몬스터가 떨어뜨리거나 경매장에서 사는 빈 상자로, 라벨을 읽으면 <b>30종 중 하나</b>로 바뀝니다. 상자마다 받는 묶음 목록이 있고 <b>그중 하나만</b> 채우면 되며, 봉인된 상자를 진영 교역 담당자(얼라 마시 베이커 · 호드 도키미)에게 납품하면 <b>상인의 호의</b>와 골드를 받습니다.<br>
       상자·묶음 재료·요구 레벨·품질은 Blizzard 게임 데이터 API(static-forever-kr)의 아이템 사용 효과 설명을 그대로 썼고(상자 30종·묶음 96개), 호의·골드 보상은 공개된 베타 확인값(초급 5/2실버 50 · 수습 10/5실버 · 숙련 15/7실버 50, 녹색(고급) 상자는 2배)입니다. 전문 등급은 그 보상을 받는 퀘스트가 아직 확인되지 않아 <b>추정값</b>이며, 보급품 탭에서 직접 고칠 수 있습니다.<br>
-      계산은 <b>빈 상자 최저가 + 가장 싼 묶음 재료값 − 골드 보상</b>을 호의 수로 나눈 <b>호의 1개당 골드</b>입니다. 실제 체결가와 매물 깊이에 따라 달라질 수 있습니다.
+      계산은 <b>빈 상자 최저가 + 가장 싼 묶음 재료값 − 골드 보상</b>을 호의 수로 나눈 <b>호의 1개당 골드</b>입니다. 실제 체결가와 매물 깊이에 따라 달라질 수 있습니다.<br>
+      ※ 이름이 비슷한 <b>손상된 언더마인 보급품 상자</b>(빛바랜 언더마인화 5개 교환 · 무법항 픽스 시직스)는 다른 상자입니다 → <a href="/wow-undermine-crate/">📦 언더마인 상자 장부(손익 계산기)</a>
     </p>
     <div class="warnbox" style="margin-top:10px">
       이 도구는 팬이 만든 비공식 계산기입니다. 게임 데이터·경매장 시세는 Blizzard Entertainment 공식 API를 쓰지만, 계산 결과가 실제 게임 수치와 다를 수 있습니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다.

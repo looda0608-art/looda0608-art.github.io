@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>와우 포에버 언더마인 상자 계산기 — 빛바랜 언더마인화 손익·내 상자 장부</title>
+<meta name="description" content="와우 포에버 1.60.1 손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개)의 기대 골드를 한국 서버 6개 경매장 실시간 시세로 계산합니다. 40상자 실측 표본(와우헤드 21+인벤 19)·24시간 변동률·내 상자 장부(localStorage)·경매장 수수료 5%/15% 차감 실수령·픽스 시직스 상점 교환 비교까지. 잘못 놓인 보급품 상자(Waylaid)와 다른 상자입니다. 로그인·설치 없음.">
+<meta name="keywords" content="와우 포에버 언더마인 상자, 언더마인 보급품 상자, 빛바랜 언더마인화, 언더주화 상자, 언더마인 상자 계산기, 언더마인 상자 손익, 언더마인 상자 장부, 검은 연꽃, 죽음 연꽃, 신비한 수정, 픽스 시직스, 와우 포에버 1.60.1, wow forever undermine supply crate calculator">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0b0a07">
+<link rel="canonical" href="https://loodatools.com/wow-undermine-crate/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="와우 포에버 언더마인 상자 계산기 — 깐 만큼 이득일까? 실시간 시세·내 상자 장부">
+<meta property="og:description" content="빛바랜 언더마인화 5개 = 언더마인 상자 1개. 40상자 실측 표본 × 6개 경매장 실시간 최저가로 상자당·주화당·100·165주화 기대 골드와 내 장부 손익을 계산합니다.">
+<meta property="og:url" content="https://loodatools.com/wow-undermine-crate/">
+<meta property="og:image" content="https://loodatools.com/wow-undermine-crate/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="와우 포에버 언더마인 상자 장부 — 빛바랜 언더마인화 상자 손익 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와우 포에버 언더마인 상자 계산기 — 빛바랜 언더마인화 손익·내 장부">
+<meta name="twitter:description" content="40상자 실측 표본 × 실시간 경매장 시세. 상자당 기대값, 24시간 변동률, 내 상자 장부, 상점 교환 비교.">
+<meta name="twitter:image" content="https://loodatools.com/wow-undermine-crate/og.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a07'/%3E%3Ctext x='50' y='72' font-size='52' text-anchor='middle'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "와우 포에버 언더마인 상자 계산기 — 빛바랜 언더마인화 손익·내 상자 장부",
+      "alternateName": "언더마인 상자 장부 (손상된 언더마인 보급품 상자 손익 계산기)",
+      "url": "https://loodatools.com/wow-undermine-crate/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "Runs in any modern browser. No sign-up, no install, no upload.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "description": "와우 포에버 1.60.1의 손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개) 손익 계산기. 한국 서버 6개 경매장(PvP/PvE × 얼라이언스/호드/검은바다)의 실시간 최저가와 24시간 전 스냅샷을 이용해 40상자 실측 표본(와우헤드 21상자+인벤 19상자) 기반 상자당·주화당·100주화·165주화 기대 골드를 계산하고, 내가 깐 상자 장부(localStorage)로 실제 수익과 기대값 대비 차이를 누적하며, 픽스 시직스 상점 교환(장신구 125·허리 100·반지/망토 75·성물 50·상자 5)과 비교합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "PvP/PvE × 얼라이언스/호드/검은바다 6개 경매장 선택, 매시간 갱신 경매장 시세와 기준시각(meta.updated_kst) 표시",
+        "40상자 실측 표본(와우헤드 21상자 + 인벤 39364 19상자) 기반 상자 1개(5주화)·주화 1개·주화 100개·주화 165개 기대 골드",
+        "24시간 전 스냅샷 대비 재료별·상자 기대값 변동률",
+        "표본 수량(비중)과 재료 단가를 사용자가 직접 수정·초기화 가능",
+        "내 상자 장부: 깐 상자 수 + 재료 수량 → 총 가치, 상자당·주화당 수익, 기대값 대비 ±%, 경매장 수수료 5%/15% 차감 실수령",
+        "localStorage 누적 장부(총 상자·누적 실수령·평균·최고·최저, 기록 삭제·초기화)와 공유용 복붙 문구",
+        "픽스 시직스 상점 교환품(장신구 125·직업 허리 100·반지/망토 75·성물 50·상자 5주화)을 상자 기대값과 비교",
+        "잘못 놓인 보급품 상자(Waylaid Supply Crate)와 구분한 안내 및 상호링크"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "와우 포에버 언더마인 상자 장부", "item": "https://loodatools.com/wow-undermine-crate/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "빛바랜 언더마인화는 어떻게 모으나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "55레벨 이상 던전 우두머리를 캐릭터별 하루 첫 처치로 얻습니다. 보스당 1회로, 던전을 초기화해도 같은 날 다시 받을 수 없습니다. 스칼로맨스를 한 바퀴 돌면 약 13개 모인다는 공략이 있고, 5개를 모으면 손상된 언더마인 보급품 상자 1개와 교환할 수 있습니다. 상자는 무법항의 픽스 시직스가 양 진영 모두에게 팔며 평판 조건이 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "언더마인 상자 1개는 지금 얼마짜리인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 페이지 맨 위에서 경매장 서버(PvP·일반)와 진영(얼라이언스·호드·검은바다)을 고르면 그 경매장의 현재 최저가로 상자 1개(5주화), 주화 1개, 주화 100개·165개의 기대 골드를 바로 계산합니다. 경매장 시세는 매시간 갱신되며 2026-12-18 약초 핫픽스 이후 하루 만에 20% 안팎 떨어졌으므로, 화면에 표시된 시세 기준시각과 24시간 변동률을 함께 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "기대값은 드랍 확률인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 블리자드는 상자 드랍 확률을 공개하지 않았습니다. 이 도구의 기본 기대값은 와우헤드가 공개한 21상자(12-11 핫픽스 후)와 인벤 포에버 게시판 39364 글의 19상자, 합계 40상자에서 실제로 나온 재료 수량을 상자당 평균으로 나눈 실측 표본입니다. 표본이 40상자로 작고 두 표본의 서버도 달라 개인차가 크므로, 표본 수량과 단가를 직접 수정하거나 내 상자 장부로 자기 서버 실측을 쌓아 비교하는 것을 권합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "내가 깐 상자는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "내 상자 장부 탭에서 깐 상자 수와 상자에서 나온 재료 수량을 넣으면 총 가치, 상자당 수익, 주화당 수익, 기대값 대비 ±%, 경매장 수수료 차감 실수령을 계산합니다. 장부에 기록을 누르면 이 브라우저(localStorage)에 누적되어 총 상자 수·누적 실수령·평균·최고·최저 상자를 볼 수 있습니다. 기록은 서버로 전송되지 않으며, 각 기록은 기록 시점의 시세로 저장됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "경매장 수수료는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "일반 경매장(얼라이언스·호드)은 판매가의 5%, 중립 경매장(검은바다)은 15%입니다. 계산기는 5%를 기본으로 하며, 검은바다 경매장을 고르면 15%로 바뀝니다. 버튼으로 직접 바꿀 수도 있고, 수수료 차감 전 총 가치와 차감 후 실수령을 함께 보여 줍니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "상점에서 장비를 먼저 사야 하나요, 상자를 사야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "상점 장비 가격을 상자로 환산하면 장신구 125주화는 상자 25개, 직업 허리 100주화는 20개, 반지·망토 75주화는 15개, 성물 50주화는 10개입니다. 캐릭터에 업그레이드할 장비가 남아 있다면 장비가 우선이고, 살 장비가 없거나 남는 주화라면 상자로 바꾸는 것이 골드 환금 경로입니다. 상점 가격은 커뮤니티 정리(AllTheThings 기반)이므로 게임 내 픽스 시직스 상점에서 최종 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "잘못 놓인 보급품 상자와 다른 건가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "완전히 다른 상자입니다. 잘못 놓인 보급품 상자(Waylaid Supply Crate)는 몬스터가 떨어뜨리거나 경매장에서 사는 빈 상자에 라벨을 읽어 30종 중 하나로 바뀌고 상인의 호의와 골드를 주는 상자입니다. 이 페이지의 손상된 언더마인 보급품 상자는 빛바랜 언더마인화 5개로 픽스 시직스에게 교환하는 상자로, 상자에서 나온 재료를 골드로 바꾸는 손익을 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "값이 게임 화면과 다르면 어느 쪽이 맞나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "게임 내 경매장과 상점이 항상 우선입니다. 이 도구는 경매장 최저가 매물이 그 가격에 팔린다고 가정하고 수수료 전 기준으로 계산하며, 매물이 없으면 매물 없음으로 표시하고 기대값에서 제외합니다. 경매장 데이터는 Blizzard 게임 데이터 API를 매시간 5분에 받아오고, 화면 상단에 최근 갱신 시각(meta.updated_kst)을 표시합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 상자 장부, 표본 수정, 서버 선택은 이 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. 계정·캐릭터명을 넣을 필요도 없습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{
+  --bg:#0b0a07;--panel:#15120c;--panel2:#110f0a;--line:#2a2318;--line2:#3a3020;
+  --text:#efe6d3;--muted:#a2977f;--gold:#f0c46a;--gold2:#ffd98a;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82;--blue:#8fc7ff;
+  --ally:#7fb2ff;--horde:#ff9a8a;--bw:#b9a7ff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1000px 480px at 50% -180px,#2a2213 0%,var(--bg) 62%) no-repeat,var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#e3c07a;text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 44px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,10,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1040px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:7px;color:var(--text);font-weight:800;font-size:14px;white-space:nowrap}
+.brand .mark{font-size:18px}
+.nav{display:flex;align-items:center;gap:11px;font-size:12.5px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.series{width:calc(100% - 24px);max-width:1040px;margin:10px auto 0;padding:0 10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#18140d,#110e09);display:flex;align-items:center;gap:8px;height:44px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.series-t{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.01em;padding:0 4px;white-space:nowrap}
+.series-list{display:flex;gap:6px;flex:0 0 auto;flex-wrap:nowrap;align-items:center;white-space:nowrap}
+.series-list a{flex:0 0 auto;font-size:12.2px;font-weight:800;color:var(--muted);border:1px solid var(--line2);background:#0f0c08;border-radius:999px;padding:6px 11px;line-height:1.25;white-space:nowrap}
+.series-list a:hover{color:var(--text);text-decoration:none}
+.series-list a.on{background:linear-gradient(180deg,#b98a1f,#8a6512);color:#fff6dd;border-color:transparent;box-shadow:0 0 0 1px rgba(255,217,138,.25) inset}
+.hero{padding:22px 2px 4px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.7px;font-weight:800;color:var(--gold);background:rgba(240,196,106,.09);border:1px solid rgba(240,196,106,.3);border-radius:999px;padding:4px 11px}
+h1{font-size:clamp(22px,4.6vw,33px);line-height:1.28;margin:12px 0 9px;letter-spacing:-.02em}
+h1 .hl{color:var(--gold)}
+.lede{color:#cfc4ad;font-size:14.2px;margin:0 0 13px;max-width:80ch}
+.lede b{color:var(--text)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 14px}
+.chips li{font-size:11.5px;font-weight:700;color:#d9cdb5;background:#14110b;border:1px solid var(--line2);border-radius:999px;padding:4px 9px}
+.keynums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 4px}
+@media(min-width:760px){.keynums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.keynums>div{background:#15120c;border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0}
+.keynums b{display:block;font-size:clamp(17px,3vw,22px);color:var(--gold2);line-height:1.25;overflow-wrap:anywhere}
+.keynums span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:3px}
+.keynums .chg{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;border:1px solid var(--line2)}
+.chg.up{color:#8fe6b0;border-color:rgba(126,226,168,.35);background:rgba(126,226,168,.08)}
+.chg.down{color:#ffa8a1;border-color:rgba(242,139,130,.35);background:rgba(242,139,130,.08)}
+.chg.flat{color:var(--muted)}
+.ad-slot{display:block;margin:22px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+.housebar{background:#14110b;border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin:14px 0 10px}
+.hrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hlbl{font-size:11.3px;font-weight:800;color:var(--muted);margin-right:2px}
+.rchip,.fchip{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font-size:12.2px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:34px}
+.rchip.on,.fchip.on{background:linear-gradient(180deg,#b98a1f,#8a6512);color:#fff6dd;border-color:transparent}
+.fchip[data-fac="alliance"].on{background:linear-gradient(180deg,#2f5fa8,#234779);color:#eaf3ff}
+.fchip[data-fac="horde"].on{background:linear-gradient(180deg,#a33c31,#7a2a22);color:#fff0ed}
+.fchip[data-fac="blackwater"].on{background:linear-gradient(180deg,#5b4a9a,#423474);color:#f1ecff}
+.hsep{width:1px;height:20px;background:var(--line2);margin:0 3px}
+.hnote{font-size:11.5px;color:var(--muted);margin:7px 0 0;line-height:1.55}
+.hnote b{color:var(--text)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:47px;z-index:30;margin:10px 0 12px}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:800;padding:9px 3px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+.tab b{font-size:15px;font-weight:400}
+.tab.on{background:linear-gradient(180deg,#3a2a10,#2a1e0b);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:16.5px;margin:0 0 9px;line-height:1.35}
+h3{font-size:13.6px;margin:15px 0 7px;color:var(--gold2)}
+.mini{font-size:11.8px;color:var(--muted);line-height:1.65}
+.mini b{color:#d7cbb3}
+.sub{color:var(--muted);font-size:12.6px;margin:0 0 10px;line-height:1.6}
+.btn{appearance:none;border:1px solid var(--line2);background:#19150d;color:#e9dcc0;font-size:12.6px;font-weight:800;padding:9px 13px;border-radius:10px;cursor:pointer;min-height:38px;line-height:1.2}
+.btn:hover{border-color:#6e5622}
+.btn.pri{background:linear-gradient(180deg,#c29121,#92690f);color:#fff8e6;border-color:transparent}
+.btn.gold{background:linear-gradient(180deg,#c29121,#92690f);color:#fff8e6;border-color:transparent}
+.btn.sm{padding:6px 10px;font-size:11.7px;min-height:32px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.on{background:linear-gradient(180deg,#3a2a10,#2a1e0b);border-color:var(--gold);color:var(--gold2)}
+.rowbtns{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.basisbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.bchip{appearance:none;border:1px solid var(--line2);background:#100d08;color:var(--muted);font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer;min-height:34px}
+.bchip.on{background:linear-gradient(180deg,#b98a1f,#8a6512);color:#fff6dd;border-color:transparent}
+.bc-note{font-size:11.5px;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+@media(min-width:760px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid2{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.rbox{background:#110e09;border:1px solid var(--line);border-radius:13px;padding:10px 11px;min-width:0}
+.rbox b{display:block;font-size:clamp(17px,2.6vw,21px);color:var(--gold2);line-height:1.28;overflow-wrap:anywhere}
+.rbox span{display:block;font-size:11.4px;color:var(--muted);line-height:1.45;margin-top:2px}
+.rbox.good b{color:var(--ok)}
+.rbox.bad b{color:var(--bad)}
+.rbox small{display:block;font-size:11px;margin-top:3px;color:var(--muted)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#0f0d08;-webkit-overflow-scrolling:touch}
+table.c{width:100%;border-collapse:collapse;font-size:12.6px}
+table.c th{font-size:10.8px;color:var(--muted);text-align:right;font-weight:800;padding:8px 7px;white-space:nowrap;background:#131009;border-bottom:1px solid var(--line)}
+table.c td{padding:7px 7px;border-top:1px solid #1e1910;text-align:right;white-space:nowrap;vertical-align:middle}
+table.c th:first-child,table.c td:first-child{text-align:left}
+table.c td.nm{white-space:normal;min-width:96px;line-height:1.35}
+table.c td.nm small{display:block;color:var(--muted);font-size:10.4px}
+table.c tr.tot td{border-top:1px solid var(--line2);font-weight:800;color:var(--gold2);background:#131009}
+.pct-up{color:#8fe6b0}
+.pct-down{color:#ffa8a1}
+.pct-flat{color:var(--muted)}
+.badge{display:inline-block;font-size:10.8px;font-weight:800;border:1px solid var(--line2);border-radius:999px;padding:0 6px;color:var(--muted);background:#0f0c08;vertical-align:middle}
+.badge.custom{color:var(--gold);border-color:rgba(240,196,106,.4)}
+.inp{font:inherit;font-size:13px;color:var(--text);background:#0d0b07;border:1px solid var(--line2);border-radius:9px;padding:8px 9px;width:100%;outline:none;min-height:38px}
+.inp:focus{border-color:#8a6a2a;box-shadow:0 0 0 3px rgba(138,106,42,.16)}
+.inp.num{text-align:right}
+.inp.sm{padding:5px 6px;font-size:12px;min-height:30px;border-radius:7px;width:74px}
+.inp.sm.px{width:88px}
+label.f{display:block;font-size:11.4px;color:var(--muted);margin:0 0 4px;font-weight:800}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:700px){.fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fields .full{grid-column:1/-1}
+.addrow{display:grid;grid-template-columns:1fr 86px auto;gap:7px;align-items:end;margin:0 0 8px}
+@media(max-width:520px){.addrow{grid-template-columns:1fr 76px auto}}
+.qtyrow{display:flex;gap:7px;align-items:center;justify-content:flex-end}
+.qtyrow .inp{width:70px;text-align:right}
+.iconbtn{appearance:none;border:1px solid var(--line2);background:#17130c;color:#d9ccb0;border-radius:8px;min-width:30px;min-height:30px;cursor:pointer;font-size:12px;font-weight:800;padding:0 7px;line-height:1}
+.iconbtn:hover{border-color:#6e5622;color:#fff}
+.feebar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.feebar .hlbl{margin-right:1px}
+.copyecho{margin:8px 0 0;padding:9px 10px;border:1px dashed var(--line2);border-radius:10px;font-size:11.8px;color:#d9ccb0;background:#0f0c08;word-break:break-all;display:none}
+.copyecho.on{display:block}
+.ledlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ledrec{display:grid;grid-template-columns:1.1fr 1.5fr auto;gap:8px;align-items:center;background:#110e09;border:1px solid var(--line);border-radius:11px;padding:8px 9px;font-size:12px}
+@media(max-width:560px){.ledrec{grid-template-columns:1fr auto}}
+.ledrec .when{color:var(--muted);font-size:11px}
+.ledrec .mid b{color:var(--gold2)}
+.ledrec .mid small{color:var(--muted);font-size:11px;display:block}
+.empty{color:var(--muted);font-size:12.4px;border:1px dashed var(--line2);border-radius:11px;padding:12px;text-align:center;line-height:1.6}
+.warnbox{border:1px solid rgba(240,179,77,.4);background:rgba(240,179,77,.07);border-radius:12px;padding:10px 12px;font-size:12.2px;line-height:1.65;color:#e9d7b1;margin:10px 0}
+.warnbox b{color:#ffd98a}
+.kit{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:660px){.kit{grid-template-columns:1fr 1fr}}
+.kit a{display:block;background:#131009;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text)}
+.kit a:hover{border-color:#6e5622;text-decoration:none}
+.kit b{display:block;font-size:13px;color:var(--gold2)}
+.kit small{display:block;color:var(--muted);font-size:11.4px;line-height:1.5;margin-top:2px}
+.limits{margin:6px 0 0;padding-left:19px;color:var(--muted);font-size:12.6px;line-height:1.75}
+.limits b{color:var(--text)}
+.faq details{background:#131009;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:7px}
+.faq summary{cursor:pointer;font-weight:800;font-size:13.4px;line-height:1.45;color:var(--text)}
+.faq p{margin:7px 0 0;font-size:12.7px;line-height:1.75;color:#c2b79f}
+.faq p b{color:var(--text)}
+.eat{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0f0d08;font-size:11.4px;color:var(--muted);line-height:1.65}
+.eat b{color:#d7cbb3}
+.upd{margin-top:12px;background:#120f0a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.7}
+.upd summary{cursor:pointer;font-weight:800;color:#e4d6b8;font-size:12.6px}
+.upd code{background:#0c0a06;border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.95em}
+.foot{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+.foot .links{display:flex;flex-wrap:wrap;gap:9px 13px;margin-bottom:6px}
+.foot a{color:#bfb196}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#1a150d;border:1px solid var(--line2);color:#efe6d3;font-size:13px;font-weight:800;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loaderr{border:1px solid rgba(242,139,130,.5);background:rgba(242,139,130,.08);border-radius:12px;padding:12px;font-size:12.8px;color:#ffd8d3;margin:10px 0;line-height:1.6}
+.hide{display:none !important}
+.chgline{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 0;font-size:11.4px;color:var(--muted)}
+.bar{display:inline-block;height:5px;border-radius:3px;background:linear-gradient(90deg,#c29121,#f0c46a);vertical-align:middle}
+details.help{margin-top:6px;font-size:11.8px;color:var(--muted)}
+details.help summary{cursor:pointer;font-weight:800;color:#bfb196}
+.shareline{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.55}
+@media(max-width:560px){
+  .chips{display:none}
+  .nav{gap:8px;font-size:11.8px}
+  .series{width:calc(100% - 20px);padding:0 8px}
+  .series-t{display:none}
+  .tabs{top:43px}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">📦</span>언더마인 상자 장부</a>
+    <nav class="nav" aria-label="주요 링크">
+      <a href="/">전체 도구</a>
+      <a href="/wow-ah/">경매장 시세</a>
+      <a href="/wow-forever-tools/">포에버 툴</a>
+      <a href="#guide">가이드</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="series" aria-label="와우 포에버 툴 모음" data-i18n="series">
+  <span class="series-t" data-ko="와우 포에버 툴 모음" data-en="WoW Forever tools">🎮 와우 포에버 툴 모음</span>
+  <div class="series-list">
+    <a href="/wow-ah/" data-ko="경매장 시세" data-en="Auction prices">경매장 시세</a>
+    <a href="/wow-forever-tools/" data-ko="스탯 EP·계약서" data-en="Stats & contracts">스탯 EP·계약서</a>
+    <a href="/wow-forever-spec-cut/" data-ko="탱커·적중 컷" data-en="Tank & hit caps">탱커·적중 컷</a>
+    <a href="/wow-calc/" data-ko="골팟·도핑" data-en="GDKP & consumes">골팟·도핑</a>
+    <a href="/wow-undermine-crate/" class="on" aria-current="page" data-ko="언더마인 상자" data-en="Undermine crate">📦 언더마인 상자</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <span class="eyebrow">와우 포에버 1.60.1 · 빛바랜 언더마인화 · <span id="eyebrowTime">경매장 시세 불러오는 중…</span></span>
+    <h1>언더마인 상자, 깐 만큼 <span class="hl">이득일까?</span></h1>
+    <p class="lede"><b>빛바랜 언더마인화 5개 = 손상된 언더마인 보급품 상자 1개.</b> 상자에서 나온 재료를 <b>한국 서버 6개 경매장 실시간 최저가</b>로 계산해 기대값과 비교하고, <b>내가 깐 상자는 장부에 쌓아</b> 평균·최고·최저를 봅니다. 40상자 실측 표본(와우헤드 21 + 인벤 19) 기반 추정이며, 드랍 확률은 공식 미공개입니다. <b>잘못 놓인 보급품 상자(Waylaid)와 다른 상자</b>입니다.</p>
+    <ul class="chips">
+      <li>실시간 6개 경매장 시세</li>
+      <li>40상자 실측 표본</li>
+      <li>24시간 변동률</li>
+      <li>내 상자 장부 저장</li>
+      <li>수수료 5% / 15%</li>
+      <li>상점 교환 비교</li>
+    </ul>
+    <div class="keynums" id="keynums" aria-live="polite">
+      <div><b id="kCrate">—</b><span>상자 1개(5주화) 기대값</span><span class="chg flat" id="kCrateChg" hidden></span></div>
+      <div><b id="kReal">—</b><span>주화 1개당 기대값</span><span class="chg flat" id="kRealChg" hidden></span></div>
+      <div><b id="k100">—</b><span>주화 100개(상자 20개)</span><span class="chg flat" id="k100Chg" hidden></span></div>
+      <div><b id="k165">—</b><span>주화 165개(상한 · 상자 33개)</span><span class="chg flat" id="k165Chg" hidden></span></div>
+    </div>
+  </section>
+
+  <section class="housebar" aria-label="경매장 선택">
+    <div class="hrow">
+      <span class="hlbl">경매장 서버</span>
+      <button type="button" class="rchip" data-realm="pvp" aria-pressed="false">⚔️ PvP</button>
+      <button type="button" class="rchip" data-realm="pve" aria-pressed="false">🛡️ 일반(PvE)</button>
+      <span class="hsep" aria-hidden="true"></span>
+      <span class="hlbl">진영</span>
+      <button type="button" class="fchip" data-fac="alliance" aria-pressed="false">얼라이언스</button>
+      <button type="button" class="fchip" data-fac="horde" aria-pressed="false">호드</button>
+      <button type="button" class="fchip" data-fac="blackwater" aria-pressed="false">검은바다(중립)</button>
+    </div>
+    <p class="hnote" id="houseNote">경매장 시세 불러오는 중…</p>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <div class="loaderr hide" id="loadErr" role="alert"></div>
+
+  <div class="tabs" role="tablist" aria-label="도구 탭">
+    <button type="button" class="tab on" data-tab="exp" role="tab" aria-selected="true" aria-controls="panel-exp"><b>📊</b>기대값 계산기</button>
+    <button type="button" class="tab" data-tab="ledger" role="tab" aria-selected="false" aria-controls="panel-ledger"><b>📒</b>내 상자 장부</button>
+    <button type="button" class="tab" data-tab="shop" role="tab" aria-selected="false" aria-controls="panel-shop"><b>🛒</b>상점 교환 비교</button>
+  </div>
+
+  <!-- ================= TAB 1: 기대값 ================= -->
+  <section id="panel-exp" role="tabpanel" aria-labelledby="exp-h">
+    <div class="panel">
+      <h2 id="exp-h">📊 표본 기준과 상자 기대값</h2>
+      <p class="sub">드랍 확률이 아니라 <b>실제로 깐 40상자에서 나온 재료 수량</b>을 상자당 평균으로 나눈 표본입니다. 표본이나 단가를 직접 고쳐 가정을 바꿔 볼 수 있습니다.</p>
+      <div class="basisbar" role="group" aria-label="표본 기준">
+        <button type="button" class="bchip" data-basis="pooled">통합 40상자 <span class="badge">기본</span></button>
+        <button type="button" class="bchip" data-basis="wowhead">와우헤드 21상자</button>
+        <button type="button" class="bchip" data-basis="inven">인벤 19상자</button>
+        <button type="button" class="bchip" data-basis="custom">직접 수정</button>
+        <button type="button" class="btn sm" id="btnEdit">✏️ 표본·단가 수정</button>
+        <button type="button" class="btn sm" id="btnResetSample">↺ 초기화</button>
+      </div>
+      <div class="grid4" id="expCards">
+        <div class="rbox"><b id="eCrate">—</b><span>상자 1개(5주화)</span><small id="eCrateChg"></small></div>
+        <div class="rbox"><b id="eReal">—</b><span>주화 1개당</span><small id="eRealChg"></small></div>
+        <div class="rbox"><b id="e100">—</b><span>주화 100개 · 상자 20개</span><small id="e100Chg"></small></div>
+        <div class="rbox"><b id="e165">—</b><span>주화 165개(상한) · 상자 33개</span><small id="e165Chg"></small></div>
+      </div>
+      <p class="mini" id="expNote">—</p>
+      <p class="mini" id="sampleCompare" style="margin-top:5px">—</p>
+      <div class="warnbox" id="missingWarn" hidden></div>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:15px">🧪 재료별 표본 수량 · 현재 최저가 · 24시간 변동</h2>
+      <p class="sub" id="expTableSub">상자당 기대량 = 표본 수량 ÷ 상자 수. 기여도 = 상자당 기대량 × 현재 최저가.</p>
+      <div class="tblwrap">
+        <table class="c" id="expTable">
+          <thead><tr>
+            <th>재료</th><th>표본 수량</th><th>상자당 기대</th><th>현재 최저가</th><th>24시간</th><th>상자당 기여</th><th>비중</th>
+          </tr></thead>
+          <tbody id="expBody"></tbody>
+          <tfoot id="expFoot"></tfoot>
+        </table>
+      </div>
+      <p class="mini" style="margin-top:8px">표본 수량은 <b>와우헤드 21상자(12-11 핫픽스 후, 해외 Horde PvE · Squishei)</b>와 <b>인벤 포에버 39364 19상자(12-17, 서버 미상)</b>를 합친 40상자 기준입니다. 와우헤드 원문 표는 아서스의 눈물 x15·x6 두 줄이라 합 21개로 계산했습니다. <b>죽음 연꽃</b>은 12-11 핫픽스로 추가됐지만 두 표본 모두 0회 등장해 기본값이 0이며, 직접 수정해 기대값에 넣을 수 있습니다. 24시간 변동은 <span id="prevMeta">—</span> 스냅샷과 비교합니다.</p>
+    </div>
+  </section>
+
+  <section id="panel-ledger" role="tabpanel" aria-labelledby="led-h" hidden>
+    <div class="panel">
+      <h2 id="led-h">📒 내 상자 장부 — 깐 만큼 실제 수익 계산</h2>
+      <p class="sub">깐 상자 수와 나온 재료 수량을 넣으면 <b>총 가치 · 상자당 · 주화당 · 기대값 대비 ±% · 수수료 차감 실수령</b>을 계산합니다. [＋ 장부에 기록]을 누르면 이 브라우저에 누적됩니다.</p>
+      <div class="fields">
+        <div>
+          <label class="f" for="ledCrates">깐 상자 수</label>
+          <input class="inp num" id="ledCrates" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 19">
+        </div>
+        <div>
+          <label class="f">사용한 빛바랜 언더마인화</label>
+          <div class="rbox" style="padding:9px 11px"><b id="ledReals" style="font-size:18px">—</b></div>
+        </div>
+        <div class="full">
+          <label class="f" for="ledMat">상자에서 나온 재료 (한국어 이름)</label>
+          <div class="addrow">
+            <select class="inp" id="ledMat"></select>
+            <input class="inp num" id="ledQty" type="number" min="1" step="1" inputmode="numeric" value="1" aria-label="수량">
+            <button type="button" class="btn gold" id="btnAddMat">＋ 추가</button>
+          </div>
+        </div>
+      </div>
+      <div class="rowbtns" style="margin-top:10px">
+        <button type="button" class="btn sm" id="btnSample">✨ 인벤 19상자 예시 불러오기</button>
+        <button type="button" class="btn sm" id="btnClearInput">🧹 입력 비우기</button>
+      </div>
+      <div class="feebar" role="group" aria-label="경매장 수수료">
+        <span class="hlbl">경매장 수수료</span>
+        <button type="button" class="bchip" id="fee5" data-fee="5">5% (일반 경매장)</button>
+        <button type="button" class="bchip" id="fee15" data-fee="15">15% (검은바다·중립)</button>
+        <span class="bc-note" id="feeNote">검은바다 경매장을 고르면 15%가 기본입니다.</span>
+      </div>
+
+      <h3>재료 목록 <span class="badge" id="ledItemCount">0종</span></h3>
+      <div class="tblwrap">
+        <table class="c" id="ledTable">
+          <thead><tr><th>재료</th><th>수량</th><th>현재 최저가</th><th>가치</th><th>비중</th><th></th></tr></thead>
+          <tbody id="ledBody"></tbody>
+          <tfoot id="ledFoot"></tfoot>
+        </table>
+      </div>
+      <p class="mini" id="ledEmptyNote" style="margin-top:8px">아직 재료가 없습니다. 위에서 재료를 추가하거나 [✨ 인벤 19상자 예시 불러오기]를 눌러 보세요.</p>
+
+      <h3>계산 결과</h3>
+      <div class="grid4">
+        <div class="rbox"><b id="resGross">—</b><span>총 가치 (수수료 전)</span></div>
+        <div class="rbox"><b id="resPerCrate">—</b><span>상자당 수익 (수수료 전)</span></div>
+        <div class="rbox" id="resVsBox"><b id="resVs">—</b><span id="resVsLabel">기대값 대비</span></div>
+        <div class="rbox"><b id="resNet">—</b><span id="resNetLabel">수수료 5% 차감 실수령</span></div>
+      </div>
+      <div class="grid4">
+        <div class="rbox"><b id="resReal">—</b><span>주화 1개당 (수수료 전)</span></div>
+        <div class="rbox"><b id="resNetPerCrate">—</b><span>상자당 실수령 (수수료 후)</span></div>
+        <div class="rbox"><b id="resExp">—</b><span>이 서버·표본의 기대값/상자</span></div>
+        <div class="rbox"><b id="resFee">—</b><span>차감된 수수료</span></div>
+      </div>
+      <div class="rowbtns" style="margin-top:10px">
+        <button type="button" class="btn pri" id="btnRecord" disabled>＋ 장부에 기록</button>
+        <button type="button" class="btn" id="btnCopy" disabled>📋 결과 복사</button>
+      </div>
+      <div class="copyecho" id="copyEcho" aria-live="polite"></div>
+      <p class="mini" id="ledWarn" style="margin-top:6px"></p>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:15px">🗂 누적 장부 <span class="badge" id="ledCount">0건</span></h2>
+      <div class="grid4">
+        <div class="rbox"><b id="sumCrates">0개</b><span>총 깐 상자</span></div>
+        <div class="rbox"><b id="sumNet">0.00골</b><span>누적 실수령 (수수료 후)</span></div>
+        <div class="rbox"><b id="sumAvg">—</b><span>상자당 평균 실수령</span></div>
+        <div class="rbox"><b id="sumVs">—</b><span>누적 기대 대비</span></div>
+      </div>
+      <div class="grid4">
+        <div class="rbox"><b id="sumBest">—</b><span>최고 상자당 실수령</span></div>
+        <div class="rbox"><b id="sumWorst">—</b><span>최저 상자당 실수령</span></div>
+        <div class="rbox"><b id="sumGross">0.00골</b><span>누적 총 가치 (수수료 전)</span></div>
+        <div class="rbox"><b id="sumReals">0개</b><span>누적 사용 주화</span></div>
+      </div>
+      <div class="ledlist" id="ledList"></div>
+      <div class="rowbtns" style="margin-top:10px">
+        <button type="button" class="btn sm" id="btnLedClear" disabled>🗑 장부 초기화</button>
+      </div>
+      <p class="mini">기록은 이 브라우저(localStorage)에만 저장되고 <b>기록 시점의 시세</b>로 고정됩니다(나중 시세로 다시 계산되지 않음). 다른 기기·브라우저와 공유되지 않습니다.</p>
+    </div>
+  </section>
+
+  <section id="panel-shop" role="tabpanel" aria-labelledby="shop-h" hidden>
+    <div class="panel">
+      <h2 id="shop-h">🛒 픽스 시직스 상점 교환 비교</h2>
+      <p class="sub">무법항(28.4, 75.8)의 <b>픽스 시직스</b>는 빛바랜 언더마인화로 장비와 상자를 팝니다(양 진영, 평판 조건 없음). 장비 가격을 <b>상자로 환산하면 기대 몇 골드인가</b>를 나란히 비교합니다.</p>
+      <div class="tblwrap">
+        <table class="c" id="shopTable">
+          <thead><tr><th>교환 대상</th><th>빛바랜 언더마인화</th><th>상자 환산</th><th>상자 기대값 (수수료 전)</th><th>24시간 변동</th></tr></thead>
+          <tbody id="shopBody"></tbody>
+        </table>
+      </div>
+      <p class="mini" id="shopNote" style="margin-top:8px">—</p>
+
+      <h3>내 주화로 바꾸면?</h3>
+      <div class="fields">
+        <div>
+          <label class="f" for="shopReals">가진 빛바랜 언더마인화</label>
+          <input class="inp num" id="shopReals" type="number" min="0" step="1" inputmode="numeric" value="165">
+        </div>
+        <div class="full">
+          <div class="rbox" id="shopCalc" style="font-size:12.6px;line-height:1.7">값을 넣으면 상자로 바꿀 때의 기대 골드와 살 수 있는 장비를 보여 줍니다.</div>
+        </div>
+      </div>
+      <div class="warnbox">상점 장비 가격(<b>장신구 125 · 직업 허리 100 · 반지/망토 75 · 성물 50 · 상자 5</b>)은 AllTheThings 기반 커뮤니티 정리(11-23 확인)입니다. 12월 패치로 바뀌었을 수 있으니 <b>게임 내 픽스 시직스 상점에서 최종 확인</b>하세요. 캐릭터에 업그레이드할 장비가 남아 있다면 장비가 우선이고, 살 장비가 없거나 남는 주화라면 상자를 골드로 바꾸는 쪽입니다.</div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="panel" id="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h">📖 빛바랜 언더마인화·언더마인 상자, 어떻게 읽어야 하나</h2>
+    <p class="sub">2026-12-18 1.60.1 기준. 핫픽스가 연달아 들어와 시세가 매시간 움직이므로, 아래 숫자와 표는 <b>지금 불러온 경매장 시세</b>로 계산해 보여 줍니다.</p>
+
+    <h3>1. 빛바랜 언더마인화와 상자 획득 방법</h3>
+    <ul class="limits">
+      <li><b>빛바랜 언더마인화(Tarnished Undermine Real)</b>는 55레벨 이상 던전 우두머리를 캐릭터별 <b>하루 첫 처치</b> 때 줍니다. 보스당 1회로, 던전을 초기화해도 같은 날 다시 받을 수 없습니다(스칼로맨스 한 바퀴 약 13개 공략).</li>
+      <li><b>5개 = 손상된 언더마인 보급품 상자 1개.</b> 무법항 <b>픽스 시직스(28.4, 75.8)</b>가 얼라이언스·호드 모두에게 팔며 평판 조건은 없습니다.</li>
+      <li>보유 상한은 공략에 따라 <b>165개</b>로 적기도, 250개로 적기도 합니다 — 게임 내 화폐 창에서 확인하세요. 이 도구는 165·100·33·20·10상자 환산을 기본으로 보여 줍니다.</li>
+      <li>상점 물품: 장신구 125(고유 4종 중 택1) · 직업 허리 100 · 반지 75 · 망토 75 · 성물(우상·토템·성서) 50 · 상자 5.</li>
+    </ul>
+
+    <h3>2. 12월 핫픽스로 상자 가치가 어떻게 바뀌었나</h3>
+    <ul class="limits">
+      <li><b>12-11 핫픽스</b>: 상자 재료 수량·고가 약초 비중·희귀 추가 재료 확률이 올라가고 <b>암흑의 룬·죽음 연꽃</b>이 추가됐습니다. 날것의 겨울오징어·돌비늘뱀장어·데빌사우루스 가죽·거대한 에메랄드는 빠졌습니다.</li>
+      <li><b>12-18 핫픽스</b>: 일반 약초 노드 채집 확률·수량 2배, 검은 연꽃 공급 확대. 그 결과 <b>약초 시세가 하루 만에 크게 내려갔고</b> 상자 기대값도 함께 빠졌습니다.</li>
+      <li>아래 표는 <b>통합 40상자 표본</b>을 지금 시세와 24시간 전 스냅샷에 각각 적용한 결과입니다. 같은 상자라도 서버·진영에 따라 답이 다릅니다.</li>
+    </ul>
+    <div class="tblwrap">
+      <table class="c" id="guideHouseTable">
+        <thead><tr><th>경매장</th><th>상자 1개(5주화)</th><th>주화 1개당</th><th>주화 100개</th><th>주화 165개</th><th>24시간 변동</th></tr></thead>
+        <tbody id="guideHouseBody"></tbody>
+      </table>
+    </div>
+    <p class="mini" style="margin-top:6px" id="guideHouseNote">—</p>
+
+    <h3>3. 표본 40상자는 어떻게 읽나 — 확률이 아니라 실측입니다</h3>
+    <ul class="limits">
+      <li><b>와우헤드 21상자</b>(12-11 핫픽스 직후, Horde PvE)와 <b>인벤 포에버 39364 글 19상자</b>(12-17, 서버 미상)를 합쳤습니다. 상자당 재료 <b>264개 ÷ 40상자 = 6.6개</b>가 나왔습니다.</li>
+      <li>두 표본의 서버가 다르고 표본이 작아 <b>개인차가 큽니다.</b> 19상자 한 사람의 결과와 21상자 한 사람의 결과가 같은 시세에서도 1골드 넘게 차이 날 수 있습니다.</li>
+      <li>드랍 확률은 블리자드가 공개하지 않았으므로 이 도구의 모든 기대값은 <b>"40상자 실측 표본 기반 추정"</b>입니다. 확정된 수익이 아닙니다.</li>
+      <li>그래서 <b>내 상자 장부</b>가 있습니다. 자기 서버에서 깐 상자를 기록해 쌓으면 이 페이지의 표본보다 내 상황에 맞는 기준이 됩니다. 표본 수량·단가를 직접 수정해 가정을 바꿔 볼 수도 있습니다.</li>
+    </ul>
+
+    <h3>4. 손익 판단 3단계</h3>
+    <ul class="limits">
+      <li><b>① 서버·시각 확인.</b> 맨 위에서 내 캐릭터의 서버(PvP/일반)와 진영을 고르고, 상단의 시세 기준시각이 최신인지 봅니다. 경매장 시세는 매시간 5분에 갱신됩니다.</li>
+      <li><b>② 내 장부로 실측.</b> 상자에서 나온 재료를 그대로 넣어 기록합니다. "기대값 대비 +/−%"가 0보다 크면 표본 평균보다 잘 깐 것이고, 작으면 못 깐 것입니다.</li>
+      <li><b>③ 상점 장비와 비교.</b> 장비 업그레이드가 남아 있으면 그 주화의 가치는 상자 기대값이 아니라 장비 가치입니다. 상자는 <b>남는 주화를 골드로 바꾸는 수단</b>으로 보세요.</li>
+    </ul>
+
+    <div class="warnbox">
+      <b>⚠️ 혼동 주의 — '잘못 놓인 보급품 상자'와 완전히 다른 상자입니다.</b><br>
+      <b>잘못 놓인 보급품 상자(Waylaid Supply Crate)</b>는 몬스터가 떨어뜨리거나 경매장에서 사는 빈 상자에 라벨을 읽어 30종 중 하나로 바뀌고 <b>상인의 호의·골드</b>를 주는 상자입니다 → <a href="/wow-forever-tools/">포에버 스탯 EP·계약서·보급품 30종</a> · <a href="/wow-ah/">경매장 시세(보급품 탭)</a>에서 계산합니다.<br>
+      이 페이지의 <b>손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개)</b>는 던전 첫 처치로 모은 주화를 재료로 바꾸는 상자입니다. 두 상자의 이름이 비슷하니 링크를 헷갈리지 마세요.
+    </div>
+
+    <h3>5. 이 도구가 하지 않는 것</h3>
+    <ul class="limits">
+      <li>드랍 확률·개별 상자 시뮬레이션 — 공식 확률이 공개되지 않아 표본 평균만 계산합니다.</li>
+      <li>경매장 매물 깊이·체결 시간 — 최저가 매물이 그 가격에 팔린다고 가정하고 수수료 전 기준으로 계산합니다.</li>
+      <li>다른 상자(잘못 놓인 보급품 30종) 계산 — 위의 <a href="/wow-forever-tools/">포에버 툴</a>에서 다룹니다.</li>
+      <li>상점 장비의 실제 성능 비교 — 장비 가격을 상자로 환산한 골드 환산액만 보여 줍니다.</li>
+    </ul>
+
+    <h3>6. 와우 포에버 툴 연결</h3>
+    <div class="kit">
+      <a href="/wow-ah/"><b>와우 포에버 경매장 시세 조회기</b><small>1시간 자동 갱신·6개 경매장·검은바다 차익·계약서·보급품 30종</small></a>
+      <a href="/wow-forever-tools/"><b>스탯 EP·장인의 계약서·보급품 30종</b><small>잘못 놓인 보급품 상자(Waylaid) 호의 효율은 여기서</small></a>
+      <a href="/wow-forever-spec-cut/"><b>탱커 102.4%·적중 컷 계산기</b><small>방어 숙련 440 치명타 면역, 사냥꾼·하이브리드 적중 캡</small></a>
+      <a href="/wow-calc/"><b>와우 골팟 분배·도핑 계산기</b><small>골팟 분배금, 풀도핑 원가, 적중·숙련·방숙 캡</small></a>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="panel faq" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">❓ 자주 묻는 질문</h2>
+    <details open>
+      <summary>빛바랜 언더마인화는 어떻게 모으나요?</summary>
+      <p>55레벨 이상 던전 우두머리를 캐릭터별 <b>하루 첫 처치</b>로 얻습니다. 보스당 1회로, 던전을 초기화해도 같은 날 다시 받을 수 없습니다. 스칼로맨스를 한 바퀴 돌면 약 13개 모인다는 공략이 있고, 5개를 모으면 <b>손상된 언더마인 보급품 상자 1개</b>와 교환할 수 있습니다. 상자는 무법항의 <b>픽스 시직스</b>가 양 진영 모두에게 팔며 평판 조건이 없습니다.</p>
+    </details>
+    <details>
+      <summary>언더마인 상자 1개는 지금 얼마짜리인가요?</summary>
+      <p>이 페이지 맨 위에서 경매장 서버(PvP·일반)와 진영(얼라이언스·호드·검은바다)을 고르면 그 경매장의 현재 최저가로 상자 1개(5주화), 주화 1개, 주화 100개·165개의 기대 골드를 바로 계산합니다. 경매장 시세는 매시간 갱신되며 2026-12-18 약초 핫픽스 이후 하루 만에 20% 안팎 떨어졌으므로, 화면에 표시된 <b>시세 기준시각</b>과 <b>24시간 변동률</b>을 함께 확인하세요.</p>
+    </details>
+    <details>
+      <summary>기대값은 드랍 확률인가요?</summary>
+      <p>아니요. 블리자드는 상자 드랍 확률을 공개하지 않았습니다. 기본 기대값은 <b>와우헤드 21상자(12-11 핫픽스 후)</b>와 <b>인벤 포에버 39364 글 19상자</b>, 합계 40상자에서 실제로 나온 재료 수량을 상자당 평균으로 나눈 <b>실측 표본</b>입니다. 표본이 40상자로 작고 두 표본의 서버도 달라 개인차가 크므로, 표본 수량과 단가를 직접 수정하거나 내 상자 장부로 자기 서버 실측을 쌓아 비교하는 것을 권합니다.</p>
+    </details>
+    <details>
+      <summary>내가 깐 상자는 어떻게 계산하나요?</summary>
+      <p><b>내 상자 장부</b> 탭에서 깐 상자 수와 상자에서 나온 재료 수량을 넣으면 총 가치, 상자당 수익, 주화당 수익, 기대값 대비 ±%, 경매장 수수료 차감 실수령을 계산합니다. [＋ 장부에 기록]을 누르면 이 브라우저(localStorage)에 누적되어 총 상자 수·누적 실수령·평균·최고·최저 상자를 볼 수 있습니다. 기록은 서버로 전송되지 않으며, 각 기록은 기록 시점의 시세로 저장됩니다.</p>
+    </details>
+    <details>
+      <summary>경매장 수수료는 얼마인가요?</summary>
+      <p>일반 경매장(얼라이언스·호드)은 판매가의 <b>5%</b>, 중립 경매장(검은바다)은 <b>15%</b>입니다. 계산기는 5%를 기본으로 하며, 검은바다 경매장을 고르면 15%로 바뀝니다. 버튼으로 직접 바꿀 수도 있고, 수수료 차감 전 총 가치와 차감 후 실수령을 함께 보여 줍니다.</p>
+    </details>
+    <details>
+      <summary>상점에서 장비를 먼저 사야 하나요, 상자를 사야 하나요?</summary>
+      <p>상점 장비 가격을 상자로 환산하면 장신구 125주화=상자 25개, 직업 허리 100주화=20개, 반지·망토 75주화=15개, 성물 50주화=10개입니다. 캐릭터에 업그레이드할 장비가 남아 있다면 장비가 우선이고, 살 장비가 없거나 남는 주화라면 상자로 바꾸는 것이 골드 환금 경로입니다. 상점 가격은 커뮤니티 정리(AllTheThings 기반)이므로 게임 내 픽스 시직스 상점에서 최종 확인하세요.</p>
+    </details>
+    <details>
+      <summary>잘못 놓인 보급품 상자와 다른 건가요?</summary>
+      <p>완전히 다른 상자입니다. <b>잘못 놓인 보급품 상자(Waylaid Supply Crate)</b>는 몬스터가 떨어뜨리거나 경매장에서 사는 빈 상자에 라벨을 읽어 30종 중 하나로 바뀌고 상인의 호의와 골드를 주는 상자입니다(<a href="/wow-forever-tools/">포에버 스탯·계약서·보급품 도구</a>). 이 페이지의 <b>손상된 언더마인 보급품 상자</b>는 빛바랜 언더마인화 5개로 픽스 시직스에게 교환하는 상자로, 상자에서 나온 재료를 골드로 바꾸는 손익을 계산합니다.</p>
+    </details>
+    <details>
+      <summary>값이 게임 화면과 다르면 어느 쪽이 맞나요?</summary>
+      <p>게임 내 경매장과 상점이 항상 우선입니다. 이 도구는 경매장 최저가 매물이 그 가격에 팔린다고 가정하고 수수료 전 기준으로 계산하며, 매물이 없으면 '매물 없음'으로 표시하고 기대값에서 제외합니다. 경매장 데이터는 Blizzard 게임 데이터 API를 매시간 5분에 받아오고, 화면 상단에 최근 갱신 시각(meta.updated_kst)을 표시합니다.</p>
+    </details>
+    <details>
+      <summary>입력한 값이 서버로 전송되나요?</summary>
+      <p>아니요. 상자 장부, 표본 수정, 서버 선택은 이 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. 계정·캐릭터명을 넣을 필요도 없습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p>
+    </details>
+  </section>
+
+  <details class="upd">
+    <summary>업데이트 기록 · 출처</summary>
+    <div>
+      <p style="margin:6px 0"><b>2026-12-18 첫 배포.</b> 손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개) 손익 계산기. 6개 경매장 실시간 시세(wow-ah), 40상자 실측 표본(와우헤드 21 + 인벤 39364 19), 24시간 전 스냅샷 변동률, 표본·단가 직접 수정, 내 상자 장부(localStorage, 수수료 5%/15%, 공유 문구), 픽스 시직스 상점 교환 비교, 와우 포에버 툴 모음 바로가기.</p>
+      <p style="margin:8px 0 2px"><b>경매장 시세</b>: Blizzard 게임 데이터 API(forever-kr, 1시간마다 매시 5분 갱신) → <code>wow-ah/data/forever-kr.json</code> · 한국어 이름 <code>wow-ah/data/items-ko.json</code>. 24시간 전 스냅샷: 같은 파일의 git 히스토리(2026-12-17 12:39 KST, 커밋 f0fb3e9).</p>
+      <p style="margin:0 0 2px"><b>표본</b>: Wowhead Forever — “Undermine Supply Crates Now Drop More Valuable Rewards”(Squishei, 12-11 핫픽스 후 21상자, Horde PvE) · 인벤 와우 포에버 게시판 39364 “언더주화 상자 19개 깟는데 이게 이득인가요 손해인가요?”(12-17 23:51, 19상자 스크린샷 15종).</p>
+      <p style="margin:0 0 2px"><b>1.60.1 사실</b>: 블리자드 핫픽스 공지·인벤 소식(12-18 약초 채집 2배, 검은 연꽃 공급 확대) · Wowhead Forever · 배틀포스트 언더마인 주화 36종 정리 · 커뮤니티 공략(던전 우두머리 하루 첫 처치, 5주화=상자 1개, 상점 가격).</p>
+      <p style="margin:0 0 2px"><b>면책</b>: 팬이 만든 비공식 무료 도구이며 Blizzard Entertainment와 제휴·후원 관계가 없습니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다. 드랍 확률은 공식 미공개이며 모든 기대값은 표본 기반 추정, 수수료 전·최저가 매물 소진 가정입니다.</p>
+    </div>
+  </details>
+
+  <!-- ideabox:start -->
+  <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+    <button class="idb-row" id="idb-row" type="button" aria-expanded="false" aria-controls="idb-p">
+      <span class="idb-q"><span class="idb-em" aria-hidden="true">💡</span><span class="idb-t">찾는 계산기나 불편한 점이 있나요?</span></span>
+      <span class="idb-r"><span class="idb-rl">한 줄 제보</span><span class="idb-ar" aria-hidden="true">→</span></span>
+    </button>
+    <div class="idb-p" id="idb-p" hidden>
+      <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+        <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+        <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 다른 서버 시세도 비교하고 싶어요 / 오류 제보">
+        <button class="idb-b" id="idb-btn" type="submit">보내기</button>
+      </form>
+      <p class="idb-meta">
+        <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+        <span class="idb-d">로그인 없이 익명 접수</span>
+        <span class="idb-sep" aria-hidden="true">·</span>
+        <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
+      </p>
+    </div>
+    <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="제보 전송" aria-hidden="true" tabindex="-1"></iframe>
+  </aside>
+  <style>
+.idb{display:block;width:100%;max-width:100%;margin:18px auto 10px;padding:0;border:0;background:transparent;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:11px 14px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:12.8px;line-height:1.4;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.idb-row:hover{border-color:var(--line2,rgba(127,127,127,.6))}
+.idb-row:focus-visible{outline:2px solid var(--blue,#5b93f7);outline-offset:2px}
+.idb-q{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.8px;line-height:1.4}
+.idb-q,.idb-t,.idb-r,.idb-rl,.idb-ar,.idb-em{margin:0;padding:0;border:0;background:none}
+.idb-em{flex:0 0 auto;font-size:12.8px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.idb-t{font-size:12.8px;line-height:1.4;font-weight:700}
+.idb-r{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.4;font-weight:700;color:var(--muted,inherit);opacity:.8;white-space:nowrap}
+.idb-ar{display:inline-block;color:var(--ok,currentColor);transition:transform .18s ease}
+.idb-row[aria-expanded="true"] .idb-ar{transform:rotate(90deg)}
+.idb-p{margin-top:8px;padding:12px 13px 10px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));animation:idbIn .2s ease-out both}
+@keyframes idbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.idb-f{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap;margin:0}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2,rgba(127,127,127,.42));background:rgba(127,127,127,.1);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid var(--blue,#5b93f7);outline-offset:1px}
+.idb-b{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:10px;border:1px solid var(--ok,rgba(127,127,127,.42));background:rgba(46,230,168,.12);color:var(--ok,inherit);cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:3px 7px;align-items:center;flex-wrap:wrap;margin:7px 0 0;font-size:11.5px;line-height:1.5;min-height:17px}
+.idb-d{color:var(--muted,inherit);opacity:.8}
+.idb-sep{color:var(--muted,inherit);opacity:.5}
+.idb-ok{color:inherit;opacity:.9}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:var(--muted,inherit);opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb-row{padding:10px 12px}.idb-r{font-size:11px}.idb-i{padding:9px 10px}.idb-b{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){.idb-p{animation:none}.idb-ar{transition:none}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+  </style>
+  <script>
+  (function(){
+    var row=document.getElementById('idb-row'),panel=document.getElementById('idb-p'),
+        f=document.getElementById('idb-f'),q=document.getElementById('idb-q'),
+        pg=document.getElementById('idb-pg'),b=document.getElementById('idb-btn'),
+        ok=document.getElementById('idb-ok'),sk=document.getElementById('idb-sink');
+    if(!row||!panel||!f||!q)return;
+    var T={send:"보내기",sending:"보내는 중…",done:"접수됐습니다. 고맙습니다!",empty:"한 줄만 적어 주세요."};
+    function setOpen(v){
+      row.setAttribute('aria-expanded',String(v));panel.hidden=!v;
+      if(v){try{q.focus({preventScroll:false});}catch(_){q.focus();}}
+    }
+    row.addEventListener('click',function(){setOpen(row.getAttribute('aria-expanded')!=='true');});
+    f.addEventListener('submit',function(e){
+      if(!q.value.trim()){e.preventDefault();ok.className='idb-ok idb-err';ok.textContent=T.empty;q.focus();return;}
+      pg.value=location.href;
+      b.disabled=true;b.textContent=T.sending;ok.className='idb-ok';ok.textContent='';
+      try{if(window.gtag)gtag('event','ideabox_submit',{page:location.pathname});}catch(_){}
+    });
+    if(sk)sk.addEventListener('load',function(){
+      if(!b.disabled)return;
+      b.disabled=false;b.textContent=T.send;
+      ok.className='idb-ok idb-done';ok.textContent=T.done;
+      try{f.reset();}catch(_){}
+      try{if(window.gtag)gtag('event','ideabox_done',{page:location.pathname});}catch(_){}
+    });
+  })();
+  </script>
+  <!-- ideabox:end -->
+
+  <aside class="eat">
+    <p style="margin:0 0 4px"><span class="eat-tag" style="font-weight:800;color:var(--gold)">운영 정보</span> <b>운영</b> 생활자동화노트 · <b>최종 검토일</b> <time datetime="2026-12-18">2026-12-18</time> · <b>참고 출처</b> Blizzard 게임 데이터 API(경매장) · Wowhead Forever · 인벤 포에버 39364 · 블리자드 핫픽스 공지</p>
+    <p style="margin:0">이 페이지는 Blizzard Entertainment와 무관한 비공식 팬 도구입니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다. 가격은 매시간 갱신 경매장 최저가 기준이며 수수료 전 금액이고, 드랍 확률은 공식 미공개로 표본 기반 추정입니다. 입력값은 브라우저(localStorage)에만 저장됩니다.</p>
+  </aside>
+
+  <footer class="foot">
+    <div class="links">
+      <a href="/">전체 도구</a>
+      <a href="/wow-ah/">경매장 시세</a>
+      <a href="/wow-forever-tools/">포에버 툴</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+    </div>
+    <div>LoodaTools 와우 포에버 언더마인 상자 장부 · 무료 · 브라우저에서만 계산, 업로드 없음 · 경매장 데이터: Blizzard Entertainment 게임 데이터 API</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ============================================================
+   와우 포에버 언더마인 상자 장부 (wow-undermine-crate)
+   - 데이터: /wow-ah/data/forever-kr.json (매시 5분 갱신, 6개 경매장)
+            data/materials.json (40상자 실측 표본: 와우헤드 21 + 인벤 19)
+            data/prev24h.json (24시간 전 스냅샷, git 히스토리에서 생성)
+   - 계산은 전부 브라우저 안에서. 입력값은 localStorage 에만 저장.
+   ============================================================ */
+(function(){
+'use strict';
+
+var LS_KEY = 'wowuc_v1';
+var FAC_KO = {alliance:'얼라이언스', horde:'호드', blackwater:'검은바다'};
+var REALM_KO = {pvp:'PvP', pve:'일반(PvE)'};
+var BASIS_KO = {pooled:'통합 40상자', wowhead:'와우헤드 21상자', inven:'인벤 19상자', custom:'직접 수정'};
+var BASIS_CRATES = {pooled:40, wowhead:21, inven:19, custom:40};
+var SHOP = [
+  {name:'장신구 (고유 4종 중 택1)', cost:125},
+  {name:'직업 허리', cost:100},
+  {name:'반지', cost:75},
+  {name:'망토', cost:75},
+  {name:'성물 (우상·토템·성서)', cost:50},
+  {name:'손상된 언더마인 보급품 상자', cost:5}
+];
+var DEFAULTS = {
+  realm:'pvp', fac:'horde', basis:'pooled', fee:0.05, edit:false,
+  customCounts:{}, priceOverride:{}, draft:{crates:'', items:{}}, ledger:[], reals:165
+};
+
+var S = {mats:[], byId:{}, cur:null, prev:null, st:null, tab:'exp'};
+
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg){ var t=$('#toast'); if(!t) return; t.textContent=msg; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove('on'); }, 2000); }
+
+/* ---------- 금액·수치 포맷 (내부 단위: 구리 copper) ---------- */
+function g2(c){
+  if(c==null || !isFinite(c)) return '—';
+  var g = Math.round(c)/10000;
+  return g.toLocaleString('ko-KR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '골';
+}
+function g2short(c){ return (Math.round(c)/10000).toFixed(2); }
+function perRealTxt(c){ return (Math.round(c)/5/10000).toFixed(2) + '골'; }
+function pctStr(x){
+  if(x==null || !isFinite(x)) return '—';
+  var v = Math.abs(x) < 0.05 ? 0 : x;
+  if(v === 0) return '0.0%';
+  return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%';
+}
+function chgClass(x){ if(x==null || !isFinite(x) || Math.abs(x) < 0.05) return 'flat'; return x > 0 ? 'up' : 'down'; }
+function pctCell(x){
+  if(x==null || !isFinite(x)) return '<span class="pct-flat">—</span>';
+  var cls = Math.abs(x) < 0.05 ? 'pct-flat' : (x > 0 ? 'pct-up' : 'pct-down');
+  var arrow = Math.abs(x) < 0.05 ? '─ ' : (x > 0 ? '▲ +' : '▼ −');
+  return '<span class="'+cls+'">'+arrow+Math.abs(x).toFixed(1)+'%</span>';
+}
+function fmtCrates(n){
+  var v = Number(n);
+  if(!isFinite(v)) return '0';
+  if(Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v));
+  return v.toFixed(2).replace(/0+$/,'').replace(/\.$/,'');
+}
+function changePct(cur, prev){ if(cur==null || prev==null || !isFinite(cur) || !isFinite(prev) || prev <= 0) return null; return (cur - prev) / prev * 100; }
+
+/* ---------- 상태(localStorage) ---------- */
+function loadState(){
+  var st = JSON.parse(JSON.stringify(DEFAULTS));
+  var raw = null;
+  try{ raw = localStorage.getItem(LS_KEY); }catch(e){}
+  if(raw){
+    try{
+      var p = JSON.parse(raw);
+      if(p && typeof p === 'object'){
+        for(var k in DEFAULTS){
+          if(Object.prototype.hasOwnProperty.call(p, k)) st[k] = p[k];
+        }
+      }
+    }catch(e){}
+  }
+  if(st.realm !== 'pvp' && st.realm !== 'pve') st.realm = 'pvp';
+  if(!FAC_KO[st.fac]) st.fac = 'horde';
+  if(!BASIS_KO[st.basis]) st.basis = 'pooled';
+  st.fee = (Number(st.fee) === 0.15) ? 0.15 : 0.05;
+  st.edit = !!st.edit;
+  if(!st.customCounts || typeof st.customCounts !== 'object') st.customCounts = {};
+  if(!st.priceOverride || typeof st.priceOverride !== 'object') st.priceOverride = {};
+  if(!st.draft || typeof st.draft !== 'object') st.draft = {crates:'', items:{}};
+  if(!st.draft.items || typeof st.draft.items !== 'object') st.draft.items = {};
+  if(st.draft.crates == null) st.draft.crates = '';
+  if(!Array.isArray(st.ledger)) st.ledger = [];
+  var reals = Number(st.reals); st.reals = (isFinite(reals) && reals >= 0) ? reals : 165;
+  return st;
+}
+function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S.st)); }catch(e){} }
+
+/* ---------- 시세 접근 ---------- */
+function facBag(realm, fac){
+  try{ return S.cur.realms[realm].factions[fac] || {}; }catch(e){ return {}; }
+}
+function ahPriceIn(realm, fac, id){
+  var r = facBag(realm, fac)[String(id)];
+  return (r && r[0]) ? r[0] : null;
+}
+function prevPriceIn(realm, fac, id){
+  try{
+    var v = S.prev.prices[realm][fac][String(id)];
+    return (v==null || !isFinite(v)) ? null : v;
+  }catch(e){ return null; }
+}
+function unitPrice(id){
+  var ov = S.st.priceOverride[String(id)];
+  if(ov != null && isFinite(Number(ov)) && Number(ov) > 0) return {c: Math.round(Number(ov)), custom: true};
+  var p = ahPriceIn(S.st.realm, S.st.fac, id);
+  return p == null ? null : {c:p, custom:false};
+}
+
+/* ---------- 표본 · 기대값 ---------- */
+function countFor(m, basis){
+  if(basis === 'wowhead') return Number(m.wowhead) || 0;
+  if(basis === 'inven') return Number(m.inven) || 0;
+  if(basis === 'custom'){
+    var v = S.st.customCounts[String(m.id)];
+    if(v == null || v === '') return Number(m.pooled) || 0;
+    var n = Number(v); return isFinite(n) && n >= 0 ? n : 0;
+  }
+  return Number(m.pooled) || 0;
+}
+function expCalcFor(basis, priceFn){
+  var denom = BASIS_CRATES[basis] || 40, tot = 0, missing = [];
+  S.mats.forEach(function(m){
+    var cnt = countFor(m, basis), p = priceFn(m.id);
+    if(p == null){ if(cnt > 0) missing.push(m.name); return; }
+    tot += cnt * p / denom;
+  });
+  return {perCrate: tot, perReal: tot / 5, denom: denom, missing: missing};
+}
+function curExpFor(basis, realm, fac){
+  return expCalcFor(basis, function(id){ return ahPriceIn(realm, fac, id); });
+}
+function prevExpFor(basis, realm, fac){
+  if(!S.prev) return {perCrate:null, perReal:null, denom:BASIS_CRATES[basis]||40, missing:[]};
+  return expCalcFor(basis, function(id){ return prevPriceIn(realm, fac, id); });
+}
+function curPriceFn(id){ var u = unitPrice(id); return u ? u.c : null; }
+function curExp(basis){ return expCalcFor(basis || S.st.basis, curPriceFn); }
+function prevExp(basis){ return prevExpFor(basis || S.st.basis, S.st.realm, S.st.fac); }
+
+/* ---------- 경매장(서버·진영) ---------- */
+function setHouse(realm, fac){
+  var facChanged = S.st.fac !== fac;
+  S.st.realm = realm; S.st.fac = fac;
+  if(facChanged) S.st.fee = (fac === 'blackwater') ? 0.15 : 0.05;
+  saveState();
+  renderAll();
+}
+function renderHouse(){
+  $$('.rchip').forEach(function(b){
+    var on = b.getAttribute('data-realm') === S.st.realm;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('.fchip').forEach(function(b){
+    var on = b.getAttribute('data-fac') === S.st.fac;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var m = (S.cur && S.cur.meta) || {}, rm = (m.realms && m.realms[S.st.realm]) || m;
+  var upd = m.updated_kst || '—';
+  var prevTxt = (S.prev && S.prev.prev_updated_kst) ? (' · 24시간 전 스냅샷 ' + S.prev.prev_updated_kst + ' KST') : '';
+  var note = '<b>' + REALM_KO[S.st.realm] + ' · ' + FAC_KO[S.st.fac] + '</b> 경매장 최저가 기준 · 시세 갱신 <b>' + esc(upd) + ' KST</b> (매시 5분 자동 갱신) · 매물 ' + ((rm.auction_count||0) + (rm.commodity_count||0)).toLocaleString() + '건' + esc(prevTxt) +
+    '<br>경매장(서버·진영)마다 시세가 따로 움직입니다. 내 캐릭터가 속한 경매장을 고르세요.';
+  $('#houseNote').innerHTML = note;
+  var pm = $('#prevMeta'); if(pm && S.prev) pm.textContent = S.prev.prev_updated_kst + ' KST';
+}
+
+/* ---------- 히어로 숫자 4개 ---------- */
+function setChg(el, ch){
+  if(!el) return;
+  if(ch == null){ el.hidden = true; return; }
+  el.hidden = false;
+  el.textContent = (ch > 0.05 ? '▲ +' : (ch < -0.05 ? '▼ −' : '─ ')) + Math.abs(ch).toFixed(1) + '%';
+  el.className = 'chg ' + chgClass(ch);
+}
+function renderHero(){
+  var e = curExp(), pe = prevExp();
+  var ch = changePct(e.perCrate, pe.perCrate);
+  $('#kCrate').textContent = g2(e.perCrate);
+  $('#kReal').textContent = perRealTxt(e.perCrate);
+  $('#k100').textContent = g2(e.perReal * 100);
+  $('#k165').textContent = g2(e.perReal * 165);
+  setChg($('#kCrateChg'), ch); setChg($('#kRealChg'), ch); setChg($('#k100Chg'), ch); setChg($('#k165Chg'), ch);
+}
+
+/* ---------- 탭 1: 기대값 ---------- */
+function startEdit(){
+  if(S.st.basis !== 'custom'){
+    var b = S.st.basis;
+    S.mats.forEach(function(m){ S.st.customCounts[String(m.id)] = countFor(m, b); });
+    S.st.basis = 'custom';
+  }
+  S.st.edit = true;
+  saveState(); renderExp();
+}
+function resetSample(){
+  S.st.customCounts = {};
+  S.st.priceOverride = {};
+  S.st.basis = 'pooled';
+  S.st.edit = false;
+  saveState(); renderAll();
+  toast('표본과 단가를 기본값(통합 40상자)으로 되돌렸습니다');
+}
+function renderExp(){
+  $$('.bchip[data-basis]').forEach(function(b){
+    var on = b.getAttribute('data-basis') === S.st.basis;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var edit = !!S.st.edit;
+  var be = $('#btnEdit');
+  be.classList.toggle('on', edit);
+  be.textContent = edit ? '✓ 수정 중 (끄기)' : '✏️ 표본·단가 수정';
+
+  var e = curExp(), pe = prevExp();
+  var ch = changePct(e.perCrate, pe.perCrate);
+  $('#eCrate').textContent = g2(e.perCrate);
+  $('#eReal').textContent = perRealTxt(e.perCrate);
+  $('#e100').textContent = g2(e.perReal * 100);
+  $('#e165').textContent = g2(e.perReal * 165);
+  var chFull = ch == null ? '' : ('어제 대비 ' + (ch > 0.05 ? '▲ +' : (ch < -0.05 ? '▼ −' : '')) + Math.abs(ch).toFixed(1) + '%' + (pe.perCrate != null ? ' (' + g2(pe.perCrate) + ' → ' + g2(e.perCrate) + ')' : ''));
+  $('#eCrateChg').textContent = chFull;
+  $('#eCrateChg').className = chgClass(ch) === 'up' ? 'pct-up' : (chgClass(ch) === 'down' ? 'pct-down' : 'pct-flat');
+  $('#eRealChg').textContent = ch == null ? '' : ('어제 ' + pctStr(ch));
+  $('#e100Chg').textContent = ch == null ? '' : ('어제 ' + pctStr(ch));
+  $('#e165Chg').textContent = ch == null ? '' : ('어제 ' + pctStr(ch));
+
+  $('#expNote').innerHTML = '기준: <b>' + BASIS_KO[S.st.basis] + '</b> 표본 ÷ ' + e.denom + '상자 · ' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ' 최저가 · <b>수수료 차감 전</b>. 최저가 매물이 그 가격에 팔린다고 가정한 <b>표본 기반 추정</b>이며 확정 수익이 아닙니다.';
+
+  var pooled = expCalcFor('pooled', curPriceFn);
+  var wh = expCalcFor('wowhead', curPriceFn);
+  var iv = expCalcFor('inven', curPriceFn);
+  $('#sampleCompare').innerHTML = '같은 시세로 계산한 표본별 상자당 기대값 — 와우헤드 21상자 <b>' + g2(wh.perCrate) + '</b> · 인벤 19상자 <b>' + g2(iv.perCrate) + '</b> · 통합 40상자 <b>' + g2(pooled.perCrate) + '</b>';
+
+  var mw = $('#missingWarn');
+  if(e.missing.length){
+    mw.hidden = false;
+    mw.innerHTML = '<b>매물 없음:</b> ' + esc(e.missing.join(', ')) + ' — 이 경매장에 지금 매물이 없어 기대값에서 제외했습니다.';
+  } else mw.hidden = true;
+
+  $('#expTableSub').textContent = edit
+    ? '수정 중: 표본 수량은 40상자 기준(수를 바꾸면 식이 40상자로 고정됩니다), 단가는 골드 단위입니다. 칸을 비우면 그 재료의 단가는 경매장 최저가로 돌아갑니다.'
+    : '상자당 기대량 = 표본 수량 ÷ 상자 수(' + e.denom + '). 기여도 = 상자당 기대량 × 현재 최저가.';
+
+  var rows = [], footCnt = 0;
+  S.mats.forEach(function(m){
+    var cnt = countFor(m, S.st.basis);
+    var u = unitPrice(m.id), p = u ? u.c : null, pp = prevPriceIn(S.st.realm, S.st.fac, m.id);
+    var per = cnt / e.denom;
+    var contrib = p == null ? null : per * p;
+    var share = (p != null && e.perCrate > 0) ? (contrib / e.perCrate * 100) : null;
+    var pch = changePct(p, pp);
+    footCnt += cnt;
+    var cntCell = edit
+      ? '<input class="inp sm edit-cnt" data-id="'+m.id+'" type="number" min="0" step="1" inputmode="numeric" value="'+cnt+'" aria-label="'+esc(m.name)+' 표본 수량(40상자)">'
+      : cnt;
+    var priceCell;
+    if(p == null && !edit) priceCell = '<span class="badge">매물 없음</span>';
+    else if(edit) priceCell = '<input class="inp sm px edit-price" data-id="'+m.id+'" type="number" min="0" step="0.01" inputmode="decimal" value="'+g2short(p==null?0:p)+'" aria-label="'+esc(m.name)+' 단가(골드)">' + (u && u.custom ? ' <span class="badge custom">수정</span>' : '') + (p == null ? ' <span class="badge">매물 없음</span>' : '');
+    else priceCell = g2(p) + (u.custom ? ' <span class="badge custom">수정</span>' : '');
+    var w = share == null ? 0 : Math.max(2, Math.min(44, Math.round(share * 0.44)));
+    rows.push('<tr>'+
+      '<td class="nm">' + esc(m.name) + '<small>' + esc(m.cat || '') + '</small></td>' +
+      '<td>' + cntCell + '</td>' +
+      '<td>' + per.toFixed(2) + '</td>' +
+      '<td>' + priceCell + '</td>' +
+      '<td>' + pctCell(pch) + '</td>' +
+      '<td>' + (contrib == null ? '—' : g2(contrib)) + '</td>' +
+      '<td>' + (share == null ? '—' : share.toFixed(1) + '% <span class="bar" style="width:' + w + 'px"></span>') + '</td>' +
+    '</tr>');
+  });
+  $('#expBody').innerHTML = rows.join('');
+
+  var tch = changePct(e.perCrate, pe.perCrate);
+  $('#expFoot').innerHTML = '<tr class="tot"><td>합계 · 상자 ' + e.denom + '개</td><td>' + footCnt + '</td><td>' + (footCnt / e.denom).toFixed(2) + '</td><td>—</td><td>' + pctCell(tch) + '</td><td>' + g2(e.perCrate) + '</td><td>100%</td></tr>';
+}
+
+/* ---------- 탭 2: 내 상자 장부 ---------- */
+function buildMatSelect(){
+  var sel = $('#ledMat'); if(!sel) return;
+  sel.innerHTML = S.mats.map(function(m){
+    var extra = (m.id === 248822) ? ' (12-11 추가 · 표본 0회)' : '';
+    return '<option value="'+m.id+'">'+esc(m.name + extra)+'</option>';
+  }).join('');
+}
+function draftCalc(){
+  var d = S.st.draft || {crates:'', items:{}};
+  var crates = parseFloat(d.crates);
+  var validCrates = isFinite(crates) && crates > 0;
+  var lines = [], gross = 0, missing = [];
+  S.mats.forEach(function(m){
+    var id = String(m.id), qty = Number(d.items[id]) || 0;
+    if(qty <= 0) return;
+    var u = unitPrice(id), price = u ? u.c : null;
+    var val = price == null ? null : price * qty;
+    if(val == null) missing.push(m.name); else gross += val;
+    lines.push({id:id, m:m, qty:qty, price:price, val:val});
+  });
+  var e = curExp();
+  var perCrate = (validCrates && lines.length) ? gross / crates : null;
+  var vs = (perCrate != null && e.perCrate > 0) ? (perCrate - e.perCrate) / e.perCrate * 100 : null;
+  var fee = S.st.fee;
+  var net = gross * (1 - fee);
+  var netPerCrate = validCrates ? net / crates : null;
+  var reals = validCrates ? crates * 5 : null;
+  return {crates:crates, validCrates:validCrates, lines:lines, gross:gross, missing:missing, perCrate:perCrate, vs:vs, expPerCrate:e.perCrate, fee:fee, net:net, netPerCrate:netPerCrate, reals:reals};
+}
+function renderItemsTable(){
+  var c = draftCalc(), body = $('#ledBody');
+  $('#ledItemCount').textContent = c.lines.length + '종';
+  $('#ledEmptyNote').hidden = c.lines.length > 0;
+  if(!c.lines.length){
+    body.innerHTML = '';
+    $('#ledFoot').innerHTML = '';
+    return;
+  }
+  body.innerHTML = c.lines.map(function(l){
+    var share = (l.val != null && c.gross > 0) ? (l.val / c.gross * 100) : null;
+    return '<tr data-id="'+l.id+'">'+
+      '<td class="nm">' + esc(l.m.name) + '<small>' + esc(l.m.cat || '') + '</small></td>'+
+      '<td><input class="inp sm qty-inp" data-id="'+l.id+'" type="number" min="0" step="1" inputmode="numeric" value="'+l.qty+'" aria-label="'+esc(l.m.name)+' 수량"></td>'+
+      '<td>' + (l.price == null ? '<span class="badge">매물 없음</span>' : g2(l.price)) + '</td>'+
+      '<td class="val">' + (l.val == null ? '—' : g2(l.val)) + '</td>'+
+      '<td class="shr">' + (share == null ? '—' : share.toFixed(1) + '%') + '</td>'+
+      '<td><button type="button" class="iconbtn led-rm" data-id="'+l.id+'" aria-label="'+esc(l.m.name)+' 삭제">✕</button></td>'+
+    '</tr>';
+  }).join('');
+  $('#ledFoot').innerHTML = '<tr class="tot"><td>합계 ' + c.lines.length + '종</td><td>' + fmtCrates(c.lines.reduce(function(a,l){ return a + l.qty; }, 0)) + '개</td><td>—</td><td>' + g2(c.gross) + '</td><td>100%</td><td></td></tr>';
+}
+function refreshLedgerRowNumbers(){
+  var c = draftCalc();
+  var byId = {};
+  c.lines.forEach(function(l){ byId[l.id] = l; });
+  $$('#ledBody tr').forEach(function(tr){
+    var id = tr.getAttribute('data-id'), l = byId[id];
+    if(!l) return;
+    var share = (l.val != null && c.gross > 0) ? (l.val / c.gross * 100) : null;
+    var vc = tr.querySelector('.val'), sc = tr.querySelector('.shr');
+    if(vc) vc.textContent = l.val == null ? '—' : g2(l.val);
+    if(sc) sc.textContent = share == null ? '—' : share.toFixed(1) + '%';
+  });
+  var foot = $('#ledFoot');
+  if(foot){
+    if(c.lines.length) foot.innerHTML = '<tr class="tot"><td>합계 ' + c.lines.length + '종</td><td>' + fmtCrates(c.lines.reduce(function(a,l){ return a + l.qty; }, 0)) + '개</td><td>—</td><td>' + g2(c.gross) + '</td><td>100%</td><td></td></tr>';
+    else foot.innerHTML = '';
+  }
+}
+function ledgerAvgNet(){
+  var L = S.st.ledger || []; var cr = 0, net = 0;
+  L.forEach(function(r){ cr += Number(r.crates) || 0; net += Number(r.net) || 0; });
+  return cr > 0 ? net / cr : null;
+}
+function updateLedgerCalc(){
+  var c = draftCalc();
+  $('#ledReals').textContent = c.reals == null ? '—' : (fmtCrates(c.reals) + '개');
+  $('#resGross').textContent = c.lines.length ? g2(c.gross) : '—';
+  $('#resPerCrate').textContent = c.perCrate == null ? '—' : g2(c.perCrate);
+  $('#resVs').textContent = c.vs == null ? '—' : pctStr(c.vs);
+  var vsBox = $('#resVsBox');
+  vsBox.classList.remove('good','bad');
+  if(c.vs != null){ if(c.vs > 0.05) vsBox.classList.add('good'); else if(c.vs < -0.05) vsBox.classList.add('bad'); }
+  $('#resVsLabel').textContent = '기대값 대비 (' + BASIS_KO[S.st.basis] + ' ' + g2(c.expPerCrate) + '/상자)';
+  $('#resNet').textContent = c.lines.length ? g2(c.net) : '—';
+  $('#resNetLabel').textContent = '수수료 ' + Math.round(S.st.fee * 100) + '% 차감 실수령';
+  $('#resReal').textContent = c.perCrate == null ? '—' : perRealTxt(c.perCrate);
+  $('#resNetPerCrate').textContent = c.netPerCrate == null ? '—' : g2(c.netPerCrate);
+  $('#resExp').textContent = g2(c.expPerCrate);
+  $('#resFee').textContent = c.lines.length ? (g2(c.gross - c.net) + ' (' + Math.round(S.st.fee * 100) + '%)') : '—';
+  $('#btnRecord').disabled = !(c.validCrates && c.lines.length);
+  $('#btnCopy').disabled = !(c.validCrates && c.lines.length);
+  $('#fee5').classList.toggle('on', S.st.fee === 0.05);
+  $('#fee15').classList.toggle('on', S.st.fee === 0.15);
+  $('#feeNote').textContent = (S.st.fac === 'blackwater')
+    ? '검은바다(중립) 경매장은 15%가 기본입니다.'
+    : '일반 경매장은 5%가 기본입니다. 검은바다(중립)에서 판다면 15%.';
+
+  var notes = [];
+  if(c.missing.length) notes.push('매물 없음: ' + c.missing.join(', ') + ' — 총 가치에서 제외했습니다.');
+  if(!c.lines.length) notes.push('위에서 재료를 추가하거나 [✨ 인벤 19상자 예시 불러오기]를 눌러 보세요.');
+  else if(!c.validCrates) notes.push('깐 상자 수를 1 이상 넣으면 상자당 수익과 기대값 대비 ±%가 계산됩니다.');
+  else notes.push('기대값 대비 = 내 상자당 수익(수수료 전) ÷ 지금 선택한 표본·경매장의 기대값(수수료 전) − 1.');
+  $('#ledWarn').textContent = notes.join(' ');
+  var ce = $('#copyEcho');
+  if(ce && ce.classList.contains('on') && c.validCrates && c.lines.length){
+    ce.textContent = buildCopy(c);
+  }
+}
+function renderLedgerList(){
+  var L = S.st.ledger || [];
+  $('#ledCount').textContent = L.length + '건';
+  var crates = 0, net = 0, gross = 0, expTot = 0, best = null, worst = null;
+  L.forEach(function(r){
+    var cr = Number(r.crates) || 0;
+    crates += cr; net += Number(r.net) || 0; gross += Number(r.gross) || 0; expTot += (Number(r.expPerCrate) || 0) * cr;
+    var npc = cr > 0 ? (Number(r.net) || 0) / cr : null;
+    if(npc != null){ if(best == null || npc > best) best = npc; if(worst == null || npc < worst) worst = npc; }
+  });
+  $('#sumCrates').textContent = fmtCrates(crates) + '개';
+  $('#sumNet').textContent = g2(net);
+  $('#sumGross').textContent = g2(gross);
+  $('#sumReals').textContent = fmtCrates(crates * 5) + '개';
+  $('#sumAvg').textContent = crates > 0 ? g2(net / crates) : '—';
+  $('#sumBest').textContent = best == null ? '—' : g2(best);
+  $('#sumWorst').textContent = worst == null ? '—' : g2(worst);
+  var vs = expTot > 0 ? (gross - expTot) / expTot * 100 : null;
+  $('#sumVs').textContent = vs == null ? '—' : pctStr(vs);
+  $('#btnLedClear').disabled = L.length === 0;
+
+  var host = $('#ledList');
+  if(!L.length){
+    host.innerHTML = '<div class="empty">아직 기록이 없습니다. 위에서 상자와 재료를 넣고 <b>[＋ 장부에 기록]</b>을 누르면 여기에 쌓입니다.</div>';
+    return;
+  }
+  host.innerHTML = L.map(function(r){
+    var d = new Date(r.ts);
+    var mm = d.getMonth() + 1, dd = d.getDate();
+    var hh = ('0' + d.getHours()).slice(-2), mi = ('0' + d.getMinutes()).slice(-2);
+    var when = mm + '/' + dd + ' ' + hh + ':' + mi;
+    var house = REALM_KO[r.realm] + ' ' + FAC_KO[r.fac];
+    return '<div class="ledrec" data-id="'+esc(r.id)+'">'+
+      '<div><div class="when">' + when + ' · ' + esc(house) + '</div><b>' + fmtCrates(r.crates) + '상자</b> <small class="when">(' + fmtCrates((Number(r.crates)||0) * 5) + '주화)</small></div>'+
+      '<div class="mid"><b>실수령 ' + g2(r.net) + '</b><small>수수료 ' + Math.round((Number(r.fee)||0)*100) + '% · 상자당 실수령 ' + g2(r.netPerCrate) + ' · 기대 대비 ' + pctStr(r.vs) + '</small></div>'+
+      '<div><button type="button" class="iconbtn led-del" data-id="'+esc(r.id)+'" aria-label="기록 삭제">✕</button></div>'+
+    '</div>';
+  }).join('');
+}
+function renderLedger(){
+  var inp = $('#ledCrates');
+  if(inp) inp.value = S.st.draft.crates == null ? '' : S.st.draft.crates;
+  var sr = $('#shopReals'); if(sr) sr.value = S.st.reals;
+  renderItemsTable();
+  updateLedgerCalc();
+  renderLedgerList();
+}
+function addMaterial(){
+  var sel = $('#ledMat'), qtyEl = $('#ledQty');
+  var id = String(sel.value), qty = Number(qtyEl.value);
+  if(!S.byId[id]) return;
+  if(!isFinite(qty) || qty <= 0){ toast('수량을 1 이상 입력하세요'); return; }
+  S.st.draft.items[id] = (Number(S.st.draft.items[id]) || 0) + qty;
+  saveState();
+  renderItemsTable(); updateLedgerCalc();
+  qtyEl.value = 1;
+  toast(S.byId[id].name + ' ×' + fmtCrates(qty) + ' 추가');
+  try{ gtag('event', 'ledger_add_item', {item: S.byId[id].name}); }catch(e){}
+}
+function recordDraft(){
+  var c = draftCalc();
+  if(!(c.validCrates && c.lines.length)) return;
+  var rec = {
+    id: 'r' + Date.now() + Math.floor(Math.random() * 1000),
+    ts: new Date().toISOString(),
+    realm: S.st.realm, fac: S.st.fac, crates: c.crates, fee: c.fee, basis: S.st.basis,
+    gross: Math.round(c.gross), net: Math.round(c.net), perCrate: Math.round(c.perCrate),
+    netPerCrate: Math.round(c.netPerCrate), expPerCrate: Math.round(c.expPerCrate), vs: c.vs, items: {}
+  };
+  c.lines.forEach(function(l){ rec.items[l.id] = l.qty; });
+  S.st.ledger.unshift(rec);
+  if(S.st.ledger.length > 500) S.st.ledger.length = 500;
+  saveState(); renderLedgerList(); updateLedgerCalc();
+  toast('장부에 기록했습니다 (' + fmtCrates(c.crates) + '상자)');
+  try{ gtag('event', 'ledger_record', {crates: c.crates}); }catch(e){}
+}
+function buildCopy(c){
+  if(!(c && c.validCrates && c.lines.length)) return '';
+  var arr = ['언더마인 상자 ' + fmtCrates(c.crates) + '개(' + fmtCrates(c.reals) + '주화) = ' + g2(c.gross)];
+  arr.push('상자당 ' + g2(c.perCrate));
+  if(c.vs != null) arr.push('기대 ' + g2(c.expPerCrate) + ' 대비 ' + pctStr(c.vs));
+  arr.push('수수료 ' + Math.round(c.fee * 100) + '% 차감 실수령 ' + g2(c.net));
+  var tail = '(' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ', ' + ((S.cur && S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST 시세)';
+  return arr.join(' · ') + ' ' + tail;
+}
+function copyText(txt){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    toast('복사했습니다');
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast('복사했습니다'); }, fallback);
+  } else fallback();
+}
+function fillSample(){
+  var inv = {};
+  S.mats.forEach(function(m){ if((Number(m.inven) || 0) > 0) inv[String(m.id)] = m.inven; });
+  S.st.draft = {crates:'19', items:inv};
+  saveState(); renderLedger();
+  toast('인벤 19상자 예시를 채웠습니다');
+  try{ gtag('event', 'ledger_sample', {}); }catch(e){}
+}
+
+/* ---------- 탭 3: 상점 교환 비교 ---------- */
+function updateShopCalc(){
+  var el = $('#shopCalc'); if(!el) return;
+  var n = parseFloat($('#shopReals').value);
+  if(!isFinite(n) || n < 0) n = 0;
+  var e = curExp();
+  var crates = Math.floor(n / 5), rem = n - crates * 5;
+  var gross = crates * e.perCrate, net = gross * (1 - S.st.fee);
+  var afford = SHOP.filter(function(it){ return it.cost <= n && it.cost !== 5; }).map(function(it){ return it.name + '(' + it.cost + ')'; });
+  var html = '<b>' + fmtCrates(n) + '주화</b> → 손상된 언더마인 보급품 상자 <b>' + crates + '개</b>로 교환 가능' + (rem > 0 ? ' + 남는 주화 ' + fmtCrates(rem) + '개' : '') + ' · 기대 <b>' + g2(gross) + '</b> (수수료 ' + Math.round(S.st.fee * 100) + '% 차감 <b>' + g2(net) + '</b>)';
+  html += '<br><span class="mini">살 수 있는 장비: ' + (afford.length ? esc(afford.join(' · ')) : '없음 — 상자만 가능') + '</span>';
+  var avg = ledgerAvgNet();
+  if(avg != null) html += '<br><span class="mini">내 장부 평균 상자당 실수령은 <b>' + g2(avg) + '</b> — 그 값으로 계산하면 상자 ' + crates + '개 = ' + g2(avg * crates) + '.</span>';
+  el.innerHTML = html;
+}
+function renderShop(){
+  var e = curExp(), pe = prevExp();
+  $('#shopBody').innerHTML = SHOP.map(function(it){
+    var crates = it.cost / 5;
+    var val = e.perReal * it.cost, pval = pe.perReal * it.cost;
+    var ch = changePct(val, pval);
+    return '<tr><td class="nm">' + esc(it.name) + '</td><td>' + it.cost.toLocaleString() + '주화</td><td>상자 ' + fmtCrates(crates) + '개</td><td><b>' + g2(val) + '</b></td><td>' + pctCell(ch) + '</td></tr>';
+  }).join('');
+  $('#shopNote').textContent = '상자 1개 기대값 ' + g2(e.perCrate) + ' 기준 · 수수료 전 · ' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ' · ' + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST. 상자 1개 = 5주화.';
+  updateShopCalc();
+}
+
+/* ---------- 가이드: 6개 경매장 기대값 표 ---------- */
+function renderGuideTable(){
+  var rows = [];
+  ['pvp','pve'].forEach(function(realm){
+    ['alliance','horde','blackwater'].forEach(function(fac){
+      var e = curExpFor('pooled', realm, fac), pe = prevExpFor('pooled', realm, fac);
+      var ch = changePct(e.perCrate, pe.perCrate);
+      var on = (realm === S.st.realm && fac === S.st.fac);
+      rows.push('<tr'+(on ? ' style="background:#17130b"' : '')+'><td class="nm"><b>' + REALM_KO[realm] + ' ' + FAC_KO[fac] + '</b>' + (on ? ' <span class="badge custom">선택 중</span>' : '') + '</td>' +
+        '<td><b>' + g2(e.perCrate) + '</b></td><td>' + perRealTxt(e.perCrate) + '</td><td>' + g2(e.perReal * 100) + '</td><td>' + g2(e.perReal * 165) + '</td><td>' + pctCell(ch) + '</td></tr>');
+    });
+  });
+  $('#guideHouseBody').innerHTML = rows.join('');
+  var note = '통합 40상자 표본 · 수수료 전 · 시세 갱신 ' + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST';
+  if(S.prev) note += ' · 24시간 전 스냅샷 ' + S.prev.prev_updated_kst + ' KST';
+  note += '. 일반(PvE) 검은바다는 매물이 얇아 일부 재료가 빠지면 기대값이 왜곡될 수 있습니다.';
+  $('#guideHouseNote').textContent = note;
+}
+
+/* ---------- 탭 전환 ---------- */
+function switchTab(tab){
+  S.tab = tab;
+  $$('.tab').forEach(function(b){
+    var on = b.getAttribute('data-tab') === tab;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  ['exp','ledger','shop'].forEach(function(t){
+    var p = $('#panel-' + t); if(p) p.hidden = (t !== tab);
+  });
+  if(tab === 'exp') renderExp();
+  if(tab === 'ledger') renderLedger();
+  if(tab === 'shop') renderShop();
+}
+function renderAll(){
+  renderHouse(); renderHero(); renderExp(); renderLedger(); renderShop(); renderGuideTable();
+  switchTab(S.tab);
+}
+
+/* ---------- 이벤트 ---------- */
+function bindEvents(){
+  $$('.rchip').forEach(function(b){ b.addEventListener('click', function(){ setHouse(b.getAttribute('data-realm'), S.st.fac); }); });
+  $$('.fchip').forEach(function(b){ b.addEventListener('click', function(){ setHouse(S.st.realm, b.getAttribute('data-fac')); }); });
+
+  $$('.tab').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); }); });
+
+  $$('.bchip[data-basis]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var basis = b.getAttribute('data-basis');
+      if(basis === 'custom'){
+        if(!Object.keys(S.st.customCounts).length || S.st.basis !== 'custom'){
+          var from = S.st.basis;
+          S.mats.forEach(function(m){ S.st.customCounts[String(m.id)] = countFor(m, from); });
+        }
+        S.st.basis = 'custom'; S.st.edit = true;
+      } else {
+        S.st.basis = basis; S.st.edit = false;
+      }
+      saveState(); renderHero(); renderLedger(); renderShop(); renderGuideTable(); renderExp();
+    });
+  });
+  $('#btnEdit').addEventListener('click', function(){
+    if(S.st.edit){ S.st.edit = false; saveState(); renderExp(); }
+    else startEdit();
+  });
+  $('#btnResetSample').addEventListener('click', resetSample);
+
+  $('#expBody').addEventListener('change', function(ev){
+    var t = ev.target;
+    if(t.classList.contains('edit-cnt')){
+      var id = t.getAttribute('data-id');
+      var v = parseFloat(t.value); if(!isFinite(v) || v < 0) v = 0;
+      S.st.customCounts[id] = v; S.st.basis = 'custom'; S.st.edit = true;
+      saveState(); renderHero(); renderLedger(); renderShop(); renderGuideTable(); renderExp();
+    } else if(t.classList.contains('edit-price')){
+      var id2 = t.getAttribute('data-id');
+      var raw = String(t.value == null ? '' : t.value).trim().replace(',', '.');
+      if(raw === ''){ delete S.st.priceOverride[id2]; }
+      else {
+        var g = parseFloat(raw);
+        if(isFinite(g) && g >= 0) S.st.priceOverride[id2] = Math.round(g * 10000);
+      }
+      saveState(); renderHero(); renderLedger(); renderShop(); renderGuideTable(); renderExp();
+    }
+  });
+
+  var ledCrates = $('#ledCrates');
+  ledCrates.addEventListener('input', function(){
+    S.st.draft.crates = ledCrates.value;
+    saveState(); updateLedgerCalc();
+  });
+  $('#btnAddMat').addEventListener('click', addMaterial);
+  $('#ledQty').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addMaterial(); } });
+  $('#ledBody').addEventListener('input', function(ev){
+    var t = ev.target;
+    if(t.classList.contains('qty-inp')){
+      var id = t.getAttribute('data-id');
+      var v = parseFloat(t.value);
+      if(!isFinite(v) || v < 0) v = 0;
+      S.st.draft.items[id] = v;   // 0은 draftCalc 에서 제외(행은 ✕ 로 삭제)
+      saveState(); updateLedgerCalc(); refreshLedgerRowNumbers();
+    }
+  });
+  $('#ledBody').addEventListener('click', function(ev){
+    var t = ev.target;
+    if(t.classList.contains('led-rm')){
+      delete S.st.draft.items[t.getAttribute('data-id')];
+      saveState(); renderItemsTable(); updateLedgerCalc();
+    }
+  });
+  $$('.bchip[data-fee]').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.st.fee = (Number(b.getAttribute('data-fee')) === 15) ? 0.15 : 0.05;
+      saveState(); updateLedgerCalc(); renderShop();
+    });
+  });
+  $('#btnSample').addEventListener('click', fillSample);
+  $('#btnClearInput').addEventListener('click', function(){
+    S.st.draft = {crates:'', items:{}};
+    saveState(); renderLedger();
+    toast('입력을 비웠습니다');
+  });
+  $('#btnRecord').addEventListener('click', recordDraft);
+  $('#btnCopy').addEventListener('click', function(){
+    var txt = buildCopy(draftCalc());
+    if(!txt) return;
+    var ce = $('#copyEcho'); ce.textContent = txt; ce.classList.add('on');
+    copyText(txt);
+    try{ gtag('event', 'ledger_copy', {}); }catch(e){}
+  });
+  $('#ledList').addEventListener('click', function(ev){
+    var t = ev.target;
+    if(t.classList.contains('led-del')){
+      var id = t.getAttribute('data-id');
+      S.st.ledger = S.st.ledger.filter(function(r){ return r.id !== id; });
+      saveState(); renderLedgerList();
+      toast('기록을 삭제했습니다');
+    }
+  });
+  $('#btnLedClear').addEventListener('click', function(){
+    if(!S.st.ledger.length) return;
+    if(!window.confirm('누적 장부를 모두 지울까요? 되돌릴 수 없습니다.')) return;
+    S.st.ledger = []; saveState(); renderLedgerList();
+    toast('누적 장부를 초기화했습니다');
+  });
+  $('#shopReals').addEventListener('input', function(){
+    var v = parseFloat($('#shopReals').value);
+    S.st.reals = (isFinite(v) && v >= 0) ? v : 0;
+    saveState(); updateShopCalc();
+  });
+}
+
+/* ---------- 시작 ---------- */
+function boot(){
+  S.st = loadState();
+  Promise.all([
+    fetch('data/materials.json', {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('materials HTTP ' + r.status); return r.json(); }),
+    fetch('data/prev24h.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+    fetch('/wow-ah/data/forever-kr.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('auction HTTP ' + r.status); return r.json(); })
+  ]).then(function(res){
+    var md = res[0] || {};
+    S.mats = md.materials || [];
+    S.mats.forEach(function(m){ S.byId[String(m.id)] = m; });
+    S.prev = res[1]; S.cur = res[2];
+    if(!S.cur.realms || !S.cur.realms[S.st.realm] || !S.cur.realms[S.st.realm].factions || !S.cur.realms[S.st.realm].factions[S.st.fac]){
+      S.st.realm = 'pvp'; S.st.fac = 'horde';
+    }
+    buildMatSelect();
+    bindEvents();
+    renderAll();
+    var et = $('#eyebrowTime');
+    if(et) et.textContent = (S.cur.meta.updated_kst || '') + ' KST 시세 기준 · 매시 5분 갱신';
+    var nav = document.querySelector('nav[aria-label="와우 포에버 툴 모음"]');
+    var act = nav ? nav.querySelector('a.on') : null;
+    if(nav && act){ try{ nav.scrollLeft = Math.max(0, act.offsetLeft - nav.clientWidth / 2 + act.offsetWidth / 2); }catch(e){} }
+    document.documentElement.setAttribute('data-ready', '1');
+  }).catch(function(e){
+    var el = $('#loadErr'); el.classList.remove('hide');
+    el.innerHTML = '경매장 시세를 불러오지 못했습니다 (' + esc(e && e.message ? e.message : e) + '). 잠시 후 새로고침해 주세요. 장부에 저장된 기록은 이 브라우저에 그대로 남아 있습니다.';
+    var et = $('#eyebrowTime'); if(et) et.textContent = '시세 불러오기 실패';
+    var hn = $('#houseNote'); if(hn) hn.textContent = '경매장 시세를 불러오지 못했습니다.';
+  });
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>

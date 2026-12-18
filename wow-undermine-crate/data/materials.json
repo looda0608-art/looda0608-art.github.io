@@ -1,0 +1,228 @@
+{
+ "note": "손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개) 재료 21종. 표본: 와우헤드 21상자(12-11 핫픽스 후, Horde PvE, Squishei) + 인벤 포에버 39364 19상자(12-17, 서버 미상) = 40상자. 죽음 연꽃은 12-11 추가됐지만 두 표본 모두 0회 등장. 드랍 확률은 블리자드가 공개하지 않음.",
+ "samples": {
+  "wowhead": {
+   "crates": 21,
+   "url": "https://www.wowhead.com/forever/news/undermine-supply-crates-now-drop-more-valuable-rewards-384201"
+  },
+  "inven": {
+   "crates": 19,
+   "url": "https://www.inven.co.kr/board/wow/6567/39364"
+  },
+  "pooled": {
+   "crates": 40
+  }
+ },
+ "materials": [
+  {
+   "id": 8839,
+   "name": "실명초",
+   "en": "Blindweed",
+   "cat": "약초",
+   "inven": 12,
+   "wowhead": 5,
+   "note": "",
+   "pooled": 17
+  },
+  {
+   "id": 14344,
+   "name": "눈부신 큰 결정",
+   "en": "Large Brilliant Shard",
+   "cat": "마법부여",
+   "inven": 5,
+   "wowhead": 14,
+   "note": "",
+   "pooled": 19
+  },
+  {
+   "id": 20520,
+   "name": "암흑의 룬",
+   "en": "Dark Rune",
+   "cat": "기타(12-11 추가)",
+   "inven": 7,
+   "wowhead": 9,
+   "note": "12-11 핫픽스 추가",
+   "pooled": 16
+  },
+  {
+   "id": 13467,
+   "name": "얼음송이",
+   "en": "Icecap",
+   "cat": "약초",
+   "inven": 7,
+   "wowhead": 12,
+   "note": "",
+   "pooled": 19
+  },
+  {
+   "id": 13463,
+   "name": "꿈풀",
+   "en": "Dreamfoil",
+   "cat": "약초",
+   "inven": 26,
+   "wowhead": 10,
+   "note": "",
+   "pooled": 36
+  },
+  {
+   "id": 8838,
+   "name": "태양풀",
+   "en": "Sungrass",
+   "cat": "약초",
+   "inven": 13,
+   "wowhead": 13,
+   "note": "",
+   "pooled": 26
+  },
+  {
+   "id": 12363,
+   "name": "신비한 수정",
+   "en": "Arcane Crystal",
+   "cat": "기타",
+   "inven": 2,
+   "wowhead": 0,
+   "note": "인벤 19상자에만 등장",
+   "pooled": 2
+  },
+  {
+   "id": 16203,
+   "name": "상급 영원의 정수",
+   "en": "Greater Eternal Essence",
+   "cat": "마법부여",
+   "inven": 5,
+   "wowhead": 2,
+   "note": "",
+   "pooled": 7
+  },
+  {
+   "id": 8836,
+   "name": "아서스의 눈물",
+   "en": "Arthas' Tears",
+   "cat": "약초",
+   "inven": 6,
+   "wowhead": 21,
+   "note": "",
+   "pooled": 27
+  },
+  {
+   "id": 8846,
+   "name": "그롬의 피",
+   "en": "Gromsblood",
+   "cat": "약초",
+   "inven": 21,
+   "wowhead": 5,
+   "note": "",
+   "pooled": 26
+  },
+  {
+   "id": 7082,
+   "name": "바람의 정수",
+   "en": "Essence of Air",
+   "cat": "원소",
+   "inven": 2,
+   "wowhead": 0,
+   "note": "인벤 19상자에만 등장",
+   "pooled": 2
+  },
+  {
+   "id": 7078,
+   "name": "불의 정수",
+   "en": "Essence of Fire",
+   "cat": "원소",
+   "inven": 3,
+   "wowhead": 0,
+   "note": "인벤 19상자에만 등장",
+   "pooled": 3
+  },
+  {
+   "id": 13464,
+   "name": "황금 산삼",
+   "en": "Golden Sansam",
+   "cat": "약초",
+   "inven": 10,
+   "wowhead": 14,
+   "note": "",
+   "pooled": 24
+  },
+  {
+   "id": 12811,
+   "name": "정의의 보주",
+   "en": "Righteous Orb",
+   "cat": "기타",
+   "inven": 1,
+   "wowhead": 1,
+   "note": "",
+   "pooled": 2
+  },
+  {
+   "id": 13468,
+   "name": "검은 연꽃",
+   "en": "Black Lotus",
+   "cat": "약초",
+   "inven": 1,
+   "wowhead": 3,
+   "note": "",
+   "pooled": 4
+  },
+  {
+   "id": 10620,
+   "name": "토륨 광석",
+   "en": "Thorium Ore",
+   "cat": "광물",
+   "inven": 0,
+   "wowhead": 7,
+   "note": "와우헤드 21상자에만 등장",
+   "pooled": 7
+  },
+  {
+   "id": 13466,
+   "name": "역병초",
+   "en": "Plaguebloom",
+   "cat": "약초",
+   "inven": 0,
+   "wowhead": 12,
+   "note": "와우헤드 21상자에만 등장",
+   "pooled": 12
+  },
+  {
+   "id": 8845,
+   "name": "유령버섯",
+   "en": "Ghost Mushroom",
+   "cat": "약초",
+   "inven": 0,
+   "wowhead": 11,
+   "note": "와우헤드 21상자에만 등장",
+   "pooled": 11
+  },
+  {
+   "id": 12820,
+   "name": "눈사태일족 화주",
+   "en": "Winterfall Firewater",
+   "cat": "소비",
+   "inven": 0,
+   "wowhead": 3,
+   "note": "와우헤드 21상자에만 등장",
+   "pooled": 3
+  },
+  {
+   "id": 7080,
+   "name": "물의 정수",
+   "en": "Essence of Water",
+   "cat": "원소",
+   "inven": 0,
+   "wowhead": 1,
+   "note": "와우헤드 21상자에만 등장",
+   "pooled": 1
+  },
+  {
+   "id": 248822,
+   "name": "죽음 연꽃",
+   "en": "Death Lotus",
+   "cat": "약초(12-11 추가)",
+   "inven": 0,
+   "wowhead": 0,
+   "note": "12-11 신규 추가, 표본 40상자에서 0회 — 수량 직접 수정 가능",
+   "pooled": 0
+  }
+ ]
+}
