@@ -166,7 +166,7 @@ def publish(repo_root, rel_path, payload):
     _git(["config", "user.name", "d2r-tz-bot"], repo_root)
     _git(["config", "user.email", "actions@users.noreply.github.com"], repo_root)
     _git(["add", rel_path], repo_root, check=True)
-    if _git(["diff", "--cached", "--quiet"], repo_root).returncode == 0:
+    if _git(["diff", "--cached", "--quiet", "--", rel_path], repo_root).returncode == 0:
         print("[d2r-tz] nothing staged to commit")
         return True
 
@@ -174,7 +174,8 @@ def publish(repo_root, rel_path, payload):
 
     def commit():
         stamp = dt.datetime.now(tz=dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        _git(["commit", "-m", f"chore(d2r-tz): 공포의 영역 자동 갱신 {stamp}"], repo_root, check=True)
+        # 다른 작업이 스테이징해 둔 파일이 있어도 이 파일만 커밋한다.
+        _git(["commit", "-m", f"chore(d2r-tz): 공포의 영역 자동 갱신 {stamp}", "--", rel_path], repo_root, check=True)
 
     commit()
     for attempt in range(1, 6):
@@ -191,7 +192,7 @@ def publish(repo_root, rel_path, payload):
         with open(full, "wb") as f:
             f.write(blob)
         _git(["add", rel_path], repo_root, check=True)
-        if _git(["diff", "--cached", "--quiet"], repo_root).returncode != 0:
+        if _git(["diff", "--cached", "--quiet", "--", rel_path], repo_root).returncode != 0:
             commit()
     print("[d2r-tz] push failed after 5 attempts", file=sys.stderr)
     return False
