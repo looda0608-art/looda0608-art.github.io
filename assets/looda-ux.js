@@ -334,7 +334,7 @@
         }
       }
       var out = '[' + nm() + ']';
-      if (cond.length) out += ' ' + cond.join(' · ');
+      out += ' ' + (cond.length ? cond.join(' · ') : T('기본값 그대로', 'default inputs'));
       if (res) out += ' → ' + res;
       return out + '\n' + url() + T('\n※ 링크를 열면 같은 조건으로 다시 계산됩니다.',
         '\nThe link recalculates the same inputs when opened.');
