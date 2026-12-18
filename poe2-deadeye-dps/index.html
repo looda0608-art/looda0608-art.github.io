@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script id="i18n-dict">window.__I18N_DICT__={"POE2 툴 모음":"PoE 2 tools","PoB는 PC 설치가 필요하고 폰에서 무겁습니다. 여기서는 툴팁과 네 값만으로 보스 실딜과 방어 컷을 0.1초에 봅니다.":"PoB needs a PC install and is heavy on a phone. Here the tooltip plus four numbers give you boss DPS and the defensive caps in 0.1 seconds.","감전은 몇 %로 계산해야 하나요?":"What shock value should I use?","값의 근거":"Where the numbers come from","개인정보처리방침":"Privacy","계산기":"Calculator","관통이 저항을 0% 아래로 내리지 못한다는 규칙, 노출 기본 −20%, 저항 상한 75%·하한 −200%는 PoE2 공개 위키와 PoB 코드에서 확인되는 값입니다. 보스 저항 기본값(일반 0%, 맵 30%, 피나클 50%)도 PoB 설정 기본값과 같습니다.":"Penetration cannot take resistance below 0%, exposure is −20% by default, and the 75% cap with a −200% floor all come from the public PoE2 wiki and the PoB source. The boss resistance presets (0% normal, 30% map, 50% pinnacle) match PoB's defaults.","기본 감전은 받는 피해 20% 증가이고 감전 효과 투자만큼 커집니다. 실제 적용값을 넣으면 저항 계산 뒤에 곱해집니다.":"Base shock is 20% increased damage taken and grows with shock effect investment. Enter the value you actually apply; it is multiplied in after resistance.","노출·저주로 저항을 먼저 낮춘 뒤, 남은 저항이 0보다 클 때만 관통을 뺍니다. 관통은 0% 아래로 못 내리므로 노출만으로 0% 이하가 됐다면 관통은 효과가 없습니다.":"Exposure and curses lower resistance first; penetration is subtracted only from what is left above zero. Penetration cannot go below 0%, so if exposure alone already puts the boss at or under 0%, penetration adds nothing.","데드아이 실딜":"Deadeye DPS","데드아이는 회피와 생명력이 낮아 보스전에서 한 대에 죽기 쉽습니다. 원소저항 75%, 생명력 3,000, 혼돈저항 0% 이상, 회피·방어도 10,000을 기본선으로 두고 모자란 항목을 바로 확인하세요. 저주·노출로 저항이 깎이는 보스라면 저항을 75%보다 여유 있게 두는 편이 안전합니다.":"Deadeye has low evasion and life, so a boss can one-shot you. The baseline is 75% elemental resistance, 3,000 life, at least 0% chaos resistance and 10,000 evasion or armour; anything short shows up immediately. Against bosses that curse or expose, keep resistance above 75%.","들어가는 피해는":"Damage taken is","루팅 필터":"Loot filter","목표":"Target","문의":"Contact","방어 컷은 왜 같이 보나":"Why check the defensive caps too?","보스 번개 저항은 몇 %로 잡아야 하나요?":"What boss lightning resistance should I use?","보우아마존 공속 컷":"Bowazon IAS breakpoints","보통 포함됩니다. 그래서 보정 기본값은 1배이고, 1타 피해를 넣을 때만 치명타·공속을 직접 채우세요.":"Usually yes. That is why the correction defaults to 1x — fill crit and speed only when you enter per-hit damage.","생활자동화노트":"Life Automation Note","예) 혼돈 저항 컷 / 결과가 잘려요":"e.g. chaos resistance cap / the result is cut off","예를 들어 툴팁 12만, 보스 저항 50%, 노출 20%, 관통 30%, 감전 20%라면 유효저항은 50−20=30, 30−30=0이 되어 저항 배율 1.0, 감전 배율 1.2로 실딜 14.4만이 됩니다. 같은 빌드로 노출이 없다면 유효저항 20%가 남아 9.6만으로 떨어집니다. 노출 유지가 딜의 3분의 1을 좌우한다는 뜻입니다.":"For example, with a 120k tooltip, 50% boss resistance, 20% exposure, 30% penetration and 20% shock, effective resistance is 50−20=30, then 30−30=0, so the resistance multiplier is 1.0 and the shock multiplier 1.2 — 144k real DPS. With the same build and no exposure, 20% resistance remains and it drops to 96k. Keeping exposure up is worth a third of your damage.","와우 본섭 계산기":"WoW Retail calculator","와우 포에버 스펙 컷":"WoW Forever stat caps","왜 PoB 대신 이 계산기를 쓰나요?":"Why use this instead of PoB?","운영":"Run by","운영 정보":"About","유효저항 = 저항 − 노출 (저주 포함)":"effective resistance = resistance − exposure (curses included)","유효저항 > 0 이면 유효저항 = max(유효저항 − 관통, 0)":"if effective resistance > 0: effective resistance = max(effective resistance − penetration, 0)","인게임 툴팁은 치명타와 공격 속도를 포함합니다. 그래서 이 계산기의 보정 칸은 기본값이 “치명타 0%·공격 속도 1배”이고, 1타 피해처럼 다른 숫자를 넣을 때만 치명타 확률·배율·공속을 채워 곱합니다. 두 번 곱하면 실딜이 실제보다 커집니다.":"The in-game tooltip already includes critical hits and attack speed, so the correction fields here default to 0% crit and 1x speed; fill them only when you switch to per-hit damage. Multiplying twice makes the result look better than it is.","일반 0%, 맵 보스 30%, 피나클 50%가 기준입니다. 75%는 저항 상한을 가정한 최악의 경우이고, 실제 값이 다르면 직접 입력하세요.":"0% for normal monsters, 30% for map bosses and 50% for pinnacle bosses. 75% is the worst case at the resistance cap — type your own value if it differs.","입니다. 유효저항은 노출·저주로 먼저 낮춘 뒤, 남은 값이 0보다 클 때만 관통을 뺍니다. 관통은 저항을 0% 아래로 내리지 못하므로, 노출 20%만으로 50% 저항 보스가 30%가 되면 관통 30%는 그 30%를 정확히 0으로 만들고 거기서 끝납니다. 관통을 40% 넣어도 더 좋아지지 않습니다.":"Effective resistance is lowered by exposure and curses first, and penetration is subtracted only from what is left above zero. Penetration cannot push resistance below 0%, so if exposure alone already takes a 50% boss to 30%, 30% penetration turns that 30% into exactly 0 and stops there — 40% penetration is no better.","자주 묻는 질문":"FAQ","저항":"Resistance","저항·관통·감전 계산 순서":"The order: resistance, exposure, penetration, shock","전체 도구":"All tools","참고 출처":"Sources","최종 DPS = 툴팁 DPS × (1 − 유효저항÷100) × (1 + 감전÷100) × 치명타 배율 × 공격 속도 배율":"final DPS = tooltip DPS × (1 − effective resistance ÷ 100) × (1 + shock ÷ 100) × crit multiplier × attack speed multiplier","최종 검토일":"Last checked","툴팁 DPS를 그대로 믿어도 되나":"Can I trust the tooltip DPS as it is?","툴팁 DPS에 저항·관통을 어떻게 곱하나요?":"How do resistance and penetration apply to tooltip DPS?","툴팁 DPS에 치명타와 공격 속도가 이미 들어 있나요?":"Does tooltip DPS already include crit and attack speed?","패스 오브 엑자일 2 · 라이트닝 애로우 · 보스 저항·관통·노출·감전 반영":"Path of Exile 2 · Lightning Arrow · boss resistance, penetration, exposure and shock applied","피해 × (1 − 유효저항÷100)":"damage × (1 − effective resistance ÷ 100)","한 줄 제보":"One-line feedback","한국어":"Korean","항목":"Aspect","홈":"Home"};</script>
+<script id="i18n-loader" src="/assets/looda-i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>POE2 데드아이 라이트닝 애로우 보스 실딜 계산기</title>
 <meta name="description" content="패스 오브 엑자일 2 라이트닝 애로우 데드아이의 인게임 툴팁 DPS에 보스 번개 저항·관통·노출·감전을 반영한 실딜과 원소저항 75%·생명력·회피·혼돈저항 컷 체크리스트를 10초 만에 계산합니다. PoB 없이 폰에서, 로그인 없이 무료.">
@@ -10,6 +12,9 @@
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#070b0b">
 <link rel="canonical" href="https://loodatools.com/poe2-deadeye-dps/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-deadeye-dps/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-deadeye-dps/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/poe2-deadeye-dps/">
 <meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg">
 <meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
 <meta property="og:type" content="website">
@@ -267,7 +272,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 <main>
   <section class="card lead">
     <p class="ko"><b>툴팁 DPS는 보스 앞에서 그대로 나오지 않습니다.</b> 보스 저항이 50%면 같은 빌드도 절반만 들어가고, 관통은 저항이 0% 아래로 내려가면 아무 효과가 없습니다. 여기에 툴팁 DPS·보스 저항·관통·노출·감전 다섯 값만 넣으면 실제 보스 유효 DPS와, 인게임에 안 뜨는 방어 컷(원소저항 75%·생명력·회피·혼돈저항)까지 한 화면에서 10초 만에 확인할 수 있습니다.</p>
-    <p class="en"><b>Tooltip DPS is not what a boss takes.</b> A 50% resistant boss halves the same build, and penetration does nothing once resistance is already at or below zero. Five values — tooltip DPS, boss resistance, penetration, exposure and shock — give you the real effective DPS, plus the defensive cuts the game never shows you (75% elemental resistance, life, evasion, chaos resistance) on one screen in ten seconds.</p>
+    <p class="en"><b>Tooltip DPS is not what a boss takes.</b> A 50% resistant boss halves the same build, and penetration does nothing once resistance is already at or below zero. Five values — tooltip DPS, boss resistance, penetration, exposure and shock — give you the real effective DPS, plus the defensive caps the game never shows you (75% elemental resistance, life, evasion, chaos resistance) on one screen in ten seconds.</p>
   </section>
 
   <section class="card" aria-labelledby="calcH">
@@ -372,7 +377,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
 
   <section class="card" aria-labelledby="defH">
-    <h2 id="defH"><span class="ko">방어 컷 체크리스트 (인게임에 안 뜨는 값)</span><span class="en">Defensive cuts the game does not show</span></h2>
+    <h2 id="defH"><span class="ko">방어 컷 체크리스트 (인게임에 안 뜨는 값)</span><span class="en">Defensive caps the game does not show</span></h2>
     <div class="grid">
       <div class="field">
         <label for="life"><span class="ko">생명력</span><span class="en">Life</span></label>
@@ -410,7 +415,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <tbody>
         <tr><td><span class="ko">설치</span><span class="en">Install</span></td><td><span class="ko">PC 전용, 수십 MB</span><span class="en">PC only, tens of MB</span></td><td>-</td><td><b><span class="ko">0.1초 · 49KB(전송 15KB)</span><span class="en">0.1 s · 49 KB (15 KB gzipped)</span></b></td></tr>
         <tr><td><span class="ko">보스 저항 반영</span><span class="en">Boss resistance</span></td><td><span class="ko">설정에서 직접</span><span class="en">Set in config</span></td><td><span class="ko">순서 틀리기 쉬움</span><span class="en">Order is easy to get wrong</span></td><td><b><span class="ko">노출→관통 자동</span><span class="en">Exposure→pen automatic</span></b></td></tr>
-        <tr><td><span class="ko">방어 컷</span><span class="en">Defence cuts</span></td><td><span class="ko">별도 탭</span><span class="en">Separate tab</span></td><td><span class="ko">기준 없음</span><span class="en">No baseline</span></td><td><b><span class="ko">75%·생명력·혼돈 한 화면</span><span class="en">All on one screen</span></b></td></tr>
+        <tr><td><span class="ko">방어 컷</span><span class="en">Defence caps</span></td><td><span class="ko">별도 탭</span><span class="en">Separate tab</span></td><td><span class="ko">기준 없음</span><span class="en">No baseline</span></td><td><b><span class="ko">75%·생명력·혼돈 한 화면</span><span class="en">All on one screen</span></b></td></tr>
         <tr><td><span class="ko">폰(390px)</span><span class="en">Phone (390 px)</span></td><td><span class="ko">불가</span><span class="en">No</span></td><td><span class="ko">불가</span><span class="en">No</span></td><td><b><span class="ko">한 화면, 넘침 0</span><span class="en">One screen, no overflow</span></b></td></tr>
         <tr><td><span class="ko">계정·로그인</span><span class="en">Account</span></td><td>-</td><td>-</td><td><b><span class="ko">없음·무료</span><span class="en">None, free</span></b></td></tr>
       </tbody>
@@ -519,7 +524,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 <script>
 (function(){
   "use strict";
-  var LANG='ko', $=function(id){return document.getElementById(id);};
+  var LANG=(window.I18N_LANG==='en'?'en':'ko'), $=function(id){return document.getElementById(id);};
   function t(ko,en){return LANG==='ko'?ko:en;}
   function n(id,d){var v=parseFloat($(id).value);return isFinite(v)?v:d;}
   function comma(v){return Math.round(v).toLocaleString('en-US');}
@@ -553,7 +558,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
     $('edps').innerHTML=kfmt(out)+' <small>DPS</small>';
     var parts=[];
-    parts.push('×'+fx(resMult,2)+t(' 저항',' res'));
+    parts.push('×'+fx(resMult,2)+t(LT(LT(' 저항')),' res'));
     if(shock>0) parts.push('×'+fx(shockMult,2)+t(' 감전',' shock'));
     if(critMult!==1) parts.push('×'+fx(critMult,2)+t(' 치명타',' crit'));
     if(spd!==1) parts.push('×'+fx(spd,2)+t(' 공속',' speed'));
@@ -568,7 +573,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       $('resNote').textContent=t('관통 '+fx(pen,0)+'%로 저항 0% 달성 (초과 '+fx(pen-afterExpo,0)+'% 낭비)','Penetration takes it to 0% ('+fx(pen-afterExpo,0)+'% wasted)');
       $('resBox').className='rbox ok';
     } else {
-      $('resNote').textContent=t('저항 '+fx(res,0)+' − 노출 '+fx(expo,0)+' − 관통 '+fx(pen,0),'res '+fx(res,0)+' − exposure '+fx(expo,0)+' − pen '+fx(pen,0));
+      $('resNote').textContent=t(LT(LT('저항 '))+fx(res,0)+' − 노출 '+fx(expo,0)+' − 관통 '+fx(pen,0),'res '+fx(res,0)+' − exposure '+fx(expo,0)+' − pen '+fx(pen,0));
       $('resBox').className='rbox warn';
     }
 
@@ -608,7 +613,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       var val=r[2], target=r[3], ok=val>=target, deficit=target-val;
       var badge = ok ? '<span class="badge ok">'+t('통과','OK')+'</span>'
         : '<span class="badge '+(val>=target*0.8?'warn':'no')+'">'+t('부족','Short')+'</span>';
-      var sub = ok ? t('목표 '+comma(target)+(r[4]||''),'target '+comma(target)+(r[4]||''))
+      var sub = ok ? t(LT(LT('목표 '))+comma(target)+(r[4]||''),'target '+comma(target)+(r[4]||''))
         : t(comma(deficit)+(r[4]||'')+' 모자람','need '+comma(deficit)+(r[4]||''));
       return '<div class="chkrow"><div class="nm"><b>'+r[1]+'</b><span>'+sub+'</span></div>'
         +'<div style="text-align:right;font-weight:800">'+comma(val)+(r[4]||'')+'</div>'+badge+'</div>';
@@ -639,9 +644,9 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     LANG=LANG==='ko'?'en':'ko';
     document.documentElement.lang=LANG;
     document.title=LANG==='ko'?KO_TITLE:EN_TITLE;
-    langBtn.textContent=LANG==='ko'?'EN':'한국어';
+    langBtn.textContent=LANG==='ko'?'EN':LT(LT('한국어'));
     document.getElementById('h1').innerHTML = LANG==='ko'?'⚡ POE2 <span>데드아이 실딜</span> 계산기':'⚡ PoE 2 <span>Deadeye DPS</span> Calculator';
-    document.getElementById('sub').textContent = LANG==='ko'?'패스 오브 엑자일 2 · 라이트닝 애로우 · 보스 저항·관통·노출·감전 반영':'Path of Exile 2 · Lightning Arrow · boss resistance, penetration, exposure and shock';
+    document.getElementById('sub').textContent = LANG==='ko'?LT(LT('패스 오브 엑자일 2 · 라이트닝 애로우 · 보스 저항·관통·노출·감전 반영')):'Path of Exile 2 · Lightning Arrow · boss resistance, penetration, exposure and shock';
     document.querySelectorAll('.lang-ko').forEach(function(x){x.hidden=LANG!=='ko';});
     document.querySelectorAll('.lang-en').forEach(function(x){x.hidden=LANG!=='en';});
     calc();
@@ -665,7 +670,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 })();
 </script>
 <!-- looda:cfg -->
-<script>window.LOODA_PAGE={"key":"poe2-deadeye-dps","name":"POE2 데드아이 실딜","name_en":"PoE 2 Deadeye DPS","group":"POE2 툴 모음"};</script>
+<script>window.LOODA_PAGE={"key":"poe2-deadeye-dps","name":"POE2 데드아이 실딜","name_en":"PoE 2 Deadeye DPS","group":LT(LT("POE2 툴 모음"))};</script>
 <script src="/assets/looda-ux.js?v=20261218d" defer></script>
 <!-- /looda:cfg -->
 </body>

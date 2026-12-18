@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
         <span class="p-desc" data-i18n="pre-endgame-desc">저가 커런시·잡레어·14티어 미만 웨이스트를 숨기고 디바인·엑잘티드·최상위 웨이스트·고유만 크게 강조.</span>
       </button>
     </div>
-    <p class="dl-note" style="margin-top:10px">액트 1~2·3~4·5~6 캠페인 구간별 추천 필터(플라스크 표시·퀄리티/소켓 강조·흰색 장비 숨김)를 미리 보고 바로 내려받으려면 <a href="/poe2-loot-filter/campaign/">POE2 캠페인 루팅 필터</a>.</p>
+    <p class="dl-note" style="margin-top:10px" data-i18n-html="dl-campaign">액트 1~2·3~4·5~6 캠페인 구간별 추천 필터(플라스크 표시·퀄리티/소켓 강조·흰색 장비 숨김)를 미리 보고 바로 내려받으려면 <a href="/poe2-loot-filter/campaign/">POE2 캠페인 루팅 필터</a>.</p>
   </section>
 
   <section class="sec panel" id="dl-sec" aria-labelledby="dl-h">
@@ -498,7 +498,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
     </p>
   </div>
-  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="제보 전송" aria-hidden="true" tabindex="-1"></iframe>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Feedback form" aria-hidden="true" tabindex="-1"></iframe>
 </aside>
 <style>
 .idb{display:block;width:100%;max-width:100%;margin:18px auto 10px;padding:0;border:0;background:transparent;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <h2 id="guide-h" data-i18n="guide-h">5. 적용 방법 — 30초면 끝</h2>
     <p class="sub" data-i18n="guide-sub">PC(스팀·카카오게임즈 한국어 클라이언트 모두 같은 경로) 기준입니다.</p>
     <div class="guide-path">
-      <code id="path-code">내 문서\My Games\Path of Exile 2\</code>
+      <code id="path-code" data-i18n="path-code">내 문서\My Games\Path of Exile 2\</code>
       <button type="button" class="btn btn-ghost" id="btn-copy-path"><span data-i18n="guide-copy">경로 복사</span></button>
     </div>
     <ol class="steps">
@@ -718,6 +718,8 @@ window.PAGE_I18N = {
     'dl-reset': '기본값으로',
     'dl-status': '현재: {preset} · 규칙 {rules}개 · {kb} KB · UTF-8(BOM 없음)',
     'dl-note': '파일 이름은 언제나 Looda_POE2_Filter.filter 하나로 내려받습니다. 새 프리셋으로 바꿨다면 다시 내려받아 같은 폴더에 덮어쓰면 됩니다.',
+    'dl-campaign': '액트 1~2·3~4·5~6 캠페인 구간별 추천 필터(플라스크 표시·퀄리티/소켓 강조·흰색 장비 숨김)를 미리 보고 바로 내려받으려면 <a href="/poe2-loot-filter/campaign/">POE2 캠페인 루팅 필터</a>.',
+    'path-code': '내 문서\\My Games\\Path of Exile 2\\',
     'dl-code-h': '생성된 .filter 코드 보기',
 
     'cat-h': '3. 카테고리별 한국어 커스텀',
@@ -887,6 +889,8 @@ window.PAGE_I18N = {
     'dl-reset': 'Reset to defaults',
     'dl-status': 'Now: {preset} · {rules} rules · {kb} KB · UTF-8 (no BOM)',
     'dl-note': 'The file is always named Looda_POE2_Filter.filter. If you switch presets, download again and overwrite the old file in the same folder.',
+    'dl-campaign': 'To preview and download the recommended filter for each campaign stage (Acts 1–2, 3–4 and 5–6 — flask labels, quality and socket highlights, white items hidden), open the <a href="/poe2-loot-filter/campaign/">PoE2 campaign loot filter</a>.',
+    'path-code': 'Documents\\My Games\\Path of Exile 2\\',
     'dl-code-h': 'View the generated .filter code',
 
     'cat-h': '3. Customise each category in plain language',
@@ -1008,7 +1012,7 @@ window.PAGE_I18N = {
     'a9': 'No. Your colours, sizes and preset are saved only in your browser localStorage and never sent to a server. The page only includes a GA4 script for visit statistics.',
 
     'eat-tag': 'About this tool',
-    'eat-k-op': 'Operated by', 'eat-v-op': '생활자동화노트 (Life Automation Note)',
+    'eat-k-op': 'Operated by', 'eat-v-op': 'Life Automation Note',
     'eat-k-date': 'Last reviewed',
     'eat-k-src': 'Sources',
     'eat-v-src': 'GGG official item filter docs · NeverSink PoE 2 filter 1.0.1a · PoE2Loot · POE2GG · Inven PoE 2 board',

@@ -359,14 +359,14 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
 
-  <div class="tabs" role="tablist" aria-label="계산기 탭">
+  <div class="tabs" role="tablist" aria-label="Calculator tabs">
     <button type="button" class="tab on" role="tab" data-tab="hold" aria-selected="true" data-ko="① 보유 화폐 환산" data-en="① Stash value">① 보유 화폐 환산</button>
     <button type="button" class="tab" role="tab" data-tab="exch" aria-selected="false" data-ko="② 거래소 손익·수수료" data-en="② Exchange &amp; fees">② 거래소 손익·수수료</button>
     <button type="button" class="tab" role="tab" data-tab="craft" aria-selected="false" data-ko="③ 크래프팅 vs 직구" data-en="③ Craft vs buy">③ 크래프팅 vs 직구</button>
   </div>
 
   <!-- ================= TAB 1 ================= -->
-  <section id="panel-hold" class="tabpanel" role="tabpanel" aria-label="보유 화폐 환산">
+  <section id="panel-hold" class="tabpanel" role="tabpanel" aria-label="Holdings conversion">
     <div class="panel">
       <div class="ph">
         <h2 data-ko="내 보유 화폐" data-en="Your currencies">내 보유 화폐</h2>
@@ -510,28 +510,28 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
 
-  <nav class="panel" aria-label="관련 계산기">
+  <nav class="panel" aria-label="Related calculators">
     <div class="ph"><h2 data-ko="함께 쓰면 좋은 계산기" data-en="Tools that go with this one">함께 쓰면 좋은 계산기</h2><span class="hint" data-ko="같은 게임 시세·손익 계산기" data-en="Same-game price and profit tools">같은 게임 시세·손익 계산기</span></div>
     <div class="bridge">
-      <a href="/d2r-calc/">디아2R 룬 큐빙·프레임 <span>→</span></a>
-      <a href="/ssalmuk-calc/">쌀먹 순수익·전기세 <span>→</span></a>
-      <a href="/wow-ah/">와우 경매장 시세 <span>→</span></a>
-      <a href="/wow-calc/">와우 골팟 분배 <span>→</span></a>
-      <a href="/silver-palace-calc/">가챠 천장 계산 <span>→</span></a>
+      <a href="/d2r-calc/"><span data-ko="디아2R 룬 큐빙·프레임" data-en="D2R rune cubing &amp; frames">디아2R 룬 큐빙·프레임</span> <span>→</span></a>
+      <a href="/ssalmuk-calc/"><span data-ko="쌀먹 순수익·전기세" data-en="Game farming profit &amp; power bill">쌀먹 순수익·전기세</span> <span>→</span></a>
+      <a href="/wow-ah/"><span data-ko="와우 경매장 시세" data-en="WoW auction prices">와우 경매장 시세</span> <span>→</span></a>
+      <a href="/wow-calc/"><span data-ko="와우 골팟 분배" data-en="WoW gold-run split">와우 골팟 분배</span> <span>→</span></a>
+      <a href="/silver-palace-calc/"><span data-ko="가챠 천장 계산" data-en="Gacha pity calculator">가챠 천장 계산</span> <span>→</span></a>
     </div>
   </nav>
 
   <!-- ================= 본문 ================= -->
 <!-- ideabox:start -->
-<aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
+<aside class="idb" aria-label="Request a tool or report a problem">
   <button class="idb-row" id="idb-row" type="button" aria-expanded="false" aria-controls="idb-p">
-    <span class="idb-q"><span class="idb-em" aria-hidden="true">💡</span><span class="idb-t">찾는 계산기나 불편한 점이 있나요?</span></span>
-    <span class="idb-r"><span class="idb-rl">한 줄 제보</span><span class="idb-ar" aria-hidden="true">→</span></span>
+    <span class="idb-q"><span class="idb-em" aria-hidden="true">💡</span><span class="idb-t" data-ko="찾는 계산기나 불편한 점이 있나요?" data-en="A calculator that is missing, or a step that blocked you?">찾는 계산기나 불편한 점이 있나요?</span></span>
+    <span class="idb-r"><span class="idb-rl" data-ko="한 줄 제보" data-en="One-line feedback">한 줄 제보</span><span class="idb-ar" aria-hidden="true">→</span></span>
   </button>
   <div class="idb-p" id="idb-p" hidden>
     <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
       <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
-      <label class="idb-sr" for="idb-q">원하는 툴이나 불편한 점</label>
+      <label class="idb-sr" for="idb-q">Request a tool or report a problem</label>
       <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 전세대출 이자 계산기">
       <button class="idb-b" id="idb-btn" type="submit">보내기</button>
     </form>
@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">폼에서 직접 보내기</a>
     </p>
   </div>
-  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="제보 전송" aria-hidden="true" tabindex="-1"></iframe>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Feedback form" aria-hidden="true" tabindex="-1"></iframe>
 </aside>
 <style>
 .idb{display:block;width:100%;max-width:100%;margin:18px auto 10px;padding:0;border:0;background:transparent;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
@@ -760,9 +760,9 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
 
 <!-- eat:start -->
-<aside class="eat" aria-label="운영 정보">
-  <p class="eat-row"><span class="eat-tag">운영 정보</span><span><b>운영</b> 생활자동화노트</span><span><b>최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b>참고 출처</b> poe2scout 공개 API · poe2db 화폐 거래소 수수료표 · 게임 내 표기값</span></p>
-  <p class="eat-note">게임사가 공개한 API·패치노트·게임 내 표기값을 기준으로 한 참고용 계산기입니다. 실제 거래·경매 결과와 차이가 있을 수 있으며, 입력한 값은 브라우저 안에서만 처리됩니다.</p>
+<aside class="eat" aria-label="About this tool">
+  <p class="eat-row"><span class="eat-tag" data-ko="운영 정보" data-en="About">운영 정보</span><span><b data-ko="운영" data-en="Operated by">운영</b> <span data-ko="생활자동화노트" data-en="Life Automation Note">생활자동화노트</span></span><span><b data-ko="최종 검토일" data-en="Last reviewed">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-ko="참고 출처" data-en="Sources">참고 출처</b> <span data-ko="poe2scout 공개 API · poe2db 화폐 거래소 수수료표 · 게임 내 표기값" data-en="poe2scout public API · poe2db currency exchange fee table · in-game values">poe2scout 공개 API · poe2db 화폐 거래소 수수료표 · 게임 내 표기값</span></span></p>
+  <p class="eat-note" data-ko="게임사가 공개한 API·패치노트·게임 내 표기값을 기준으로 한 참고용 계산기입니다. 실제 거래·경매 결과와 차이가 있을 수 있으며, 입력한 값은 브라우저 안에서만 처리됩니다." data-en="A reference calculator built on the publisher's public API, patch notes and in-game values. Actual trades and auctions can differ, and everything you type stays in your browser.">게임사가 공개한 API·패치노트·게임 내 표기값을 기준으로 한 참고용 계산기입니다. 실제 거래·경매 결과와 차이가 있을 수 있으며, 입력한 값은 브라우저 안에서만 처리됩니다.</p>
 </aside>
 <style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
 <!-- eat:end -->

@@ -97,6 +97,9 @@
     keep(ttl, 'orig', IDB_EN.title);
     keep(d, 'origHtml', IDB_EN.desc);
     keep(lnk, 'orig', IDB_EN.link);
+    keep(box.querySelector('.idb-rl'), 'orig', lang === 'en' ? 'One-line feedback' : null);
+    if (!box.dataset.origAria) box.dataset.origAria = box.getAttribute('aria-label') || '';
+    box.setAttribute('aria-label', lang === 'en' ? 'Request a tool or report a problem' : box.dataset.origAria);
     if (inp) {
       if (inp.dataset.origPh == null) inp.dataset.origPh = inp.getAttribute('placeholder') || '';
       inp.setAttribute('placeholder', lang === 'en' ? IDB_EN.ph : inp.dataset.origPh);
