@@ -31,6 +31,10 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - [라이더 유상운송보험 계산기](https://loodatools.com/life-calc/rider-insurance/): Delivery-rider paid-transport insurance (mandatory since 2026-12-03) — hourly policy (e.g. ₩690/h) vs annual premium break-even, discounts up to 11%, and real hourly income at 3.3% → 2.2% withholding.
 - [엑셀 로열티 리포트 → 인보이스 생성기](https://loodatools.com/global-invoice-generator/): Upload a royalty report as .xlsx/.xls/.xlsb/CSV and map its columns by hand — product, territory, total sales, royalty %, tax — to turn Total sales × Royalty % into a royalty invoice with settlement period, withholding tax and bank details, in the buyer's currency and tax preset (US export 0%, EU reverse charge, Japan 10% with the T+13 qualified-invoice number, UK 20% VAT, Korea 10%). A4 print and PDF save, all in the browser.
 
+## Korean business & tax reconciliation tools (1 tool)
+
+- [면세사업자 사업장현황신고 대조·검증기](https://loodatools.com/exempt-biz-status-check/): Korean exempt-business status report reconciliation (소득세법 §78, due 2027-02-10 for tax year 2026). Upload the in-house sales/purchase ledger (CSV/XLSX) next to Hometax credit-card sales, cash-receipt sales, e-invoice sales/purchase and e-tax-invoice purchase files: 5-category reconciliation (ledger vs Hometax vs difference), cause tags (December card carry-over, approval date shift, amount mismatch, missing ledger row, paper invoice, taxable-exempt mix, cash-receipt self-issue double count), 별지 제19호서식 ①②③ draft and invoice/tax-invoice statement drafts, penalty risk (0.5% under-report for medical/veterinary/pharmacy, 0.5%/0.3% statement failure, 0.2% business account, 20% cash receipt), CSV/PDF export. 100% local — ID numbers are dropped on load.
+
 ## US tax, finance & compliance checkers (20 tools)
 
 English entry page for this section: https://loodatools.com/en/ (groups: income/payroll/equity, retirement & Medicare, business & classification, deductions & credits, housing & investing, the CliffMap overview, files & images).
