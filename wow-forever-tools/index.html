@@ -191,7 +191,7 @@ footer a{color:#e3c07a;text-decoration:none}
 .faqsec .a p{margin:0}
 </style>
 <style id="ltb-css">
-.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,var(--teal,var(--brand,#4cc9a8)));
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
 width:100%;max-width:1140px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:inherit;text-align:left}
 .ltb *{box-sizing:border-box}
 .ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
@@ -236,7 +236,7 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 <div class="ltb-chips" id="ltb-chips">
 <a class="ltb-a" href="/wow-ah/"><span class="ltb-ko">경매장</span><span class="ltb-en">Auction</span></a>
 <a class="ltb-a" href="/wow-forever-tools/" aria-current="page"><span class="ltb-ko">스탯 EP</span><span class="ltb-en">Stats EP</span></a>
-<a class="ltb-a" href="/wow-forever-spec-cut/" data-ko-href="/wow-forever-spec-cut/" data-en-href="/wow-forever-spec-cut/?lang=en"><span class="ltb-ko">탱컷</span><span class="ltb-en">Caps</span></a>
+<a class="ltb-a" href="/wow-forever-spec-cut/"><span class="ltb-ko">탱컷</span><span class="ltb-en">Caps</span></a>
 <a class="ltb-a" href="/wow-calc/"><span class="ltb-ko">골팟 분배</span><span class="ltb-en">Gold split</span></a>
 <a class="ltb-a" href="/wow-undermine-crate/"><span class="ltb-ko">언더마인 상자</span><span class="ltb-en">Crate</span></a>
 </div>
@@ -244,7 +244,7 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 </div>
 </nav>
 <script>(function(){var n=document.getElementById('ltb-nav');if(!n)return;
-function pick(){try{var q=new URLSearchParams(location.search).get('lang');var l=(q||document.documentElement.lang||'').toLowerCase();if(l.indexOf('en')===0)return 'en';if(l.indexOf('ko')===0)return 'ko';}catch(e){}return 'ko';}
+function pick(){var l=(document.documentElement.lang||'').toLowerCase();return l.indexOf('en')===0?'en':'ko';}
 function apply(){var g=pick();n.setAttribute('data-lang',g);
 var t=n.querySelector('.ltb-lbl');if(t){var k=t.getAttribute('data-ko'),e=t.getAttribute('data-en');t.textContent=g==='en'?e:k;n.setAttribute('aria-label',(g==='en'?e:k)+' — related tools');}
 var as=n.querySelectorAll('a[data-en-href]');for(var i=0;i<as.length;i++){as[i].setAttribute('href',g==='en'?as[i].getAttribute('data-en-href'):as[i].getAttribute('data-ko-href'));}
@@ -252,6 +252,7 @@ var c=document.getElementById('ltb-chips'),a=c&&c.querySelector('[aria-current="
 apply();
 try{new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
 document.addEventListener('click',function(){setTimeout(apply,40);},true);
+document.addEventListener('DOMContentLoaded',apply);window.addEventListener('load',apply);
 })();</script>
 <!-- /ltb:nav -->
 
