@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POE2 1.0 캠페인 영구보상 체크리스트 + 저항 룬 소켓 계산기</title>
+<meta name="description" content="패스 오브 엑자일 2 1.0(6막) 캠페인 영구보상 29개를 액트별로 체크하고 localStorage에 저장합니다. 무기 세트 패시브 24포인트, 정신력 +100, 고정 저항 +30%, 생명력·마나·매력 슬롯까지 한 화면. 저항·능력치 룬 소켓 테트리스는 빈 소켓 수와 현재 저항만 넣으면 Desert·Glacial·Storm 룬을 몇 개 박아야 75% 캡에 닿는지 계산합니다. 설치·로그인 없음.">
+<meta name="keywords" content="POE2 영구보상, 패스오브엑자일2 캠페인 보상, POE2 패시브 포인트 24, POE2 저항 페널티, POE2 룬 소켓, POE2 저항 계산기, POE2 무기 세트 패시브, poe2 permanent rewards checklist, poe2 resistance rune calculator, poe2 1.0 campaign rewards">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="생활자동화노트">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://loodatools.com/poe2-campaign-check/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-campaign-check/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-campaign-check/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/poe2-campaign-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="loodatools 웹툴">
+<meta property="og:title" content="POE2 1.0 캠페인 영구보상 체크리스트 + 저항 룬 소켓 계산기">
+<meta property="og:description" content="6막 캠페인 영구보상 29개 액트별 체크 + 저장. 무기 세트 패시브 24pt·정신력 +100·고정 저항 +30% 확인하고, 남은 소켓에 무슨 룬을 몇 개 박을지 계산합니다.">
+<meta property="og:url" content="https://loodatools.com/poe2-campaign-check/">
+<meta property="og:image" content="https://loodatools.com/poe2-campaign-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="POE 2 1.0 캠페인 영구보상 체크리스트 · 저항 룬 소켓 테트리스">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POE2 1.0 영구보상 체크리스트 + 저항 룬 소켓 계산기">
+<meta name="twitter:description" content="놓친 영구보상 30초에 찾고, 남은 소켓에 룬 몇 개를 박아야 75% 캡인지 계산. 설치·로그인 없음.">
+<meta name="twitter:image" content="https://loodatools.com/poe2-campaign-check/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0d14'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "POE2 1.0 캠페인 영구보상 체크리스트 · 저항 룬 소켓 계산기",
+      "url": "https://loodatools.com/poe2-campaign-check/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
+      "inLanguage": ["ko", "en"],
+      "browserRequirements": "Runs in any modern browser. No sign-up, no install, no upload.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "description": "Path of Exile 2 1.0 six-act campaign permanent rewards as a per-act checklist that saves to the browser, plus a rune socket planner: enter the resistances shown on your character sheet, the empty sockets you have and the rune tier, and it returns which Desert, Glacial, Storm, Robust, Adept or Resolve runes to socket, how many, and the resulting resistance against the 75% cap and the campaign penalty.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "1.0 6막 캠페인 영구보상 29개를 액트 순서대로 체크 (무기 세트 패시브 12권=24pt, 정신력 +100, 고정 저항 +30%, 생명력 +20·+5%, 마나 +5%, 매력 슬롯 +1)",
+        "체크 상태와 계산기 입력을 브라우저 localStorage에 자동 저장 — 부캐·재방문마다 그대로 복원",
+        "액트별 달성률과 확보한 보상 합계(패시브 포인트·정신력·저항) 실시간 집계",
+        "저항·능력치 룬 소켓 테트리스: 현재 저항·능력치, 방어구/무기 소켓 수, 룬 티어로 필요한 룬 개수와 배치 계산",
+        "저항 룬은 방어구 소켓에만 저항으로 적용(무기 소켓은 원소 피해)이라는 규칙 반영, 무기 소켓은 능력치 룬에 우선 배정",
+        "캠페인 원소 저항 페널티 표(액트별 −10%, 지도 −60%)와 다음 액트 대비 예비 저항 안내",
+        "카오스 저항은 룬으로 못 채우고 Soul Core of Tacati(+13%)·장비뿐임을 분리 표시",
+        "한국어·영문 전환(?lang=en), 모바일 지원, 설치·로그인 없음"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "웹툴 허브", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "POE2 캠페인 영구보상 체크리스트", "item": "https://loodatools.com/poe2-campaign-check/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무기 세트 패시브 스킬 포인트 24는 어디서 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1.0 캠페인은 Book of Specialisation 계열 보상 12개를 주고, 하나가 무기 세트 패시브 스킬 포인트 2개입니다. 6개 막마다 2개씩(액트당 4포인트) 나와 합계 24포인트입니다. 액트1 크로우벨·우나의 류트, 액트2 카발라·최종 편지, 액트3 실버피스트·아고라트 제단, 액트4 미스트 셰라우드 토브·히네코라 문신, 액트5 트락스·아르만도, 액트6 오리아나·지구라트의 도랴니가 출처입니다. 이 포인트는 무기 세트(무기 교체 슬롯)에만 쓰는 패시브 포인트이며, 일반 패시브 포인트와 별도로 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "캠페인 보상을 놓치면 되돌릴 수 없나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "액트를 지나도 월드맵에서 그 지역으로 되돌아가 받을 수 있습니다. 다만 지역 레벨은 처음 방문했을 때 그대로라서, 엔드게임에 진입한 뒤 되돌아가면 경험치·드롭은 거의 의미가 없고 보상만 챙기는 셈이 됩니다. 문제는 '무엇을 놓쳤는지 모른다'는 점이라, 1.0에서는 패시브 스킬 화면 가운데 링에 캐릭터 보너스가 모두 표시되고 월드맵의 미수령 보상에 아이콘이 붙습니다. 이 페이지 체크리스트는 어느 액트에서 무엇이 빠졌는지 대조하는 용도입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "저항 75%를 맞췄는데 왜 계속 죽나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "75%는 화염·냉기·번개 세 원소의 기본 상한이고, 카오스 피해는 별도 저항입니다. 카오스 저항은 캠페인 페널티를 받지 않지만 장비로만 올릴 수 있어 초반에 0%나 마이너스가 되기 쉽습니다. 또 적의 저항 관통·노출·원소 약화 저주는 표시 저항에서 다시 깎이므로, 지도에서는 75%에 여유분(초과 저항)을 두는 편이 안전합니다. 마지막으로 물리 피해는 저항이 아니라 방어도·회피·막기로 막습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "무기에 저항 룬을 넣으면 왜 저항이 안 오르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Desert·Glacial·Storm 룬은 넣는 부위에 따라 효과가 다릅니다. 방어구 계열(투구·갑옷·장갑·장화·방패·집중구)에서는 각각 화염·냉기·번개 저항 +10/14/18/22%로 적용되지만, 무기에 넣으면 같은 룬이 원소 피해 추가로 바뀝니다. 그래서 저항을 채우는 소켓은 방어구 쪽이고, 무기 소켓은 능력치 룬(Robust·Adept·Resolve)이나 피해 룬 자리입니다. 이 계산기가 방어구 소켓과 무기 소켓을 나눠 받는 이유입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "룬 티어는 무엇을 기준으로 고르나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "저항 룬은 레서(Lv1) +10%, 기본(Lv15) +14%, 상급(Lv30) +18%, 완전(Lv50) +22%입니다. 능력치 룬은 레서 +6, 기본 +9, 상급 +12, 완전 +15입니다. 소켓 수가 부족하면 높은 티어로 한 칸에 더 많은 저항을 넣고, 소켓은 남는데 초과 저항이 크면 낮은 티어로 바꿔 낭비를 줄입니다. 계산기에서 티어를 바꾸면 배치가 바로 다시 계산됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "소켓은 어떻게 늘리나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Artificer's Orb가 방어구·무기에 룬 소켓을 하나 추가합니다. 갑옷과 양손 무기는 최대 2개, 그 밖의 방어구와 한손 무기는 최대 1개까지이고, 화살통과 장신구(반지·목걸이·벨트)는 이 오브로 소켓을 만들 수 없습니다. 소켓이 있는 장비를 해체 벤치에서 분해하면 Artificer's Shard가 나오고 10개가 오브 1개가 됩니다. 타락(Vaal Orb)이나 예외 등급 베이스로 한도를 넘는 소켓이 붙기도 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "여기 숫자와 게임 화면이 다르면 어느 쪽이 맞나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "게임 캐릭터 창이 항상 우선입니다. 이 페이지의 저항 페널티 표는 1.0 게임 데이터와 커뮤니티 집계를 따른 것이고, GGG의 1.0.0 패치노트에는 단계별 수치가 명시되지 않았습니다. 그래서 계산기는 표시 저항을 직접 입력받아 부족분을 계산하고, 페널티는 '장비 총합 환산'과 '다음 액트 예비'를 알려 주는 참고값으로만 씁니다. 계산기 입력은 진행 단계를 직접 고르거나 예비 저항을 끄고 켜서 조정할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 서버로 전송되나요? 계정 정보를 넣어도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 체크 상태와 계산기 값은 이 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. 계정·비밀번호·캐릭터명을 넣을 필요도 없습니다. 페이지에는 방문 통계용 GA4 스크립트만 있고, 값을 지우려면 체크리스트의 '체크 초기화'를 누르거나 브라우저 저장 데이터를 삭제하면 됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0a0d14;--card:#121a2b;--card2:#162033;--line:#24314a;--text:#e8eefc;--muted:#93a2bd;--gold:#f5b942;--cyan:#6ee7ff;--green:#4ade80;--red:#f87171;--purple:#c084fc;--fire:#ff7a45;--cold:#6fb7ff;--light:#ffd84a;--chaos:#b98cff;--str:#ff8f7a;--dex:#7ee0a6;--int:#9db8ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 520px at 50% -10%,#1a2338 0,var(--bg) 62%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Roboto,sans-serif;line-height:1.65;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#0d1420;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.92em}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(10,13,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:700;font-size:14px;white-space:nowrap}
+.brand .mark{font-size:19px}
+.nav{display:flex;align-items:center;gap:11px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:2px}
+.lang-btn{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer}
+.lang-btn[aria-pressed="true"]{background:#1d2b45;color:var(--text)}
+.hero{padding:30px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--gold);background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.32);border-radius:999px;padding:4px 11px}
+h1{font-size:clamp(23px,3.6vw,35px);line-height:1.28;margin:13px 0 10px;letter-spacing:-.01em}
+h1 .hl{color:var(--cyan)}
+h1 span+span{margin-left:.28em}
+.lede{color:#c8d4ea;font-size:14.5px;margin:0 0 14px;max-width:78ch}
+.lede b{color:var(--text)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 16px}
+.chips li{font-size:12px;color:#c3d0e6;background:#141d2f;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.keynums{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 4px}
+.keynums div{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.keynums b{display:block;font-size:19px;color:var(--gold);line-height:1.2}
+.keynums span{font-size:11.5px;color:var(--muted)}
+@media(max-width:560px){.keynums{grid-template-columns:repeat(2,1fr)}
+.nav a[href="/poe2-calc/"],.nav a[href="/poe2-loot-filter/"],.nav a[href="/poe2-item-eval/"]{display:none}
+.topbar-in{padding:7px 12px}
+.hero{padding:18px 0 6px}}
+.sec{margin-top:22px}
+h2{font-size:19px;margin:26px 0 8px}
+h3{font-size:15.5px;margin:18px 0 8px}
+h4{font-size:14px;margin:14px 0 4px;color:#dbe6fa}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.tab{flex:1 1 200px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 13px;color:var(--muted);cursor:pointer;font:inherit}
+.tab span{display:block;color:var(--text);font-weight:800;font-size:14px}
+.tab small{font-size:11.5px}
+.tab[aria-selected="true"]{border-color:rgba(110,231,255,.5);background:linear-gradient(180deg,#16233a,#121a2b);box-shadow:0 0 0 1px rgba(110,231,255,.18) inset}
+.tab[aria-selected="true"] span{color:var(--cyan)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prog{flex:1 1 220px;min-width:180px}
+.prog-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+.prog-line b{color:var(--text)}
+.bar{position:relative;height:9px;background:#0d1420;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2b8a5e,#4ade80);border-radius:999px;display:block}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{font-size:12px;background:#101a2a;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.fchip[aria-pressed="true"]{background:#1d2b45;color:var(--text);border-color:#3a5177}
+.btn{font:inherit;font-size:12.5px;font-weight:700;background:#16233a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:#3a5177}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn.pri{background:linear-gradient(180deg,#1f4d63,#173a4c);border-color:#2f6d88;color:#dff6ff}
+.save-state{font-size:11.5px;color:var(--muted)}
+.act{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.act:first-of-type{border-top:0;padding-top:0}
+.act-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.act-head h3{margin:0;font-size:15px}
+.act-head .lv{font-size:11.5px;color:var(--muted)}
+.act-prog{margin-left:auto;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.act-prog.done{color:#8ef0b4;border-color:#2f6d4d;background:rgba(74,222,128,.08)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:8px 9px;border-radius:11px;border:1px solid transparent;cursor:pointer}
+.row:hover{background:#101a2a}
+.row input{margin:3px 0 0;width:17px;height:17px;accent-color:#4ade80;flex:0 0 auto}
+.row.done{background:rgba(74,222,128,.05)}
+.row.done .row-area{color:var(--muted)}
+.row.done .row-how{text-decoration:line-through;text-decoration-color:#3c6b52;color:#a9bdd6}
+.rmain{flex:1 1 auto;min-width:0}
+.row-area{font-weight:700;font-size:13.5px}
+.row-area .lvl{font-weight:600;font-size:11px;color:var(--muted);margin-left:6px}
+.row-how{display:block;font-size:13px;color:#c8d4ea}
+.row-tip{display:block;font-size:11.5px;color:#8d9cb8;margin-top:2px}
+.rw{flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:8px;padding:3px 8px;white-space:nowrap;border:1px solid var(--line)}
+.rw.points{color:#ffd88a;background:rgba(245,185,66,.1);border-color:rgba(245,185,66,.3)}
+.rw.res{color:#9fd7ff;background:rgba(111,183,255,.1);border-color:rgba(111,183,255,.3)}
+.rw.spirit{color:#c4b1ff;background:rgba(185,140,255,.1);border-color:rgba(185,140,255,.3)}
+.rw.life{color:#8ef0b4;background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.28)}
+.rw.mana{color:#8fd6ff;background:rgba(110,199,255,.08);border-color:rgba(110,199,255,.26)}
+.rw.charm{color:#f0b6d8;background:rgba(240,182,216,.09);border-color:rgba(240,182,216,.28)}
+.rw.choice,.rw.unlock{color:#b6c4dc;background:rgba(147,162,189,.09);border-color:rgba(147,162,189,.26)}
+.rw.ascend{color:#f6c98a;background:rgba(246,201,138,.08);border-color:rgba(246,201,138,.26)}
+.rw.doubt{color:#ffb3b3;background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.32)}
+@media(max-width:560px){.row{flex-wrap:wrap}.rw{margin-left:27px}}
+.totals{margin-top:14px;background:#0f1825;border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.totals h4{margin:0 0 7px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.tgrid div{background:#121c2c;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.tgrid b{display:block;font-size:15px;color:var(--gold)}
+.tgrid span{font-size:11px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;color:var(--muted);font-weight:700}
+.field input,.field select{font:inherit;font-size:14px;background:#0d1420;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+.field input:focus,.field select:focus{outline:2px solid rgba(110,231,255,.35);border-color:#3a6f88}
+.hint{font-size:11.5px;color:#8d9cb8;margin:6px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12px;font-weight:700;background:transparent;color:var(--muted);border:0;padding:7px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1d2b45;color:var(--text)}
+.block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.block h4{margin:0 0 8px}
+.rescards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin-top:12px}
+.rescard{background:#0f1825;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.rc-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.rc-top b{font-size:13.5px;color:var(--text)}
+.rc-val{font-size:17px;font-weight:800;color:var(--text)}
+.rescard .bar{margin:6px 0 5px}
+.rescard .bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#93a2bd;display:block}
+.rc-meta{font-size:11.5px;color:var(--muted)}
+.rc-meta b{color:var(--green)}
+.rc-meta.bad b{color:var(--red)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.sock{font-size:11px;font-weight:800;border-radius:8px;padding:5px 8px;border:1px dashed var(--line);color:#6e7f9c;min-width:44px;text-align:center}
+.sock.on{border-style:solid;color:#08121c}
+.sock.fire{background:#ff9d78;border-color:#ff7a45}
+.sock.cold{background:#9ed0ff;border-color:#6fb7ff}
+.sock.light{background:#ffe58a;border-color:#ffd84a}
+.sock.str{background:#ffb3a3;border-color:#ff8f7a}
+.sock.dex{background:#a7efc3;border-color:#7ee0a6}
+.sock.int{background:#bccdff;border-color:#9db8ff}
+.sock.chaos{background:#d0b4ff;border-color:#b98cff}
+.plan{list-style:none;padding:0;margin:8px 0 0}
+.plan li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed #1e2a40}
+.plan li:last-child{border-bottom:0}
+.plan li b{color:var(--text)}
+.plan li span{color:var(--muted);font-size:12px;text-align:right}
+.warn{margin:8px 0 0;padding:9px 11px;border-radius:11px;font-size:12.5px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.07);color:#ffc9c9}
+.ok{margin:8px 0 0;padding:9px 11px;border-radius:11px;font-size:12.5px;border:1px solid rgba(74,222,128,.3);background:rgba(74,222,128,.07);color:#bff5d1}
+.note{margin:8px 0 0;padding:9px 11px;border-radius:11px;font-size:12.5px;border:1px solid rgba(110,231,255,.25);background:rgba(110,231,255,.06);color:#bfe9f5}
+.summary{font-size:14px;font-weight:700;color:#dbe9ff;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:12px}
+tbody tr:hover{background:#101a2a}
+.tblwrap{overflow-x:auto}
+.limits{margin:6px 0 0;padding-left:18px;font-size:13px;color:#c2cfe4}
+.limits li{margin:3px 0}
+.faq{margin-top:6px}
+.faq details{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin-bottom:8px}
+.faq summary{font-weight:700;font-size:13.5px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";float:right;color:var(--muted)}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:8px 0 0;font-size:13px;color:#c8d4ea}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:8px}
+.kit a{display:block;background:#111a29;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text)}
+.kit a:hover{border-color:#3a5177;text-decoration:none}
+.kit b{display:block;font-size:13.5px;color:var(--cyan)}
+.kit small{font-size:11.5px;color:var(--muted)}
+.ad-slot{display:block;margin:26px auto;padding:0;clear:both;text-align:center}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
+.eat{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+.eat-row{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px}
+.eat-tag{font-weight:800;color:#b9c7dd;background:#141d2f;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.eat b{color:#c8d4ea;font-weight:700}
+.eat-note{margin:0;font-size:11.5px;color:#7f8ea8}
+.foot{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+.foot .links{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:6px}
+.foot a{color:#a8b8d2}
+details.upd{margin-top:14px;background:#0f1825;border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+details.upd summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none}
+details.upd summary::-webkit-details-marker{display:none}
+details.upd summary::after{content:"＋";float:right;color:var(--muted)}
+details.upd[open] summary::after{content:"－"}
+details.upd div{font-size:12.5px;color:#c2cfe4;margin-top:8px}
+.src{font-size:12px;color:#8d9cb8;margin:4px 0}
+.en-only,.ko-only{display:none}
+html[lang="en"] .ko-only{display:none}
+html[lang="en"] .en-only{display:block}
+html[lang="ko"] .en-only{display:none}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">⚔️</span><span data-i18n="brand">POE2 캠페인 체크</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" data-i18n="nav-all">전체 도구</a>
+      <a href="/poe2-calc/" data-i18n="nav-calc">POE2 계산기</a>
+      <a href="/poe2-loot-filter/" data-i18n="nav-filter">루팅 필터</a>
+      <a href="/poe2-item-eval/" data-i18n="nav-item">아이템 판독기</a>
+      <a href="#guide" data-i18n="nav-guide">가이드</a>
+      <a href="#faq" data-i18n="nav-faq">FAQ</a>
+      <span class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <span class="eyebrow" data-i18n="eyebrow">POE 2 1.0 정식 · 게임 데이터 2026-12-18 기준</span>
+    <h1><span data-i18n="h1a">영구보상 29개,</span> <span class="hl" data-i18n="h1b">놓친 것 30초에 찾고</span> <span data-i18n="h1c">남은 소켓에 룬 배치까지</span></h1>
+    <p class="lede" data-i18n-html="lede">캠페인에서 놓친 <b>영구보상</b>은 되돌아가면 받을 수 있지만, 무엇을 놓쳤는지 찾는 게 일입니다. 1.0(6막) 기준 영구보상을 <b>액트 순서대로 29개</b> 정리했고, 체크 상태는 <b>브라우저에 자동 저장</b>됩니다. 두 번째 탭은 <b>저항·능력치 룬 소켓 테트리스</b> — 캐릭터 창에 보이는 저항과 빈 소켓 수만 넣으면 <b>Desert·Glacial·Storm 룬을 몇 개, 어디에</b> 박아야 75% 캡에 닿는지 계산합니다. 설치·로그인 없음, 한국어·영문.</p>
+    <ul class="chips">
+      <li data-i18n="chip1">영구보상 29개 체크</li>
+      <li data-i18n="chip2">무기 세트 패시브 24pt</li>
+      <li data-i18n="chip3">저항 룬 테트리스</li>
+      <li data-i18n="chip4">자동 저장</li>
+      <li data-i18n="chip5">KO / EN</li>
+    </ul>
+    <div class="keynums">
+      <div><b>24 pt</b><span data-i18n="k1">Book of Specialisation 12권</span></div>
+      <div><b>+100</b><span data-i18n="k2">정신력 (해골 3개: 30·30·40)</span></div>
+      <div><b>+30%</b><span data-i18n="k3">고정 원소 저항 (10·10·10)</span></div>
+      <div><b>+15%</b><span data-i18n="k4">조상 문신 저항 최대치</span></div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
+
+  <section class="sec" aria-labelledby="tool-h">
+    <h2 id="tool-h" data-i18n="tool-h">도구</h2>
+    <p class="sub" data-i18n="tool-sub">탭을 골라 쓰세요. 체크와 입력값은 이 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" data-tab="check" aria-selected="true" aria-controls="panel-check">
+        <span data-i18n="tab1">① 캠페인 영구보상 체크리스트</span><small data-i18n="tab1-s">액트 1~6 · 놓친 것 대조 · 자동 저장</small>
+      </button>
+      <button type="button" class="tab" role="tab" data-tab="rune" aria-selected="false" aria-controls="panel-rune">
+        <span data-i18n="tab2">② 저항·능력치 룬 소켓 테트리스</span><small data-i18n="tab2-s">빈 소켓 → 필요한 룬 개수·배치</small>
+      </button>
+    </div>
+
+    <!-- ============ TAB 1 : CHECKLIST ============ -->
+    <div class="card" id="panel-check" data-panel="check" role="tabpanel">
+      <div class="toolbar">
+        <div class="prog">
+          <div class="prog-line"><span data-i18n="prog-label">캠페인 보상</span><b><span id="done-count">0</span> / <span id="total-count">29</span> <span data-i18n="prog-unit">완료</span></b></div>
+          <div class="bar"><i id="prog-fill" style="width:0%"></i></div>
+          <div class="save-state" id="save-state" data-i18n="save-idle">체크하면 자동 저장됩니다</div>
+        </div>
+        <div class="filters" role="group" aria-label="filter">
+          <button type="button" class="fchip" data-filter="all" aria-pressed="true" data-i18n="f-all">전체</button>
+          <button type="button" class="fchip" data-filter="points" aria-pressed="false" data-i18n="f-points">패시브</button>
+          <button type="button" class="fchip" data-filter="res" aria-pressed="false" data-i18n="f-res">저항</button>
+          <button type="button" class="fchip" data-filter="spirit" aria-pressed="false" data-i18n="f-spirit">정신력</button>
+          <button type="button" class="fchip" data-filter="life" aria-pressed="false" data-i18n="f-life">생명·마나</button>
+          <button type="button" class="fchip" data-filter="choice" aria-pressed="false" data-i18n="f-choice">선택·해금</button>
+          <button type="button" class="fchip" data-filter="todo" aria-pressed="false" data-i18n="f-todo">미완료만</button>
+        </div>
+        <div>
+          <button type="button" class="btn ghost" id="btn-reset" data-i18n="btn-reset">체크 초기화</button>
+        </div>
+      </div>
+
+      <div id="acts"></div>
+
+      <div class="totals">
+        <h4 data-i18n="tot-h">지금 체크 기준 확보 합계</h4>
+        <div class="tgrid">
+          <div><b id="t-points">0 / 24 pt</b><span data-i18n="t-points">무기 세트 패시브</span></div>
+          <div><b id="t-spirit">0 / 100</b><span data-i18n="t-spirit">정신력</span></div>
+          <div><b id="t-res">화 0 · 냉 0 · 번 0</b><span data-i18n="t-res">고정 원소 저항</span></div>
+          <div><b id="t-life">+0</b><span data-i18n="t-life">생명력 (평면)</span></div>
+          <div><b id="t-misc">—</b><span data-i18n="t-misc">생명% · 마나% · 매력</span></div>
+        </div>
+        <p class="hint" data-i18n="tot-hint">패시브 포인트는 Book of Specialisation 1권 = 2포인트로 계산합니다. 선택형 보상(문신·독액 등)은 체크만 하고 수치는 합계에 넣지 않습니다 — 무엇을 골랐는지에 따라 달라지기 때문입니다.</p>
+      </div>
+    </div>
+
+    <!-- ============ TAB 2 : RUNE CALC ============ -->
+    <div class="card" id="panel-rune" data-panel="rune" role="tabpanel" hidden>
+      <p class="sub" data-i18n="rune-sub">캐릭터 창(C)에 보이는 저항을 그대로 넣으세요. 표시 저항이 이미 페널티가 반영된 값이라, 계산은 '표시 → 75%까지 부족분'으로 하고 페널티는 참고용으로만 씁니다.</p>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="stage" data-i18n="l-stage">진행 단계 (페널티 참고)</label>
+          <select id="stage">
+            <option value="0">Act 1 (지역 레벨 1~15) · 0%</option>
+            <option value="-10">Act 2 (16~32) · −10%</option>
+            <option value="-20">Act 3 (33~44) · −20%</option>
+            <option value="-30" selected>Act 4 (45~53) · −30%</option>
+            <option value="-40">Act 5 (54~59) · −40%</option>
+            <option value="-50">Act 6 (60~64) · −50%</option>
+            <option value="-60">지도·엔드게임 (65+) · −60%</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="target" data-i18n="l-target">목표 저항 (기본 75%)</label>
+          <input id="target" type="number" inputmode="numeric" value="75" min="0" max="90" step="1">
+        </div>
+      </div>
+
+      <div class="block">
+        <h4 data-i18n="h-cur">지금 캐릭터 창 표시 저항 (%)</h4>
+        <div class="grid2">
+          <div class="field"><label for="cur-fire" data-i18n="l-fire">화염</label><input id="cur-fire" type="number" inputmode="numeric" value="61" step="1"></div>
+          <div class="field"><label for="cur-cold" data-i18n="l-cold">냉기</label><input id="cur-cold" type="number" inputmode="numeric" value="61" step="1"></div>
+          <div class="field"><label for="cur-light" data-i18n="l-light">번개</label><input id="cur-light" type="number" inputmode="numeric" value="47" step="1"></div>
+          <div class="field"><label for="cur-chaos" data-i18n="l-chaos">카오스</label><input id="cur-chaos" type="number" inputmode="numeric" value="-20" step="1"></div>
+        </div>
+        <p class="hint" data-i18n="h-cur-hint">화면에 마이너스가 보이면 마이너스로 넣으세요. 저항은 음수에서도 그대로 계산됩니다.</p>
+      </div>
+
+      <div class="block">
+        <h4 data-i18n="h-attr">능력치 — 젬 요구치까지 계산 (선택)</h4>
+        <div class="grid3">
+          <div class="field"><label for="cur-str" data-i18n="l-str">현재 힘</label><input id="cur-str" type="number" inputmode="numeric" value="0" step="1"></div>
+          <div class="field"><label for="cur-dex" data-i18n="l-dex">현재 민첩</label><input id="cur-dex" type="number" inputmode="numeric" value="0" step="1"></div>
+          <div class="field"><label for="cur-int" data-i18n="l-int">현재 지능</label><input id="cur-int" type="number" inputmode="numeric" value="0" step="1"></div>
+          <div class="field"><label for="need-str" data-i18n="l-nstr">필요 힘</label><input id="need-str" type="number" inputmode="numeric" value="0" step="1"></div>
+          <div class="field"><label for="need-dex" data-i18n="l-ndex">필요 민첩</label><input id="need-dex" type="number" inputmode="numeric" value="0" step="1"></div>
+          <div class="field"><label for="need-int" data-i18n="l-nint">필요 지능</label><input id="need-int" type="number" inputmode="numeric" value="0" step="1"></div>
+        </div>
+        <p class="hint" data-i18n="h-attr-hint">젬 툴팁 아래쪽 '요구 사항'의 능력치를 넣으세요. 부족분만큼 Robust(힘)·Adept(민첩)·Resolve(지능) 룬을 배치합니다. 능력치 룬은 무기 소켓에도 들어가므로 무기 칸을 먼저 씁니다.</p>
+      </div>
+
+      <div class="block">
+        <h4 data-i18n="h-sock">빈 룬 소켓</h4>
+        <div class="grid2">
+          <div class="field"><label for="sock-armour" data-i18n="l-sa">방어구·방패 소켓 (0~6)</label><input id="sock-armour" type="number" inputmode="numeric" value="5" min="0" max="8" step="1"></div>
+          <div class="field"><label for="sock-weapon" data-i18n="l-sw">무기 소켓 (0~2)</label><input id="sock-weapon" type="number" inputmode="numeric" value="0" min="0" max="4" step="1"></div>
+        </div>
+        <p class="hint" data-i18n="h-sock-hint">갑옷 2 + 투구·장갑·장화·방패 각 1 = 방어구 최대 6. 양손 무기·활 2, 한손 무기 1. 저항 룬은 방어구 소켓에서만 저항으로 적용되고, 무기에 넣으면 원소 피해가 됩니다.</p>
+      </div>
+
+      <div class="block">
+        <h4 data-i18n="h-tier">룬 티어</h4>
+        <div class="seg" id="tier-seg" role="group" aria-label="rune tier">
+          <button type="button" data-tier="0" aria-pressed="false">레서 Lv1</button>
+          <button type="button" data-tier="1" aria-pressed="true">기본 Lv15</button>
+          <button type="button" data-tier="2" aria-pressed="false">상급 Lv30</button>
+          <button type="button" data-tier="3" aria-pressed="false">완전 Lv50</button>
+        </div>
+        <p class="hint" data-i18n="h-tier-hint">저항 +10 / +14 / +18 / +22%, 능력치 +6 / +9 / +12 / +15. 소켓이 모자라면 높은 티어, 초과가 크면 낮은 티어가 이득입니다.</p>
+      </div>
+
+      <details class="upd">
+        <summary data-i18n="stock-sum">보유 룬 수량 제한 · 소울 코어 (기본: 충분)</summary>
+        <div>
+          <div class="grid3" style="margin-top:6px">
+            <div class="field"><label for="st-desert">Desert (화염)</label><input id="st-desert" type="number" value="12" min="0" max="20"></div>
+            <div class="field"><label for="st-glacial">Glacial (냉기)</label><input id="st-glacial" type="number" value="12" min="0" max="20"></div>
+            <div class="field"><label for="st-storm">Storm (번개)</label><input id="st-storm" type="number" value="12" min="0" max="20"></div>
+            <div class="field"><label for="st-robust">Robust (힘)</label><input id="st-robust" type="number" value="12" min="0" max="20"></div>
+            <div class="field"><label for="st-adept">Adept (민첩)</label><input id="st-adept" type="number" value="12" min="0" max="20"></div>
+            <div class="field"><label for="st-resolve">Resolve (지능)</label><input id="st-resolve" type="number" value="12" min="0" max="20"></div>
+            <div class="field"><label for="st-cita">Soul Core of Citaqualotl (모든 원소 +6%)</label><input id="st-cita" type="number" value="0" min="0" max="3"></div>
+            <div class="field"><label for="st-tacati">Soul Core of Tacati (카오스 +13%)</label><input id="st-tacati" type="number" value="0" min="0" max="3"></div>
+            <div class="field"><label for="chaos-target" data-i18n="l-chaos-target">카오스 목표 (0 = 계산 안 함)</label><input id="chaos-target" type="number" inputmode="numeric" value="0" min="0" max="75"></div>
+          </div>
+          <p class="hint" data-i18n="stock-hint">소울 코어도 같은 소켓에 들어가고, 룬과 서로 교체됩니다(교체하면 먼저 넣은 것은 파괴). 카오스 저항은 룬이 없어 Tacati·장비로만 올릴 수 있습니다.</p>
+        </div>
+      </details>
+
+      <div class="block">
+        <h4 id="h-plan" data-i18n="h-plan">계산 결과</h4>
+        <div class="rescards" id="rescards"></div>
+        <div class="summary" id="summary"></div>
+        <div id="sockets-armour-wrap">
+          <p class="hint" style="margin-top:10px" data-i18n="h-strip-a">방어구 소켓</p>
+          <div class="strip" id="strip-armour"></div>
+        </div>
+        <div id="sockets-weapon-wrap">
+          <p class="hint" data-i18n="h-strip-w">무기 소켓</p>
+          <div class="strip" id="strip-weapon"></div>
+        </div>
+        <p class="hint" style="margin-top:10px" data-i18n="h-planlist">배치 계획</p>
+        <ul class="plan" id="plan"></ul>
+        <div id="advice"></div>
+        <p style="margin-top:12px"><button type="button" class="btn pri" id="btn-copy" data-i18n="btn-copy">계획 복사</button> <span class="save-state" id="copy-state"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
+
+  <!-- ============ GUIDE ============ -->
+  <section class="sec" id="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h" data-i18n="guide-h">1.0 캠페인 영구보상, 어디서 무엇을 챙기나</h2>
+    <p class="sub" data-i18n="guide-sub">1.0은 6막 구조로 바뀌었고, 인터루드(0.5의 4·5번째 구간)는 사라졌습니다. 아래 표는 1.0 게임 데이터(poe2db·poe2wiki)와 1.0 가이드 두 곳을 교차 확인한 결과입니다.</p>
+
+    <div class="card">
+      <h4 data-i18n="g1-h">한 줄 요약 — 완주 캐릭터가 가져야 하는 숫자</h4>
+      <p class="sub" data-i18n-html="g1-p">무기 세트 패시브 <b>24포인트</b>(Book of Specialisation 12권 × 2), 정신력 <b>+100</b>(해골 3개), 고정 원소 저항 <b>+30%</b>(냉기 10·번개 10·화염 10), 조상 문신으로 저항 <b>최대 +15%</b> 또는 능력치 +15, 최대 생명력 <b>+20</b>과 <b>+5%</b>, 최대 마나 <b>+5%</b>, 매력 슬롯 <b>+1</b>. 이 숫자와 내 캐릭터를 비교하면 놓친 것이 있는지 30초에 판정됩니다.</p>
+
+      <h4 data-i18n="g2-h">놓친 보상 확인하는 3가지 방법</h4>
+      <p class="sub" data-i18n-html="g2-p1"><b>① 패시브 스킬 화면의 가운데 링.</b> 1.0부터 캠페인 보너스가 패시브 트리 가운데 링에 전부 모여 표시됩니다. 선택형 보너스(문신·독액·플라스크 회복 등)는 여기서 <b>무료로 다시 고를 수 있습니다</b> — 즉 '선택을 잘못했다'는 걱정은 접어도 됩니다.</p>
+      <p class="sub" data-i18n-html="g2-p2"><b>② 월드맵의 미수령 표시.</b> 월드맵에서 아직 받지 않은 보상 지점에 아이콘이 붙습니다. 액트를 지나도 그 지역으로 되돌아갈 수 있지만, 지역 레벨은 처음 방문했을 때 값으로 고정입니다. 즉 되돌아가서 '보상만' 챙기는 형태가 됩니다.</p>
+      <p class="sub" data-i18n-html="g2-p3"><b>③ 이 페이지 체크리스트.</b> 액트별로 순서대로 체크해 두면 다음 캐릭터에서 어디를 지나칠지 미리 알 수 있습니다. 체크는 브라우저에 저장되니 부캐 키울 때 다시 열어 '아직 안 한 것'만 보면 됩니다.</p>
+
+      <h4 data-i18n="g3-h">가장 많이 놓치는 다섯 곳</h4>
+      <ul class="limits">
+        <li data-i18n="g3-1">액트1 Freythorn의 <b>Gembloom Skull</b>(정신력 +30) — 사냥터 밖 사이드 지역입니다.</li>
+        <li data-i18n="g3-2">액트2 Keth의 <b>Kabala</b>(패시브 2pt) — 길을 막지 않아 그냥 지나칩니다.</li>
+        <li data-i18n="g3-3">액트3 Azak Bog의 <b>Gemrot Skull</b>(정신력 +30) — 막다른 길 끝입니다.</li>
+        <li data-i18n="g3-4">액트5 Blighted Crypt의 <b>Gemcrust Skull</b>(정신력 +40) — 1.0에서 가장 자주 빠지는 보상으로 꼽힙니다.</li>
+        <li data-i18n="g3-5">액트5 Den of Pleasure의 책, 액트4 Eye of Hinekora의 <b>Navali's Rest</b>(마나 5%), 액트6 Oriana의 책(드롭까지 시간이 걸림).</li>
+      </ul>
+
+      <h4 data-i18n="g4-h">1.0에서 달라진 점</h4>
+      <p class="sub" data-i18n-html="g4-p">① 4막 이후 인터루드가 사라지고 <b>5막·6막</b>이 들어왔습니다. 0.5 가이드의 '인터루드 보상(쿠라이 크로싱·크리어 빌리지 등)'은 1.0에 없습니다. ② 영구 보상이 <b>패시브 트리 가운데 링</b>에 모여 표시되고, 선택형은 무료 재선택이 됩니다. ③ 1.0.0 패치노트는 <b>액트별 저항 페널티 수치를 명시하지 않았습니다</b> — 그래서 커뮤니티 게임 데이터가 쓰는 표를 참고로 싣고, 계산은 캐릭터 창 표시값을 기준으로 합니다.</p>
+    </div>
+
+    <h2 id="resist-h" data-i18n="resist-h">저항 페널티와 75% 캡 — 계산 원리</h2>
+    <p class="sub" data-i18n-html="resist-sub">원소 저항은 1막엔 0%에서 시작하고, 액트가 바뀔 때마다 <b>−10%씩</b> 깎입니다. 캡은 75%로 고정인데 필요한 장비 총합은 계속 올라가서, <b>같은 장비라도 액트가 바뀌면 저항이 내려갑니다</b>. 카오스 저항은 이 페널티를 받지 않습니다.</p>
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th data-i18n="th-stage">구간</th><th data-i18n="th-lvl">지역 레벨</th><th data-i18n="th-pen">원소 저항 페널티</th><th data-i18n="th-need">75%에 필요한 장비 총합</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Act 1</td><td>1~15</td><td>0%</td><td>75%</td></tr>
+          <tr><td>Act 2</td><td>16~32</td><td>−10%</td><td>85%</td></tr>
+          <tr><td>Act 3</td><td>33~44</td><td>−20%</td><td>95%</td></tr>
+          <tr><td>Act 4</td><td>45~53</td><td>−30%</td><td>105%</td></tr>
+          <tr><td>Act 5</td><td>54~59</td><td>−40%</td><td>115%</td></tr>
+          <tr><td>Act 6</td><td>60~64</td><td>−50%</td><td>125%</td></tr>
+          <tr><td data-i18n="td-map">지도·엔드게임</td><td>65+</td><td>−60%</td><td>135%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" data-i18n="resist-note">표는 1.0 게임 데이터·커뮤니티 집계 기준입니다. GGG 1.0.0 패치노트에 단계별 수치가 없어, 경계 지역(3막 끝 Black Chambers = 45레벨, 5막 끝 = 60레벨)은 액트 표시보다 한 단계 먼저 적용될 수 있습니다. 최종 기준은 언제나 캐릭터 창입니다.</p>
+
+    <div class="card" style="margin-top:14px">
+      <h4 data-i18n="calc-h">'장비 총합'으로 생각하는 이유</h4>
+      <p class="sub" data-i18n-html="calc-p">캐릭터 창의 저항은 <b>장비 + 패시브 + 영구보상 − 페널티</b>입니다. 그래서 지도에서 75%를 맞추려면 장비 쪽에 135%가 있어야 하고, 다음 액트로 가면 −10%가 한 번 더 붙어 65%가 됩니다. 계산기는 표시 저항을 받아 부족분을 구하고, 동시에 <b>표시 + 페널티 = 장비 총합</b>을 보여 줘서 '룬으로 채울 몫'과 '장비로 채울 몫'을 나눠 볼 수 있게 합니다.</p>
+      <h4 data-i18n="cap-h">캡을 올리는 옵션을 쓰면 목표도 올라갑니다</h4>
+      <p class="sub" data-i18n-html="cap-p">최대 저항(예: 화염 최대 저항 +2%)을 쓰면 캡이 75%에서 77%로 올라갑니다. 그러면 필요한 장비 총합도 2% 늘어납니다. 계산기의 <b>목표 저항</b> 칸을 75에서 77로 바꾸면 같은 기준으로 다시 계산됩니다. 반대로 저항을 75% 위로 초과해 두면 저주·노출·관통에 대한 여유분이 됩니다.</p>
+    </div>
+
+    <h2 id="rune-h" data-i18n="rune-h">룬 소켓 테트리스 — 배치 규칙 5가지</h2>
+    <div class="card">
+      <ul class="limits">
+        <li data-i18n-html="r1"><b>1. 룬은 넣는 부위에 따라 효과가 바뀝니다.</b> Desert·Glacial·Storm 룬은 방어구 계열(투구·갑옷·장갑·장화·방패·집중구)에서 각각 화염·냉기·번개 저항 +10/14/18/22%가 되고, 무기에 넣으면 같은 룬이 <b>원소 피해 추가</b>로 바뀝니다. 저항을 채우는 소켓은 방어구 쪽입니다.</li>
+        <li data-i18n-html="r2"><b>2. 능력치 룬은 어디에나.</b> Robust(+힘)·Adept(+민첩)·Resolve(+지능)는 모든 장비에서 +6/9/12/15로 적용됩니다. 그래서 무기 소켓은 능력치 룬에 먼저 쓰고, 방어구 소켓은 저항에 남겨 두는 것이 이득입니다.</li>
+        <li data-i18n-html="r3"><b>3. 소켓은 한도가 있습니다.</b> 갑옷·양손 무기 최대 2, 그 밖의 방어구·한손 무기 최대 1, 화살통·장신구는 Artificer's Orb로 소켓을 만들 수 없습니다. 소켓이 있는 장비를 해체하면 Artificer's Shard 10개 → 오브 1개.</li>
+        <li data-i18n-html="r4"><b>4. 한 칸에 하나, 교체하면 파괴.</b> 룬·소울 코어·우상은 같은 소켓을 공유하고, 위에 다른 것을 넣으면 먼저 넣은 것이 파괴됩니다. 계획을 세운 뒤에 박으세요.</li>
+        <li data-i18n-html="r5"><b>5. 카오스는 룬이 없습니다.</b> 카오스 저항을 올리는 소켓재는 Soul Core of Tacati(+13%, 방어구)뿐이고 나머지는 장비 옵션·패시브입니다. 계산기는 카오스 목표를 0으로 두면 아예 계산에서 빼고, 값을 넣으면 필요한 Tacati 개수만 따로 보여 줍니다.</li>
+      </ul>
+    </div>
+
+    <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open><summary data-i18n="q1">무기 세트 패시브 스킬 포인트 24는 어디서 나오나요?</summary><p data-i18n-html="a1">1.0 캠페인은 Book of Specialisation 계열 보상 <b>12개</b>를 주고, 하나가 무기 세트 패시브 스킬 포인트 <b>2개</b>입니다. 6개 막마다 2개씩(액트당 4포인트) 나와 합계 24포인트입니다. 액트1 크로우벨·우나의 류트, 액트2 카발라·최종 편지, 액트3 실버피스트·아고라트 제단, 액트4 미스트 셰라우드 토브·히네코라 문신, 액트5 트락스·아르만도, 액트6 오리아나·지구라트의 도랴니가 출처입니다. 이 포인트는 <b>무기 세트(무기 교체 슬롯)</b>에만 쓰는 패시브 포인트로, 일반 패시브 포인트와 별도로 표시됩니다.</p></details>
+      <details><summary data-i18n="q2">캠페인 보상을 놓치면 되돌릴 수 없나요?</summary><p data-i18n-html="a2">액트를 지나도 월드맵에서 그 지역으로 되돌아가 받을 수 있습니다. 다만 지역 레벨은 처음 방문했을 때 그대로라서, 엔드게임에 진입한 뒤 되돌아가면 경험치·드롭은 거의 의미가 없고 보상만 챙기는 셈입니다. 문제는 '무엇을 놓쳤는지 모른다'는 점이라, 1.0에서는 패시브 스킬 화면 가운데 링에 캐릭터 보너스가 모두 표시되고 월드맵의 미수령 보상에 아이콘이 붙습니다. 이 페이지 체크리스트는 어느 액트에서 무엇이 빠졌는지 대조하는 용도입니다.</p></details>
+      <details><summary data-i18n="q3">저항 75%를 맞췄는데 왜 계속 죽나요?</summary><p data-i18n-html="a3">75%는 화염·냉기·번개 세 원소의 기본 상한이고, 카오스 피해는 별도 저항입니다. 카오스 저항은 캠페인 페널티를 받지 않지만 장비로만 올릴 수 있어 초반에 0%나 마이너스가 되기 쉽습니다. 또 적의 저항 관통·노출·원소 약화 저주는 표시 저항에서 다시 깎이므로, 지도에서는 75%에 여유분(초과 저항)을 두는 편이 안전합니다. 마지막으로 물리 피해는 저항이 아니라 방어도·회피·막기로 막습니다.</p></details>
+      <details><summary data-i18n="q4">무기에 저항 룬을 넣으면 왜 저항이 안 오르나요?</summary><p data-i18n-html="a4">Desert·Glacial·Storm 룬은 넣는 부위에 따라 효과가 다릅니다. 방어구 계열(투구·갑옷·장갑·장화·방패·집중구)에서는 각각 화염·냉기·번개 저항 +10/14/18/22%로 적용되지만, 무기에 넣으면 같은 룬이 원소 피해 추가로 바뀝니다. 그래서 저항을 채우는 소켓은 방어구 쪽이고, 무기 소켓은 능력치 룬(Robust·Adept·Resolve)이나 피해 룬 자리입니다. 이 계산기가 방어구 소켓과 무기 소켓을 나눠 받는 이유입니다.</p></details>
+      <details><summary data-i18n="q5">룬 티어는 무엇을 기준으로 고르나요?</summary><p data-i18n-html="a5">저항 룬은 레서(Lv1) +10%, 기본(Lv15) +14%, 상급(Lv30) +18%, 완전(Lv50) +22%입니다. 능력치 룬은 레서 +6, 기본 +9, 상급 +12, 완전 +15입니다. 소켓 수가 부족하면 높은 티어로 한 칸에 더 많은 저항을 넣고, 소켓은 남는데 초과 저항이 크면 낮은 티어로 바꿔 낭비를 줄입니다. 계산기에서 티어를 바꾸면 배치가 바로 다시 계산됩니다.</p></details>
+      <details><summary data-i18n="q6">소켓은 어떻게 늘리나요?</summary><p data-i18n-html="a6">Artificer's Orb가 방어구·무기에 룬 소켓을 하나 추가합니다. 갑옷과 양손 무기는 최대 2개, 그 밖의 방어구와 한손 무기는 최대 1개까지이고, 화살통과 장신구(반지·목걸이·벨트)는 이 오브로 소켓을 만들 수 없습니다. 소켓이 있는 장비를 해체 벤치에서 분해하면 Artificer's Shard가 나오고 10개가 오브 1개가 됩니다. 타락(Vaal Orb)이나 예외 등급 베이스로 한도를 넘는 소켓이 붙기도 합니다.</p></details>
+      <details><summary data-i18n="q7">여기 숫자와 게임 화면이 다르면 어느 쪽이 맞나요?</summary><p data-i18n-html="a7">게임 캐릭터 창이 항상 우선입니다. 이 페이지의 저항 페널티 표는 1.0 게임 데이터와 커뮤니티 집계를 따른 것이고, GGG의 1.0.0 패치노트에는 단계별 수치가 명시되지 않았습니다. 그래서 계산기는 표시 저항을 직접 입력받아 부족분을 계산하고, 페널티는 '장비 총합 환산'과 '다음 액트 예비'를 알려 주는 참고값으로만 씁니다. 진행 단계를 바꾸면 참고값이 함께 바뀝니다.</p></details>
+      <details><summary data-i18n="q8">입력한 값이 서버로 전송되나요? 계정 정보를 넣어도 되나요?</summary><p data-i18n-html="a8">아니요. 체크 상태와 계산기 값은 이 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. 계정·비밀번호·캐릭터명을 넣을 필요도 없습니다. 페이지에는 방문 통계용 GA4 스크립트만 있고, 값을 지우려면 체크리스트의 '체크 초기화'를 누르거나 브라우저 저장 데이터를 삭제하면 됩니다.</p></details>
+    </div>
+
+    <h2 data-i18n="limits-h">이 도구가 하지 않는 것</h2>
+    <ul class="limits">
+      <li data-i18n="lim1">빌드 DPS 계산 — 딜은 아이템 판독기·데드아이 실딜 계산기로 이어집니다.</li>
+      <li data-i18n="lim2">시세·거래 — 룬 가격은 거래소에서 확인하세요.</li>
+      <li data-i18n="lim3">저항 외 방어(방어도·회피·에너지 실드·막기) 계산 — 지금은 저항과 능력치만 다룹니다.</li>
+      <li data-i18n="lim4">한국어 클라이언트의 지역·보스 번역명 — 지역·보스 이름은 영문 클라이언트 표기 기준입니다. 같은 위치의 퀘스트를 찾아 대조하세요.</li>
+    </ul>
+
+    <h2 data-i18n="kit-h">POE2 툴 연결</h2>
+    <div class="kit">
+      <a href="/poe2-item-eval/"><b data-i18n="kit1-t">아이템 Ctrl+C 판독기</b><small data-i18n="kit1-d">저항·생명력·유효 점수, 1:1 교체 비교</small></a>
+      <a href="/poe2-calc/"><b data-i18n="kit2-t">커런시·크래프팅 계산기</b><small data-i18n="kit2-d">엑잘·디바인 환산, 제작 vs 직구</small></a>
+      <a href="/poe2-loot-filter/"><b data-i18n="kit3-t">한국어 루팅 필터</b><small data-i18n="kit3-d">3단계 프리셋 → .filter 다운로드</small></a>
+      <a href="/poe2-deadeye-dps/"><b data-i18n="kit4-t">데드아이 보스 실딜</b><small data-i18n="kit4-d">관통·노출·감전 반영 보스 딜</small></a>
+    </div>
+
+    <details class="upd">
+      <summary data-i18n="upd-h">업데이트 기록 · 출처</summary>
+      <div>
+        <p style="margin:0 0 6px"><b>2026-12-18 첫 배포.</b> 1.0(6막) 캠페인 영구보상 29개 + 특수 4개(Verisium Remnant Boon) + 출처 이견 1개(액트4 Isle of Kin 번개 저항설)를 액트별 체크리스트로 넣고, localStorage 저장·필터·합계 집계를 붙였습니다. 저항·능력치 룬 소켓 테트리스(티어 4단계, 방어구/무기 소켓 분리, 소울 코어)와 저항 페널티 표, FAQ를 함께 넣었습니다.</p>
+        <p class="src" style="margin:8px 0 3px"><b>보상 목록 1차</b>: poe2db.tw <code>/us/Quest</code> · <code>/us/Quest_item</code>, poe2wiki.net <code>List_of_quest_rewards</code> · <code>Quest_item</code> (1.0).</p>
+        <p class="src" style="margin:0 0 3px"><b>교차 확인</b>: poecaddy.com/game-info/quest-rewards(게임 데이터 집계) · outputlag.com 1.0 체크리스트(2026-12-12) · pathofexile2guide.com/permanent-bonuses · maxroll.gg <code>permanent-stats-from-campaign</code>.</p>
+        <p class="src" style="margin:0 0 3px"><b>저항 페널티</b>: conquestcapped.com·raiddex.com 1.0 저항 가이드(지역 레벨 기준 표). GGG 1.0.0 패치노트에는 단계 수치 없음 — 표는 참고값으로 표기.</p>
+        <p class="src" style="margin:0 0 3px"><b>룬·소켓</b>: poe2db <code>Adept_Rune</code>·<code>Resolve_Rune</code>·<code>Soul_Core</code>, vaal.tools, poe2source.com runes-sockets(1.0 검증), poe2page 1.0 socketable 변경점, myrtana.net 소켓 한도.</p>
+      </div>
+    </details>
+  </section>
+
+  <aside class="eat">
+    <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-18">2026-12-18</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">poe2db·poe2wiki 1.0 게임 데이터 · Maxroll 캠페인 영구 스탯 · 1.0 가이드 3곳 교차 확인</span></span></p>
+    <p class="eat-note" data-i18n="eat-note">이 페이지는 Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 체크·입력값은 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+  </aside>
+
+  <footer class="foot">
+    <div class="links">
+      <a href="/" data-i18n="f-hub">전체 도구</a>
+      <a href="/poe2-item-eval/" data-i18n="f-item">아이템 판독기</a>
+      <a href="/poe2-calc/" data-i18n="f-calc">커런시 계산기</a>
+      <a href="/about/" data-i18n="f-about">소개</a>
+      <a href="/contact/" data-i18n="f-contact">문의</a>
+      <a href="/privacy/" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/terms/" data-i18n="f-terms">이용약관</a>
+    </div>
+    <div data-i18n="f-line">LoodaTools POE2 캠페인 영구보상 체크리스트 · 무료 · 브라우저에서만 계산, 업로드 없음</div>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   POE2 1.0 campaign permanent rewards + rune socket planner
+   Data: poe2db / poe2wiki Quest & Quest_item (1.0), Maxroll,
+   poecaddy game data, Output Lag 1.0 checklist (2026-12-12).
+   ============================================================ */
+(function(){
+'use strict';
+
+var LS_KEY='poe2cc.v1';
+
+/* ---------- campaign data ---------- */
+var ACTS=[
+ {n:1,title:{ko:'1막 · 클리어펠 ~ 오검 장원',en:'Act 1 · Clearfell to Ogham Manor'},lv:{ko:'지역 레벨 2~15',en:'area level 2–15'},rows:[
+  {id:'a1-1',area:'Clearfell',lvl:'2',kind:'res',gain:{res:{cold:10}},
+   how:{ko:'Beira of the Rotten Pack 처치 (선택 보스)',en:'Kill Beira of the Rotten Pack (optional boss)'},
+   chip:{ko:'냉기 저항 +10%',en:'+10% Cold Res'},gainTxt:{ko:'냉기 저항 +10%',en:'+10% cold resistance'}},
+  {id:'a1-2',area:'Hunting Grounds',lvl:'10',kind:'points',gain:{points:2},
+   how:{ko:'The Crowbell 처치',en:'Kill The Crowbell'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}},
+  {id:'a1-3',area:'Freythorn',lvl:'11',kind:'spirit',gain:{spirit:30},
+   how:{ko:'The King in the Mists 처치 → Gembloom Skull 사용',en:'Kill The King in the Mists, use Gembloom Skull'},
+   chip:{ko:'정신력 +30',en:'+30 Spirit'},gainTxt:{ko:'정신력 +30',en:'+30 Spirit'},
+   tip:{ko:'사냥터 밖 사이드 지역 — 가장 많이 놓치는 보상 중 하나.',en:'Off-path side zone; one of the most-skipped rewards.'}},
+  {id:'a1-4',area:'Ogham Farmlands',lvl:'12',kind:'points',gain:{points:2},
+   how:{ko:'Una의 류트를 찾아 Una에게 전달',en:'Find Una\'s Lute and deliver it to Una'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}},
+  {id:'a1-5',area:'Ogham Manor',lvl:'14–15',kind:'life',gain:{lifeFlat:20},
+   how:{ko:'Candlemass, the Living Rite 처치 → Candlemass\' Essence',en:'Kill Candlemass, the Living Rite'},
+   chip:{ko:'생명력 +20',en:'+20 Life'},gainTxt:{ko:'최대 생명력 +20',en:'+20 maximum Life'}}
+ ]},
+ {n:2,title:{ko:'2막 · 케스 ~ 데샤르 사막',en:'Act 2 · Keth to the Deshar desert'},lv:{ko:'지역 레벨 16~32',en:'area level 16–32'},rows:[
+  {id:'a2-1',area:'Keth',lvl:'21',kind:'points',gain:{points:2},
+   how:{ko:'Kabala, Constrictor Queen 처치',en:'Kill Kabala, Constrictor Queen'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'},
+   tip:{ko:'길을 막지 않아 그냥 지나치기 쉬운 보스.',en:'She does not block the path, so she is easy to skip.'}},
+  {id:'a2-2',area:'Valley of the Titans',lvl:'21',kind:'choice',gain:{charm:1},
+   how:{ko:'Kabala Clan Relic + Sun Clan Relic을 제단에 → 한쪽 편 선택',en:'Place the Kabala and Sun Clan relics on the altar, pick a side'},
+   chip:{ko:'매력 슬롯 +1',en:'+1 Charm Slot'},gainTxt:{ko:'매력 슬롯 +1 + (매력 충전 30% / 매력 효과 지속 30%) 택1 — 제단에서 교체 가능',en:'+1 charm slot plus 30% charm charges gained or 30% charm effect duration (swappable at the altar)'}},
+  {id:'a2-3',area:'Deshar',lvl:'28',kind:'points',gain:{points:2},
+   how:{ko:'Tradition\'s Toll — 탑 아래 시체의 Final Letter를 Shambrin에게 전달',en:'Tradition\'s Toll: deliver the Final Letter to Shambrin'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}},
+  {id:'a2-4',area:'The Spires of Deshar',lvl:'30',kind:'res',gain:{res:{light:10}},
+   how:{ko:'Sisters of Garukhan 비석 활성화',en:'Activate the Sisters of Garukhan shrine'},
+   chip:{ko:'번개 저항 +10%',en:'+10% Lightning Res'},gainTxt:{ko:'번개 저항 +10%',en:'+10% lightning resistance'}},
+  {id:'a2-5',area:'Trial of the Sekhemas',lvl:'22',kind:'ascend',gain:{},
+   how:{ko:'발발라의 바리아로 시험 완료 → 첫 승천 2포인트',en:'Complete the trial with Balbala\'s Barya: first 2 ascendancy points'},
+   chip:{ko:'승천 2pt',en:'2 ascendancy pts'},gainTxt:{ko:'첫 승천 포인트',en:'first ascendancy points'}}
+ ]},
+ {n:3,title:{ko:'3막 · 정글 ~ 아고라트',en:'Act 3 · jungle to Aggorat'},lv:{ko:'지역 레벨 33~44',en:'area level 33–44'},rows:[
+  {id:'a3-1',area:'Jungle Ruins',lvl:'34',kind:'points',gain:{points:2},
+   how:{ko:'Mighty Silverfist 처치',en:'Kill Mighty Silverfist'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}},
+  {id:'a3-2',area:'The Venom Crypts',lvl:'35',kind:'choice',gain:{},
+   how:{ko:'Corpse-snake Venom을 Servi에게 → 3가지 중 택1',en:'Take the Corpse-snake Venom to Servi, choose one of three'},
+   chip:{ko:'택1',en:'pick 1'},gainTxt:{ko:'스턴 임계 +25% / 원소 상태이상 임계 +30% / 마나 재생 +25% 중 택1',en:'25% stun threshold / 30% elemental ailment threshold / 25% mana regen (pick one)'}},
+  {id:'a3-3',area:'Jiquani\'s Machinarium',lvl:'37',kind:'res',gain:{res:{fire:10}},
+   how:{ko:'Blackjaw, the Remnant 처치 → The Flame Core',en:'Kill Blackjaw, the Remnant'},
+   chip:{ko:'화염 저항 +10%',en:'+10% Fire Res'},gainTxt:{ko:'화염 저항 +10%',en:'+10% fire resistance'}},
+  {id:'a3-4',area:'The Azak Bog',lvl:'40',kind:'spirit',gain:{spirit:30},
+   how:{ko:'Ignagduk, the Bog Witch 처치 → Gemrot Skull',en:'Kill Ignagduk, the Bog Witch'},
+   chip:{ko:'정신력 +30',en:'+30 Spirit'},gainTxt:{ko:'정신력 +30',en:'+30 Spirit'},
+   tip:{ko:'Matlan Waterways에서 이어지는 막다른 길 끝.',en:'Dead end off the Matlan Waterways.'}},
+  {id:'a3-5',area:'Aggorat',lvl:'44',kind:'points',gain:{points:2},
+   how:{ko:'Sacrificial Heart를 제단에서 바치기 (Sacrificial Dagger 소지)',en:'Sacrifice a Sacrificial Heart at the altar'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}},
+  {id:'a3-6',area:'The Molten Vault',lvl:'41',kind:'unlock',gain:{},
+   how:{ko:'Forgemaster의 망치를 Oswald에게 → 재련 벤치 + Artificer\'s Orb',en:'Bring the Forgemaster\'s hammer to Oswald: reforging bench + Artificer\'s Orb'},
+   chip:{ko:'해금',en:'unlock'},gainTxt:{ko:'재련 벤치 해금 + Artificer\'s Orb (룬 소켓 추가 수단)',en:'Reforging bench plus an Artificer\'s Orb (extra rune socket)'}},
+  {id:'a3-7',area:'The Temple of Chaos',lvl:'38',kind:'ascend',gain:{},
+   how:{ko:'Inscribed Ultimatum으로 Trial of Chaos 완료 → 승천 포인트',en:'Complete the Trial of Chaos with an Inscribed Ultimatum'},
+   chip:{ko:'승천',en:'ascendancy'},gainTxt:{ko:'두 번째 승천 경로',en:'second ascendancy route'}}
+ ]},
+ {n:4,title:{ko:'4막 · 킹스마치 ~ 할스 오브 더 데드',en:'Act 4 · Kingsmarch to the Halls of the Dead'},lv:{ko:'지역 레벨 45~53',en:'area level 45–53'},rows:[
+  {id:'a4-1',area:'Journey\'s End',lvl:'47',kind:'points',gain:{points:2},
+   how:{ko:'Dark Mists: Hartlin → Freya → Omniphobia → Tujen과 대화',en:'Dark Mists: Hartlin, free Freya, kill Omniphobia, talk to Tujen'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Mist-shrouded Tome (2pt)',en:'Mist-shrouded Tome (2 pts)'}},
+  {id:'a4-2',area:'Whakapanu Island',lvl:'46',kind:'choice',gain:{},
+   how:{ko:'Great White One 처치 → 지느러미를 Kaimana에게 → 택1',en:'Kill the Great White One, hand the fin to Kaimana, choose one'},
+   chip:{ko:'택1',en:'pick 1'},gainTxt:{ko:'Kaom\'s Lesson(방어도·회피·ES 30%) / Rakiata\'s Lesson(방어도 15% 원소 적용·편향·ES 재충전)',en:'Kaom\'s Lesson (30% armour/evasion/ES) or Rakiata\'s Lesson (hybrid defence set)'}},
+  {id:'a4-3',area:'Abandoned Prison',lvl:'46',kind:'choice',gain:{},
+   how:{ko:'감방의 Goddess of Justice 사용 → 택1 (재방문 교체 가능)',en:'Use the Goddess of Justice statue: pick one (swappable)'},
+   chip:{ko:'택1',en:'pick 1'},gainTxt:{ko:'플라스크 생명 회복 30% / 플라스크 마나 회복 30% 택1',en:'30% life or mana recovery from flasks'}},
+  {id:'a4-4',area:'Eye of Hinekora',lvl:'46',kind:'mana',gain:{manaPct:5},
+   how:{ko:'Navali의 시신 앞에서 추모 (Navali\'s Rest)',en:'Pay respects at Navali\'s Rest'},
+   chip:{ko:'마나 +5%',en:'+5% Mana'},gainTxt:{ko:'최대 마나 +5%',en:'5% increased maximum Mana'}},
+  {id:'a4-5',area:'Halls of the Dead',lvl:'47',kind:'points',gain:{points:2},
+   how:{ko:'Yama the White 처치 → Silver Coin을 Navali에게 (Trial of the Ancestors)',en:'Kill Yama the White, give the Silver Coin to Navali'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Tattoo of Hinekora (2pt)',en:'Tattoo of Hinekora (2 pts)'}},
+  {id:'a4-6',area:'Halls of the Dead',lvl:'47',kind:'res',gain:{res:{fire:5,cold:5,light:5},attr:15},
+   how:{ko:'Ngamahu·Tasalio·Tawhoa의 시험 → 빈 문신 3개를 각각 사용',en:'Complete the three trials and use each blank tattoo'},
+   chip:{ko:'문신 3개',en:'3 tattoos'},
+   gainTxt:{ko:'각 시험마다 화염/냉기/번개 저항 +5% 또는 힘/지능/민첩 +5 중 택1 (최대 저항 +15% 또는 능력치 +15)',en:'Each test: +5% to one resistance or +5 to one attribute (up to +15% resistance or +15 attributes)'},
+   tip:{ko:'합계에 저항 +15%로 계산했습니다. 능력치를 고르면 저항 대신 힘·지능·민첩으로 바뀝니다.',en:'Totals count these as +15% resistance; choosing attributes swaps that for stats.'}}
+ ]},
+ {n:5,title:{ko:'5막 · 오리아스',en:'Act 5 · Oriath'},lv:{ko:'지역 레벨 54~59',en:'area level 54–59'},rows:[
+  {id:'a5-1',area:'The Cisterns',lvl:'55',kind:'life',gain:{lifePct:5},
+   how:{ko:'Waterwheel의 Roach Nests 파괴 → Elwynian의 Mysterious Vial',en:'Destroy the Roach Nests on the waterwheel, drink the Mysterious Vial'},
+   chip:{ko:'생명력 +5%',en:'+5% Life'},gainTxt:{ko:'최대 생명력 +5%',en:'5% increased maximum Life'}},
+  {id:'a5-2',area:'The Grand Arena',lvl:'56',kind:'points',gain:{points:2},
+   how:{ko:'Dear Veronica: Thrax 처치 → Veronica를 Cedrus에게',en:'Dear Veronica: kill Thrax and return Veronica'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}},
+  {id:'a5-3',area:'Blighted Crypt',lvl:'58',kind:'spirit',gain:{spirit:40},
+   how:{ko:'Heart of the Blight 파괴 → Gemcrust Skull 사용',en:'Destroy the Heart of the Blight, use the Gemcrust Skull'},
+   chip:{ko:'정신력 +40',en:'+40 Spirit'},gainTxt:{ko:'정신력 +40',en:'+40 Spirit'},
+   tip:{ko:'1.0에서 가장 자주 빠지는 보상으로 꼽힙니다 — Hallowed Tombs에서 이어지는 지하.',en:'Called the most-skipped 1.0 reward; underground off the Hallowed Tombs.'}},
+  {id:'a5-4',area:'Den of Pleasure',lvl:'59',kind:'points',gain:{points:2},
+   how:{ko:'Pleasure and Pain: Armando, the Showman 처치',en:'Pleasure and Pain: kill Armando, the Showman'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}}
+ ]},
+ {n:6,title:{ko:'6막 · 오리아나의 꿈 ~ 지구라트',en:'Act 6 · Oriana\'s Dream to the Ziggurat'},lv:{ko:'지역 레벨 60~65',en:'area level 60–65'},rows:[
+  {id:'a6-1',area:'Oriana\'s Dream',lvl:'63',kind:'points',gain:{points:2},
+   how:{ko:'Church of the Fractured에서 Oriana, the Fractured 처치 → 책 드롭',en:'Kill Oriana, the Fractured at the Church of the Fractured (book drops)'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'},
+   tip:{ko:'드롭까지 시간이 걸릴 수 있습니다. 줍지 말고 나오지 마세요.',en:'The drop can take a while; do not leave without it.'}},
+  {id:'a6-2',area:'The Ziggurat Refuge',lvl:'65',kind:'points',gain:{points:2},
+   how:{ko:'The Beast 처치 후 Doryani와 첫 대화',en:'After killing The Beast, talk to Doryani for the first time'},
+   chip:{ko:'패시브 +2pt',en:'+2 pts'},gainTxt:{ko:'Book of Specialisation (2pt)',en:'Book of Specialisation (2 pts)'}}
+ ]}
+];
+
+var SPECIAL={
+ ko:'특수 — Verisium Remnant Boon (10룬 조합, 희귀)',
+ en:'Special — Verisium Remnant boons (rare 10-rune shapes)',
+ rows:[
+  {id:'s-1',area:'Expedition Remnant',lvl:'—',kind:'res',gain:{res:{fire:5,cold:5,light:5}},
+   how:{ko:'특정 10룬 조합으로 Remnant 각인 → Vorana\'s Boon',en:'Inscribe a specific 10-rune shape: Vorana\'s Boon'},
+   chip:{ko:'원소 +5% 전체',en:'+5% all elem'},gainTxt:{ko:'모든 원소 저항 +5%',en:'+5% to all elemental resistances'}},
+  {id:'s-2',area:'Expedition Remnant',lvl:'—',kind:'spirit',gain:{spirit:10},
+   how:{ko:'Uhtred\'s Boon',en:'Uhtred\'s Boon'},
+   chip:{ko:'정신력 +10',en:'+10 Spirit'},gainTxt:{ko:'정신력 +10',en:'+10 Spirit'}},
+  {id:'s-3',area:'Expedition Remnant',lvl:'—',kind:'life',gain:{lifePct:5,manaPct:5},
+   how:{ko:'Medved\'s Boon',en:'Medved\'s Boon'},
+   chip:{ko:'생명·마나 +5%',en:'+5% Life/Mana'},gainTxt:{ko:'최대 생명력·마나 +5%',en:'5% increased maximum Life and Mana'}},
+  {id:'s-4',area:'Expedition Remnant',lvl:'—',kind:'points',gain:{points:1},
+   how:{ko:'Olroth\'s Boon',en:'Olroth\'s Boon'},
+   chip:{ko:'패시브 +1pt',en:'+1 pt'},gainTxt:{ko:'무기 세트 패시브 1포인트',en:'one weapon set passive point'}}
+ ]
+};
+
+var DOUBT={
+ ko:'출처 이견 — 확인 후 체크',
+ en:'Sources disagree — verify in game',
+ rows:[
+  {id:'d-1',area:'Isle of Kin',lvl:'46',kind:'res',gain:{res:{light:10}},
+   how:{ko:'The Blind Beast 퀘스트 (Sulphite Potion)',en:'The Blind Beast quest (Sulphite Potion)'},
+   chip:{ko:'번개 +10%?',en:'+10% lightning?'},
+   gainTxt:{ko:'일부 1.0 가이드는 번개 저항 +10%라고 적지만 poe2db·poe2wiki 게임 데이터에는 없습니다. 캐릭터 창에서 직접 확인하세요.',en:'One 1.0 guide lists +10% lightning, but the poe2db / poe2wiki game data does not. Check your character sheet.'}}
+ ]
+};
+
+/* ---------- i18n ---------- */
+var T={
+ ko:{
+  'brand':'POE2 캠페인 체크','nav-all':'전체 도구','nav-calc':'POE2 계산기','nav-filter':'루팅 필터','nav-item':'아이템 판독기','nav-guide':'가이드','nav-faq':'FAQ',
+  'eyebrow':'POE 2 1.0 정식 · 게임 데이터 2026-12-18 기준',
+  'h1a':'영구보상 29개,','h1b':'놓친 것 30초에 찾고','h1c':'남은 소켓에 룬 배치까지',
+  'meta-title':'POE2 1.0 캠페인 영구보상 체크리스트 + 저항 룬 소켓 계산기',
+  'chip1':'영구보상 29개 체크','chip2':'무기 세트 패시브 24pt','chip3':'저항 룬 테트리스','chip4':'자동 저장','chip5':'KO / EN',
+  'k1':'Book of Specialisation 12권','k2':'정신력 (해골 3개: 30·30·40)','k3':'고정 원소 저항 (10·10·10)','k4':'조상 문신 저항 최대치',
+  'tool-h':'도구','tool-sub':'탭을 골라 쓰세요. 체크와 입력값은 이 브라우저에만 저장되고 서버로 전송되지 않습니다.',
+  'tab1':'① 캠페인 영구보상 체크리스트','tab1-s':'액트 1~6 · 놓친 것 대조 · 자동 저장',
+  'tab2':'② 저항·능력치 룬 소켓 테트리스','tab2-s':'빈 소켓 → 필요한 룬 개수·배치',
+  'prog-label':'캠페인 보상','prog-unit':'완료',
+  'f-all':'전체','f-points':'패시브','f-res':'저항','f-spirit':'정신력','f-life':'생명·마나','f-choice':'선택·해금','f-todo':'미완료만',
+  'btn-reset':'체크 초기화','save-idle':'체크하면 자동 저장됩니다','saved':'저장됨','reset-done':'초기화했습니다',
+  'tot-h':'지금 체크 기준 확보 합계','t-points':'무기 세트 패시브','t-spirit':'정신력','t-res':'고정 원소 저항','t-life':'생명력 (평면)','t-misc':'생명% · 마나% · 매력',
+  'tot-hint':'패시브 포인트는 Book of Specialisation 1권 = 2포인트로 계산합니다. 선택형 보상(문신·독액 등)은 체크만 하고 수치는 합계에 넣지 않습니다 — 무엇을 골랐는지에 따라 달라지기 때문입니다.',
+  'rune-sub':'캐릭터 창(C)에 보이는 저항을 그대로 넣으세요. 표시 저항이 이미 페널티가 반영된 값이라, 계산은 \'표시 → 75%까지 부족분\'으로 하고 페널티는 참고용으로만 씁니다.',
+  'l-stage':'진행 단계 (페널티 참고)','l-target':'목표 저항 (기본 75%)',
+  'h-cur':'지금 캐릭터 창 표시 저항 (%)','l-fire':'화염','l-cold':'냉기','l-light':'번개','l-chaos':'카오스',
+  'h-cur-hint':'화면에 마이너스가 보이면 마이너스로 넣으세요. 저항은 음수에서도 그대로 계산됩니다.',
+  'h-attr':'능력치 — 젬 요구치까지 계산 (선택)','l-str':'현재 힘','l-dex':'현재 민첩','l-int':'현재 지능','l-nstr':'필요 힘','l-ndex':'필요 민첩','l-nint':'필요 지능',
+  'h-attr-hint':'젬 툴팁 아래쪽 \'요구 사항\'의 능력치를 넣으세요. 부족분만큼 Robust(힘)·Adept(민첩)·Resolve(지능) 룬을 배치합니다. 능력치 룬은 무기 소켓에도 들어가므로 무기 칸을 먼저 씁니다.',
+  'h-sock':'빈 룬 소켓','l-sa':'방어구·방패 소켓 (0~6)','l-sw':'무기 소켓 (0~2)',
+  'h-sock-hint':'갑옷 2 + 투구·장갑·장화·방패 각 1 = 방어구 최대 6. 양손 무기·활 2, 한손 무기 1. 저항 룬은 방어구 소켓에서만 저항으로 적용되고, 무기에 넣으면 원소 피해가 됩니다.',
+  'h-tier':'룬 티어','h-tier-hint':'저항 +10 / +14 / +18 / +22%, 능력치 +6 / +9 / +12 / +15. 소켓이 모자라면 높은 티어, 초과가 크면 낮은 티어가 이득입니다.',
+  'stock-sum':'보유 룬 수량 제한 · 소울 코어 (기본: 충분)','l-chaos-target':'카오스 목표 (0 = 계산 안 함)',
+  'stock-hint':'소울 코어도 같은 소켓에 들어가고, 룬과 서로 교체됩니다(교체하면 먼저 넣은 것은 파괴). 카오스 저항은 룬이 없어 Tacati·장비로만 올릴 수 있습니다.',
+  'h-plan':'계산 결과','h-planlist':'배치 계획','h-strip-a':'방어구 소켓','h-strip-w':'무기 소켓','btn-copy':'계획 복사','copied':'복사됨',
+  'guide-h':'1.0 캠페인 영구보상, 어디서 무엇을 챙기나',
+  'resist-h':'저항 페널티와 75% 캡 — 계산 원리','rune-h':'룬 소켓 테트리스 — 배치 규칙 5가지','faq-h':'자주 묻는 질문','limits-h':'이 도구가 하지 않는 것','kit-h':'POE2 툴 연결','upd-h':'업데이트 기록 · 출처',
+  'f-hub':'전체 도구','f-item':'아이템 판독기','f-calc':'커런시 계산기','f-about':'소개','f-contact':'문의','f-privacy':'개인정보처리방침','f-terms':'이용약관',
+  'f-line':'LoodaTools POE2 캠페인 영구보상 체크리스트 · 무료 · 브라우저에서만 계산, 업로드 없음',
+  'eat-tag':'운영 정보','eat-k-op':'운영','eat-k-date':'최종 검토일','eat-k-src':'참고 출처','eat-v-op':'생활자동화노트',
+  'eat-v-src':'poe2db·poe2wiki 1.0 게임 데이터 · Maxroll 캠페인 영구 스탯 · 1.0 가이드 3곳 교차 확인',
+  'eat-note':'이 페이지는 Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 체크·입력값은 브라우저에만 저장되며 서버로 전송되지 않습니다.'
+ },
+ en:{
+  'brand':'PoE2 Campaign Check','nav-all':'All tools','nav-calc':'POE2 calc','nav-filter':'Loot filter','nav-item':'Item reader','nav-guide':'Guide','nav-faq':'FAQ',
+  'eyebrow':'Path of Exile 2 1.0 · game data checked 2026-12-18',
+  'h1a':'29 permanent rewards,','h1b':'find the ones you missed','h1c':'and place the runes you have left',
+  'meta-title':'PoE2 1.0 campaign permanent rewards checklist + resistance rune socket calculator',
+  'chip1':'29 rewards to check','chip2':'24 weapon-set points','chip3':'Rune socket planner','chip4':'Auto-saved','chip5':'KO / EN',
+  'k1':'12 Books of Specialisation','k2':'Spirit (skulls: 30·30·40)','k3':'Fixed elemental resistance','k4':'Ancestral tattoos, up to +15%',
+  'tool-h':'Tools','tool-sub':'Pick a tab. Your ticks and inputs stay in this browser and are never uploaded.',
+  'tab1':'① Campaign permanent-reward checklist','tab1-s':'Acts 1–6 · compare what is missing · auto-saved',
+  'tab2':'② Resistance & attribute rune socket planner','tab2-s':'Empty sockets → rune counts and placement',
+  'prog-label':'Campaign rewards','prog-unit':'done',
+  'f-all':'All','f-points':'Passives','f-res':'Resistance','f-spirit':'Spirit','f-life':'Life/Mana','f-choice':'Choices','f-todo':'Unchecked only',
+  'btn-reset':'Reset ticks','save-idle':'Ticks save automatically','saved':'Saved','reset-done':'Ticks cleared',
+  'tot-h':'Totals from what you have ticked','t-points':'Weapon-set passives','t-spirit':'Spirit','t-res':'Fixed elemental res','t-life':'Flat life','t-misc':'Life% · Mana% · Charm',
+  'tot-hint':'One Book of Specialisation counts as 2 passive points. Choice rewards (tattoos, venom draught) are ticked but not added to the totals because the value depends on your pick.',
+  'rune-sub':'Enter the resistances exactly as the character sheet (C) shows them. The sheet already includes the penalty, so the calculator measures the gap to your target and only uses the penalty as a reference.',
+  'l-stage':'Progress (penalty reference)','l-target':'Target resistance (75% default)',
+  'h-cur':'Resistance shown on the character sheet (%)','l-fire':'Fire','l-cold':'Cold','l-light':'Lightning','l-chaos':'Chaos',
+  'h-cur-hint':'If the sheet shows a minus, type the minus. Negative values work as they are.',
+  'h-attr':'Attributes — up to gem requirements (optional)','l-str':'Current Str','l-dex':'Current Dex','l-int':'Current Int','l-nstr':'Required Str','l-ndex':'Required Dex','l-nint':'Required Int',
+  'h-attr-hint':'Use the requirement line at the bottom of the gem tooltip. The planner sockets Robust (Str), Adept (Dex) and Resolve (Int) runes for the gap, using weapon sockets first because they cannot hold resistance.',
+  'h-sock':'Empty rune sockets','l-sa':'Armour & shield sockets (0–6)','l-sw':'Weapon sockets (0–2)',
+  'h-sock-hint':'Body armour 2 plus helmet/gloves/boots/shield 1 each = 6 armour sockets at most. Two-handed weapon or bow 2, one-handed 1. Resistance runes only give resistance in armour sockets; in a weapon they turn into elemental damage.',
+  'h-tier':'Rune tier','h-tier-hint':'Resistance +10 / +14 / +18 / +22%, attributes +6 / +9 / +12 / +15. Higher tiers when sockets are short, lower tiers when overcap is large.',
+  'stock-sum':'Limit your rune stock · soul cores (plenty by default)','l-chaos-target':'Chaos target (0 = skip)',
+  'stock-hint':'Soul cores take the same sockets and replace runes (the one already socketed is destroyed). Chaos resistance has no rune, only Citaqualotl-style gear and the Tacati soul core.',
+  'h-plan':'Result','h-planlist':'Placement plan','h-strip-a':'Armour sockets','h-strip-w':'Weapon sockets','btn-copy':'Copy plan','copied':'Copied',
+  'guide-h':'Where each 1.0 permanent reward comes from',
+  'resist-h':'The resistance penalty and the 75% cap','rune-h':'Five rules for the rune socket puzzle','faq-h':'FAQ','limits-h':'What this tool does not do','kit-h':'More PoE2 tools','upd-h':'Update log · sources',
+  'f-hub':'All tools','f-item':'Item reader','f-calc':'Currency calc','f-about':'About','f-contact':'Contact','f-privacy':'Privacy','f-terms':'Terms',
+  'f-line':'LoodaTools PoE2 campaign checklist · free · everything runs in your browser',
+  'eat-tag':'About','eat-k-op':'Run by','eat-k-date':'Last checked','eat-k-src':'Sources','eat-v-op':'생활자동화노트',
+  'eat-v-src':'poe2db and poe2wiki 1.0 game data · Maxroll campaign stats · three 1.0 guides cross-checked',
+  'eat-note':'Unofficial fan tool, not affiliated with Grinding Gear Games or Kakao Games. Path of Exile 2 is a trademark of Grinding Gear Games. Ticks and inputs stay in your browser.'
+ }
+};
+
+/* English copy for the long-form sections (kept here so the KO text stays editable inline) */
+Object.assign(T.en,{
+ 'lede':'Permanent campaign rewards stay on the character, and finding which one you missed is the real work. This page lists every 1.0 (six-act) permanent reward <b>in route order</b>, and your ticks <b>save in this browser</b>. The second tab is a <b>resistance and attribute rune socket planner</b>: enter the resistances your character sheet shows and the empty sockets you have, and it returns <b>which Desert, Glacial or Storm runes to socket, how many, and where</b> to reach the 75% cap. No install, no login, Korean and English.',
+ 'meta-desc':'Path of Exile 2 1.0 permanent campaign rewards as a per-act checklist that saves to your browser, plus a resistance rune socket planner: current resistances and empty sockets in, rune count and placement out.',
+ 'guide-sub':'1.0 moved the campaign to six acts and dropped the Interludes from 0.5. Below is what the 1.0 game data (poe2db, poe2wiki) and two 1.0 guides agree on.',
+ 'g1-h':'One line: the numbers a finished character should have',
+ 'g1-p':'<b>24 weapon set passive points</b> (12 Books of Specialisation), <b>+100 Spirit</b> (three skulls), <b>+30% fixed elemental resistance</b> (10 cold, 10 lightning, 10 fire), up to <b>+15%</b> more resistance or +15 attributes from ancestral tattoos, <b>+20</b> and <b>+5%</b> maximum life, <b>+5%</b> maximum mana and <b>+1</b> charm slot. Compare those with your character to spot a miss in half a minute.',
+ 'g2-h':'Three ways to find what you missed',
+ 'g2-p1':'<b>1. The middle ring of the passive tree.</b> Since 1.0 every campaign bonus is shown on the middle ring of the passive skill screen. Choice bonuses (tattoos, venom draught, flask recovery) can be <b>re-picked for free</b> there, so a wrong pick is not permanent.',
+ 'g2-p2':'<b>2. The world map.</b> Unclaimed reward points carry an icon on the world map. You can travel back to an act after leaving it, but the zone keeps the area level from your first visit, so it becomes a reward-only trip.',
+ 'g2-p3':'<b>3. This checklist.</b> Tick them in route order and the next character has a map of what to skip or not. Ticks are saved in your browser, so on an alt you only need to look at what is still unticked.',
+ 'g3-h':'The five most-skipped rewards',
+ 'g3-1':'Act 1 Freythorn, <b>Gembloom Skull</b> (+30 Spirit) — a side zone off the route.',
+ 'g3-2':'Act 2 Keth, <b>Kabala</b> (2 points) — she does not block the path.',
+ 'g3-3':'Act 3 Azak Bog, <b>Gemrot Skull</b> (+30 Spirit) — at the end of a dead end.',
+ 'g3-4':'Act 5 Blighted Crypt, <b>Gemcrust Skull</b> (+40 Spirit) — widely called the most-missed 1.0 reward.',
+ 'g3-5':'The Act 5 Den of Pleasure book, <b>Navali\'s Rest</b> in the Act 4 Eye of Hinekora (+5% mana) and Oriana\'s book in Act 6 (the drop can take a while).',
+ 'g4-h':'What changed in 1.0',
+ 'g4-p':'1.0 replaced the post-Act-4 Interludes with <b>Acts 5 and 6</b>, so the 0.5 Interlude rewards (Khari Crossing, Kriar Village and so on) no longer exist. Permanent bonuses now sit on the <b>middle ring of the passive tree</b> and choice bonuses are free to re-pick. The 1.0.0 patch notes do <b>not</b> list the act-by-act resistance penalty, so this page prints the community game-data table as a reference and calculates from the value your character sheet shows.',
+ 'resist-sub':'Elemental resistance starts at 0% in Act 1 and drops by <b>10%</b> each act. The cap stays at 75% while the gear total you need keeps rising, so <b>the same gear shows lower resistance after an act change</b>. Chaos resistance is exempt from this penalty.',
+ 'th-stage':'Stage','th-lvl':'Area level','th-pen':'Elemental penalty','th-need':'Gear total for 75%','td-map':'Maps / endgame',
+ 'resist-note':'Table from 1.0 game data and community aggregation. GGG\'s 1.0.0 notes do not list the steps, so border zones (Black Chambers at area level 45, the last Act 5 zones at 60) may apply the next step early. The character sheet is always the final word.',
+ 'calc-h':'Why think in gear totals',
+ 'calc-p':'The sheet shows <b>gear + passives + permanent rewards − penalty</b>. To hit 75% in maps the gear side needs 135%, and the next act takes another 10 points off, leaving 65%. The planner takes the shown value for the gap and also prints <b>shown + penalty = gear total</b>, so you can decide how much of the gap runes should cover and how much belongs to gear.',
+ 'cap-h':'Raising the cap raises the target',
+ 'cap-p':'A maximum-resistance modifier (for example +2% maximum fire resistance) lifts the cap from 75% to 77% and the gear total you need by the same 2. Change <b>target resistance</b> to 77 to recalculate against the new cap. Going above 75% leaves a buffer against curses, exposure and penetration.',
+ 'r1':'<b>1. A rune changes with the slot.</b> Desert, Glacial and Storm runes give +10/14/18/22% fire, cold or lightning resistance in armour-class items (helmet, body armour, gloves, boots, shield, focus), but in a weapon the same rune becomes added elemental damage. Resistance sockets are armour sockets.',
+ 'r2':'<b>2. Attribute runes go anywhere.</b> Robust (Str), Adept (Dex) and Resolve (Int) give +6/9/12/15 in every equipment slot, weapons included. Fill weapon sockets with those first and keep armour sockets for resistance.',
+ 'r3':'<b>3. Sockets are capped.</b> Body armour and two-handed weapons take 2; other armour and one-handed weapons take 1; quivers and jewellery cannot be socketed with an Artificer\'s Orb. Salvage socketed gear for Artificer\'s Shards, ten to an orb.',
+ 'r4':'<b>4. One augment per socket, overwriting destroys.</b> Runes, soul cores and idols share the same sockets, and socketing a new one destroys the old. Plan before you socket.',
+ 'r5':'<b>5. There is no chaos rune.</b> Chaos resistance comes from Soul Core of Tacati (+13% in armour) and gear affixes only. Set the chaos target to 0 to skip it; a value shows the Tacati count needed.',
+ 'q1':'Where do the 24 weapon set passive points come from?',
+ 'a1':'The 1.0 campaign hands out <b>12</b> Book of Specialisation rewards and each is worth <b>2</b> weapon set passive points — two per act, so 24 in total: Crowbell and Una\'s Lute in Act 1, Kabala and the Final Letter in Act 2, Silverfist and the Aggorat altar in Act 3, the Mist-shrouded Tome and Tattoo of Hinekora in Act 4, Thrax and Armando in Act 5, Oriana and Doryani in Act 6. These points are spent only on the <b>weapon set</b> slots and are shown separately from normal passive points.',
+ 'q2':'Can a missed campaign reward be recovered?',
+ 'a2':'Yes — you can travel back to the zone from the world map after leaving the act. The zone keeps its original area level, so late in the game the trip is reward-only. The hard part is not knowing what you missed: since 1.0 the passive screen shows every character bonus on the middle ring and unclaimed rewards carry a world-map icon. This checklist is for comparing act by act.',
+ 'q3':'I am at 75% resistance and still die. Why?',
+ 'a3':'75% is the base cap for fire, cold and lightning only; chaos damage uses a separate resistance that the campaign does not penalise but that only gear can raise, so it is often 0% or negative early. On top of that, enemy penetration, exposure and elemental weakness curses cut into the shown value again, so mapping is safer with some overcap. Physical damage is not resisted at all — armour, evasion and block handle it.',
+ 'q4':'Why does a resistance rune in a weapon do nothing for resistance?',
+ 'a4':'Desert, Glacial and Storm runes depend on the slot. In armour-class items they give fire, cold or lightning resistance (+10/14/18/22%); in a weapon the same rune becomes added elemental damage. That is why the planner takes armour sockets and weapon sockets separately, and why weapon sockets are best saved for attribute runes.',
+ 'q5':'Which rune tier should I use?',
+ 'a5':'Resistance runes are Lesser (Lv1) +10%, base (Lv15) +14%, Greater (Lv30) +18% and Perfect (Lv50) +22%. Attribute runes are +6/+9/+12/+15. Use higher tiers when sockets are short, and lower tiers when you have spare sockets and a large overcap. Switching the tier recalculates the placement immediately.',
+ 'q6':'How do I get more sockets?',
+ 'a6':'An Artificer\'s Orb adds one rune socket to armour or a weapon: up to 2 on body armour and two-handed weapons, 1 elsewhere, and never on quivers or jewellery. Salvaging socketed gear yields Artificer\'s Shards, ten of which make an orb. Corruption and exceptional bases can go one socket past the limit.',
+ 'q7':'These numbers differ from my game. Which is right?',
+ 'a7':'The character sheet always wins. The penalty table follows 1.0 game data and community aggregation, and GGG\'s 1.0.0 notes do not spell out the steps. The planner therefore calculates from the resistance you type in and uses the penalty only for the gear-total figure and the next-stage warning. Change the stage to move those references.',
+ 'q8':'Is my input uploaded? Should I type account details?',
+ 'a8':'No. Ticks and inputs live in this browser\'s localStorage and are never sent anywhere. There is no need for account names, passwords or character names. The page loads only a GA4 analytics script; clear the ticks or your browser storage to remove the data.',
+ 'lim1':'Build DPS — damage lives in the item reader and the Deadeye boss-DPS calculator.',
+ 'lim2':'Prices and trading — check the currency exchange for rune prices.',
+ 'lim3':'Defences other than resistance — armour, evasion, energy shield and block are not modelled yet.',
+ 'lim4':'Korean client zone and boss names — proper nouns follow the English client, so match the quest by its location.',
+ 'kit1-t':'Item Ctrl+C reader','kit1-d':'Resistance, life, utility score, 1:1 swap','kit2-t':'Currency & crafting calc','kit2-d':'Exalt/divine conversion, craft vs buy','kit3-t':'Korean loot filter','kit3-d':'Three presets to a .filter file','kit4-t':'Deadeye boss DPS','kit4-d':'Penetration, exposure and shock applied'
+});
+
+var lang='ko';
+
+/* The Korean copy lives inline in the HTML. Snapshot it once so switching
+   KO -> EN -> KO restores the original text for keys that only have an EN
+   override in the dictionary above. */
+var KO_SNAPSHOT={};
+function snapshotKO(){
+ qsa('[data-i18n]').forEach(function(el){
+  var k=el.getAttribute('data-i18n');
+  if(KO_SNAPSHOT[k]===undefined)KO_SNAPSHOT[k]=el.textContent;
+ });
+ qsa('[data-i18n-html]').forEach(function(el){
+  var k=el.getAttribute('data-i18n-html');
+  if(KO_SNAPSHOT['h:'+k]===undefined)KO_SNAPSHOT['h:'+k]=el.innerHTML;
+ });
+}
+
+function $(id){return document.getElementById(id);}
+function qsa(sel,root){return Array.prototype.slice.call((root||document).querySelectorAll(sel));}
+
+/* ---------- state ---------- */
+var state={checked:{},filter:'all',tier:1};
+var inputs={};
+
+function loadState(){
+ try{
+  var raw=localStorage.getItem(LS_KEY);
+  if(!raw)return;
+  var o=JSON.parse(raw);
+  if(o&&o.checked)state.checked=o.checked;
+  if(o&&o.inputs)inputs=o.inputs;
+  if(o&&typeof o.tier==='number')state.tier=o.tier;
+ }catch(e){}
+}
+var saveTimer=null;
+function saveState(){
+ try{
+  localStorage.setItem(LS_KEY,JSON.stringify({checked:state.checked,inputs:collectInputs(),tier:state.tier}));
+  var el=$('save-state');
+  if(el){el.textContent=T[lang]['saved']+' · '+new Date().toLocaleTimeString(lang==='ko'?'ko-KR':'en-US',{hour:'2-digit',minute:'2-digit'});}
+ }catch(e){}
+}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(saveState,350);}
+
+/* ---------- render checklist ---------- */
+function allRows(){
+ var out=[];
+ ACTS.forEach(function(a){a.rows.forEach(function(r){r.act=a.n;out.push(r);});});
+ SPECIAL.rows.forEach(function(r){r.act='S';out.push(r);});
+ DOUBT.rows.forEach(function(r){r.act='D';out.push(r);});
+ return out;
+}
+var ROWS=allRows();
+
+function matchFilter(r){
+ var f=state.filter;
+ if(f==='all')return true;
+ if(f==='todo')return !state.checked[r.id];
+ if(f==='choice')return r.kind==='choice'||r.kind==='unlock'||r.kind==='ascend';
+ if(f==='life')return r.kind==='life'||r.kind==='mana'||r.kind==='charm';
+ if(f==='res')return r.kind==='res';
+ return r.kind===f;
+}
+
+function rowHTML(r){
+ var t=T[lang];
+ var on=!!state.checked[r.id];
+ var tip=r.tip?('<span class="row-tip">'+r.tip[lang]+'</span>'):'';
+ var cls=r.id.indexOf('d-')===0?'doubt':r.kind;
+ return '<label class="row'+(on?' done':'')+'" for="ck-'+r.id+'">'+
+  '<input type="checkbox" id="ck-'+r.id+'" data-id="'+r.id+'"'+(on?' checked':'')+'>'+
+  '<span class="rmain"><span class="row-area">'+r.area+'<span class="lvl">LV '+r.lvl+'</span></span>'+
+  '<span class="row-how">'+r.how[lang]+'</span>'+tip+'</span>'+
+  '<span class="rw '+cls+'">'+r.chip[lang]+'</span></label>';
+}
+
+function renderActs(){
+ var host=$('acts');
+ if(!host)return;
+ var html='';
+ ACTS.forEach(function(a){
+  var rows=a.rows.filter(matchFilter);
+  if(!rows.length)return;
+  var done=a.rows.filter(function(r){return state.checked[r.id];}).length;
+  var all=a.rows.length;
+  html+='<div class="act"><div class="act-head"><h3>'+a.title[lang]+'</h3><span class="lv">'+a.lv[lang]+'</span>'+
+   '<span class="act-prog'+(done===all?' done':'')+'">'+done+' / '+all+'</span></div>';
+  rows.forEach(function(r){html+=rowHTML(r);});
+  html+='</div>';
+ });
+ [['S',SPECIAL],['D',DOUBT]].forEach(function(pair){
+  var rows=pair[1].rows.filter(matchFilter);
+  if(!rows.length)return;
+  var done=pair[1].rows.filter(function(r){return state.checked[r.id];}).length;
+  html+='<div class="act"><div class="act-head"><h3>'+(lang==='ko'?pair[1].ko:pair[1].en)+'</h3>'+
+   '<span class="act-prog">'+done+' / '+pair[1].rows.length+'</span></div>';
+  rows.forEach(function(r){html+=rowHTML(r);});
+  html+='</div>';
+ });
+ host.innerHTML=html;
+ qsa('input[type=checkbox]',host).forEach(function(cb){
+  cb.addEventListener('change',function(){
+   if(cb.checked)state.checked[cb.dataset.id]=1;else delete state.checked[cb.dataset.id];
+   cb.closest('.row').classList.toggle('done',cb.checked);
+   updateTotals();updateProgress();saveSoon();renderActs();
+  });
+ });
+ updateProgress();updateTotals();
+}
+
+function updateProgress(){
+ var total=ROWS.length;
+ var done=ROWS.filter(function(r){return state.checked[r.id];}).length;
+ if($('done-count'))$('done-count').textContent=done;
+ if($('total-count'))$('total-count').textContent=total;
+ if($('prog-fill'))$('prog-fill').style.width=(total?Math.round(done/total*100):0)+'%';
+}
+
+function updateTotals(){
+ var pts=0,spirit=0,fire=0,cold=0,light=0,flat=0,pctL=0,pctM=0,charm=0;
+ ROWS.forEach(function(r){
+  if(!state.checked[r.id])return;
+  var g=r.gain||{};
+  if(g.points)pts+=g.points;
+  if(g.spirit)spirit+=g.spirit;
+  if(g.res){fire+=g.res.fire||0;cold+=g.res.cold||0;light+=g.res.light||0;}
+  if(g.lifeFlat)flat+=g.lifeFlat;
+  if(g.lifePct)pctL+=g.lifePct;
+  if(g.manaPct)pctM+=g.manaPct;
+  if(g.charm)charm+=g.charm;
+ });
+ if($('t-points'))$('t-points').textContent=pts+' / 24 pt';
+ if($('t-spirit'))$('t-spirit').textContent=spirit+' / 100';
+ if($('t-res'))$('t-res').textContent=(lang==='ko'?'화 ':'F ')+fire+(lang==='ko'?' · 냉 ':' · C ')+cold+(lang==='ko'?' · 번 ':' · L ')+light;
+ if($('t-life'))$('t-life').textContent='+'+flat;
+ var misc=[];
+ if(pctL)misc.push((lang==='ko'?'생명 +':'Life +')+pctL+'%');
+ if(pctM)misc.push((lang==='ko'?'마나 +':'Mana +')+pctM+'%');
+ if(charm)misc.push((lang==='ko'?'매력 +':'Charm +')+charm);
+ if($('t-misc'))$('t-misc').textContent=misc.length?misc.join(' · '):'—';
+}
+
+/* ---------- rune planner ---------- */
+var RES_VAL=[10,14,18,22];
+var ATTR_VAL=[6,9,12,15];
+var RUNE={
+ fire:{key:'fire',rune:'Desert Rune',ko:'화염',en:'Fire',cls:'fire',stock:'st-desert'},
+ cold:{key:'cold',rune:'Glacial Rune',ko:'냉기',en:'Cold',cls:'cold',stock:'st-glacial'},
+ light:{key:'light',rune:'Storm Rune',ko:'번개',en:'Lightning',cls:'light',stock:'st-storm'}
+};
+var ATTR={
+ str:{key:'str',rune:'Robust Rune',ko:'힘',en:'Str',cls:'str',stock:'st-robust'},
+ dex:{key:'dex',rune:'Adept Rune',ko:'민첩',en:'Dex',cls:'dex',stock:'st-adept'},
+ int:{key:'int',rune:'Resolve Rune',ko:'지능',en:'Int',cls:'int',stock:'st-resolve'}
+};
+
+var FIELDS=['stage','target','cur-fire','cur-cold','cur-light','cur-chaos','cur-str','cur-dex','cur-int','need-str','need-dex','need-int','sock-armour','sock-weapon','st-desert','st-glacial','st-storm','st-robust','st-adept','st-resolve','st-cita','st-tacati','chaos-target'];
+
+function num(id,def){
+ var el=$(id);
+ if(!el)return def;
+ var v=parseInt(el.value,10);
+ return isNaN(v)?def:v;
+}
+function collectInputs(){
+ var o={};
+ FIELDS.forEach(function(id){var el=$(id);if(el)o[id]=el.value;});
+ return o;
+}
+function restoreInputs(){
+ FIELDS.forEach(function(id){
+  if(inputs[id]!==undefined&&inputs[id]!==null&&$(id))$(id).value=inputs[id];
+ });
+}
+
+/* runes of ONE tier needed to cover `need`, limited by the stock of that rune */
+var TIER_KO=['레서','기본','상급','완전'];
+var TIER_EN=['Lesser','Base','Greater','Perfect'];
+function minRunes(need,value,stock){
+ if(need<=0)return {n:0,sum:0,short:false};
+ var want=Math.ceil(need/value);
+ var n=Math.min(want,Math.max(0,stock));
+ return {n:n,sum:n*value,short:n*value<need};
+}
+
+function stockOf(id,max){var v=num(id,max);return Math.max(0,Math.min(max,v));}
+
+function compute(){
+ var tier=state.tier;
+ var target=num('target',75);
+ var stagePen=Math.abs(num('stage',-60));
+ var chaosTarget=Math.max(0,num('chaos-target',0));
+ var sockA=Math.max(0,Math.min(8,num('sock-armour',0)));
+ var sockW=Math.max(0,Math.min(4,num('sock-weapon',0)));
+
+ var cur={
+  fire:num('cur-fire',0),cold:num('cur-cold',0),light:num('cur-light',0),chaos:num('cur-chaos',0)
+ };
+ var need={fire:Math.max(0,target-cur.fire),cold:Math.max(0,target-cur.cold),light:Math.max(0,target-cur.light)};
+ var needChaos=Math.max(0,chaosTarget-cur.chaos);
+
+ var stock={
+  fire:stockOf('st-desert',12),
+  cold:stockOf('st-glacial',12),
+  light:stockOf('st-storm',12)
+ };
+ var atkStock={
+  str:stockOf('st-robust',12),
+  dex:stockOf('st-adept',12),
+  int:stockOf('st-resolve',12)
+ };
+ var citaMax=stockOf('st-cita',0), tacatiMax=stockOf('st-tacati',0);
+
+ var attrNeed={
+  str:Math.max(0,num('need-str',0)-num('cur-str',0)),
+  dex:Math.max(0,num('need-dex',0)-num('cur-dex',0)),
+  int:Math.max(0,num('need-int',0)-num('cur-int',0))
+ };
+
+ var best=null;
+ for(var cita=0;cita<=Math.min(3,citaMax);cita++){
+  var eff={fire:Math.max(0,need.fire-6*cita),cold:Math.max(0,need.cold-6*cita),light:Math.max(0,need.light-6*cita)};
+  var tacati=needChaos>0?Math.min(tacatiMax,Math.ceil(needChaos/13)):0;
+  if(needChaos>0&&tacati*13<needChaos)tacati=tacatiMax; /* stock shortfall handled below */
+
+  var plan={fire:minRunes(eff.fire,RES_VAL[tier],stock.fire),cold:minRunes(eff.cold,RES_VAL[tier],stock.cold),light:minRunes(eff.light,RES_VAL[tier],stock.light)};
+  var aplan={str:minRunes(attrNeed.str,ATTR_VAL[tier],atkStock.str),dex:minRunes(attrNeed.dex,ATTR_VAL[tier],atkStock.dex),int:minRunes(attrNeed.int,ATTR_VAL[tier],atkStock.int)};
+
+  var resSockets=(plan.fire?plan.fire.n:0)+(plan.cold?plan.cold.n:0)+(plan.light?plan.light.n:0)+cita+tacati;
+  var attrSockets=(aplan.str?aplan.str.n:0)+(aplan.dex?aplan.dex.n:0)+(aplan.int?aplan.int.n:0);
+  var armourLeft=Math.max(0,sockA-resSockets);
+  var attrToArmour=Math.max(0,attrSockets-sockW);
+  var shortAll=Math.max(0,resSockets-sockA)+Math.max(0,attrToArmour-armourLeft);
+  var waste=0;
+  ['fire','cold','light'].forEach(function(k){
+   var p=plan[k];
+   if(!p)return;
+   var applied=p.sum+6*cita;
+   waste+=Math.max(0,cur[k]+applied-target);
+  });
+  var score={cita:cita,tacati:tacati,plan:plan,aplan:aplan,resSockets:resSockets,attrSockets:attrSockets,shortAll:shortAll,waste:waste};
+  if(!best)best=score;
+  else if(score.shortAll<best.shortAll)best=score;
+  else if(score.shortAll===best.shortAll&&score.waste<best.waste-0.001)best=score;
+ }
+
+ renderCalc({target:target,pen:stagePen,chaosTarget:chaosTarget,sockA:sockA,sockW:sockW,cur:cur,need:need,needChaos:needChaos,attrNeed:attrNeed,best:best,tier:tier});
+}
+
+function tf(id,val){
+ var el=$(id);if(el.value!==String(val))el.value=val;
+}
+
+function renderCalc(c){
+ var tier=c.tier;
+ var t=T[lang];
+ var resTxt=RES_VAL[tier], attrTxt=ATTR_VAL[tier];
+ var cards=$('rescards');
+ if(cards){
+  var h='';
+  ['fire','cold','light'].forEach(function(k){
+   var m=RUNE[k];
+   var now=c.cur[k];
+   var short=c.need[k];
+   var gain=(c.best.plan[k]?c.best.plan[k].sum:0)+6*c.best.cita;
+   var after=now+gain;
+   var pct=Math.max(0,Math.min(100,(after/100)*100));
+   var tgt=Math.max(0,Math.min(100,c.target));
+   var cls=short>0?'bad':'';
+   h+='<div class="rescard"><div class="rc-top"><b>'+m[lang]+'</b><span class="rc-val">'+now+'%</span></div>'+
+    '<div class="bar"><i style="width:'+pct+'%;background:'+(short>0?'linear-gradient(90deg,#8a4a2b,#ff7a45)':'linear-gradient(90deg,#2b6a4a,#4ade80)')+'"></i><u style="left:'+tgt+'%"></u></div>'+
+    '<div class="rc-meta '+cls+'">'+(short>0
+      ? (lang==='ko'?'부족 ':'short ')+short+'% → '+(c.best.plan[k]&&c.best.plan[k].n?m.rune+' ×'+c.best.plan[k].n:(lang==='ko'?'룬 없음':'no rune'))+' → <b>'+after+'%</b>'
+      : (lang==='ko'?'캡 충족 · 여유 ':'capped, spare ')+(now-c.target)+'%')+'</div></div>';
+  });
+  /* chaos card */
+  var chaosGain=c.best.tacati*13;
+  h+='<div class="rescard"><div class="rc-top"><b>'+(lang==='ko'?'카오스':'Chaos')+'</b><span class="rc-val">'+c.cur.chaos+'%</span></div>'+
+   '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,c.cur.chaos+chaosGain))+'%;background:linear-gradient(90deg,#5b3f8a,#b98cff)"></i><u style="left:'+Math.max(0,Math.min(100,c.chaosTarget))+'%"></u></div>'+
+   '<div class="rc-meta'+(c.needChaos>chaosGain?' bad':'')+'">'+(c.chaosTarget<=0
+     ? (lang==='ko'?'목표 0 — 계산 안 함 (룬 없음, Tacati·장비로만)':'target 0 — skipped; no chaos rune exists')
+     : (c.needChaos>0
+        ? (lang==='ko'?'부족 ':'short ')+c.needChaos+'% → Tacati ×'+c.best.tacati+' → '+(c.cur.chaos+chaosGain)+'%'
+        : (lang==='ko'?'목표 충족':'target met')))+'</div></div>';
+  cards.innerHTML=h;
+ }
+
+ /* strips */
+ var seqA=[],seqW=[];
+ var order=['fire','cold','light'];
+ var usedA=0,usedW=0;
+ order.forEach(function(k){
+  var p=c.best.plan[k];
+  if(!p)return;
+  for(var i=0;i<p.n;i++)seqA.push({cls:RUNE[k].cls,label:(lang==='ko'?RUNE[k].ko:RUNE[k].en)});
+ });
+ for(var i2=0;i2<c.best.cita;i2++)seqA.push({cls:'str',label:'Cita'});
+ for(var i3=0;i3<c.best.tacati;i3++)seqA.push({cls:'chaos',label:'Tacati'});
+ var attrSeq=[];
+ ['str','dex','int'].forEach(function(k){
+  var p=c.best.aplan[k];
+  if(!p)return;
+  for(var i=0;i<p.n;i++)attrSeq.push({cls:ATTR[k].cls,label:(lang==='ko'?ATTR[k].ko:ATTR[k].en)});
+ });
+ attrSeq.forEach(function(item){ if(usedW<c.sockW){seqW.push(item);usedW++;} else seqA.push(item); });
+
+ function stripHTML(seq,cap){
+  var out='';
+  if(cap===0&&seq.length===0)return '<span class="sock" style="border-style:solid;border-color:#1b2438">'+(lang==='ko'?'소켓 없음':'no sockets')+'</span>';
+  for(var i=0;i<Math.max(cap,seq.length);i++){
+   var it=seq[i];
+   if(it)out+='<span class="sock on '+it.cls+'">'+it.label+'</span>';
+   else out+='<span class="sock">'+(lang==='ko'?'빈칸':'empty')+'</span>';
+  }
+  return out;
+ }
+ if($('strip-armour'))$('strip-armour').innerHTML=stripHTML(seqA,c.sockA);
+ if($('strip-weapon'))$('strip-weapon').innerHTML=stripHTML(seqW,c.sockW);
+
+ /* plan list */
+ var plan=$('plan');
+ if(plan){
+  var li='';
+  var tname=(lang==='ko'?TIER_KO:TIER_EN)[tier];
+  order.forEach(function(k){
+   var p=c.best.plan[k],m=RUNE[k];
+   if(!p||!p.n)return;
+   var tail=Math.max(0,p.sum-c.need[k]);
+   li+='<li><b>'+m[lang]+'</b><span>'+(tname?tname+' ':'')+m.rune+' ×'+p.n+' → +'+p.sum+'% ('+(lang==='ko'?'낭비 ':'waste ')+tail+'%)</span></li>';
+  });
+  if(c.best.cita)li+='<li><b>'+(lang==='ko'?'모든 원소':'All elemental')+'</b><span>Soul Core of Citaqualotl ×'+c.best.cita+' → +'+(6*c.best.cita)+'%</span></li>';
+  if(c.best.tacati)li+='<li><b>'+(lang==='ko'?'카오스':'Chaos')+'</b><span>Soul Core of Tacati ×'+c.best.tacati+' → +'+(13*c.best.tacati)+'%</span></li>';
+  ['str','dex','int'].forEach(function(k){
+   var p=c.best.aplan[k],a=ATTR[k];
+   if(!p||!p.n)return;
+   li+='<li><b>'+a[lang]+'</b><span>'+(tname?tname+' ':'')+a.rune+' ×'+p.n+' → +'+p.sum+'</span></li>';
+  });
+  if(!li)li='<li><b>'+(lang==='ko'?'배치할 룬 없음':'Nothing to socket')+'</b><span>'+(lang==='ko'?'이미 목표를 채웠습니다.':'Targets already met.')+'</span></li>';
+  plan.innerHTML=li;
+ }
+
+ /* summary + advice */
+ var resUsed=(c.best.plan.fire?c.best.plan.fire.n:0)+(c.best.plan.cold?c.best.plan.cold.n:0)+(c.best.plan.light?c.best.plan.light.n:0)+c.best.cita+c.best.tacati;
+ var attrUsed=(c.best.aplan.str?c.best.aplan.str.n:0)+(c.best.aplan.dex?c.best.aplan.dex.n:0)+(c.best.aplan.int?c.best.aplan.int.n:0);
+ var afterTxt=['fire','cold','light'].map(function(k){
+  var p=c.best.plan[k];
+  return c.cur[k]+(p?p.sum:0)+6*c.best.cita;
+ });
+ var sum=$('summary');
+ if(sum){
+  sum.textContent=(lang==='ko'
+   ? '방어구 소켓 '+resUsed+'/'+c.sockA+'개 · 무기 소켓 '+Math.min(attrUsed,c.sockW)+'/'+c.sockW+'개 사용 → 화염 '+afterTxt[0]+'% · 냉기 '+afterTxt[1]+'% · 번개 '+afterTxt[2]+'% (초과 낭비 '+c.best.waste+'%)'
+   : 'Armour sockets '+resUsed+'/'+c.sockA+' · weapon sockets '+Math.min(attrUsed,c.sockW)+'/'+c.sockW+' → fire '+afterTxt[0]+'% · cold '+afterTxt[1]+'% · lightning '+afterTxt[2]+'% (overcap waste '+c.best.waste+'%)');
+ }
+ var adv=$('advice');
+ if(adv){
+  var a='';
+  var leftA=c.sockA-resUsed, leftW=c.sockW-attrUsed;
+  if(c.best.shortAll>0){
+   a+='<p class="warn">'+(lang==='ko'
+    ? '소켓이 '+c.best.shortAll+'개 부족합니다. 우선순위는 원소 저항 캡 → 능력치입니다. ① Artificer\'s Orb로 갑옷 두 번째 소켓 만들기 ② 저항 접두어를 붙인 반지·목걸이로 교체 ③ 조상 문신·제단 선택을 저항으로 재선택(무료) ④ 패시브 저항 노드 순으로 보세요.'
+    : 'You are '+c.best.shortAll+' socket(s) short. Priority is the elemental cap first, attributes second: add a socket with an Artificer\'s Orb, swap in a resistance ring/amulet, re-pick the free tattoo/altar choices toward resistance, then passives.')+'</p>';
+  }else if(resUsed===0&&attrUsed===0){
+   a+='<p class="ok">'+(lang==='ko'?'목표를 이미 채웠습니다. 룬을 아껴 두세요.':'Targets already met — save the runes.')+'</p>';
+  }else{
+   a+='<p class="ok">'+(lang==='ko'?'이 배치로 모든 목표를 채웁니다. 남는 방어구 소켓 '+Math.max(0,leftA)+'개, 무기 소켓 '+Math.max(0,leftW)+'개.':'This plan covers every target. '+Math.max(0,leftA)+' armour and '+Math.max(0,leftW)+' weapon socket(s) left over.')+'</p>';
+  }
+  if(c.best.waste>=8){
+   a+='<p class="note">'+(lang==='ko'?'초과 저항 '+c.best.waste+'%는 낭비입니다. 한 단계 낮은 티어 룬으로 바꾸면 소켓 수는 그대로 두고 낭비만 줄일 수 있습니다.':'You are wasting '+c.best.waste+'% of overcap; a lower rune tier cuts the waste without extra sockets.')+'</p>';
+  }
+  if(c.sockW>0&&attrUsed===0){
+   a+='<p class="note">'+(lang==='ko'?'무기 소켓은 저항에 쓸 수 없습니다(원소 피해로 바뀜). 지금은 비워 두는 편이 낫습니다.':'Weapon sockets cannot hold resistance — leaving them empty is right here.')+'</p>';
+  }
+  if(c.chaosTarget>0&&c.cur.chaos+c.best.tacati*13<c.chaosTarget){
+   a+='<p class="warn">'+(lang==='ko'
+    ? '카오스 저항은 '+c.chaosTarget+'% 목표에 '+(c.chaosTarget-c.cur.chaos-c.best.tacati*13)+'% 모자랍니다. 룬이 없으니 장비 접두어(카오스 저항)·반지·Soul Core of Tacati 재고로만 채울 수 있습니다.'
+    : 'Chaos is '+(c.chaosTarget-c.cur.chaos-c.best.tacati*13)+'% short of the '+c.chaosTarget+'% target. There is no chaos rune, so only gear affixes and more Tacati cores close it.')+'</p>';
+  }
+  if(c.pen>0){
+   var gearTotal=[c.cur.fire,c.cur.cold,c.cur.light].map(function(v){return v+c.pen;});
+   var nextStep=(c.pen<60)?10:0;
+   var gearLine;
+   if(lang==='ko'){
+    gearLine='장비 총합 환산(표시+페널티 '+c.pen+'%): 화 '+gearTotal[0]+'% · 냉 '+gearTotal[1]+'% · 번 '+gearTotal[2]+'%';
+    gearLine+=nextStep?' — 다음 단계로 가면 표시 저항이 '+nextStep+'%p 더 내려가니 그만큼 예비를 두세요.':' — 지도에서는 여기서 더 내려가지 않습니다.';
+   }else{
+    gearLine='Gear total (shown + '+c.pen+'% penalty): '+gearTotal[0]+' / '+gearTotal[1]+' / '+gearTotal[2]+'%';
+    gearLine+=nextStep?' — the next stage takes another '+nextStep+' points off, so keep that much spare.':' — nothing further comes off from here.';
+   }
+   a+='<p class="hint">'+gearLine+'</p>';
+  }
+  adv.innerHTML=a;
+ }
+
+ /* stash last plan text for copy */
+ lastPlanText=(lang==='ko'
+  ? 'POE2 룬 계획 — 목표 '+c.target+'% (단계 페널티 '+c.pen+'%)\n'
+  : 'PoE2 rune plan — target '+c.target+'% (stage penalty '+c.pen+'%)\n');
+ ['fire','cold','light'].forEach(function(k){
+  var p=c.best.plan[k],m=RUNE[k];
+  lastPlanText+=(lang==='ko'?m.ko:m.en)+': '+c.cur[k]+'% → '+(c.cur[k]+(p?p.sum:0)+6*c.best.cita)+'% ('+(p&&p.n?m.rune+' x'+p.n:'-')+')\n';
+ });
+ ['str','dex','int'].forEach(function(k){
+  var p=c.best.aplan[k],a2=ATTR[k];
+  if(p&&p.n)lastPlanText+=(lang==='ko'?a2.ko:a2.en)+': +'+p.sum+' ('+a2.rune+' x'+p.n+')\n';
+ });
+ lastPlanText+=(lang==='ko'?'방어구 소켓 ':'Armour sockets ')+resUsed+'/'+c.sockA+', '+(lang==='ko'?'무기 ':'weapon ')+Math.min(attrUsed,c.sockW)+'/'+c.sockW;
+}
+var lastPlanText='';
+
+/* ---------- language ---------- */
+function applyLang(next){
+ lang=next;
+ document.documentElement.lang=lang;
+ document.title=T[lang]['meta-title'];
+ var md=document.querySelector('meta[name=description]');
+ if(md&&T[lang]['meta-desc'])md.setAttribute('content',T[lang]['meta-desc']);
+ qsa('[data-i18n]').forEach(function(el){
+  var k=el.getAttribute('data-i18n');
+  if(T[lang][k]!==undefined)el.textContent=T[lang][k];
+  else if(lang==='ko'&&KO_SNAPSHOT[k]!==undefined)el.textContent=KO_SNAPSHOT[k];
+ });
+ qsa('[data-i18n-html]').forEach(function(el){
+  var k=el.getAttribute('data-i18n-html');
+  if(T[lang][k]!==undefined)el.innerHTML=T[lang][k];
+  else if(lang==='ko'&&KO_SNAPSHOT['h:'+k]!==undefined)el.innerHTML=KO_SNAPSHOT['h:'+k];
+ });
+ qsa('.lang-btn').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
+ renderActs();compute();
+}
+
+/* ---------- wiring ---------- */
+function init(){
+ snapshotKO();
+ loadState();
+ var params=new URLSearchParams(location.search);
+ var want=(params.get('lang')||'').toLowerCase();
+ if(want!=='en'&&want!=='ko')want='ko';
+ restoreInputs();
+ state.tier=typeof state.tier==='number'?state.tier:1;
+ qsa('#tier-seg button').forEach(function(b){
+  b.setAttribute('aria-pressed',String(parseInt(b.dataset.tier,10)===state.tier));
+  b.addEventListener('click',function(){
+   state.tier=parseInt(b.dataset.tier,10);
+   qsa('#tier-seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+   compute();saveSoon();
+  });
+ });
+ /* tabs */
+ qsa('.tab').forEach(function(tb){
+  tb.addEventListener('click',function(){
+   qsa('.tab').forEach(function(x){x.setAttribute('aria-selected',String(x===tb));});
+   qsa('[data-panel]').forEach(function(p){p.hidden=(p.dataset.panel!==tb.dataset.tab);});
+  });
+ });
+ /* filters */
+ qsa('.fchip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+   state.filter=ch.dataset.filter;
+   qsa('.fchip').forEach(function(x){x.setAttribute('aria-pressed',String(x===ch));});
+   renderActs();
+  });
+ });
+ /* reset */
+ var rb=$('btn-reset');
+ if(rb)rb.addEventListener('click',function(){
+  var msg=lang==='ko'?'체크를 모두 지웁니다. 계속할까요?':'Clear every tick?';
+  if(window.confirm(msg)){
+   state.checked={};
+   renderActs();saveState();
+  }
+ });
+ /* inputs */
+ FIELDS.forEach(function(id){
+  var el=$(id);
+  if(!el)return;
+  el.addEventListener('input',function(){compute();saveSoon();});
+  el.addEventListener('change',function(){compute();saveSoon();});
+ });
+ /* lang buttons */
+ qsa('.lang-btn').forEach(function(b){
+  b.addEventListener('click',function(){applyLang(b.dataset.lang);});
+ });
+ /* copy */
+ var cb=$('btn-copy');
+ if(cb)cb.addEventListener('click',function(){
+  var txt=lastPlanText;
+  var done=function(){$('copy-state').textContent=T[lang]['copied']||'복사됨';setTimeout(function(){$('copy-state').textContent='';},1800);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).then(done,function(){});
+  }else{
+   var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+   try{document.execCommand('copy');done();}catch(e){}
+   document.body.removeChild(ta);
+  }
+ });
+ applyLang(want==='en'?'en':'ko');
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
