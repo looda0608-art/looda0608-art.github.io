@@ -112,7 +112,7 @@
   function syncUrl(input) {
     try {
       var qs = toQuery(input).toString();
-      history.replaceState(null, '', location.pathname + '?' + qs + location.hash);
+      history.replaceState(null, '', location.pathname + '#' + qs);
     } catch (err) { /* file:// or sandbox */ }
   }
 
@@ -506,7 +506,7 @@
     window.SB = { lastCopy: '', lastCard: null, getResult: function () { return lastResult; }, refresh: refresh };
 
     // URL parameters -> form
-    var q = new URLSearchParams(location.search);
+    var q = new URLSearchParams((location.hash || '').replace(/^#/, '') || location.search);
     if (q.toString()) {
       try { applyInput(fromQuery(q)); } catch (e) { /* fall back to defaults */ }
     }

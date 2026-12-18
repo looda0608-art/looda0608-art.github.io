@@ -320,7 +320,7 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 <a class="ltb-a" href="/poe2-calc/" data-ko-href="/poe2-calc/" data-en-href="/poe2-calc/?lang=en" aria-current="page"><span class="ltb-ko">커런시</span><span class="ltb-en">Currency</span></a>
 <a class="ltb-a" href="/poe2-loot-filter/" data-ko-href="/poe2-loot-filter/" data-en-href="/poe2-loot-filter/?lang=en"><span class="ltb-ko">루팅 필터</span><span class="ltb-en">Loot filter</span></a>
 <a class="ltb-a" href="/poe2-item-eval/" data-ko-href="/poe2-item-eval/" data-en-href="/poe2-item-eval/?lang=en"><span class="ltb-ko">아이템 판독</span><span class="ltb-en">Item check</span></a>
-<a class="ltb-a" href="/pob-trade-link/" data-ko-href="/pob-trade-link/" data-en-href="/pob-trade-link/?lang=en"><span class="ltb-ko">거래 링크</span><span class="ltb-en">Trade link</span></a>
+<a class="ltb-a" href="/pob-trade-link/" data-ko-href="/pob-trade-link/" data-en-href="/pob-trade-link/?lang=en"><span class="ltb-ko">PoB 링크</span><span class="ltb-en">PoB link</span></a>
 <a class="ltb-a" href="/poe2-campaign-check/" data-ko-href="/poe2-campaign-check/" data-en-href="/poe2-campaign-check/?lang=en"><span class="ltb-ko">캠페인</span><span class="ltb-en">Campaign</span></a>
 <a class="ltb-a" href="/poe2-deadeye-dps/"><span class="ltb-ko">실딜</span><span class="ltb-en">DPS</span></a>
 </div>
@@ -739,6 +739,24 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
   </style>
   ADSENSE-HIDE-END: kmong-cta -->
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span data-ko="시세 근거 · 갱신 주기 · 변경 이력" data-en="Price basis, refresh and change log">시세 근거 · 갱신 주기 · 변경 이력</span><span class="b-sub" data-ko="1시간 자동 갱신 · 2026-12-18 기준" data-en="Hourly refresh · basis 2026-12-18">1시간 자동 갱신 · 2026-12-18 기준</span></summary>
+  <div class="basis-b">
+    <p data-ko="화폐 시세는 poe2scout 공개 API(게임 내 화폐 거래소 체결 기준)를 1시간마다 수집하고, 골드 수수료는 poe2db 화폐 거래소 수수료표(2026-12-17 확인)를 기본값으로 씁니다. 화면 상단 시세 배지의 갱신 시각이 마지막 수집 시점이고, 시세 직접 수정 표와 항상 같은 값을 씁니다." data-en="Currency prices come from the poe2scout public API (in-game Currency Exchange fills), collected hourly; the gold fee defaults to the poe2db Currency Exchange fee table (checked 2026-12-17). The refresh time in the badge at the top is the last collection, and the rates table under Edit rates always shows the same values.">화폐 시세는 poe2scout 공개 API(게임 내 화폐 거래소 체결 기준)를 1시간마다 수집하고, 골드 수수료는 poe2db 화폐 거래소 수수료표(2026-12-17 확인)를 기본값으로 씁니다. 화면 상단 시세 배지의 갱신 시각이 마지막 수집 시점이고, 시세 직접 수정 표와 항상 같은 값을 씁니다.</p>
+    <p data-ko="환산은 모든 화폐를 엑잘티드 오브 기준으로 바꿔 더하고, 디바인은 화면의 디바인 단가로 나눕니다. 거래소 손익은 골드 수수료를 빼고 호가 괴리율을 함께 봐야 실제 이득이 보입니다. 골드 기본값은 엑잘티드 120 · 카오스 160 · 디바인 800골드입니다." data-en="Every currency is converted to Exalted Orbs and summed; Divine totals divide by the Divine rate on screen. Currency-exchange profit only shows after the gold fee and the bid gap are applied. Default gold fees are 120 for Exalted, 160 for Chaos and 800 for Divine.">환산은 모든 화폐를 엑잘티드 오브 기준으로 바꿔 더하고, 디바인은 화면의 디바인 단가로 나눕니다. 거래소 손익은 골드 수수료를 빼고 호가 괴리율을 함께 봐야 실제 이득이 보입니다. 골드 기본값은 엑잘티드 120 · 카오스 160 · 디바인 800골드입니다.</p>
+    <p data-ko="출처: poe2scout 공개 API · poe2db 수수료표 · 게임 내 거래소 표기값. 리그 시작 직후에는 체결이 적어 시세가 크게 흔들리므로, 하루 이상 지난 시세로 보는 편이 안전합니다." data-en="Sources: poe2scout public API, poe2db fee table, in-game exchange values. Right after a league start the few fills make rates swing, so read prices that are at least a day old.">출처: poe2scout 공개 API · poe2db 수수료표 · 게임 내 거래소 표기값. 리그 시작 직후에는 체결이 적어 시세가 크게 흔들리므로, 하루 이상 지난 시세로 보는 편이 안전합니다.</p>
+    <ul class="b-hist">
+      <li data-ko="2026-12-18 — 시세 근거·갱신 주기 블록 신설" data-en="2026-12-18 — price-basis and refresh block added">2026-12-18 — 시세 근거·갱신 주기 블록 신설</li>
+      <li data-ko="2026-12-17 — 골드 수수료표 확인·갱신, 운영 정보 블록 추가" data-en="2026-12-17 — gold fee table checked, About block added">2026-12-17 — 골드 수수료표 확인·갱신, 운영 정보 블록 추가</li>
+      <li data-ko="2026-12-16 — 1시간 자동 갱신 파이프라인 가동" data-en="2026-12-16 — hourly refresh pipeline started">2026-12-16 — 1시간 자동 갱신 파이프라인 가동</li>
+    </ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+
+
 
 
 <!-- eat:start -->
@@ -749,7 +767,13 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 <style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
 <!-- eat:end -->
 
-  <footer class="foot">
+  
+
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
+
+<footer class="foot">
     <div data-ko="POE2 커런시·크래프팅 계산기 · 비공식 팬 도구 · 무료" data-en="PoE 2 currency &amp; crafting calculator · unofficial fan tool · free">POE2 커런시·크래프팅 계산기 · 비공식 팬 도구 · 무료</div>
     <nav>
       <a href="/" data-ko="웹툴 허브" data-en="Tool hub">웹툴 허브</a>
@@ -762,5 +786,9 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"poe2-calc","name":"POE2 커런시 계산기","name_en":"PoE 2 currency calculator","group":"POE2 툴 모음","next":{"href":"/poe2-item-eval/","anchor":".actions","label":"아이템 판독으로 실제 시세 비교","label_en":"Check the item against real prices"}};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>

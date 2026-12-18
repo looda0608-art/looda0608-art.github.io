@@ -896,8 +896,8 @@
       try { if (window.gtag) gtag('event', 'poe2_copy', { tab: state.tab }); } catch (e) { }
     });
     $('btnShare').addEventListener('click', function () {
-      var url = location.origin + location.pathname + '?lang=' + LANG + '&s=' + encodeState();
-      try { history.replaceState(null, '', '?lang=' + LANG + '&s=' + encodeState()); } catch (e) { }
+      var url = location.origin + location.pathname + '?lang=' + LANG + '#s=' + encodeState();
+      try { history.replaceState(null, '', location.pathname + '?lang=' + LANG + '#s=' + encodeState()); } catch (e) { }
       copyText(url);
       try { if (window.gtag) gtag('event', 'poe2_share', { tab: state.tab }); } catch (e) { }
     });
@@ -933,7 +933,9 @@
     renderLst();
     renderCraft();
 
-    var code = qs.get('s');
+    /* 공유 상태는 '#s=' 해시로 온다(색인되지 않음). 예전 '?s=' 링크도 계속 읽는다. */
+    var hm = /(^|[#&])s=([^&]+)/.exec(location.hash || '');
+    var code = hm ? decodeURIComponent(hm[2]) : qs.get('s');
     if (code) { var o = decodeState(code); if (o) applyState(o); }
 
     fetchRates();

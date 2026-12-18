@@ -330,7 +330,7 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 <a class="ltb-a" href="/poe2-calc/" data-ko-href="/poe2-calc/" data-en-href="/poe2-calc/?lang=en"><span class="ltb-ko">커런시</span><span class="ltb-en">Currency</span></a>
 <a class="ltb-a" href="/poe2-loot-filter/" data-ko-href="/poe2-loot-filter/" data-en-href="/poe2-loot-filter/?lang=en"><span class="ltb-ko">루팅 필터</span><span class="ltb-en">Loot filter</span></a>
 <a class="ltb-a" href="/poe2-item-eval/" data-ko-href="/poe2-item-eval/" data-en-href="/poe2-item-eval/?lang=en" aria-current="page"><span class="ltb-ko">아이템 판독</span><span class="ltb-en">Item check</span></a>
-<a class="ltb-a" href="/pob-trade-link/" data-ko-href="/pob-trade-link/" data-en-href="/pob-trade-link/?lang=en"><span class="ltb-ko">거래 링크</span><span class="ltb-en">Trade link</span></a>
+<a class="ltb-a" href="/pob-trade-link/" data-ko-href="/pob-trade-link/" data-en-href="/pob-trade-link/?lang=en"><span class="ltb-ko">PoB 링크</span><span class="ltb-en">PoB link</span></a>
 <a class="ltb-a" href="/poe2-campaign-check/" data-ko-href="/poe2-campaign-check/" data-en-href="/poe2-campaign-check/?lang=en"><span class="ltb-ko">캠페인</span><span class="ltb-en">Campaign</span></a>
 <a class="ltb-a" href="/poe2-deadeye-dps/"><span class="ltb-ko">실딜</span><span class="ltb-en">DPS</span></a>
 </div>
@@ -558,7 +558,12 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   </aside>
   <!-- eat:end -->
 
-  <footer class="foot">
+  
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
+
+<footer class="foot">
     <div class="links">
       <a href="/" data-i18n="f-hub">전체 도구</a>
       <a href="/poe2-calc/" data-i18n="f-calc">POE2 커런시 계산기</a>
@@ -697,5 +702,9 @@ window.PAGE_I18N = {
   });
 })();
 </script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"poe2-item-eval","name":"POE2 아이템 판독기","name_en":"PoE 2 item checker","group":"POE2 툴 모음"};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>

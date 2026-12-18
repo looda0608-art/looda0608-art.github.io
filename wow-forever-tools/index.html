@@ -573,6 +573,24 @@ ADSENSE-HIDE-END: kmong-cta -->
   <a href="/wow-calc/">💰 골팟 분배·풀도핑 계산기 <span>→</span></a>
   <a href="/wow-retail-calc/">🛒 본섭 손님팟·토큰 시세 <span>→</span></a>
 </nav>
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span>계산 근거 · 데이터 출처 · 변경 이력</span><span class="b-sub">2026-12-18 기준 · 12월 8일 핫픽스 반영</span></summary>
+  <div class="basis-b">
+<p><span class="b-k">적용 기준</span>스탯 EP는 무기 숙련·적중·치명타·전투력에서 백색 공격과 특수 공격 계수를 따로 계산합니다. 계약서는 12월 8일 핫픽스로 늘어난 퀘완 보상 골드(수습 1골드·숙련 2.5골드·전문 이상 상향)를 반영해 150종의 순비용을 냅니다. 보급품은 30종 고정 목록입니다.</p>
+<p><span class="b-k">핵심 공식</span>EP는 '능력치 1당 계수 × 보유량'의 합이고, 계약서 순비용은 경매장 매입가에서 퀘완 보상 골드를 빼서 구합니다. 평판 1점당 비용은 순비용을 평판으로 나눠 비교합니다.</p>
+<span class="b-f">EP = Σ(능력치 × 계수)  (무기 숙련은 305 기준 빗맞음·글랜싱 패널티 반영)
+계약서 순비용 = 경매장 원가 − 퀘완 보상 골드
+평판 1점당 = 순비용 ÷ 평판 상승분
+보급품 상자 기대값 = Σ(재료 단가 × 드랍 수량)</span>
+<p><span class="b-k">출처와 한계</span>경매장 원가는 이 사이트의 1시간 갱신 시세를 쓰므로 서버·시간대에 따라 달라집니다. 드랍 확률은 공식 미공개라 표본 기반 추정이며, 상자 기대값은 실제 개봉 결과와 차이가 날 수 있습니다.</p>
+<p><span class="b-k">공식 출처</span><a href="https://develop.battle.net/documentation/world-of-warcraft" target="_blank" rel="noopener nofollow">Blizzard 경매장 API</a> · 공개 패치노트(2026-12-08 핫픽스) · 게임 내 표기값</p>
+<ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>계산 근거·데이터 출처 블록 신설</li><li><time datetime="2026-12-17">2026-12-17</time>EP 계수·계약서 순비용 표 갱신, 운영 정보 블록 추가</li><li><time datetime="2026-12-08">2026-12-08</time>핫픽스로 계약서 150종·퀘완 보상 골드 변경 반영</li></ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+
 
 <!-- eat:start -->
 <aside class="eat" aria-label="운영 정보">
@@ -582,6 +600,11 @@ ADSENSE-HIDE-END: kmong-cta -->
 <style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
 <!-- eat:end -->
 
+
+
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
 
 <footer>
   <div><a href="/">웹툴 모음</a> · <a href="/about.html">소개</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></div>
@@ -871,7 +894,7 @@ ADSENSE-HIDE-END: kmong-cta -->
     if((TAB==="writ"||TAB==="crate") && !W.data) loadWrit();
     if(TAB==="writ" && W.data) renderWrit();
     if(TAB==="crate" && W.crates) renderCrate();
-    history.replaceState(null,"",location.pathname+location.search+"#"+TAB);
+    try{ history.replaceState(null,"",location.pathname+location.search+"#"+TAB+"&"+inputQuery()); }catch(e){}
   }
   var TAB = (location.hash||"").replace("#","") || "ep";
   if(["ep","writ","crate","info"].indexOf(TAB)<0) TAB="ep";
@@ -947,15 +970,25 @@ ADSENSE-HIDE-END: kmong-cta -->
     try{ document.execCommand("copy"); done(); }catch(e){ toast("복사에 실패했습니다"); }
     document.body.removeChild(ta);
   }
-  function shareUrl(){
+  function inputQuery(){
     var v=readInputs();
     var q=new URLSearchParams();
     q.set("ws", v.ws); q.set("hit", v.hit); q.set("crit", v.crit); q.set("ap", v.ap);
     q.set("wdps", v.wdps); q.set("dw", v.dw?"1":"0"); q.set("y", v.ytime); q.set("def", v.def);
-    return location.origin + location.pathname + "?" + q.toString() + "#" + TAB;
+    return q.toString();
+  }
+  function hashQuery(){
+    /* 해시는 '#탭&입력값' 형태. 예전 '?ws=..' 링크도 그대로 읽는다. */
+    var h=(location.hash||"").replace(/^#/,"");
+    var i=h.indexOf("&");
+    return new URLSearchParams(i>=0? h.slice(i+1) : "");
+  }
+  function shareUrl(){
+    return location.origin + location.pathname + "#" + TAB + "&" + inputQuery();
   }
   function applyQuery(){
-    var q=new URLSearchParams(location.search);
+    var q=hashQuery();
+    if(!q.has("ws") && !q.has("ap")){ q=new URLSearchParams(location.search); }
     if(!q.has("ws") && !q.has("ap")) return false;
     function n(k,d){ var x=q.get(k); return x===null||x===""?d:Number(x); }
     $("#ws").value=n("ws",305); $("#hitg").value=n("hit",6); $("#crit").value=n("crit",25);
@@ -993,5 +1026,9 @@ ADSENSE-HIDE-END: kmong-cta -->
   });
 })();
 </script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"wow-forever-tools","name":"와우 포에버 스탯 EP·계약서·보급품","name_en":"WoW Forever stat EP","group":"와우 포에버"};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>

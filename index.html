@@ -195,6 +195,10 @@ section{padding-top:26px}
     </div>
   </header>
 
+
+  <!-- 최근 본 툴: 기록이 있을 때만 스크립트가 채운다(첫 방문·크롤러에는 보이지 않음) -->
+  <div class="lrec" id="recent-tools" data-looda-recent hidden aria-label="최근 본 툴"></div>
+
   <section id="categories" aria-labelledby="cat-h">
     <h2 id="cat-h" class="sec-h">3대 카테고리 <span class="n">툴 46종</span></h2>
     <div class="cat-grid">
@@ -510,7 +514,7 @@ ADSENSE-HIDE-END: 이미지·PDF 범용 유틸 — 애드센스 1차 심사 기�
 <!-- eat:end -->
 
   <footer style="margin-top:22px;font-size:12.5px;color:#94a3b8;text-align:center;line-height:1.9">
-  <div><a href="/about/" style="color:#7dd3fc;text-decoration:none">사이트 소개</a> · <a href="/contact/" style="color:#7dd3fc;text-decoration:none">문의하기</a> · <a href="/privacy/" style="color:#7dd3fc;text-decoration:none">개인정보처리방침</a> · <a href="/terms/" style="color:#7dd3fc;text-decoration:none">이용약관</a> · <a href="/en/" hreflang="en" lang="en" style="color:#7dd3fc;text-decoration:none">English</a></div>
+  <div><a href="/about/" style="color:#7dd3fc;text-decoration:none">사이트 소개</a> · <a href="/changelog.html" style="color:#7dd3fc;text-decoration:none">변경 이력</a> · <a href="/contact/" style="color:#7dd3fc;text-decoration:none">문의하기</a> · <a href="/privacy/" style="color:#7dd3fc;text-decoration:none">개인정보처리방침</a> · <a href="/terms/" style="color:#7dd3fc;text-decoration:none">이용약관</a> · <a href="/en/" hreflang="en" lang="en" style="color:#7dd3fc;text-decoration:none">English</a></div>
   <div style="margin-top:6px;opacity:.85">모든 계산은 브라우저에서 처리되며 입력값은 서버로 전송되지 않습니다.</div>
 </footer>
 
@@ -562,5 +566,6 @@ ADSENSE-HIDE-END: 이미지·PDF 범용 유틸 — 애드센스 1차 심사 기�
   filter();
 })();
 </script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
 </body>
 </html>

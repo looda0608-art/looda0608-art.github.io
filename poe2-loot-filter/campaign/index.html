@@ -472,7 +472,12 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <div class="a">2026-12-18 첫 배포. 캠페인 3구간(액트 1~2 · 3~4 · 5~6)별 추천 필터, 구간별 바닥 미리보기, 생명·마나 플라스크 표시, 퀄리티 15%·소켓 2개 장비 강조(액트 3~4부터), 흰색(일반) 장비 숨김(액트 5~6), Looda_POE2_Campaign.filter 복사·다운로드, 본툴 캠페인 프리셋 연결을 넣었습니다.</div>
   </details>
 
-  <footer class="foot">
+  
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
+
+<footer class="foot">
     <div class="links">
       <a href="/">전체 도구</a>
       <a href="/poe2-loot-filter/">POE2 루팅 필터 생성기</a>
@@ -733,5 +738,9 @@ window.__poe2Campaign = {
 
 })();
 </script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"poe2-campaign-filter","name":"POE2 캠페인 루팅 필터","name_en":"PoE 2 campaign loot filter","group":"POE2 툴 모음"};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>
