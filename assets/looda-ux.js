@@ -325,7 +325,13 @@
         }).filter(Boolean).join(' · ');
       } else if (cfg && cfg.result) {
         var box = $(cfg.result);
-        if (box) res = (box.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+        if (box) {
+          /* innerText keeps block breaks, so labels and numbers don't run together */
+          var raw = (box.innerText || box.textContent || '');
+          var parts2 = raw.split(/\n+/).map(function (x) { return x.replace(/\s+/g, ' ').trim(); })
+            .filter(function (x) { return x && x.length < 120; }).slice(0, 6);
+          res = parts2.join(' · ').slice(0, 260);
+        }
       }
       var out = '[' + nm() + ']';
       if (cond.length) out += ' ' + cond.join(' · ');
