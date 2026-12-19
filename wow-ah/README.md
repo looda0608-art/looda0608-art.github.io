@@ -28,3 +28,10 @@ https://loodatools.com/wow-ah/
 
 ## 면책
 팬 제작 비공식 도구입니다. 경매장·아이템 데이터는 Blizzard Entertainment 게임 데이터 API를 사용하며, Blizzard와 제휴·후원 관계가 없습니다.
+
+## LoodaPack 애드온 베타 (2026-12-20)
+
+- 페이지 아래 `#loodapack` 섹션에서 와우 포에버용 경량 모듈식 애드온 `LoodaPack v0.1.0-beta`를 내려받을 수 있습니다: `/wow-ah/downloads/LoodaPack-v0.1.0-beta.zip` (저장소: `work/wow-addon-loodapack/`).
+- 구성: `BagMailTracker`(우편 미수령 첨부 포함 재료 카운터·툴팁 합산) · `LiteCraftCost`(경매장 시세 로컬 캐시 + 전문기술 원가/마진) · `FrameMoverScale`(창 그립 이동·Ctrl+휠 크기·전투 중 차단) · `LoodaExport`(가방·은행·우편·시세 JSON, `schema: loodapack.v1`).
+- 페이지 내 연동: `window.LOODA_IMPORT_PACK(payload)` 가 붙여넣은 JSON의 시세(`prices`)와 보유량(`characters.*.bags/bank/mail`)을 제작 마진 계산기(`priceOf` 오버라이드, `S.packPrices`/`S.packHold`)에 반영합니다. 데이터는 브라우저 안에서만 처리되며 서버로 보내지 않습니다.
+- 버전 이력·패치노트: GitHub Releases `loodapack-v0.1.0-beta` · 변경 이력 `changelog.html` 2026-12-20 항목.

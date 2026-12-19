@@ -505,6 +505,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       </select>
     </div>
     <div class="recipe" id="craftRows"></div>
+    <div id="packBanner" class="note" hidden style="margin:8px 0 0;color:#38e0c8"></div>
     <div class="bar">
       <button class="btn sm" id="addIng" type="button">+ 재료 추가</button>
       <button class="btn sm" id="saveRecipe" type="button">내 레시피 저장</button>
@@ -577,6 +578,78 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <a class="btn gold" href="/wow-forever-tools/#writ">📜 계약서 퀘완 보상 차감 계산기로 이동</a>
   </div>
 </section>
+
+<!-- loodapack:start -->
+<section id="loodapack" class="panel" aria-labelledby="lpTitle" style="margin-top:14px">
+  <style>
+  #loodapack .lp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #loodapack h2{margin:0;font-size:16px}
+  #loodapack .lp-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.02em;background:rgba(56,224,200,.14);color:#38e0c8;border:1px solid rgba(56,224,200,.45);vertical-align:middle}
+  #loodapack .lp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  #loodapack .lp-feat{border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;padding:9px 11px;background:rgba(127,127,127,.05)}
+  #loodapack .lp-feat b{display:block;font-size:12.5px;margin-bottom:2px}
+  #loodapack .lp-feat span{font-size:11.5px;line-height:1.55;color:var(--muted,#8ea0b5);display:block}
+  #loodapack .lp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  #loodapack .lp-install{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;padding:2px 6px;border-radius:6px;background:rgba(127,127,127,.14);word-break:break-all}
+  #loodapack textarea{width:100%;min-height:96px;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid var(--line2,rgba(127,127,127,.42));background:rgba(127,127,127,.08);color:inherit;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;box-sizing:border-box}
+  #loodapack .lp-res{margin-top:8px;font-size:12px;line-height:1.6}
+  #loodapack .lp-res b{color:#38e0c8}
+  @media (max-width:560px){#loodapack .lp-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="lp-head">
+    <h2 id="lpTitle">🧩 LoodaPack 애드온 <span class="lp-badge">v0.1.0-beta · 무료</span></h2>
+    <span class="mini">와우 포에버(1.60.x) 우선 · 클래식/본섭 겸용 · 필요 없는 모듈은 끄고 쓰는 경량 모듈식</span>
+  </div>
+  <p class="note" style="margin:6px 0 0">인벤 포에버 게시판에 자주 올라오는 불편 4가지를 한 애드온으로 묶었습니다. 각 모듈은 <b>/looda</b> 설정에서 개별 ON/OFF — <b>끈 모듈은 이벤트·훅·타이머를 전혀 등록하지 않아</b> 단독 애드온처럼 가볍습니다.</p>
+  <div class="lp-grid">
+    <div class="lp-feat"><b>1. 우편 포함 부캐 재료 카운터</b><span>가방·은행에 더해 <b>메일함 미수령 첨부</b>까지 캐릭터별로 기록 → 아이템 툴팁에 <b>가방/은행/우편</b> 합산 수량 표시. 메일함을 열 때 바로 갱신됩니다.</span></div>
+    <div class="lp-feat"><b>2. 경량 제작원가·마진 계산기</b><span>경매장에서 본 시세를 로컬에 조용히 캐시 → 전문기술 창에서 재료 원가 vs 완성품 시세·<b>예상 마진(수수료 5% 차감)</b> 표시.</span></div>
+    <div class="lp-feat"><b>3. 창 이동·크기 조절</b><span>전문기술·특성·주문책·경매장·우편함 등 기본 창에 그립(기어) 부착 → 드래그 이동, <b>Ctrl+휠</b> 크기 조절, 위치/크기 저장. 전투 중 자동 차단.</span></div>
+    <div class="lp-feat"><b>4. 데이터 내보내기 (웹 계산기 연동)</b><span>가방·은행·우편 집계와 시세 캐시를 JSON으로 복사 → 아래 <b>제작 마진 계산기</b>에 붙여넣으면 내 스캔 시세로 바로 시뮬레이션.</span></div>
+  </div>
+  <div class="lp-actions">
+    <a class="btn pri" href="/wow-ah/downloads/LoodaPack-v0.1.0-beta.zip" download="LoodaPack-v0.1.0-beta.zip">⬇️ LoodaPack-v0.1.0-beta.zip 받기</a>
+    <a class="btn sm" href="https://github.com/looda0608-art/looda0608-art.github.io/releases/tag/loodapack-v0.1.0-beta" target="_blank" rel="noopener noreferrer">📝 패치노트·버전 이력 (GitHub Releases)</a>
+    <a class="btn sm" href="https://www.inven.co.kr/board/wow/6567" target="_blank" rel="noopener noreferrer" id="lpInvenLink">💬 인벤 포에버 베타 테스트 글 (버그·개선 제보)</a>
+    <a class="btn sm" href="#idb-row" id="lpReportLink">💡 한 줄 제보도 받습니다</a>
+  </div>
+  <p class="mini" style="margin:10px 0 0">설치: zip을 풀어 <span class="lp-install">World of Warcraft\_forever_\Interface\AddOns\LoodaPack</span> 에 넣고 애드온 목록에서 체크 → 인게임에서 <span class="lp-install">/looda</span>. 최신 버전·오류 제보·패치노트·개선 반영 현황은 모두 이 도메인(<b>loodatools.com</b>)에 계속 정리해 올립니다.</p>
+  <details style="margin-top:10px">
+    <summary class="mini" style="cursor:pointer;padding:4px 0"><b>내 게임 데이터 붙여넣기</b> — 인게임 <span class="lp-install">/looda export</span> 로 복사한 JSON을 제작 마진 계산기에 반영</summary>
+    <textarea id="lpJson" spellcheck="false" placeholder='{"schema":"loodapack.v1", ...}'></textarea>
+    <div class="lp-actions" style="margin-top:8px">
+      <button class="btn pri sm" type="button" id="lpImport">붙여넣은 데이터로 제작 마진 계산하기</button>
+      <button class="btn sm" type="button" id="lpClear">붙여넣은 데이터 지우기</button>
+      <span class="mini">데이터는 이 브라우저 안에서만 처리됩니다 · 서버 전송 없음</span>
+    </div>
+    <div class="lp-res" id="lpRes" role="status" aria-live="polite"></div>
+  </details>
+</section>
+<script>
+(function(){
+  var ta=document.getElementById("lpJson"),btn=document.getElementById("lpImport"),clr=document.getElementById("lpClear"),res=document.getElementById("lpRes");
+  if(!ta||!btn) return;
+  function say(html,color){ if(res){ res.innerHTML=html; res.style.color=color||""; } }
+  btn.addEventListener("click",function(){
+    var raw=(ta.value||"").trim();
+    if(!raw){ say("먼저 인게임에서 복사한 JSON을 붙여넣어 주세요.","#fbbf24"); return; }
+    var obj;
+    try{ obj=JSON.parse(raw); }catch(e){ say("JSON을 읽지 못했습니다. /looda export 창에서 <b>전체 선택(Ctrl+C)</b>으로 다시 복사해 주세요.","#fca5a5"); return; }
+    if(!obj || obj.schema!=="loodapack.v1"){ say("LoodaPack 내보내기(schema: loodapack.v1)가 아닙니다.","#fca5a5"); return; }
+    try{
+      var r=window.LOODA_IMPORT_PACK(obj);
+      var s=obj.summary||{};
+      say("반영 완료 — 캐릭터 <b>"+r.characters+"명</b> · 시세 <b>"+r.prices+"종</b> · 보유 아이템 <b>"+r.holdings+"종</b> (아이템 스택 "+((s.itemStacks!=null)?s.itemStacks:0)+"). 아래 제작 마진 계산기에서 재료를 추가하면 붙여넣은 시세로 계산합니다.","#38e0c8");
+    }catch(e){ say("반영 실패: "+String(e.message||e),"#fca5a5"); }
+  });
+  if(clr) clr.addEventListener("click",function(){
+    ta.value=""; if(window.LOODA_CLEAR_PACK){ window.LOODA_CLEAR_PACK(); } say("붙여넣은 데이터를 지우고 실시간 경매장 시세로 돌아갔습니다.");
+  });
+  var rl=document.getElementById("lpReportLink"), row=document.getElementById("idb-row");
+  if(rl&&row) rl.addEventListener("click",function(ev){ ev.preventDefault(); row.click(); try{ row.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} });
+})();
+</script>
+<!-- loodapack:end -->
 
 <!-- ideabox:start -->
 <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
@@ -774,7 +847,7 @@ ADSENSE-HIDE-END: kmong-cta -->
     meta: null, names: {}, fac: {}, realms: {}, legacyFac: {}, rmeta: null, realm: "pvp", writs: null, crates: null,
     faction: "all", q: "", sort: "count", tab: "search",
     favs: new Set(), limit: 40,
-    craftFac: "alliance", recipe: [], recipeName: "내 레시피",
+    craftFac: "alliance", recipe: [], recipeName: "내 레시피", packPrices: null, packHold: null,
     writFac: "alliance", writRank: "", writLimit: 30,
     crateFac: "alliance", crateRank: "", crateSort: "per",
     creward: {초급:{favor:5,gold:250}, 수습:{favor:10,gold:500}, 숙련:{favor:15,gold:750}, 전문:{favor:20,gold:1000,est:1}}
@@ -1047,6 +1120,7 @@ ADSENSE-HIDE-END: kmong-cta -->
     }).join("");
   }
   function priceOf(id){
+    if(S.packPrices && S.packPrices[String(id)]!=null) return S.packPrices[String(id)];
     var bag = S.fac[S.craftFac] || {};
     var r = bag[id];
     return r ? r[0] : null;
@@ -1054,9 +1128,10 @@ ADSENSE-HIDE-END: kmong-cta -->
   function renderCraft(){
     var rows = S.recipe.map(function(r,i){
       var p = priceOf(r.id);
+      var held = (S.packHold && S.packHold[String(r.id)]) ? ' <span style="color:#4d6076;font-weight:400">(보유 '+esc(S.packHold[String(r.id)])+')</span>' : '';
       return '<div class="ing"><input type="text" data-ing-name="'+i+'" value="'+esc(nameOf(r.id))+'" list="itemList">'+
         '<input type="number" min="1" step="1" data-ing-qty="'+i+'" value="'+esc(r.qty)+'">'+
-        '<div class="cost">'+(p?money(p*r.qty):'<span style="color:#4d6076">매물없음</span>')+'</div></div>';
+        '<div class="cost">'+(p?money(p*r.qty):'<span style="color:#4d6076">매물없음</span>')+held+'</div></div>';
     }).join("");
     $("#craftRows").innerHTML = rows || '<p class="mini">재료를 추가하세요.</p>';
     var cost = 0, unknown = 0;
@@ -1072,8 +1147,43 @@ ADSENSE-HIDE-END: kmong-cta -->
       '<div class="kv"><span>경매장 수수료 5% 제외 실수령</span><b>'+money(net)+'</b></div>'+
       '<div class="kv"><span>개당 순이익</span><b style="color:'+(profit>=0?'#6ee7b7':'#fca5a5')+'">'+money(profit)+'</b></div>'+
       '<div class="kv"><span>마진율</span><b>'+pct.toFixed(1)+'%</b></div>'+
-      '<p class="note" style="margin-top:8px">재료·완성품 모두 '+FAC_KO[S.craftFac]+' 경매장 최저가 기준입니다. 실제 체결가는 더 낮을 수 있고, 경매장 수수료는 기본 5%로 계산했습니다.</p>';
+      '<p class="note" style="margin-top:8px">재료·완성품 모두 '+FAC_KO[S.craftFac]+' 경매장 최저가 기준입니다. 실제 체결가는 더 낮을 수 있고, 경매장 수수료는 기본 5%로 계산했습니다.</p>'+
+      (S.packPrices ? '<p class="note" style="margin-top:4px;color:#38e0c8">LoodaPack에서 붙여넣은 시세 스냅샷을 우선 사용 중입니다 (아이템 '+Object.keys(S.packPrices).length+'종). 붙여넣은 데이터를 지우면 실시간 경매장 시세로 돌아갑니다.</p>' : '');
   }
+
+  /* LoodaPack 애드온 내보내기(JSON) 연동 */
+  function applyPackPayload(payload){
+    var prices = {}, hold = {};
+    var realms = (payload && payload.prices) || {};
+    Object.keys(realms).forEach(function(rk){
+      var m = realms[rk] || {};
+      Object.keys(m).forEach(function(id){ var p = m[id]; if(p && (+p.minBuyout)>0){ prices[String(id)] = +p.minBuyout; } });
+    });
+    var chars = (payload && payload.characters) || {};
+    Object.keys(chars).forEach(function(ck){
+      var c = chars[ck] || {};
+      ["bags","bank","mail"].forEach(function(k){ var t = c[k] || {}; Object.keys(t).forEach(function(id){ hold[String(id)] = (hold[String(id)]||0) + (+t[id]||0); }); });
+    });
+    S.packPrices = prices; S.packHold = hold;
+    var craftTab = document.querySelector('.tab[data-tab="craft"]');
+    if(craftTab){ S.tab = "craft"; renderTab(); }
+    var bn = document.getElementById("packBanner");
+    if(bn && (Object.keys(prices).length || Object.keys(hold).length)){
+      bn.hidden = false;
+      bn.innerHTML = "LoodaPack 데이터 반영 — 시세 스냅샷 <b>"+Object.keys(prices).length+"종</b> · 보유 아이템 <b>"+Object.keys(hold).length+"종</b> · 캐릭터 <b>"+Object.keys(chars).length+"명</b>";
+    }
+    return { prices: Object.keys(prices).length, holdings: Object.keys(hold).length, characters: Object.keys(chars).length };
+  }
+  window.LOODA_IMPORT_PACK = function(payload){
+    if(!payload || payload.schema !== "loodapack.v1") throw new Error("loodapack.v1 스키마가 아닙니다");
+    return applyPackPayload(payload);
+  };
+  window.LOODA_CLEAR_PACK = function(){
+    S.packPrices = null; S.packHold = null;
+    var bn = document.getElementById("packBanner");
+    if(bn){ bn.hidden = true; bn.textContent = ""; }
+    if(S.tab === "craft") renderCraft();
+  };
 
   /* ---------- 계약서 ---------- */
   function loadWrits(){
