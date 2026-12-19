@@ -8,239 +8,231 @@
  "sourceUrl": "https://poe2scout.com/",
  "api": "https://api.poe2scout.com/poe2",
  "goldSource": "poe2db.tw/us/Currency_Exchange (2026-12-17) — per item acquired, in-game window is authoritative",
- "fetchedAt": "2026-12-19T07:48:40Z",
- "exaltedPerDivine": 279.5422,
+ "fetchedAt": "2026-12-19T08:48:43Z",
+ "exaltedPerDivine": 282.3502,
  "items": [
   {
    "id": "mirror",
    "name": "Mirror of Kalandra",
    "ko": "칼란드라의 거울",
-   "ex": 358916.6,
-   "qty": 18,
+   "ex": 365220.0,
+   "qty": 14,
    "gold": 25000
   },
   {
    "id": "hinekoraslock",
    "name": "Hinekora's Lock",
    "ko": "히네코라의 자물쇠",
-   "ex": 97797.83,
-   "qty": 60,
+   "ex": 98319.26,
+   "qty": 46,
    "gold": 6000
   },
   {
    "id": "fracturingorb",
    "name": "Fracturing Orb",
    "ko": "분열의 오브",
-   "ex": 522.6165,
-   "qty": 3072,
+   "ex": 521.2733,
+   "qty": 3293,
    "gold": 1000
   },
   {
    "id": "perfectexaltedorb",
    "name": "Perfect Exalted Orb",
    "ko": "완벽한 엑잘티드 오브",
-   "ex": 521.4244,
-   "qty": 7275,
+   "ex": 502.3211,
+   "qty": 7655,
    "gold": 1000
   },
   {
    "id": "perfectchaosorb",
    "name": "Perfect Chaos Orb",
    "ko": "완벽한 카오스 오브",
-   "ex": 453.5495,
-   "qty": 5088,
+   "ex": 452.6527,
+   "qty": 6111,
    "gold": 1500
   },
   {
    "id": "divine",
    "name": "Divine Orb",
    "ko": "신성한 오브",
-   "ex": 279.5422,
-   "qty": 459864,
+   "ex": 282.3502,
+   "qty": 472885,
    "gold": 800
   },
   {
    "id": "perfectjewellersorb",
    "name": "Perfect Jeweller's Orb",
    "ko": "완벽한 주얼러의 오브",
-   "ex": 224.7362,
-   "qty": 14420,
+   "ex": 240.3072,
+   "qty": 14964,
    "gold": 1000
   },
   {
    "id": "cryptickey",
    "name": "Cryptic Key",
    "ko": "난해한 열쇠",
-   "ex": 88.9985,
-   "qty": 1774,
+   "ex": 113.5307,
+   "qty": 1613,
    "gold": 2500
   },
   {
    "id": "annul",
    "name": "Orb of Annulment",
    "ko": "소멸의 오브",
-   "ex": 72.736,
-   "qty": 42655,
+   "ex": 77.3071,
+   "qty": 43793,
    "gold": 1000
   },
   {
    "id": "perfectorbofaugmentation",
    "name": "Perfect Orb of Augmentation",
    "ko": "완벽한 확장의 오브",
-   "ex": 51.0485,
-   "qty": 35936,
+   "ex": 54.0944,
+   "qty": 35306,
    "gold": 180
   },
   {
    "id": "greaterchaosorb",
    "name": "Greater Chaos Orb",
    "ko": "상위 카오스 오브",
-   "ex": 41.2627,
-   "qty": 36785,
+   "ex": 42.6926,
+   "qty": 39452,
    "gold": 500
   },
   {
    "id": "perfectregalorb",
    "name": "Perfect Regal Orb",
    "ko": "완벽한 제왕의 오브",
-   "ex": 34.713,
-   "qty": 5482,
+   "ex": 36.0646,
+   "qty": 5676,
    "gold": 1000
   },
   {
    "id": "perfectorboftransmutation",
    "name": "Perfect Orb of Transmutation",
    "ko": "완벽한 변환의 오브",
-   "ex": 25.8886,
-   "qty": 16150,
+   "ex": 28.7954,
+   "qty": 17292,
    "gold": 450
   },
   {
    "id": "chaos",
    "name": "Chaos Orb",
    "ko": "카오스 오브",
-   "ex": 14.7389,
-   "qty": 6643651,
+   "ex": 15.1383,
+   "qty": 7030133,
    "gold": 160
   },
   {
    "id": "greaterexaltedorb",
    "name": "Greater Exalted Orb",
    "ko": "상위 엑잘티드 오브",
-   "ex": 13.547,
-   "qty": 37779,
+   "ex": 13.7471,
+   "qty": 42315,
    "gold": 360
   },
   {
    "id": "chance",
    "name": "Orb of Chance",
    "ko": "기회의 오브",
-   "ex": 13.1946,
-   "qty": 25097,
+   "ex": 13.5802,
+   "qty": 23970,
    "gold": 1000
   },
   {
    "id": "vaal",
    "name": "Vaal Orb",
    "ko": "바알 오브",
-   "ex": 4.4567,
-   "qty": 122811,
+   "ex": 5.1433,
+   "qty": 103136,
    "gold": 160
   },
   {
    "id": "greaterjewellersorb",
    "name": "Greater Jeweller's Orb",
    "ko": "상위 주얼러의 오브",
-   "ex": 4.2802,
-   "qty": 14130,
+   "ex": 4.3027,
+   "qty": 14538,
    "gold": 600
   },
   {
    "id": "gcp",
    "name": "Gemcutter's Prism",
    "ko": "보석세공사의 프리즘",
-   "ex": 4.0106,
-   "qty": 54252,
+   "ex": 4.0034,
+   "qty": 55157,
    "gold": 1000
   },
   {
    "id": "bauble",
    "name": "Glassblower's Bauble",
    "ko": "유리세공사의 구슬",
-   "ex": 3.1594,
-   "qty": 15830,
+   "ex": 3.2944,
+   "qty": 16466,
    "gold": 750
-  },
-  {
-   "id": "scrap",
-   "name": "Armourer's Scrap",
-   "ko": "갑옷장이의 고철",
-   "ex": 2.5463,
-   "qty": 158158,
-   "gold": 250
   },
   {
    "id": "greaterregalorb",
    "name": "Greater Regal Orb",
    "ko": "상위 제왕의 오브",
-   "ex": 2.4989,
-   "qty": 10450,
+   "ex": 3.1647,
+   "qty": 10121,
    "gold": 360
+  },
+  {
+   "id": "scrap",
+   "name": "Armourer's Scrap",
+   "ko": "갑옷장이의 고철",
+   "ex": 2.7464,
+   "qty": 164511,
+   "gold": 250
   },
   {
    "id": "whetstone",
    "name": "Blacksmith's Whetstone",
    "ko": "대장장이의 숫돌",
-   "ex": 1.8036,
-   "qty": 75048,
+   "ex": 1.8845,
+   "qty": 79621,
    "gold": 500
   },
   {
    "id": "alch",
    "name": "Orb of Alchemy",
    "ko": "연금술의 오브",
-   "ex": 1.5997,
-   "qty": 154684,
+   "ex": 1.6746,
+   "qty": 150402,
    "gold": 200
   },
   {
    "id": "etcher",
    "name": "Arcanist's Etcher",
    "ko": "비전술사의 에칭",
-   "ex": 1.4979,
-   "qty": 16956,
+   "ex": 1.5927,
+   "qty": 16741,
    "gold": 500
   },
   {
    "id": "artificers",
    "name": "Artificer's Orb",
    "ko": "장인의 오브",
-   "ex": 1.246,
-   "qty": 18932,
+   "ex": 1.3419,
+   "qty": 17857,
    "gold": 1000
   },
   {
    "id": "regal",
    "name": "Regal Orb",
    "ko": "제왕의 오브",
-   "ex": 1.2335,
-   "qty": 52872,
+   "ex": 1.3352,
+   "qty": 58606,
    "gold": 120
-  },
-  {
-   "id": "chanceshard",
-   "name": "Chance Shard",
-   "ko": "기회의 파편",
-   "ex": 1.1758,
-   "qty": 224,
-   "gold": 100
   },
   {
    "id": "transmutationshard",
    "name": "Transmutation Shard",
    "ko": "변환의 파편",
    "ex": 1.0,
-   "qty": 3,
+   "qty": 4,
    "gold": 4
   },
   {
@@ -248,24 +240,40 @@
    "name": "Exalted Orb",
    "ko": "엑잘티드 오브",
    "ex": 1.0,
-   "qty": 10751632,
+   "qty": 11148127,
    "gold": 120
   },
   {
    "id": "greaterorboftransmutation",
    "name": "Greater Orb of Transmutation",
    "ko": "상위 변환의 오브",
-   "ex": 0.9484,
-   "qty": 29678,
+   "ex": 0.9672,
+   "qty": 29755,
    "gold": 150
+  },
+  {
+   "id": "chanceshard",
+   "name": "Chance Shard",
+   "ko": "기회의 파편",
+   "ex": 0.8905,
+   "qty": 172,
+   "gold": 100
   },
   {
    "id": "greaterorbofaugmentation",
    "name": "Greater Orb of Augmentation",
    "ko": "상위 확장의 오브",
-   "ex": 0.68,
-   "qty": 40050,
+   "ex": 0.7284,
+   "qty": 45668,
    "gold": 60
+  },
+  {
+   "id": "artificersshard",
+   "name": "Artificer's Shard",
+   "ko": "장인의 파편",
+   "ex": 0.6842,
+   "qty": 38,
+   "gold": 100
   },
   {
    "id": "regalshard",
@@ -279,40 +287,32 @@
    "id": "aug",
    "name": "Orb of Augmentation",
    "ko": "확장의 오브",
-   "ex": 0.2604,
-   "qty": 99401,
+   "ex": 0.2773,
+   "qty": 100694,
    "gold": 20
   },
   {
    "id": "transmute",
    "name": "Orb of Transmutation",
    "ko": "변환의 오브",
-   "ex": 0.2536,
-   "qty": 50984,
+   "ex": 0.2685,
+   "qty": 61053,
    "gold": 50
   },
   {
    "id": "lesserjewellersorb",
    "name": "Lesser Jeweller's Orb",
    "ko": "하위 주얼러의 오브",
-   "ex": 0.2342,
-   "qty": 7730,
+   "ex": 0.1702,
+   "qty": 6374,
    "gold": 200
-  },
-  {
-   "id": "artificersshard",
-   "name": "Artificer's Shard",
-   "ko": "장인의 파편",
-   "ex": 0.2105,
-   "qty": 30,
-   "gold": 100
   },
   {
    "id": "wisdom",
    "name": "Scroll of Wisdom",
    "ko": "지혜의 두루마리",
-   "ex": 0.0167,
-   "qty": 89110,
+   "ex": 0.014,
+   "qty": 208407,
    "gold": 1
   }
  ]
