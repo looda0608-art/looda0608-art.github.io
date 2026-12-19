@@ -594,6 +594,16 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   #loodapack textarea{width:100%;min-height:96px;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid var(--line2,rgba(127,127,127,.42));background:rgba(127,127,127,.08);color:inherit;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;box-sizing:border-box}
   #loodapack .lp-res{margin-top:8px;font-size:12px;line-height:1.6}
   #loodapack .lp-res b{color:#38e0c8}
+
+  #loodapack .lp-vers{margin-top:10px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;padding:9px 11px;background:rgba(127,127,127,.05)}
+  #loodapack .lp-vers summary{cursor:pointer;font-size:12px;padding:2px 0}
+  #loodapack .lp-ver{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(127,127,127,.35)}
+  #loodapack .lp-ver:first-of-type{margin-top:6px;padding-top:0;border-top:0}
+  #loodapack .lp-vhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+  #loodapack .lp-vtag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(56,224,200,.14);color:#38e0c8;border:1px solid rgba(56,224,200,.45)}
+  #loodapack .lp-vtag.old{background:rgba(127,127,127,.12);color:var(--muted,#8ea0b5);border-color:rgba(127,127,127,.4)}
+  #loodapack .lp-vrow{font-size:11.5px;line-height:1.6;color:var(--muted,#8ea0b5);margin:2px 0}
+  #loodapack .lp-vrow b{color:#e6edf3}
   @media (max-width:560px){#loodapack .lp-grid{grid-template-columns:1fr}}
   </style>
   <div class="lp-head">
@@ -609,6 +619,21 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <div class="lp-feat"><b>📤 데이터 내보내기 (웹 계산기 연동)</b><span><code>/looda export</code> JSON을 아래 <b>제작 마진 계산기</b>에 붙여넣으면 내 스캔 시세·보유 재료로 바로 시뮬레이션됩니다. v0.2에서는 <code>modules</code>(활성 모듈)와 <code>ledger</code>(공대 경매·거래·우편 대장 요약)가 함께 담깁니다. 브라우저 안에서만 처리·서버 전송 없음.</span></div>
     <div class="lp-feat"><b>🛡️ 안전 출고</b><span>모든 이벤트는 코어 <code>pcall</code> 래퍼 경유(없는 이벤트는 조용히 건너뜀) · 모든 핸들러·타이머 <code>pcall</code> 보호 · Fore/Classic/Retail 분기 · 모듈 OFF 시 원복 · 자동 귓말/자동 공대 발송 없음. 정적+모의 검증 507/507 통과(실클라 인게임 테스트는 유저 베타로 진행).</span></div>
   </div>
+  <details class="lp-vers" open>
+    <summary><b>📋 버전별 변경점 (최신순 누적)</b> <span class="mini">— v0.2.0-beta → v0.1.0-beta · 이후 업데이트도 같은 형식으로 위에 누적합니다</span></summary>
+    <div class="lp-ver">
+      <div class="lp-vhead"><span class="lp-vtag">v0.2.0-beta</span><span class="mini">2026-12-20 · 최신</span></div>
+      <p class="lp-vrow"><b>➕ 추가된 기능</b> — 통합 UI 5종(기본 OFF): <b>UIFrames</b>·<b>UIActionBars</b>·<b>UINameplates</b>·<b>UIBagsChatMap</b>·<b>UIUnlockQoL</b> / 편의 10종(기본 ON): <b>RaidLedger</b>·<b>AHGuard</b>·<b>CraftAdvisor</b>·<b>TradeLog</b>·<b>PartyAlert</b>·<b>MailLedger</b>·<b>PartyFinderFilter</b>·<b>ChatAlert</b>·<b>QuestCleaner</b>·<b>BGAlert</b> / 설정 창: 좌측 카테고리 탭 6종·상단 검색창·ON/OFF 스위치 카드·페이지 넘김 / 내보내기 JSON에 <code>modules</code>(활성 모듈)·<code>ledger</code>(공대 경매·거래·우편 장부 요약) 추가.</p>
+      <p class="lp-vrow"><b>🔧 개선·변경점</b> — 모듈 4 → <b>19</b>(단일 통합본 유지, 모든 모듈 ON/OFF 누적) / 설정 창 UI 리뉴얼 / <code>/looda on|off &lt;모듈&gt;</code> 및 모듈별 하위 명령(raid·ah·advisor·trade·palert·mail·pf·alert·clean·bg·hud·unlock) 추가 / JSON schema <code>loodapack.v1</code> 유지(기존 웹 제작 마진 계산기 호환) / 검증 203 → <b>507</b>항목.</p>
+      <p class="lp-vrow"><b>🛡️ 기본값 안전 모드</b> — <b>통합 UI 5종 기본 OFF</b>(켜야 동작, OFF 시 프레임·이벤트·훅 0) / <b>편의 14종 기본 ON</b>(끄면 이벤트·훅·타이머 0) / 전투 중(<code>InCombatLockdown</code>) 보호 프레임 조작 자동 차단·전투 종료 후 지연 적용 / 모듈 OFF 시 원래 위치·설정 원복.</p>
+    </div>
+    <div class="lp-ver">
+      <div class="lp-vhead"><span class="lp-vtag old">v0.1.0-beta</span><span class="mini">2026-12-20 · 최초 베타</span></div>
+      <p class="lp-vrow"><b>➕ 추가된 기능</b> — <b>BagMailTracker</b>(우편 미수령 첨부까지 부캐 재료 합산 툴팁) / <b>LiteCraftCost</b>(경매장 시세 캐시 → 전문기술 창 원가·마진, 수수료 5%) / <b>FrameMoverScale</b>(주요 창 그립 이동·Ctrl+휠 크기·전투 중 차단) / <b>LoodaExport</b>(가방·은행·우편·시세 JSON → 이 페이지 제작 마진 계산기 연동).</p>
+      <p class="lp-vrow"><b>🔧 개선·변경점</b> — 최초 공개(4모듈) / 경매장 시세·전문기술·가방·우편 API의 Forever·Classic·Retail 분기.</p>
+      <p class="lp-vrow"><b>🛡️ 기본값 안전 모드</b> — 4모듈 모두 기본 ON, OFF 모듈은 이벤트·훅·타이머 미등록 / 모든 이벤트·핸들러 <code>pcall</code> 보호.</p>
+    </div>
+  </details>
   <div class="lp-actions">
     <a class="btn pri" href="/wow-ah/downloads/LoodaPack-v0.2.0-beta.zip" download="LoodaPack-v0.2.0-beta.zip">⬇️ LoodaPack-v0.2.0-beta.zip 받기</a>
     <a class="btn sm" href="https://github.com/looda0608-art/looda0608-art.github.io/releases/tag/loodapack-v0.2.0-beta" target="_blank" rel="noopener noreferrer">📝 패치노트·버전 이력 (GitHub Releases)</a>
