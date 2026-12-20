@@ -13,7 +13,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - Languages: Korean and English — Privacy: https://loodatools.com/privacy/ — Terms: https://loodatools.com/terms/
 - Contact: looda0608@gmail.com
 - 65 live URLs as of 2026-12-18 (57 indexed + 8 PDF/photo utilities kept out of search indexing)
-- English hub: https://loodatools.com/en/ — the US federal and state checkers, the royalty invoice generator and the gaming utilities on one English page (21 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
+- English hub: https://loodatools.com/en/ — the US federal and state checkers, the royalty invoice generator and the gaming utilities on one English page (24 tools in 7 groups, no sign-up). The Korean hub is https://loodatools.com/.
 
 ## Korean life, tax & finance calculators (생활계산기 — hub + 11 tools)
 
@@ -32,7 +32,7 @@ The only third-party scripts are Google Analytics 4 and, in the future, Google A
 - [4대보험 고지서·급여대장 대사 — 차액 원인 진단기](https://loodatools.com/insurance-reconcile/): Korean monthly 4-social-insurance reconciliation — upload EDI notice + payroll ledger CSV/XLSX in the browser and get per-employee, per-insurance differences with cause diagnosis (new hire, termination, national pension base cap ₩6,590,000 / floor ₩410,000, April health annual settlement, contribution-base change, rate change 9.5%→10%, 10-won floor). 100% local — resident-number columns are discarded on parse.
 - [엑셀 로열티 리포트 → 인보이스 생성기](https://loodatools.com/global-invoice-generator/): Upload a royalty report as .xlsx/.xls/.xlsb/CSV and map its columns by hand — product, territory, total sales, royalty %, tax — to turn Total sales × Royalty % into a royalty invoice with settlement period, withholding tax and bank details, in the buyer's currency and tax preset (US export 0%, EU reverse charge, Japan 10% with the T+13 qualified-invoice number, UK 20% VAT, Korea 10%). A4 print and PDF save, all in the browser.
 
-## Korean business & tax reconciliation tools (1 tool)
+## Korean business & tax reconciliation tools (2 tools)
 
 - [면세사업자 사업장현황신고 대조·검증기](https://loodatools.com/exempt-biz-status-check/): Korean exempt-business status report reconciliation (소득세법 §78, due 2027-02-10 for tax year 2026). Upload the in-house sales/purchase ledger (CSV/XLSX) next to Hometax credit-card sales, cash-receipt sales, e-invoice sales/purchase and e-tax-invoice purchase files: 5-category reconciliation (ledger vs Hometax vs difference), cause tags (December card carry-over, approval date shift, amount mismatch, missing ledger row, paper invoice, taxable-exempt mix, cash-receipt self-issue double count), 별지 제19호서식 ①②③ draft and invoice/tax-invoice statement drafts, penalty risk (0.5% under-report for medical/veterinary/pharmacy, 0.5%/0.3% statement failure, 0.2% business account, 20% cash receipt), CSV/PDF export. 100% local — ID numbers are dropped on load.
 - [원천세·지급명세서·급여대장 3자 대조 검증기](https://loodatools.com/withholding-3way-check/): Offline browser tool that reconciles a Korean payroll ledger, the monthly withholding status report (원천징수이행상황신고서 codes A01–A99) and the simplified/annual payment statements (간이지급명세서·지급명세서) from CSV/XLSX — person-level and per-income-type checks of headcount, gross pay, taxable base, income tax and local income tax, meal/car allowance 200,000 KRW caps, daily-worker 2.7% vs business 3.3% vs other 8% withholding rates, termination settlement (A02), rounding, statutory filing deadlines (2026–2027) and penalty estimates. 100% local, nothing uploaded.
@@ -99,7 +99,7 @@ File-in, file-out tools with no upload at all: the file is read and rewritten in
 
 ## Optional
 
-- [English hub — all 21 English tools on one page](https://loodatools.com/en/): The US federal and state checkers, the royalty invoice generator and the gaming utilities grouped as income/payroll/equity, retirement & Medicare, business & classification, deductions & credits, housing & investing, the CliffMap overview, and files & images.
+- [English hub — all 24 English tools on one page](https://loodatools.com/en/): The US federal and state checkers, the royalty invoice generator and the gaming utilities grouped as income/payroll/equity, retirement & Medicare, business & classification, deductions & credits, housing & investing, the CliffMap overview, and files & images.
 - [LoodaTools home](https://loodatools.com/): Entry page listing the newest calculators and utilities.
 - [사이트 소개 (About)](https://loodatools.com/about/): What the site is, who runs it and how the tools are built.
 - [문의하기 (Contact)](https://loodatools.com/contact/): Error reports, rate and price corrections, new-calculator requests and partnership mail to looda0608@gmail.com.

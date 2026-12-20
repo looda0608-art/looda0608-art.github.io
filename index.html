@@ -9,19 +9,20 @@
 <link rel="alternate" hreflang="en" href="https://loodatools.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://loodatools.com/">
 <title>무료 생활·세금·게임·미국 세금 계산기 | loodatools</title>
-<meta name="description" content="2026·2027 세법과 요율로 만든 한국 생활·세금 계산기 14종, 와우·디아2·POE2 게임 계산기 17종, 미국 IRS 기준 세금·B2B 계산기 17종. 회원가입 없이 브라우저에서 바로 계산합니다.">
+<meta name="description" content="2026·2027 세법과 요율로 만든 한국 생활·세금 계산기 15종, 와우·디아2·POE2 게임 계산기 17종, 미국 IRS 기준 세금·B2B 계산기 19종. 회원가입 없이 브라우저에서 바로 계산합니다.">
 <meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37" />
 <meta name="naver-site-verification" content="ccaf33a33aec13d7b010bb454fc806bad40a1bca" />
 <meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="loodatools 웹툴">
 <meta property="og:title" content="무료 생활·세금·게임·미국 세금 계산기 | loodatools">
-<meta property="og:description" content="로그인 없이 바로 쓰는 무료 계산기 모음 — 2026·2027 실수령·연말정산·혼인신고 손익분기, 부동산 취득세·복비, 와우·POE2 게임 계산기, 미국 세금 계산기까지 46종.">
+<meta property="og:description" content="로그인 없이 바로 쓰는 무료 계산기 모음 — 2026·2027 실수령·연말정산·혼인신고 손익분기, 부동산 취득세·복비, 와우·POE2 게임 계산기, 미국 세금 계산기까지 51종.">
 <meta property="og:url" content="https://loodatools.com/">
 <meta property="og:image" content="https://loodatools.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="loodatools — 무료 생활·세금·게임·미국 세금 웹툴 46종">
+<meta property="og:image:alt" content="loodatools — 무료 생활·세금·게임·미국 세금 웹툴 51종">
+<!-- 툴 개수 표기: 화면 숫자는 하단 스크립트가 실제 .tool 카드 수에서 자동 계산한다(정적 값은 no-JS·크롤러용). ADSENSE-HIDE 블록(이미지·PDF 7종)을 복구하면 화면 카테고리 3→5·툴 51→58은 JS가 자동 반영하므로, 위 meta description(15/17/19)·og:description(51)·og:image:alt(51)의 정적 숫자만 수동 갱신할 것. -->
 <meta name="twitter:image" content="https://loodatools.com/og.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,8 +96,8 @@ a{color:inherit}
 .lang-sw:hover{border-color:#38bdf8;background:rgba(125,211,252,.18)}
 .hero{padding:14px 0 4px;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#7dd3fc;background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.25);border-radius:999px;padding:4px 12px;margin-bottom:14px}
-.hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.22;letter-spacing:-.02em;margin:0 0 10px;color:#f8fafc}
-.hero .lede{font-size:15px;color:#94a3b8;max-width:660px;margin:0 auto 20px}
+.hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.22;letter-spacing:-.02em;margin:0 0 10px;color:#f8fafc;word-break:keep-all;overflow-wrap:break-word}
+.hero .lede{font-size:15px;color:#94a3b8;max-width:660px;margin:0 auto 20px;word-break:keep-all;overflow-wrap:break-word}
 .search-box{display:flex;align-items:center;gap:6px;max-width:660px;margin:0 auto;background:#131b2e;border:1px solid #2a3a55;border-radius:14px;padding:4px 6px 4px 14px;transition:border-color .15s,box-shadow .15s}
 .search-box:focus-within{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
 .search-ico{font-size:16px;opacity:.85;flex:0 0 auto}
@@ -107,7 +108,7 @@ a{color:inherit}
 .search-clear:hover{background:#334155}
 .search-status{min-height:20px;margin:8px 0 0;font-size:12.5px;color:#7dd3fc}
 .hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.hero-stats span{font-size:12px;color:#94a3b8;background:#111a2c;border:1px solid #1e293b;border-radius:999px;padding:4px 11px}
+.hero-stats>span{font-size:12px;color:#94a3b8;background:#111a2c;border:1px solid #1e293b;border-radius:999px;padding:4px 11px}
 section{padding-top:26px}
 .sec-h{font-size:18px;margin:0 0 12px;color:#f1f5f9;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sec-h .n{font-size:12px;font-weight:700;color:#7dd3fc;background:rgba(125,211,252,.1);border-radius:999px;padding:2px 9px}
@@ -179,9 +180,9 @@ section{padding-top:26px}
   <div class="langbar"><a class="lang-sw" href="/en/" hreflang="en" lang="en">🌐 English — US tax &amp; B2B tools</a></div>
 
   <header class="hero">
-    <span class="eyebrow">loodatools · 무료 웹툴 46종</span>
+    <span class="eyebrow" id="heroEyebrow">loodatools · 무료 웹툴 51종</span>
     <h1>무료 생활·세금·게임·미국 세금 계산기 모음</h1>
-    <p class="lede">회원가입 없이 바로 쓰는 생활·세금·게임·미국 세금 계산기 46종. 계산은 모두 브라우저 안에서 이뤄지고, 입력값은 서버로 보내지 않습니다.</p>
+    <p class="lede">회원가입 없이 바로 쓰는 생활·세금·게임·미국 세금 계산기 <span data-tool-total>51</span>종. 계산은 모두 브라우저 안에서 이뤄지고, 입력값은 서버로 보내지 않습니다.</p>
     <div class="search-box" role="search">
       <span class="search-ico" aria-hidden="true">🔎</span>
       <label class="sr-only" for="toolSearch">툴 검색</label>
@@ -190,7 +191,7 @@ section{padding-top:26px}
     </div>
     <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
     <div class="hero-stats">
-      <span>툴 46종 · 3개 카테고리</span>
+      <span>툴 <span data-tool-total>51</span>종 · <span data-cat-total>3</span>개 카테고리</span>
       <span>로그인 없음 · 무료</span>
       <span>브라우저 안에서만 처리</span>
     </div>
@@ -201,7 +202,7 @@ section{padding-top:26px}
   <div class="lrec" id="recent-tools" data-looda-recent hidden aria-label="최근 본 툴"></div>
 
   <section id="categories" aria-labelledby="cat-h">
-    <h2 id="cat-h" class="sec-h">3대 카테고리 <span class="n">툴 46종</span></h2>
+    <h2 id="cat-h" class="sec-h"><span id="catLead">3대 카테고리</span><span class="n" id="catCountPill">툴 51종</span></h2>
     <div class="cat-grid">
       <article class="cat-card" data-cat="life">
         <div class="cat-top">
@@ -538,6 +539,24 @@ ADSENSE-HIDE-END: 이미지·PDF 범용 유틸 — 애드센스 1차 심사 기�
   var tools=[].slice.call(document.querySelectorAll('.tool'));
   var groups=[].slice.call(document.querySelectorAll('.tool-group'));
   var total=tools.length;
+  var catCards=[].slice.call(document.querySelectorAll('.cat-card'));
+  [].slice.call(document.querySelectorAll('[data-tool-total]')).forEach(function(el){el.textContent=total;});
+  [].slice.call(document.querySelectorAll('[data-cat-total]')).forEach(function(el){el.textContent=catCards.length;});
+  var eb=document.getElementById('heroEyebrow');
+  if(eb)eb.textContent='loodatools · 무료 웹툴 '+total+'종';
+  var cl=document.getElementById('catLead');
+  if(cl)cl.textContent=catCards.length+'대 카테고리';
+  var cp=document.getElementById('catCountPill');
+  if(cp)cp.textContent='툴 '+total+'종';
+  groups.forEach(function(g){
+    var n=g.querySelectorAll('.tool').length;
+    var gc=g.querySelector('.gc'); if(gc)gc.textContent=n+'개 툴';
+    var card=document.querySelector('.cat-card[data-cat="'+g.getAttribute('data-group')+'"]');
+    if(card){
+      var cc=card.querySelector('.cat-count'); if(cc)cc.textContent=n+'개 툴';
+      var lnk=card.querySelector('.cat-links a[href="#'+g.id+'"]'); if(lnk)lnk.textContent='전체 '+n+'개 보기 ↓';
+    }
+  });
   function norm(s){return (s||'').toLowerCase().replace(/\s+/g,' ').trim();}
   function filter(){
     var raw=(input.value||'');

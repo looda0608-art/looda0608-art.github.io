@@ -8,12 +8,12 @@
 <link rel="alternate" hreflang="ko" href="https://loodatools.com/">
 <link rel="alternate" hreflang="x-default" href="https://loodatools.com/">
 <title>Free US Tax &amp; Money Calculators — No Sign-Up</title>
-<meta name="description" content="16 free US tax and compliance calculators — Roth/IRMAA, RSU withholding, Schedule 1-A, ACA cliff, QBI, STR loophole, LLC vs S-Corp. No sign-up; everything runs in your browser.">
+<meta name="description" content="20 free US tax and compliance calculators — Roth/IRMAA, RSU withholding, Schedule 1-A, ACA cliff, QBI, STR loophole, LLC vs S-Corp. No sign-up; everything runs in your browser.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LoodaTools">
 <meta property="og:title" content="Free US tax, money &amp; business tools — no sign-up">
-<meta property="og:description" content="16 US tax and compliance checkers. Published 2026–2027 IRS, CMS and DOL figures, and every calculation runs in your browser.">
+<meta property="og:description" content="20 US tax and compliance checkers. Published 2026–2027 IRS, CMS and DOL figures, and every calculation runs in your browser.">
 <meta property="og:url" content="https://loodatools.com/en/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -23,7 +23,8 @@
 <meta property="og:image:alt" content="LoodaTools — free US tax, money and business tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free US tax, money &amp; business tools — no sign-up">
-<meta name="twitter:description" content="16 US tax and compliance checkers. No sign-up; everything runs in your browser.">
+<meta name="twitter:description" content="20 US tax and compliance checkers. No sign-up; everything runs in your browser.">
+<!-- Tool counts: visible totals (tools/groups/per-group counts) are recalculated by the search script from the .tool cards; keep the static meta description/og/twitter numbers (20 US tax checkers) in sync when tools are added or the ADSENSE-HIDE block is restored. -->
 <meta name="twitter:image" content="https://loodatools.com/en/og.png">
 <script type="application/ld+json">
 {
@@ -138,7 +139,7 @@ a{color:inherit}
 .search-clear:hover{background:#334155}
 .search-status{min-height:20px;margin:8px 0 0;font-size:12.5px;color:#7dd3fc}
 .hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.hero-stats span{font-size:12px;color:#94a3b8;background:#111a2c;border:1px solid #1e293b;border-radius:999px;padding:4px 11px}
+.hero-stats>span{font-size:12px;color:#94a3b8;background:#111a2c;border:1px solid #1e293b;border-radius:999px;padding:4px 11px}
 section{padding-top:26px}
 .sec-h{font-size:18px;margin:0 0 6px;color:#f1f5f9;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sec-h .n{font-size:12px;font-weight:700;color:#7dd3fc;background:rgba(125,211,252,.1);border-radius:999px;padding:2px 9px}
@@ -198,7 +199,7 @@ footer a:hover{text-decoration:underline}
   </div>
 
   <header class="hero">
-    <span class="eyebrow">loodatools · 16 US tax checkers + game economy &amp; PoE 1/2 tools</span>
+    <span class="eyebrow" id="heroEyebrow">loodatools · 20 US tax checkers + game economy &amp; PoE 1/2 tools</span>
     <h1>US tax, money and business tools that run in your browser</h1>
     <p class="lede">The English side of loodatools: 2026–2027 US federal and state tax checkers, plus payroll, equity and business-filing calculators. No account, no upload — every number stays on your device.</p>
     <div class="search-box" role="search">
@@ -209,7 +210,7 @@ footer a:hover{text-decoration:underline}
     </div>
     <p id="searchStatus" class="search-status" role="status" aria-live="polite"></p>
     <div class="hero-stats">
-      <span>24 tools · 7 groups</span>
+      <span><span data-tool-total>24</span> tools · <span data-group-total>7</span> groups</span>
       <span>2026 + 2027 figures</span>
       <span>No sign-up · client-side only</span>
     </div>
@@ -219,7 +220,7 @@ footer a:hover{text-decoration:underline}
   <div class="lrec" id="recent-tools" data-looda-recent hidden aria-label="Recently viewed"></div>
 
   <section aria-labelledby="all-h">
-    <h2 id="all-h" class="sec-h">All English tools <span class="n">24</span></h2>
+    <h2 id="all-h" class="sec-h">All English tools <span class="n" data-tool-total>24</span></h2>
     <p class="sec-note">Grouped by the decision you are making. Each page states the IRS, CMS, HHS or DOL table it applies and the date it was last reviewed.</p>
 
     <div class="tool-group" data-group="income">
@@ -559,6 +560,17 @@ ADSENSE-HIDE-END: 이미지·PDF 범용 유틸 — 애드센스 1차 심사 기�
   if(!inp)return;
   var tools=[].slice.call(document.querySelectorAll('.tool')),
       groups=[].slice.call(document.querySelectorAll('.tool-group'));
+  var total=tools.length;
+  [].slice.call(document.querySelectorAll('[data-tool-total]')).forEach(function(el){el.textContent=total;});
+  [].slice.call(document.querySelectorAll('[data-group-total]')).forEach(function(el){el.textContent=groups.length;});
+  var taxN=document.querySelectorAll('.tool-group:not([data-group="game"]):not([data-group="files"]) .tool').length;
+  [].slice.call(document.querySelectorAll('[data-tax-total]')).forEach(function(el){el.textContent=taxN;});
+  var eb=document.getElementById('heroEyebrow');
+  if(eb)eb.textContent='loodatools · '+taxN+' US tax checkers + game economy & PoE 1/2 tools';
+  groups.forEach(function(g){
+    var n=g.querySelectorAll('.tool').length;
+    var gc=g.querySelector('.gc'); if(gc)gc.textContent=n+' tools';
+  });
   var norm=function(s){return (s||'').toLowerCase();};
   function run(){
     var q=norm(inp.value).trim(), shown=0;
