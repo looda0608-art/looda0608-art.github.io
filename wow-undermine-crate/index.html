@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>와우 포에버 언더마인 상자 계산기 — 빛바랜 언더마인화 손익·내 상자 장부</title>
+<script id="i18n-dict">window.__I18N_DICT__={"언더마인 상자 장부":"Undermine Crate Ledger","전체 도구":"All tools","경매장 시세":"Auction Prices","포에버 툴":"Forever Tools","가이드":"Guide","와우 포에버":"WoW Forever","경매장":"Auction","스탯 EP":"Stats EP","탱컷":"Caps","골팟 분배":"Gold split","언더마인 상자":"Undermine Crate","와우 포에버 1.60.1 · 빛바랜 언더마인화 ·":"WoW Forever 1.60.1 · Tarnished Undermine Real ·","경매장 시세 불러오는 중…":"Loading auction prices…","언더마인 상자, 깐 만큼":"Undermine crates — are the ones you opened","이득일까?":"worth it?","빛바랜 언더마인화 5개 = 손상된 언더마인 보급품 상자 1개.":"5 Tarnished Undermine Real = 1 Damaged Undermine Supply Crate.","상자에서 나온 재료를":"The materials from each crate are valued at the","한국 서버 6개 경매장 실시간 최저가":"live minimum across 6 Korean auction houses","로 계산해 기대값과 비교하고,":"to compare with the expected value, and","내가 깐 상자는 장부에 쌓아":"every crate you open stacks up in a local ledger","평균·최고·최저를 봅니다. 40상자 실측 표본(와우헤드 21 + 인벤 19) 기반 추정이며, 드랍 확률은 공식 미공개입니다.":"for average, best and worst. Estimated from a 40-crate sample (Wowhead 21 + Inven 19); drop rates are not published.","잘못 놓인 보급품 상자(Waylaid)와 다른 상자":"A different crate from the Waylaid Supply Crate.","입니다.":".","실시간 6개 경매장 시세":"Live prices from 6 auction houses","40상자 실측 표본":"40-crate measured sample","24시간 변동률":"24-hour change","내 상자 장부 저장":"Saved in your crate ledger","수수료 5% / 15%":"5% / 15% fee","상점 교환 비교":"Shop exchange comparison","상자 1개(5주화) 기대값":"Expected value per crate (5 reals)","주화 1개당 기대값":"Expected value per real","주화 100개(상자 20개)":"100 reals (20 crates)","주화 165개(상한 · 상자 33개)":"165 reals (cap · 33 crates)","경매장 서버":"Auction house realm","🛡️ 일반(PvE)":"🛡️ Normal (PvE)","진영":"Faction","얼라이언스":"Alliance","호드":"Horde","검은바다(중립)":"Blackwater (neutral)","기대값 계산기":"Expected value calculator","내 상자 장부":"My crate ledger","📊 표본 기준과 상자 기대값":"📊 Sample basis and crate expected value","드랍 확률이 아니라":"Not drop rates:","실제로 깐 40상자에서 나온 재료 수량":"the material counts from 40 crates actually opened","을 상자당 평균으로 나눈 표본입니다. 표본이나 단가를 직접 고쳐 가정을 바꿔 볼 수 있습니다.":"divided by crates for the average per crate. You can change sample counts or unit prices to test assumptions.","통합 40상자":"Pooled 40 crates","기본":"Default","와우헤드 21상자":"Wowhead 21 crates","인벤 19상자":"Inven 19 crates","직접 수정":"Custom edit","✏️ 표본·단가 수정":"✏️ Edit sample and prices","↺ 초기화":"↺ Reset","상자 1개(5주화)":"Per crate (5 reals)","주화 1개당":"Per real","주화 100개 · 상자 20개":"100 reals · 20 crates","주화 165개(상한) · 상자 33개":"165 reals (cap) · 33 crates","🧪 재료별 표본 수량 · 현재 최저가 · 24시간 변동":"🧪 Per-material sample count · current minimum · 24h change","상자당 기대량 = 표본 수량 ÷ 상자 수. 기여도 = 상자당 기대량 × 현재 최저가.":"Expected per crate = sample count ÷ crates. Contribution = expected per crate × current minimum.","재료":"Material","표본 수량":"Sample count","상자당 기대":"Per crate","현재 최저가":"Current minimum","24시간":"24h","상자당 기여":"Contribution per crate","비중":"Share","표본 수량은":"Sample counts come from","와우헤드 21상자(12-11 핫픽스 후, 해외 Horde PvE · Squishei)":"Wowhead 21 crates (after the 12-11 hotfix, Horde PvE · Squishei)","와":"and","인벤 포에버 39364 19상자(12-17, 서버 미상)":"Inven Forever 39364 19 crates (12-17, realm unknown)","를 합친 40상자 기준입니다. 와우헤드 원문 표는 아서스의 눈물 x15·x6 두 줄이라 합 21개로 계산했습니다.":"combined for 40 crates. The Wowhead table listed Arthas' Tears as x15 and x6 on two rows, so we sum them to 21.","죽음 연꽃":"Death Lotus","은 12-11 핫픽스로 추가됐지만 두 표본 모두 0회 등장해 기본값이 0이며, 직접 수정해 기대값에 넣을 수 있습니다. 24시간 변동은":"was added by the 12-11 hotfix but appeared 0 times in both samples, so it defaults to 0 and you can enter it yourself. The 24-hour change compares with the","스냅샷과 비교합니다.":"snapshot.","📒 내 상자 장부 — 깐 만큼 실제 수익 계산":"📒 My crate ledger — real profit from what you opened","깐 상자 수와 나온 재료 수량을 넣으면":"Enter crates opened and materials received to get","총 가치 · 상자당 · 주화당 · 기대값 대비 ±% · 수수료 차감 실수령":"total value · per crate · per real · vs expected ±% · payout after fee","을 계산합니다. [＋ 장부에 기록]을 누르면 이 브라우저에 누적됩니다.":". Press [+ Record] to stack entries in this browser.","깐 상자 수":"Crates opened","사용한 빛바랜 언더마인화":"Tarnished Undermine Real used","상자에서 나온 재료 (한국어 이름)":"Materials from the crates (English names)","＋ 추가":"+ Add","✨ 인벤 19상자 예시 불러오기":"✨ Load the Inven 19-crate sample","🧹 입력 비우기":"🧹 Clear inputs","경매장 수수료":"Auction house fee","5% (일반 경매장)":"5% (normal auction house)","15% (검은바다·중립)":"15% (Blackwater · neutral)","검은바다 경매장을 고르면 15%가 기본입니다.":"Blackwater auction house uses 15% by default.","재료 목록":"Material list","0종":"0 items","수량":"Qty","가치":"Value","아직 재료가 없습니다. 위에서 재료를 추가하거나 [✨ 인벤 19상자 예시 불러오기]를 눌러 보세요.":"No materials yet. Add them above or press [✨ Load the Inven 19-crate sample].","계산 결과":"Result","총 가치 (수수료 전)":"Total value (before fee)","상자당 수익 (수수료 전)":"Per crate (before fee)","기대값 대비":"vs expected value","수수료 5% 차감 실수령":"Payout after 5% fee","주화 1개당 (수수료 전)":"Per real (before fee)","상자당 실수령 (수수료 후)":"Payout per crate (after fee)","이 서버·표본의 기대값/상자":"Expected value per crate for this realm and sample","차감된 수수료":"Fee deducted","＋ 장부에 기록":"＋ Record in ledger","📋 결과 복사":"📋 Copy result","🗂 누적 장부":"🗂 Saved ledger","0건":"0 entries","0개":"0 crates","총 깐 상자":"Crates opened","0.00골":"0.00g","누적 실수령 (수수료 후)":"Total payout (after fee)","상자당 평균 실수령":"Average payout per crate","누적 기대 대비":"Cumulative vs expected","최고 상자당 실수령":"Best payout per crate","최저 상자당 실수령":"Lowest payout per crate","누적 총 가치 (수수료 전)":"Cumulative total value (before fee)","누적 사용 주화":"Total reals used","🗑 장부 초기화":"🗑 Clear ledger","기록은 이 브라우저(localStorage)에만 저장되고":"Saved only in this browser (localStorage) and locked at the","기록 시점의 시세":"price when recorded","로 고정됩니다(나중 시세로 다시 계산되지 않음). 다른 기기·브라우저와 공유되지 않습니다.":"(it is not recalculated with later prices). Not shared with other devices or browsers.","🛒 픽스 시직스 상점 교환 비교":"🛒 Pixi Sprocket shop exchange comparison","무법항(28.4, 75.8)의":"In Booty Bay (28.4, 75.8),","픽스 시직스":"Pixi Sprocket","는 빛바랜 언더마인화로 장비와 상자를 팝니다(양 진영, 평판 조건 없음). 장비 가격을":"sells gear and crates for Tarnished Undermine Real (both factions, no reputation). We compare how many gold of expected value each gear piece is","상자로 환산하면 기대 몇 골드인가":"when converted to crates","를 나란히 비교합니다.":".","교환 대상":"Exchange item","빛바랜 언더마인화":"Tarnished Undermine Real","상자 환산":"Crates","상자 기대값 (수수료 전)":"Expected crate value (before fee)","24시간 변동":"24h change","내 주화로 바꾸면?":"With my reals?","가진 빛바랜 언더마인화":"Tarnished Undermine Real I have","값을 넣으면 상자로 바꿀 때의 기대 골드와 살 수 있는 장비를 보여 줍니다.":"Enter a number to see the expected gold when converted to crates and which gear you can buy.","상점 장비 가격(":"Shop gear prices (","장신구 125 · 직업 허리 100 · 반지/망토 75 · 성물 50 · 상자 5":"trinket 125 · class belt 100 · ring/cloak 75 · relic 50 · crate 5",")은 AllTheThings 기반 커뮤니티 정리(11-23 확인)입니다. 12월 패치로 바뀌었을 수 있으니":") come from a community list based on AllTheThings (checked 11-23). They may have changed in the December patch —","게임 내 픽스 시직스 상점에서 최종 확인":"confirm in the in-game Pixi Sprocket shop","하세요. 캐릭터에 업그레이드할 장비가 남아 있다면 장비가 우선이고, 살 장비가 없거나 남는 주화라면 상자를 골드로 바꾸는 쪽입니다.":". If your character still has gear upgrades left, gear comes first; if you have nothing left to buy or reals to spare, convert to crates for gold.","📖 빛바랜 언더마인화·언더마인 상자, 어떻게 읽어야 하나":"📖 How to read Tarnished Undermine Real and Undermine crates","2026-12-18 1.60.1 기준. 핫픽스가 연달아 들어와 시세가 매시간 움직이므로, 아래 숫자와 표는":"Based on 1.60.1, 2026-12-18. Hotfixes keep landing and prices move hourly, so the numbers and table below are calculated from the","지금 불러온 경매장 시세":"auction prices loaded right now","로 계산해 보여 줍니다.":".","1. 빛바랜 언더마인화와 상자 획득 방법":"1. How to get Tarnished Undermine Real and crates","빛바랜 언더마인화(Tarnished Undermine Real)":"Tarnished Undermine Real","는 55레벨 이상 던전 우두머리를 캐릭터별":"drops from dungeon bosses at level 55+ on your character's","하루 첫 처치":"first kill each day","때 줍니다. 보스당 1회로, 던전을 초기화해도 같은 날 다시 받을 수 없습니다(스칼로맨스 한 바퀴 약 13개 공략).":". Once per boss per day; resetting the dungeon does not let you get it again the same day (a full Scholomance run gives about 13).","5개 = 손상된 언더마인 보급품 상자 1개.":"5 = 1 Damaged Undermine Supply Crate.","무법항":"Booty Bay","픽스 시직스(28.4, 75.8)":"Pixi Sprocket (28.4, 75.8)","가 얼라이언스·호드 모두에게 팔며 평판 조건은 없습니다.":"sells to both Alliance and Horde with no reputation requirement.","보유 상한은 공략에 따라":"The holding cap is written as","165개":"165","로 적기도, 250개로 적기도 합니다 — 게임 내 화폐 창에서 확인하세요. 이 도구는 165·100·33·20·10상자 환산을 기본으로 보여 줍니다.":"in some guides and 250 in others — check your in-game currency tab. This tool shows 165, 100, 33, 20 and 10 crate conversions by default.","상점 물품: 장신구 125(고유 4종 중 택1) · 직업 허리 100 · 반지 75 · 망토 75 · 성물(우상·토템·성서) 50 · 상자 5.":"Shop items: trinket 125 (choose 1 of 4 unique) · class belt 100 · ring 75 · cloak 75 · relic (idol/totem/libram) 50 · crate 5.","2. 12월 핫픽스로 상자 가치가 어떻게 바뀌었나":"2. How the December hotfixes changed crate value","12-11 핫픽스":"12-11 hotfix",": 상자 재료 수량·고가 약초 비중·희귀 추가 재료 확률이 올라가고":": crate material counts, high-value herb share and rare bonus material chance went up, and","암흑의 룬·죽음 연꽃":"Dark Rune · Death Lotus","이 추가됐습니다. 날것의 겨울오징어·돌비늘뱀장어·데빌사우루스 가죽·거대한 에메랄드는 빠졌습니다.":"were added. Winter Squid, Stonescale Eel, Devilsaur Leather and Large Emerald were removed.","12-18 핫픽스":"12-18 hotfix",": 일반 약초 노드 채집 확률·수량 2배, 검은 연꽃 공급 확대. 그 결과":": normal herb node gathering chance and yield doubled, Black Lotus supply increased. As a result","약초 시세가 하루 만에 크게 내려갔고":"herb prices fell sharply within a day","상자 기대값도 함께 빠졌습니다.":"and crate expected value dropped with them.","아래 표는":"The table below applies the","통합 40상자 표본":"pooled 40-crate sample","을 지금 시세와 24시간 전 스냅샷에 각각 적용한 결과입니다. 같은 상자라도 서버·진영에 따라 답이 다릅니다.":"to current prices and to the 24-hour-old snapshot. The answer differs by realm and faction even for the same crate.","주화 100개":"100 reals","주화 165개":"165 reals","3. 표본 40상자는 어떻게 읽나 — 확률이 아니라 실측입니다":"3. Reading the 40-crate sample — measured, not a probability","(12-11 핫픽스 직후, Horde PvE)와":"Wowhead 21 crates (right after the 12-11 hotfix, Horde PvE)","인벤 포에버 39364 글 19상자":"Inven Forever 39364 thread, 19 crates (12-17, realm unknown)","(12-17, 서버 미상)를 합쳤습니다. 상자당 재료":"are combined. Per crate, materials","264개 ÷ 40상자 = 6.6개":"264 items ÷ 40 crates = 6.6","가 나왔습니다.":"came out.","두 표본의 서버가 다르고 표본이 작아":"The two samples come from different realms and the sample is small, so","개인차가 큽니다.":"individual variance is large.","19상자 한 사람의 결과와 21상자 한 사람의 결과가 같은 시세에서도 1골드 넘게 차이 날 수 있습니다.":"One person's 19 crates and another's 21 crates can differ by over 1 gold at the same prices.","드랍 확률은 블리자드가 공개하지 않았으므로 이 도구의 모든 기대값은":"Blizzard has not published drop rates, so every expected value here is a","\"40상자 실측 표본 기반 추정\"":"\"estimate from a 40-crate measured sample\"","입니다. 확정된 수익이 아닙니다.":", not a guaranteed return.","그래서":"So there","가 있습니다. 자기 서버에서 깐 상자를 기록해 쌓으면 이 페이지의 표본보다 내 상황에 맞는 기준이 됩니다. 표본 수량·단가를 직접 수정해 가정을 바꿔 볼 수도 있습니다.":"is a ledger. Record crates you open on your own realm and the stack becomes a baseline that fits you better than this page's sample. You can also edit sample counts and prices to test assumptions.","4. 손익 판단 3단계":"4. Three steps to judge profit","① 서버·시각 확인.":"① Check realm and time.","맨 위에서 내 캐릭터의 서버(PvP/일반)와 진영을 고르고, 상단의 시세 기준시각이 최신인지 봅니다. 경매장 시세는 매시간 5분에 갱신됩니다.":"Pick your character's realm (PvP/Normal) and faction at the top, and see whether the price timestamp is current. Auction prices refresh at 5 minutes past each hour.","② 내 장부로 실측.":"② Measure with your ledger.","상자에서 나온 재료를 그대로 넣어 기록합니다. \"기대값 대비 +/−%\"가 0보다 크면 표본 평균보다 잘 깐 것이고, 작으면 못 깐 것입니다.":"Enter the materials that actually came out. If \"vs expected +/−%\" is above 0 you opened better than the sample average; below 0, worse.","③ 상점 장비와 비교.":"③ Compare with shop gear.","장비 업그레이드가 남아 있으면 그 주화의 가치는 상자 기대값이 아니라 장비 가치입니다. 상자는":"If you still have gear upgrades left, those reals are worth gear value, not crate expected value. Treat crates as the","남는 주화를 골드로 바꾸는 수단":"way to turn spare reals into gold","으로 보세요.":".","⚠️ 혼동 주의 — '잘못 놓인 보급품 상자'와 완전히 다른 상자입니다.":"⚠️ Not to be confused — this is a completely different crate from the Waylaid Supply Crate.","잘못 놓인 보급품 상자(Waylaid Supply Crate)":"A Waylaid Supply Crate","는 몬스터가 떨어뜨리거나 경매장에서 사는 빈 상자에 라벨을 읽어 30종 중 하나로 바뀌고":"is an empty crate that drops from monsters or is bought on the auction house; reading its label turns it into one of 30 kinds and gives","상인의 호의·골드":"trader's favour and gold","를 주는 상자입니다 →":"→ calculated in","포에버 스탯 EP·계약서·보급품 30종":"WoW Forever stat EP · contracts · 30 supply crates","경매장 시세(보급품 탭)":"Auction prices (supply crates tab)","에서 계산합니다.":".","이 페이지의":"The","손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개)":"Damaged Undermine Supply Crate (5 Tarnished Undermine Real)","는 던전 첫 처치로 모은 주화를 재료로 바꾸는 상자입니다. 두 상자의 이름이 비슷하니 링크를 헷갈리지 마세요.":"on this page is a crate that turns dungeon first-kill reals into materials. The names are similar, so do not mix up the links.","5. 이 도구가 하지 않는 것":"5. What this tool does not do","드랍 확률·개별 상자 시뮬레이션 — 공식 확률이 공개되지 않아 표본 평균만 계산합니다.":"Drop rates or per-crate simulation — official rates are not published, so only sample averages are calculated.","경매장 매물 깊이·체결 시간 — 최저가 매물이 그 가격에 팔린다고 가정하고 수수료 전 기준으로 계산합니다.":"Auction listing depth or sale time — assumes the cheapest listing sells at that price and calculates before fees.","다른 상자(잘못 놓인 보급품 30종) 계산 — 위의":"The other crate (30 Waylaid Supply Crates) — covered in the","에서 다룹니다.":".","상점 장비의 실제 성능 비교 — 장비 가격을 상자로 환산한 골드 환산액만 보여 줍니다.":"Real performance comparison of shop gear — only shows the gold equivalent of gear prices converted to crates.","6. 와우 포에버 툴 연결":"6. WoW Forever tools","와우 포에버 경매장 시세 조회기":"WoW Forever auction price browser","1시간 자동 갱신·6개 경매장·검은바다 차익·계약서·보급품 30종":"Hourly refresh · 6 auction houses · Blackwater arbitrage · contracts · 30 supply crates","스탯 EP·장인의 계약서·보급품 30종":"Stats EP · Craftsman's Writs · 30 supply crates","잘못 놓인 보급품 상자(Waylaid) 호의 효율은 여기서":"Waylaid Supply Crate favour value is here","탱커 102.4%·적중 컷 계산기":"Tank 102.4% · hit cap calculator","방어 숙련 440 치명타 면역, 사냥꾼·하이브리드 적중 캡":"440 defence crit immunity, hunter and hybrid hit caps","와우 골팟 분배·도핑 계산기":"WoW gold-run split & buff calculator","골팟 분배금, 풀도핑 원가, 적중·숙련·방숙 캡":"Gold split, full-buff cost, hit, weapon skill and defence caps","❓ 자주 묻는 질문":"❓ FAQ","빛바랜 언더마인화는 어떻게 모으나요?":"How do I get Tarnished Undermine Real?","55레벨 이상 던전 우두머리를 캐릭터별":"From level 55+ dungeon bosses, once per character per day","로 얻습니다. 보스당 1회로, 던전을 초기화해도 같은 날 다시 받을 수 없습니다. 스칼로맨스를 한 바퀴 돌면 약 13개 모인다는 공략이 있고, 5개를 모으면":"first kill. Once per boss per day; resetting the dungeon does not allow a second same-day drop. One guide says about 13 per Scholomance run, and 5 reals exchange for","손상된 언더마인 보급품 상자 1개":"1 Damaged Undermine Supply Crate","와 교환할 수 있습니다. 상자는 무법항의":". Crates are sold in Booty Bay by","가 양 진영 모두에게 팔며 평판 조건이 없습니다.":"in Booty Bay to both factions with no reputation requirement.","언더마인 상자 1개는 지금 얼마짜리인가요?":"How much is one Undermine crate worth right now?","이 페이지 맨 위에서 경매장 서버(PvP·일반)와 진영(얼라이언스·호드·검은바다)을 고르면 그 경매장의 현재 최저가로 상자 1개(5주화), 주화 1개, 주화 100개·165개의 기대 골드를 바로 계산합니다. 경매장 시세는 매시간 갱신되며 2026-12-18 약초 핫픽스 이후 하루 만에 20% 안팎 떨어졌으므로, 화면에 표시된":"Pick the auction realm (PvP/Normal) and faction (Alliance/Horde/Blackwater) at the top and the page immediately calculates expected gold for 1 crate (5 reals), 1 real, 100 reals and 165 reals at that auction house's current minimums. Prices refresh hourly; after the 2026-12-18 herb hotfix they fell around 20% in a day, so check the","시세 기준시각":"price timestamp","과":"together with the","을 함께 확인하세요.":".","기대값은 드랍 확률인가요?":"Is the expected value a drop rate?","아니요. 블리자드는 상자 드랍 확률을 공개하지 않았습니다. 기본 기대값은":"No. Blizzard has not published crate drop rates. The default expected value is","와우헤드 21상자(12-11 핫픽스 후)":"Wowhead 21 crates (after the 12-11 hotfix)",", 합계 40상자에서 실제로 나온 재료 수량을 상자당 평균으로 나눈":", Inven 19, and the combined 40 crates: actual material counts divided per crate — a","실측 표본":"measured sample","입니다. 표본이 40상자로 작고 두 표본의 서버도 달라 개인차가 크므로, 표본 수량과 단가를 직접 수정하거나 내 상자 장부로 자기 서버 실측을 쌓아 비교하는 것을 권합니다.":". With only 40 crates across two different realms the variance is large, so edit sample counts and prices yourself or build your own realm's measurements in the crate ledger.","내가 깐 상자는 어떻게 계산하나요?":"How are crates I opened calculated?","탭에서 깐 상자 수와 상자에서 나온 재료 수량을 넣으면 총 가치, 상자당 수익, 주화당 수익, 기대값 대비 ±%, 경매장 수수료 차감 실수령을 계산합니다. [＋ 장부에 기록]을 누르면 이 브라우저(localStorage)에 누적되어 총 상자 수·누적 실수령·평균·최고·최저 상자를 볼 수 있습니다. 기록은 서버로 전송되지 않으며, 각 기록은 기록 시점의 시세로 저장됩니다.":"In the ledger tab, enter crates opened and the materials that came out to get total value, per-crate profit, per-real profit, vs expected ±% and payout after the auction fee. Press [＋ Record in ledger] to stack entries in this browser (localStorage) and see total crates, cumulative payout, average, best and worst crates. Nothing is sent to a server, and each record keeps the prices of when it was recorded.","경매장 수수료는 얼마인가요?":"What is the auction house fee?","일반 경매장(얼라이언스·호드)은 판매가의":"Normal auction houses (Alliance/Horde) take 5%",", 중립 경매장(검은바다)은":"of the sale price and the neutral auction house (Blackwater) takes","입니다. 계산기는 5%를 기본으로 하며, 검은바다 경매장을 고르면 15%로 바뀝니다. 버튼으로 직접 바꿀 수도 있고, 수수료 차감 전 총 가치와 차감 후 실수령을 함께 보여 줍니다.":"15%. The calculator defaults to 5% and switches to 15% when Blackwater is selected. You can also switch with the buttons; it shows both gross value and payout after fee.","상점에서 장비를 먼저 사야 하나요, 상자를 사야 하나요?":"Should I buy gear or crates from the shop first?","상점 장비 가격을 상자로 환산하면 장신구 125주화=상자 25개, 직업 허리 100주화=20개, 반지·망토 75주화=15개, 성물 50주화=10개입니다. 캐릭터에 업그레이드할 장비가 남아 있다면 장비가 우선이고, 살 장비가 없거나 남는 주화라면 상자로 바꾸는 것이 골드 환금 경로입니다. 상점 가격은 커뮤니티 정리(AllTheThings 기반)이므로 게임 내 픽스 시직스 상점에서 최종 확인하세요.":"Converted to crates, shop gear prices are: trinket 125 reals = 25 crates, class belt 100 = 20, ring/cloak 75 = 15, relic 50 = 10. If your character still has gear upgrades left, gear comes first; if you have nothing left to buy or spare reals, converting crates into gold is the way to cash out. Shop prices come from a community list (AllTheThings based), so confirm in the in-game Pixi Sprocket shop.","잘못 놓인 보급품 상자와 다른 건가요?":"Is this different from the Waylaid Supply Crate?","완전히 다른 상자입니다.":"A completely different crate.","는 몬스터가 떨어뜨리거나 경매장에서 사는 빈 상자에 라벨을 읽어 30종 중 하나로 바뀌고 상인의 호의와 골드를 주는 상자입니다(":"is an empty crate that drops from monsters or is bought on the auction house; reading its label turns it into one of 30 kinds and gives trader's favour and gold (","포에버 스탯·계약서·보급품 도구":"WoW Forever stat · contract · supply crate tool","). 이 페이지의":"). The","손상된 언더마인 보급품 상자":"Damaged Undermine Supply Crate","는 빛바랜 언더마인화 5개로 픽스 시직스에게 교환하는 상자로, 상자에서 나온 재료를 골드로 바꾸는 손익을 계산합니다.":"on this page is exchanged with Pixi Sprocket for 5 Tarnished Undermine Real, and calculates profit from selling its materials for gold.","값이 게임 화면과 다르면 어느 쪽이 맞나요?":"If the value differs from my game screen, which is right?","게임 내 경매장과 상점이 항상 우선입니다. 이 도구는 경매장 최저가 매물이 그 가격에 팔린다고 가정하고 수수료 전 기준으로 계산하며, 매물이 없으면 '매물 없음'으로 표시하고 기대값에서 제외합니다. 경매장 데이터는 Blizzard 게임 데이터 API를 매시간 5분에 받아오고, 화면 상단에 최근 갱신 시각(meta.updated_kst)을 표시합니다.":"The in-game auction house and shop always win. This tool assumes the cheapest listing sells at that price and calculates before fees; items with no listings show 'no listing' and are excluded from expected value. Auction data comes from Blizzard's game data API,","입력한 값이 서버로 전송되나요?":"Does what I enter get sent to a server?","아니요. 상자 장부, 표본 수정, 서버 선택은 이 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다. 계정·캐릭터명을 넣을 필요도 없습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.":"No. The crate ledger, sample edits and realm choice are saved only in this browser's localStorage and never sent. You do not need an account or character name. The page only has a GA4 script for visit stats.","업데이트 기록 · 출처":"Change log · sources","2026-12-18 첫 배포.":"First release, 2026-12-18.","손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개) 손익 계산기. 6개 경매장 실시간 시세(wow-ah), 40상자 실측 표본(와우헤드 21 + 인벤 39364 19), 24시간 전 스냅샷 변동률, 표본·단가 직접 수정, 내 상자 장부(localStorage, 수수료 5%/15%, 공유 문구), 픽스 시직스 상점 교환 비교, 와우 포에버 툴 모음 바로가기.":"Damage Undermine Supply Crate (5 Tarnished Undermine Real) profit calculator. Live prices from 6 auction houses (wow-ah), 40-crate measured sample (Wowhead 21 + Inven 39364 19), 24-hour snapshot change, sample and price editing, crate ledger (localStorage, 5%/15% fee, share text), Pixi Sprocket shop comparison and links to WoW Forever tools.",": Blizzard 게임 데이터 API(forever-kr, 1시간마다 매시 5분 갱신) →":": Blizzard game data API (forever-kr, refreshed hourly at 5 minutes past each hour) →","· 한국어 이름":"· English names",". 24시간 전 스냅샷: 같은 파일의 git 히스토리(2026-12-17 12:39 KST, 커밋 f0fb3e9).":". 24-hour snapshot: git history of the same file (2026-12-17 12:39 KST, commit f0fb3e9).","표본":"Sample",": Wowhead Forever — “Undermine Supply Crates Now Drop More Valuable Rewards”(Squishei, 12-11 핫픽스 후 21상자, Horde PvE) · 인벤 와우 포에버 게시판 39364 “언더주화 상자 19개 깟는데 이게 이득인가요 손해인가요?”(12-17 23:51, 19상자 스크린샷 15종).":": Wowhead Forever — “Undermine Supply Crates Now Drop More Valuable Rewards” (Squishei, 21 crates after the 12-11 hotfix, Horde PvE) · Inven WoW Forever board 39364 “","1.60.1 사실":"1.60.1 facts",": 블리자드 핫픽스 공지·인벤 소식(12-18 약초 채집 2배, 검은 연꽃 공급 확대) · Wowhead Forever · 배틀포스트 언더마인 주화 36종 정리 · 커뮤니티 공략(던전 우두머리 하루 첫 처치, 5주화=상자 1개, 상점 가격).":": Blizzard hotfix notes and Inven news (12-18 herb gathering x2, Black Lotus supply up) · Wowhead Forever · Battlepost Undermine coin roundup · community guides (dungeon boss first kill daily, 5 reals = 1 crate, shop prices).","면책":"Disclaimer",": 팬이 만든 비공식 무료 도구이며 Blizzard Entertainment와 제휴·후원 관계가 없습니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다. 드랍 확률은 공식 미공개이며 모든 기대값은 표본 기반 추정, 수수료 전·최저가 매물 소진 가정입니다.":": free unofficial fan-made tool, not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and related names are trademarks of Blizzard Entertainment, Inc. Drop rates are not published and","찾는 계산기나 불편한 점이 있나요?":"A calculator that is missing, or a step that blocked you?","한 줄 제보":"One-line feedback","원하는 툴이나 불편한 점":"A tool you want, or something that broke","보내기":"Send","로그인 없이 익명 접수":"Anonymous, no sign-in","폼에서 직접 보내기":"Open the form","운영 정보":"About","운영":"Run by","생활자동화노트 ·":"Life Automation Note ·","최종 검토일":"Last reviewed","참고 출처":"Sources","Blizzard 게임 데이터 API(경매장) · Wowhead Forever · 인벤 포에버 39364 · 블리자드 핫픽스 공지":"Blizzard game data API (auction) · Wowhead Forever · Inven Forever 39364 · Blizzard hotfix notes","이 페이지는 Blizzard Entertainment와 무관한 비공식 팬 도구입니다. World of Warcraft 및 관련 명칭은 Blizzard Entertainment, Inc.의 상표입니다. 가격은 매시간 갱신 경매장 최저가 기준이며 수수료 전 금액이고, 드랍 확률은 공식 미공개로 표본 기반 추정입니다. 입력값은 브라우저(localStorage)에만 저장됩니다.":"This is an unofficial fan tool unrelated to Blizzard Entertainment. World of Warcraft and related names are trademarks of Blizzard Entertainment, Inc. Prices are hourly auction minimums before fees and drop rates are estimates from samples.","소개":"About","문의":"Contact","개인정보처리방침":"Privacy","이용약관":"Terms","LoodaTools 와우 포에버 언더마인 상자 장부 · 무료 · 브라우저에서만 계산, 업로드 없음 · 경매장 데이터: Blizzard Entertainment 게임 데이터 API":"LoodaTools WoW Forever Undermine Crate Ledger · free · calculated in your browser, nothing uploaded · auction data: Blizzard Entertainment game data API","주요 링크":"Key links","와우 포에버 — 같은 시리즈 도구":"WoW Forever — related tools","경매장 선택":"Choose auction house","도구 탭":"Tool tabs","표본 기준":"Sample basis","예: 19":"e.g. 19","원하는 툴 · 불편한 점 제보":"Request a tool or report a problem","예) 다른 서버 시세도 비교하고 싶어요 / 오류 제보":"e.g. compare another realm / report a bug","제보 전송":"Send feedback","@title":"WoW Forever Undermine Crate Calculator & Ledger","@desc":"WoW Forever (1.60.1) Undermine Supply Crate calculator: expected value of a Damaged Undermine Supply Crate (5 Tarnished Undermine Real) from 6 live auction houses, 40-crate measured sample, 24h change, shop exchange comparison and a local crate ledger. Free, no login.","보내는 중…":"Sending…","접수됐습니다. 고맙습니다!":"Received. Thank you!","한 줄만 적어 주세요.":"Write one line, please.","표본과 단가를 기본값(통합 40상자)으로 되돌렸습니다":"Sample and prices reset to the default (pooled 40 crates)","수량을 1 이상 입력하세요":"Enter a quantity of 1 or more"," 추가":" added","장부에 기록했습니다 (":"Recorded in the ledger (","상자)":")","인벤 19상자 예시를 채웠습니다":"Filled the Inven 19-crate sample","복사했습니다":"Copied","입력을 비웠습니다":"Cleared inputs","기록을 삭제했습니다":"Record deleted","누적 장부를 모두 지울까요? 되돌릴 수 없습니다.":"Clear the whole saved ledger? This cannot be undone.","누적 장부를 초기화했습니다":"Saved ledger cleared"}</script>
+<script id="i18n-loader" src="/assets/looda-i18n.js"></script>
 <meta name="description" content="와우 포에버 1.60.1 손상된 언더마인 보급품 상자(빛바랜 언더마인화 5개)의 기대 골드를 한국 서버 6개 경매장 실시간 시세로 계산합니다. 40상자 실측 표본(와우헤드 21+인벤 19)·24시간 변동률·내 상자 장부(localStorage)·경매장 수수료 5%/15% 차감 실수령·픽스 시직스 상점 교환 비교까지. 잘못 놓인 보급품 상자(Waylaid)와 다른 상자입니다. 로그인·설치 없음.">
 <meta name="keywords" content="와우 포에버 언더마인 상자, 언더마인 보급품 상자, 빛바랜 언더마인화, 언더주화 상자, 언더마인 상자 계산기, 언더마인 상자 손익, 언더마인 상자 장부, 검은 연꽃, 죽음 연꽃, 신비한 수정, 픽스 시직스, 와우 포에버 1.60.1, wow forever undermine supply crate calculator">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#0b0a07">
 <link rel="canonical" href="https://loodatools.com/wow-undermine-crate/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/wow-undermine-crate/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/wow-undermine-crate/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/wow-undermine-crate/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="loodatools 웹툴">
 <meta property="og:title" content="와우 포에버 언더마인 상자 계산기 — 깐 만큼 이득일까? 실시간 시세·내 상자 장부">
@@ -799,19 +804,28 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
    ============================================================ */
 (function(){
 'use strict';
-
+var EN = (window.I18N_EN === true);
+function X(ko, en){ return EN ? en : ko; }
 var LS_KEY = 'wowuc_v1';
 var FAC_KO = {alliance:'얼라이언스', horde:'호드', blackwater:'검은바다'};
+var FAC_EN = {alliance:'Alliance', horde:'Horde', blackwater:'Blackwater'};
 var REALM_KO = {pvp:'PvP', pve:'일반(PvE)'};
 var BASIS_KO = {pooled:'통합 40상자', wowhead:'와우헤드 21상자', inven:'인벤 19상자', custom:'직접 수정'};
+var BASIS_EN = {pooled:'Pooled 40 crates', wowhead:'Wowhead 21 crates', inven:'Inven 19 crates', custom:'Custom edit'};
+var CAT_EN = {'약초':'Herbs','약초(12-11 추가)':'Herbs (added 12-11)','광물':'Ore','원소':'Elements','소비':'Consumables','마법부여':'Enchanting','기타':'Other','기타(12-11 추가)':'Other (added 12-11)'};
+function FACN(f){ return EN ? (FAC_EN[f]||f) : (FAC_KO[f]||f); }
+function REALMN(r){ return EN ? (r==='pve'?'Normal (PvE)':'PvP') : (REALM_KO[r]||r); }
+function BASISN(b){ return EN ? (BASIS_EN[b]||b) : (BASIS_KO[b]||b); }
+function mname(m){ return EN ? (m.en || m.name) : m.name; }
+function mcat(m){ return EN ? (CAT_EN[m.cat] || m.cat || '') : (m.cat || ''); }
 var BASIS_CRATES = {pooled:40, wowhead:21, inven:19, custom:40};
 var SHOP = [
-  {name:'장신구 (고유 4종 중 택1)', cost:125},
-  {name:'직업 허리', cost:100},
-  {name:'반지', cost:75},
-  {name:'망토', cost:75},
-  {name:'성물 (우상·토템·성서)', cost:50},
-  {name:'손상된 언더마인 보급품 상자', cost:5}
+  {name:'장신구 (고유 4종 중 택1)', en:'Trinket (choose 1 of 4 unique)', cost:125},
+  {name:'직업 허리', en:'Class belt', cost:100},
+  {name:'반지', en:'Ring', cost:75},
+  {name:'망토', en:'Cloak', cost:75},
+  {name:'성물 (우상·토템·성서)', en:'Relic (idol · totem · libram)', cost:50},
+  {name:'손상된 언더마인 보급품 상자', en:'Damaged Undermine Supply Crate', cost:5}
 ];
 var DEFAULTS = {
   realm:'pvp', fac:'horde', basis:'pooled', fee:0.05, edit:false,
@@ -829,10 +843,10 @@ function toast(msg){ var t=$('#toast'); if(!t) return; t.textContent=msg; t.clas
 function g2(c){
   if(c==null || !isFinite(c)) return '—';
   var g = Math.round(c)/10000;
-  return g.toLocaleString('ko-KR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '골';
+  return g.toLocaleString(EN?'en-US':'ko-KR', {minimumFractionDigits:2, maximumFractionDigits:2}) + X('골','g');
 }
 function g2short(c){ return (Math.round(c)/10000).toFixed(2); }
-function perRealTxt(c){ return (Math.round(c)/5/10000).toFixed(2) + '골'; }
+function perRealTxt(c){ return (Math.round(c)/5/10000).toFixed(2) + X('골','g'); }
 function pctStr(x){
   if(x==null || !isFinite(x)) return '—';
   var v = Math.abs(x) < 0.05 ? 0 : x;
@@ -921,7 +935,7 @@ function expCalcFor(basis, priceFn){
   var denom = BASIS_CRATES[basis] || 40, tot = 0, missing = [];
   S.mats.forEach(function(m){
     var cnt = countFor(m, basis), p = priceFn(m.id);
-    if(p == null){ if(cnt > 0) missing.push(m.name); return; }
+    if(p == null){ if(cnt > 0) missing.push(mname(m)); return; }
     tot += cnt * p / denom;
   });
   return {perCrate: tot, perReal: tot / 5, denom: denom, missing: missing};
@@ -957,8 +971,9 @@ function renderHouse(){
   var m = (S.cur && S.cur.meta) || {}, rm = (m.realms && m.realms[S.st.realm]) || m;
   var upd = m.updated_kst || '—';
   var prevTxt = (S.prev && S.prev.prev_updated_kst) ? (' · 24시간 전 스냅샷 ' + S.prev.prev_updated_kst + ' KST') : '';
-  var note = '<b>' + REALM_KO[S.st.realm] + ' · ' + FAC_KO[S.st.fac] + '</b> 경매장 최저가 기준 · 시세 갱신 <b>' + esc(upd) + ' KST</b> (매시 5분 자동 갱신) · 매물 ' + ((rm.auction_count||0) + (rm.commodity_count||0)).toLocaleString() + '건' + esc(prevTxt) +
-    '<br>경매장(서버·진영)마다 시세가 따로 움직입니다. 내 캐릭터가 속한 경매장을 고르세요.';
+  var note = EN
+    ? ('<b>' + REALMN(S.st.realm) + ' · ' + FACN(S.st.fac) + '</b> auction house minimums · prices refreshed <b>' + esc(upd) + ' KST</b> (auto-refreshed at :05 every hour) · ' + ((rm.auction_count||0) + (rm.commodity_count||0)).toLocaleString() + ' listings' + esc((S.prev && S.prev.prev_updated_kst) ? (' · 24h-old snapshot ' + S.prev.prev_updated_kst + ' KST') : '') + '<br>Every auction house (realm and faction) moves on its own. Choose the one your character uses.')
+    : ('<b>' + REALM_KO[S.st.realm] + ' · ' + FAC_KO[S.st.fac] + '</b> 경매장 최저가 기준 · 시세 갱신 <b>' + esc(upd) + ' KST</b> (매시 5분 자동 갱신) · 매물 ' + ((rm.auction_count||0) + (rm.commodity_count||0)).toLocaleString() + '건' + esc(prevTxt) + '<br>경매장(서버·진영)마다 시세가 따로 움직입니다. 내 캐릭터가 속한 경매장을 고르세요.');
   $('#houseNote').innerHTML = note;
   var pm = $('#prevMeta'); if(pm && S.prev) pm.textContent = S.prev.prev_updated_kst + ' KST';
 }
@@ -997,7 +1012,7 @@ function resetSample(){
   S.st.basis = 'pooled';
   S.st.edit = false;
   saveState(); renderAll();
-  toast('표본과 단가를 기본값(통합 40상자)으로 되돌렸습니다');
+  toast(X('표본과 단가를 기본값(통합 40상자)으로 되돌렸습니다','Sample and prices reset to the default (pooled 40 crates)'));
 }
 function renderExp(){
   $$('.bchip[data-basis]').forEach(function(b){
@@ -1007,7 +1022,7 @@ function renderExp(){
   var edit = !!S.st.edit;
   var be = $('#btnEdit');
   be.classList.toggle('on', edit);
-  be.textContent = edit ? '✓ 수정 중 (끄기)' : '✏️ 표본·단가 수정';
+  be.textContent = edit ? X('✓ 수정 중 (끄기)','✓ Editing (turn off)') : X('✏️ 표본·단가 수정','✏️ Edit sample and prices');
 
   var e = curExp(), pe = prevExp();
   var ch = changePct(e.perCrate, pe.perCrate);
@@ -1015,29 +1030,33 @@ function renderExp(){
   $('#eReal').textContent = perRealTxt(e.perCrate);
   $('#e100').textContent = g2(e.perReal * 100);
   $('#e165').textContent = g2(e.perReal * 165);
-  var chFull = ch == null ? '' : ('어제 대비 ' + (ch > 0.05 ? '▲ +' : (ch < -0.05 ? '▼ −' : '')) + Math.abs(ch).toFixed(1) + '%' + (pe.perCrate != null ? ' (' + g2(pe.perCrate) + ' → ' + g2(e.perCrate) + ')' : ''));
+  var chFull = ch == null ? '' : (X('어제 대비 ','vs yesterday ') + (ch > 0.05 ? '▲ +' : (ch < -0.05 ? '▼ −' : '')) + Math.abs(ch).toFixed(1) + '%' + (pe.perCrate != null ? ' (' + g2(pe.perCrate) + ' → ' + g2(e.perCrate) + ')' : ''));
   $('#eCrateChg').textContent = chFull;
   $('#eCrateChg').className = chgClass(ch) === 'up' ? 'pct-up' : (chgClass(ch) === 'down' ? 'pct-down' : 'pct-flat');
-  $('#eRealChg').textContent = ch == null ? '' : ('어제 ' + pctStr(ch));
-  $('#e100Chg').textContent = ch == null ? '' : ('어제 ' + pctStr(ch));
-  $('#e165Chg').textContent = ch == null ? '' : ('어제 ' + pctStr(ch));
+  $('#eRealChg').textContent = ch == null ? '' : (X('어제 ','yesterday ') + pctStr(ch));
+  $('#e100Chg').textContent = ch == null ? '' : (X('어제 ','yesterday ') + pctStr(ch));
+  $('#e165Chg').textContent = ch == null ? '' : (X('어제 ','yesterday ') + pctStr(ch));
 
-  $('#expNote').innerHTML = '기준: <b>' + BASIS_KO[S.st.basis] + '</b> 표본 ÷ ' + e.denom + '상자 · ' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ' 최저가 · <b>수수료 차감 전</b>. 최저가 매물이 그 가격에 팔린다고 가정한 <b>표본 기반 추정</b>이며 확정 수익이 아닙니다.';
+  $('#expNote').innerHTML = EN
+    ? ('Basis: <b>' + BASISN(S.st.basis) + '</b> sample ÷ ' + e.denom + ' crates · ' + REALMN(S.st.realm) + ' ' + FACN(S.st.fac) + ' minimums · <b>before fees</b>. A <b>sample-based estimate</b> assuming the cheapest listing sells at that price, not a guaranteed return.')
+    : ('기준: <b>' + BASIS_KO[S.st.basis] + '</b> 표본 ÷ ' + e.denom + '상자 · ' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ' 최저가 · <b>수수료 차감 전</b>. 최저가 매물이 그 가격에 팔린다고 가정한 <b>표본 기반 추정</b>이며 확정 수익이 아닙니다.');
 
   var pooled = expCalcFor('pooled', curPriceFn);
   var wh = expCalcFor('wowhead', curPriceFn);
   var iv = expCalcFor('inven', curPriceFn);
-  $('#sampleCompare').innerHTML = '같은 시세로 계산한 표본별 상자당 기대값 — 와우헤드 21상자 <b>' + g2(wh.perCrate) + '</b> · 인벤 19상자 <b>' + g2(iv.perCrate) + '</b> · 통합 40상자 <b>' + g2(pooled.perCrate) + '</b>';
+  $('#sampleCompare').innerHTML = EN
+    ? ('Expected value per crate by sample at the same prices — Wowhead 21 crates <b>' + g2(wh.perCrate) + '</b> · Inven 19 crates <b>' + g2(iv.perCrate) + '</b> · pooled 40 crates <b>' + g2(pooled.perCrate) + '</b>')
+    : ('같은 시세로 계산한 표본별 상자당 기대값 — 와우헤드 21상자 <b>' + g2(wh.perCrate) + '</b> · 인벤 19상자 <b>' + g2(iv.perCrate) + '</b> · 통합 40상자 <b>' + g2(pooled.perCrate) + '</b>');
 
   var mw = $('#missingWarn');
   if(e.missing.length){
     mw.hidden = false;
-    mw.innerHTML = '<b>매물 없음:</b> ' + esc(e.missing.join(', ')) + ' — 이 경매장에 지금 매물이 없어 기대값에서 제외했습니다.';
+    mw.innerHTML = '<b>' + X('매물 없음:','No listing:') + '</b> ' + esc(e.missing.map(function(x){ var mm=S.byId[String(x)]; return mm&&EN ? mname(mm) : x; }).join(', ')) + X(' — 이 경매장에 지금 매물이 없어 기대값에서 제외했습니다.',' — not listed on this auction house right now, excluded from expected value.');
   } else mw.hidden = true;
 
   $('#expTableSub').textContent = edit
-    ? '수정 중: 표본 수량은 40상자 기준(수를 바꾸면 식이 40상자로 고정됩니다), 단가는 골드 단위입니다. 칸을 비우면 그 재료의 단가는 경매장 최저가로 돌아갑니다.'
-    : '상자당 기대량 = 표본 수량 ÷ 상자 수(' + e.denom + '). 기여도 = 상자당 기대량 × 현재 최저가.';
+    ? X('수정 중: 표본 수량은 40상자 기준(수를 바꾸면 식이 40상자로 고정됩니다), 단가는 골드 단위입니다. 칸을 비우면 그 재료의 단가는 경매장 최저가로 돌아갑니다.','Editing: sample counts are per 40 crates (changing one fixes the basis at 40 crates), prices are in gold. Clear a price box to return that material to the auction minimum.')
+    : X('상자당 기대량 = 표본 수량 ÷ 상자 수(' + e.denom + '). 기여도 = 상자당 기대량 × 현재 최저가.','Expected per crate = sample count ÷ crates (' + e.denom + '). Contribution = expected per crate × current minimum.');
 
   var rows = [], footCnt = 0;
   S.mats.forEach(function(m){
@@ -1049,15 +1068,15 @@ function renderExp(){
     var pch = changePct(p, pp);
     footCnt += cnt;
     var cntCell = edit
-      ? '<input class="inp sm edit-cnt" data-id="'+m.id+'" type="number" min="0" step="1" inputmode="numeric" value="'+cnt+'" aria-label="'+esc(m.name)+' 표본 수량(40상자)">'
+      ? '<input class="inp sm edit-cnt" data-id="'+m.id+'" type="number" min="0" step="1" inputmode="numeric" value="'+cnt+'" aria-label="'+esc(mname(m))+X(' 표본 수량(40상자)',' sample count (40 crates)')+'">'
       : cnt;
     var priceCell;
-    if(p == null && !edit) priceCell = '<span class="badge">매물 없음</span>';
-    else if(edit) priceCell = '<input class="inp sm px edit-price" data-id="'+m.id+'" type="number" min="0" step="0.01" inputmode="decimal" value="'+g2short(p==null?0:p)+'" aria-label="'+esc(m.name)+' 단가(골드)">' + (u && u.custom ? ' <span class="badge custom">수정</span>' : '') + (p == null ? ' <span class="badge">매물 없음</span>' : '');
-    else priceCell = g2(p) + (u.custom ? ' <span class="badge custom">수정</span>' : '');
+    if(p == null && !edit) priceCell = '<span class="badge">'+X('매물 없음','no listing')+'</span>';
+    else if(edit) priceCell = '<input class="inp sm px edit-price" data-id="'+m.id+'" type="number" min="0" step="0.01" inputmode="decimal" value="'+g2short(p==null?0:p)+'" aria-label="'+esc(mname(m))+X(' 단가(골드)',' price (gold)')+'">' + (u && u.custom ? ' <span class="badge custom">'+X('수정','edited')+'</span>' : '') + (p == null ? ' <span class="badge">'+X('매물 없음','no listing')+'</span>' : '');
+    else priceCell = g2(p) + (u.custom ? ' <span class="badge custom">'+X('수정','edited')+'</span>' : '');
     var w = share == null ? 0 : Math.max(2, Math.min(44, Math.round(share * 0.44)));
     rows.push('<tr>'+
-      '<td class="nm">' + esc(m.name) + '<small>' + esc(m.cat || '') + '</small></td>' +
+      '<td class="nm">' + esc(mname(m)) + '<small>' + esc(mcat(m)) + '</small></td>' +
       '<td>' + cntCell + '</td>' +
       '<td>' + per.toFixed(2) + '</td>' +
       '<td>' + priceCell + '</td>' +
@@ -1069,15 +1088,15 @@ function renderExp(){
   $('#expBody').innerHTML = rows.join('');
 
   var tch = changePct(e.perCrate, pe.perCrate);
-  $('#expFoot').innerHTML = '<tr class="tot"><td>합계 · 상자 ' + e.denom + '개</td><td>' + footCnt + '</td><td>' + (footCnt / e.denom).toFixed(2) + '</td><td>—</td><td>' + pctCell(tch) + '</td><td>' + g2(e.perCrate) + '</td><td>100%</td></tr>';
+  $('#expFoot').innerHTML = '<tr class="tot"><td>' + X('합계 · 상자 ' + e.denom + '개','Total · ' + e.denom + ' crates') + '</td><td>' + footCnt + '</td><td>' + (footCnt / e.denom).toFixed(2) + '</td><td>—</td><td>' + pctCell(tch) + '</td><td>' + g2(e.perCrate) + '</td><td>100%</td></tr>';
 }
 
 /* ---------- 탭 2: 내 상자 장부 ---------- */
 function buildMatSelect(){
   var sel = $('#ledMat'); if(!sel) return;
   sel.innerHTML = S.mats.map(function(m){
-    var extra = (m.id === 248822) ? ' (12-11 추가 · 표본 0회)' : '';
-    return '<option value="'+m.id+'">'+esc(m.name + extra)+'</option>';
+    var extra = (m.id === 248822) ? X(' (12-11 추가 · 표본 0회)',' (added 12-11 · 0 in sample)') : '';
+    return '<option value="'+m.id+'">'+esc(mname(m) + extra)+'</option>';
   }).join('');
 }
 function draftCalc(){
@@ -1090,7 +1109,7 @@ function draftCalc(){
     if(qty <= 0) return;
     var u = unitPrice(id), price = u ? u.c : null;
     var val = price == null ? null : price * qty;
-    if(val == null) missing.push(m.name); else gross += val;
+    if(val == null) missing.push(mname(m)); else gross += val;
     lines.push({id:id, m:m, qty:qty, price:price, val:val});
   });
   var e = curExp();
@@ -1104,7 +1123,7 @@ function draftCalc(){
 }
 function renderItemsTable(){
   var c = draftCalc(), body = $('#ledBody');
-  $('#ledItemCount').textContent = c.lines.length + '종';
+  $('#ledItemCount').textContent = c.lines.length + X('종',' items');
   $('#ledEmptyNote').hidden = c.lines.length > 0;
   if(!c.lines.length){
     body.innerHTML = '';
@@ -1114,15 +1133,15 @@ function renderItemsTable(){
   body.innerHTML = c.lines.map(function(l){
     var share = (l.val != null && c.gross > 0) ? (l.val / c.gross * 100) : null;
     return '<tr data-id="'+l.id+'">'+
-      '<td class="nm">' + esc(l.m.name) + '<small>' + esc(l.m.cat || '') + '</small></td>'+
-      '<td><input class="inp sm qty-inp" data-id="'+l.id+'" type="number" min="0" step="1" inputmode="numeric" value="'+l.qty+'" aria-label="'+esc(l.m.name)+' 수량"></td>'+
-      '<td>' + (l.price == null ? '<span class="badge">매물 없음</span>' : g2(l.price)) + '</td>'+
+      '<td class="nm">' + esc(mname(l.m)) + '<small>' + esc(mcat(l.m)) + '</small></td>'+
+      '<td><input class="inp sm qty-inp" data-id="'+l.id+'" type="number" min="0" step="1" inputmode="numeric" value="'+l.qty+'" aria-label="'+esc(mname(l.m))+X(' 수량',' quantity')+'"></td>'+
+      '<td>' + (l.price == null ? '<span class="badge">'+X('매물 없음','no listing')+'</span>' : g2(l.price)) + '</td>'+
       '<td class="val">' + (l.val == null ? '—' : g2(l.val)) + '</td>'+
       '<td class="shr">' + (share == null ? '—' : share.toFixed(1) + '%') + '</td>'+
-      '<td><button type="button" class="iconbtn led-rm" data-id="'+l.id+'" aria-label="'+esc(l.m.name)+' 삭제">✕</button></td>'+
+      '<td><button type="button" class="iconbtn led-rm" data-id="'+l.id+'" aria-label="'+esc(mname(l.m))+X(' 삭제',' remove')+'">✕</button></td>'+
     '</tr>';
   }).join('');
-  $('#ledFoot').innerHTML = '<tr class="tot"><td>합계 ' + c.lines.length + '종</td><td>' + fmtCrates(c.lines.reduce(function(a,l){ return a + l.qty; }, 0)) + '개</td><td>—</td><td>' + g2(c.gross) + '</td><td>100%</td><td></td></tr>';
+  $('#ledFoot').innerHTML = '<tr class="tot"><td>' + X('합계 ' + c.lines.length + '종','Total: ' + c.lines.length + ' items') + '</td><td>' + fmtCrates(c.lines.reduce(function(a,l){ return a + l.qty; }, 0)) + X('개','') + '</td><td>—</td><td>' + g2(c.gross) + '</td><td>100%</td><td></td></tr>';
 }
 function refreshLedgerRowNumbers(){
   var c = draftCalc();
@@ -1138,7 +1157,7 @@ function refreshLedgerRowNumbers(){
   });
   var foot = $('#ledFoot');
   if(foot){
-    if(c.lines.length) foot.innerHTML = '<tr class="tot"><td>합계 ' + c.lines.length + '종</td><td>' + fmtCrates(c.lines.reduce(function(a,l){ return a + l.qty; }, 0)) + '개</td><td>—</td><td>' + g2(c.gross) + '</td><td>100%</td><td></td></tr>';
+    if(c.lines.length) foot.innerHTML = '<tr class="tot"><td>' + X('합계 ' + c.lines.length + '종','Total: ' + c.lines.length + ' items') + '</td><td>' + fmtCrates(c.lines.reduce(function(a,l){ return a + l.qty; }, 0)) + X('개','') + '</td><td>—</td><td>' + g2(c.gross) + '</td><td>100%</td><td></td></tr>';
     else foot.innerHTML = '';
   }
 }
@@ -1149,16 +1168,16 @@ function ledgerAvgNet(){
 }
 function updateLedgerCalc(){
   var c = draftCalc();
-  $('#ledReals').textContent = c.reals == null ? '—' : (fmtCrates(c.reals) + '개');
+  $('#ledReals').textContent = c.reals == null ? '—' : (fmtCrates(c.reals) + X('개',''));
   $('#resGross').textContent = c.lines.length ? g2(c.gross) : '—';
   $('#resPerCrate').textContent = c.perCrate == null ? '—' : g2(c.perCrate);
   $('#resVs').textContent = c.vs == null ? '—' : pctStr(c.vs);
   var vsBox = $('#resVsBox');
   vsBox.classList.remove('good','bad');
   if(c.vs != null){ if(c.vs > 0.05) vsBox.classList.add('good'); else if(c.vs < -0.05) vsBox.classList.add('bad'); }
-  $('#resVsLabel').textContent = '기대값 대비 (' + BASIS_KO[S.st.basis] + ' ' + g2(c.expPerCrate) + '/상자)';
+  $('#resVsLabel').textContent = EN ? ('vs expected (' + BASISN(S.st.basis) + ' ' + g2(c.expPerCrate) + '/crate)') : ('기대값 대비 (' + BASIS_KO[S.st.basis] + ' ' + g2(c.expPerCrate) + '/상자)');
   $('#resNet').textContent = c.lines.length ? g2(c.net) : '—';
-  $('#resNetLabel').textContent = '수수료 ' + Math.round(S.st.fee * 100) + '% 차감 실수령';
+  $('#resNetLabel').textContent = X('수수료 ' + Math.round(S.st.fee * 100) + '% 차감 실수령','Payout after ' + Math.round(S.st.fee * 100) + '% fee');
   $('#resReal').textContent = c.perCrate == null ? '—' : perRealTxt(c.perCrate);
   $('#resNetPerCrate').textContent = c.netPerCrate == null ? '—' : g2(c.netPerCrate);
   $('#resExp').textContent = g2(c.expPerCrate);
@@ -1168,14 +1187,14 @@ function updateLedgerCalc(){
   $('#fee5').classList.toggle('on', S.st.fee === 0.05);
   $('#fee15').classList.toggle('on', S.st.fee === 0.15);
   $('#feeNote').textContent = (S.st.fac === 'blackwater')
-    ? '검은바다(중립) 경매장은 15%가 기본입니다.'
-    : '일반 경매장은 5%가 기본입니다. 검은바다(중립)에서 판다면 15%.';
+    ? X('검은바다(중립) 경매장은 15%가 기본입니다.','Blackwater (neutral) auction house uses 15% by default.')
+    : X('일반 경매장은 5%가 기본입니다. 검은바다(중립)에서 판다면 15%.','Normal auction houses use 5% by default. Selling on Blackwater (neutral) is 15%.');
 
   var notes = [];
-  if(c.missing.length) notes.push('매물 없음: ' + c.missing.join(', ') + ' — 총 가치에서 제외했습니다.');
-  if(!c.lines.length) notes.push('위에서 재료를 추가하거나 [✨ 인벤 19상자 예시 불러오기]를 눌러 보세요.');
-  else if(!c.validCrates) notes.push('깐 상자 수를 1 이상 넣으면 상자당 수익과 기대값 대비 ±%가 계산됩니다.');
-  else notes.push('기대값 대비 = 내 상자당 수익(수수료 전) ÷ 지금 선택한 표본·경매장의 기대값(수수료 전) − 1.');
+  if(c.missing.length) notes.push(X('매물 없음: ' + c.missing.join(', ') + ' — 총 가치에서 제외했습니다.','No listing: ' + c.missing.join(', ') + ' — excluded from total value.'));
+  if(!c.lines.length) notes.push(X('위에서 재료를 추가하거나 [✨ 인벤 19상자 예시 불러오기]를 눌러 보세요.','Add materials above or press [✨ Load the Inven 19-crate sample].'));
+  else if(!c.validCrates) notes.push(X('깐 상자 수를 1 이상 넣으면 상자당 수익과 기대값 대비 ±%가 계산됩니다.','Enter 1 or more crates opened to get profit per crate and vs expected ±%.'));
+  else notes.push(X('기대값 대비 = 내 상자당 수익(수수료 전) ÷ 지금 선택한 표본·경매장의 기대값(수수료 전) − 1.','vs expected = my profit per crate (before fee) ÷ expected value for the chosen sample and realm (before fee) − 1.'));
   $('#ledWarn').textContent = notes.join(' ');
   var ce = $('#copyEcho');
   if(ce && ce.classList.contains('on') && c.validCrates && c.lines.length){
@@ -1184,7 +1203,7 @@ function updateLedgerCalc(){
 }
 function renderLedgerList(){
   var L = S.st.ledger || [];
-  $('#ledCount').textContent = L.length + '건';
+  $('#ledCount').textContent = L.length + X('건','');
   var crates = 0, net = 0, gross = 0, expTot = 0, best = null, worst = null;
   L.forEach(function(r){
     var cr = Number(r.crates) || 0;
@@ -1192,10 +1211,10 @@ function renderLedgerList(){
     var npc = cr > 0 ? (Number(r.net) || 0) / cr : null;
     if(npc != null){ if(best == null || npc > best) best = npc; if(worst == null || npc < worst) worst = npc; }
   });
-  $('#sumCrates').textContent = fmtCrates(crates) + '개';
+  $('#sumCrates').textContent = fmtCrates(crates) + X('개','');
   $('#sumNet').textContent = g2(net);
   $('#sumGross').textContent = g2(gross);
-  $('#sumReals').textContent = fmtCrates(crates * 5) + '개';
+  $('#sumReals').textContent = fmtCrates(crates * 5) + X('개','');
   $('#sumAvg').textContent = crates > 0 ? g2(net / crates) : '—';
   $('#sumBest').textContent = best == null ? '—' : g2(best);
   $('#sumWorst').textContent = worst == null ? '—' : g2(worst);
@@ -1205,7 +1224,7 @@ function renderLedgerList(){
 
   var host = $('#ledList');
   if(!L.length){
-    host.innerHTML = '<div class="empty">아직 기록이 없습니다. 위에서 상자와 재료를 넣고 <b>[＋ 장부에 기록]</b>을 누르면 여기에 쌓입니다.</div>';
+    host.innerHTML = '<div class="empty">'+X('아직 기록이 없습니다. 위에서 상자와 재료를 넣고 <b>[＋ 장부에 기록]</b>을 누르면 여기에 쌓입니다.','No records yet. Enter crates and materials above and press <b>[＋ Record in ledger]</b> to stack them here.')+'</div>';
     return;
   }
   host.innerHTML = L.map(function(r){
@@ -1213,11 +1232,11 @@ function renderLedgerList(){
     var mm = d.getMonth() + 1, dd = d.getDate();
     var hh = ('0' + d.getHours()).slice(-2), mi = ('0' + d.getMinutes()).slice(-2);
     var when = mm + '/' + dd + ' ' + hh + ':' + mi;
-    var house = REALM_KO[r.realm] + ' ' + FAC_KO[r.fac];
+    var house = REALMN(r.realm) + ' ' + FACN(r.fac);
     return '<div class="ledrec" data-id="'+esc(r.id)+'">'+
-      '<div><div class="when">' + when + ' · ' + esc(house) + '</div><b>' + fmtCrates(r.crates) + '상자</b> <small class="when">(' + fmtCrates((Number(r.crates)||0) * 5) + '주화)</small></div>'+
-      '<div class="mid"><b>실수령 ' + g2(r.net) + '</b><small>수수료 ' + Math.round((Number(r.fee)||0)*100) + '% · 상자당 실수령 ' + g2(r.netPerCrate) + ' · 기대 대비 ' + pctStr(r.vs) + '</small></div>'+
-      '<div><button type="button" class="iconbtn led-del" data-id="'+esc(r.id)+'" aria-label="기록 삭제">✕</button></div>'+
+      '<div><div class="when">' + when + ' · ' + esc(house) + '</div><b>' + fmtCrates(r.crates) + X('상자',' crates') + '</b> <small class="when">(' + fmtCrates((Number(r.crates)||0) * 5) + X('주화',' reals') + ')</small></div>'+
+      '<div class="mid"><b>' + X('실수령 ','Payout ') + g2(r.net) + '</b><small>' + X('수수료 ','fee ') + Math.round((Number(r.fee)||0)*100) + '% · ' + X('상자당 실수령 ','payout per crate ') + g2(r.netPerCrate) + X(' · 기대 대비 ',' · vs expected ') + pctStr(r.vs) + '</small></div>'+
+      '<div><button type="button" class="iconbtn led-del" data-id="'+esc(r.id)+'" aria-label="'+X('기록 삭제','Delete record')+'">✕</button></div>'+
     '</div>';
   }).join('');
 }
@@ -1233,12 +1252,12 @@ function addMaterial(){
   var sel = $('#ledMat'), qtyEl = $('#ledQty');
   var id = String(sel.value), qty = Number(qtyEl.value);
   if(!S.byId[id]) return;
-  if(!isFinite(qty) || qty <= 0){ toast('수량을 1 이상 입력하세요'); return; }
+  if(!isFinite(qty) || qty <= 0){ toast(X('수량을 1 이상 입력하세요','Enter a quantity of 1 or more')); return; }
   S.st.draft.items[id] = (Number(S.st.draft.items[id]) || 0) + qty;
   saveState();
   renderItemsTable(); updateLedgerCalc();
   qtyEl.value = 1;
-  toast(S.byId[id].name + ' ×' + fmtCrates(qty) + ' 추가');
+  toast(mname(S.byId[id]) + ' ×' + fmtCrates(qty) + X(' 추가',' added'));
   try{ gtag('event', 'ledger_add_item', {item: S.byId[id].name}); }catch(e){}
 }
 function recordDraft(){
@@ -1255,16 +1274,17 @@ function recordDraft(){
   S.st.ledger.unshift(rec);
   if(S.st.ledger.length > 500) S.st.ledger.length = 500;
   saveState(); renderLedgerList(); updateLedgerCalc();
-  toast('장부에 기록했습니다 (' + fmtCrates(c.crates) + '상자)');
+  toast(X('장부에 기록했습니다 (','Recorded in the ledger (') + fmtCrates(c.crates) + X('상자)',' crates)'));
   try{ gtag('event', 'ledger_record', {crates: c.crates}); }catch(e){}
 }
 function buildCopy(c){
   if(!(c && c.validCrates && c.lines.length)) return '';
-  var arr = ['언더마인 상자 ' + fmtCrates(c.crates) + '개(' + fmtCrates(c.reals) + '주화) = ' + g2(c.gross)];
-  arr.push('상자당 ' + g2(c.perCrate));
-  if(c.vs != null) arr.push('기대 ' + g2(c.expPerCrate) + ' 대비 ' + pctStr(c.vs));
-  arr.push('수수료 ' + Math.round(c.fee * 100) + '% 차감 실수령 ' + g2(c.net));
-  var tail = '(' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ', ' + ((S.cur && S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST 시세)';
+  var arr = EN ? ['Undermine crates ' + fmtCrates(c.crates) + ' (' + fmtCrates(c.reals) + ' reals) = ' + g2(c.gross)]
+    : ['언더마인 상자 ' + fmtCrates(c.crates) + '개(' + fmtCrates(c.reals) + '주화) = ' + g2(c.gross)];
+  arr.push(X('상자당 ','per crate ') + g2(c.perCrate));
+  if(c.vs != null) arr.push(X('기대 ','vs expected ') + g2(c.expPerCrate) + X(' 대비 ',' ') + pctStr(c.vs));
+  arr.push(X('수수료 ','after ') + Math.round(c.fee * 100) + X('% 차감 실수령 ','% fee: ') + g2(c.net));
+  var tail = '(' + REALMN(S.st.realm) + ' ' + FACN(S.st.fac) + ', ' + ((S.cur && S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST prices)';
   return arr.join(' · ') + ' ' + tail;
 }
 function copyText(txt){
@@ -1274,10 +1294,10 @@ function copyText(txt){
     document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); }catch(e){}
     document.body.removeChild(ta);
-    toast('복사했습니다');
+    toast(X('복사했습니다','Copied'));
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ toast('복사했습니다'); }, fallback);
+    navigator.clipboard.writeText(txt).then(function(){ toast(X('복사했습니다','Copied')); }, fallback);
   } else fallback();
 }
 function fillSample(){
@@ -1285,7 +1305,7 @@ function fillSample(){
   S.mats.forEach(function(m){ if((Number(m.inven) || 0) > 0) inv[String(m.id)] = m.inven; });
   S.st.draft = {crates:'19', items:inv};
   saveState(); renderLedger();
-  toast('인벤 19상자 예시를 채웠습니다');
+  toast(X('인벤 19상자 예시를 채웠습니다','Filled the Inven 19-crate sample'));
   try{ gtag('event', 'ledger_sample', {}); }catch(e){}
 }
 
@@ -1297,11 +1317,13 @@ function updateShopCalc(){
   var e = curExp();
   var crates = Math.floor(n / 5), rem = n - crates * 5;
   var gross = crates * e.perCrate, net = gross * (1 - S.st.fee);
-  var afford = SHOP.filter(function(it){ return it.cost <= n && it.cost !== 5; }).map(function(it){ return it.name + '(' + it.cost + ')'; });
-  var html = '<b>' + fmtCrates(n) + '주화</b> → 손상된 언더마인 보급품 상자 <b>' + crates + '개</b>로 교환 가능' + (rem > 0 ? ' + 남는 주화 ' + fmtCrates(rem) + '개' : '') + ' · 기대 <b>' + g2(gross) + '</b> (수수료 ' + Math.round(S.st.fee * 100) + '% 차감 <b>' + g2(net) + '</b>)';
-  html += '<br><span class="mini">살 수 있는 장비: ' + (afford.length ? esc(afford.join(' · ')) : '없음 — 상자만 가능') + '</span>';
+  var afford = SHOP.filter(function(it){ return it.cost <= n && it.cost !== 5; }).map(function(it){ return (EN ? it.en : it.name) + '(' + it.cost + ')'; });
+  var html = EN
+    ? ('<b>' + fmtCrates(n) + ' reals</b> → <b>' + crates + '</b> Damaged Undermine Supply Crate' + (crates===1?'':'s') + ' available' + (rem > 0 ? ' + ' + fmtCrates(rem) + ' reals left over' : '') + ' · expected <b>' + g2(gross) + '</b> (after ' + Math.round(S.st.fee * 100) + '% fee <b>' + g2(net) + '</b>)')
+    : ('<b>' + fmtCrates(n) + '주화</b> → 손상된 언더마인 보급품 상자 <b>' + crates + '개</b>로 교환 가능' + (rem > 0 ? ' + 남는 주화 ' + fmtCrates(rem) + '개' : '') + ' · 기대 <b>' + g2(gross) + '</b> (수수료 ' + Math.round(S.st.fee * 100) + '% 차감 <b>' + g2(net) + '</b>)');
+  html += '<br><span class="mini">' + X('살 수 있는 장비: ','Gear you can buy: ') + (afford.length ? esc(afford.join(' · ')) : X('없음 — 상자만 가능','none — crates only')) + '</span>';
   var avg = ledgerAvgNet();
-  if(avg != null) html += '<br><span class="mini">내 장부 평균 상자당 실수령은 <b>' + g2(avg) + '</b> — 그 값으로 계산하면 상자 ' + crates + '개 = ' + g2(avg * crates) + '.</span>';
+  if(avg != null) html += '<br><span class="mini">' + X('내 장부 평균 상자당 실수령은 ','Your ledger average payout per crate is ') + '<b>' + g2(avg) + '</b>' + X(' — 그 값으로 계산하면 상자 ' + crates + '개 = ' + g2(avg * crates) + '.',' — at that rate ' + crates + ' crates = ' + g2(avg * crates) + '.') + '</span>';
   el.innerHTML = html;
 }
 function renderShop(){
@@ -1310,9 +1332,9 @@ function renderShop(){
     var crates = it.cost / 5;
     var val = e.perReal * it.cost, pval = pe.perReal * it.cost;
     var ch = changePct(val, pval);
-    return '<tr><td class="nm">' + esc(it.name) + '</td><td>' + it.cost.toLocaleString() + '주화</td><td>상자 ' + fmtCrates(crates) + '개</td><td><b>' + g2(val) + '</b></td><td>' + pctCell(ch) + '</td></tr>';
+    return '<tr><td class="nm">' + esc(EN ? it.en : it.name) + '</td><td>' + it.cost.toLocaleString() + X('주화',' reals') + '</td><td>' + X('상자 ','') + fmtCrates(crates) + X('개',' crates') + '</td><td><b>' + g2(val) + '</b></td><td>' + pctCell(ch) + '</td></tr>';
   }).join('');
-  $('#shopNote').textContent = '상자 1개 기대값 ' + g2(e.perCrate) + ' 기준 · 수수료 전 · ' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ' · ' + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST. 상자 1개 = 5주화.';
+  $('#shopNote').textContent = X('상자 1개 기대값 ' + g2(e.perCrate) + ' 기준 · 수수료 전 · ' + REALM_KO[S.st.realm] + ' ' + FAC_KO[S.st.fac] + ' · ' + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST. 상자 1개 = 5주화.', 'Based on ' + g2(e.perCrate) + ' expected per crate · before fees · ' + REALMN(S.st.realm) + ' ' + FACN(S.st.fac) + ' · ' + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST. 1 crate = 5 reals.');
   updateShopCalc();
 }
 
@@ -1324,14 +1346,14 @@ function renderGuideTable(){
       var e = curExpFor('pooled', realm, fac), pe = prevExpFor('pooled', realm, fac);
       var ch = changePct(e.perCrate, pe.perCrate);
       var on = (realm === S.st.realm && fac === S.st.fac);
-      rows.push('<tr'+(on ? ' style="background:#17130b"' : '')+'><td class="nm"><b>' + REALM_KO[realm] + ' ' + FAC_KO[fac] + '</b>' + (on ? ' <span class="badge custom">선택 중</span>' : '') + '</td>' +
+      rows.push('<tr'+(on ? ' style="background:#17130b"' : '')+'><td class="nm"><b>' + REALMN(realm) + ' ' + FACN(fac) + '</b>' + (on ? ' <span class="badge custom">'+X('선택 중','selected')+'</span>' : '') + '</td>' +
         '<td><b>' + g2(e.perCrate) + '</b></td><td>' + perRealTxt(e.perCrate) + '</td><td>' + g2(e.perReal * 100) + '</td><td>' + g2(e.perReal * 165) + '</td><td>' + pctCell(ch) + '</td></tr>');
     });
   });
   $('#guideHouseBody').innerHTML = rows.join('');
-  var note = '통합 40상자 표본 · 수수료 전 · 시세 갱신 ' + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST';
-  if(S.prev) note += ' · 24시간 전 스냅샷 ' + S.prev.prev_updated_kst + ' KST';
-  note += '. 일반(PvE) 검은바다는 매물이 얇아 일부 재료가 빠지면 기대값이 왜곡될 수 있습니다.';
+  var note = X('통합 40상자 표본 · 수수료 전 · 시세 갱신 ', 'Pooled 40-crate sample · before fees · prices refreshed ') + ((S.cur.meta && S.cur.meta.updated_kst) || '') + ' KST';
+  if(S.prev) note += X(' · 24시간 전 스냅샷 ', ' · 24h-old snapshot ') + S.prev.prev_updated_kst + ' KST';
+  note += X('. 일반(PvE) 검은바다는 매물이 얇아 일부 재료가 빠지면 기대값이 왜곡될 수 있습니다.', '. Normal (PvE) Blackwater is thin, so a missing material can skew the expected value.');
   $('#guideHouseNote').textContent = note;
 }
 
@@ -1435,7 +1457,7 @@ function bindEvents(){
   $('#btnClearInput').addEventListener('click', function(){
     S.st.draft = {crates:'', items:{}};
     saveState(); renderLedger();
-    toast('입력을 비웠습니다');
+    toast(X('입력을 비웠습니다','Cleared inputs'));
   });
   $('#btnRecord').addEventListener('click', recordDraft);
   $('#btnCopy').addEventListener('click', function(){
@@ -1451,14 +1473,14 @@ function bindEvents(){
       var id = t.getAttribute('data-id');
       S.st.ledger = S.st.ledger.filter(function(r){ return r.id !== id; });
       saveState(); renderLedgerList();
-      toast('기록을 삭제했습니다');
+      toast(X('기록을 삭제했습니다','Record deleted'));
     }
   });
   $('#btnLedClear').addEventListener('click', function(){
     if(!S.st.ledger.length) return;
-    if(!window.confirm('누적 장부를 모두 지울까요? 되돌릴 수 없습니다.')) return;
+    if(!window.confirm(X('누적 장부를 모두 지울까요? 되돌릴 수 없습니다.','Clear the whole saved ledger? This cannot be undone.'))) return;
     S.st.ledger = []; saveState(); renderLedgerList();
-    toast('누적 장부를 초기화했습니다');
+    toast(X('누적 장부를 초기화했습니다','Saved ledger cleared'));
   });
   $('#shopReals').addEventListener('input', function(){
     var v = parseFloat($('#shopReals').value);
@@ -1486,16 +1508,16 @@ function boot(){
     bindEvents();
     renderAll();
     var et = $('#eyebrowTime');
-    if(et) et.textContent = (S.cur.meta.updated_kst || '') + ' KST 시세 기준 · 매시 5분 갱신';
+    if(et) et.textContent = X((S.cur.meta.updated_kst || '') + ' KST 시세 기준 · 매시 5분 갱신', (S.cur.meta.updated_kst || '') + ' KST prices · refreshed at :05 each hour');
     var nav = document.querySelector('nav[aria-label="와우 포에버 툴 모음"]');
     var act = nav ? nav.querySelector('a.on') : null;
     if(nav && act){ try{ nav.scrollLeft = Math.max(0, act.offsetLeft - nav.clientWidth / 2 + act.offsetWidth / 2); }catch(e){} }
     document.documentElement.setAttribute('data-ready', '1');
   }).catch(function(e){
     var el = $('#loadErr'); el.classList.remove('hide');
-    el.innerHTML = '경매장 시세를 불러오지 못했습니다 (' + esc(e && e.message ? e.message : e) + '). 잠시 후 새로고침해 주세요. 장부에 저장된 기록은 이 브라우저에 그대로 남아 있습니다.';
-    var et = $('#eyebrowTime'); if(et) et.textContent = '시세 불러오기 실패';
-    var hn = $('#houseNote'); if(hn) hn.textContent = '경매장 시세를 불러오지 못했습니다.';
+    el.innerHTML = X('경매장 시세를 불러오지 못했습니다 (','Could not load auction prices (') + esc(e && e.message ? e.message : e) + X('). 잠시 후 새로고침해 주세요. 장부에 저장된 기록은 이 브라우저에 그대로 남아 있습니다.', '). Please refresh in a moment. Ledger records saved in this browser are untouched.');
+    var et = $('#eyebrowTime'); if(et) et.textContent = X('시세 불러오기 실패','Price load failed');
+    var hn = $('#houseNote'); if(hn) hn.textContent = X('경매장 시세를 불러오지 못했습니다.','Could not load auction prices.');
   });
 }
 
