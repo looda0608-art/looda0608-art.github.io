@@ -31,6 +31,8 @@
       warnUnid: '미확인 아이템입니다. 옵션이 공개되지 않아 점수를 낼 수 없습니다.',
       warnNoIlvl: '아이템 레벨 줄이 없습니다(거래소 복사본 등). 점수는 옵션만으로 계산했습니다.',
       warnLowRarity: '일반·마법 아이템입니다. 옵션 수가 적어 점수가 낮게 나오는 것이 정상입니다.',
+      warnUnique: '고유 아이템입니다. 이 점수는 희귀 아이템 기준(생명력·저항·DPS)이라 고유 전용 옵션의 가치는 반영하지 못합니다. 판정만 보고 팔지 마세요.',
+      warnOffence: '스킬 레벨·주문 피해·치명타·추가 피해 같은 공격 옵션은 방어구·장신구 점수에 거의 반영되지 않습니다. 점수가 낮아도 값진 아이템일 수 있습니다.',
       cmpTitle: '1:1 교체 비교', cmpA: '지금 끼고 있는 템', cmpB: '새로 먹은 템 · 거래소 템', cmpDiff: '차이',
       cmpNow: '현재', cmpNew: '새 템', cmpDelta: '증감',
       swap: '교체 추천', keep: '현재 템 유지', similar: '비슷함 — 보류', different: '두 아이템 종류가 달라 비교가 제한됩니다',
@@ -38,6 +40,9 @@
       keepMsg: '새 템이 현재 템보다 낮습니다. 지금 것을 쓰세요.',
       similarMsg: '차이가 5점 이내입니다. 저항·생명력 캡을 맞춘 상태라면 굳이 바꿀 필요 없습니다.',
       differentMsg: '무기와 방어구는 같은 기준으로 비교할 수 없습니다. 같은 종류끼리 넣어 주세요.',
+      swapDpsMsg: '새 무기의 총 DPS가 5% 이상 높습니다. 교체를 권합니다.',
+      keepDpsMsg: '새 무기의 총 DPS가 5% 이상 낮습니다. 지금 것을 쓰세요.',
+      similarDpsMsg: '총 DPS 차이가 5% 이내입니다. 공격 속도·치명타·부가 옵션을 보고 고르세요.',
       cmpEmpty: '두 칸에 각각 아이템을 붙여넣으면 표가 나옵니다.',
       cmpResDrop: '원소 저항이 {n}%p 줄어듭니다. 저항 캡(75%)을 못 맞추면 피해가 크게 들어옵니다.',
       cmpLifeDrop: '생명력이 {n} 줄어듭니다. 생명력 100은 매핑에서 한 대 차이입니다.',
@@ -73,6 +78,8 @@
       warnUnid: 'Unidentified: modifiers are hidden, so no score can be given.',
       warnNoIlvl: 'No Item Level line (trade-site copy). The score uses modifiers only.',
       warnLowRarity: 'Normal/Magic item — few modifiers, so a low score is expected.',
+      warnUnique: 'Unique item: the score uses rare-item criteria (life, resistances, DPS) and cannot value unique-only modifiers. Do not sell on this verdict alone.',
+      warnOffence: 'Offensive modifiers (skill levels, spell damage, crit, added damage) barely count towards the armour and jewellery score. A low score does not mean this item is worthless.',
       cmpTitle: '1:1 upgrade comparison', cmpA: 'What you wear now', cmpB: 'New drop · trade copy', cmpDiff: 'Difference',
       cmpNow: 'Current', cmpNew: 'New', cmpDelta: 'Change',
       swap: 'Swap recommended', keep: 'Keep current', similar: 'Too close to call', different: 'Different item classes — comparison is limited',
@@ -80,6 +87,9 @@
       keepMsg: 'The new item scores lower than what you wear. Keep the current one.',
       similarMsg: 'Within 5 points. If your resistances are already capped, there is no reason to swap.',
       differentMsg: 'A weapon and armour cannot be compared on the same scale. Use two items of the same class.',
+      swapDpsMsg: 'The new weapon has at least 5% more total DPS. Swapping is recommended.',
+      keepDpsMsg: 'The new weapon has at least 5% less total DPS. Keep the current one.',
+      similarDpsMsg: 'Total DPS is within 5%. Decide on attack speed, crit and the other modifiers.',
       cmpEmpty: 'Paste an item into each box and the table appears.',
       cmpResDrop: 'Elemental resistance drops {n}%p. Missing the 75% cap hurts far more than the gain.',
       cmpLifeDrop: 'Life drops by {n}. 100 life is often the difference between surviving a hit and not.',
@@ -143,6 +153,8 @@
     var low = ' ' + t.toLowerCase() + ' ';
     var v = firstNum(t);
     var pct = isPct(t);
+    /* "reduced" / "less" / "감소" lines are penalties: keep the sign so they are not summed as bonuses */
+    if (v != null && v > 0 && /\breduced\b|\bless\b|감소|감폭/i.test(t) && !/increased|\bmore\b|증가|증폭/i.test(t)) v = -v;
     var r = { kind: 'other', value: v == null ? 0 : v, pct: pct, tag: '' };
 
     /* resistances --------------------------------------------------------- */
@@ -150,7 +162,7 @@
       r.kind = 'resAll'; r.res = 'all'; return r;
     }
     var m = t.match(/(화염|냉기|번개|카오스)\s*(?:저항|resistance)/i) || t.match(/(fire|cold|lightning|chaos)\s+resistance/i);
-    if (m && !/최대치|maximum/i.test(t)) {
+    if (m && !/최대치|maximum|penetrat|관통|exposure|노출/i.test(t)) {
       var key = m[1].toLowerCase();
       var map = { '화염': 'fire', '냉기': 'cold', '번개': 'lightning', '카오스': 'chaos', fire: 'fire', cold: 'cold', lightning: 'lightning', chaos: 'chaos' };
       r.kind = 'res'; r.res = map[key] || 'fire'; return r;
@@ -196,7 +208,7 @@
     if (/(아이템 희귀도|rarity of items)/i.test(t)) { r.kind = 'rarityFind'; return r; }
     if (/^(?:Grants Skill|스킬 부여)/i.test(t)) { r.kind = 'granted'; return r; }
     if (/to Level of all .*Skill/i.test(t) || /(모든 .*스킬|all .*skills).*(레벨|level)/i.test(t) || /(스킬 레벨|levels? to .*skills)/i.test(t)) { r.kind = 'skillLevel'; return r; }
-    if (/(이동 속도|movement speed)/i.test(t)) { r.kind = 'ms'; return r; }
+    if (/(이동 속도|movement speed)/i.test(t) && !/penalty|페널티|불이익/i.test(t)) { r.kind = 'ms'; return r; }
     if (/(재생|regenerat|흡수|leech|획득|gain|명중 시|on hit|확률로)/i.test(t)) { r.kind = 'utility'; return r; }
     return r;
   }
@@ -409,7 +421,7 @@
     var cls = it.cls || '';
     var hasDamage = (it.phys.avg > 0 || it.ele.avg > 0 || it.fire.avg > 0 || it.cold.avg > 0 || it.lightning.avg > 0 || it.chaosDmg.avg > 0) && it.aps > 0;
     var hasDef = it.armourVal > 0 || it.evasion > 0 || it.esVal > 0;
-    if (/bow|crossbow|wand|staff|sceptre|sword|axe|mace|spear|quarterstaff|dagger|claw|flail|trap|활|쇠뇌|마법봉|지팡이|셉터|검|도끼|둔기|창|육척봉|단검|발톱|도리깨|함정/i.test(cls)) it.kind = 'weapon';
+    if (/bow|crossbow|wand|staff|staves|sceptre|sword|axe|mace|spear|quarterstaff|dagger|claw|flail|trap|활|쇠뇌|마법봉|지팡이|셉터|검|도끼|둔기|창|육척봉|단검|발톱|도리깨|함정/i.test(cls)) it.kind = 'weapon';
     else if (/body armour|helmet|glove|boot|shield|buckler|focus|targe|armour|갑옷|투구|장갑|장화|방패|버클러|집중구/i.test(cls)) it.kind = 'armour';
     else if (/currency|gem|waystone|map|runestone|화폐|젬|웨이스톤|지도|룬/i.test(cls) && !hasDamage && !hasDef) it.kind = 'other';
     else if (hasDamage) it.kind = 'weapon';
@@ -430,9 +442,11 @@
 
     /* caster weapon: judged on spell options, not attack DPS ---------------- */
     if (it.kind === 'weapon') {
-      it.caster = /wand|staff|sceptre|마법봉|지팡이|셉터|셉트|집중구/i.test(cls) || it.spellPct > 0 || it.castSpeed > 0 || it.skillLevel > 0;
-      /* a physical bow with cast speed should still be judged on DPS */
-      if (it.physPct > 0 || it.attackSpeed > 0 || it.physAdded > 0) it.caster = it.caster && !(/bow|crossbow|sword|axe|mace|spear|dagger|claw|활|쇠뇌|검|도끼|둔기|창|단검|발톱/i.test(cls) && it.spellPct === 0);
+      /* Wands, staves and sceptres are caster classes ("Quarterstaves" must not match "staves").
+         Any other weapon counts as a caster only when it has no attack lines at all: a weapon that
+         shows damage and attacks per second is judged on DPS, even with "+# to Level of all ... Skills". */
+      var casterCls = /wand|sceptre|\bstaves\b|\bstaffs?\b|마법봉|지팡이|셉터|셉트/i.test(cls);
+      it.caster = casterCls || (!hasDamage && (it.spellPct > 0 || it.castSpeed > 0 || it.skillLevel > 0));
     }
 
     it.ok = !!it.hasCls;
@@ -479,8 +493,10 @@
   function scoreItem(it) {
     var parts = [];
     var total = 0;
+    /* level used for the low-level caps; a paste without an Item Level line is not capped */
+    var lv = it.ilvl > 0 ? it.ilvl : 999;
     function add(key, label, pts, raw) {
-      if (!(pts > 0.05)) return;
+      if (!(Math.abs(pts) > 0.05)) return;   /* negative = penalty (chaos resistance below 0) */
       total += pts;
       parts.push({ key: key, label: label, pts: pts, raw: raw });
     }
@@ -506,10 +522,10 @@
       cp.sort(function (a, b) { return b.pts - a.pts; });
       it.scoreParts = cp;
       it.score = clamp(cs, 0, 100);
-      if ((it.ilvl || 0) < 60) it.score = Math.min(it.score, 64);
-      else if ((it.ilvl || 0) < 75) it.score = Math.min(it.score, 84);
+      if (lv < 60) it.score = Math.min(it.score, 64);
+      else if (lv < 75) it.score = Math.min(it.score, 84);
       it.verdict = it.score >= 65 ? 'endgame' : it.score >= 45 ? 'mapping' : it.score >= 25 ? 'campaign' : 'vendor';
-      if ((it.ilvl || 0) < 60) it.verdict = it.verdict === 'endgame' ? 'mapping' : it.verdict;
+      if (lv < 60) it.verdict = it.verdict === 'endgame' ? 'mapping' : it.verdict;
       it.expectedDps = 0; it.dpsRatio = 0;
       return;
     }
@@ -520,12 +536,12 @@
       it.expectedDps = exp;
       it.dpsRatio = ratio;
       it.score = sc;
-      if ((it.ilvl || 0) < 60) it.score = Math.min(sc, 64);
-      else if ((it.ilvl || 0) < 75) it.score = Math.min(sc, 84);
+      if (lv < 60) it.score = Math.min(sc, 64);
+      else if (lv < 75) it.score = Math.min(sc, 84);
       it.scoreParts = [{ key: 'dps', label: T('tDps'), pts: it.score, raw: it.dps.total }];
       it.verdict = sc >= 70 ? 'endgame' : sc >= 50 ? 'mapping' : sc >= 30 ? 'campaign' : 'vendor';
-      if ((it.ilvl || 0) < 60) it.verdict = (it.verdict === 'endgame' || it.verdict === 'mapping') ? 'campaign' : it.verdict;
-      else if ((it.ilvl || 0) < 75) it.verdict = it.verdict === 'endgame' ? 'mapping' : it.verdict;
+      if (lv < 60) it.verdict = (it.verdict === 'endgame' || it.verdict === 'mapping') ? 'campaign' : it.verdict;
+      else if (lv < 75) it.verdict = it.verdict === 'endgame' ? 'mapping' : it.verdict;
       return;
     }
     add('life', T('life'), clamp(it.life, 0, 120) / 120 * 30, it.life);
@@ -549,14 +565,14 @@
     add('castSpeed2', T('aps'), clamp(it.castSpeed, 0, 20) / 20 * 1, it.castSpeed);
     add('critBonus2', T('crit'), clamp(it.critBonus, 0, 30) / 30 * 1.5, it.critBonus);
 
-    parts.sort(function (a, b) { return b.pts - a.pts; });
+    parts.sort(function (a, b) { return Math.abs(b.pts) - Math.abs(a.pts); });
     it.scoreParts = parts;
     it.score = clamp(total, 0, 100);
-    if ((it.ilvl || 0) < 50) it.score = Math.min(it.score, 64);
-    else if ((it.ilvl || 0) < 68) it.score = Math.min(it.score, 84);
+    if (lv < 50) it.score = Math.min(it.score, 64);
+    else if (lv < 68) it.score = Math.min(it.score, 84);
     it.verdict = it.score >= 65 ? 'endgame' : it.score >= 45 ? 'mapping' : it.score >= 25 ? 'campaign' : 'vendor';
-    if ((it.ilvl || 0) < 50) it.verdict = (it.verdict === 'endgame' || it.verdict === 'mapping') ? 'campaign' : it.verdict;
-    else if ((it.ilvl || 0) < 68) it.verdict = it.verdict === 'endgame' ? 'mapping' : it.verdict;
+    if (lv < 50) it.verdict = (it.verdict === 'endgame' || it.verdict === 'mapping') ? 'campaign' : it.verdict;
+    else if (lv < 68) it.verdict = it.verdict === 'endgame' ? 'mapping' : it.verdict;
   }
 
   /* ───────────────────────────── samples ───────────────────────────── */
@@ -642,8 +658,8 @@
       if (it.ele.avg > 0) html += statRow(T('ele'), f0(it.ele.min) + '–' + f0(it.ele.max));
       if (it.caster) {
         if (it.skillLevel) html += statRow(T('skillLevel'), '+' + f0(it.skillLevel), 'accent');
-        if (it.spellPct) html += statRow(T('spellPct'), '+' + f0(it.spellPct) + '%', 'accent');
-        if (it.castSpeed) html += statRow(T('aps'), '+' + f0(it.castSpeed) + '%');
+        if (it.spellPct) html += statRow(T('spellPct'), sgn(it.spellPct, 0) + '%', 'accent');
+        if (it.castSpeed) html += statRow(T('aps'), sgn(it.castSpeed, 0) + '%');
       } else if (it.ilvl) html += statRow(T('expDpsRatio'), f0(it.dps.total) + ' / ' + f0(it.expectedDps) + ' (' + Math.round(it.dpsRatio * 100) + '%)');
     } else {
       html += statRow(T('life'), it.life ? '<b>+' + f0(it.life) + '</b>' : '—', 'accent');
@@ -655,9 +671,9 @@
       if (it.evasion) html += statRow(T('evasion'), f0(it.evasion));
       if (it.esVal) html += statRow(T('es'), f0(it.esVal));
       if (it.spirit) html += statRow(T('spirit'), f0(it.spirit));
-      if (it.ms) html += statRow(T('ms'), '+' + f0(it.ms) + '%');
+      if (it.ms) html += statRow(T('ms'), sgn(it.ms, 0) + '%');
       if (it.mana) html += statRow(T('mana'), '+' + f0(it.mana));
-      if (it.attr) html += statRow(T('attrs'), '+' + f0(it.attr));
+      if (it.attr) html += statRow(T('attrs'), sgn(it.attr, 0));
       if (it.accuracy) html += statRow(T('acc'), '+' + f0(it.accuracy));
       if (it.block) html += statRow(T('block'), f0(it.block) + '%');
     }
@@ -679,7 +695,7 @@
     if (it.scoreParts && it.scoreParts.length) {
       html += '<div class="brk"><h4>' + esc(T('breakdown')) + '</h4><ul>';
       it.scoreParts.slice(0, 7).forEach(function (p) {
-        html += '<li><span class="brk-k">' + esc(p.label) + '</span><span class="brk-track"><i style="width:' + Math.min(100, p.pts / 30 * 100) + '%"></i></span><span class="brk-v">' + f1(p.pts) + '</span></li>';
+        html += '<li><span class="brk-k">' + esc(p.label) + '</span><span class="brk-track"><i style="width:' + Math.max(0, Math.min(100, Math.abs(p.pts) / 30 * 100)) + '%"></i></span><span class="brk-v">' + f1(p.pts) + '</span></li>';
       });
       html += '</ul></div>';
     } else if (it.kind !== 'weapon') {
@@ -712,6 +728,8 @@
     if (it.flags.unidentified) warns.push(T('warnUnid'));
     if (!it.ilvl) warns.push(T('warnNoIlvl'));
     if (it.rarity === 'normal' || it.rarity === 'magic') warns.push(T('warnLowRarity'));
+    if (it.rarity === 'unique' && it.score != null) warns.push(T('warnUnique'));
+    if (it.kind !== 'weapon' && it.score != null && (it.skillLevel > 0 || it.spellPct > 0 || it.critChance > 0 || it.elePct > 0 || it.physAdded > 0 || it.eleAdded > 0 || it.chaosAdded > 0)) warns.push(T('warnOffence'));
     if (warns.length) {
       html += '<ul class="warns">';
       warns.forEach(function (w) { html += '<li>' + esc(w) + '</li>'; });
@@ -763,8 +781,8 @@
       row(T('resTotal'), a.resTotal, b.resTotal, function (v) { return f0(v) + '%'; });
       row(T('resChaos'), a.resChaos, b.resChaos, function (v) { return v ? sgn(v, 0) + '%' : '—'; });
       row(T('defTotal'), a.defTotal, b.defTotal, f0);
-      row(T('ms'), a.ms, b.ms, function (v) { return v ? '+' + f0(v) + '%' : '—'; });
-      row(T('attrs'), a.attr, b.attr, function (v) { return v ? '+' + f0(v) : '—'; });
+      row(T('ms'), a.ms, b.ms, function (v) { return v ? sgn(v, 0) + '%' : '—'; });
+      row(T('attrs'), a.attr, b.attr, function (v) { return v ? sgn(v, 0) : '—'; });
       if (a.spirit + a.spiritMod || b.spirit + b.spiritMod) row(T('spirit'), a.spirit + a.spiritMod, b.spirit + b.spiritMod, f0);
     }
     row(T('score'), a.score, b.score, f1);
@@ -788,6 +806,14 @@
     if (a.kind === 'other' || b.kind === 'other') { verdict = 'different'; msg = T('notGear'); vcls = 'v-vendor'; }
     else if (a.score == null || b.score == null) { verdict = 'similar'; msg = T('warnUnid'); vcls = 'v-vendor'; }
     else if (!sameKind) { verdict = 'different'; msg = T('differentMsg'); vcls = 'v-vendor'; }
+    else if (a.kind === 'weapon' && !a.caster && !b.caster) {
+      /* two attack weapons: the score is relative to each item's own level and capped at 100,
+         so the recommendation follows total DPS, the number the table shows */
+      var dpsPct = a.dps.total > 0 ? (b.dps.total - a.dps.total) / a.dps.total * 100 : (b.dps.total > 0 ? 100 : 0);
+      if (dpsPct >= 5) { verdict = 'swap'; msg = T('swapDpsMsg'); vcls = 'v-endgame'; }
+      else if (dpsPct <= -5) { verdict = 'keep'; msg = T('keepDpsMsg'); vcls = 'v-campaign'; }
+      else msg = T('similarDpsMsg');
+    }
     else if (delta >= 5) { verdict = 'swap'; msg = T('swapMsg'); vcls = 'v-endgame'; }
     else if (delta <= -5) { verdict = 'keep'; msg = T('keepMsg'); vcls = 'v-campaign'; }
 
@@ -819,6 +845,17 @@
     return function () { var args = arguments, self = this; clearTimeout(t); t = setTimeout(function () { fn.apply(self, args); }, ms); };
   }
 
+  /* Pasting a whole item into a box that already holds one must replace it. Ctrl+V otherwise
+     inserts at the caret and the two items are read as one (their stats are summed). */
+  var RE_ITEM_HEAD = /^\s*(?:Item Class|아이템 종류)\s*:/i;
+  function replaceOnItemPaste(e, box) {
+    var txt = '';
+    try { txt = (e.clipboardData || window.clipboardData).getData('text') || ''; } catch (err) {}
+    if (!box.value.trim() || !RE_ITEM_HEAD.test(txt)) return;
+    e.preventDefault();
+    box.value = txt;
+  }
+
   function sampleIndexFromButton(btn) { return parseInt(btn.getAttribute('data-sample'), 10) || 0; }
 
   function init() {
@@ -830,7 +867,7 @@
       renderSingle(parseItem(v), null);
     }, 120);
     ta.addEventListener('input', run);
-    ta.addEventListener('paste', function () { setTimeout(run, 20); });
+    ta.addEventListener('paste', function (e) { replaceOnItemPaste(e, ta); setTimeout(run, 20); });
 
     /* samples */
     Array.prototype.forEach.call(document.querySelectorAll('[data-sample]'), function (btn) {
@@ -866,6 +903,8 @@
         renderCompare(parseItem(aa.value), parseItem(bb.value));
       }, 140);
       aa.addEventListener('input', runCmp); bb.addEventListener('input', runCmp);
+      aa.addEventListener('paste', function (e) { replaceOnItemPaste(e, aa); setTimeout(runCmp, 20); });
+      bb.addEventListener('paste', function (e) { replaceOnItemPaste(e, bb); setTimeout(runCmp, 20); });
       var db = el('btn-cmp-demo');
       if (db) db.addEventListener('click', function () {
         var d = DEMO[lang()] || DEMO.ko;
@@ -877,7 +916,9 @@
           var target = el(btn.getAttribute('data-paste-target'));
           if (!target) return;
           if (navigator.clipboard && navigator.clipboard.readText) {
-            navigator.clipboard.readText().then(function (t) { if (t && t.trim()) { target.value = t; runCmp(); } }).catch(function () { try { target.focus(); } catch (e) {} });
+            navigator.clipboard.readText().then(function (t) { if (t && t.trim()) { target.value = t; runCmp(); } }).catch(function () { setStatus(T('pasteDenied'), 'cmp-status'); try { target.focus(); } catch (e) {} });
+          } else {
+            setStatus(T('pasteDenied'), 'cmp-status'); try { target.focus(); } catch (e) {}
           }
         });
       });
@@ -907,13 +948,13 @@
     renderSingle(null, null);
   }
 
-  function setStatus(msg) {
-    var s = el('status');
+  function setStatus(msg, id) {
+    var s = el(id || 'status');
     if (!s) return;
     s.textContent = msg;
     s.hidden = false;
-    clearTimeout(setStatus._t);
-    setStatus._t = setTimeout(function () { s.hidden = true; }, 4000);
+    clearTimeout(s._t);
+    s._t = setTimeout(function () { s.hidden = true; }, 4000);
   }
 
   window.PoE2 = { parse: parseItem, score: scoreItem, samples: S, demo: DEMO };
