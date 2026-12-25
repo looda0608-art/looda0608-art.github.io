@@ -666,6 +666,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   var ta=document.getElementById("lpJson"),btn=document.getElementById("lpImport"),clr=document.getElementById("lpClear"),res=document.getElementById("lpRes");
   if(!ta||!btn) return;
   function say(html,color){ if(res){ res.innerHTML=html; res.style.color=color||""; } }
+  function hesc(x){ return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   btn.addEventListener("click",function(){
     var raw=(ta.value||"").trim();
     if(!raw){ say(window.I18N_EN?"Paste the JSON you copied in game first.":"먼저 인게임에서 복사한 JSON을 붙여넣어 주세요.","#fbbf24"); return; }
@@ -675,8 +676,8 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     try{
       var r=window.LOODA_IMPORT_PACK(obj);
       var s=obj.summary||{};
-      say("반영 완료 — 캐릭터 <b>"+r.characters+"명</b> · 시세 <b>"+r.prices+"종</b> · 보유 아이템 <b>"+r.holdings+"종</b> (아이템 스택 "+((s.itemStacks!=null)?s.itemStacks:0)+"). 아래 제작 마진 계산기에서 재료를 추가하면 붙여넣은 시세로 계산합니다.","#38e0c8");
-    }catch(e){ say("반영 실패: "+String(e.message||e),"#fca5a5"); }
+      say("반영 완료 — 캐릭터 <b>"+r.characters+"명</b> · 시세 <b>"+r.prices+"종</b> · 보유 아이템 <b>"+r.holdings+"종</b> (아이템 스택 "+(Number(s.itemStacks)||0)+"). 아래 제작 마진 계산기에서 재료를 추가하면 붙여넣은 시세로 계산합니다.","#38e0c8");
+    }catch(e){ say("반영 실패: "+hesc(e.message||e),"#fca5a5"); }
   });
   if(clr) clr.addEventListener("click",function(){
     ta.value=""; if(window.LOODA_CLEAR_PACK){ window.LOODA_CLEAR_PACK(); } say(window.I18N_EN?"Cleared the pasted data and returned to live auction prices.":"붙여넣은 데이터를 지우고 실시간 경매장 시세로 돌아갔습니다.");
@@ -937,7 +938,7 @@ ADSENSE-HIDE-END: kmong-cta -->
   function itemObj(id){ return S.fac[S.faction] ? S.fac[S.faction][id] : null; }
 
   /* ---------- 데이터 ---------- */
-  function boot(){
+  function boot(refresh){
     var t0 = Date.now();
     Promise.all([
       fetch(DATA_URL,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }),
@@ -956,9 +957,13 @@ ADSENSE-HIDE-END: kmong-cta -->
       applyRealm();
       renderStats();
       updateLive();
-      renderTab();
+      renderTab(refresh===true);
       console.log("load ms", Date.now()-t0);
     }).catch(function(e){
+      if(refresh===true && S.meta){   // 자동 갱신 실패: 보고 있던 목록은 그대로 두고 상태만 알린다
+        $("#liveTxt").textContent = X("갱신 실패 · 이전 시세 표시 중 (","Refresh failed · showing earlier prices (") + (S.meta.updated_kst||"-") + ")";
+        return;
+      }
       $("#liveTxt").textContent = X("시세를 불러오지 못했습니다","Could not load prices");
       $("#list").innerHTML = '<div class="panel empty">'+X("데이터 로드 실패 (","Data load failed (") + esc(e.message) + ')<br>'+X("잠시 후 새로고침해 주세요.","Please refresh in a moment.")+'</div>';
     });
@@ -1048,9 +1053,9 @@ ADSENSE-HIDE-END: kmong-cta -->
     var it = S.names[id] || {};
     var fav = S.favs.has(id);
     var med = r ? r[1] : 0, qty = r ? r[2] : 0, cnt = r ? r[3] : 0, val = r ? r[4] : 0;
-    return '<div class="item" data-id="'+id+'">'+
+    return '<div class="item" data-id="'+esc(id)+'">'+
       '<div class="top"><div class="nm '+qcolor(it.q)+'">'+esc(nameOf(id))+'</div>'+
-      '<button class="fav'+(fav?" on":"")+'" data-fav="'+id+'" aria-label="'+X('즐겨찾기','Favourite')+'" title="'+X('즐겨찾기','Favourite')+'">'+(fav?"★":"☆")+'</button></div>'+
+      '<button class="fav'+(fav?" on":"")+'" data-fav="'+esc(id)+'" aria-label="'+X('즐겨찾기','Favourite')+'" title="'+X('즐겨찾기','Favourite')+'">'+(fav?"★":"☆")+'</button></div>'+
       pricesHTML(id)+
       '<div class="meta"><span>'+X('중간가','Median')+' <b>'+(r?money(med):"—")+'</b></span><span>'+X('등록','Listings')+' <b>'+cnt.toLocaleString()+'</b></span>'+
       '<span>'+X('수량','Qty')+' <b>'+qty.toLocaleString()+'</b></span><span>'+X('거래대금','Gold traded')+' <b>'+(r?money(val):"—")+'</b></span></div>'+
@@ -1078,8 +1083,9 @@ ADSENSE-HIDE-END: kmong-cta -->
   }
 
   /* ---------- 즐겨찾기 ---------- */
+  function okId(x){ return /^[0-9A-Za-z_:.\-]{1,32}$/.test(String(x)); }   // 아이템 ID 형태만 허용 (따옴표·꺾쇠·공백 차단)
   function loadFavs(){
-    try{ var v = JSON.parse(localStorage.getItem("wowah_favs")||"[]"); v.forEach(function(x){ S.favs.add(String(x)); }); }catch(e){}
+    try{ var v = JSON.parse(localStorage.getItem("wowah_favs")||"[]"); v.forEach(function(x){ if(okId(x)) S.favs.add(String(x)); }); }catch(e){}
   }
   function saveFavs(){
     try{ localStorage.setItem("wowah_favs", JSON.stringify(Array.from(S.favs))); }catch(e){}
@@ -1095,10 +1101,11 @@ ADSENSE-HIDE-END: kmong-cta -->
     var h = location.hash.replace(/^#/,"");
     if(!h) return;
     h.split("&").forEach(function(kv){
-      var p = kv.split("="); var k=p[0], v=decodeURIComponent(p[1]||"");
+      var p = kv.split("="); var k=p[0], v="";
+      try{ v=decodeURIComponent(p[1]||""); }catch(e){ return; }   // 잘리거나 깨진 %인코딩은 그 항목만 무시
       if(k==="tab" && ["search","fav","arb","craft","writ","crate"].indexOf(v)>=0) S.tab=v;
       if(k==="realm" && (v==="pvp"||v==="pve")) S.realm=v;
-      if(k==="fav" && v) v.split(",").forEach(function(x){ if(x) S.favs.add(String(x)); });
+      if(k==="fav" && v) v.split(",").forEach(function(x){ if(okId(x)) S.favs.add(String(x)); });
       if(k==="q" && v){ S.q=v; $("#q").value=v; }
     });
   }
@@ -1151,8 +1158,8 @@ ADSENSE-HIDE-END: kmong-cta -->
   var PRESETS = [
     {name:"상급 화염 보호 물약", out:13457, ings:[[7068,1],[13463,1],[8925,1]]},
     {name:"지혜의 비약", out:3383, ings:[[785,1],[2450,2],[3371,1]]},
-    {name:"마나 물약", out:3827, ings:[[3820,1],[3821,1],[3372,1]]},
-    {name:"암흑 보호 물약", out:6048, ings:[[3369,1],[3821,1],[3372,1]]},
+    {name:"마나 물약", out:3827, ings:[[3820,1],[3356,1],[3372,1]]},
+    {name:"암흑 보호 물약", out:6048, ings:[[3369,1],[3356,1],[3372,1]]},
     {name:"마력 저항의 영약", out:13513, ings:[[13467,30],[13465,10],[13468,1],[8925,1]]}
   ];
   function loadRecipe(){
@@ -1178,29 +1185,41 @@ ADSENSE-HIDE-END: kmong-cta -->
     var r = bag[id];
     return r ? r[0] : null;
   }
-  function renderCraft(){
-    var rows = S.recipe.map(function(r,i){
-      var p = priceOf(r.id);
-      var held = (S.packHold && S.packHold[String(r.id)]) ? ' <span style="color:#4d6076;font-weight:400">'+X('(보유 '+esc(S.packHold[String(r.id)])+')','(held '+esc(S.packHold[String(r.id)])+')')+'</span>' : '';
-      return '<div class="ing"><input type="text" data-ing-name="'+i+'" value="'+esc(nameOf(r.id))+'" list="itemList">'+
-        '<input type="number" min="1" step="1" data-ing-qty="'+i+'" value="'+esc(r.qty)+'">'+
-        '<div class="cost">'+(p?money(p*r.qty):'<span style="color:#4d6076">'+X('매물없음','no listing')+'</span>')+held+'</div></div>';
-    }).join("");
-    $("#craftRows").innerHTML = rows || '<p class="mini">'+X('재료를 추가하세요.','Add a material.')+'</p>';
+  function ingCost(r){
+    var p = priceOf(r.id);
+    var held = (S.packHold && S.packHold[String(r.id)]) ? ' <span style="color:#4d6076;font-weight:400">'+X('(보유 '+esc(S.packHold[String(r.id)])+')','(held '+esc(S.packHold[String(r.id)])+')')+'</span>' : '';
+    return (p?money(p*r.qty):'<span style="color:#4d6076">'+X('매물없음','no listing')+'</span>')+held;
+  }
+  function renderCraft(keepRows){
+    var cells = keepRows===true ? $$("#craftRows .ing .cost") : null;
+    if(cells && cells.length===S.recipe.length){
+      // 입력 중에는 행을 다시 만들지 않고 금액 칸만 갱신 (포커스 유지)
+      S.recipe.forEach(function(r,i){ cells[i].innerHTML = ingCost(r); });
+    } else {
+      var rows = S.recipe.map(function(r,i){
+        return '<div class="ing"><input type="text" data-ing-name="'+i+'" value="'+esc(nameOf(r.id))+'" list="itemList">'+
+          '<input type="number" min="1" step="1" data-ing-qty="'+i+'" value="'+esc(r.qty)+'">'+
+          '<div class="cost">'+ingCost(r)+'</div></div>';
+      }).join("");
+      $("#craftRows").innerHTML = rows || '<p class="mini">'+X('재료를 추가하세요.','Add a material.')+'</p>';
+    }
     var cost = 0, unknown = 0;
     S.recipe.forEach(function(r){ var p = priceOf(r.id); if(p==null){ unknown++; } else { cost += p*r.qty; } });
     var outPrice = S.outId ? priceOf(String(S.outId)) : null;
-    var fee = 0.05;
+    var feePct = S.craftFac==="blackwater" ? 15 : 5, fee = feePct/100;   // 중립(검은바다) 경매장 수수료는 15%
+    var hasOut = outPrice!=null, full = hasOut && !unknown && S.recipe.length>0;
     var gross = outPrice || 0, net = gross*(1-fee);
     var profit = net - cost;
     var pct = cost>0 ? profit/cost*100 : 0;
+    var dash = '<span style="color:#4d6076">—</span>';
     $("#craftResult").innerHTML =
       '<div class="kv"><span>'+X('재료 원가','Material cost')+'</span><b>'+(unknown? '<span style="color:#fbbf24">'+X('일부 매물 없음 · ','some unlisted · ')+'</span>':'')+money(cost)+'</b></div>'+
       '<div class="kv"><span>'+X('완성품 최저가','Output minimum')+ (S.outId? ' ('+esc(nameOf(String(S.outId)))+')':'')+'</span><b>'+(outPrice?money(gross):'—')+'</b></div>'+
-      '<div class="kv"><span>'+X('경매장 수수료 5% 제외 실수령','Payout after 5% auction fee')+'</span><b>'+money(net)+'</b></div>'+
-      '<div class="kv"><span>'+X('개당 순이익','Profit each')+'</span><b style="color:'+(profit>=0?'#6ee7b7':'#fca5a5')+'">'+money(profit)+'</b></div>'+
-      '<div class="kv"><span>'+X('마진율','Margin')+'</span><b>'+pct.toFixed(1)+'%</b></div>'+
-      '<p class="note" style="margin-top:8px">'+X('재료·완성품 모두 '+FAC_KO[S.craftFac]+' 경매장 최저가 기준입니다. 실제 체결가는 더 낮을 수 있고, 경매장 수수료는 기본 5%로 계산했습니다.', 'Both materials and output use '+FAC_EN[S.craftFac]+' auction minimums. Real sale prices can be lower; the auction fee is calculated at the default 5%.')+'</p>'+
+      '<div class="kv"><span>'+X('경매장 수수료 '+feePct+'% 제외 실수령','Payout after '+feePct+'% auction fee')+'</span><b>'+(hasOut?money(net):dash)+'</b></div>'+
+      '<div class="kv"><span>'+X('개당 순이익','Profit each')+'</span><b style="color:'+(!full?'#93a4ba':profit>=0?'#6ee7b7':'#fca5a5')+'">'+(full?money(profit):dash)+'</b></div>'+
+      '<div class="kv"><span>'+X('마진율','Margin')+'</span><b>'+(full && cost>0 ? pct.toFixed(1)+'%' : dash)+'</b></div>'+
+      (full || !S.recipe.length ? '' : '<p class="note" style="margin-top:6px;color:#fbbf24">'+X('완성품 또는 재료 일부의 매물이 없어 순이익·마진율은 계산하지 않았습니다.','Profit and margin are not shown because the output or a material has no listing.')+'</p>')+
+      '<p class="note" style="margin-top:8px">'+X('재료·완성품 모두 '+FAC_KO[S.craftFac]+' 경매장 최저가 기준입니다. 실제 체결가는 더 낮을 수 있고, 경매장 수수료는 '+feePct+'%로 계산했습니다.', 'Both materials and output use '+FAC_EN[S.craftFac]+' auction minimums. Real sale prices can be lower; the auction fee is calculated at '+feePct+'%.')+'</p>'+
       (S.packPrices ? '<p class="note" style="margin-top:4px;color:#38e0c8">'+X('LoodaPack에서 붙여넣은 시세 스냅샷을 우선 사용 중입니다 (아이템 '+Object.keys(S.packPrices).length+'종). 붙여넣은 데이터를 지우면 실시간 경매장 시세로 돌아갑니다.','Using the price snapshot pasted from LoodaPack first (items: '+Object.keys(S.packPrices).length+'). Clear the pasted data to return to live auction prices.')+'</p>' : '');
   }
 
@@ -1314,7 +1333,7 @@ ADSENSE-HIDE-END: kmong-cta -->
 
   /* ---------- 보급품 상자 ---------- */
   function loadCrateRew(){
-    try{ var v = JSON.parse(localStorage.getItem("wowah_creward")||"null"); if(v){ for(var k in v){ if(S.creward[k] && v[k]){ S.creward[k].favor = v[k].favor; S.creward[k].gold = v[k].gold; } } } }catch(e){}
+    try{ var v = JSON.parse(localStorage.getItem("wowah_creward")||"null"); if(v){ for(var k in v){ if(S.creward[k] && v[k]){ var sf=Number(v[k].favor), sg=Number(v[k].gold); if(isFinite(sf) && sf>=0) S.creward[k].favor = sf; if(isFinite(sg) && sg>=0) S.creward[k].gold = sg; } } } }catch(e){}
   }
   function saveCrateRew(){ try{ localStorage.setItem("wowah_creward", JSON.stringify(S.creward)); }catch(e){} }
   function renderCrateRew(){
@@ -1404,7 +1423,7 @@ ADSENSE-HIDE-END: kmong-cta -->
   }
 
   /* ---------- 탭 ---------- */
-  function renderTab(){
+  function renderTab(keepScroll){
     $$(".tab").forEach(function(t){
       var on = t.getAttribute("data-tab")===S.tab;
       t.classList.toggle("on", on); t.setAttribute("aria-selected", on?"true":"false");
@@ -1413,11 +1432,11 @@ ADSENSE-HIDE-END: kmong-cta -->
     if(S.tab==="search") renderList();
     if(S.tab==="fav") renderFav();
     if(S.tab==="arb") renderArb();
-    if(S.tab==="craft") renderCraft();
+    if(S.tab==="craft") renderCraft(keepScroll===true);
     if(S.tab==="writ") loadWrits();
     if(S.tab==="crate") renderCrate();
     writeHash();
-    window.scrollTo({top:0,behavior:"smooth"});
+    if(keepScroll!==true) window.scrollTo({top:0,behavior:"smooth"});
   }
 
   /* ---------- 이벤트 ---------- */
@@ -1456,11 +1475,11 @@ ADSENSE-HIDE-END: kmong-cta -->
   document.addEventListener("input", function(e){
     var t = e.target;
     if(t.id==="q"){ S.q = t.value; S.limit = 40; clearTimeout(t._t); t._t = setTimeout(function(){ renderList(); writeHash(); }, 120); return; }
-    if(t.dataset && t.dataset.ingQty!=null){ S.recipe[+t.dataset.ingQty].qty = Math.max(1, parseInt(t.value,10)||1); renderCraft(); return; }
+    if(t.dataset && t.dataset.ingQty!=null){ S.recipe[+t.dataset.ingQty].qty = Math.max(1, parseInt(t.value,10)||1); renderCraft(true); return; }
     if(t.dataset && t.dataset.ingName!=null){
       var i = +t.dataset.ingName, val = t.value.trim();
       var found = findByExactName(val);
-      if(found){ S.recipe[i].id = found; }
+      if(found){ S.recipe[i].id = found; renderCraft(true); }   // 이름이 일치하면 금액·합계 즉시 갱신
       return;
     }
     if(t.dataset && t.dataset.rew){
@@ -1475,6 +1494,7 @@ ADSENSE-HIDE-END: kmong-cta -->
     if(t.id==="sort"){ S.sort=t.value; S.limit=40; renderList(); }
     if(t.id==="arbMin"||t.id==="arbSort"){ renderArb(); }
     if(t.id==="craftFac"){ S.craftFac=t.value; renderCraft(); }
+    if(t.dataset && t.dataset.ingQty!=null){ var rq=S.recipe[+t.dataset.ingQty]; if(rq) t.value=rq.qty; }   // 빈칸·0·소수 입력은 실제 적용값으로 표시
     if(t.id==="writFac"||t.id==="writRank"){ S.writFac = $("#writFac").value; S.writRank = $("#writRank").value; S.writLimit=30; renderWrits(); }
     if(t.id==="writRew"){ renderWrits(); }
     if(t.id==="crateFac"||t.id==="crateRank"||t.id==="crateSort"){
@@ -1538,7 +1558,7 @@ ADSENSE-HIDE-END: kmong-cta -->
   // 주소 해시(#tab=crate 등)로 들어오거나 해시가 바뀌면 그 탭으로 바로 이동
   window.addEventListener("hashchange", function(){ var before=S.realm; readHash(); if(before!==S.realm){ applyRealm(); renderStats(); updateLive(); } renderTab(); });
   // 열어둔 화면도 30분마다 데이터를 다시 불러온다
-  setTimeout(function(){ boot(); }, 30*60*1000);
+  setInterval(function(){ boot(true); }, 30*60*1000);
 })();
 </script>
 <!-- looda:cfg -->
