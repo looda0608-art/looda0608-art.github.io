@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <div class="chips" id="classChips" style="margin-bottom:11px"></div>
     <div class="fields">
       <div><label class="f" for="ws">무기 숙련</label><input type="number" id="ws" value="305" min="290" max="320" step="1" inputmode="numeric"></div>
-      <div><label class="f" for="hitg">장비 적중 (%)</label><input type="number" id="hitg" value="6" min="0" max="20" step="0.5" inputmode="decimal"></div>
+      <div><label class="f" for="hitg">장비 적중 (%)</label><input type="number" id="hitg" value="6" min="0" max="30" step="0.5" inputmode="decimal"></div>
       <div><label class="f" for="crit">치명타 (%)</label><input type="number" id="crit" value="25" min="0" max="80" step="0.5" inputmode="decimal"></div>
       <div><label class="f" for="ap">전투력</label><input type="number" id="ap" value="1400" min="0" max="6000" step="10" inputmode="numeric"></div>
       <div><label class="f" for="wdps">무기 공격력 (DPS)</label><input type="number" id="wdps" value="60" min="1" max="200" step="0.1" inputmode="decimal"></div>
@@ -408,6 +408,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <div class="rbox"><b id="cCount">—</b><span>계산 가능한 상자</span></div>
     </div>
     <p class="mini" style="margin:9px 0 0">녹색(고급) 상자는 같은 등급 희색의 2배를 줍니다. 전문 등급은 받는 퀘스트가 확인되지 않아 보상값이 추정입니다 — 묶음별 비교·보상값 수정은 <a href="/wow-ah/#tab=crate">📦 보급품 탭</a>에서.</p>
+    <p class="mini" style="margin:9px 0 0" id="cUpdated" role="status">경매장 시세 불러오는 중…</p>
   </div>
   <div id="cList"></div>
 </section>
@@ -653,19 +654,20 @@ ADSENSE-HIDE-END: kmong-cta -->
   function parryP(ws){ return Math.max(0, 14-(ws-300)*0.1); }
   function table(ws,dw,hitGear,critGear,ytime){
     var miss=missP(ws), cap=hitCap(ws);
-    var missEff=Math.max(0, miss-Math.max(0,hitGear-(cap-miss))); // 장비 적중이 캡 초과분 제거
-    if(dw) missEff=Math.min(99, missEff+19);
+    var hitEff=Math.max(0,hitGear-(cap-miss));             // 305 미만이면 장비 적중 첫 1% 무시
+    var yMiss=Math.max(0,miss-hitEff);                     // 특수 공격 미스
+    var missEff=dw ? Math.min(99,Math.max(0,miss+19-hitEff)) : yMiss; // 쌍수 평타: +19%를 더한 뒤 적중을 뺀다
     var dodge=dodgeP(ws), parry=parryP(ws), glance=40, gd=glanceDmg(ws);
     var crit=Math.max(0, critGear-3);
-    var whiteHit=Math.max(0,100-missEff-dodge-glance-crit);
-    var white=(whiteHit*1 + crit*2 + glance*gd)/100;
-    var yMiss=Math.max(0,miss-Math.max(0,hitGear-(cap-miss)));
+    var critCap=Math.max(0,100-missEff-dodge-glance);
+    var critW=Math.min(crit,critCap);                      // 평타 치명타는 상한까지만 유효
+    var whiteHit=Math.max(0,100-missEff-dodge-glance-critW);
+    var white=(whiteHit*1 + critW*2 + glance*gd)/100;
     var yHit=Math.max(0,100-yMiss-dodge-crit);
     var yellow=(yHit*1+crit*2)/100;
-    var critCap=Math.max(0,100-missEff-dodge-glance);
     var w=ytime/100;
     var total=white*(1-w)+yellow*w;
-    return {miss:miss,cap:cap,missEff:missEff,dodge:dodge,parry:parry,glance:glance,gd:gd,crit:crit,
+    return {miss:miss,cap:cap,wcap:(dw?cap+19:cap),missEff:missEff,dodge:dodge,parry:parry,glance:glance,gd:gd,crit:crit,
             white:white,yellow:yellow,total:total,critCap:critCap,whiteHit:whiteHit,yHit:yHit};
   }
   function readInputs(){
@@ -680,13 +682,22 @@ ADSENSE-HIDE-END: kmong-cta -->
     var dps=dpsWhite*(1-w)+dpsYellow*w;
     var dPerAP=t.total/14;                        // 1 AP 당 DPS (평타 계수 반영)
     var dpsTotal=base*t.total;                    // 현재 기대 DPS
-    // 1% 치명타(0.01) → 평타·특수 모두 계수 +1 → ΔDPS = 0.01 × base
-    var critEP = (0.01*base)/dPerAP;
-    var critPct = dpsTotal? (0.01*base)/dpsTotal*100 : 0;
-    // 1% 적중: 미스 1% 감소 (캡 미만일 때만 유효) → ΔDPS = 0.01 × base
-    var hitUseful = (v.hit < t.cap);
-    var hitEP = hitUseful ? (0.01*base)/dPerAP : 0;
-    var hitPct = hitUseful && dpsTotal ? (0.01*base)/dpsTotal*100 : 0;
+    // 치명타 +1% · 적중 +1%: 공격 테이블을 다시 계산한 차이로 구한다 (캡·쌍수 평타 반영)
+    var critGain = table(v.ws,v.dw,v.hit,v.crit+1,v.ytime).total - t.total;
+    var critEP = dPerAP ? base*critGain/dPerAP : 0;
+    var critPct = dpsTotal ? base*critGain/dpsTotal*100 : 0;
+    var hitGain = table(v.ws,v.dw,v.hit+1,v.crit,v.ytime).total - t.total;
+    var hitUseful = hitGain > 1e-9;
+    var hitEP = hitUseful && dPerAP ? base*hitGain/dPerAP : 0;
+    var hitPct = hitUseful && dpsTotal ? base*hitGain/dpsTotal*100 : 0;
+    var hitPctTxt, hitMemo;
+    if(hitUseful){
+      hitPctTxt = "+"+hitPct.toFixed(2)+"%";
+      hitMemo = (v.dw && v.hit>=t.cap) ? X("특수 공격은 캡 도달 · 쌍수 평타 캡 "+t.wcap.toFixed(1)+"%까지 유효","Specials capped · still cuts dual-wield white miss up to "+t.wcap.toFixed(1)+"%")
+                                       : X("적중 캡 ","Hit cap ")+t.cap.toFixed(1)+"%"+X("까지 유효"," valid");
+    } else if(v.hit < t.cap){
+      hitPctTxt = "+0.00%"; hitMemo = X("무기 숙련 305 미만: 장비 적중 첫 1%는 무시됨","Below 305 weapon skill the first 1% of hit is ignored");
+    } else { hitPctTxt = X("캡 초과","Over cap"); hitMemo = X("이미 캡","Already capped"); }
     // 무기 숙련 +1 — 공격 테이블 계수 변화 × 기본 DPS
     var t2=table(v.ws+1,v.dw,v.hit,v.crit,v.ytime);
     var wsGainUs=t2.total-t.total;
@@ -699,7 +710,7 @@ ADSENSE-HIDE-END: kmong-cta -->
 
     $("#tblAtk").querySelector("tbody").innerHTML =
       row(X("미스 확률","Miss chance"), t.missEff.toFixed(2)+"%", X("장비 적중 "+v.hit+"% 반영"+(v.dw?" · 쌍수 +19%":""), v.hit+"% gear hit applied"+(v.dw?" · dual wield +19%":"")))+
-      row(X("적중 캡","Hit cap"), t.cap.toFixed(2)+"%", t.cap>t.miss? X("305 미만 → 게임이 적중 1% 무시","Below 305 → the game ignores 1% hit"):X("305 이상 → 무시 없음","305 or more → no penalty"))+
+      row(X("적중 캡","Hit cap"), t.cap.toFixed(2)+"%", (t.cap>t.miss? X("305 미만 → 게임이 적중 1% 무시","Below 305 → the game ignores 1% hit"):X("305 이상 → 무시 없음","305 or more → no penalty"))+(v.dw? X(" · 쌍수 평타 캡 "," · dual-wield white cap ")+t.wcap.toFixed(2)+"%":""))+
       row(X("회피(피함)","Dodge"), t.dodge.toFixed(2)+"%", X("무기 숙련 1당 −0.1%","−0.1% per weapon skill"))+
       row(X("무막(막음)","Parry"), t.parry.toFixed(2)+"%", X("정면 공격만 해당","Frontal attacks only"))+
       row(X("강타 확률","Glancing chance"), "40%", X("평타 한정 · 확률은 숙련 무관","White hits only · chance does not depend on skill"))+
@@ -710,8 +721,8 @@ ADSENSE-HIDE-END: kmong-cta -->
     $("#rYellow").textContent = t.yellow.toFixed(3);
 
     var rows = [
-      [X("치명타 1%","1% crit"), critEP.toFixed(1)+" AP", "+"+critPct.toFixed(2)+"%", X("치명타 상한 ","Crit cap ")+t.critCap.toFixed(0)+"%"],
-      [X("적중 1%","1% hit"), hitUseful? hitEP.toFixed(1)+" AP":"0 AP", hitUseful? "+"+hitPct.toFixed(2)+"%":X("캡 초과","Over cap"), hitUseful? X("적중 캡 ","Hit cap ")+t.cap.toFixed(1)+"%"+X("까지 유효"," valid"):X("이미 캡","Already capped")],
+      [X("치명타 1%","1% crit"), critEP.toFixed(1)+" AP", "+"+critPct.toFixed(2)+"%", (t.crit>=t.critCap? X("평타 치명타 상한 ","White crit cap ")+t.critCap.toFixed(0)+"%"+X(" 도달 · 특수 공격에만 유효"," reached · counts for specials only") : X("치명타 상한 ","Crit cap ")+t.critCap.toFixed(0)+"%")],
+      [X("적중 1%","1% hit"), hitUseful? hitEP.toFixed(1)+" AP":"0 AP", hitPctTxt, hitMemo],
       [X("무기 숙련 +1","+1 weapon skill"), wsEP.toFixed(1)+" AP", (wsPct>0?"+":"")+wsPct.toFixed(2)+"%", v.ws>=308? X("308 이상은 강타 상한","308 and above is the glancing ceiling"):X("300~307 구간 효과 큼","Large effect from 300 to 307")],
       [X("전투력 10","10 attack power"), "10 AP", "+"+(dpsTotal? (10*dPerAP)/dpsTotal*100:0).toFixed(2)+"%", X("14 AP ≈ 평타 1 DPS","14 AP ≈ 1 white-hit DPS")],
       [X("무기 숙련 300→305","Weapon skill 300→305"), "+"+epOf(305).toFixed(0)+" AP", "+"+pctOf(305).toFixed(2)+"%", X("적중 1% 무시 해제 + 강타 0.85 (300 기준)","1% hit penalty removed + glancing 0.85 (from 300)")],
@@ -747,7 +758,7 @@ ADSENSE-HIDE-END: kmong-cta -->
   var W = {data:null, names:{}, enames:{}, factions:{}, baseFac:{}, realms:{}, rmeta:null, realm:"pvp", meta:null, q:"", rank:"", prof:"", sort:"per", fac:"alliance", limit:40, qty:{},
            crates:null, cFac:"alliance", cRank:"", cSort:"per", cLimit:60};
   function applyRealm(){
-    if(!W.realms[W.realm]) W.realm = "pvp";
+    if(W.meta && !W.realms[W.realm]) W.realm = "pvp";   // 데이터 로드 전에는 선택을 되돌리지 않는다
     var rd = W.realms[W.realm];
     W.factions = (rd && rd.factions) || W.baseFac || {};
     W.rmeta = (W.meta && W.meta.realms && W.meta.realms[W.realm]) || null;
@@ -760,6 +771,7 @@ ADSENSE-HIDE-END: kmong-cta -->
       var rm = W.rmeta || W.meta;
       $("#wUpdated").textContent = EN ? ("Prices refreshed " + (W.meta.updated_kst||"-") + " · from " + ((rm.auction_count||0)+(rm.commodity_count||0)).toLocaleString() + " " + (W.realm==="pve"?"Normal (PvE)":"PvP") + " listings")
         : ("경매장 시세 " + (W.meta.updated_kst||"-") + " 갱신 · " + RKO[W.realm] + " 매물 " + ((rm.auction_count||0)+(rm.commodity_count||0)).toLocaleString() + "건 기준");
+      if($("#cUpdated")) $("#cUpdated").textContent = $("#wUpdated").textContent;
     }
   }
   function setRealm(r){
@@ -774,7 +786,8 @@ ADSENSE-HIDE-END: kmong-cta -->
   var REW = {수습:10000, 숙련:25000, 전문:60000};
   function rewOn(){ var el=$("#wRew"); return !el || el.checked; }
   function loadWrit(){
-    try{ W.qty = JSON.parse(localStorage.getItem("wowft_qty")||"{}"); }catch(e){ W.qty={}; }
+    W.qty = {};
+    try{ var sq = JSON.parse(localStorage.getItem("wowft_qty")||"{}"); for(var qk in sq){ var qn = Number(sq[qk]); if(isFinite(qn) && qn>=0) W.qty[qk] = Math.floor(qn); } }catch(e){ W.qty={}; }
     Promise.all([
       fetch("/wow-ah/data/writs.json",{cache:"no-cache"}).then(function(r){return r.json();}),
       fetch("/wow-ah/data/forever-kr.json",{cache:"no-store"}).then(function(r){return r.json();}),
@@ -792,6 +805,7 @@ ADSENSE-HIDE-END: kmong-cta -->
       if(typeof TAB!=="undefined" && TAB==="crate") renderCrate();
     }).catch(function(e){
       $("#wUpdated").textContent = X("경매장 데이터를 불러오지 못했습니다 (","Could not load auction data (")+e.message+")";
+      if($("#cUpdated")) $("#cUpdated").textContent = $("#wUpdated").textContent;
     });
   }
   function nameOf(id){ var k=String(id); if(EN){ var e=W.enames[k]; return e?e:(X("아이템 #","Item #")+id); } var v=W.names[k]; return v&&v.n?v.n:(X("아이템 #","Item #")+id); }
@@ -830,7 +844,8 @@ ADSENSE-HIDE-END: kmong-cta -->
     var ok=rows.filter(function(r){ return r.per!=null; });
     var gain=ok.filter(function(r){ return r.net<0; });
     var top=null; gain.forEach(function(r){ if(!top||r.net<top.net) top=r; });
-    $("#wBest").textContent = ok.length? moneyTxt(ok[0].per) : "—";
+    var bestPer=null; ok.forEach(function(r){ if(bestPer==null || r.per<bestPer) bestPer=r.per; });
+    $("#wBest").textContent = bestPer!=null? moneyTxt(bestPer) : "—";
     $("#wCount").textContent = ok.length + " / " + rows.length;
     $("#wGain").textContent = gain.length + X("종", "");
     $("#wTop").textContent = top? moneyTxt(-top.net) : "—";
@@ -878,6 +893,7 @@ ADSENSE-HIDE-END: kmong-cta -->
   }
   function renderCrate(){
     if(!$("#cList")) return;
+    if(W.data && !W.crates){ $("#cList").innerHTML = '<div class="panel empty">'+X('보급품 상자 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.','Could not load supply crate data. Please refresh in a moment.')+'</div>'; return; }
     var rows=(W.crates||[]).filter(function(c){ return !W.cRank || c.rank===W.cRank; }).map(crateRow);
     var m=W.cSort;
     rows.sort(function(a,b){
@@ -913,10 +929,11 @@ ADSENSE-HIDE-END: kmong-cta -->
     $$("section[id^=tab-]").forEach(function(s){ s.hidden = s.id !== "tab-"+TAB; });
     if((TAB==="writ"||TAB==="crate") && !W.data) loadWrit();
     if(TAB==="writ" && W.data) renderWrit();
-    if(TAB==="crate" && W.crates) renderCrate();
+    if(TAB==="crate" && W.data) renderCrate();
     try{ history.replaceState(null,"",location.pathname+location.search+"#"+TAB+"&"+inputQuery()); }catch(e){}
   }
-  var TAB = (location.hash||"").replace("#","") || "ep";
+  function hashTab(){ return (location.hash||"").replace(/^#/,"").split("&")[0]; }   // '#writ&ws=305…' → 'writ'
+  var TAB = hashTab() || "ep";
   if(["ep","writ","crate","info"].indexOf(TAB)<0) TAB="ep";
   document.addEventListener("click",function(e){
     var rb=e.target.closest?e.target.closest("[data-realm]"):null;
@@ -1038,16 +1055,18 @@ ADSENSE-HIDE-END: kmong-cta -->
     copyText(shareUrl(), X("결과 링크를 복사했습니다","Result link copied"));
   };
 
+  try{ var rv0=localStorage.getItem(RKEY); if(rv0==="pvp"||rv0==="pve") W.realm=rv0; }catch(e){}
+  applyRealm();
   renderClasses(); loadInputs(); applyQuery(); renderEp(); renderTab();
   // 주소 해시(#writ, #crate 등)가 바뀌면 그 탭으로 바로 이동
   window.addEventListener("hashchange", function(){
-    var h=(location.hash||"").replace("#","");
+    var h=hashTab();
     if(h && ["ep","writ","crate","info"].indexOf(h)>=0 && h!==TAB){ TAB=h; renderTab(); window.scrollTo({top:0,behavior:"smooth"}); }
   });
 })();
 </script>
 <!-- looda:cfg -->
-<script>window.LOODA_PAGE={"key":"wow-forever-tools","name":"와우 포에버 스탯 EP·계약서·보급품","name_en":"WoW Forever stat EP","group":LT(LT(LT("와우 포에버")))};</script>
+<script>window.LOODA_PAGE={"key":"wow-forever-tools","name":"와우 포에버 스탯 EP·계약서·보급품","name_en":"WoW Forever stat EP","group":"와우 포에버"};</script>
 <script src="/assets/looda-ux.js?v=20261218d" defer></script>
 <!-- /looda:cfg -->
 </body>
