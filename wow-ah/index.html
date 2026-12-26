@@ -189,12 +189,14 @@ h1 span{color:var(--gold)}
   font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px}
 .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:p 2s infinite}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:var(--panel2);border:1px solid var(--line);
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:var(--panel2);border:1px solid var(--line);
   border-radius:14px;padding:4px;position:sticky;top:6px;z-index:30;margin:12px 0 12px;backdrop-filter:blur(8px)}
 .tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:10.6px;font-weight:700;
   padding:9px 1px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;letter-spacing:-.02em}
 .tab b{font-size:15px;font-weight:400}
 .tab.on{background:linear-gradient(180deg,#1d2b3f,#16212f);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
+.tab{white-space:nowrap}
+@media (max-width:420px){.tab{font-size:9.8px;letter-spacing:-.045em;padding:9px 0}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -318,7 +320,7 @@ footer a{color:#7dd3fc;text-decoration:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:720px){
   .stat{grid-template-columns:repeat(4,1fr)}
-  .tabs{grid-template-columns:repeat(6,1fr)}
+  .tabs{grid-template-columns:repeat(7,1fr)}
   .tab{flex-direction:row;gap:6px;font-size:12.5px;padding:10px 4px}
   .tab b{font-size:16px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
@@ -359,6 +361,184 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="doping-css">
+/* ===== wow-ah 「도핑 장바구니」 탭 (RC) — 모든 규칙을 #tab-doping 아래로 스코프 ===== */
+#tab-doping .dp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 2px}
+#tab-doping .dp-head h2{margin:0;font-size:16.5px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+#tab-doping .dp-head h2 small{font-weight:500;color:var(--muted);font-size:11px}
+#tab-doping .dp-live{margin-left:auto;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+#tab-doping .dp-live.ok{background:#0f2019;border-color:#1d4a3a;color:#8ff0c4}
+#tab-doping .dp-live.warn{background:#221a0d;border-color:#5a4320;color:#ffd28a}
+#tab-doping .dp-howto{margin:0 2px 4px;font-size:12.5px;font-weight:700;color:#cfe0f4;line-height:1.35;letter-spacing:-.01em}
+#tab-doping .dp-howto b{color:var(--gold2);font-weight:800}
+#tab-doping .dp-stale{margin:0 0 8px;padding:8px 10px;border-radius:11px;border:1px solid #5a4320;background:#221a0d;color:#ffd28a;font-size:12px;font-weight:700;line-height:1.5}
+#tab-doping .dp-stale b{color:#fff3d6}
+#tab-doping .dp-stale[hidden]{display:none}
+#tab-doping .dp-retry{margin-left:6px;padding:4px 9px;border-radius:8px;border:1px solid #6a5722;background:#2b2410;color:var(--gold2);font-size:12px;font-weight:800;min-height:36px}
+
+#tab-doping .dp-controls{margin-bottom:8px}
+#tab-doping .dp-fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#tab-doping .dp-fac{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 2px;border-radius:10px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+#tab-doping .dp-fac i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+#tab-doping .dp-fac i.alliance{background:var(--ally)} #tab-doping .dp-fac i.horde{background:var(--horde)} #tab-doping .dp-fac i.blackwater{background:var(--bw)}
+#tab-doping .dp-fac.on{color:#08111c;border-color:transparent}
+#tab-doping .dp-fac.on[data-dp-fac="alliance"]{background:var(--ally);color:#04101f}
+#tab-doping .dp-fac.on[data-dp-fac="horde"]{background:var(--horde);color:#1b0505}
+#tab-doping .dp-fac.on[data-dp-fac="blackwater"]{background:var(--bw);color:#1a0730}
+#tab-doping .dp-cls-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px}
+#tab-doping .dp-cls{min-height:42px;padding:6px 0;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+#tab-doping .dp-cls.on{background:linear-gradient(180deg,#22324a,#172435);color:var(--gold2);border-color:var(--line2)}
+#tab-doping .dp-specs{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+#tab-doping .dp-specs[hidden]{display:none}
+#tab-doping .dp-spec{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;font-weight:700}
+#tab-doping .dp-spec em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);opacity:.85}
+#tab-doping .dp-spec.on{background:#2a2412;border-color:#6a5722;color:var(--gold2)}
+#tab-doping .dp-spec.on em{color:var(--gold)}
+#tab-doping .dp-spec.tank em{color:#7dd3fc}
+#tab-doping .dp-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+#tab-doping .dp-preset{min-height:48px;padding:5px 2px 6px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);text-align:center;line-height:1.15}
+#tab-doping .dp-preset b{display:block;font-size:13.5px;letter-spacing:-.02em}
+#tab-doping .dp-preset span{display:block;font-size:10.5px;margin-top:1px}
+#tab-doping .dp-preset.on{background:linear-gradient(180deg,#2b2410,#1c170a);border-color:#6a5722;color:var(--gold2)}
+#tab-doping .dp-preset.on span{color:var(--gold)}
+#tab-doping .dp-optrow{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+#tab-doping .dp-fire{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:11px;font-weight:700}
+#tab-doping .dp-fire.on{border-color:#7a4a1d;background:#251a0d;color:#ffb26b}
+#tab-doping .dp-fire .box{width:13px;height:13px;border-radius:4px;border:1px solid var(--line2);display:inline-block;position:relative}
+#tab-doping .dp-fire.on .box{background:var(--gold);border-color:var(--gold)}
+#tab-doping .dp-fire.on .box:after{content:"";position:absolute;left:3px;top:0px;width:5px;height:8px;border:solid #1a1405;border-width:0 2px 2px 0;transform:rotate(42deg)}
+#tab-doping .dp-hint{font-size:11px;color:var(--muted)}
+
+#tab-doping .dp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+#tab-doping .dp-card h2{margin:0;font-size:14.5px;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#tab-doping .dp-card h2 small{font-weight:500;color:var(--muted);font-size:11px;margin-left:auto}
+#tab-doping .dp-grid{display:grid;grid-template-columns:1fr;gap:0}
+#tab-doping .dp-hero{background:linear-gradient(180deg,#152338 0%,#101a29 100%);border-color:var(--line2);padding:9px 12px;margin-bottom:8px;position:relative;overflow:hidden}
+#tab-doping .dp-hero:before{content:"";position:absolute;right:-40px;top:-60px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.16),rgba(245,196,81,0) 68%)}
+#tab-doping .dp-hero-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tab-doping .dp-hero-top .lab{font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+#tab-doping .dp-hero-top .who{margin-left:auto;font-size:11px;color:var(--muted);text-align:right}
+#tab-doping .dp-hero-money{font-size:clamp(26px,8vw,34px);font-weight:800;letter-spacing:-.02em;color:var(--gold2);line-height:1.15;margin-top:2px}
+#tab-doping .dp-hero-money small{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
+#tab-doping .dp-hero-money .tag{margin-left:6px;vertical-align:middle;letter-spacing:0}
+#tab-doping .dp-hero-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:3px}
+#tab-doping .dp-hero-meta b{color:var(--text);font-weight:700}
+#tab-doping .dp-hero-warn{color:var(--warn);font-weight:700}
+#tab-doping .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+#tab-doping .tag.gold{border-color:#5a4a1f;background:#211b0d;color:var(--gold2)}
+
+#tab-doping .dp-grp{margin-top:8px}
+#tab-doping .dp-grp:first-child{margin-top:2px}
+#tab-doping .dp-grp-head{display:flex;align-items:baseline;gap:6px;padding:3px 2px 3px;border-bottom:1px solid var(--line2);font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--gold)}
+#tab-doping .dp-grp-head small{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:0}
+#tab-doping .dp-grp-head .sum{margin-left:auto;color:var(--gold2);font-weight:700}
+#tab-doping .dp-grp-head .cnt{color:var(--muted);font-weight:500;font-size:10.5px}
+#tab-doping .dp-row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px dashed #1a2638;cursor:pointer}
+#tab-doping .dp-row:last-child{border-bottom:0}
+#tab-doping .dp-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#tab-doping .dp-chk{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line2);background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:13px;color:#1a1405;font-weight:900}
+#tab-doping .dp-row input:checked + .dp-chk{background:var(--gold);border-color:var(--gold)}
+#tab-doping .dp-row input:checked + .dp-chk:after{content:"✓"}
+#tab-doping .dp-row input:focus-visible + .dp-chk{outline:2px solid #7dd3fc;outline-offset:2px}
+#tab-doping .dp-row .main{min-width:0}
+#tab-doping .dp-row .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+#tab-doping .dp-row .qty{font-size:12px;font-weight:800;color:var(--gold2);background:#211b0d;border:1px solid #5a4a1f;border-radius:6px;padding:0 5px;white-space:nowrap}
+#tab-doping .dp-row .badge{font-size:10px;font-weight:800;color:#0c1a14;background:#6ee7b7;border-radius:5px;padding:0 4px;white-space:nowrap}
+#tab-doping .dp-row .badge.swap{background:var(--gold)}
+#tab-doping .dp-row .badge.fire{background:#ffb26b;color:#231303}
+#tab-doping .dp-row .sub{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.35}
+#tab-doping .dp-row .pr{text-align:right;white-space:nowrap}
+#tab-doping .dp-row .pr b{display:block;font-size:13.5px;font-weight:800}
+#tab-doping .dp-row .pr small{display:block;font-size:12px;color:var(--muted)}
+#tab-doping .dp-row .pr .warn{color:var(--warn);font-weight:800;font-size:12px}
+#tab-doping .dp-row .pr .lowq{color:var(--warn)}
+#tab-doping .dp-row.off .nm, #tab-doping .dp-row.off .pr b{opacity:.38;text-decoration:line-through}
+#tab-doping .dp-row.off .sub{opacity:.45}
+#tab-doping .dp-row.miss .nm{opacity:.6}
+
+#tab-doping .dp-five{display:grid;grid-template-columns:1fr;gap:4px;margin-top:7px}
+#tab-doping .dp-five-row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:12.5px}
+#tab-doping .dp-five-row b{font-weight:700}
+#tab-doping .dp-five-row .p{font-weight:800;color:var(--text)}
+#tab-doping .dp-five-row .m{font-size:11px;color:var(--muted);min-width:44px;text-align:right}
+#tab-doping .dp-five-row.best{border-color:#6a5722;background:#221c0d}
+#tab-doping .dp-five-row.best .p{color:var(--gold2)}
+#tab-doping .dp-five-row.best .m{color:var(--gold)}
+#tab-doping .dp-five-row.none{opacity:.45}
+#tab-doping .dp-pairbox{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+#tab-doping .dp-pb{border:1px solid var(--line);border-radius:11px;padding:7px 8px;background:var(--panel2);position:relative}
+#tab-doping .dp-pb.win{border-color:#6a5722;background:#221c0d}
+#tab-doping .dp-pb .k{font-size:11px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#tab-doping .dp-pb.win .k{color:var(--gold)}
+#tab-doping .dp-pb .v{font-size:16px;font-weight:800;margin-top:1px;letter-spacing:-.01em}
+#tab-doping .dp-pb.win .v{color:var(--gold2)}
+#tab-doping .dp-pb .d{font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.35}
+#tab-doping .dp-pb .winbadge{font-size:9.5px;background:var(--gold);color:#1a1405;border-radius:5px;padding:0 4px;font-weight:900}
+#tab-doping .dp-verdict{font-size:12px;font-weight:700;margin-top:7px;padding:6px 9px;border-radius:9px;background:#132030;border:1px solid var(--line2);line-height:1.4}
+#tab-doping .dp-verdict.good{color:#8ff0c4;border-color:#1d4a3a;background:#0f2019}
+#tab-doping .dp-verdict.warn{color:#ffd28a;border-color:#5a4320;background:#221a0d}
+#tab-doping table.dp-houses{width:100%;border-collapse:collapse;margin-top:7px;font-size:11.5px}
+#tab-doping table.dp-houses th{text-align:left;font-weight:700;color:var(--muted);padding:3px 4px;border-bottom:1px solid var(--line2);font-size:10.5px}
+#tab-doping table.dp-houses td{padding:4px 4px;border-bottom:1px dashed #1a2638;white-space:nowrap}
+#tab-doping table.dp-houses td.num{text-align:right}
+#tab-doping table.dp-houses tr.sel td{background:#18263a;color:var(--gold2);font-weight:800}
+#tab-doping table.dp-houses .w{font-weight:800}
+#tab-doping table.dp-houses .wA{color:#7dd3fc} #tab-doping table.dp-houses .wB{color:#f0abfc}
+#tab-doping .dp-note{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+#tab-doping .dp-note b{color:var(--text)}
+
+#tab-doping .dp-brow{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+#tab-doping .dp-brow .lbl{font-size:11.5px;font-weight:700;color:var(--muted);min-width:58px}
+#tab-doping .dp-hchips{display:flex;gap:4px}
+#tab-doping .dp-hchip{min-height:42px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;font-weight:700}
+#tab-doping .dp-hchip.on{background:#2a2412;border-color:#6a5722;color:var(--gold2)}
+#tab-doping .dp-slider-wrap{flex:1;min-width:150px}
+#tab-doping .dp-slider-wrap input[type=range]{width:100%;accent-color:var(--gold);height:36px;margin:0}
+#tab-doping .dp-ticks{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-4px;padding:0 3px}
+#tab-doping .dp-wipeval{min-width:42px;text-align:right;font-size:19px;font-weight:800;color:var(--gold2)}
+#tab-doping .dp-cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+#tab-doping .dp-cmpb{border:1px solid var(--line);border-radius:11px;padding:7px 8px;background:var(--panel2)}
+#tab-doping .dp-cmpb.win{border-color:#1d4a3a;background:#0f2019}
+#tab-doping .dp-cmpb .k{font-size:11px;font-weight:800;color:var(--muted)}
+#tab-doping .dp-cmpb.win .k{color:#8ff0c4}
+#tab-doping .dp-cmpb .v{font-size:17px;font-weight:800;letter-spacing:-.01em}
+#tab-doping .dp-cmpb .d{font-size:10.5px;color:var(--muted);line-height:1.35}
+
+#tab-doping pre.dp-copy{margin:8px 0 0;padding:9px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-family:inherit;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#cfe0f4}
+#tab-doping .dp-copybtn{width:100%;min-height:46px;padding:10px;border-radius:11px;border:1px solid #6a5722;background:linear-gradient(180deg,#2b2410,#1c170a);color:var(--gold2);font-size:14px;font-weight:800;margin-top:8px}
+#tab-doping .dp-copybtn:active{transform:translateY(1px)}
+#tab-doping .dp-copybtn.done{border-color:#1d4a3a;background:#0f2019;color:#8ff0c4}
+
+#tab-doping .dp-foot{margin:6px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+#tab-doping .dp-foot b{color:var(--text);font-weight:700}
+#tab-doping .dp-foot a{color:#7dd3fc}
+#tab-doping .dp-empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+
+@media (min-width:900px){
+  #tab-doping .dp-grid{grid-template-columns:1.08fr .92fr;gap:10px;align-items:start}
+  #tab-doping .dp-grid > div > .dp-card:last-child{margin-bottom:0}
+  #tab-doping table.dp-houses{font-size:12px}
+}
+@media (max-width:560px){
+  #tab-doping .dp-head h2 small{display:none}
+  #tab-doping .dp-live{font-size:10.5px;padding:3px 8px}
+}
+@media (max-width:360px){
+  #tab-doping .dp-cls{font-size:10.5px}
+  #tab-doping .dp-row .nm{font-size:13.5px}
+  #tab-doping .dp-howto{font-size:11.5px}
+}
+
+/* RC 감사 수정 추가 */
+#tab-doping button.dp-five-row{font:inherit;color:inherit;width:100%;text-align:left;cursor:pointer}
+#tab-doping .dp-fire.dp-dis{opacity:.42}
+#tab-doping .dp-jump{appearance:none;border:1px solid var(--line2);background:#16233a;color:var(--gold2);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;min-height:34px;line-height:1.2}
+#tab-doping .dp-jump b{color:var(--gold2)}
+#dpBreakCard{scroll-margin-top:84px}
+@media (min-width:720px){ #tab-doping .dp-cls-grid{grid-template-columns:repeat(9,1fr)} }
+@media (max-width:400px){ #tab-doping .dp-optrow .dp-fire{font-size:10.5px;padding:4px 7px} }
+</style>
 </head>
 <body>
 <header>
@@ -406,6 +586,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <button class="tab" data-tab="craft" role="tab" aria-selected="false"><b>🧪</b>제작</button>
   <button class="tab" data-tab="writ" role="tab" aria-selected="false"><b>📜</b>계약서</button>
   <button class="tab" data-tab="crate" role="tab" aria-selected="false"><b>📦</b>보급품</button>
+  <button class="tab" data-tab="doping" role="tab" aria-selected="false"><b>🧪</b>도핑</button>
 </div>
 
 <!-- 검색 -->
@@ -582,6 +763,68 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <div class="panel" style="text-align:center">
     <a class="btn gold" href="/wow-forever-tools/#writ">📜 계약서 퀘완 보상 차감 계산기로 이동</a>
   </div>
+</section>
+
+<!-- 도핑 장바구니 -->
+<section id="tab-doping" hidden>
+  <div class="dp-head">
+    <h2>🧪 도핑 장바구니 <small>딱 내가 먹을 것 한 장</small></h2>
+    <span class="dp-live" id="dpLiveTxt">시세 불러오는 중…</span>
+  </div>
+  <p class="dp-howto">👉 서버(위)·진영 → <b>직업·특성</b> → <b>프리셋</b>, 3탭이면 끝</p>
+
+  <section class="dp-controls" aria-label="진영·특성·프리셋 선택">
+    <div class="dp-fac-grid" id="dpFactionBar" role="group" aria-label="진영 선택(얼라이언스·호드·검은바다. 서버 PvP/PvE는 맨 위 서버 버튼)"></div>
+    <div class="dp-cls-grid" id="dpClassBar" role="group" aria-label="직업 선택"></div>
+    <div class="dp-specs" id="dpSpecBar" role="group" aria-label="특성 선택"></div>
+    <div class="dp-presets" id="dpPresetBar" role="group" aria-label="프리셋 선택"></div>
+    <div class="dp-optrow" id="dpOptRow" role="group" aria-label="옵션 토글"></div>
+  </section>
+
+  <div class="dp-stale" id="dpStale" hidden role="status"></div>
+
+  <section class="dp-card dp-hero" id="dpHeroCard" aria-live="polite"><div id="dpHeroIn"></div></section>
+
+  <div class="dp-grid">
+    <section class="dp-card" id="dpListCard">
+      <h2>🧪 딱 먹을 것 <small>체크한 것만 합계에 들어감</small></h2>
+      <div id="dpListIn"></div>
+    </section>
+
+    <div>
+      <section class="dp-card" id="dpSwapCard">
+        <h2>🔁 자동 최저가 스왑 <small>같은 효과면 싼 쪽</small></h2>
+        <div id="dpSwapIn"></div>
+      </section>
+
+      <section class="dp-card" id="dpBreakCard">
+        <h2>💀 전멸·시간 — 비약 vs 영약 <small>1h 소실 / 2h 유지</small></h2>
+        <div id="dpBreakCtl">
+          <div class="dp-brow">
+            <span class="lbl">레이드 시간</span>
+            <div class="dp-hchips" id="dpHourChips" role="group" aria-label="레이드 시간"></div>
+          </div>
+          <div class="dp-brow">
+            <span class="lbl">전멸 횟수</span>
+            <div class="dp-slider-wrap">
+              <input type="range" id="dpWipe" min="0" max="6" step="1" value="0" aria-label="전멸 횟수(0~6회)">
+              <div class="dp-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            </div>
+            <output class="dp-wipeval" id="dpWipeVal" for="dpWipe">0회</output>
+          </div>
+        </div>
+        <div id="dpBreakOut"></div>
+      </section>
+
+      <section class="dp-card" id="dpCopyCard">
+        <h2>📋 공대 공유 복사 <small>3~5줄</small></h2>
+        <button class="dp-copybtn" id="dpCopyBtn" type="button">📋 공대·길드에 공유할 텍스트 복사</button>
+        <pre class="dp-copy" id="dpCopyText"></pre>
+      </section>
+    </div>
+  </div>
+
+  <p class="dp-foot" id="dpFoot"></p>
 </section>
 
 <!-- loodapack:start -->
@@ -984,6 +1227,8 @@ ADSENSE-HIDE-END: kmong-cta -->
     });
     var rn = $("#realmNote");
     if(rn) rn.textContent = EN ? ((S.realm==="pve"?"Normal (PvE)":"PvP") + " realm auction house · each realm moves separately") : (REALM_KO[S.realm] + " 서버 경매장 기준 · 서버마다 시세가 따로 움직입니다");
+    window.WOWAH_REALM = S.realm;
+    if(window.WOW_DOPING_TAB) window.WOW_DOPING_TAB.onRealm(S.realm);
   }
   function updateLive(){
     var m = S.meta || {}, rm = S.rmeta || m;
@@ -1103,7 +1348,7 @@ ADSENSE-HIDE-END: kmong-cta -->
     h.split("&").forEach(function(kv){
       var p = kv.split("="); var k=p[0], v="";
       try{ v=decodeURIComponent(p[1]||""); }catch(e){ return; }   // 잘리거나 깨진 %인코딩은 그 항목만 무시
-      if(k==="tab" && ["search","fav","arb","craft","writ","crate"].indexOf(v)>=0) S.tab=v;
+      if(k==="tab" && ["search","fav","arb","craft","writ","crate","doping"].indexOf(v)>=0) S.tab=v;
       if(k==="realm" && (v==="pvp"||v==="pve")) S.realm=v;
       if(k==="fav" && v) v.split(",").forEach(function(x){ if(okId(x)) S.favs.add(String(x)); });
       if(k==="q" && v){ S.q=v; $("#q").value=v; }
@@ -1435,6 +1680,7 @@ ADSENSE-HIDE-END: kmong-cta -->
     if(S.tab==="craft") renderCraft(keepScroll===true);
     if(S.tab==="writ") loadWrits();
     if(S.tab==="crate") renderCrate();
+    if(S.tab==="doping" && window.WOW_DOPING_TAB) window.WOW_DOPING_TAB.show();
     writeHash();
     if(keepScroll!==true) window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -1559,6 +1805,870 @@ ADSENSE-HIDE-END: kmong-cta -->
   window.addEventListener("hashchange", function(){ var before=S.realm; readHash(); if(before!==S.realm){ applyRealm(); renderStats(); updateLive(); } renderTab(); });
   // 열어둔 화면도 30분마다 데이터를 다시 불러온다
   setInterval(function(){ boot(true); }, 30*60*1000);
+})();
+</script>
+<script src="data-snapshot.js"></script>
+<script id="doping-js">
+/* wow-ah 「도핑 장바구니」 탭 — RC (work/wow-ah-doping-rc)
+   시세: data/forever-kr.json + data/items-ko.json 실시간 fetch (1시간 자동 갱신분)
+   실패 시: data-snapshot.js(내장 스냅샷)로 폴백하고 화면에 명시 */
+(function(){
+"use strict";
+
+var FALLBACK = window.WOW_DOPING_SNAPSHOT || null;
+var DATA_URL = "data/forever-kr.json", NAME_URL = "data/items-ko.json";
+var REVIEW_DATE = "2026-12-27";
+
+var HOUSES = [
+  {key:"pvp:alliance",   realm:"pvp", faction:"alliance",   label:"PvP 얼라이언스", short:"PvP 얼라"},
+  {key:"pvp:horde",      realm:"pvp", faction:"horde",      label:"PvP 호드",       short:"PvP 호드"},
+  {key:"pvp:blackwater", realm:"pvp", faction:"blackwater", label:"PvP 검은바다",   short:"PvP 검은바다"},
+  {key:"pve:alliance",   realm:"pve", faction:"alliance",   label:"PvE 얼라이언스", short:"PvE 얼라"},
+  {key:"pve:horde",      realm:"pve", faction:"horde",      label:"PvE 호드",       short:"PvE 호드"},
+  {key:"pve:blackwater", realm:"pve", faction:"blackwater", label:"PvE 검은바다",   short:"PvE 검은바다"}
+];
+
+var FACTIONS = [
+  {id:"alliance",   label:"얼라이언스"},
+  {id:"horde",      label:"호드"},
+  {id:"blackwater", label:"검은바다"}
+];
+
+/* ============================================================
+   카탈로그 — kind(k): 개수 규칙 / e: 지속·용도 1줄
+     flask   = ceil(시간/2)            (2시간 · 죽어도 유지)
+     elixir  = 시간 + 전멸             (1시간 비약 · 죽으면 소실)
+     elixir30= 시간*2 + 전멸           (화주 30분 비약 · 소실)
+     food/rum= 시간*4                  (15분 · 사망 유지)
+     chili   = 시간*6                  (10분 · 사망 유지)
+     stone   = 시간*2                  (30분 · 사망 유지)
+     oil     = ceil(시간*2/5)          (30분씩 5회분 · 사망 유지)
+     potion  = 시간*3                  (전투 물약 · 2분 쿨)
+     recover = 시간*2                  (회복 물약 · 2분 쿨)
+     rune    = 시간*2                  (룬/생석 · 2분 쿨)
+     bomb/oilImm = 시간*2              (폭발물·제물의 오일)
+     fixed   = n
+   ============================================================ */
+var C = {
+  '13510':{k:'flask', e:'최대 생명력 +1200 · 2시간 · 죽어도 유지 · 생존용'},
+  '13512':{k:'flask', e:'주문 공격력 +150 · 2시간 · 죽어도 유지'},
+  '13511':{k:'flask', e:'최대 마나 +2000 · 2시간 · 죽어도 유지'},
+  '274273':{k:'flask', e:'체력 +30 · 120분 · 죽어도 유지 · 하이잘 산·하이잘 정상·지하굴에서 적중 +2%'},
+  '274274':{k:'flask', e:'체력 +30 · 120분 · 죽어도 유지 · 하이잘 산·하이잘 정상·지하굴에서 치명타 +2%'},
+  '274275':{k:'flask', e:'체력 +30 · 120분 · 죽어도 유지 · 하이잘 산·하이잘 정상·지하굴에서 회피·무기 막기 -2%'},
+  '274276':{k:'flask', e:'체력 +30 · 120분 · 죽어도 유지 · 하이잘 산·하이잘 정상·지하굴에서 가속 +2%'},
+  '13452':{k:'elixir', e:'민첩 +25 · 치명타 +2% · 1시간'},
+  '250351':{k:'elixir', e:'힘 +25 · 치명타 +2% · 1시간'},
+  '250337':{k:'elixir', e:'지능 +25 · 치명타 +2% · 1시간'},
+  '250338':{k:'elixir', e:'정신력 +25 · 치명타 +2% · 1시간'},
+  '250348':{k:'elixir', e:'정신력 +25 · 치명타 +2% · 1시간'},
+  '9206':{k:'elixir', e:'힘 +25 · 1시간'},
+  '9187':{k:'elixir', e:'민첩 +25 · 1시간'},
+  '13454':{k:'elixir', e:'주문 공격력 +35 · 1시간'},
+  '250333':{k:'elixir', e:'치유량 +40 · 1시간'},
+  '250329':{k:'elixir', e:'최대 생명력 +400 · 방어도 +500 · 1시간'},
+  '250341':{k:'elixir', e:'5초마다 마나 +20 · 1시간'},
+  '21546':{k:'elixir', e:'신성 주문 공격력 +40 · 1시간'},
+  '9264':{k:'elixir', e:'암흑 주문 공격력 +40 · 1시간'},
+  '250343':{k:'elixir', e:'자연 주문 공격력 +40 · 1시간'},
+  '13445':{k:'elixir', e:'방어도 +450 · 1시간'},
+  '13453':{k:'elixir', e:'힘·체력 +18 · 1시간'},
+  '250336':{k:'elixir', e:'5초마다 생명력 +9 · 마나 +10 · 1시간'},
+  '250350':{k:'elixir', e:'힘·민첩 +18 · 1시간'},
+  '250328':{k:'elixir', e:'민첩·지능 +25 · 1시간'},
+  '9088':{k:'elixir', e:'암흑 저항 +10 · 피격 시 30% 확률로 3분간 받는 피해 +8 · 1시간'},
+  '247755':{k:'elixir', e:'물리 공격력 +1 · 1시간 · 4편 짤짤이'},
+  '5206':{k:'root', e:'물리 공격력 +1 · 10분 · 4편 짤짤이'},
+  '12820':{k:'elixir30', e:'근접 전투력 +35 · 30분 (12/11 패치로 20→30분)'},
+  '246948':{k:'elixir30', e:'근접 전투력 +35 · 30분 (화주와 같은 효과)'},
+  '12217':{k:'chili', e:'근접 공격(냥꾼은 원거리 사격) 5% 확률로 화염 브레스 65 · 10분 · 12/22 주문력 계수 제거'},
+  '21151':{k:'rum', e:'체력 +15 · 15분 · 술(음식과 별개 적용)'},
+  '21114':{k:'rum', e:'체력 +10 · 15분 · 술'},
+  '8956':{k:'oilImm', e:'15초간 주위 적에게 화염 피해 · 3초 쿨 밀리 짤딜'},
+  '250943':{k:'potion', e:'30초 전투력 +80 · 물약 2분 쿨'},
+  '250937':{k:'potion', e:'30초 주문 공격력 +47 · 물약 2분 쿨'},
+  '250949':{k:'potion', e:'30초 주문 치유 +88 · 물약 2분 쿨'},
+  '13442':{k:'potion', e:'20초 분노 +60 · 힘 +60 · 물약 2분 쿨'},
+  '13455':{k:'potion', e:'2분 방어도 +2000 · 물약 2분 쿨'},
+  '13444':{k:'recover', e:'마나 1350~2250 회복 · 물약 2분 쿨'},
+  '13446':{k:'recover', e:'생명력 1313~2188 회복 · 물약 2분 쿨'},
+  '5634':{k:'potion', e:'5초간 기절·이동 방해 면역 · 물약 2분 쿨'},
+  '13457':{k:'fixed', n:2, e:'2분간 화염 피해 1950~3250 흡수 · 기믹용'},
+  '20520':{k:'rune', e:'생명력 600~1000 소모 → 마나 900~1500 회복 · 룬/생석 2분 쿨'},
+  '10646':{k:'bomb', e:'광역 450~750 화염 + 자해 · 5분 쿨 · 기계공학 205'},
+  '18641':{k:'bomb', e:'광역 폭발 · 1분 쿨'},
+  '15993':{k:'bomb', e:'광역 폭발 · 1분 쿨'},
+  '250072':{k:'food', e:'민첩 +20 · 15분'},
+  '250069':{k:'food', e:'민첩 +20 · 15분'},
+  '250071':{k:'food', e:'힘 +20 · 15분'},
+  '250070':{k:'food', e:'힘 +20 · 15분'},
+  '20452':{k:'food', e:'힘 +20 · 15분'},
+  '250068':{k:'food', e:'체력 +20 · 15분'},
+  '250081':{k:'food', e:'체력 +20 · 15분'},
+  '250067':{k:'food', e:'지능 +20 · 15분'},
+  '250075':{k:'food', e:'지능 +20 · 15분'},
+  '13933':{k:'food', e:'주문 공격력 +28 · 15분'},
+  '13935':{k:'food', e:'주문 공격력 +28 · 15분'},
+  '249870':{k:'food', e:'치유량 +44 · 15분 (마시면 마나도 회복)'},
+  '13934':{k:'food', e:'전투력 +40 · 15분'},
+  '13928':{k:'food', e:'치명타 +1% · 15분'},
+  '249876':{k:'food', e:'정신력 +20 · 15분'},
+  '20750':{k:'oil', e:'주문 공격력·치유량 +24 · 30분 · 1개=5회분 · 죽어도 유지'},
+  '20747':{k:'oil', e:'5초마다 마나 +10 · 치유량 +20 · 30분 · 1개=5회분'},
+  '20746':{k:'oil', e:'주문 공격력·치유량 +16 · 30분 · 1개=5회분'},
+  '12404':{k:'stone', e:'날무기 공격력 +8 · 30분 · 죽어도 유지 (둔기·지팡이는 무게추)'},
+  '12643':{k:'stone', e:'둔기·지팡이 피해 +8 · 30분 · 죽어도 유지'},
+  '18262':{k:'stone', e:'근접 무기 치명타 +2% · 30분 · 죽어도 유지'},
+  '7676':{k:'tea', e:'기력 100 즉시 회복 · 5분 쿨 · 도적·드루이드'}
+};
+
+/* 치명타 2% 비약 5종 — 치명타 보너스는 하나만 적용 */
+var CRIT5 = ['13452','250351','250337','250338','250348'];
+/* 힘·민첩 페어: A=살쾡이+상급힘, B=회색곰+상급민첩 (둘 다 힘25+민첩25+치명타2%) */
+var PAIR = { A:['13452','9206'], B:['250351','9187'] };
+/* 동급 음식 — 같은 효과면 지금 경매장에서 제일 싼 것 */
+var FOOD_GROUPS = {
+  str20:['250071','250070','20452'],
+  agi20:['250072','250069'],
+  sta20:['250081','250068'],
+  int20:['250067','250075'],
+  sp28:['13933','13935'],
+  heal44:['249870'],
+  crit1:['13928'],
+  ap40:['13934'],
+  spirit20:['249876']
+};
+/* 화주 동급(전투력 +35 · 30분) */
+var FIREWATER = ['12820','246948'];
+
+/* 도핑학개론 2·3·4편 + Wowhead 포에버 특성 가이드(12/9) 기준 특성별 세트 */
+var CLASSES = [
+  {id:'warrior', name:'전사',   short:'전사',   specs:['war_dps','war_tank']},
+  {id:'paladin', name:'성기사', short:'성기사', specs:['pal_ret','pal_prot','pal_holy']},
+  {id:'druid',   name:'드루이드', short:'드루', specs:['dru_cat','dru_bear','dru_bal','dru_resto']},
+  {id:'rogue',   name:'도적',   short:'도적',   specs:['rogue']},
+  {id:'hunter',  name:'냥꾼',   short:'냥꾼',   specs:['hunter']},
+  {id:'mage',    name:'법사',   short:'법사',   specs:['mage']},
+  {id:'warlock', name:'흑마법사', short:'흑마', specs:['warlock']},
+  {id:'priest',  name:'사제',   short:'사제',   specs:['priest_sp','priest_heal']},
+  {id:'shaman',  name:'주술사', short:'주술',   specs:['sham_ele','sham_enh','sham_resto']}
+];
+var SPECS = {
+  war_dps:{cls:'warrior', name:'무기·분노', role:'근딜', crit:'pair', core:[], basicElix:[], flask:'13510', nature:'274275',
+    food:'str20', weapon:'12404', potion:'13442', recover:null, rune:false, rum:false,
+    full:['12217','12820','10646','247755','5206','8956'], fullElix:['250329']},
+  war_tank:{cls:'warrior', name:'방어', role:'탱커', crit:'pair', core:['250329'], basicElix:[], flask:'13510', nature:'274275',
+    food:'sta20', weapon:'12404', potion:'13455', recover:'13446', rune:false, rum:true,
+    full:['12217','12820','10646','247755','5206','8956','9088'], fullCombat:['13442']},
+  pal_ret:{cls:'paladin', name:'징벌', role:'근딜', crit:'pair', core:[], basicElix:['13454','21546'], flask:'13512',
+    food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
+    full:['12217','12820','10646','247755','5206','8956'], fullElix:['250329']},
+  pal_prot:{cls:'paladin', name:'보호', role:'탱커', crit:null, core:['250329'], basicElix:['13454','21546'], flask:'13510',
+    food:'sta20', weapon:'20750', potion:'13455', recover:'13444', rune:true, rum:true,
+    full:['12217','12820','10646','9088','13446']},
+  pal_holy:{cls:'paladin', name:'신성', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
+    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    full:['250949']},
+  dru_cat:{cls:'druid', name:'야성(표범)', role:'근딜', crit:'pair', core:[], basicElix:[], flask:'13510', nature:'274274',
+    food:'agi20', weapon:'12643', potion:'250943', recover:'13444', rune:true, rum:false,
+    full:['12217','12820','10646','247755','5206','8956'], fullElix:['250329']},
+  dru_bear:{cls:'druid', name:'야성(곰)', role:'탱커', crit:'pair', core:['250329'], basicElix:[], flask:'13510', nature:'274275',
+    food:'sta20', weapon:'12643', potion:'13455', recover:'13446', rune:false, rum:true,
+    full:['12217','12820','10646','9088','247755','5206','8956'], fullCombat:['13442']},
+  dru_bal:{cls:'druid', name:'조화', role:'캐스터', crit:'cheap', core:['13454'], basicElix:['250343'], flask:'13512',
+    food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
+    full:['250341']},
+  dru_resto:{cls:'druid', name:'회복', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
+    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    full:['250949']},
+  rogue:{cls:'rogue', name:'도적', role:'근딜', crit:'pair', core:[], basicElix:[], flask:'13510', nature:'274275',
+    food:'agi20', weapon:'12404', fullWeapon:'18262', dualDefault:true, potion:'250943', recover:'13446', rune:false, rum:false,
+    full:['12217','12820','10646','247755','5206','8956'], fullElix:['250329'], fullCombat:['7676']},
+  hunter:{cls:'hunter', name:'냥꾼', role:'원딜', crit:'agi', core:[], basicElix:[], flask:'13511', nature:'274274',
+    food:'agi20', weapon:'20747', potion:'250943', recover:'13444', rune:true, rum:false,
+    full:['250341','12217']},
+  mage:{cls:'mage', name:'법사', role:'캐스터', crit:'cheap', core:['13454'], basicElix:[], flask:'13512',
+    food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
+    full:['250341']},
+  warlock:{cls:'warlock', name:'흑마', role:'캐스터', crit:'cheap', core:['13454'], basicElix:['9264'], flask:'13512',
+    food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
+    full:['250341']},
+  priest_sp:{cls:'priest', name:'암흑', role:'캐스터', crit:'cheap', core:['13454'], basicElix:['9264'], flask:'13512',
+    food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
+    full:['250341']},
+  priest_heal:{cls:'priest', name:'신성·수양', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
+    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    full:['250949']},
+  sham_ele:{cls:'shaman', name:'정기', role:'캐스터', crit:'cheap', core:['13454'], basicElix:['250343'], flask:'13512',
+    food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
+    full:['250341']},
+  sham_enh:{cls:'shaman', name:'고양', role:'근딜', crit:'pair', core:[], basicElix:['13454'], flask:'13512',
+    food:'crit1', weapon:'12404', potion:'250943', recover:'13444', rune:true, rum:false,
+    full:['250341','12217','12820','10646','247755','5206','8956'], fullElix:['250329']},
+  sham_resto:{cls:'shaman', name:'복원', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
+    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    full:['250949']}
+};
+var PRESETS = {
+  min:{label:'양심', sub:'2편 · 기초', long:'양심(최소) · 2편 기초'},
+  basic:{label:'기본', sub:'3편 · 심화', long:'기본 · 3편 심화'},
+  full:{label:'풀 도핑', sub:'4편 · 하이엔드', long:'풀 도핑 · 4편 하이엔드'}
+};
+var CATS = [
+  {k:'flask',  t:'영약',        s:'2시간 · 죽어도 유지'},
+  {k:'elixir', t:'비약',        s:'1시간 · 죽으면 소실'},
+  {k:'food',   t:'음식·술',     s:'15분 · 사망 유지'},
+  {k:'weapon', t:'무기 강화',   s:'30분 · 죽어도 유지'},
+  {k:'combat', t:'전투 물약·룬', s:'물약 2분 쿨 · 룬은 별도 쿨'},
+  {k:'high',   t:'4편 하이엔드', s:'도핑학개론 4편'}
+];
+/* 풀 도핑 배열에 들어가지만 실제로는 다른 그룹에 속하는 품목 */
+var FULL_CAT = {'250341':'elixir', '250949':'combat', '13446':'combat'};
+
+/* ---------- state ---------- */
+var S = { realm:'pvp', faction:'alliance', house:null, cls:'warrior', spec:'war_dps', preset:'basic', hours:2, wipes:0, fire:false,
+          dual:false, eng:false, hyjal:false, weave:false, critPin:null, unchecked:{} };
+function setHouse(){ S.house = S.realm + ':' + S.faction; }
+var ITEMS = null, META = null;
+var MODE = "loading";       /* loading | live | fallback | error */
+var loading = false, lastLoadAt = 0;
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function price(id, hk){ if(!ITEMS) return null; var it = ITEMS[id]; if(!it) return null; var r = it.p[hk]; return (r && r[0] != null) ? r[0] : null; }
+function qtyAt(id, hk){ var it = ITEMS && ITEMS[id]; if(!it) return 0; var r = it.p[hk]; return r ? r[1] : 0; }
+function fmt(c){
+  if(c == null) return '—';
+  c = Math.round(c);
+  var g = Math.floor(c/10000), s = Math.floor(c%10000/100), cc = c%100;
+  var out = [];
+  if(g) out.push(g+'g');
+  if(s || g) out.push(s+'s');
+  if(cc || !out.length) out.push(cc+'c');
+  return out.join(' ');
+}
+function fmtG(c){ return c == null ? '—' : (Math.round(c/100)/100).toFixed(2)+'골'; }
+function houseByKey(k){ for(var i=0;i<HOUSES.length;i++) if(HOUSES[i].key===k) return HOUSES[i]; return HOUSES[0]; }
+function hasHouse(k){ for(var i=0;i<HOUSES.length;i++) if(HOUSES[i].key===k) return true; return false; }
+function clsByKey(k){ for(var i=0;i<CLASSES.length;i++) if(CLASSES[i].id===k) return CLASSES[i]; return CLASSES[0]; }
+function clsOfSpec(sp){ return clsByKey(SPECS[sp].cls); }
+
+function qtyOf(id, H, N){
+  var k = C[id].k;
+  if(k==='flask') return Math.ceil(H/2);
+  if(k==='elixir') return H + N;
+  if(k==='elixir30') return H*2 + N;
+  if(k==='food' || k==='rum') return H*4;
+  if(k==='chili') return H*6;
+  if(k==='root') return H*6;   /* 늪괴물 뿌리 10분 (12/11 비약 연장 대상 아님) */
+  if(k==='stone') return H*2;
+  if(k==='oil') return Math.ceil(H*2/5);
+  if(k==='potion') return H*3;
+  if(k==='recover' || k==='rune' || k==='bomb' || k==='oilImm' || k==='tea') return H*2;
+  if(k==='fixed') return C[id].n || 2;
+  return H;
+}
+
+/* ---------- 자동 최저가 로직 ---------- */
+function critList(hk){
+  return CRIT5.map(function(id){ return {id:id, price:price(id,hk)}; });
+}
+function critCheapest(hk){
+  var best = null;
+  CRIT5.forEach(function(id){ var p = price(id,hk); if(p!=null && (best==null || p < best.price)) best = {id:id, price:p}; });
+  return best;
+}
+function pairFor(hk){
+  var pA1 = price(PAIR.A[0], hk), pA2 = price(PAIR.A[1], hk);
+  var pB1 = price(PAIR.B[0], hk), pB2 = price(PAIR.B[1], hk);
+  var A = (pA1!=null && pA2!=null) ? pA1+pA2 : null;
+  var B = (pB1!=null && pB2!=null) ? pB1+pB2 : null;
+  var win = null;
+  if(A!=null && B!=null) win = (A <= B) ? 'A' : 'B';
+  else if(A!=null) win = 'A';
+  else if(B!=null) win = 'B';
+  return {A:A, B:B, win:win, diff:(A!=null&&B!=null)?Math.abs(A-B):null,
+          parts:{A:[pA1,pA2], B:[pB1,pB2]}};
+}
+function pickCheapest(ids, hk){
+  var best = null;
+  ids.forEach(function(id){ var p = price(id,hk); if(p!=null && (best==null || p < best.price)) best = {id:id, price:p}; });
+  return best;
+}
+
+/* ---------- 체크리스트 행 생성 ---------- */
+function buildRows(specId, preset){
+  var sp = SPECS[specId], hk = S.house, H = S.hours, N = S.wipes;
+  var rows = [];
+  function add(id, cat, opt){
+    if(!id) return;
+    id = String(id);
+    if(!C[id] || !ITEMS || !ITEMS[id]) return;
+    var o = {id:id, cat:cat, badge:(opt&&opt.badge)||'', badgeCls:(opt&&opt.badgeCls)||'', miss:false};
+    rows.push(o);
+  }
+  var min = (preset === 'min');
+  var flaskId = (!min) ? ((S.hyjal && sp.nature) ? sp.nature : sp.flask) : null;
+
+  /* 비약: ① 고정 코어(결사단원·상급 신비·상급 성직자) ② 치명타 세트 ③ 기본 추가(elixir) */
+  (sp.core||[]).forEach(function(id){ add(id, 'elixir'); });
+  if(sp.crit === 'pair'){
+    var pf = pairFor(hk);
+    if(pf.win){
+      var ids = PAIR[pf.win];
+      add(ids[0], 'elixir', {badge:'🔁 페어 '+pf.win+' 자동', badgeCls:'swap'});
+      add(ids[1], 'elixir');
+    } else {
+      add(PAIR.A[0], 'elixir');   /* 매물 없음은 가격 칸에만 표시(배지는 잘못 붙이지 않음) */
+      add(PAIR.A[1], 'elixir');
+    }
+  } else if(sp.crit === 'cheap'){
+    var pin = (S.critPin && price(S.critPin, hk) != null) ? S.critPin : null;
+    if(pin) add(pin, 'elixir', {badge:'고정 선택', badgeCls:'swap'});
+    else { var cc = critCheapest(hk); if(cc) add(cc.id, 'elixir', {badge:'🔁 5종 최저가', badgeCls:'swap'}); else add(CRIT5[0], 'elixir'); }
+  } else if(sp.crit === 'agi'){
+    add('13452', 'elixir', {badge:'🔁 살쾡이 고정', badgeCls:'swap'});
+  }
+  if(!min) (sp.basicElix||[]).forEach(function(id){ add(id, 'elixir'); });
+  if(preset === 'full') (sp.fullElix||[]).forEach(function(id){ add(id, 'elixir'); });
+
+  /* 영약 (하이잘·지하굴 토글이면 자연 영약으로 교체) */
+  if(!min) add(flaskId, 'flask');
+
+  /* 음식(동급 최저가 자동) + 술 */
+  var fg = FOOD_GROUPS[sp.food];
+  var fp = pickCheapest(fg, hk);
+  if(fp) add(fp.id, 'food', {badge:(fp.id!==fg[0]) ? '🔁 동급 최저가' : '', badgeCls:'swap'});
+  else add(fg[0], 'food');
+  if(sp.rum) add('21151', 'food');
+
+  /* 무기 강화 (풀 도핑에는 풀 전용 무기 강화가 있으면 교체) */
+  var wid = (preset === 'full' && sp.fullWeapon) ? sp.fullWeapon : sp.weapon;
+  if(wid) add(wid, 'weapon');
+
+  /* 전투 물약·회복·룬 (+오닉시아 기믹 토글) */
+  if(!min){
+    if(sp.potion) add(sp.potion, 'combat');
+    if(sp.recover) add(sp.recover, 'combat');
+    if(sp.rune) add('20520', 'combat');
+    if(S.fire) add('13457', 'combat', {badge:'오닉시아 기믹', badgeCls:'fire'});
+    if(preset === 'full') (sp.fullCombat||[]).forEach(function(id){ add(id, 'combat'); });
+  }
+
+  /* 4편 하이엔드 */
+  if(preset === 'full'){
+    var fullIds = (sp.full||[]).slice();
+    var forcePick = null;
+    /* 최하급 완력의 비약과 늪괴물 뿌리는 같은 효과(물리 공격력 +1) → 총액이 싼 1종만 */
+    if(fullIds.indexOf('247755') >= 0 && fullIds.indexOf('5206') >= 0){
+      var fp1 = price('247755', hk), fp2 = price('5206', hk);
+      var ft1 = fp1 != null ? fp1 * qtyOf('247755', H, N) : null;
+      var ft2 = fp2 != null ? fp2 * qtyOf('5206', H, N) : null;
+      forcePick = (ft1 == null && ft2 == null) ? '247755' : (ft1 == null ? '5206' : (ft2 == null ? '247755' : (ft2 < ft1 ? '5206' : '247755')));
+      var fdrop = (forcePick === '247755') ? '5206' : '247755';
+      fullIds = fullIds.filter(function(x){ return x !== fdrop; });
+    }
+    fullIds.forEach(function(id){
+      if(id === '10646' && !S.eng) return;                          /* 기계공학 전용 — 토글을 켜야 포함 */
+      if(id === '12217' && sp.cls === 'hunter' && !S.weave) return; /* 냥꾼은 근접 위빙일 때만 */
+      if(id === '12820'){ /* 화주 동급 최저가 자동 */
+        var fw = pickCheapest(FIREWATER, hk);
+        add(fw ? fw.id : '12820', 'high', {badge:(fw && fw.id!==FIREWATER[0]) ? '🔁 동급 최저가' : '', badgeCls:'swap'});
+      } else if(id === forcePick && forcePick === '5206'){
+        add(id, FULL_CAT[id] || 'high', {badge:'🔁 같은 효과 1종', badgeCls:'swap'});
+      } else {
+        add(id, FULL_CAT[id] || 'high');
+      }
+    });
+  }
+  return rows;
+}
+function enrich(rows){
+  return rows.map(function(r){
+    var p = price(r.id, S.house);
+    var kind = C[r.id].k;
+    var mult = (S.dual && kind === 'stone') ? 2 : 1;   /* 쌍수 무기: 숫돌·무게추 2자루분 */
+    var q = qtyOf(r.id, S.hours, S.wipes) * mult;
+    var checked = (p != null) && !S.unchecked[r.id];
+    var badge = r.badge, badgeCls = r.badgeCls;
+    if(mult === 2){ if(badge){ badge = badge + ' · 쌍수 ×2'; } else { badge = '쌍수 ×2'; badgeCls = 'swap'; } }
+    return {id:r.id, cat:r.cat, badge:badge, badgeCls:badgeCls, name:ITEMS[r.id].n, effect:C[r.id].e,
+            kind:kind, unit:p, qty:q, line:(p!=null ? p*q : null), has:qtyAt(r.id, S.house), checked:checked};
+  });
+}
+function totals(rows){
+  var total = 0, n = 0, qsum = 0, miss = 0, on = 0;
+  rows.forEach(function(r){
+    if(r.unit == null){ miss++; return; }
+    if(r.checked){ total += r.line; n++; qsum += r.qty; on++; }
+  });
+  return {total:total, n:n, qsum:qsum, miss:miss, on:on, all:rows.length};
+}
+
+/* ---------- 렌더: 상태줄 ---------- */
+function shortKst(k){ var m = /^\d{4}-(\d\d-\d\d)[ T](\d\d:\d\d)/.exec(k || ''); return m ? (m[1] + ' ' + m[2]) : (k || '-'); }
+function renderStatus(){
+  var el = $('dpLiveTxt'), st = $('dpStale');
+  if(!el) return;
+  if(MODE === 'loading'){ el.textContent = '시세 불러오는 중…'; el.className = 'dp-live'; el.removeAttribute('title'); }
+  else if(MODE === 'live'){ el.textContent = '실시간 ' + shortKst(META.updatedKst); el.className = 'dp-live ok'; el.title = '실시간 시세 ' + (META.updatedKst || '-') + ' KST · 1시간 자동 갱신 (매시 5분)'; }
+  else if(MODE === 'fallback'){ el.textContent = '스냅샷 ' + shortKst(META.updatedKst); el.className = 'dp-live warn'; el.title = '실시간 시세 불러오기 실패 — 내장 스냅샷 ' + (META.updatedKst || '-') + ' KST'; }
+  else { el.textContent = '시세 없음'; el.className = 'dp-live warn'; el.removeAttribute('title'); }
+
+  if(MODE === 'fallback'){
+    st.hidden = false;
+    st.innerHTML = '⚠ 실시간 시세를 불러오지 못해 <b>내장 스냅샷(' + esc(META.updatedKst || '-') + ' KST)</b>으로 표시 중 — 실제 경매장 가격과 다를 수 있습니다.' +
+                   ' <button type="button" class="dp-retry" id="dpRetryBtn">↻ 다시 불러오기</button>';
+  } else if(MODE === 'error'){
+    st.hidden = false;
+    st.innerHTML = '⚠ 시세를 불러오지 못했습니다 (네트워크 또는 데이터 파일 확인). <button type="button" class="dp-retry" id="dpRetryBtn">↻ 다시 불러오기</button>';
+  } else if(st){ st.hidden = true; st.innerHTML = ''; }
+}
+
+/* ---------- 렌더: 컨트롤 ---------- */
+function buildControls(){
+  var fb = $('dpFactionBar'), html = '';
+  FACTIONS.forEach(function(f){
+    html += '<button type="button" class="dp-fac" data-dp-fac="'+f.id+'" aria-label="'+esc(f.label)+' 경매장"><i class="'+f.id+'"></i>'+esc(f.label)+'</button>';
+  });
+  fb.innerHTML = html;
+
+  var cb = $('dpClassBar'); html = '';
+  CLASSES.forEach(function(c){
+    html += '<button type="button" class="dp-cls" data-dp-cls="'+c.id+'" aria-label="'+esc(c.name)+'">'+esc(c.short)+'</button>';
+  });
+  cb.innerHTML = html;
+
+  var pb = $('dpPresetBar'); html = '';
+  Object.keys(PRESETS).forEach(function(k){
+    var p = PRESETS[k];
+    html += '<button type="button" class="dp-preset" data-dp-preset="'+k+'"><b>'+esc(p.label)+'</b><span>'+esc(p.sub)+'</span></button>';
+  });
+  pb.innerHTML = html;
+
+  var hc = $('dpHourChips'); html = '';
+  [1,2,3,4].forEach(function(h){ html += '<button type="button" class="dp-hchip" data-dp-hour="'+h+'">'+h+'시간</button>'; });
+  hc.innerHTML = html;
+}
+function buildSpecBar(){
+  var c = clsByKey(S.cls), sb = $('dpSpecBar');
+  if(c.specs.length <= 1){ sb.hidden = true; sb.innerHTML = ''; return; }
+  sb.hidden = false;
+  sb.innerHTML = c.specs.map(function(sid){
+    var sp = SPECS[sid];
+    return '<button type="button" class="dp-spec'+(sp.role==='탱커'?' tank':'')+'" data-dp-spec="'+sid+'">'+esc(sp.name)+' <em>'+esc(sp.role)+'</em></button>';
+  }).join('');
+}
+function syncControls(){
+  Array.prototype.forEach.call(document.querySelectorAll('#dpFactionBar .dp-fac'), function(b){ var on=b.dataset.dpFac===S.faction; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#dpClassBar .dp-cls'), function(b){ var on=b.dataset.dpCls===S.cls; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#dpSpecBar .dp-spec'), function(b){ var on=b.dataset.dpSpec===S.spec; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#dpPresetBar .dp-preset'), function(b){ var on=b.dataset.dpPreset===S.preset; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#dpHourChips .dp-hchip'), function(b){ var on=(+b.dataset.dpHour===S.hours); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  var fb = $('dpFireBtn'), fireOn = S.fire && S.preset !== 'min';
+  if(fb){ fb.classList.toggle('on', fireOn); fb.setAttribute('aria-pressed', fireOn); }
+  var w = $('dpWipe'); if(w) w.value = S.wipes;
+  var wv = $('dpWipeVal'); if(wv) wv.textContent = S.wipes + '회';
+}
+
+/* ---------- 렌더: 옵션 토글 ---------- */
+function optBtn(key, on, label, title, extra){
+  return '<button type="button" class="dp-fire'+(on?' on':'')+'" data-dp-opt="'+key+'" aria-pressed="'+on+'" title="'+esc(title)+'"'+(extra||'')+'><span class="box"></span>'+esc(label)+'</button>';
+}
+function syncOptRow(){
+  var sp = SPECS[S.spec], box = $('dpOptRow');
+  if(!box) return;
+  var hasStone = (sp.weapon && C[sp.weapon].k === 'stone') || (sp.fullWeapon && C[sp.fullWeapon].k === 'stone');
+  var hasBomb = (sp.full||[]).indexOf('10646') >= 0;
+  var h = '';
+  if(hasStone) h += optBtn('dual', S.dual, '쌍수 무기', '무기 2자루면 숫돌·무게추를 2배로 셉니다 (도적은 기본 켬)');
+  if(hasBomb) h += optBtn('eng', S.eng, '기계공학', '켜야 풀 도핑에 고블린 공병 폭탄이 들어갑니다 — 기계공학 전용 품목');
+  if(sp.nature) h += optBtn('hyjal', S.hyjal, '하이잘 영약', '켜면 영약이 자연 영약으로 바뀝니다 — 추가 효과는 하이잘 산·하이잘 정상·지하굴에서만 켜짐');
+  if(sp.cls === 'hunter') h += optBtn('weave', S.weave, '근접 위빙', '냥꾼 근접 위빙: 켜면 풀 도핑에 용숨결 칠리를 넣습니다 — 근접전에 들어갈 때만');
+  var dis = (S.preset === 'min');
+  h += '<button type="button" class="dp-fire'+(S.fire && !dis ? ' on' : '')+(dis ? ' dp-dis' : '')+'" id="dpFireBtn" data-dp-opt="fire" aria-pressed="'+(S.fire && !dis)+'" title="'+(dis ? '양심 프리셋에는 적용되지 않습니다 (기본·풀에서)' : '오닉시아 기믹: 상급 화염 보호 물약 ×2')+'"'+(dis ? ' disabled' : '')+'><span class="box"></span>화염보호 ×2</button>';
+  box.innerHTML = h;
+}
+
+/* ---------- 렌더: 히어로 ---------- */
+function whoText(sp){
+  var c = clsByKey(sp.cls);
+  return (c.specs.length <= 1) ? (c.name + ' (' + sp.role + ')') : (c.name + ' ' + sp.name + ' (' + sp.role + ')');
+}
+function renderHero(rows, t){
+  var sp = SPECS[S.spec], c = clsByKey(sp.cls), h = houseByKey(S.house);
+  var badge = '';
+  if(sp.crit === 'pair'){
+    var pf = pairFor(S.house);
+    if(pf.win) badge = '<span class="tag gold" style="font-size:10px;padding:2px 6px">🔁 페어 '+pf.win+' 자동</span>';
+  }
+  var warn = t.miss ? ' · <span class="dp-hero-warn">매물 없음 '+t.miss+'종 제외</span>' : '';
+  var nmCls = (c.specs.length <= 1) ? esc(c.name) : (esc(c.name) + ' ' + esc(sp.name));
+  $('dpHeroIn').innerHTML =
+    '<div class="dp-hero-top"><span class="lab">지금 살 것 — 딱 내가 먹을 거</span>'+
+      '<span class="who">'+esc(h.label)+' · '+nmCls+' <em style="font-style:normal;color:var(--gold)">'+esc(sp.role)+'</em></span></div>'+
+    '<div class="dp-hero-money">'+fmt(t.total)+'<small>≈ '+fmtG(t.total)+'</small>'+badge+'</div>'+
+    '<div class="dp-hero-meta"><span>프리셋 <b>'+esc(PRESETS[S.preset].label)+'</b></span>'+
+      '<button type="button" class="dp-jump" id="dpJumpBreak" title="아래 전멸·시간 카드로 이동">'+S.hours+'시간 · 전멸 <b>'+S.wipes+'회</b> ✎</button>'+
+      '<span>체크 <b>'+t.on+'</b>/'+t.all+' · <b>'+t.qsum+'</b>개</span>'+warn+'</div>';
+}
+
+/* ---------- 렌더: 체크리스트 ---------- */
+function renderList(rows, t){
+  var html = '';
+  CATS.forEach(function(cat){
+    var rs = rows.filter(function(r){ return r.cat === cat.k; });
+    if(!rs.length) return;
+    var sum = 0, anyMiss = false;
+    rs.forEach(function(r){ if(r.unit!=null && r.checked) sum += r.line; if(r.unit==null) anyMiss = true; });
+    html += '<div class="dp-grp" data-cat="'+cat.k+'"><div class="dp-grp-head"><span>'+cat.t+' <small>'+cat.s+'</small></span>'+
+            '<span class="sum">'+fmt(sum)+(anyMiss?'<span class="cnt"> +매물없음</span>':'')+'</span></div>';
+    rs.forEach(function(r){
+      var low = (r.unit!=null && r.kind!=='fixed' && r.has < r.qty);
+      var right = r.unit == null
+        ? '<span class="warn">매물 없음</span><small>'+fmt(null)+'</small>'
+        : '<b>'+fmt(r.line)+'</b><small>×'+r.qty+' · '+fmt(r.unit)+'/개'+(low?' <span class="lowq">· 물량 '+r.has+'</span>':'')+'</small>';
+      html += '<label class="dp-row'+(r.checked?'':' off')+(r.unit==null?' miss':'')+'">'+
+        '<input type="checkbox" data-dp-row="'+r.id+'"'+(r.checked?' checked':'')+(r.unit==null?' disabled':'')+' aria-label="'+esc(r.name)+'">'+
+        '<span class="dp-chk"></span>'+
+        '<span class="main"><span class="nm">'+esc(r.name)+' <span class="qty">×'+r.qty+'</span>'+(r.badge?' <span class="badge '+r.badgeCls+'">'+esc(r.badge)+'</span>':'')+'</span>'+
+        '<span class="sub">'+esc(r.effect)+'</span></span>'+
+        '<span class="pr">'+right+'</span></label>';
+    });
+    html += '</div>';
+  });
+  if(t.miss > 0){
+    html += '<p class="dp-note" style="color:var(--warn)">이 경매장엔 <b>매물 없음 '+t.miss+'종</b> — 그 행은 체크 해제(합계·복사 제외)됩니다. 경매장을 바꾸거나 다른 동급 품목을 보세요.</p>';
+  }
+  if(S.preset === 'full'){
+    html += '<p class="dp-note"><b>4편 경매장 외</b> — 여명의 설원 부적(같은 스탯 비약에 +5), 저주받은 땅 버프(1시간·고유 아이템), 악령의 숲 소모품: 경매장 거래가 안 되거나 일부만 거래돼 <b>가격 미포함</b>.</p>';
+    html += '<p class="dp-note"><b>같은 효과 1종만</b> — 최하급 완력의 비약과 늪괴물 뿌리(둘 다 물리 공격력 +1)는 총액이 싼 쪽 하나만 담습니다. 고블린 공병 폭탄은 <b>기계공학 토글</b>을 켜야 들어갑니다.</p>';
+  }
+  html += '<p class="dp-note">전제: 비약은 1시간·죽으면 소실(전멸 1회 = 1개 추가), 영약은 2시간·죽어도 유지, 음식·칠리·무기 강화는 죽어도 유지 · 물약류는 2분 쿨을 공유하니 시간당 2~3회 사용 기준으로 넉넉히 셈.</p>';
+  $('dpListIn').innerHTML = html;
+}
+
+/* ---------- 렌더: 스왑 패널 ---------- */
+function renderSwap(){
+  var hk = S.house, sp = SPECS[S.spec];
+  var html = '';
+
+  /* ① 치명타 2% 비약 5종 */
+  var list = critList(hk);
+  var avail = list.filter(function(x){ return x.price!=null; }).sort(function(a,b){ return a.price-b.price; });
+  var best = avail[0] || null, second = avail[1] || null;
+  var pin = (sp.crit==='cheap' && S.critPin && price(S.critPin, hk)!=null) ? S.critPin : null;
+  var chosenId = pin || (best && best.id);
+  html += '<div class="dp-note" style="margin-top:6px"><b>① 치명타 2% 비약 5종</b> — 치명타 보너스는 하나만. '+
+          (sp.crit==='cheap' ? '이 특성은 <b>5종 중 제일 싼 것</b>을 자동 적용 — <b>표의 행을 누르면</b> 그 비약으로 고정(다시 누르면 해제).'
+            : (sp.crit==='pair' ? '밀리는 아래 <b>② 페어</b> 기준.' : (sp.crit==='agi' ? '이 특성은 <b>살쾡이의 비약</b>(민첩 +25 · 치명타 +2%) 고정.' : '이 특성은 치명타 비약을 안 씀.')))+'</div>';
+  html += '<div class="dp-five">';
+  list.forEach(function(x){
+    var cls = (x.id===chosenId) ? ' best' : (x.price==null ? ' none' : '');
+    var mark = (x.id===chosenId) ? (pin ? '고정 ✓' : '최저가 ✓') : (x.price==null ? '매물 없음' : '');
+    var inner = '<b>'+esc(ITEMS[x.id].n)+'</b><span class="p">'+fmt(x.price)+'</span><span class="m">'+mark+'</span>';
+    if(sp.crit==='cheap') html += '<button type="button" class="dp-five-row'+cls+'" data-dp-crit="'+x.id+'" title="눌러서 이 비약으로 고정">'+inner+'</button>';
+    else html += '<div class="dp-five-row'+cls+'">'+inner+'</div>';
+  });
+  html += '</div>';
+  if(best && second){
+    html += '<div class="dp-note">오늘 이 경매장 최저가: <b>'+esc(ITEMS[best.id].n)+' '+fmt(best.price)+'</b> — 2위 '+esc(ITEMS[second.id].n)+'보다 '+fmt(second.price-best.price)+' 쌈.</div>';
+    if(sp.crit==='cheap') html += '<div class="dp-note">캐스터·힐러는 지능/정신력 보너스가 신비한 지능·천상의 정신에 덮여도 <b>치명타 2%는 그대로 적용</b>. 올빼미(지능)·현자/고래(정신력)는 같은 치명타 2%에 주스탯까지 붙으니 원하면 표에서 눌러 고정.</div>';
+  }
+  else if(!best) html += '<div class="dp-note" style="color:var(--warn)">이 경매장엔 치명타 비약 5종 매물이 없습니다.</div>';
+
+  /* ② 힘·민첩 페어 A vs B */
+  var pf = pairFor(hk);
+  html += '<div class="dp-note" style="margin-top:10px"><b>② 힘·민첩 페어</b> — A(살쾡이+상급 힘)와 B(회색곰+상급 민첩)는 둘 다 <b>힘 25 · 민첩 25 · 치명타 2%</b>로 효과가 같음. 싼 쪽 하나만.</div>';
+  html += '<div class="dp-pairbox">';
+  html += '<div class="dp-pb'+(pf.win==='A'?' win':'')+'"><div class="k">A · 살쾡이+상급 힘 '+(pf.win==='A'?'<span class="winbadge">추천 ✓</span>':'')+'</div>'+
+          '<div class="v">'+fmt(pf.A)+'</div><div class="d">살쾡이 '+fmt(pf.parts.A[0])+' + 상급 힘 '+fmt(pf.parts.A[1])+'</div></div>';
+  html += '<div class="dp-pb'+(pf.win==='B'?' win':'')+'"><div class="k">B · 회색곰+상급 민첩 '+(pf.win==='B'?'<span class="winbadge">추천 ✓</span>':'')+'</div>'+
+          '<div class="v">'+fmt(pf.B)+'</div><div class="d">회색곰 '+fmt(pf.parts.B[0])+' + 상급 민첩 '+fmt(pf.parts.B[1])+'</div></div>';
+  html += '</div>';
+  if(pf.win && pf.diff != null){
+    html += '<div class="dp-verdict'+(pf.win==='B'?' warn':' good')+'">🔁 지금 이 경매장은 <b>페어 '+pf.win+'</b>가 '+fmt(pf.diff)+' 쌈'+(sp.crit==='pair' ? ' → 체크리스트에 자동 적용됨' : (sp.crit==='agi' ? ' (냥꾼은 ① 살쾡이 고정)' : ' (이 특성은 ①·학파 비약을 씀)'))+'</div>';
+  }
+
+  /* 6경매장 역전 표 */
+  html += '<table class="dp-houses" aria-label="경매장별 A·B 페어 비교"><thead><tr><th>경매장</th><th style="text-align:right">A 살쾡이+힘</th><th style="text-align:right">B 회색곰+민</th><th>승</th></tr></thead><tbody>';
+  HOUSES.forEach(function(h){
+    var p2 = pairFor(h.key), sel = h.key===S.house;
+    var w = p2.win ? '<span class="w w'+p2.win+'">'+p2.win+'</span>' : '—';
+    html += '<tr'+(sel?' class="sel"':'')+'><td>'+esc(h.label)+(sel?' ◀':'')+'</td><td class="num">'+fmt(p2.A)+'</td><td class="num">'+fmt(p2.B)+'</td><td>'+w+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  html += '<div class="dp-note">진영·서버(얼라·호드·검은바다, PvP·PvE)에 따라 최적 페어가 뒤집힘 — 정적 안내(‘제일 싼 거’)로는 틀리는 부분.</div>';
+
+  $('dpSwapIn').innerHTML = html;
+}
+
+/* ---------- 렌더: 전멸·시간 ---------- */
+function elixirSetFor(specId, hk){
+  var rows = enrich(buildRows(specId, S.preset));   /* 지금 프리셋의 비약 행 그대로 */
+  return rows.filter(function(r){ return r.cat === 'elixir'; });
+}
+function renderBreak(){
+  var sp = SPECS[S.spec], hk = S.house, H = S.hours, N = S.wipes;
+  var flaskId = (S.hyjal && sp.nature) ? sp.nature : sp.flask;
+  var set = elixirSetFor(S.spec, hk);
+  var per = 0, miss = 0, names = [];
+  set.forEach(function(r){ if(r.unit==null) miss++; else { per += r.unit; names.push(r.name.replace('의 비약','').replace(' 비약','')); } });
+  var flaskP = price(flaskId, hk);
+  var flaskQty = Math.ceil(H/2);
+  var flaskRoute = flaskP != null ? flaskP * flaskQty : null;
+  var elixirRoute = (miss === 0 && per > 0) ? per * (H + N) : null;
+
+  var html = '';
+  html += '<div class="dp-cmp">';
+  html += '<div class="dp-cmpb'+(elixirRoute!=null && (flaskRoute==null || elixirRoute < flaskRoute) ? ' win':'')+'"><div class="k">비약 세트만 계속 사면</div>'+
+          '<div class="v">'+(elixirRoute!=null ? fmt(elixirRoute) : '—')+'</div>'+
+          '<div class="d">'+esc(PRESETS[S.preset].label)+' 비약 '+set.length+'종 × '+(H+N)+'개 (1시간·전멸마다 소실)<br>'+esc(names.slice(0,4).join('·'))+(names.length>4?' 외':'')+'</div></div>';
+  html += '<div class="dp-cmpb'+(flaskRoute!=null && (elixirRoute==null || flaskRoute < elixirRoute) ? ' win':'')+'"><div class="k">영약 하나로 대체하면</div>'+
+          '<div class="v">'+(flaskRoute!=null ? fmt(flaskRoute) : '—')+'</div>'+
+          '<div class="d">'+esc(ITEMS[flaskId].n)+' × '+flaskQty+'개 (2시간·죽어도 유지)</div></div>';
+  html += '</div>';
+
+  var verdict = '', vcls = '';
+  if(elixirRoute == null || flaskRoute == null){
+    verdict = (flaskRoute == null && flaskP == null) ? '이 경매장엔 '+esc(ITEMS[flaskId].n)+' 매물이 없어 비교할 수 없음.' : '비약 세트 일부가 이 경매장에 없어 비교할 수 없음.';
+    vcls = ' warn';
+  } else if(elixirRoute >= flaskRoute){
+    verdict = '지금 설정('+H+'시간·전멸 '+N+'회): 비약 '+fmt(elixirRoute)+' vs 영약 '+fmt(flaskRoute)+' → <b>영약이 '+fmt(elixirRoute-flaskRoute)+' 쌈</b>';
+    vcls = ' good';
+  } else {
+    verdict = '지금 설정('+H+'시간·전멸 '+N+'회): 비약 '+fmt(elixirRoute)+' vs 영약 '+fmt(flaskRoute)+' → <b>비약이 '+fmt(flaskRoute-elixirRoute)+' 쌈</b>';
+    vcls = '';
+  }
+  html += '<div class="dp-verdict'+vcls+'">'+verdict+'</div>';
+
+  if(per > 0 && flaskRoute != null){
+    var need = Math.ceil(flaskRoute / per) - H;   /* 비약 ≥ 영약이 되는 최소 전멸 */
+    var line;
+    if(need <= 0) line = '손익분기: <b>전멸 0회에도 영약이 이득</b>';
+    else if(need <= 6) line = '손익분기: <b>전멸 '+need+'회부터 영약이 이득</b>';
+    else line = '손익분기: <b>전멸 6회 이내엔 비약이 이득</b>';
+    html += '<div class="dp-note" style="margin-top:6px">'+line+' · 전멸 1회마다 비약 세트 +'+fmt(per)+' · 영약 '+flaskQty+'개('+fmt(flaskRoute)+') 고정. '+
+            '이 비교는 예산 선택용(비약 세트만 계속 vs 영약 하나로 대체) — 영약과 비약은 슬롯이 달라 함께 먹을 수도 있습니다. 체크리스트에는 둘 다 들어 있음.</div>';
+  } else if(per > 0){
+    html += '<div class="dp-note" style="margin-top:6px">전멸 1회마다 비약 세트 +'+fmt(per)+' (지금 프리셋 비약 '+set.length+'종 기준).</div>';
+  }
+  $('dpBreakOut').innerHTML = html;
+}
+
+/* ---------- 렌더: 복사 텍스트 ---------- */
+function copyText(rows, t){
+  var sp = SPECS[S.spec], c = clsByKey(sp.cls), h = houseByKey(S.house);
+  var lines = [];
+  lines.push('[도핑 장바구니] '+h.label+' · '+whoText(sp)+' · '+PRESETS[S.preset].long+' · '+S.hours+'시간/전멸 '+S.wipes+'회');
+  function seg(cat){
+    var rs = rows.filter(function(r){ return r.cat===cat && r.checked && r.unit!=null; });
+    if(!rs.length) return '';
+    return rs.map(function(r){ return r.name.replace('의 비약','').replace(' 비약','')+'×'+r.qty; }).join(' + ');
+  }
+  var l2 = [];
+  ['flask','elixir'].forEach(function(k){ var s = seg(k); if(s) l2.push(s); });
+  if(l2.length) lines.push(l2.join(' · '));
+  var l3 = []; ['food','weapon'].forEach(function(k){ var s = seg(k); if(s) l3.push(s); });
+  if(l3.length) lines.push(l3.join(' · '));
+  var l4 = []; ['combat','high'].forEach(function(k){ var s = seg(k); if(s) l4.push(s); });
+  if(l4.length) lines.push(l4.join(' · '));
+  lines.push('합계 '+fmt(t.total)+' (≈'+fmtG(t.total)+') · 시세 '+(META.updatedKst||'-')+' KST');
+  if(t.miss > 0){
+    var mn = rows.filter(function(r){ return r.unit == null; }).map(function(r){ return r.name.replace('의 비약','').replace(' 비약',''); });
+    lines.push('매물 없음 '+t.miss+'종(합계 제외): '+mn.join(', '));
+  }
+  return lines.join('\n');
+}
+
+function footHTML(){
+  var src = (MODE === 'live')
+    ? '실시간 시세 <b>Blizzard 공식 경매장 API</b> · ' + esc(META.updatedKst||'-') + ' KST 갱신분(매시 5분 자동 갱신)'
+    : (MODE === 'fallback' ? '내장 스냅샷(실시간 시세 불러오기 실패) · <b>' + esc(META.updatedKst||'-') + ' KST</b>'
+    : '시세 없음');
+  return '데이터: ' + src + ' · 최종 검토일 <b>' + REVIEW_DATE + '</b> · 기준 패치 <b>12/11</b> 비약 1h · <b>12/22</b> 용숨결 칠리 주문력 계수 제거(데이터마이닝) · ' +
+    '출처 <b>도핑학개론 2~4편</b> · Wowhead 포에버 특성 가이드 · wowcalc·foreverwiki · 참고용(최저가·물량은 실제 체결가와 다를 수 있음) · ' +
+    '정산은 <a href="/wow-calc/">wow-calc 「도핑 항목」</a> 탭.';
+}
+
+/* ---------- 렌더: 마스터 ---------- */
+function renderDynamic(){
+  var rows = enrich(buildRows(S.spec, S.preset));
+  var t = totals(rows);
+  renderHero(rows, t);
+  renderList(rows, t);
+  renderSwap();
+  renderBreak();
+  $('dpCopyText').textContent = copyText(rows, t);
+  $('dpFoot').innerHTML = footHTML();
+}
+function renderAll(){
+  if(!$('dpFactionBar')) return;
+  renderStatus();
+  if(!ITEMS){
+    $('dpHeroIn').innerHTML = '<div class="dp-hero-top"><span class="lab">' + (MODE === 'error' ? '시세 없음' : '시세 불러오는 중…') + '</span></div>';
+    $('dpListIn').innerHTML = '<div class="dp-empty">' + (MODE === 'error' ? '시세를 불러오지 못했습니다. 위의 <b>다시 불러오기</b>를 눌러 주세요.' : '시세를 불러오는 중입니다…') + '</div>';
+    $('dpSwapIn').innerHTML = '';
+    $('dpBreakOut').innerHTML = '';
+    $('dpCopyText').textContent = '';
+    $('dpFoot').innerHTML = footHTML();
+    return;
+  }
+  syncOptRow();
+  syncControls();
+  renderDynamic();
+}
+
+/* ---------- 데이터 ---------- */
+function buildFromLive(kr, names){
+  var items = {}, ids = Object.keys(C), n = 0;
+  for(var i=0;i<ids.length;i++){
+    var k = ids[i], ko = names && names[k];
+    var fb = (FALLBACK && FALLBACK.items) ? FALLBACK.items[k] : null;
+    var nm = (ko && ko.n) || (fb && fb.n) || ('아이템 #' + k);   /* 이름 파일에 빠져도 행이 사라지지 않게 */
+    var prices = {};
+    for(var j=0;j<HOUSES.length;j++){
+      var h = HOUSES[j];
+      var rm = kr.realms && kr.realms[h.realm];
+      var fr = rm && rm.factions && rm.factions[h.faction];
+      var row = fr && fr[k];
+      if(row && row[0] > 0) prices[h.key] = [Math.round(row[0]), Math.round(row[2] || 0)];
+    }
+    items[k] = {n: nm, c: (ko && ko.c) || '', s: (ko && ko.s) || '', p: prices};
+    n++;
+  }
+  if(!n) throw new Error('도핑 아이템 이름을 찾지 못했습니다');
+  var m = kr.meta || {};
+  return { items: items, meta: { updated: m.updated, updatedKst: m.updated_kst, source: 'Blizzard 공식 경매장 API' } };
+}
+function applyFallback(){
+  if(FALLBACK && FALLBACK.items){
+    ITEMS = FALLBACK.items; META = FALLBACK.meta || {}; MODE = 'fallback';
+  } else {
+    ITEMS = null; META = null; MODE = 'error';
+  }
+  renderAll();
+}
+function load(){
+  if(loading) return;
+  loading = true; lastLoadAt = Date.now();
+  if(MODE === 'loading') renderStatus();
+  Promise.all([
+    fetch(DATA_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('시세 HTTP ' + r.status); return r.json(); }),
+    fetch(NAME_URL, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('이름 HTTP ' + r.status); return r.json(); })
+  ]).then(function(res){
+    loading = false;
+    try {
+      var d = buildFromLive(res[0], res[1]);
+      ITEMS = d.items; META = d.meta; MODE = 'live';
+      renderAll();
+    } catch(e){ applyFallback(); }
+  }).catch(function(){
+    loading = false;
+    applyFallback();
+  });
+}
+
+/* ---------- 공개 훅 (wow-ah 본체에서 호출) ---------- */
+function onShow(){
+  if(!S.house) setHouse();
+  if(MODE === 'loading' && !loading) load();
+  else if(MODE !== 'loading' && !loading && !lastLoadAt) load();
+  else if((MODE === 'fallback' || MODE === 'error') && !loading && Date.now() - lastLoadAt > 10*60*1000) load(); /* 10분 뒤 조용히 재시도 */
+  renderAll();
+}
+function onRealm(r){
+  S.realm = (r === 'pve') ? 'pve' : 'pvp';
+  setHouse();
+  renderAll();
+}
+window.WOW_DOPING_TAB = { show: onShow, onRealm: onRealm, reload: load };
+
+/* ---------- 이벤트 ---------- */
+var root = $('tab-doping');
+if(root){
+  root.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('button, label.dp-row') : null;
+    if(!t) return;
+    if(t.dataset.dpFac){ S.faction = t.dataset.dpFac; setHouse(); S.unchecked = {}; renderAll(); return; }
+    if(t.dataset.dpCls){
+      S.cls = t.dataset.dpCls; S.spec = clsByKey(S.cls).specs[0];
+      S.dual = !!SPECS[S.spec].dualDefault; S.critPin = null; S.unchecked = {};
+      buildSpecBar(); renderAll(); return;
+    }
+    if(t.dataset.dpSpec){
+      S.spec = t.dataset.dpSpec;
+      S.dual = !!SPECS[S.spec].dualDefault; S.critPin = null; S.unchecked = {};
+      renderAll(); return;
+    }
+    if(t.dataset.dpPreset){ S.preset = t.dataset.dpPreset; S.unchecked = {}; renderAll(); return; }
+    if(t.dataset.dpHour){ S.hours = +t.dataset.dpHour; renderAll(); return; }
+    if(t.dataset.dpCrit){ if(S.critPin === t.dataset.dpCrit) S.critPin = null; else S.critPin = t.dataset.dpCrit; S.unchecked = {}; renderAll(); return; }
+    if(t.dataset.dpOpt){
+      var ok = t.dataset.dpOpt;
+      if(ok === 'fire'){ if(S.preset !== 'min') S.fire = !S.fire; }
+      else if(ok === 'dual') S.dual = !S.dual;
+      else if(ok === 'eng') S.eng = !S.eng;
+      else if(ok === 'hyjal') S.hyjal = !S.hyjal;
+      else if(ok === 'weave') S.weave = !S.weave;
+      renderAll(); return;
+    }
+    if(t.id === 'dpJumpBreak'){ var bc = $('dpBreakCard'); if(bc) bc.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if(t.id === 'dpCopyBtn'){ doCopy(); return; }
+    if(t.id === 'dpRetryBtn'){ load(); return; }
+  });
+  root.addEventListener('change', function(e){
+    var el = e.target;
+    if(el && el.matches && el.matches('input[data-dp-row]')){
+      var id = el.dataset.dpRow;
+      if(el.checked) delete S.unchecked[id]; else S.unchecked[id] = true;
+      renderDynamic();
+    }
+  });
+  var w = $('dpWipe');
+  if(w) w.addEventListener('input', function(e){
+    S.wipes = +e.target.value;
+    $('dpWipeVal').textContent = S.wipes + '회';
+    renderDynamic();
+  });
+}
+
+/* ---------- 복사 ---------- */
+var copyTimer = null;
+function doCopy(){
+  var txt = $('dpCopyText').textContent;
+  var btn = $('dpCopyBtn');
+  function ok(done){
+    btn.classList.add('done');
+    btn.textContent = done ? '복사됨 ✓ — 공대 채팅에 붙여넣기' : '복사 실패 — 아래 텍스트를 길게 눌러 복사';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){ btn.classList.remove('done'); btn.textContent = '📋 공대·길드에 공유할 텍스트 복사'; }, 1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ ok(true); }, function(){ ok(fallbackCopy(txt)); });
+  } else { ok(fallbackCopy(txt)); }
+}
+function fallbackCopy(txt){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+    var done = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return done;
+  }catch(err){ return false; }
+}
+
+/* ---------- 시작 ---------- */
+buildControls();
+buildSpecBar();
+S.realm = (window.WOWAH_REALM === 'pve') ? 'pve' : 'pvp';
+S.dual = !!SPECS[S.spec].dualDefault;
+setHouse();
+if(MODE === 'loading') load();
+renderAll();
 })();
 </script>
 <!-- looda:cfg -->
