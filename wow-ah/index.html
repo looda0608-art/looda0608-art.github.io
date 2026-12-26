@@ -1343,7 +1343,8 @@ ADSENSE-HIDE-END: kmong-cta -->
     $("#shareUrl").textContent = location.href;
   }
   function readHash(){
-    var h = location.hash.replace(/^#/,"");
+    // #tab=doping(해시) 우선 · ?tab=doping(쿼리)도 읽음 — 커뮤니티 자동 링크가 # 뒤를 잘라도 탭 직행
+    var h = (location.search.replace(/^\?/,"")+"&"+location.hash.replace(/^#/,"")).replace(/^&+|&+$/g,"");
     if(!h) return;
     h.split("&").forEach(function(kv){
       var p = kv.split("="); var k=p[0], v="";
