@@ -1,0 +1,2922 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>POE2 아이템 제작 가이드 — v3.3 (목표 예시·보유 장비 분리 · 미확인 칸 분리 · 남은 접미 한 칸)</title>
+<meta name="description" content="POE2 1.0 초보자용 아이템 제작 가이드 v3.3. 거래소 웹 드래그 복사본과 인게임 한글 Ctrl+Alt+C 복사본을 붙여넣으면 장비 종류와 베이스를 알아내고, 내 장비는 보유 장비 그대로 보여 주며, 단계마다 재료와 순서를 그림 카드로 보여 줍니다. 한 번 사용은 한 줄 변화만 반영해요.">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style>
+:root{
+  --paper:#F5F3EC; --card:#FFFEFB; --field:#FFFFFF; --ink:#1F2E29; --ink2:#5B6860; --line:#DBDDD2; --tint:#F2F3ED; --plate:#EFEEE4;
+  --forest:#234F46; --mint:#E6EFE6; --gold:#94621F; --sand:#FBF0D8; --sandline:#DEC698;
+  --red:#9D3D2F; --rose:#FFF0EB; --roseline:#E4B9AA; --focus:#B67F22;
+  --prefix:#2F4FA0; --suffix:#7A3E8E; --magic:#2C5FB3; --rare:#B07A1A; --sanct:#8A4A9E; --quest:#C7781E;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,"D2Coding",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--font);word-break:keep-all;overflow-wrap:anywhere}
+button,textarea,input{font:inherit;color:inherit}
+button{touch-action:manipulation}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ── 상단 ── */
+.top{max-width:1180px;margin:0 auto;padding:16px 16px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ic{width:42px;height:42px;flex:none}
+.top h1{font-size:1.32rem;line-height:1.2;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.top h1 .amp{color:var(--gold)}
+.top h1 .v3{display:inline-block;vertical-align:middle;margin-left:4px;font-size:.6em;font-weight:900;border:1.5px solid var(--forest);color:var(--forest);border-radius:6px;padding:1px 6px;letter-spacing:0}
+.top .for{font-size:.82rem;color:var(--ink2)}
+.ver{font:700 .7rem/1.35 var(--mono);border:1.5px solid var(--ink);border-radius:6px;padding:3px 8px;background:var(--card)}
+
+/* ── 배치 ── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px;display:grid;gap:16px}
+.mainGrid{display:grid;gap:16px;min-width:0}
+@media (min-width:1000px){.mainGrid{grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:28px;align-items:start}.input{position:sticky;top:12px;align-self:start}}
+.input{display:grid;gap:10px;min-width:0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9E8DE;padding:4px;border-radius:14px}
+.mode{border:0;border-radius:10px;padding:9px 6px;background:transparent;font-weight:800;font-size:.86rem;line-height:1.2;cursor:pointer;color:var(--ink2);min-height:52px;display:grid;gap:2px;place-items:center}
+.mode small{font-weight:600;font-size:.68rem;opacity:.85}
+.mode.is-on{background:var(--forest);color:#FFFFFF;box-shadow:0 2px 6px #234f4618}
+.role{font-size:.8rem;color:var(--ink2)}
+.field{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px;min-width:0}
+.field label{font-size:.88rem;font-weight:800}
+.field label b{display:inline-block;background:var(--gold);color:#FFFFFF;border-radius:6px;padding:0 7px;margin-right:5px;font-weight:900}
+.field label b.mine{background:var(--forest)}
+.taWrap{position:relative}
+textarea{display:block;width:100%;border:2px solid var(--ink);border-radius:12px;background:var(--field);color:#0F140F;padding:11px 48px 11px 11px;font:600 15px/1.5 var(--mono);resize:vertical}
+#tText{min-height:150px}
+#gText,#sText{min-height:112px}
+@media (max-width:999px){textarea{font-size:16px}}
+.clr{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:10px;border:2px solid #1B1B1B;background:#1B1B1B;color:#FFFFFF;font-size:1.4rem;font-weight:900;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.clr:hover{background:#3B3B3B}
+.clr.sm{width:46px;height:46px;border-radius:11px;font-size:1.55rem;position:static;flex:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--forest);border-radius:11px;background:var(--card);padding:9px 14px;font-weight:800;cursor:pointer;min-height:46px;line-height:1.25;color:var(--forest)}
+.btn.primary{background:var(--forest);color:#FFFFFF;flex:1 1 auto}
+.btn.ghost{border-color:var(--line);color:var(--ink2);font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.samples>span{font-size:.74rem;font-weight:800;color:var(--ink2);flex:0 0 100%}
+.chip{border:1.5px solid var(--ink2);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;min-height:38px;line-height:1.2}
+.chip.v{border-style:dashed}
+.chip.is-on{background:var(--forest);border-color:var(--forest);color:#FFFFFF}
+.note{font-size:.75rem;color:var(--ink2)}
+.try summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--ink2);padding:4px 0}
+.try .samples{margin-top:6px}
+
+/* ── 결과 카드 ── */
+#out{display:grid;gap:14px;min-width:0;scroll-margin-top:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;min-width:0;scroll-margin-top:10px}
+.card>*{min-width:0}
+.eyebrow{font-size:.74rem;font-weight:900;letter-spacing:.05em;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:.7rem;font-weight:800;letter-spacing:0;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px}
+.card h2{font-size:1.14rem;line-height:1.32;font-weight:900;text-wrap:balance}
+.card h3{font-size:.94rem;font-weight:900}
+.card h4{font-size:.86rem;font-weight:900}
+.fine{font-size:.78rem;color:var(--ink2)}
+kbd{font:700 .78em var(--mono);border:1.5px solid var(--ink2);border-bottom-width:3px;border-radius:5px;padding:0 5px;background:var(--tint)}
+.tok{display:block;width:48px;height:48px;flex:none;background:var(--plate);border-radius:12px;padding:2px}
+.howto{list-style:none;padding:0;display:grid;gap:8px}
+.howto li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.howto b{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#FFFFFF;display:grid;place-items:center;font-weight:900}
+.goal{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.afx{font-size:.72rem;font-weight:900;border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;white-space:nowrap;line-height:1.5}
+.afx.p{color:var(--prefix)}.afx.s{color:var(--suffix)}.afx.u{color:#6A726C;border-style:dashed}
+.sub{font-size:.84rem;color:var(--ink2)}
+.caps{display:flex;flex-wrap:wrap;gap:6px}
+.cap{font-size:.74rem;font-weight:900;border-radius:8px;padding:3px 9px;border:1.5px solid var(--line);background:var(--tint)}
+.cap.guess{color:#8A4B00;background:#FFF3D6;border-color:#E0B25A}
+.cap.g5,.cap.sanct{color:#6B3A7A;background:#F5E9F8;border-color:#C9A0D6}
+.cap.ok4{color:var(--forest);background:var(--mint);border-color:#9CC3B4}
+.cap.bad{color:var(--red);background:var(--rose);border-color:var(--roseline)}
+.cap.mis{color:var(--ink2);border-style:dashed}
+.cap.inf{color:#5C5A3A;background:#F6F1DF;border-color:#D8CFA6}
+.opts summary{cursor:pointer;font-weight:800;font-size:.84rem;color:var(--ink2);padding:4px 0;min-height:32px}
+.optlist{display:grid;gap:6px;margin-top:6px}
+.opt{display:flex;gap:8px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;cursor:pointer;font-size:.86rem;min-height:44px;line-height:1.35}
+.opt[aria-pressed="true"]{border:2.5px solid var(--ink);background:var(--sand);font-weight:800}
+.start{border-top:1.5px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:2px solid var(--forest);border-radius:12px;padding:8px 10px;display:flex;gap:10px;align-items:center;min-width:0;background:#FFFFFF}
+.tile.wide{grid-column:1/-1}
+.tile small{display:block;font-size:.72rem;font-weight:800;color:var(--ink2)}
+.tile b{display:block;font-size:1rem;line-height:1.3}
+.memo{font-size:.84rem;background:var(--sand);border-radius:8px;padding:6px 10px}
+.badge{justify-self:start;border-radius:8px;padding:4px 10px;font-weight:900;font-size:.86rem;border:1.5px dashed var(--ink2);background:var(--tint);color:var(--ink2)}
+.badge.imp{border:1.5px solid var(--red);background:var(--rose);color:var(--red)}
+.feats{padding-left:18px;display:grid;gap:3px;font-size:.88rem}
+.box{background:var(--tint);border-radius:10px;padding:10px;display:grid;gap:6px}
+
+/* 내 장비 */
+.gear{border-left-width:8px}
+.gear.k-locked,.gear.k-impossible{border-color:var(--red);background:var(--rose)}
+.gear.k-locked h2,.gear.k-impossible h2{color:var(--red)}
+.gear.k-mismatch,.gear.k-hold,.gear.k-nogoal{border-color:var(--ink2);background:var(--tint)}
+.gear.k-step{border-color:#1E7B68;background:var(--mint)}
+.gear.k-step h2{color:#175C4E}
+.gear.k-done{border-color:#1E7B68;background:var(--mint)}
+.gear.k-done h2{color:#175C4E}
+.facts{font-size:.84rem;font-weight:700}
+.cmp summary{cursor:pointer;font-weight:800;font-size:.84rem;padding:4px 0;min-height:32px}
+.cmp ol{list-style:none;padding:0;margin-top:6px;display:grid;gap:8px}
+.cmp li{display:grid;grid-template-columns:26px 1fr;gap:0 8px;font-size:.84rem}
+.cmp li b{grid-row:span 2;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink2);display:grid;place-items:center;font-size:.76rem}
+.cmp .res{font-weight:900;color:var(--ink2)}
+.cmp .res.yes{color:#175C4E}
+
+/* 경로 */
+.route{scroll-margin-top:10px}
+.notice{font-size:.82rem;background:var(--sand);border-radius:8px;padding:6px 10px}
+.strip{list-style:none;padding:4px 0 0;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
+.strip li{position:relative;text-align:center;min-width:0}
+.strip li+li::before{content:"";position:absolute;top:16px;right:50%;width:100%;height:2px;background:var(--line)}
+.strip li.is-lock::before{background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 10px)}
+.strip button{position:relative;z-index:1;background:none;border:0;padding:0 1px 2px;width:100%;cursor:pointer;display:grid;justify-items:center;gap:3px}
+.strip button:disabled{cursor:default}
+.strip .n{width:32px;height:32px;border-radius:50%;border:2px solid var(--ink2);background:var(--card);display:grid;place-items:center;font-weight:900;font-size:.88rem}
+.strip .t{font-size:.68rem;font-weight:700;color:var(--ink2);line-height:1.2}
+.strip .g{font-size:.64rem;font-weight:900;line-height:1.2}
+.strip .is-view .n{background:var(--forest);border-color:var(--forest);color:#FFFFFF;transform:scale(1.14)}
+.strip .is-view .t{color:var(--ink);font-weight:900}
+.strip .is-here .n{box-shadow:0 0 0 3px var(--card),0 0 0 6px #1E7B68}
+.strip .is-here .g{color:#175C4E}
+.strip .is-stop .n{background:var(--red);border-color:var(--red);color:#FFFFFF}
+.strip .is-stop .g{color:var(--red)}
+.strip .is-lock .n{border-style:dashed;opacity:.55}
+.strip .is-lock .t,.strip .is-lock .g{opacity:.75}
+.strip .is-done .n{background:var(--mint);border-color:#1E7B68;color:#175C4E}
+.status{font-size:.8rem;font-weight:800;color:var(--ink2);text-align:center}
+
+/* 라이브 누적 미리보기 */
+.live{border:2.5px solid #8B8F86;border-radius:16px;background:#FAF9F4;padding:10px 12px 8px;display:grid;gap:6px;min-width:0;scroll-margin-top:10px}
+.live.r-magic{border-color:var(--magic)}
+.live.r-rare{border-color:var(--rare);box-shadow:inset 0 0 0 2px #F3E2B8}
+.live.r-sanct{border-color:var(--sanct);box-shadow:inset 0 0 0 2px #E3C9EC}
+.live-top{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.72rem;font-weight:900}
+.live-k{color:var(--ink2);letter-spacing:.04em}
+.live-rare{border:1.5px solid currentColor;border-radius:999px;padding:0 8px}
+.r-normal .live-rare{color:#5F665F}.r-magic .live-rare{color:var(--magic)}.r-rare .live-rare{color:var(--rare)}.r-sanct .live-rare{color:var(--sanct)}
+.live-slots{margin-left:auto;font-size:.78rem;color:var(--ink)}
+.live-stop{color:var(--red);border:1.5px solid var(--red);background:var(--rose);border-radius:8px;padding:0 7px}
+.live-step{color:var(--ink2);font-weight:800}
+.live-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.live-name{font-size:1.04rem;font-weight:900;letter-spacing:-.01em}
+.r-magic .live-name{color:var(--magic)}.r-rare .live-name{color:var(--rare)}.r-sanct .live-name{color:var(--sanct)}
+.live-ilvl{font-size:.76rem;color:var(--ink2);font-weight:700}
+.live-grp{display:grid;grid-template-columns:50px minmax(0,1fr);gap:6px;align-items:start}
+.lg-h{font-size:.74rem;font-weight:900;padding-top:3px}
+.lg-h.p{color:var(--prefix)}.lg-h.s{color:var(--suffix)}
+.lg-list{display:grid;gap:3px}
+.lli{font-size:.82rem;line-height:1.35;border:1px solid #E3E1D2;border-radius:7px;padding:3px 7px;background:#FFFFFF;display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
+.lli .ltx{min-width:0}
+.lli.empty{border-style:dashed;background:transparent;color:#8A8F86;font-size:.74rem;min-height:26px;align-items:center}
+.lli.goal{border-color:#C9B77A;background:#FFF8DE;font-weight:800}
+.lli.new{border-color:#4C8C79;box-shadow:0 0 0 2px #D7ECE3}
+.nbadge{font-size:.62rem;font-weight:900;border-radius:999px;padding:0 6px;background:#237A5E;color:#FFFFFF;white-space:nowrap}
+.nbadge.chg{background:#8A4A9E}
+.r-sanct .lli.goal{border-color:#B98BCB;background:#F7EDFA}
+.live-sanct{justify-self:center;margin-top:2px;font-weight:900;font-size:.86rem;letter-spacing:.22em;color:var(--quest);border-bottom:2px solid var(--quest);padding:0 12px 1px}
+.live-note{font-size:.7rem;color:var(--ink2);text-align:center}
+
+/* 단계 카드 */
+.step{border:2.5px solid var(--forest);border-radius:16px;overflow:hidden;background:var(--card);scroll-margin-top:10px}
+.step>header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--forest);color:#FFFFFF}
+.step .num{font-weight:900;font-size:2rem;line-height:1}
+.step .of{font-size:.72rem;font-weight:800;opacity:.85}
+.step h3{font-size:1.16rem;line-height:1.25;flex:1}
+.step .mode-tag{font-size:.7rem;font-weight:900;border:1.5px solid currentColor;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rows{display:grid}
+.row{display:grid;gap:4px;padding:10px 14px;border-top:1.5px solid var(--line)}
+.row:first-child{border-top:0}
+.row dt{font-size:.76rem;font-weight:900;letter-spacing:.08em;color:var(--ink2)}
+@media (min-width:560px){.row{grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}.row dt{padding-top:3px}}
+.r-act{background:var(--tint)}
+.acts{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.act{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:8px 10px 8px 8px;min-width:0}
+.ord{font-weight:900;font-size:1.5rem;line-height:1}
+.acttx{min-width:0;flex:1 1 150px}
+.act .mat{display:block;font-weight:900;font-size:1.02rem;line-height:1.25}
+.act .verb{display:block;font-weight:800;font-size:.9rem;color:var(--prefix)}
+.tchips{display:inline-flex;gap:3px;background:#ECEBE0;border-radius:999px;padding:2px;flex:none}
+.tchip{border:1.5px solid transparent;background:transparent;border-radius:999px;padding:4px 9px;font-size:.74rem;font-weight:900;cursor:pointer;color:var(--ink2);min-height:34px;line-height:1.05;display:grid;place-items:center}
+.tchip small{display:block;font-size:.58rem;font-weight:800;opacity:.85;line-height:1}
+.tchip.is-on{background:var(--forest);color:#FFFFFF}
+.nx{align-self:flex-start;margin-left:22px;font-weight:900;font-size:1.2rem;line-height:1;transform:rotate(90deg)}
+@media (min-width:560px){.acts{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}.nx{align-self:center;margin:0;transform:none}.act{flex:1 1 260px}}
+.tiernotes{display:grid;gap:3px;margin-top:6px}
+.tnote{font-size:.76rem;color:var(--ink2);background:var(--tint);border-radius:8px;padding:4px 8px;border:1px solid var(--line)}
+.tnote.dim{border-style:dashed;background:transparent}
+.r-pre{background:var(--rose)}
+.r-pre dt,.r-pre dd{color:var(--red);font-weight:900}
+.was{color:var(--ink2)}
+.to{font-weight:900;margin:0 4px}
+.now{background:var(--sand);color:var(--ink);padding:2px 7px;border-radius:6px;font-weight:900;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.r-warn dd{color:#8A4B00;font-weight:800}
+.r-warn{background:#FFF7E6}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 8px;border-top:1.5px solid var(--line)}
+.btn.ok{background:var(--forest);color:#FFFFFF;border-color:var(--forest)}
+.btn.diff{border-color:var(--red);color:var(--red)}
+.step .fine{padding:0 14px 8px}
+.step .navrow{display:flex;gap:8px;padding:0 14px 12px}
+.step .navrow .btn{min-height:40px;padding:6px 12px;font-size:.82rem}
+
+.stopcard,.endcard{border:2.5px solid var(--red);border-radius:16px;background:var(--card);padding:14px;display:grid;gap:10px;scroll-margin-top:10px}
+.stopcard h3{font-size:1.14rem;color:var(--red)}
+.stopcard label{font-weight:900;font-size:.92rem}
+.endcard{border-color:var(--forest)}
+.endcard h3{font-size:1.14rem}
+.msg{color:var(--red);font-weight:800;font-size:.86rem}
+.link{justify-self:start;background:none;border:0;padding:6px 0;font-size:.84rem;font-weight:700;color:var(--ink2);text-decoration:underline;cursor:pointer;min-height:36px}
+
+.rinfo summary{cursor:pointer;font-weight:800;font-size:.84rem;color:var(--ink2);padding:4px 0;min-height:32px}
+.in{display:grid;gap:10px;padding:8px 0 4px}
+.kv{display:grid;gap:6px;font-size:.84rem}
+.kv dt{font-weight:900;font-size:.74rem;color:var(--ink2)}
+.in ul,.in ol.plain{padding-left:18px;display:grid;gap:4px;font-size:.86rem}
+.tiers{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+.tiers th,.tiers td{border-bottom:1.5px solid var(--line);padding:5px 6px;text-align:left}
+.tiers th{font-size:.72rem;color:var(--ink2)}
+.tiers tr.top td{font-weight:900;background:var(--sand)}
+.tiers .cut{display:block;font-size:.68rem;color:var(--ink2);font-weight:700}
+code{font:600 .8em var(--mono)}
+
+/* 접어 둔 자료 */
+.more,.moreStatic{display:grid;gap:8px;min-width:0}
+.more>details,.moreStatic>details{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;min-width:0}
+.more>details>summary,.moreStatic>details>summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:46px;font-size:.94rem}
+.more>details>summary small,.moreStatic>details>summary small{font-weight:700;color:var(--ink2)}
+.lr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side{border:2px solid currentColor;border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start;min-width:0}
+.side.p{color:var(--prefix)}.side.s{color:var(--suffix)}
+.side h4 small{display:block;font-weight:700}
+.side ol{list-style:none;padding:0;display:grid;gap:4px}
+.side li{border:1.5px dashed currentColor;border-radius:8px;padding:5px 6px;font-size:.76rem;min-height:32px}
+.side li.goal{border-style:solid;background:var(--sand);color:var(--ink);font-weight:900}
+.side .om{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--ink)}
+.side .om .tok{width:34px;height:34px;border-radius:9px}
+.lines{list-style:none;padding:0;display:grid;gap:5px;font-size:.84rem}
+.lines li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+
+/* 재료 사전 */
+.quicktip{font-size:.8rem;color:var(--ink2);background:var(--tint);border-radius:8px;padding:6px 10px}
+.quicktip b{color:var(--ink)}
+.searchbar{display:flex;gap:8px;align-items:center}
+#q{flex:1 1 auto;min-width:0;width:100%;border:2px solid #1B1B1B;border-radius:12px;background:#FFFFFF;color:#0F140F;padding:10px 12px;font:800 17px/1.3 var(--font);min-height:48px}
+#q::placeholder{color:#8A8F86;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.mcount{font-size:.8rem;color:var(--ink2)}
+.mgrid{display:grid;gap:10px}
+@media (min-width:900px){.mgrid{grid-template-columns:1fr 1fr}}
+.mcard{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;background:#FFFFFF;min-width:0}
+.mcard.need{border-style:dashed;background:var(--tint)}
+.mh{display:flex;gap:8px;align-items:center;min-width:0}
+.tokx{width:38px;height:38px;flex:none;background:var(--plate);border-radius:10px;padding:2px}
+.mt{min-width:0;flex:1 1 auto;display:grid}
+.mko{font-size:.9rem;font-weight:900;line-height:1.3}
+.men{font-size:.7rem;color:var(--ink2);font-weight:700}
+.mtag{font-size:.64rem;font-weight:900;border-radius:999px;padding:1px 7px;white-space:nowrap;border:1.5px solid currentColor}
+.mtag.ok{color:#175C4E}.mtag.need{color:#8A4B00}
+.mone{font-size:.84rem;line-height:1.45}
+.mrow{font-size:.78rem;color:var(--ink2)}
+.mrow .lab,.mwarn .lab{display:inline-block;font-size:.66rem;font-weight:900;border-radius:5px;padding:0 5px;margin-right:5px;background:var(--tint);color:var(--ink2)}
+.mwarn{font-size:.78rem;color:#8A4B00;background:#FFF7E6;border-radius:8px;padding:4px 8px}
+.empty2{font-size:.84rem;color:var(--ink2);border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center}
+.q0{display:block;margin-top:4px;font-size:.76rem;opacity:.85}
+.foot{max-width:1180px;margin:0 auto;padding:0 16px 28px;font-size:.74rem;color:var(--ink2)}
+
+/* v3.1 — 특수 태그 · 응급처치 */
+.cap.spec{color:#4A2370;background:#F3E8FA;border-color:#B991D6}
+.cap.fx{color:#7A5300;background:#FFF4CC;border-color:#D2A83E}
+.badge.spec{border:1.5px solid #5B2A86;background:#F3E8FA;color:#4A2370}
+.specbox{border:1.5px solid #B991D6;background:#FAF4FE}
+.specbox h3{color:#4A2370}
+.taglist{list-style:none;padding:0;display:grid;gap:6px}
+.taglist li{border:1.5px solid var(--line);border-radius:9px;padding:6px 9px;background:#FFFFFF;font-size:.82rem;line-height:1.45}
+.taglist b{display:block;font-size:.82rem;color:#4A2370;font-weight:900}
+.taglist .ex{display:block;font-size:.74rem;color:var(--ink2);margin-top:2px}
+.lli.fx{border-color:#C79A2E;background:#FFF6D8;box-shadow:inset 0 0 0 1px #E4C167}
+.nbadge.fx{background:#A86E12}
+.afx.fx{color:#7A5300;border-color:#C79A2E;background:#FFF4CC}
+.lines li.fx{background:#FFF6D8;border-radius:6px;padding:2px 4px}
+.rescue{border-top:1.5px solid var(--line);padding-top:12px;display:grid;gap:8px;min-width:0}
+.rescue>h4{font-size:.94rem;font-weight:900}
+.rescue-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rtab{border:2px solid var(--ink2);border-radius:10px;background:var(--card);padding:7px 8px;cursor:pointer;text-align:left;display:grid;gap:2px;min-height:50px;min-width:0;line-height:1.25;font-weight:800;font-size:.8rem}
+.rtab small{font-size:.68rem;font-weight:700;color:var(--ink2)}
+.rtab[aria-pressed="true"]{border-color:#5B2A86;background:#F3E8FA;color:#3E1C66}
+.rtab[aria-pressed="true"] small{color:#5B2A86}
+.rescue-panel{border:2px solid #5B2A86;background:#FCF8FF;border-radius:12px;padding:10px;display:grid;gap:8px;min-width:0}
+.rescue-panel h4{font-size:.92rem;font-weight:900;color:#3E1C66}
+.rescue-panel .rnote{font-size:.78rem;color:var(--ink2)}
+.rescue-panel .rnote b{color:var(--ink)}
+.rrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:11px;padding:8px;background:#FFFFFF;min-width:0}
+.rrow .tok{width:44px;height:44px}
+.rrow .rarrow{font-weight:900;color:var(--ink2);flex:none}
+.rrow .rtx{flex:1 1 170px;min-width:0;display:grid;gap:2px;font-size:.8rem}
+.rrow .rtx b{font-size:.88rem;line-height:1.3}
+.rwarn{font-size:.84rem;font-weight:800;color:#8A2B2B;background:#FFF0EB;border:1.5px solid var(--roseline);border-radius:9px;padding:7px 9px}
+
+/* v3.2 — 감사 수리: 보유 장비 분리 · 1회 1줄 · 단일 판정 · 정직한 멈춤 */
+.live .lli.ex{border-style:dashed;border-color:#B991D6;background:#FBF6FF}
+.nbadge.ex{background:#6B3A9A}
+.nbadge.goalb{background:#94621F}
+.nbadge.u{background:#6A726C}
+.nbadge.cow{background:#7A3E2E}
+.live .lli.goaldiff{border-color:#C9B77A;background:#FFF8DE}
+.lg-h.u{color:#6A726C}
+.live .lli.u{border-style:dashed;background:#F2F3ED;color:#5B6860}
+.live .lli.u .nbadge{margin-left:auto}
+.rescue > h4 small{display:block;font-size:.74rem;font-weight:700;color:#8A2B2B}
+.rescue-panel.blocked{border-color:var(--red);background:#FFF7F4}
+.rescue-panel.blocked h4{color:var(--red)}
+.haltcard{border:2.5px solid var(--ink2);border-radius:16px;background:var(--card);padding:14px;display:grid;gap:10px;scroll-margin-top:10px}
+.haltcard h3{font-size:1.12rem;line-height:1.3}
+.stopjudge{font-size:.84rem;font-weight:700;background:var(--tint);border-radius:8px;padding:6px 9px}
+.rep{font-size:.78rem;font-weight:800;color:#8A4B00;background:#FFF3D6;border-radius:8px;padding:4px 8px;margin-top:6px}
+.r-ev{background:var(--tint)}
+.r-ev dd{font-size:.78rem}
+.ownpath{border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.ownpath summary{cursor:pointer;font-weight:800;font-size:.84rem;padding:8px 0;min-height:40px}
+.startCard{border-left-width:8px;border-left-color:var(--forest)}
+.needGoal{border-left-width:8px;border-left-color:var(--gold)}
+.strip .is-here .n{box-shadow:0 0 0 2px var(--card),0 0 0 4px #1E7B68}
+.strip .is-here .t{margin-top:3px}
+.matchips-wrap{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px;background:var(--card)}
+.mc-head{font-size:.82rem;font-weight:900}
+.mc-note{font-weight:700;font-size:.74rem;color:var(--ink2)}
+.matchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px 2px 3px;font-size:.8rem;font-weight:800;background:#FFFFFF;line-height:1.2}
+.mchip .tok{width:26px;height:26px;border-radius:8px;padding:1px}
+
+/* v3.3 — 목표 예시·보유 장비 분리 · 줄 출처 · 조건 구분 · 선택 안내 */
+.live .lli.o{border-style:dashed;border-color:#9DB2C4;background:#F3F7FB;color:#40566B}
+.nbadge.o{background:#4E6E8A}
+.lg-h.o{color:#4E6E8A;font-size:.66rem}
+.conds{margin-top:6px;display:grid;gap:3px;font-size:.78rem;color:var(--ink2)}
+.conds p{margin:0}
+.conds b{display:inline-block;margin-right:6px;font-size:.68rem;font-weight:900;border-radius:5px;padding:0 5px;background:var(--tint);color:var(--ink)}
+.refnote{margin:10px 14px 0;font-size:.82rem;font-weight:800;color:#8A4B00;background:#FFF3D6;border:1.5px dashed #E0B25A;border-radius:8px;padding:6px 9px}
+.refstep header{background:#6A726C}
+.choice.three{grid-template-columns:1fr 1fr}
+.choice.three .btn.ok:first-child,.choice.three .btn.ok:nth-child(2){grid-column:span 1}
+.altbox{border-top:1.5px solid var(--line);padding:10px 14px 0}
+.altbtn{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font-weight:900;font-size:.86rem;cursor:pointer;min-height:44px;line-height:1.3}
+.altbtn small{display:block;font-weight:700;font-size:.72rem;color:var(--ink2)}
+.altpanel{border:1.5px solid var(--sandline);background:#FFFDF5;border-radius:10px;padding:10px;display:grid;gap:8px;margin-top:6px}
+.altitem h4{font-size:.9rem}
+.altdl{display:grid;gap:4px;font-size:.8rem}
+.altdl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px}
+.altdl dt{font-weight:900;font-size:.72rem;color:var(--ink2)}
+.altmats{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.altmats .tok{width:28px;height:28px;border-radius:8px;padding:1px}
+.goaldone{border-color:var(--forest)}
+</style>
+</head>
+<body>
+
+<!-- 자체 제작 인라인 SVG 아이콘 (외부 이미지 0) -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="ic-base" viewBox="0 0 48 48">
+    <rect x="4" y="4" width="40" height="40" rx="10" fill="#EEEDE4" stroke="#7C8377" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="M24 11l5.5 5.5L24 22l-5.5-5.5z" fill="#FFFFFF" stroke="#7C8377" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 22v15" stroke="#7C8377" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M19.5 38h9" stroke="#7C8377" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-trans" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#7FA3D6" stroke="#1F3555" stroke-width="2.5"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M14 27c3-6 8-8 12-4 3 3 7 2 8-2" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M32 14l2.5 6-6 .5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="18" cy="31" r="2" fill="#FFFFFF" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-aug" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#4FA9B5" stroke="#13444C" stroke-width="2.5"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <path d="M24 15v18M15 24h18" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="24" cy="24" r="3" fill="#FFFFFF" opacity=".25"/>
+  </symbol>
+  <symbol id="ic-regal" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#3E66B8" stroke="#1A2C59" stroke-width="2.5"/>
+    <path d="M7.6 28a17 17 0 0 0 32.8 0c-5 2.5-10.8 4-16.4 4s-11.4-1.5-16.4-4z" fill="#E2B23C"/>
+    <path d="M13.5 22l5 4 5.5-8 5.5 8 5-4-2 10.5H15.5z" fill="#F7D46A" stroke="#5E3D0C" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M13 19a17 17 0 0 1 6.5-8.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="ic-exalt" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#E9B93A" stroke="#6B4A0B" stroke-width="2.5"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    <g fill="#FFF3C4" stroke="#6B4A0B" stroke-width="1.6">
+      <ellipse cx="17.5" cy="18.5" rx="4.6" ry="5.6"/>
+      <ellipse cx="30.5" cy="18.5" rx="4.6" ry="5.6"/>
+      <ellipse cx="24" cy="30.5" rx="4.6" ry="5.6"/>
+    </g>
+    <g fill="#6B4A0B">
+      <circle cx="16" cy="17.5" r="1"/><circle cx="19" cy="17.5" r="1"/>
+      <circle cx="29" cy="17.5" r="1"/><circle cx="32" cy="17.5" r="1"/>
+      <circle cx="22.5" cy="29.5" r="1"/><circle cx="25.5" cy="29.5" r="1"/>
+    </g>
+  </symbol>
+  <symbol id="ic-divine" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#E8E6DC" stroke="#5A5646" stroke-width="2.5"/>
+    <path d="M24 7a17 17 0 0 1 0 34z" fill="#D9AE49"/>
+    <g fill="#FFFFFF" stroke="#5A5646" stroke-width="1.6">
+      <ellipse cx="16" cy="24" rx="4.8" ry="6.4"/>
+      <ellipse cx="31" cy="24" rx="4.8" ry="6.4"/>
+    </g>
+    <g fill="#5A5646">
+      <circle cx="14.5" cy="23" r="1"/><circle cx="17.5" cy="23" r="1"/>
+      <circle cx="29.5" cy="23" r="1"/><circle cx="32.5" cy="23" r="1"/>
+    </g>
+    <g fill="none" stroke="#5A5646" stroke-width="1.4" stroke-linecap="round">
+      <path d="M13.5 27.5c1.3 1 2.7 1 4 0M27.5 27.5c1.3 1 2.7 1 4 0"/>
+    </g>
+  </symbol>
+  <symbol id="ic-chaos" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#4A4E58" stroke="#14161B" stroke-width="2.5"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity=".35"/>
+    <path d="M14 18l5.5 2M34 18l-5.5 2" stroke="#C9A94A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="17.5" cy="24.5" r="2.2" fill="#E8C45A"/><circle cx="30.5" cy="24.5" r="2.2" fill="#E8C45A"/>
+    <path d="M16 34l3-3 2.5 2.5L24 31l2.5 2.5L29 31l3 3" fill="none" stroke="#C9A94A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-alch" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#C98A3A" stroke="#5B370E" stroke-width="2.5"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <path d="M24 13c5 6 8 9 8 13a8 8 0 0 1-16 0c0-4 3-7 8-13z" fill="#FFE2A6" stroke="#7A4B12" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24 22c2 2.5 3.3 4 3.3 5.8a3.3 3.3 0 0 1-6.6 0c0-1.8 1.3-3.3 3.3-5.8z" fill="#C98A3A"/>
+  </symbol>
+  <symbol id="ic-chance" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#5E9A6B" stroke="#1F4428" stroke-width="2.5"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <path d="M24 12l3 8.5 8.5 3-8.5 3-3 8.5-3-8.5-8.5-3 8.5-3z" fill="#F5D76E" stroke="#5C4A10" stroke-width="1.8" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-annul" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#564E86" stroke="#1F1A3A" stroke-width="2.5"/>
+    <circle cx="24" cy="24" r="10" fill="none" stroke="#C9BDF5" stroke-width="3"/>
+    <path d="M17 24h14" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+  <symbol id="ic-vaal" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#9E2F2A" stroke="#3E0C0A" stroke-width="2.5"/>
+    <path d="M12 24c4-6 8-9 12-9s8 3 12 9c-4 6-8 9-12 9s-8-3-12-9z" fill="#F4D9C4" stroke="#3E0C0A" stroke-width="2"/>
+    <ellipse cx="24" cy="24" rx="3.2" ry="6" fill="#3E0C0A"/>
+    <circle cx="24" cy="21.5" r="1.3" fill="#FFD966"/>
+  </symbol>
+  <symbol id="ic-mirror" viewBox="0 0 48 48">
+    <circle cx="24" cy="19" r="12" fill="#DCE7F0" stroke="#3D5066" stroke-width="2.5"/>
+    <circle cx="24" cy="19" r="7.5" fill="#F7FBFF" stroke="#8FB0CC" stroke-width="1.6"/>
+    <path d="M20 14a6 6 0 0 1 8 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 31v9" stroke="#3D5066" stroke-width="4" stroke-linecap="round"/>
+    <path d="M19 41h10" stroke="#3D5066" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-fracture" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#3D8FC4" stroke="#123650" stroke-width="2.5"/>
+    <path d="M25 7l-6 14 8 4-5 16" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M24 8a16 16 0 0 0-14 8.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+  </symbol>
+  <symbol id="ic-omen" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#4A3D6E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#6B5AA6" stroke="#2A2148" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#9C8AD6" opacity=".7"/>
+    <circle cx="24" cy="27" r="4" fill="#E9D58C" stroke="#2A2148" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="ic-omen-l" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#4A3D6E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#5B4C9E" stroke="#241D44" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#9C8AD6" opacity=".7"/>
+    <path d="M31 28H17m5.5-5.5L17 28l5.5 5.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-omen-r" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#4A3D6E" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#5B4C9E" stroke="#241D44" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#9C8AD6" opacity=".7"/>
+    <path d="M17 28h14m-5.5-5.5L31 28l-5.5 5.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-omen-s" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#6E3D2A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#8C3E6E" stroke="#3D1430" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#D08BC0" opacity=".55"/>
+    <path d="M24 19l2.8 5.6 6.2.9-4.5 4.4 1.1 6.1L24 33.1 18.4 36l1.1-6.1L15 25.5l6.2-.9z" fill="#FFD97A" stroke="#5A3A0E" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-scroll" viewBox="0 0 48 48">
+    <rect x="11" y="8" width="26" height="32" rx="4" fill="#EFE2BC" stroke="#6B5520" stroke-width="2.5"/>
+    <path d="M17 17h14M17 23h14M17 29h9" stroke="#6B5520" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-tier-g" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#6E9BCB" stroke="#1C3552" stroke-width="2.5"/>
+    <path d="M15 27l9-8 9 8M15 35l9-8 9 8" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-tier-p" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="17" fill="#D9A93C" stroke="#5A3E0A" stroke-width="2.5"/>
+    <path d="M24 11l3.6 7.8 8.4 1-6.2 5.8 1.7 8.4L24 30l-7.5 4 1.7-8.4-6.2-5.8 8.4-1z" fill="#FFF1BF" stroke="#5A3E0A" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="24" cy="24" r="2.6" fill="#D9A93C"/>
+  </symbol>
+  <symbol id="ic-essence" viewBox="0 0 48 48">
+    <path d="M20 6h8v8l7 10v13a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V24l7-10z" fill="#CBE7EA" stroke="#1E5158" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M15 28c6-3 12 3 18 0v9a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z" fill="#57A9B8" opacity=".8"/>
+    <rect x="19" y="4" width="10" height="4" rx="1.6" fill="#1E5158"/>
+  </symbol>
+  <symbol id="ic-bone" viewBox="0 0 48 48">
+    <g transform="rotate(-35 24 24)">
+      <path d="M14 24h20" stroke="#E9E2D0" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="12" cy="20" r="4" fill="#E9E2D0"/><circle cx="12" cy="28" r="4" fill="#E9E2D0"/>
+      <circle cx="36" cy="20" r="4" fill="#E9E2D0"/><circle cx="36" cy="28" r="4" fill="#E9E2D0"/>
+      <g fill="none" stroke="#5C5543" stroke-width="2">
+        <path d="M14 24h20"/>
+        <circle cx="12" cy="20" r="4"/><circle cx="12" cy="28" r="4"/><circle cx="36" cy="20" r="4"/><circle cx="36" cy="28" r="4"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="ic-tree" viewBox="0 0 48 48">
+    <path d="M24 42V24" stroke="#5A3E1E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24 26C15 24 11 17 13 10c7 0 12 5 11 16zM24 26c9-2 13-9 11-16-7 0-12 5-11 16z" fill="#7DB37A" stroke="#264A26" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M17 42h14" stroke="#5A3E1E" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-rune" viewBox="0 0 48 48">
+    <path d="M24 5l15 8v22l-15 8-15-8V13z" fill="#B9C7D6" stroke="#33465B" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 13v22M24 15l7 6-7 4M24 22l-7 6" fill="none" stroke="#33465B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-socket" viewBox="0 0 48 48">
+    <path d="M24 7l15 9v16l-15 9-15-9V16z" fill="#E8E3D2" stroke="#5A5344" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="24" cy="24" r="7.5" fill="#9CC3E0" stroke="#2E4E68" stroke-width="2.4"/>
+    <path d="M20 21a5.5 5.5 0 0 1 6-2.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-flux" viewBox="0 0 48 48">
+    <path d="M24 6c8 10 13 16 13 23a13 13 0 0 1-26 0c0-7 5-13 13-23z" fill="#7FC4D8" stroke="#1E4A5C" stroke-width="2.5"/>
+    <path d="M18 30a6 8 0 0 0 6 8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-alloy" viewBox="0 0 48 48">
+    <path d="M9 30l15-20 15 20z" fill="#C9C2A6" stroke="#4C452C" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M9 38h30" stroke="#4C452C" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M18 28l6-8 6 8" fill="none" stroke="#4C452C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-shot" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="16" fill="#E6DFC8" stroke="#5E573F" stroke-width="2.5"/>
+    <circle cx="24" cy="24" r="9" fill="none" stroke="#5E573F" stroke-width="2" stroke-dasharray="3 3"/>
+  </symbol>
+  <symbol id="ic-omen-al" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#43254F" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#4E2A78" stroke="#22123A" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#9B7DC9" opacity=".65"/>
+    <path d="M31 25H17m5.5-5.5L17 25l5.5 5.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 36h16" stroke="#FFD5DC" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2.5 3"/>
+  </symbol>
+  <symbol id="ic-omen-ar" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#43254F" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#4E2A78" stroke="#22123A" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#9B7DC9" opacity=".65"/>
+    <path d="M17 25h14m-5.5-5.5L31 25l-5.5 5.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 36h16" stroke="#FFD5DC" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2.5 3"/>
+  </symbol>
+  <symbol id="ic-omen-ax" viewBox="0 0 48 48">
+    <path d="M15 5c3 5 6 7 9 7s6-2 9-7" fill="none" stroke="#43254F" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 12c8 5 13 11 13 19a13 13 0 0 1-26 0c0-8 5-14 13-19z" fill="#4E2A78" stroke="#22123A" stroke-width="2.5"/>
+    <path d="M24 12c-8 5-13 11-13 19a13 13 0 0 0 13 13z" fill="#9B7DC9" opacity=".65"/>
+    <path d="M17 24l14 14M31 24L17 38" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg class="brand-ic" aria-hidden="true" viewBox="0 0 48 48"><use href="#ic-regal"></use></svg>
+    <div>
+      <h1>POE2 아이템 제작 가이드 <span class="v3">v3.3</span></h1>
+      <p class="for">POE2 1.0 초보자용 · 재료와 순서만 그림으로</p>
+    </div>
+  </div>
+  <p class="ver" id="ver">POE2 1.0 · Conquerors of Wraeclast · 1.0.1 · 확인일 2026-12-27</p>
+</header>
+
+<div class="wrap">
+ <div class="mainGrid">
+  <section class="input" aria-label="아이템 붙여넣기">
+    <div class="modes" role="group" aria-label="붙여넣은 글자의 역할">
+      <button type="button" class="mode is-on" id="modeTarget" data-act="mode" data-mode="target" aria-pressed="true">이런 아이템 만들기<small>붙여넣은 매물 = 목표</small></button>
+      <button type="button" class="mode" id="modeGear" data-act="mode" data-mode="gear" aria-pressed="false">내 장비에서 이어 만들기<small>지금 든 장비 = 현재 상태</small></button>
+    </div>
+    <p class="role" id="roleNote">붙여넣은 매물은 목표로만 써요. 내 제작 진도로 보지 않아요.</p>
+
+    <div class="field" id="tField">
+      <label for="tText"><b>제작 아이템</b> · 만들고 싶은 완성품</label>
+      <div class="taWrap">
+        <textarea id="tText" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="거래소 웹 카드는 글자 전체를 드래그 → Ctrl+C, 인게임은 아이템에 마우스를 올리고 Ctrl+C(고급은 Ctrl+Alt+C) → 이 칸에 Ctrl+V"></textarea>
+        <button type="button" class="clr" data-act="clearT" aria-label="목표 칸 지우기" title="지우기">×</button>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn primary" data-act="runT">이 매물을 목표로 해부하기</button>
+      </div>
+      <div class="samples">
+        <span>실물 샘플 · 누르면 목표 칸에 들어가요</span>
+        <button type="button" class="chip" data-act="sample" data-k="w5" data-into="t">웹 드래그 +5 · Grim Gnarl</button>
+        <button type="button" class="chip" data-act="sample" data-k="w4" data-into="t">웹 드래그 +4 · Rage Blow</button>
+        <button type="button" class="chip" data-act="sample" data-k="k1" data-into="t">한글 Ctrl+Alt+C · Foe Weaver</button>
+        <button type="button" class="chip" data-act="sample" data-k="s1" data-into="t">① +5 축성 셉터</button>
+        <button type="button" class="chip" data-act="sample" data-k="s2" data-into="t">② +6 P2+P2 미러 셉터</button>
+        <button type="button" class="chip" data-act="sample" data-k="s3" data-into="t">③ 빈칸 있는 중급 레어</button>
+      </div>
+      <p class="note">실물 3종(Grim Gnarl · Rage Blow · Foe Weaver)은 1.0 거래소 웹 카드와 인게임 한글 고급 복사에서 그대로 옮긴 글자예요. ①은 거래소 복사 형식, ②는 실측 매물 Mind Bane, ③은 대조용 글자예요.</p>
+    </div>
+
+    <div class="field" id="gField" hidden>
+      <label for="gText"><b class="mine">내 장비</b> · 지금 작업 중인 아이템</label>
+      <div class="taWrap">
+        <textarea id="gText" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="내 장비에 마우스를 올리고 Ctrl+C → 이 칸에 Ctrl+V (거래소 웹 카드 드래그 복사도 돼요)"></textarea>
+        <button type="button" class="clr" data-act="clearG" aria-label="내 장비 칸 지우기" title="지우기">×</button>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn primary" data-act="runG">내 장비로 현재 단계 확인</button>
+      </div>
+      <p class="note">비워 두면 처음부터 경로를 미리 봐요. 목표는 그대로 남아요.</p>
+      <div class="samples">
+        <span>같은 샘플을 내 장비 칸에 넣어 보기</span>
+        <button type="button" class="chip" data-act="sample" data-k="w5" data-into="g">웹 드래그 +5 · Grim Gnarl</button>
+        <button type="button" class="chip" data-act="sample" data-k="k1" data-into="g">한글 Ctrl+Alt+C · Foe Weaver</button>
+        <button type="button" class="chip" data-act="sample" data-k="s1" data-into="g">① +5 축성 셉터</button>
+        <button type="button" class="chip" data-act="sample" data-k="s2" data-into="g">② +6 P2+P2 미러 셉터</button>
+        <button type="button" class="chip" data-act="sample" data-k="s3" data-into="g">③ 빈칸 있는 중급 레어</button>
+      </div>
+      <details class="try">
+        <summary>가상 예시 장비로 시험하기 (실측 매물 아님)</summary>
+        <div class="samples">
+          <button type="button" class="chip v" data-act="sample" data-k="v1" data-into="g">가상: 접두 +4 매직 셉터</button>
+          <button type="button" class="chip v" data-act="sample" data-k="v3" data-into="g">가상: 접두 +4 레어 셉터(빈 접두 칸)</button>
+          <button type="button" class="chip v" data-act="sample" data-k="v2" data-into="g">가상: 다른 옵션이 붙은 매직 셉터</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <main id="out" aria-live="polite">
+    <section class="card intro">
+      <p class="eyebrow">쓰는 순서</p>
+      <ol class="howto">
+        <li><b>1</b><span>거래소 웹 카드는 글자 전체를 드래그해 <kbd>Ctrl</kbd>+<kbd>C</kbd>, 인게임은 아이템에 마우스를 올려 <kbd>Ctrl</kbd>+<kbd>C</kbd>(고급은 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>)로 복사해 붙여넣어요.</span></li>
+        <li><b>2</b><span>매물에서 원하는 옵션 1줄을 골라요.</span></li>
+        <li><b>3</b><span>처음 준비할 것과 재료 쓰는 순서를 한 단계씩 그림으로 봐요.</span></li>
+        <li><b>4</b><span>단계마다 [목표대로 나옴]을 누르면 그 사용 1회가 <b>누적 그림</b>에 한 줄씩만 반영돼요. 목표 예시의 진행과 보유 장비의 진행은 따로 기록돼 서로 섞이지 않아요.</span></li>
+      </ol>
+      <p class="fine">재료와 순서만 다뤄요. 결과는 무작위라서, 목표대로 나온 경우를 예시로 보여 줘요. 지금 확인된 경로는 셉터 1개예요.</p>
+    </section>
+  </main>
+ </div>
+
+  <section class="moreStatic" aria-label="접어 둔 보조 자료">
+    <details>
+      <summary>접두·접미 좌우 그림 <small>좌측 = 접두 쪽 · 우측 = 접미 쪽</small></summary>
+      <div class="in">
+        <div class="lr">
+          <div class="side p"><h4>좌측 = 접두 쪽<small>Prefix</small></h4><ol><li>접두 칸 1</li><li>접두 칸 2</li><li>접두 칸 3</li></ol><p class="om"><svg class="tok" aria-hidden="true"><use href="#ic-omen-l"></use></svg>좌측 찬미의 징조</p></div>
+          <div class="side s"><h4>우측 = 접미 쪽<small>Suffix</small></h4><ol><li>접미 칸 1</li><li>접미 칸 2</li><li>접미 칸 3</li></ol><p class="om"><svg class="tok" aria-hidden="true"><use href="#ic-omen-r"></use></svg>우측 찬미의 징조</p></div>
+        </div>
+        <p class="fine">칸의 구조를 그린 그림이에요(제작 과정이 아니에요). 희귀는 접두 3칸·접미 3칸, 매직은 접두 1칸·접미 1칸이 한도예요. 접두·접미는 P/S 표시나 한글 고급 복사의 접두어/접미어 묶음으로만 구분해요.</p>
+        <p class="fine">1.0 주요 베이스 예시 — 셉터: Omen Sceptre · Shrine Sceptre · Rattling Sceptre · Chronal Sceptre / 마법봉: Attuned Wand · Siphoning Wand / 지팡이: Gnarled Staff · Primitive Staff / 활: Crude Bow · Recurve Bow / 반지: Gold Ring · Sapphire Ring / 목걸이: Stellar Amulet / 허리띠: Rawhide Belt / 투구·갑옷·장갑·장화·방패·집중구. 거래소 웹 드래그 복사본은 Item Class 줄이 없어도 베이스 이름으로 부위를 알아내요.</p>
+      </div>
+    </details>
+
+    <details id="dDict">
+      <summary>재료 사전 <small id="dictCnt">103개</small> · 1.0 확인·확인 필요 구분</summary>
+      <div class="in">
+        <p class="quicktip" id="dictTip">짧게 찾는 법: <b>"좌 결 징"</b> → 좌측 결정화의 징조 · <b>"균 센스"</b> → 균열의 에센스 · <b>"히네코라"</b> → 히네코라의 머리카락</p>
+        <div class="searchbar">
+          <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="예: 히네코라 · 축성 · 좌 결 징 · 소멸" aria-label="재료 검색">
+          <button type="button" class="clr sm" id="qclear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+        <p class="mcount" id="mcount"></p>
+        <div class="mgrid" id="mlist"></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>오브 등급 치트시트 <small>일반 · 상급 · 완벽한</small></summary>
+      <div class="in">
+        <p class="fine">상급·완벽한 오브는 일반 오브와 하는 일이 같고, 붙는 속성이 <b>최소 속성 레벨</b> 컷보다 낮은 티어는 나오지 않아요. 아래 이름과 컷은 poe2db 1.0 한글 페이지에서 확인한 값이에요.</p>
+        <table class="tiers" id="tierTable"></table>
+        <p class="fine">상급·완벽한 등급이 있는 건 진화·확장·제왕·엑잘티드·카오스 5종뿐이에요. 연금술의 오브·신성한 오브·바알 오브·소멸의 오브·징조에는 상급·완벽한이 없어(확인된 DB에 없음) 일반 등급만 있어요.</p>
+        <p class="fine">컷보다 낮은 좋은 저티어 옵도 함께 잘려요. 예: 셉터 소환수 스킬 레벨 T1(+4)은 ilvl 78부터라 컷(44/70)보다 위예요 — 일반·상급·완벽한 모두 T1 후보가 남아요(티어 요구 레벨과 최소 속성 레벨을 같은 값으로 본 해석 · 1.0 인게임 실측 미확인).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>초보 실수 <small>8가지</small></summary>
+      <div class="in" id="mistakes"></div>
+    </details>
+  </section>
+</div>
+
+<footer class="foot">POE2 1.0 (Conquerors of Wraeclast) · 1.0.1 · v3.3 — 목표 예시·보유 장비 분리 · 줄 출처(미확인·룬) 분리 · 남은 접미 한 칸(우측 찬미의 징조 + 엑잘티드 오브) 확인 · 조건 구분 · 같은 말씀 반복 없음 · 확인일 2026-12-27 · 로컬 전용 단일 HTML(외부 요청 0) · 자체 제작 인라인 SVG만 사용</footer>
+<noscript><p style="padding:16px;text-align:center">이 페이지는 JavaScript가 필요합니다.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+
+const CATS = [
+  {id:'all', label:'전체'},
+  {id:'currency', label:'화폐'},
+  {id:'omen', label:'징조(Omen)'},
+  {id:'essence', label:'에센스'},
+  {id:'abyss', label:'심연/기타'},
+  {id:'socket', label:'소켓/품질'}
+];
+
+const M = [
+/* ===== 화폐 ===== */
+{id:'transmute', cat:'currency', ko:'진화의 오브', en:'Orb of Transmutation', al:'변환의 오브 변환 진화 transmute',
+ one:'흰템(노말)을 파란템(마법)으로 — 속성 1개가 무작위로 붙어요.',
+ when:'흰템에서 제작을 시작할 때 첫 클릭. 상위(최소 속성 레벨 44)·완벽한(70)은 낮은 잡티어를 걸러줌.',
+ warn:'1.0 한국어명이 「진화의 오브」로 바뀜 — 옛 「변환의 오브」와 같은 물건이에요. 베이스·아이템 레벨 먼저 확인.', st:'ok'},
+{id:'aug', cat:'currency', ko:'확장의 오브', en:'Orb of Augmentation', al:'확장 aug',
+ one:'파란템(마법)에 속성 1개를 더 붙여요 (파란템 한도 = 접두 1·접미 1).',
+ when:'파란템의 두 번째 속성 칸을 채울 때. 상위(44)·완벽한(70).',
+ warn:'파란템은 속성 2개가 한도 — 여기서 망하면 새 흰템으로 다시 시작해요.', st:'ok'},
+{id:'regal', cat:'currency', ko:'제왕의 오브', en:'Regal Orb', al:'제왕 regal',
+ one:'파란템(마법)을 노란템(희귀)으로 올리고 속성 1개를 추가해요.',
+ when:'파란템에 핵심 접두어가 떴을 때 노란템으로 승격. 상위(최소 속성 레벨 35)·완벽한(50).',
+ warn:'제왕 후 속성은 3개 — 여기서 망치면 소멸로 되돌리지 말고 새 베이스로 다시 시작해요.', st:'ok'},
+{id:'exalted', cat:'currency', ko:'엑잘티드 오브', en:'Exalted Orb', al:'엑잘 exalted',
+ one:'노란템(희귀)의 빈 칸에 무작위 속성 1개를 추가해요.',
+ when:'빈 칸 채우기 — 좌/우측 찬미의 징조(방향), 상위 찬미의 징조(2개 한 번에)와 세트.',
+ warn:'빈 칸이 여러 개면 어디에 붙을지 알 수 없어요. 상위(35)·완벽한(50)은 티어 제한.', st:'ok'},
+{id:'chaos', cat:'currency', ko:'카오스 오브', en:'Chaos Orb', al:'카오스 chaos',
+ one:'노란템에서 무작위 속성 1개를 제거하고 새 무작위 속성 1개를 붙여요.',
+ when:'징조와 함께 "한 칸만 다시 뽑기": 절사의 징조(가장 낮은 레벨 제거)·좌/우측 말소의 징조(접두/접미 쪽만).',
+ warn:'징조 없이 바르면 지키려던 옵이 그대로 날아가요! 상위(35)·완벽한(50).', st:'ok'},
+{id:'alch', cat:'currency', ko:'연금술의 오브', en:'Orb of Alchemy', al:'연금 alch',
+ one:'일반 또는 마법 아이템을 무작위 속성 4개가 포함된 희귀 아이템으로 업그레이드해요.',
+ when:'초반·급할 때 한 방으로 노란템 만들기. 1.0에서는 마법 아이템에도 쓸 수 있어요.',
+ warn:'속성이 4개만 붙어요 — 6개짜리 목표면 제왕+엑잘 경로가 정석.', st:'ok'},
+{id:'chance', cat:'currency', ko:'기회의 오브', en:'Orb of Chance', al:'기회 chance',
+ one:'일반 아이템을 예측 불가능하게 고유로 업그레이드하거나, 실패하면 파괴해요.',
+ when:'같은 베이스 고유 아이템을 노릴 때(베이스가 값쌀 때만).',
+ warn:'실패 시 아이템이 파괴됨! 기회의 징조=파괴 방지, 고대인의 징조=같은 종류 무작위 고유로 업그레이드.', st:'ok'},
+{id:'annul', cat:'currency', ko:'소멸의 오브', en:'Orb of Annulment', al:'소멸 annul',
+ one:'아이템에 부여된 속성 1개를 무작위로 제거해요.',
+ when:'망한 속성 1개만 지울 때 — 반드시 좌/우측 소멸의 징조로 방향 고정.',
+ warn:'어느 속성이 날아갈지 모름. 상위 소멸의 징조=2개 제거. 아끼는 옵 옆에 쓰레기 옵이 2개 이상이면 쓰지 마세요.', st:'ok'},
+{id:'divine', cat:'currency', ko:'신성한 오브', en:'Divine Orb', al:'신성 디바인 divine',
+ one:'아이템에 부여된 속성의 「수치」를 범위 안에서 무작위로 다시 굴려요.',
+ when:'수치 정리용. 축성 전에 미리 써두기.',
+ warn:'티어·정수(예: 소환수 +4)는 안 올라가요. 분열 속성엔 효과 없음, 타락한 아이템 사용 불가.', st:'ok'},
+{id:'vaal', cat:'currency', ko:'바알 오브', en:'Vaal Orb', al:'바알 타락 vaal',
+ one:'아이템을 예측 불가능하게 변경하고 타락시켜요 (타락 후엔 다시 개조 불가).',
+ when:'완성품의 맨 마지막 한 방.',
+ warn:'타락한 아이템은 다시 속성 개조 불가! 「변화 없음」도 있음 → 타락의 징조로 항상 변화 보장.', st:'ok'},
+{id:'fracturingorb', cat:'currency', ko:'분열의 오브', en:'Fracturing Orb', al:'분열 fracture',
+ one:'분열 가능한 속성이 4개 이상인 희귀 아이템에서 무작위 속성 1개를 골라 분열(고정)시켜요. 고정 대상은 무작위예요.',
+ when:'사전 참고용 — 현재 셉터 +4/+5 경로에서는 보류라 쓰지 않아요.',
+ warn:'특정 한 줄을 선택해 보호할 수 없어요. 1.0: 훼손 속성은 분열 불가 → 4개 조건에 포함 안 됨. 분열된 장비는 이 경로에서 판단을 멈춰요.', st:'ok'},
+{id:'hinekoraslock', cat:'currency', ko:'히네코라의 머리카락', en:"Hinekora's Lock", al:'히네코라 자물쇠 lock',
+ one:'다음에 사용할 화폐 아이템 1회의 결과를 미리 볼 수 있어요.',
+ when:'완성품 직전 — 결과가 마음에 안 들면 화폐를 안 쓰고 보존.',
+ warn:'다른 방식으로든 아이템에 속성을 부여하면 예측 능력이 사라져요. 1.0 한글명 「머리카락」(구 「자물쇠」).', st:'ok'},
+{id:'mirror', cat:'currency', ko:'칼란드라의 거울', en:'Mirror of Kalandra', al:'거울 미러 mirror',
+ one:'아이템과 똑같은 복제본을 만들어요.',
+ when:'미러급 완성품 복제 전용 — 제작 재료가 아니에요.',
+ warn:'복제본은 원본과 동일하고 다시 개조할 수 없어요.', st:'ok'},
+{id:'wisdom', cat:'currency', ko:'지혜의 두루마리', en:'Scroll of Wisdom', al:'지혜 두루마리 감정',
+ one:'미확인 아이템을 식별해요.', when:'감정할 때.', warn:'', st:'ok'},
+{id:'greaterseries', cat:'currency', ko:'상위 오브 5종 (진화·확장·제왕·엑잘·카오스)', en:'Greater Orbs', al:'상위 진화의 오브 상위 확장의 오브 상위 제왕의 오브 상위 엑잘티드 오브 상위 카오스 오브',
+ one:'일반 오브와 같은 일을 하되 「최소 속성 레벨」 제한이 있어 낮은 잡티어를 걸러요 (진화·확장 44 / 제왕·엑잘·카오스 35).',
+ when:'중반 이후 티어 밀어 올리기. 단, 제한보다 낮은 좋은 저티어 옵도 안 나와요.',
+ warn:'툴팁의 「최소 속성 레벨: 44/35」를 확인하고 목표 티어에 맞게.', st:'ok'},
+{id:'perfectseries', cat:'currency', ko:'완벽한 오브 5종 (진화·확장·제왕·엑잘·카오스)', en:'Perfect Orbs', al:'완벽한 진화의 오브 완벽한 확장의 오브 완벽한 제왕의 오브 완벽한 엑잘티드 오브 완벽한 카오스 오브',
+ one:'최소 속성 레벨 70(진화·확장) / 50(제왕·엑잘·카오스) 제한 — 엔드게임 티어 전용.',
+ when:'아이템 레벨 82+ 엔드게임 베이스에서만 의미 있어요.',
+ warn:'완벽한 등급 — 베이스가 아깝지 않을 때만.', st:'ok'},
+
+/* ===== 징조 (Omen) ===== */
+{id:'omen_whittling', cat:'omen', ko:'절사의 징조', en:'Omen of Whittling', al:'절사 깎아내림 낮은 레벨 제거',
+ one:'다음 카오스 오브를 쓸 때 가장 레벨이 낮은 속성이 제거돼요.', when:'카오스로 여러 속성 중 "낮은 잡티어"만 골라 지울 때.', warn:'카오스 전용 — 다른 화폐를 먼저 쓰면 그때까지 활성 상태로 남아요.', st:'ok'},
+{id:'omen_sin_erasure', cat:'omen', ko:'좌측 말소의 징조', en:'Omen of Sinistral Erasure', al:'좌측 말소 소멸 접두어 제거',
+ one:'다음 카오스 오브를 쓸 때 접두어 속성만 제거돼요.', when:'접미어를 지키고 접두어만 다시 뽑을 때 (poe2db 1.0 원문: 카오스 오브를 사용하면 접두어 속성만 제거됩니다).', warn:'징조는 우클릭으로 활성화. 한 번에 1종류.', st:'ok'},
+{id:'omen_dex_erasure', cat:'omen', ko:'우측 말소의 징조', en:'Omen of Dextral Erasure', al:'우측 말소 접미어 제거',
+ one:'다음 카오스 오브를 쓸 때 접미어 속성만 제거돼요.', when:'접두어를 지키고 접미어만 다시 뽑을 때 (poe2db 1.0 원문: 카오스 오브를 사용하면 접미어 속성만 제거됩니다).', warn:'징조는 우클릭으로 활성화. 한 번에 1종류.', st:'ok'},
+{id:'omen_sin_alchemy', cat:'omen', ko:'좌측 연금술의 징조', en:'Omen of Sinistral Alchemy', al:'좌측 연금술 접두어 최대',
+ one:'다음 연금술의 오브를 쓸 때 접두어 속성 수가 최대가 돼요.', when:'연금술의 오브로 노란템을 만들 때 접두어를 꽉 채우기.', warn:'연금술의 오브 전용.', st:'ok'},
+{id:'omen_dex_alchemy', cat:'omen', ko:'우측 연금술의 징조', en:'Omen of Dextral Alchemy', al:'우측 연금술 접미어 최대',
+ one:'다음 연금술의 오브를 쓸 때 접미어 속성 수가 최대가 돼요.', when:'연금술의 오브로 접미어를 꽉 채우기.', warn:'연금술의 오브 전용.', st:'ok'},
+{id:'omen_sin_coronation', cat:'omen', ko:'좌측 대관식의 징조', en:'Omen of Sinistral Coronation', al:'좌측 대관식 접두어',
+ one:'다음 제왕의 오브를 쓸 때 접두어 속성만 추가돼요.', when:'제왕의 오브로 접두어를 노릴 때.', warn:'제왕의 오브 전용.', st:'ok'},
+{id:'omen_dex_coronation', cat:'omen', ko:'우측 대관식의 징조', en:'Omen of Dextral Coronation', al:'우측 대관식 접미어',
+ one:'다음 제왕의 오브를 쓸 때 접미어 속성만 추가돼요.', when:'제왕의 오브로 접미어를 노릴 때.', warn:'제왕의 오브 전용.', st:'ok'},
+{id:'omen_corruption', cat:'omen', ko:'타락의 징조', en:'Omen of Corruption', al:'타락 바알 항상 변화',
+ one:'다음 바알 오브를 쓸 때 항상 변화가 생겨요.', when:'바알 오브가 「변화 없음」으로 끝나는 걸 막을 때.', warn:'그래도 결과는 무작위 — 맨 마지막에만.', st:'ok'},
+{id:'omen_greater_exalt', cat:'omen', ko:'상위 찬미의 징조', en:'Omen of Greater Exaltation', al:'상위 찬미 엑잘 2개',
+ one:'다음 엑잘티드 오브를 쓸 때 무작위 속성이 2개 추가돼요.', when:'빈 칸 2개를 한 번에 채울 때(엑잘 1개 값으로 2개).', warn:'엑잘 전용. 1.0 엔드게임 셉터 루트의 정석.', st:'ok'},
+{id:'omen_sin_exalt', cat:'omen', ko:'좌측 찬미의 징조', en:'Omen of Sinistral Exaltation', al:'좌측 찬미 접두어 추가',
+ one:'다음 엑잘티드 오브를 쓸 때 접두어 속성만 추가돼요.', when:'접두어 빈 칸만 노릴 때(스킬 레벨·정신력 등).', warn:'엑잘 전용.', st:'ok'},
+{id:'omen_dex_exalt', cat:'omen', ko:'우측 찬미의 징조', en:'Omen of Dextral Exaltation', al:'우측 찬미 접미어 추가',
+ one:'다음 엑잘티드 오브를 쓸 때 접미어 속성만 추가돼요.', when:'접미어 빈 칸만 노릴 때(저항·능력치 등).', warn:'엑잘 전용.', st:'ok'},
+{id:'omen_homo_exalt', cat:'omen', ko:'동질화하는 찬미의 징조', en:'Omen of Homogenising Exaltation', al:'동질화 찬미 같은 유형',
+ one:'다음 엑잘티드 오브를 쓸 때, 아이템의 기존 속성 하나와 유형이 같은 속성이 추가돼요.', when:'예: 접두어에 민첩이 있으면 같은 유형(능력치) 접두어를 노릴 때.', warn:'엑잘 전용. 무작위라 원하는 개별 옵이 확정되진 않아요.', st:'ok'},
+{id:'omen_homo_coronation', cat:'omen', ko:'동질화하는 대관식의 징조', en:'Omen of Homogenising Coronation', al:'동질화 대관식 같은 유형',
+ one:'다음 제왕의 오브를 쓸 때, 아이템의 기존 속성 하나와 유형이 같은 속성이 추가돼요.', when:'제왕 단계에서 같은 유형 속성을 노릴 때.', warn:'제왕의 오브 전용.', st:'ok'},
+{id:'omen_greater_annul', cat:'omen', ko:'상위 소멸의 징조', en:'Omen of Greater Annulment', al:'상위 소멸 2개 제거',
+ one:'다음 소멸의 오브를 쓸 때 속성 2개가 제거돼요.', when:'쓰레기 속성 2개를 한 번에 지울 때.', warn:'2개 다 무작위 — 아끼는 옵이 있으면 위험.', st:'ok'},
+{id:'omen_sin_annul', cat:'omen', ko:'좌측 소멸의 징조', en:'Omen of Sinistral Annulment', al:'좌측 소멸 접두어만 제거',
+ one:'다음 소멸의 오브를 쓸 때 접두어 속성만 제거돼요.', when:'접두어의 쓰레기 1개만 지울 때.', warn:'접두어에 아끼는 옵이 2개 이상이면 여전히 무작위.', st:'ok'},
+{id:'omen_dex_annul', cat:'omen', ko:'우측 소멸의 징조', en:'Omen of Dextral Annulment', al:'우측 소멸 접미어만 제거',
+ one:'다음 소멸의 오브를 쓸 때 접미어 속성만 제거돼요.', when:'접미어의 쓰레기 1개만 지울 때.', warn:'접미어에 아끼는 옵이 2개 이상이면 여전히 무작위.', st:'ok'},
+{id:'omen_blessed', cat:'omen', ko:'축복받은 자의 징조', en:'Omen of the Blessed', al:'축복 신성 암시 고정 속성',
+ one:'다음 신성한 오브가 암시(아이템 기본 고정) 속성만 다시 굴려요.', when:'베이스 암시 수치(예: 황금 목걸이 희귀도)만 올릴 때.', warn:'1.0 한글 툴팁은 「고정 속성만」 — 영어 원문은 Implicit Modifiers.', st:'ok'},
+{id:'omen_sanctification', cat:'omen', ko:'축성의 징조', en:'Omen of Sanctification', al:'축성 성화 성화의 징조',
+ one:'다음 신성한 오브(희귀)가 아이템을 축성해요 — 각 속성 수치 ×0.78~1.22(올림), 이후 개조 잠김.',
+ when:'완성품의 마지막 도박. +4 소환수 레벨 → +5의 정체.',
+ warn:'되돌릴 수 없음! 타락한 아이템엔 사용 불가. 신성한 오브가 수치 재굴림 대신 소모됨.', st:'ok'},
+{id:'omen_chance', cat:'omen', ko:'기회의 징조', en:'Omen of Chance', al:'기회 파괴 방지',
+ one:'다음 기회의 오브를 쓸 때 아이템이 파괴되지 않아요.', when:'기회의 오브 도전 시.', warn:'기회의 오브 전용.', st:'ok'},
+{id:'omen_ancients', cat:'omen', ko:'고대인의 징조', en:'Omen of the Ancients', al:'고대인 고유 확정',
+ one:'다음 기회의 오브를 쓸 때 아이템이 같은 종류의 무작위 고유 아이템으로 업그레이드돼요.', when:'기회의 오브로 고유를 확정으로 노릴 때.', warn:'같은 베이스의 어떤 고유가 나올지는 무작위.', st:'ok'},
+{id:'omen_cat_exalt', cat:'omen', ko:'촉진하는 찬미의 징조', en:'Omen of Catalysing Exaltation', al:'촉진 찬미 기폭제 품질',
+ one:'다음 엑잘티드 오브가 기폭제 퀄리티를 모두 소모해, 해당 유형의 속성이 나올 확률을 높여요.',
+ when:'반지·목걸이 마지막 빈 칸을 특정 유형(예: 소환수)으로 노릴 때.',
+ warn:'품질을 전부 먹어요 — 한 번 쓰면 재적용 필요. 마지막 한 발에만.', st:'ok'},
+{id:'omen_sin_cryst', cat:'omen', ko:'좌측 결정화의 징조', en:'Omen of Sinistral Crystallisation', al:'좌측 결정화 접두어 제거 좌 결 징 좌결징',
+ one:'다음 합금·완벽한 에센스·타락한 에센스가 접두어 속성만 제거해요.', when:'접미어를 지키고 접두어 쪽 확정 속성을 노릴 때 (poe2db 1.0 원문: 합금, 완벽한 또는 타락한 에센스가 접두어 속성만 제거합니다).', warn:'합금/완벽한·타락한 에센스 전용(1.0 문구에 합금 포함).', st:'ok'},
+{id:'omen_dex_cryst', cat:'omen', ko:'우측 결정화의 징조', en:'Omen of Dextral Crystallisation', al:'우측 결정화 접미어 제거',
+ one:'다음 합금·완벽한 에센스·타락한 에센스가 접미어 속성만 제거해요.', when:'접두어를 지키고 접미어 쪽 확정 속성을 노릴 때 (poe2db 1.0 원문: 합금, 완벽한 또는 타락한 에센스가 접미어 속성만 제거합니다).', warn:'합금/완벽한·타락한 에센스 전용.', st:'ok'},
+{id:'omen_abyss_echo', cat:'omen', ko:'심연의 메아리의 징조', en:'Omen of Abyssal Echoes', al:'심연 메아리 재추첨 재설정',
+ one:'다음에 드러내는 훼손된 속성 선택지를 1회 무작위로 다시 바꿀 수 있어요.', when:'[현재 셉터 +4/+5 경로 보류] 영혼의 우물에서 3개 선택지가 마음에 안 들 때.', warn:'1회만 — 2번째에도 없으면 빛의 징조+소멸로 지우고 재도전.', st:'ok'},
+{id:'omen_sovereign', cat:'omen', ko:'군주의 징조', en:'Omen of the Sovereign', al:'군주 울라만 Ulaman',
+ one:'무기 또는 장신구에 훼손을 시도하면 무작위 울라만 계열 속성 1개가 나와요.', when:'사전 참고용 — 현재 셉터 +4/+5 경로에서는 보류. 울라만 계열 훼손 속성을 노릴 때.', warn:'개별 옵션·수치까지 정해지지 않아요(울라만 계열 중 무작위). 영혼의 우물에서 드러난 세 후보 중 하나를 고르는 방식이라 원하는 옵션이 그 안에 포함된다고 보장할 수 없어요.', st:'ok'},
+{id:'omen_liege', cat:'omen', ko:'군왕의 징조', en:'Omen of the Liege', al:'군왕 아마나무 Amanamu',
+ one:'무기 또는 장신구에 훼손을 시도하면 무작위 아마나무 계열 속성 1개가 나와요.', when:'사전 참고용 — 현재 셉터 +4/+5 경로에서는 보류. 아마나무 계열을 노릴 때.', warn:'개별 옵션까지 정해지지 않아요. 영혼의 우물에서 드러난 세 후보 중 하나를 고르는 방식이라 원하는 옵션이 그 안에 포함된다고 보장할 수 없어요.', st:'ok'},
+{id:'omen_blackblooded', cat:'omen', ko:'검은 피의 징조', en:'Omen of the Blackblooded', al:'검은 피 쿠르갈 Kurgal',
+ one:'무기 또는 장신구에 훼손을 시도하면 무작위 쿠르갈 계열 속성 1개가 나와요.', when:'사전 참고용 — 현재 셉터 +4/+5 경로에서는 보류. 쿠르갈 계열을 노릴 때.', warn:'개별 옵션까지 정해지지 않아요. 영혼의 우물에서 드러난 세 후보 중 하나를 고르는 방식이라 원하는 옵션이 그 안에 포함된다고 보장할 수 없어요.', st:'ok'},
+{id:'omen_putrefaction', cat:'omen', ko:'부패의 징조', en:'Omen of Putrefaction', al:'부패 훼손 전부 교체 타락',
+ one:'훼손을 시도하면 아이템의 모든 속성을 교체해 최대 6개의 드러나지 않은 속성을 만들고 아이템을 타락시켜요.',
+ when:'[현재 셉터 +4/+5 경로 보류] 모든 속성을 훼손으로 새로 채우는 초고위험 도박.', warn:'기존 속성 전부 날아가고 타락 — 되돌릴 수 없어요.', st:'ok'},
+{id:'omen_light', cat:'omen', ko:'빛의 징조', en:'Omen of Light', al:'빛 훼손만 제거',
+ one:'다음 소멸의 오브를 쓸 때 훼손된 속성만 제거돼요.', when:'[현재 셉터 +4/+5 경로 보류] 잘못 드러낸 훼손 속성만 안전하게 지울 때.', warn:'소멸의 오브 전용 — 다른 속성은 안 지워져요.', st:'ok'},
+{id:'omen_sin_necro', cat:'omen', ko:'좌측 강령술의 징조', en:'Omen of Sinistral Necromancy', al:'좌측 강령술 접두어 훼손',
+ one:'훼손을 시도하면 접두어 속성만 추가돼요.', when:'[현재 셉터 +4/+5 경로 보류] 접두어 빈 칸에 훼손 속성을 넣을 때.', warn:'빈 접두어가 없으면 기존 접두어 중 무작위가 지워져요.', st:'ok'},
+{id:'omen_dex_necro', cat:'omen', ko:'우측 강령술의 징조', en:'Omen of Dextral Necromancy', al:'우측 강령술 접미어 훼손',
+ one:'훼손을 시도하면 접미어 속성만 추가돼요.', when:'[현재 셉터 +4/+5 경로 보류] 접미어 빈 칸에 훼손 속성을 넣을 때.', warn:'빈 접미어가 없으면 기존 접미어 중 무작위가 지워져요.', st:'ok'},
+
+/* ===== 에센스 ===== */
+{id:'ess_body', cat:'essence', ko:'육신의 에센스', en:'Essence of the Body', al:'육신 생명력 body essence',
+ one:'생명력 최대치 확정. 하위 +(30~39) → 일반 +(100~119) → 상위 +(120~139, 허리띠·갑옷·투구·방패).',
+ when:'방어구·허리띠·장신구 접두어에 생명력 확정.',
+ warn:'하위/일반/상위는 마법템 → 희귀(기존 속성 유지+확정 1개). 완벽한 육신의 에센스는 갑옷 전용 「최대 생명력 8~10% 증가」(희귀에서 무작위 1개 제거).', st:'ok'},
+{id:'ess_mind', cat:'essence', ko:'정신의 에센스', en:'Essence of the Mind', al:'정신 마나 mind essence',
+ one:'마나 최대치 확정. 하위 +(25~34) → 상위 +(80~89, 장신구 +(90~104)).',
+ when:'마나·정신력 빌드의 마나 확정.',
+ warn:'완벽한 정신의 에센스는 반지 전용 「최대 마나 4~6% 증가」(희귀).', st:'ok'},
+{id:'ess_enhancement', cat:'essence', ko:'강화의 에센스', en:'Essence of Enhancement', al:'강화 방어도 회피 에너지 보호막 enhancement',
+ one:'방어구의 방어도·회피·에너지 보호막 (27~42)% 증가 → 상위 (68~79)% 증가.',
+ when:'방어구 접두어 확정.', warn:'완벽한 강화의 에센스는 목걸이 전용(방어도·회피·ES 20~30% 증가, 희귀).', st:'ok'},
+{id:'ess_abrasion', cat:'essence', ko:'마모의 에센스', en:'Essence of Abrasion', al:'마모 물리 피해 abrasion',
+ one:'무기 물리 피해 추가 — 한손/활 (4~6)~(7~11) → 상위 (16~24)~(28~42).',
+ when:'공격 무기 물리 피해 확정.', warn:'완벽한 마모의 에센스: 「피해의 15~20%를 추가 물리 피해로 획득」(양손 25~33%).', st:'ok'},
+{id:'ess_flames', cat:'essence', ko:'화염의 에센스', en:'Essence of Flames', al:'화염 불꽃 원소 flames',
+ one:'무기 화염 피해 추가 — 한손/활 (4~6)~(7~10) → 상위 (35~44)~(56~71).',
+ when:'무기 원소 피해 확정.', warn:'완벽한 화염의 에센스: 「피해의 15~20%를 추가 화염 피해로 획득」.', st:'ok'},
+{id:'ess_ice', cat:'essence', ko:'얼음의 에센스', en:'Essence of Ice', al:'얼음 냉기 ice',
+ one:'무기 냉기 피해 추가 — 한손/활 (3~5)~(6~9) → 상위 (31~38)~(47~59).',
+ when:'무기 원소 피해 확정.', warn:'완벽한 얼음의 에센스: 「피해의 15~20%를 추가 냉기 피해로 획득」.', st:'ok'},
+{id:'ess_electricity', cat:'essence', ko:'전기의 에센스', en:'Essence of Electricity', al:'전기 번개 electricity',
+ one:'무기 번개 피해 추가 — 한손/활 1~(13~19) → 상위 1~(85~107).',
+ when:'무기 원소 피해 확정.', warn:'완벽한 전기의 에센스: 「피해의 15~20%를 추가 번개 피해로 획득」.', st:'ok'},
+{id:'ess_ruin', cat:'essence', ko:'폐허의 에센스', en:'Essence of Ruin', al:'폐허 카오스 저항 ruin',
+ one:'카오스 저항 +(4~7)% → 상위 +(16~19)%.', when:'방어구·허리띠·장신구 카오스 저항 확정.',
+ warn:'완벽한 폐허의 에센스: 갑옷 「피격 시 물리 피해의 10~15%를 카오스 피해로 받음」.', st:'ok'},
+{id:'ess_battle', cat:'essence', ko:'전투의 에센스', en:'Essence of Battle', al:'전투 정확도 battle',
+ one:'무도 무기 정확도 +(61~84) → 상위 +(237~346)(상위는 장갑·화살통도).', when:'명중이 필요한 공격 무기.',
+ warn:'완벽한 전투의 에센스: 한손/활 모든 공격 스킬 레벨 +2, 양손/덫/석궁 +3.', st:'ok'},
+{id:'ess_sorcery', cat:'essence', ko:'마술의 에센스', en:'Essence of Sorcery', al:'마술 주문 피해 sorcery',
+ one:'마법봉 주문 피해 (24~26)% 증폭 → 상위 (42~46)% (지팡이 67~76%).', when:'시전 무기 주문 피해 확정.',
+ warn:'완벽한 마술의 에센스: 마법봉 모든 주문 스킬 +2, 지팡이 +3 (1.0은 접두어).', st:'ok'},
+{id:'ess_haste', cat:'essence', ko:'가속의 에센스', en:'Essence of Haste', al:'가속 공격 속도 haste',
+ one:'근접 무기 공격 속도 (11~13)% 증가 → 상위 (23~25)% (원거리 8~10% → 14~16%).', when:'공격 무기 속도 확정.',
+ warn:'완벽한 가속의 에센스: 무도 무기 「명중 처치 시 20~25% 확률로 맹공」.', st:'ok'},
+{id:'ess_infinite', cat:'essence', ko:'무한의 에센스', en:'Essence of the Infinite', al:'무한 능력치 힘 민첩 지능 infinite',
+ one:'장비 힘·민첩·지능 +(9~12) → 상위 +(25~27).', when:'능력치 확정.', warn:'완벽한 무한의 에센스: 목걸이 힘·민첩·지능 (7~10)% 증가.', st:'ok'},
+{id:'ess_seeking', cat:'essence', ko:'추구의 에센스', en:'Essence of Seeking', al:'추구 치명타 확률 seeking',
+ one:'무도 무기 치명타 확률 (17~26)% 증가 → 상위 (37~46)% (지팡이 주문 치명타 50~59% → 70~79%).', when:'치명타 무기 확정.',
+ warn:'완벽한 추구의 에센스: 갑옷 「플레이어에 대한 명중의 치명타 피해 보너스 40~50% 감소」.', st:'ok'},
+{id:'ess_insulation', cat:'essence', ko:'절연의 에센스', en:'Essence of Insulation', al:'절연 화염 저항 insulation',
+ one:'화염 저항 +(11~15)% → 상위 +(31~35)%.', when:'저항 부족할 때 방어구·허리띠·장신구 확정.',
+ warn:'완벽한 절연의 에센스: 허리띠 「받은 화염 피해의 26~30%를 생명력으로 회생」.', st:'ok'},
+{id:'ess_thawing', cat:'essence', ko:'해동의 에센스', en:'Essence of Thawing', al:'해동 냉기 저항 thawing',
+ one:'냉기 저항 +(11~15)% → 상위 +(31~35)%.', when:'저항 확정.', warn:'완벽한 해동의 에센스: 투구 「냉기 피해의 26~30%를 생명력으로 회생」.', st:'ok'},
+{id:'ess_grounding', cat:'essence', ko:'접지의 에센스', en:'Essence of Grounding', al:'접지 번개 저항 grounding',
+ one:'번개 저항 +(11~15)% → 상위 +(31~35)%.', when:'저항 확정.', warn:'완벽한 접지의 에센스: 장갑 「번개 피해의 26~30%를 생명력으로 회생」.', st:'ok'},
+{id:'ess_alacrity', cat:'essence', ko:'기민성의 에센스', en:'Essence of Alacrity', al:'기민성 시전 속도 alacrity',
+ one:'집중구·마법봉 시전 속도 (13~15)% 증가 → 상위 (22~24)% (지팡이 34~37%).', when:'시전 무기 시전 속도 확정.',
+ warn:'완벽한 기민성의 에센스: 집중구·마법봉 마나 소모 효율 18~20% / 지팡이 28~32% 증가.', st:'ok'},
+{id:'ess_abundance', cat:'essence', ko:'풍요의 에센스', en:'Essence of Abundance', al:'풍요 희귀도 abundance',
+ one:'장화·장갑·투구·장신구 발견하는 아이템 희귀도 (6~10)% 증가 → 상위 (15~18)%.', when:'파밍용 희귀도 확정.',
+ warn:'완벽한 풍요의 에센스: 장갑 「처치한 적이 떨어뜨리는 골드 10~15% 증가」.', st:'ok'},
+{id:'ess_command', cat:'essence', ko:'지휘의 에센스', en:'Essence of Command', al:'지휘 동료 피해 command 하위 일반 상위',
+ one:'셉터 — 접근해 있는 동료가 주는 피해 증가. 하위 (35~44)% · 일반 (55~64)% · 상위 (75~89)% (모두 접두어, 마법 아이템을 희귀 아이템으로 올리며 확정 속성 1개를 추가).',
+ when:'마법 셉터를 희귀 아이템으로 올리면서 동료 피해 속성 1줄을 접두어에 붙일 때(하위·일반·상위 공통 — 마법 → 희귀).',
+ warn:'완벽한 지휘의 에센스는 다른 방식이에요 — 희귀 아이템의 무작위 속성 1개를 제거하고 「오라 스킬의 강도 (15~20)% 증가」(접미어)를 부여해요. 이 경로의 소환수 스킬 레벨 +4/+5와는 다른 속성이에요. 샘플 ①의 「동료가 주는 피해 58% 증가」는 일반 등급 범위 (55~64)% 안에 드는 값이지만, 이 값만으로 그 에센스로 만들었다는 이력이나 사용 가능 여부가 입증되지는 않아요.', st:'ok'},
+{id:'ess_command_greater', cat:'essence', ko:'상위 지휘의 에센스', en:'Greater Essence of Command', al:'상위 지휘 동료 피해 greater',
+ one:'마법 아이템을 희귀 아이템으로 올리고 셉터에 「접근해 있는 동료가 주는 피해 (75~89)% 증가」(접두어)를 추가해요 — 마법 → 희귀 승격 방식.',
+ when:'마법 셉터에서 동료 피해 접두어를 75~89% 범위로 노릴 때(필요 레벨 48).',
+ warn:'완벽한 지휘의 에센스와 방식이 달라요 — 완벽한 등급은 희귀 아이템의 무작위 속성 1개를 제거하는 방식이고 오라 스킬의 강도를 붙여요. 범위 (75~89)% 안의 한 값은 확정이 아니에요.', st:'ok'},
+{id:'ess_command_perfect', cat:'essence', ko:'완벽한 지휘의 에센스', en:'Perfect Essence of Command', al:'완벽한 지휘 오라 스킬 강도 perfect',
+ one:'기존 속성이 지워질 수 있음 — 희귀 아이템의 무작위 속성 1개를 제거하고 「오라 스킬의 강도 (15~20)% 증가」(접미어)를 부여해요.',
+ when:'희귀 셉터의 접미어에 오라 스킬의 강도를 넣을 때(희귀 전용 · 마법 → 희귀 승격이 아님).',
+ warn:'무작위 속성 1개가 지워져 아끼던 줄이 날아갈 수 있어요. 수치는 (15~20)% 범위이고 한 값으로 확정되지 않아요. 소환수 스킬 레벨 +4/+5를 만드는 이 경로에서는 쓰지 않아요.', st:'ok'},
+{id:'ess_hysteria', cat:'essence', ko:'발작의 에센스', en:'Essence of Hysteria', al:'발작 타락한 에센스 소환수 투구 hysteria',
+ one:'투구 — 모든 소환수 스킬 레벨 +1 (★). 그 외 부위별 확정 속성 다수(장갑 치명타 피해 25~29%, 장화 이동속도 30% 등).',
+ when:'소환수 헬멧에 소환수 레벨 +1을 얹을 때 — 접미어.',
+ warn:'타락한 에센스 = 희귀 전용, 무작위 속성 1개 제거 후 확정. 1개만 가능.', st:'ok'},
+{id:'ess_horror', cat:'essence', ko:'경악의 에센스', en:'Essence of Horror', al:'경악 타락한 에센스 장갑 장화',
+ one:'장갑·장화 — 장착된 아이템의 효과 60% 증가.', when:'장갑/장화에 아이템 효과 60% 확정.', warn:'희귀 전용, 무작위 1개 제거 후 확정.', st:'ok'},
+{id:'ess_insanity', cat:'essence', ko:'광기의 에센스', en:'Essence of Insanity', al:'광기 타락한 에센스 허리띠 인챈트',
+ one:'허리띠 — 타락 시 아이템이 인챈트 2개 획득.', when:'타락 허리띠 축제용.', warn:'희귀 전용. 타락해야 발동 — 맨 마지막 순서.', st:'ok'},
+{id:'ess_delirium', cat:'essence', ko:'섬망의 에센스', en:'Essence of Delirium', al:'섬망 타락한 에센스 갑옷 주요 패시브',
+ one:'갑옷 — 무작위 주요 패시브 스킬 하나 할당.', when:'갑옷에 주요 패시브 스킬 확정.', warn:'희귀 전용. 어떤 노드가 붙을지는 무작위.', st:'ok'},
+{id:'ess_abyss', cat:'essence', ko:'심연의 에센스', en:'Essence of Abyss', al:'심연 타락한 에센스 군주의 징표',
+ one:'장비 — 「심연의 군주의 징표」 속성 확정 (poe2db 1.0 툴팁 문구).', when:'정확한 효과·수치는 확인 필요.',
+ warn:'툴팁 문구만 확인됨 — 게임 내 수치 확인 필요.', st:'need'},
+{id:'ess_breach', cat:'essence', ko:'균열의 에센스', en:'Essence of the Breach', al:'균열 타락한 에센스 최대 품질 +20 균 센스 균센스',
+ one:'장신구 — 최대 퀄리티 +20% (1.0: 분열된 제작 속성으로 고정).', when:'반지·목걸이 최대 품질 40%+를 만들 때(기폭제 품질과 세트).',
+ warn:'분열+제작 속성 → 이후 분열의 오브 불가, 다른 분열/제작 속성과 공존 불가(1.0). 희귀 전용.', st:'ok'},
+{id:'ess_blood1', cat:'essence', ko:'혈귀의 정수', en:'(영문명 확인 필요)', al:'혈귀 정수 시전자 무기 타락한 피',
+ one:'희귀 시전자 무기 — Empowered Spells inflict Corrupted Blood on Hit equal to (20~30)% of Damage Dealt (지팡이·마법봉).',
+ when:'타락한 피 계열 시전 무기 빌드.', warn:'poe2db 1.0 한국어 툴팁 기준. 영문명·국문 수치 완전 일치 여부 확인 필요.', st:'need'},
+{id:'ess_blood2', cat:'essence', ko:'혈속박 정수', en:'(영문명 확인 필요)', al:'혈속박 정수 무도 무기 타락한 피',
+ one:'희귀 무도 무기 — 무기의 치명타 명중이 준 피해의 (21~27)%와 동일한 타락한 피를 명중 시 유발.',
+ when:'치명타 빌드의 무도 무기.', warn:'poe2db 1.0 한국어 툴팁 기준. 영문명·국문 수치 완전 일치 여부 확인 필요.', st:'need'},
+
+/* ===== 심연/기타 ===== */
+{id:'bone_jaw_gnawed', cat:'abyss', ko:'갉힌 턱뼈', en:'Gnawed Jawbone (영문 확인 필요)', al:'턱뼈 무기 화살통 훼손 갉힌',
+ one:'최대 아이템 레벨 64 이하 희귀 무기·화살통을 훼손해요 (미공개 훼손 속성 1개 추가).', when:'[현재 셉터 +4/+5 경로 보류] 액트~초반 매핑 낮은 레벨 장비.', warn:'ilvl 64 초과 아이템엔 사용 불가.', st:'ok'},
+{id:'bone_jaw_preserved', cat:'abyss', ko:'보존된 턱뼈', en:'Preserved Jawbone (영문 확인 필요)', al:'턱뼈 무기 화살통 훼손 보존된',
+ one:'모든 아이템 레벨 희귀 무기·화살통을 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 무기·화살통에 심연 전용 속성(울라만·아마나무·쿠르갈)을 노릴 때.',
+ warn:'6칸 꽉 찬 아이템은 무작위 속성 1개가 삭제돼요! 빈 칸 확인. 훼손 속성은 분열 불가·1개만·재훼손 불가.', st:'ok'},
+{id:'bone_jaw_ancient', cat:'abyss', ko:'고대 턱뼈', en:'Ancient Jawbone (영문 확인 필요)', al:'턱뼈 무기 화살통 훼손 고대',
+ one:'희귀 무기·화살통을 훼손하되 「최소 속성 레벨 40」 이상만 나와요.', when:'[현재 셉터 +4/+5 경로 보류] 엔드게임 무기 훼손 — 낮은 레벨 잡티어를 제외.', warn:'최고 티어를 보장하는 건 아니에요.', st:'ok'},
+{id:'bone_rib_gnawed', cat:'abyss', ko:'갉힌 갈비뼈', en:'Gnawed Rib (영문 확인 필요)', al:'갈비뼈 방어구 훼손 갉힌',
+ one:'최대 아이템 레벨 64 이하 희귀 방어구를 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 투구·장갑·장화·갑옷 초반 훼손.', warn:'ilvl 64 초과 사용 불가. 갑옷·투구·장갑·장화엔 전용 훼손 접두어가 없어요(접미어 위주).', st:'ok'},
+{id:'bone_rib_preserved', cat:'abyss', ko:'보존된 갈비뼈', en:'Preserved Rib (영문 확인 필요)', al:'갈비뼈 방어구 훼손 보존된',
+ one:'모든 아이템 레벨 희귀 방어구를 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 방어구 빈 칸에 훼손 속성 추가.',
+ warn:'6칸 꽉 차면 무작위 1개 삭제! 훼손 속성은 분열 불가·1개만.', st:'ok'},
+{id:'bone_rib_ancient', cat:'abyss', ko:'고대 갈비뼈', en:'Ancient Rib (영문 확인 필요)', al:'갈비뼈 방어구 훼손 고대',
+ one:'희귀 방어구를 훼손하되 최소 속성 레벨 40 이상만 나와요.', when:'[현재 셉터 +4/+5 경로 보류] 엔드게임 방어구 훼손.', warn:'최고 티어 보장 아님.', st:'ok'},
+{id:'bone_col_gnawed', cat:'abyss', ko:'갉힌 빗장뼈', en:'Gnawed Collarbone (영문 확인 필요)', al:'빗장뼈 쇄골 장신구 훼손 갉힌',
+ one:'최대 아이템 레벨 64 이하 희귀 목걸이·반지·허리띠를 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 초반 장신구 훼손.', warn:'ilvl 64 초과 사용 불가.', st:'ok'},
+{id:'bone_col_preserved', cat:'abyss', ko:'보존된 빗장뼈', en:'Preserved Collarbone (영문 확인 필요)', al:'빗장뼈 쇄골 장신구 훼손 보존된',
+ one:'모든 아이템 레벨 희귀 목걸이·반지·허리띠를 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 장신구에 울라만·아마나무·쿠르갈 속성을 노릴 때.',
+ warn:'6칸 꽉 차면 무작위 1개 삭제! 좌/우측 강령술의 징조로 방향 지정 가능.', st:'ok'},
+{id:'bone_col_ancient', cat:'abyss', ko:'고대 빗장뼈', en:'Ancient Collarbone (영문 확인 필요)', al:'빗장뼈 쇄골 장신구 훼손 고대',
+ one:'희귀 목걸이·반지·허리띠를 훼손하되 최소 속성 레벨 40 이상만 나와요.', when:'[현재 셉터 +4/+5 경로 보류] 장신구 고급 훼손.', warn:'최고 티어 보장 아님.', st:'ok'},
+{id:'bone_skull', cat:'abyss', ko:'보존된 두개골', en:'Preserved Cranium (영문 확인 필요)', al:'두개골 주얼 훼손',
+ one:'희귀 주얼을 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 주얼에 「Lightless / of the Abyss」 훼손 속성.', warn:'주얼 훼손 속성은 불안정 훼손 — 훼손할 때마다 파괴 확률이 올라가요.', st:'ok'},
+{id:'bone_spine', cat:'abyss', ko:'보존된 등골', en:'Preserved Spine (영문 확인 필요)', al:'등골 경로석 훼손',
+ one:'희귀 경로석을 훼손해요.', when:'[현재 셉터 +4/+5 경로 보류] 경로석에 심연 훼손 속성 추가.', warn:'경로석 전용.', st:'ok'},
+{id:'bone_altered', cat:'abyss', ko:'뒤바뀐 빗장뼈', en:'Altered Collarbone (영문 확인 필요)', al:'뒤바뀐 빗장뼈 별세계 otherworldly 장신구',
+ one:'희귀 목걸이·반지·허리띠를 훼손하고, 일정 확률로 「별세계의 속성」이 붙어요.', when:'[현재 셉터 +4/+5 경로 보류] 기원의 나무 계열 별세계(주문·소환수) 속성을 노릴 때.', warn:'별세계 속성은 확률 — 별도 훼손 풀이라 일반 뼈와 결과가 달라요.', st:'ok'},
+{id:'genesis', cat:'abyss', ko:'기원의 나무 (Genesis Tree)', en:'The Genesis Tree', al:'기원의 나무 균열 브리치 생명의 결실 벌집피 제네시스',
+ one:'균열(Breach) 전용 제작 — 생명의 결실(Wombgift)과 벌집피(Hiveblood)로 반지·목걸이·허리띠·화폐를 「생산」해요.',
+ when:'전용 반지·허리띠에 소환수 스킬 레벨 +2(절대군주의, ilvl 64) / +1(업무 관리자의, ilvl 36) 등 전용 소환수·주문 속성. 기폭제의 사실상 유일한 출처.',
+ warn:'일반 드랍과 다른 전용 풀 — 원하는 속성 확률이 매우 낮아요. 1.0: Lament·Portent·Absent·Corona 목걸이는 더 이상 노말 고정이 아님.', st:'ok'},
+{id:'flux', cat:'abyss', ko:'유동체 4종 (오싹한·맹렬한·치직대는·공허)', en:'Chilling · Blazing · Crackling · Void Flux', al:'유동체 플럭스 오싹한 맹렬한 치직대는 공허 저항 변환 chilling blazing crackling void',
+ one:'마법·희귀 아이템의 무작위 저항 1개를 다른 타입으로 바꿔요. 오싹=냉기 · 맹렬=화염 · 치직=번개 · 공허=카오스.',
+ when:'접두어 저항을 「맞는 것 + 카오스 저항」으로 정리할 때.',
+ warn:'1.0: 속성 1개만 변환하고 같은 타입을 여러 개 만들 수 없어요(구: 전부 변환).', st:'ok'},
+{id:'alloy', cat:'abyss', ko:'합금 13종 (적응형·룬 결속사의·천공의 …)', en:'Alloys', al:'합금 알로이 적응형 룬 결속사의 천공의 분광 초월 보호 룬 합금',
+ one:'희귀 아이템의 무작위 속성 1개를 「확정 제작 속성」으로 교체해요 (완벽한 에센스와 비슷).',
+ when:'예: 적응형 합금=셉터 접두(명령 스킬 사용 시 인형사 중첩 확률 30~50%) · 룬 결속사의 합금=셉터 접미(인형사 최대 중첩 +3~4) · 천공의 합금=지팡이·마법봉 모든 주문 스킬 레벨 +1 · 분광 합금=셉터 소환수 상태이상 강도 40~49%.',
+ warn:'희귀 전용·1개만. 좌/우측 결정화의 징조로 제거 방향(접두/접미)을 고정할 수 있어요(1.0 문구에 합금 포함).', st:'ok'},
+{id:'rune', cat:'abyss', ko:'룬 (사막·빙하·폭풍·철·육신·정신·부활·영감·돌·환영 등)', en:'Runes', al:'룬 룬아이템 사막 빙하 폭풍 철 육신 정신 부활 영감 돌 환영',
+ one:'증강물 홈에 박는 재료 — 무도 무기 / 마법봉·지팡이 / 방어구에서 효과가 달라요. 4등급(하위·일반·상위·완벽한) + 「결속됨(Bonded)」 추가 효과.',
+ when:'예: 철 룬 — 무도 무기 물리 피해 16% 증가 / 마법봉·지팡이 주문 피해 40% 증가 / 방어구 방어·회피·ES 16% 증가.',
+ warn:'1.0: Vision Rune(환영 룬)은 더 이상 획득 불가. Thrud\'s Might는 속도·치명타 수치 증가를 더 이상 붙여주지 않음.', st:'ok'},
+{id:'soulcore', cat:'abyss', ko:'영혼 핵 (지콰니·지포카도·시타콰로틀 …)', en:'Soul Cores', al:'영혼 핵 소울코어 지콰니 지포카도 소환수 명령',
+ one:'고유 소켓 재료 — 부위별 고정 효과. 지콰니의 OO 영혼 핵 = 무기: 특정 태그 스킬 레벨 +1 (토템·저주·징표·함성·전령·타격·폭발·강타·유탄·위해·식물·바람·폭풍).',
+ when:'소환수 계열은 「지포카도의 지배의 영혼 핵」 — 마법봉·지팡이·셉터: 소환수가 명령 스킬로 주는 피해 40% 증가.',
+ warn:'대부분 「중복 사용 제한 1」. 핵 불안정화기는 영혼 핵을 예측 불가로 바꾸고 파괴할 수 있어요.', st:'ok'},
+{id:'uniquerune', cat:'abyss', ko:'고유 룬 (Astrid\'s Creativity · Serle\'s Triumph · Thrud\'s Might)', en:'Unique Runes', al:'고유 룬 아스트리드 세를 쓰루드 astrid serle thrud',
+ one:'Astrid\'s Creativity=제작 속성 1개 추가 허용(1.0 소켓 귀속) · Serle\'s Triumph=접미어 1개 추가 허용 · Thrud\'s Might=「파괴 속성」 롤 가능.',
+ when:'완성품의 「한 칸 더」 — 예: 인형사 합금 접두 2개를 넣으려면 Astrid\'s Creativity가 필요할 수 있어요.',
+ warn:'한국어명 미확인 — 게임 내 영문명으로 검색하세요. 1.0에서 Thrud\'s Might의 속도·치명타 수치 증가는 제거됨.', st:'need'},
+
+/* ===== 소켓/품질 ===== */
+{id:'whetstone', cat:'socket', ko:'대장장이의 숫돌', en:"Blacksmith's Whetstone", al:'대장장이 숫돌 무기 품질',
+ one:'무도 무기의 퀄리티를 올려요 (품질 1%당 물리 피해 증가).', when:'공격 무기 품질 마무리.',
+ warn:'1.0 품질 하드캡 50%.', st:'ok'},
+{id:'etcher', cat:'socket', ko:'신비학자의 식각기', en:"Arcanist's Etcher", al:'신비학자 식각기 비전술사 에칭 마법봉 지팡이 셉터 품질',
+ one:'마법봉·지팡이·셉터의 퀄리티를 올려요.', when:'시전 무기·셉터 품질 마무리.',
+ warn:'1.0 한국어명 「신비학자의 식각기」(구 「비전술사의 에칭」). 1.0 품질 하드캡 50%.', st:'ok'},
+{id:'scrap', cat:'socket', ko:'방어구 장인의 고철', en:"Armourer's Scrap", al:'방어구 고철 갑옷장이 갑옷장이의 고철 품질',
+ one:'방어구의 퀄리티를 올려요 (1%당 방어도·회피·ES·룬 수호 증가).', when:'방어구 품질 마무리.',
+ warn:'1.0 한국어명 「방어구 장인의 고철」(구 「갑옷장이의 고철」).', st:'ok'},
+{id:'bauble', cat:'socket', ko:'유리직공의 방울', en:"Glassblower's Bauble", al:'유리직공 방울 유리세공사 구슬 플라스크 품질',
+ one:'플라스크의 퀄리티를 올려요 (1%당 생명력·마나 회복 증가).', when:'플라스크 품질 마무리.',
+ warn:'1.0 한국어명 「유리직공의 방울」(구 「유리세공사의 구슬」).', st:'ok'},
+{id:'gcp', cat:'socket', ko:'세공사의 프리즘', en:"Gemcutter's Prism", al:'세공사 프리즘 보석세공사 스킬 젬 품질',
+ one:'스킬 젬의 퀄리티를 올려요.', when:'스킬 젬 품질 마무리.',
+ warn:'1.0 한국어명 「세공사의 프리즘」(구 「보석세공사의 프리즘」).', st:'ok'},
+{id:'artificers', cat:'socket', ko:'숙련공의 오브', en:"Artificer's Orb", al:'숙련공 장인 증강물 홈 socket',
+ one:'무도 무기·마법봉·지팡이·방어구에 「증강물 홈」을 추가해요 (룬·영혼 핵을 박는 홈).', when:'룬/영혼 핵을 박을 홈이 없을 때.',
+ warn:'1.0 한국어명 「숙련공의 오브」(구 「장인의 오브」). 셉터도 대상에 포함돼요.', st:'ok'},
+{id:'jeweller_lesser', cat:'socket', ko:'하위 쥬얼러 오브', en:"Lesser Jeweller's Orb", al:'하위 쥬얼러 스킬 젬 보조 홈 3개',
+ one:'스킬 젬의 보조 젬 홈을 3개로 만들어요.', when:'스킬 젬 소켓 확장.', warn:'스킬 젬 전용.', st:'ok'},
+{id:'jeweller_greater', cat:'socket', ko:'상위 쥬얼러 오브', en:"Greater Jeweller's Orb", al:'상위 쥬얼러 보조 홈 4개',
+ one:'스킬 젬의 보조 젬 홈을 4개로 만들어요.', when:'스킬 젬 소켓 확장.', warn:'스킬 젬 전용.', st:'ok'},
+{id:'jeweller_perfect', cat:'socket', ko:'완벽한 쥬얼러 오브', en:"Perfect Jeweller's Orb", al:'완벽한 쥬얼러 보조 홈 5개',
+ one:'스킬 젬의 보조 젬 홈을 5개로 만들어요.', when:'스킬 젬 소켓 최대 확장.', warn:'스킬 젬 전용. 상위 등급은 희귀.', st:'ok'},
+{id:'necrotic_catalyst', cat:'socket', ko:'괴사의 기폭제', en:'Necrotic Catalyst', al:'괴사 기폭제 소환수 촉매 necrotic catalyst',
+ one:'반지·목걸이에 「소환수 속성 퀄리티」를 추가 — 품질 %만큼 소환수 태그 속성 값이 커져요.',
+ when:'목걸이 소환수 +3 → 34% 품질이면 +4 → 축성으로 +5 (④ 상한 돌파 탭).',
+ warn:'반지·목걸이 전용(셉터·무기 불가). 기본 최대 20%, 균열의 에센스 +20%, 하드캡 50%. 기존 퀄리티 종류를 대체.', st:'ok'},
+{id:'catalyst', cat:'socket', ko:'기폭제 13종 (육체·쇳소리·괴사 …)', en:'Catalysts', al:'기폭제 촉매 육체 쇳소리 신경 갑각 적응 조프 툴 에쉬 울네톨 차율라 리버 스키터링 쇠소리 시빌란트',
+ one:'반지·목걸이의 특정 태그 속성 값만 품질 %만큼 키워요. 한 아이템에 한 종류만 유지(다른 기폭제를 바르면 대체).',
+ when:'확인된 한글명: 육체 기폭제(Flesh=생명력) · 쇳소리 기폭제(Sibilant=시전) · 괴사의 기폭제(Necrotic=소환수). 나머지 10종은 영문명(Xoph\'s·Tul\'s·Esh\'s·Uul-Netol\'s·Chayula\'s·Reaver·Skittering·Neural·Carapace·Adaptive)으로 검색 — 한글명 확인 필요.',
+ warn:'반지·목걸이 전용. 0.5~ 기원의 나무에서만 나와요(몬스터 드랍 없음).', st:'need'}
+];
+
+/* ============================================================
+   POE2 제작 지도 & 복붙 해부기 v2 — 로컬 standalone 시제품
+   1.0 기준 확인일 2026-12-27
+   ============================================================ */
+
+/* ============================================================
+   1. 데이터 — 화면과 분리. 패치 때는 이 블록에서 바뀐 줄만 교체해요.
+   ============================================================ */
+const V = { game: 'POE2 1.0', league: 'Conquerors of Wraeclast', patch: '1.0.1', rev: 'v3.3', checked: '2026-12-27' };
+const NO4 = '접두에 +4(노예 감독관의)가 없어요';
+const BLIND = '접두/접미 표시(미표시)뿐이라 빈 칸을 확인할 수 없어요';
+
+/* 오브 등급 — poe2db 1.0 한글 페이지에서 확인 (확인일 2026-12-27). cut = 최소 속성 레벨 */
+const ORB_TIERS = {
+  trans: { fam: '진화', base: '진화의 오브', tiers: [
+    { key: 'n', label: '일반', name: '진화의 오브', cut: 0 },
+    { key: 'g', label: '상급', name: '상위 진화의 오브', cut: 44 },
+    { key: 'p', label: '완벽한', name: '완벽한 진화의 오브', cut: 70 } ] },
+  aug: { fam: '확장', base: '확장의 오브', tiers: [
+    { key: 'n', label: '일반', name: '확장의 오브', cut: 0 },
+    { key: 'g', label: '상급', name: '상위 확장의 오브', cut: 44 },
+    { key: 'p', label: '완벽한', name: '완벽한 확장의 오브', cut: 70 } ] },
+  regal: { fam: '제왕', base: '제왕의 오브', tiers: [
+    { key: 'n', label: '일반', name: '제왕의 오브', cut: 0 },
+    { key: 'g', label: '상급', name: '상위 제왕의 오브', cut: 35 },
+    { key: 'p', label: '완벽한', name: '완벽한 제왕의 오브', cut: 50 } ] },
+  exalt: { fam: '엑잘티드', base: '엑잘티드 오브', tiers: [
+    { key: 'n', label: '일반', name: '엑잘티드 오브', cut: 0 },
+    { key: 'g', label: '상급', name: '상위 엑잘티드 오브', cut: 35 },
+    { key: 'p', label: '완벽한', name: '완벽한 엑잘티드 오브', cut: 50 } ] },
+  chaos: { fam: '카오스', base: '카오스 오브', tiers: [
+    { key: 'n', label: '일반', name: '카오스 오브', cut: 0 },
+    { key: 'g', label: '상급', name: '상위 카오스 오브', cut: 35 },
+    { key: 'p', label: '완벽한', name: '완벽한 카오스 오브', cut: 50 } ] }
+};
+
+const DATA = {
+  version: V,
+
+  /* 재료 토큰: 이름 · 그림(symbol id) · 하는 일 */
+  mats: {
+    base:   { name: '베이스 깡통',       sym: 'ic-base',   does: '옵션이 하나도 없는 노말(흰템) 장비예요. 제작을 시작하는 바탕이에요.' },
+    trans:  { name: '진화의 오브',       sym: 'ic-trans',  does: '노말(흰템)을 매직으로 바꾸고 무작위 속성 1줄을 붙여요. 상급·완벽한 등급은 최소 속성 레벨 컷이 있어요.' },
+    aug:    { name: '확장의 오브',       sym: 'ic-aug',    does: '매직 장비의 빈 칸에 무작위 속성 1줄을 더 붙여요. 상급·완벽한 등급은 최소 속성 레벨 컷이 있어요.' },
+    regal:  { name: '제왕의 오브',       sym: 'ic-regal',  does: '매직을 희귀(노란템)로 올리고 무작위 속성 1줄을 더 붙여요. 상급·완벽한 등급은 최소 속성 레벨 컷이 있어요.' },
+    exalt:  { name: '엑잘티드 오브',     sym: 'ic-exalt',  does: '희귀 장비의 빈 칸에 무작위 속성 1줄을 붙여요. 상급·완벽한 등급은 최소 속성 레벨 컷이 있어요.' },
+    omenL:  { name: '좌측 찬미의 징조',  sym: 'ic-omen-l', does: '우클릭으로 켜 두면 다음 엑잘티드 오브 1회가 접두어 속성만 추가해요(poe2db 1.0 원문). 발동하면 소모돼요.' },
+    omenR:  { name: '우측 찬미의 징조',  sym: 'ic-omen-r', does: '우클릭으로 켜 두면 다음 엑잘티드 오브 1회가 접미어 속성만 추가해요(poe2db 1.0 원문). 발동하면 소모돼요.' },
+    omenCorL: { name: '좌측 대관식의 징조', sym: 'ic-omen-l', does: '우클릭으로 켜 두면 다음 제왕의 오브 1회가 접두어 속성만 추가해요(poe2db 1.0 원문).' },
+    omenCorR: { name: '우측 대관식의 징조', sym: 'ic-omen-r', does: '우클릭으로 켜 두면 다음 제왕의 오브 1회가 접미어 속성만 추가해요(poe2db 1.0 원문).' },
+    omenS:  { name: '축성의 징조',       sym: 'ic-omen-s', does: '우클릭으로 켜 두면 다음 신성한 오브 1회가 축성이 돼요. 배율은 ×0.78~1.22예요.' },
+    omenAL: { name: '좌측 소멸의 징조',  sym: 'ic-omen-al', does: '우클릭으로 켜 두면 다음 소멸의 오브 1회가 접두어 속성만 무작위로 1줄 제거해요.' },
+    omenAR: { name: '우측 소멸의 징조',  sym: 'ic-omen-ar', does: '우클릭으로 켜 두면 다음 소멸의 오브 1회가 접미어 속성만 무작위로 1줄 제거해요.' },
+    annul:  { name: '소멸의 오브',       sym: 'ic-annul',  does: '아이템에 부여된 속성을 무작위로 하나 제거해요. 징조를 켜면 그쪽(접두/접미) 속성만 골라요.' },
+    divine: { name: '신성한 오브',       sym: 'ic-divine', does: '현재 티어 범위 안에서 수치만 다시 굴려요. 이 경로에서는 축성의 징조를 켠 뒤에 사용해요.' }
+  },
+
+  /* 알아보는 옵션 계열 */
+  mods: {
+    minionLevel: {
+      ko: '모든 소환수 스킬 레벨', en: 'to Level of all Minion Skills', affix: 'prefix',
+      re: [
+        /^\+?(\d+)\s*(?:\(\d+\))?\s+to Level of all Minion Skills/i,
+        /모든\s*소환수\s*스킬(?:의)?\s*레벨\s*\+?\s*(\d+)/,
+        /\+?\s*(\d+)\s*모든\s*소환수\s*스킬(?:의)?\s*레벨/
+      ],
+      /* 자연 상한: [티어, 값, Item Level, 접두 이름] */
+      tiers: [['T4', 1, 2, '업무 관리자의'], ['T3', 2, 25, '절대군주의'], ['T2', 3, 55, '감독 관리자의'], ['T1', 4, 78, '노예 감독관의']],
+      cap: '+5는 축성(① 축성의 징조 켜기 → ② 신성한 오브 사용, ×0.78~1.22)으로만 나와요. 1.0에서 접미 → 접두로 이동했어요.'
+    }
+  },
+
+  /* 1.0에서 나올 수 없는 목표 (확인한 제작 경로 없음과 구분) */
+  rules: [
+    { id: 'sceptre-minion-level-as-suffix', slot: 'sceptre', mod: 'minionLevel', when: m => m.affix === 'suffix',
+      text: '1.0에서 셉터의 「모든 소환수 스킬 레벨」은 접두 쪽에만 나와요(접미 → 접두로 이동). 접미 쪽으로는 만들 수 없어요.' }
+  ],
+
+  /* 경로 레지스트리: id · slot · patchVersion · source · startCond · steps[] · mutates · nextCond · warnings · status */
+  routes: [{
+    id: 'sceptre-minion-level-4to5',
+    slot: 'sceptre',
+    patchVersion: `${V.game} (${V.league}) · ${V.patch} · 확인일 ${V.checked}`,
+    source: '완성품 관찰 기록: 1.0 거래소에서 셉터에서 「# to Level of all Minion Skills」 최소 5로 검색한 698건 가운데 확인한 매물이 모두 접두 P1 + 「축성됨」이었고, 인게임 한글 고급 복사 실물(Chronal Sceptre)도 「모든 소환수 스킬 레벨 +5(4)」·「축성」이었어요. 이 기록은 완성품을 본 관찰이며, 1~6단계를 직접 제작해 확인한 실측은 아니에요.',
+    evidenceSummary: '근거 수준: 완성품 관찰 기록(거래소 매물·고급 복사 실물) + poe2db 1.0 툴팁 확인 · 인게임 직접 제작 실측 아님',
+    evidence: [
+      '1단계 진화의 오브: poe2db 1.0 툴팁 확인(노말 → 매직, 무작위 1줄) · 이 경로에서 직접 실측 아님',
+      '2단계 확장의 오브: poe2db 1.0 툴팁 확인(매직 빈 칸에 1줄) · 직접 실측 아님',
+      '3단계 제왕의 오브: poe2db 1.0 툴팁 확인(매직 → 희귀, 1줄 추가 · 접두/접미 무작위) · 직접 실측 아님',
+      '4단계 좌측 찬미의 징조 + 엑잘티드 오브: poe2db 1.0 원문(소지품에서 활성화되어 있을 때 엑잘티드 오브를 사용하면 접두어 속성만 추가) + 엑잘티드 오브(희귀 아이템에 무작위 속성 1줄) 툴팁 확인 · 이 순서의 직접 실측 아님',
+      '5단계 우측 찬미의 징조 + 엑잘티드 오브: poe2db 1.0 원문(소지품에서 활성화되어 있을 때 엑잘티드 오브를 사용하면 접미어 속성만 추가) + 엑잘티드 오브(희귀 아이템에 무작위 속성 1줄) 툴팁 확인 · 이 순서의 직접 실측 아님',
+      '6단계 축성의 징조 + 신성한 오브: poe2db 1.0 툴팁(희귀 아이템에 신성한 오브 사용 시 축성) + 완성품 관찰(698건 중 확인분 전부 P1 +5 · 축성됨, 한글 고급 복사 실물 1건) · 직접 제작 실측 아님'
+    ],
+    label5: '셉터 · 접두 「모든 소환수 스킬 레벨」 +4 → +5 (축성)',
+    label4: '셉터 · 접두 「모든 소환수 스킬 레벨」 +4 만들기 (일반 상한)',
+    target: { mod: 'minionLevel', value: 5, affix: 'prefix' },
+    defaultTarget: '+5 to Level of all Minion Skills',
+    startCond: {
+      base: '셉터 (예: Omen Sceptre)', ilvl: '78 이상', state: '노말(흰템)',
+      memo: '접두 T1 「노예 감독관의 +4」는 Item Level 78부터 나와요. 이 예시는 목표 매물과 같은 접두 3·접미 3 완성품을 만드는 순서이고, 남은 접미 한 칸(5단계)까지 확인된 재료로 안내해요.',
+      goalNeed: '+5 한 줄 자체에 필요한 것(게임 조건): 희귀 셉터의 접두 +4 · 축성의 징조 · 신성한 오브. 빈 칸을 다 채우는 2~5단계는 목표 매물과 같은 3·3 모양을 만드는 선택 작업이에요.'
+    },
+    gate: f => !f.slotOk ? '셉터가 아니에요' : f.ilvl == null ? 'Item Level을 읽지 못했어요' : f.ilvl < 78 ? 'Item Level 78 미만이에요' : '',
+    steps: [
+      { n: 1, title: '매직으로 만들기', short: '매직',
+        prep: '노말(흰템) 셉터 · Item Level 78 이상 (예: Omen Sceptre)',
+        acts: [['trans', '바르기']],
+        check: '속성 0줄 (노말) → 접두 「노예 감독관의」 +4 소환수 스킬 레벨',
+        caution: '무작위 1줄 — 다른 옵션이 붙으면 여기서 멈춤(재료를 더 쓰지 않기)',
+        next: '접두에 +4(노예 감독관의)가 붙었나',
+        conds: { game: '노말(흰템) 셉터 · Item Level 78 이상(접두 T1 「노예 감독관의 +4」는 ilvl 78부터)', example: '첫 1줄이 접두 +4로 나온 경우', self: '베이스가 셉터인지 · Item Level 78 이상인지 직접 확인' },
+        need: f => f.rarity !== 'normal' ? '노말(흰템)이 아니에요' : (f.lines > 0 || f.u > 0 || f.o > 0) ? '속성 0줄 상태가 아니에요' : '' },
+      { n: 2, title: '매직 2줄로 채우기', short: '매직 2줄',
+        prep: '①의 매직 셉터(접두에 +4)',
+        acts: [['aug', '바르기']],
+        check: '매직 1줄(접두 +4) → 매직 2줄 — 접두 +4 그대로 + 접미 1줄',
+        caution: '매직은 접두 1·접미 1이 한도 — 빈 칸에만 붙어요',
+        next: '매직 2줄 · 접두 +4 유지',
+        conds: { game: '매직 아이템의 빈 칸에 1줄 추가(매직 한도 = 접두 1·접미 1)', example: '접두 +4 1줄뿐인 매직 1·1 상태', self: '접두에 「노예 감독관의 +4」가 그대로 있는지 확인' },
+        need: f => f.rarity !== 'magic' ? '매직이 아니에요' : !f.has4 ? NO4 : f.blind ? BLIND : f.lines !== 1 ? '매직 1줄 상태가 아니에요' : '' },
+      { n: 3, title: '제왕으로 레어 올리기', short: '레어', branch: true,
+        prep: '②의 매직 셉터(접두 +4 · 접미 1)',
+        acts: [['regal', '바르기']],
+        check: '매직 2줄 → 희귀(노란템) 3줄 — 접두 +4 그대로',
+        caution: '추가 1줄은 접두/접미 무작위 — 접두 +4는 지워지지 않아요. 게임에서 어느 쪽에 붙었는지 본 뒤 [접두에 붙음] 또는 [접미에 붙음]을 눌러요. 모르면 추측하지 말고 멈춰요',
+        next: '희귀 · 접두 +4 유지 · 새 1줄이 접두/접미 중 어디에 붙었나',
+        conds: { game: '매직 아이템 2줄 → 희귀 승격 + 무작위 1줄 추가(제왕의 오브)', example: '새 1줄이 접두에 붙은 경우(2·1)와 접미에 붙은 경우(1·2)를 버튼으로 나눠 기록', self: '어느 쪽에 새 줄이 붙었는지 게임 화면에서 직접 확인' },
+        need: f => f.rarity !== 'magic' ? '매직이 아니에요' : !f.has4 ? NO4 : f.blind ? BLIND : f.lines !== 2 ? '매직 2줄 상태가 아니에요' : '' },
+      { n: 4, title: '빈 접두 칸 채우기', short: '접두 칸',
+        prep: '③의 레어 셉터 · 빈 접두 칸 있음',
+        acts: [['omenL', '우클릭으로 켜기'], ['exalt', '사용']],
+        check: '빈 접두 칸 1개 → 접두 1줄 추가(접미는 그대로)',
+        caution: '한 번 사용 = 1줄 변화. 징조는 한 번에 1종류·다음 화폐 1회만. 빈 접두 칸이 없으면 쓰지 않기. 빈 접두 칸이 여러 개면 빈 칸마다 반복해요',
+        next: '접두 3칸이 다 찼나',
+        conds: { game: '희귀 아이템 + 엑잘티드 오브(무작위 1줄) · 좌측 찬미의 징조는 다음 엑잘티드 오브 1회만 접두어로', example: '빈 접두 칸 1개를 채워 접두 3칸으로', self: '빈 접두 칸이 있는지 · 접두 +4가 남아 있는지 확인' },
+        need: f => f.rarity !== 'rare' ? '희귀(노란템)가 아니에요' : !f.has4 ? NO4 : f.blind ? BLIND : !f.openP ? '빈 접두 칸이 없어요' : '' },
+      { n: 5, title: '빈 접미 칸 채우기', short: '접미 칸',
+        prep: '④의 레어 셉터 · 빈 접미 칸 있음',
+        acts: [['omenR', '우클릭으로 켜기'], ['exalt', '사용']],
+        check: '빈 접미 칸 1개 → 접미 1줄 추가(접두는 그대로)',
+        caution: '한 번 사용 = 1줄 변화. 징조는 한 번에 1종류·다음 화폐 1회만. 빈 접미 칸이 없으면 쓰지 않기. 빈 접미 칸이 여러 개면 빈 칸마다 반복해요',
+        next: '접미 3칸이 다 찼나',
+        conds: { game: '희귀 아이템 + 엑잘티드 오브(무작위 1줄) · 우측 찬미의 징조는 다음 엑잘티드 오브 1회만 접미어로(poe2db 1.0 원문)', example: '빈 접미 칸 1개를 채워 접미 3칸으로', self: '빈 접미 칸이 있는지 · 접두 +4가 남아 있는지 확인' },
+        need: f => f.rarity !== 'rare' ? '희귀(노란템)가 아니에요' : !f.has4 ? NO4 : f.blind ? BLIND : !f.openS ? '빈 접미 칸이 없어요' : '' },
+      { n: 6, title: '축성하기 (+4 → +5)', short: '축성', lock: true,
+        prep: '희귀 셉터 · 접두 「노예 감독관의 +4」 · 접두 3칸·접미 3칸 채움',
+        acts: [['omenS', '우클릭으로 켜기'], ['divine', '사용']],
+        check: '접두 +4 → 접두 +5 · 아이템에 「축성됨」',
+        caution: '되돌릴 수 없음 — 축성 후 대부분의 제작·변경 잠김. 배율이 낮으면 +4 그대로. 타락한 아이템엔 사용 불가',
+        next: '접두 +5 · 「축성됨」',
+        tierFree: '축성의 징조·신성한 오브는 일반 등급만 있어요(상급·완벽한 없음).',
+        conds: { game: '희귀 아이템 + 축성의 징조 + 신성한 오브(poe2db 원문: 희귀 아이템에 신성한 오브를 사용하면 축성) · 타락한 아이템엔 사용 불가', example: '목표 매물과 같은 접두 3·접미 3을 채운 뒤 — 이 도구의 예시 경로 조건이고 게임 필수 조건은 아니에요', self: '품질 +20%·홈 정리처럼 축성 전에 끝내 둘 준비(도구가 확인하지 못하는 직접 확인 사항)' },
+        need: f => f.rarity !== 'rare' ? '희귀(노란템)가 아니에요' : !f.has4 ? NO4 : f.blind ? BLIND : !f.full ? '예시 경로 조건: 접두 3칸·접미 3칸이 다 찬 상태가 아니에요(목표 매물과 같은 3·3 상태를 만드는 예시 경로의 조건)' : '' }
+    ],
+    mutates: [
+      '진화·확장·제왕·엑잘티드·축성의 추가 속성은 무작위 — 원하는 줄이 안 나올 수 있어요.',
+      '축성 배율(×0.78~1.22)에 따라 수치가 바뀌고, 낮으면 +4 그대로일 수 있어요.'
+    ],
+    nextCond: '접두 +5 · 「축성됨」',
+    warnings: [
+      '축성은 되돌릴 수 없어요. 축성 후 대부분의 제작·변경이 잠겨요.',
+      '타락한 아이템엔 축성을 쓸 수 없어요.',
+      '좌측·우측 찬미의 징조는 다음 엑잘티드 오브 1회에만 적용되고 발동하면 소모돼요(poe2db 1.0 원문). 해당 빈 칸이 없으면 쓰지 않아요.',
+      '상급·완벽한 오브는 일반 오브와 같은 일을 하되 최소 속성 레벨 컷보다 낮은 티어가 안 붙어요. T1(+4·ilvl 78)은 ilvl 78 베이스에서 일반 등급으로도 나와요.'
+    ],
+    status: 'observed'
+  }],
+
+  /* 선택 안내(다른 방법) — 검증된 대안만. 기본 경로에 이미 쓰는 징조는 넣지 않는다(중복 금지).
+     펼치기/닫기는 조회만 하고 상태(목표·장비·횟수·단계)를 바꾸지 않는다. */
+  alts: [
+    { id: 'regal-sin-coronation', routeId: 'sceptre-minion-level-4to5', step: 3,
+      title: '좌측 대관식의 징조 + 제왕의 오브',
+      replaces: '3단계 제왕의 오브 — 추가 1줄이 접두/접미 무작위인 부분을 접두어로 고정',
+      mats: [['omenCorL', '우클릭으로 켜기'], ['regal', '사용']],
+      fixed: '새 1줄이 접두어로 붙어요(접두 2·접미 1). 접두 +4는 그대로.',
+      random: '붙는 접두 속성의 종류·수치는 무작위예요.',
+      loss: '없음 — 제왕의 오브는 기존 속성을 지우지 않아요.',
+      after: '희귀 · 접두 2·접미 1 · 접두 「노예 감독관의 +4」 유지',
+      risk: 'none',
+      source: 'poe2db.tw/kr 1.0 「좌측 대관식의 징조」: 이 아이템이 소지품에서 활성화되어 있을 때 제왕의 오브를 사용하면 접두어 속성만 추가됩니다.',
+      needs: { rarity: 'magic', p: 1, s: 1, has4: true, blind: false, minIlvl: 78, values: [4, 5] } },
+    { id: 'regal-dex-coronation', routeId: 'sceptre-minion-level-4to5', step: 3,
+      title: '우측 대관식의 징조 + 제왕의 오브',
+      replaces: '3단계 제왕의 오브 — 추가 1줄이 접두/접미 무작위인 부분을 접미어로 고정',
+      mats: [['omenCorR', '우클릭으로 켜기'], ['regal', '사용']],
+      fixed: '새 1줄이 접미어로 붙어요(접두 1·접미 2). 접두 +4는 그대로.',
+      random: '붙는 접미 속성의 종류·수치는 무작위예요.',
+      loss: '없음 — 제왕의 오브는 기존 속성을 지우지 않아요.',
+      after: '희귀 · 접두 1·접미 2 · 접두 「노예 감독관의 +4」 유지',
+      risk: 'none',
+      source: 'poe2db.tw/kr 1.0 「우측 대관식의 징조」: 이 아이템이 소지품에서 활성화되어 있을 때 제왕의 오브를 사용하면 접미어 속성만 추가됩니다.',
+      needs: { rarity: 'magic', p: 1, s: 1, has4: true, blind: false, minIlvl: 78, values: [4, 5] } }
+  ],
+  mistakes: [
+    ['완성품의 꽉 찬 칸·품질·수치를 준비물로 착각하기', '처음 준비는 출발 베이스, Item Level, 시작 상태 세 가지뿐이에요.'],
+    ['징조를 켜기 전에 화폐부터 쓰기', '① 징조를 우클릭으로 켜고 → ② 화폐를 써요. 징조는 한 번에 1종류, 다음 화폐 1회에만 적용돼요.'],
+    ['좌우를 반대로 쓰기', '좌측 = 접두 쪽, 우측 = 접미 쪽이에요.'],
+    ['빈 접두 칸이 없는데 좌측 찬미의 징조 쓰기', '빈 접두 칸이 없으면 쓰지 않아요.'],
+    ['축성을 먼저 하기', '축성은 되돌릴 수 없고, 그 뒤로 대부분의 제작·변경이 잠겨요. 품질·홈 정리까지 끝낸 뒤 마지막에 해요.'],
+    ['Item Level 78 미만 베이스로 시작하기', '접두 T1 「노예 감독관의 +4」는 Item Level 78부터 나와요.'],
+    ['줄 순서만 보고 접두·접미 정하기', 'P/S 표시나 한글 고급 복사(Ctrl+Alt+C)의 접두어/접미어 묶음이 있을 때만 구분해요. 웹 드래그 복사본은 미표시로 두고 추측하지 않아요.'],
+    ['상급·완벽한 오브를 낮은 Item Level 베이스에 쓰기', '최소 속성 레벨 컷(예: 완벽한 엑잘티드 50)보다 낮은 베이스에서는 붙을 티어가 줄어요. 베이스의 Item Level부터 확인해요.']
+  ]
+};
+
+/* 샘플 원문 — 실물 3종(w5·w4·k1)은 거래소 웹 드래그 / 인게임 한글 고급 복사 그대로, s1~s3은 작업 지시의 1.0 샘플 3종, v1~v3은 「가상」 시험용 */
+const TEXTS = {
+w5: `Grim Gnarl
+Omen Sceptre
+Sceptre
+Spirit: 124
+Item Level: 82
+Requires: Level 62, 12 Str, 25 Int
+Grants Skill Level 18 Malice
+24% increased Spirit
+Allies in your Presence deal 24 to 36 added Attack Cold Damage
+Allies in your Presence have 16% increased Cast Speed
+Allies in your Presence Regenerate 24.2 Life per second
++5 to Level of all Minion Skills
++38 to Intelligence`,
+w4: `Rage Blow
+Shrine Sceptre
+Sceptre
+Spirit: 145
+Item Level: 80
+Requires: Level 62, 17 Str, 38 Int
+Grants Skill Level 18 Purity of Ice
+45% increased Spirit
+Allies in your Presence deal 13 to 20 added Attack Cold Damage
+Allies in your Presence have 18% increased Cast Speed
+Allies in your Presence Regenerate 21.8 Life per second
++4 to Level of all Minion Skills
++32 to Intelligence`,
+k1: `Foe Weaver
+Chronal Sceptre
+셉터: 아이템 레벨 81
+퀄리티: +20%
+정신력: 177
+요구 사항: 레벨 64, 102 지능
+정신력 15% 증가
+접근해 있는 동료가 주는 피해 40% 증가
+스킬 부여: 20레벨 덧없음
+접두어
+접근해 있는 동료가 주는 피해 116(90-104)% 증가
+모든 소환수 스킬 레벨 +5(4)
+정신력 62(56-60)% 증가
+접미어
+접근 효과 범위 70(66-80)% 증가
+접근해 있는 동료들의 모든 원소 저항 +18(17-18)%
+소환수의 피해를 주는 상태 이상의 강도 34(40-49)% 증가
+축성`,
+s1: `Item Class: Sceptres
+Rarity: Rare
+Cairn Whisper
+Omen Sceptre
+--------
+Quality: +20% (augmented)
+Spirit: 138 (augmented)
+--------
+Requires: Level 78, 121 Int
+--------
+Item Level: 78
+--------
+P1 +5 to Level of all Minion Skills
+P2 Allies in your Presence deal 58% increased Damage
+P3 Minions have 32% increased maximum Life
+S1 +38 to Spirit
+S2 34% increased Presence Area of Effect
+S3 Minions have 18% increased Attack and Cast Speed
+--------
+Sanctified`,
+s2: `Item Class: Sceptres
+Rarity: Rare
+Mind Bane
+Rattling Sceptre
+--------
+Quality: +20% (augmented)
+Spirit: 100 (augmented)
+--------
+Requires: Level 30
+--------
+Item Level: 30
+--------
+Minions have 8% increased Attack and Cast Speed
+Bonded: Minions have 10% increased Movement Speed
+Grants Skill: Level 8 Skeletal Warrior Minion
+--------
+P2 Allies in your Presence deal 92% increased Damage
+P2 + P2 +6 to Level of all Minion Skills
+S4 Allies in your Presence have 6% increased Attack Speed
+S4 41% increased Presence Area of Effect
+S5 Minions have 30% increased maximum Life
+--------
+Note: ~b/o 1 mirror`,
+s3: `Item Class: Rings
+Rarity: Rare
+Doom Loop
+Gold Ring
+--------
+Quality: +20% (augmented)
+--------
+Requires: Level 60
+--------
+Item Level: 82
+--------
+P1 +92 to maximum Life
+P2 +55 to maximum Mana
+S1 +38% to Fire Resistance
+S2 +40% to Cold Resistance`,
+v1: `Item Class: Sceptres
+Rarity: Magic
+Slavedriver's Omen Sceptre
+--------
+Requires: Level 78, 121 Int
+--------
+Item Level: 79
+--------
+P1 +4 to Level of all Minion Skills`,
+v2: `Item Class: Sceptres
+Rarity: Magic
+Omen Sceptre
+--------
+Requires: Level 78, 121 Int
+--------
+Item Level: 79
+--------
+S1 +38 to Spirit`,
+v3: `Item Class: Sceptres
+Rarity: Rare
+Example Crafting Base
+Omen Sceptre
+--------
+Requires: Level 78, 121 Int
+--------
+Item Level: 79
+--------
+P1 +4 to Level of all Minion Skills
+S1 +38 to Spirit
+S2 34% increased Presence Area of Effect`
+};
+
+/* 부위 표 — 전 부위 공통 구조. 경로가 없는 부위도 해부는 돼요. */
+const SLOTS = [
+  { key: 'sceptre',      ko: '셉터',   cls: /^(?:sceptres?|셉터)$/i,                    base: /sceptre|셉터/i },
+  { key: 'wand',         ko: '마법봉', cls: /^(?:wands?|마법봉)$/i,                      base: /wand\b|마법봉/i },
+  { key: 'quarterstaff', ko: '육척봉', cls: /^(?:quarterstaves?|육척봉)$/i,              base: /quarterstaff|육척봉/i },
+  { key: 'staff',        ko: '지팡이', cls: /^(?:staves|staff|지팡이)$/i,                base: /staff|staves|지팡이/i },
+  { key: 'crossbow',     ko: '쇠뇌',   cls: /^(?:crossbows?|쇠뇌)$/i,                    base: /crossbow|쇠뇌/i },
+  { key: 'bow',          ko: '활',     cls: /^(?:bows?|활)$/i,                           base: /\bbow\b|활/i },
+  { key: 'ring',         ko: '반지',   cls: /^(?:rings?|반지)$/i,                        base: /\bring\b|반지/i },
+  { key: 'amulet',       ko: '목걸이', cls: /^(?:amulets?|목걸이)$/i,                    base: /amulet|목걸이/i },
+  { key: 'belt',         ko: '허리띠', cls: /^(?:belts?|sashes|허리띠)$/i,               base: /\bbelt\b|\bsash\b|허리띠/i },
+  { key: 'helmet',       ko: '투구',   cls: /^(?:helmets?|투구)$/i,                      base: /helmet|circlet|crown|mask\b|hood|burgonet|sallet|armet|casque|bascinet|cap\b|투구/i },
+  { key: 'body',         ko: '갑옷',   cls: /^(?:body\s*armou?rs?|갑옷)$/i,              base: /body\s*armou?r|vest|robe|garb|tunic|plate|cuirass|coat|habit|garment|갑옷/i },
+  { key: 'gloves',       ko: '장갑',   cls: /^(?:gloves|장갑)$/i,                        base: /gloves?|gauntlets?|mitts|handwraps|장갑/i },
+  { key: 'boots',        ko: '장화',   cls: /^(?:boots|장화)$/i,                         base: /boots?|shoes|greaves|slippers|장화/i },
+  { key: 'shield',       ko: '방패',   cls: /^(?:shields?|bucklers?|방패)$/i,            base: /shield|buckler|tower|방패/i },
+  { key: 'focus',        ko: '집중구', cls: /^(?:focus(?:es)?|집중구)$/i,                base: /focus|집중구/i },
+  { key: 'quiver',       ko: '화살통', cls: /^(?:quivers?|화살통)$/i,                    base: /quiver|화살통/i },
+  { key: 'jewel',        ko: '주얼',   cls: /^(?:jewels?|주얼)$/i,                       base: /\bjewel\b|주얼/i },
+  { key: 'flask',        ko: '플라스크', cls: /^(?:flasks?|플라스크)$/i,                 base: /flask|플라스크/i },
+  { key: 'mace',         ko: '둔기',   cls: /^(?:maces?|둔기)$/i,                        base: /\bmaces?\b|둔기/i },
+  { key: 'sword',        ko: '검',     cls: /^(?:swords?|검|양손\s*검|한손\s*검|쌍수\s*검)$/i, base: /\bswords?\b|greatsword|대검|검/i },
+  { key: 'axe',          ko: '도끼',   cls: /^(?:axes?|도끼)$/i,                         base: /\baxes?\b|도끼/i },
+  { key: 'dagger',       ko: '단검',   cls: /^(?:daggers?|단검)$/i,                      base: /dagger|단검/i },
+  { key: 'claw',         ko: '발톱',   cls: /^(?:claws?|발톱)$/i,                        base: /\bclaw\b|발톱/i },
+  { key: 'spear',        ko: '창',     cls: /^(?:spears?|창)$/i,                         base: /\bspears?\b|창/i },
+  { key: 'flail',        ko: '도리깨', cls: /^(?:flails?|도리깨)$/i,                     base: /flail|도리깨/i },
+  { key: 'talisman',     ko: '부적',   cls: /^(?:talismans?|부적)$/i,                    base: /talisman|부적/i }
+];
+const CLASS_WORD = /^(?:sceptres?|wands?|staves|staff|quarterstaves?|bows?|crossbows?|rings?|amulets?|belts?|sashes|helmets?|body\s*armou?rs?|gloves?|boots?|shields?|bucklers?|focus(?:es)?|quivers?|jewels?|flasks?|maces?|swords?|axes?|daggers?|claws?|spears?|flails?|talismans?|셉터|마법봉|지팡이|육척봉|활|쇠뇌|반지|목걸이|허리띠|투구|갑옷|장갑|장화|방패|집중구|화살통|주얼|플라스크|둔기|검|도끼|단검|발톱|창|도리깨|양손\s*검|대검|부적)$/i;
+function isClassWord(s) { return CLASS_WORD.test(String(s || '').trim()); }
+
+const RARITY = [
+  { key: 'normal', ko: '노말(흰템)',   short: '노말', re: /^(normal|일반|노말)$/i },
+  { key: 'magic',  ko: '매직',         short: '매직', re: /^(magic|마법|매직)$/i },
+  { key: 'rare',   ko: '희귀(노란템)', short: '희귀', re: /^(rare|희귀|레어)$/i },
+  { key: 'unique', ko: '고유',         short: '고유', re: /^(unique|고유|유니크)$/i }
+];
+const rarKo = k => (RARITY.find(r => r.key === k) || { ko: '희귀도 알 수 없음' }).ko;
+const rarShort = k => (RARITY.find(r => r.key === k) || { short: '?' }).short;
+
+/* ==================================================================
+   2. 해부 — 붙여넣은 글자를 읽기만 해요 (제작 이력은 추측하지 않음)
+   ================================================================== */
+const RE = {
+  sep: /^-{3,}$/,
+  cls: /^(?:Item Class|아이템 종류)\s*:\s*(.+)$/i,
+  rar: /^(?:Rarity|아이템 희귀도|희귀도)\s*:\s*(.+)$/i,
+  ilvl: /^(?:Item Level|아이템 레벨)\s*:\s*(\d+)\s*$/i,
+  clsIlvl: /^(.+?)\s*:\s*(?:아이템\s*레벨|Item\s*Level)\s*(\d+)\s*$/i,
+  qual: /^(?:Quality|퀄리티|품질)\s*:\s*([+\-]?\d+)\s*%/i,
+  sock: /^(?:Sockets|홈)\s*:\s*(.*)$/i,
+  note: /^(?:Note|메모)\s*:\s*(.+)$/i,
+  price: /^~(?:b\/o|price|buyout|b\/price)\b/i,
+  spirit: /^(?:Spirit|정신력)\s*:\s*([+\-]?\d+)/i,
+  reqStart: /^(?:Requires|Requirements|요구\s*사항)\s*:?\s*(.*)$/i,
+  reqItem: /^(?:Level|Str|Dex|Int|Strength|Dexterity|Intelligence|레벨|힘|민첩|지능)\s*:?\s*\d/i,
+  prop: /^(?:Physical Damage|Elemental Damage|Critical Hit Chance|Critical Strike Chance|Attacks per Second|Reload Time|Armour|Evasion Rating|Energy Shield|Block chance|Weapon Range|Charm Slots|Spirit|물리 피해|원소 피해|치명타 명중 확률|초당 공격 횟수|재장전 시간|방어도|회피|에너지 보호막|막기 확률|무기 사거리|정신력)\s*:/i,
+  granted: /^(?:Grants Skill|스킬\s*부여|부여하는\s*스킬|부여\s*스킬)/i,
+  bonded: /^(?:Bonded|결속(?:됨)?)\s*:/i,
+  modcap: /(?:접두어?|접미어?)\s*속성\s*부여의\s*최대\s*개수\s*[+\-]\s*\d+\s*개?|(?:prefix|suffix)\s+modifiers?\s+(?:allowed|max(?:imum)?)|[+\-]\d+\s+(?:prefix|suffix)\s+modifier\s+allowed|maximum\s+(?:number\s+of\s+)?(?:prefix|suffix)\s+modifiers?/i,
+  cowtag: /변경이\s*불가능한\s*값|(?:^|\s)CoW(?:\s|$)/,
+  formTag: /^(?:Werewolf\s+Form|늑대인간\s*형상)$/i,
+  sec: /^(?:접두어|접미어|접두|접미|Prefix(?:\s+Modifiers?)?|Suffix(?:\s+Modifiers?)?)$/i,
+  badge: /^([PS]\d+(?:\s*\+\s*[PS]\d+)*)\s+(\S.*)$/,
+  adv: /^\{\s*(.+?)\s*\}$/,
+  propKC: /^([^:{}]{1,28}):(?:\s+(.*))?$/,
+  tail: /\s*\((?:implicit|rune|enchant|fractured|desecrated|crafted|고유|룬|인챈트|분열)\)\s*$/i
+};
+
+const STATES = [
+  ['sanctified', /^(?:sanctified|sanctified item|축성|축성됨|축성된|축성된 아이템)$/i],
+  ['corrupted', /^(?:corrupted|타락|타락됨|타락한|타락한 아이템)$/i],
+  ['fractured', /^(?:fractured|fractured item|분열됨|분열된 아이템|분열)$/i],
+  ['mirrored', /^(?:mirrored|mirrored item|미러링|미러링됨|복제|복제됨)$/i],
+  ['split', /^(?:split|split item|분할|분할됨)$/i],
+  ['unidentified', /^(?:unidentified|미확인)$/i]
+];
+
+/* 줄의 출처(v3.3) — 룬·인챈트·고정·분열·훼손·제작은 일반 접두/접미 칸이 아니다.
+   꼬리표가 붙은 줄은 그 출처를 보존하고, 표시가 없는 줄은 「미확인」으로 남긴다. */
+const ORIGIN_TAGS = [
+  ['rune', /\((?:rune|룬)\)\s*$/i],
+  ['enchant', /\((?:enchant|인챈트)\)\s*$/i],
+  ['implicit', /\((?:implicit|고유)\)\s*$/i],
+  ['fractured', /\((?:fractured|분열)\)\s*$/i],
+  ['desecrated', /\((?:desecrated|훼손)\)\s*$/i],
+  ['crafted', /\((?:crafted)\)\s*$/i]
+];
+const ORIGIN_KO = { rune: '룬', enchant: '인챈트', implicit: '고정', fractured: '분열', desecrated: '훼손', crafted: '제작' };
+function originTagOf(s) {
+  for (const t of ORIGIN_TAGS) { if (t[1].test(s)) return t[0]; }
+  return '';
+}
+const isSlotOrigin = o => o === 'prefix' || o === 'suffix' || !o || o === 'unknown';
+
+function parseItem(raw) {
+  const src = String(raw || '').replace(/\r/g, '');
+  const L = src.split('\n').map(s => s.replace(/\u00a0/g, ' ').replace(/[\u200b-\u200d\ufeff]/g, '').trim());
+  const it = {
+    raw: src, cls: '', rarity: '', rarityInferred: false, name: '', base: '', ilvl: null, quality: null, spirit: null, sockets: '',
+    flags: { sanctified: false, corrupted: false, fractured: false, mirrored: false, split: false, unidentified: false },
+    special: { cow: [], modcap: [], bonded: [], fractured: [], form: false },
+    mods: [], others: [], note: '', marked: false, p: 0, s: 0, u: 0, o: 0, slot: '', slotKo: '', baseLike: false,
+    guess: { sanct: false }, dup: null, valid: false, holdReason: '', mixed: false, over: false
+  };
+  if (!src.trim()) { it.holdReason = '빈 글자예요.'; return it; }
+  const hasSec = L.some(l => RE.sec.test(l));
+  const pre = [];
+  let nCls = 0, nRar = 0, nIlvl = 0;
+  let seenIlvl = false, sec = null, ctx = null, m;
+  let curCow = false, curFract = false, curOrigin = '';
+
+  const clean = s => {
+    const fx = /\((?:fractured|분열)\)/i.test(s);
+    const cw = RE.cowtag.test(s);
+    if (fx) it.flags.fractured = true;
+    let t = s.replace(/\s*[—–\-]+\s*변경이\s*불가능한\s*값\s*$/, '').replace(/\s*\[?\bCoW\b\]?\s*$/, '').replace(/\bCoW\b/g, '');
+    t = t.replace(/\((\d+(?:\.\d+)?)\s*[-–—~]\s*(\d+(?:\.\d+)?)\)/g, '').replace(RE.tail, '').replace(/\s+/g, ' ').trim();
+    curCow = cw; curFract = fx; curOrigin = originTagOf(s);
+    return t;
+  };
+
+  for (const s of L) {
+    if (!s) continue;
+    if (RE.sep.test(s)) { ctx = null; continue; }
+    if ((m = s.match(RE.modcap))) { it.special.modcap.push(s); continue; }
+    if (RE.formTag.test(s)) { it.special.form = true; it.others.push(s); continue; }
+    if ((m = s.match(RE.cls))) { nCls++; if (!it.cls) it.cls = m[1].trim(); continue; }
+    if ((m = s.match(RE.rar))) { nRar++; if (!it.rarity) { const r = RARITY.find(x => x.re.test(m[1].trim())); it.rarity = r ? r.key : ''; } continue; }
+    if ((m = s.match(RE.ilvl))) { nIlvl++; it.ilvl = +m[1]; seenIlvl = true; continue; }
+    if ((m = s.match(RE.clsIlvl))) { nIlvl++; const c1 = m[1].trim(); if (!it.cls && !/^(?:item\s*level|아이템\s*레벨)$/i.test(c1)) it.cls = c1; it.ilvl = +m[2]; seenIlvl = true; continue; }
+    if ((m = s.match(RE.qual))) { it.quality = +m[1]; continue; }
+    if ((m = s.match(RE.sock))) { it.sockets = m[1].trim(); continue; }
+    if ((m = s.match(RE.note))) { it.note = m[1].trim(); continue; }
+    if (RE.price.test(s)) { if (!it.note) it.note = s; continue; }
+    if (RE.reqStart.test(s)) continue;
+    if (RE.reqItem.test(s)) continue;
+    let stHit = false;
+    for (const st of STATES) { if (st[1].test(s)) { it.flags[st[0]] = true; stHit = true; break; } }
+    if (stHit) { ctx = null; continue; }
+    if ((m = s.match(RE.spirit))) { it.spirit = +m[1]; continue; }
+    if (RE.sec.test(s)) { sec = /접두|prefix/i.test(s) ? 'prefix' : 'suffix'; ctx = null; continue; }
+    if ((m = s.match(RE.adv))) {            /* 인게임 고급 복사: { Prefix Modifier "이름" (Tier: 1) } */
+      const h = m[1];
+      const affix = /prefix|접두/i.test(h) ? 'prefix' : /suffix|접미/i.test(h) ? 'suffix' : 'other';
+      const t = h.match(/(?:Tier|등급|티어)\s*:\s*(\d+)/i), nm = h.match(/"([^"]+)"/);
+      const fr = /fractur|분열/i.test(h), bd = /bonded|결속/i.test(h);
+      const tg = originTagOf(h);
+      if (fr) it.flags.fractured = true;
+      if (bd) it.special.bonded.push(s);
+      ctx = { affix, tier: t ? +t[1] : 0, name: nm ? nm[1] : '', mod: null, fractured: fr, origin: tg || affix };
+      if (affix !== 'other') it.marked = true;
+      continue;
+    }
+    if ((m = s.match(RE.badge))) {          /* 거래소 복사: P1 / S1 / P2 + P2 */
+      const toks = m[1].split('+').map(x => x.trim());
+      const marks = toks.map(x => ({ affix: x[0] === 'P' ? 'prefix' : 'suffix', tier: +x.slice(1), tok: x }));
+      const tx = clean(m[2]);
+      const tg = curOrigin || originTagOf(s);
+      it.mods.push({ text: tx, affix: marks[0].affix, origin: tg && !isSlotOrigin(tg) ? tg : marks[0].affix, marks, badge: toks.join(' + '), fractured: curFract, cow: curCow });
+      if (curCow) it.special.cow.push(tx);
+      if (curFract) it.special.fractured.push(tx);
+      it.marked = true;
+      continue;
+    }
+    if (ctx) {
+      if (/^\(.*\)$/.test(s)) continue;
+      if (ctx.affix === 'other') { it.others.push(s); continue; }
+      if (ctx.mod) { ctx.mod.text += ' / ' + clean(s); continue; }
+      const tx = clean(s);
+      ctx.mod = { text: tx, affix: ctx.affix, origin: ctx.origin, marks: [], badge: '', affixName: ctx.name, fractured: ctx.fractured || curFract, cow: curCow };
+      if (curCow) it.special.cow.push(tx);
+      if (ctx.mod.fractured) it.special.fractured.push(tx);
+      it.mods.push(ctx.mod);
+      continue;
+    }
+    if (RE.granted.test(s)) { it.others.push(s); continue; }
+    if (RE.bonded.test(s)) { it.special.bonded.push(s); it.others.push(s); continue; }
+    if (!seenIlvl) { pre.push(s); continue; }
+    if (/^\(.*\)$/.test(s)) continue;
+    if (RE.prop.test(s)) continue;
+    if (RE.propKC.test(s)) { it.others.push(s); continue; }
+    if (hasSec && !sec) { it.others.push(s); continue; }   /* 한글 고급 복사: 접두어 묶음 앞 줄 = 고정 속성 */
+    const txt = clean(s);
+    if (!txt) continue;
+    const tg = curOrigin || '';
+    const baseOrigin = tg && !isSlotOrigin(tg) ? tg : (sec || 'unknown');
+    it.mods.push({ text: txt, affix: sec || 'unknown', origin: baseOrigin, marks: [], badge: '', fractured: curFract, cow: curCow });
+    if (curCow) it.special.cow.push(txt);
+    if (curFract) it.special.fractured.push(txt);
+  }
+
+  /* 섞인 입력·허용 칸 초과 감지 (v3.3) */
+  if (nCls > 1 || nRar > 1 || nIlvl > 1) it.mixed = true;
+  /* 이름·베이스·종류 — 웹 드래그 복사본은 Item Class·Rarity 줄이 없어도 베이스 줄로 추론 */
+  let names = pre.slice();
+  if (names.length >= 2 && isClassWord(names[names.length - 1]) && !it.cls) it.cls = names.pop();
+  if (!it.rarity) {
+    it.rarityInferred = true;
+    if (names.length >= 2) it.rarity = 'rare';
+    else if (names.length === 1) it.rarity = it.mods.length === 0 ? 'normal' : (it.mods.length <= 2 ? 'magic' : 'rare');
+    else it.rarity = '';
+  }
+  if (names.length >= 2) { it.name = names[0]; it.base = names[1]; }
+  else if (names.length === 1) { it.base = names[0]; }
+  if (!it.base && it.name) it.base = it.name;
+
+  const sl = SLOTS.find(x => it.cls && x.cls.test(it.cls)) || SLOTS.find(x => it.base && x.base.test(it.base));
+  if (sl) { it.slot = sl.key; it.slotKo = sl.ko; } else if (it.cls) { it.slot = 'etc:' + it.cls.toLowerCase(); it.slotKo = it.cls; }
+  it.baseLike = !!(it.base && SLOTS.some(x => x.base && x.base.test(it.base)));
+
+  for (const md of it.mods) {
+    if (md.marks.length) { for (const k of md.marks) { if (k.affix === 'prefix') it.p++; else it.s++; } }
+    else if (md.origin && !isSlotOrigin(md.origin)) it.o++;
+    else if (md.affix === 'unknown') it.u++;
+    else if (md.affix === 'prefix') it.p++;
+    else if (md.affix === 'suffix') it.s++;
+    else it.u++;
+  }
+  /* 허용 칸 초과: 매직은 접두 1·접미 1, 희귀는 접두 3·접미 3, 노말은 속성 0줄 */
+  if (it.rarity === 'magic' && (it.p > 1 || it.s > 1)) it.over = true;
+  if (it.rarity === 'rare' && (it.p > 3 || it.s > 3)) it.over = true;
+  if (it.rarity === 'normal' && (it.p + it.s + it.u + it.o) > 0) it.over = true;
+  if (pre.length > 3 && !it.mixed) it.mixed = true;
+  for (const md of it.mods) {
+    if (md.marks && md.marks.length > 1) {
+      it.dup = { badge: md.marks.map(k => k.tok).join(' + '), side: md.affix };
+      break;
+    }
+  }
+  /* 자연 상한(+4)을 넘는 +5가 「축성됨」 줄 없이 들어오면 축성됨 추정 (복사 시 마지막 줄 누락 가능) */
+  if (!it.flags.sanctified && !it.flags.corrupted) {
+    for (const md of it.mods) {
+      const f = famOf(md.text);
+      if (f && f.key === 'minionLevel' && f.value === 5) { it.guess.sanct = true; break; }
+    }
+  }
+
+  const hasIdentity = !!(it.cls || it.baseLike || (!it.rarityInferred && it.rarity));
+  const hasGround = it.ilvl != null || it.mods.length > 0 || it.quality != null || it.spirit != null;
+  it.valid = hasIdentity && hasGround;
+  if (!it.valid) it.holdReason = hasIdentity
+    ? 'Item Level이나 옵션 줄을 찾지 못했어요. 아이템 전체를 다시 복사해 주세요.'
+    : '이름·베이스·Item Class 같은 장비 줄을 찾지 못했어요. 아이템 전체를 다시 복사해 주세요.';
+  return it;
+}
+
+function famOf(text) {
+  for (const key in DATA.mods) {
+    for (const re of DATA.mods[key].re) { const m = String(text).match(re); if (m) return { key, value: +m[1] }; }
+  }
+  return null;
+}
+const tierVal = (key, tier) => { const t = DATA.mods[key].tiers.find(x => x[0] === 'T' + tier); return t ? t[1] : 0; };
+function autoPick(T) {
+  const i = T.mods.findIndex(m => famOf(m.text));
+  return i >= 0 ? i : (T.mods.length === 1 ? 0 : null);
+}
+
+/* ==================================================================
+   3. 판정 — 목표는 경로와 대조, 진행 단계는 실제 장비의 조건으로만
+   ================================================================== */
+/* 특수 줄·태그 감지 (v3.1) — 확인된 1.0 항목만, 지어낸 규칙 없음 */
+function specialsOf(T) {
+  const out = [], sp = T.special || {};
+  if (T.flags.unidentified) out.push({ key: 'unidentified', label: '미확인(Unidentified)', ex: [], text: '미확인 아이템이에요. 속성이 보이지 않아 어떤 줄이 붙었는지 읽을 수 없고, 제작·변경 안내를 하지 않아요.' });
+  if (T.flags.mirrored) out.push({ key: 'mirrored', label: '복제됨(Mirrored)', ex: [], text: '복제된 아이템이에요. poe2db 1.0 「복제된 아이템」: 복제된 아이템에는 대부분의 아이템 제작 및 속성 부여 수단을 사용할 수 없어요.' });
+  if (T.flags.corrupted) out.push({ key: 'corrupted', label: '타락(CORRUPTED)', ex: [], text: '타락한 아이템이에요. poe2db 1.0: 타락한 아이템에는 대부분의 아이템 제작 및 속성 부여 수단을 사용할 수 없어요.' });
+  if (sp.cow && sp.cow.length) out.push({ key: 'cow', label: 'CoW · 변경이 불가능한 값', ex: sp.cow.slice(0, 2), text: 'Conquerors of Wraeclast 리그 전용 특수 속성(변경이 불가능한 값)이에요. 일반 화폐로 수치나 줄을 바꿀 수 없어요.' });
+  if (sp.modcap && sp.modcap.length) out.push({ key: 'modcap', label: '속성 최대 개수 변경(+1칸 등)', ex: sp.modcap.slice(0, 2), text: '칸 수 한도 자체가 바뀐 속성이에요. 예: 접미어 최대 개수 +1개 → 희귀는 접두 3칸·접미 4칸(poe2db 1.0 「허용되는 속성 개수 변경」). 이 도구의 3+3칸 절차와 달라요.' });
+  if ((sp.fractured && sp.fractured.length) || T.flags.fractured) out.push({ key: 'fractured', label: '분열(Fractured) · 고정', ex: (sp.fractured || []).slice(0, 2), text: '분열된 속성은 아이템에 영구히 고정돼 제거하거나 변경할 수 없어요(poe2db 1.0). 누적 미리보기에서 금색으로 표시해요.' });
+  if (T.quality != null && T.quality > 20) out.push({ key: 'qual', label: '퀄리티 +' + T.quality + '% (20% 초과)', ex: [], text: '기본 퀄리티 상한(+20%)을 넘는 값이에요. 바알 주입기로 최대 퀄리티를 최대 +10%까지 초과할 수 있어요 — 일반 품질 재료로는 이 상태를 만들 수 없어요.' });
+  if (sp.bonded && sp.bonded.length) out.push({ key: 'bonded', label: 'Bonded · 결속', ex: sp.bonded.slice(0, 2), text: 'Bonded(결속) 줄은 우상·룬에 붙는 결속 속성이에요 — 샤먼 「마지의 지혜」 전직 패시브를 할당한 플레이어에게만 적용돼요(poe2db 1.0). 일반 접두·접미 3+3칸 절차 밖이에요.' });
+  if (sp.form) out.push({ key: 'form', label: 'Werewolf Form · 늑대인간 형상', ex: [], text: '형태 변환 키워드 표시예요(poe2db 1.0). 일반 접두·접미 줄로 세지 않아요.' });
+  return out;
+}
+function specialBlockOf(T, m) {
+  const tags = specialsOf(T);
+  if (!tags.length) return [];
+  const hard = tags.filter(t => t.key !== 'fractured' && t.key !== 'form');
+  if (hard.length) return tags;
+  if (m && m.fractured) return tags;
+  return [];
+}
+
+function judgeTarget(T, sel) {
+  if (T.flags.unidentified) return { st: 'special', tags: specialsOf(T) };
+  if (T.flags.mirrored) return { st: 'special', tags: specialsOf(T) };
+  if (T.mixed) return { st: 'hold', why: '서로 다른 아이템 글자가 섞여 있어요. 한 아이템의 복사문만 붙여넣어 주세요.' };
+  if (T.over) return { st: 'hold', why: '허용 칸 수를 넘는 접두/접미 표시가 있어요(매직 접두 1·접미 1 / 희귀 접두 3·접미 3). 복사문을 다시 확인해 주세요.' };
+  if (!T.slot) return { st: 'hold', why: '장비 종류를 읽지 못했어요. 아이템 전체를 다시 복사해 주세요.' };
+  if (!T.mods.length) return { st: 'hold', why: '목표로 고를 옵션 줄이 없어요. 옵션이 붙은 완성품을 붙여넣어 주세요.' };
+  if (sel == null || !T.mods[sel]) return { st: 'pick', special: specialBlockOf(T, null) };
+  const m = T.mods[sel], fam = famOf(m.text);
+  const rule = fam && DATA.rules.find(r => r.slot === T.slot && r.mod === fam.key && r.when(m, fam, T));
+  if (rule) return { st: 'impossible', rule: true, why: rule.text, fam };
+  if (fam && fam.key === 'minionLevel' && T.slot === 'sceptre' && fam.value >= 6) {
+    return { st: 'impossible', fam, v: fam.value, dup: !!T.dup,
+      why: `1.0 셉터 「모든 소환수 스킬 레벨」의 자연 상한은 접두 T1 +4(ilvl 78)이고, +5는 축성으로만 나와요. +${fam.value} 이상은 1.0에 확인된 일반 제작 경로가 없어요.` };
+  }
+  const blk = specialBlockOf(T, m);
+  if (blk.length) return { st: 'special', tags: blk, fam };
+  if (fam && fam.key === 'minionLevel' && T.slot === 'sceptre' && (fam.value === 4 || fam.value === 5) && (m.affix === 'unknown' || m.affix === 'prefix')) {
+    return { st: 'route', route: DATA.routes[0], fam, v: fam.value, limit: fam.value === 4 ? 5 : 6 };
+  }
+  const near = fam && DATA.routes.find(r => r.slot === T.slot && r.target.mod === fam.key);
+  const why = near
+    ? `이 값(+${fam.value})을 만드는 순서는 확인하지 못했어요. 이 옵션에서 확인한 경로는 「${near.label5}」 1개뿐이고, 목표 값이 달라서 보여 주지 않아요.`
+    : fam ? `이 부위(${T.slotKo})에서는 이 옵션의 제작 경로를 확인하지 못했어요.`
+    : '이 옵션은 아직 확인한 제작 경로가 없어요.';
+  return { st: 'noroute', why, fam, near };
+}
+
+function factsOf(route, G) {
+  const tm = G.mods.find(m => { const f = famOf(m.text); return f && f.key === route.target.mod; });
+  const tf = tm ? famOf(tm.text) : null;
+  const pre = !!(tm && tm.affix !== 'suffix' && tm.marks.length <= 1 && !(tm.origin && !isSlotOrigin(tm.origin)));   /* 1.0 규칙: 이 옵션은 접두 */
+  /* v3.3 — 확인된 일반 접두·접미 칸만 센다. 미확인 줄(u)·다른 출처 줄(o: 룬·인챈트·고정 등)은 칸이 아니다 */
+  const p = G.p, s = G.s, u = G.u || 0, o = G.o || 0;
+  const blind = u > 0;
+  const lines = p + s;
+  return {
+    slotOk: G.slot === route.slot, ilvl: G.ilvl, rarity: G.rarity, lines, p, s, u, o, blind,
+    has4: pre && tf.value === 4, has5: pre && tf.value === 5,
+    openP: !blind && p < 3,
+    openS: !blind && s < 3,
+    full: !blind && p >= 3 && s >= 3
+  };
+}
+
+/* 사용 기록 → 화면 문구: 반복 횟수와 재료 순서를 숨기지 않는다 (v3.2) */
+function appliedHist(applied) {
+  const r = DATA.routes[0], parts = [], cnt = {};
+  applied.forEach((a, i) => {
+    const st = r.steps.find(s => s.n === a.n) || { acts: [] };
+    const act = (st.acts || []).map(k => DATA.mats[k[0]].name).join(' → ');
+    parts.push(`${i + 1}) ${a.n}단계 ${act}`);
+    cnt[a.n] = (cnt[a.n] || 0) + 1;
+  });
+  const reps = Object.keys(cnt).map(k => `${k}단계 ${cnt[k]}회`).join(' · ');
+  return `${parts.join(' → ')} (${reps})`;
+}
+/* 단일 판정 함수 (v3.2) — vGear()·vStop()·vRescue() 가 모두 이 결과 J 하나만 사용한다.
+   J.block 이 있으면 재료 안내·응급처치 실행 지시를 모두 숨기고 차단 사유만 보여 준다. */
+function judgeGear(route, G, targetState, limit, goal, opts) {
+  opts = opts || {};
+  const J = { kind: '', step: 0, head: '', notes: [], table: [], block: null, appliedCount: 0 };
+  const lim = limit || (route ? route.steps.length : 6);
+  const applied = opts.applied || [];
+  J.appliedCount = applied.length;
+  const dec = (kind, head, notes, block) => { J.kind = kind; J.head = head; J.notes = notes || []; J.block = block || null; return J; };
+
+  /* (1) 변경 제한이 먼저 — 재료 안내·응급처치 실행 지시 모두 차단. 단, 섞인 입력·허용 칸 초과가 먼저(그 입력의 표시를 신뢰하지 않는다) */
+  if (G.mixed) return dec('hold', '판단 보류: 서로 다른 아이템 글자가 섞여 있어요',
+    ['한 아이템의 복사문만 붙여넣어 주세요. 두 아이템이 섞이면 어느 장비의 칸인지 판단하지 않아요.'], { code: 'hold-mixed' });
+  if (G.over) return dec('hold', '판단 보류: 허용 칸 수를 넘는 접두/접미 표시가 있어요',
+    ['매직은 접두 1·접미 1, 희귀는 접두 3·접미 3이 한도예요. 복사문을 다시 확인해 주세요.'], { code: 'hold-over' });
+  if (G.flags.unidentified) return dec('locked', '현재 변경 제한: 미확인(Unidentified) — 속성이 보이지 않아요',
+    ['미확인 아이템은 속성을 읽을 수 없어 단계를 판단하지 않고, 재료 안내도 하지 않아요.'], { code: 'locked-unidentified' });
+  if (G.flags.mirrored) return dec('locked', '현재 변경 제한: 복제됨(Mirrored) — 대부분의 제작·변경이 잠김',
+    ['poe2db 1.0 「복제된 아이템」: 복제된 아이템에는 대부분의 아이템 제작 및 속성 부여 수단을 사용할 수 없어요.', '이 장비에 재료를 쓰는 안내는 하지 않아요.'], { code: 'locked-mirrored' });
+  if (G.flags.sanctified) {
+    const notes = ['이 장비에 재료를 쓰는 안내는 하지 않아요.'];
+    if (route) { const f = factsOf(route, G); if (f.slotOk && f.has5) notes.push(`확인된 상태가 이 경로의 마지막 조건(${route.nextCond})과 같아요. 더 진행할 단계가 없어요.`); }
+    return dec('locked', '현재 변경 제한: 축성됨 — 대부분의 제작·변경이 잠김', notes, { code: 'locked-sanctified' });
+  }
+  if (G.flags.corrupted) return dec('locked', '현재 변경 제한: 타락됨 — 타락한 아이템엔 축성을 쓸 수 없어요',
+    ['이 경로를 끝까지 갈 수 없어서 재료 안내를 하지 않아요.'], { code: 'locked-corrupted' });
+  if (G.guess && G.guess.sanct) {
+    const notes = ['이 장비에 재료를 쓰는 안내는 하지 않아요.', '복사문에 「축성됨」 줄이 없어요. 게임에서 Alt로 확인해 주세요 — 축성된 장비는 대부분의 제작·변경이 잠겨요.'];
+    if (route) { const f = factsOf(route, G); if (f.slotOk && f.has5) notes.push(`확인된 상태가 이 경로의 마지막 조건(${route.nextCond})과 같아 보여요. 더 진행할 단계가 없어요.`); }
+    return dec('locked', '현재 변경 제한: 축성됨 추정 — +5는 축성으로만 나와요 (복사 시 마지막 줄 누락 가능)', notes, { code: 'locked-sanct-guess' });
+  }
+  /* (1-b) 섞인 입력·허용 칸 초과는 위에서 보류 처리 (v3.3) */
+  /* (2) 대조할 목표 경로가 있는지 */
+  if (!route) {
+    if (targetState === 'none') return dec('nogoal', '목표가 없어 이 장비를 대조하지 않았어요',
+      ['위 목표 칸에 사고 싶은 매물을 붙여넣어 주세요. 목표의 단계별 조건과 이 장비를 대조해 드려요.'], { code: 'nogoal' });
+    if (targetState === 'invalid') return dec('nogoal', '목표 입력을 읽지 못했어요 — 목표 칸을 다시 복사해 주세요',
+      ['목표 글자를 아이템 복사문 전체로 다시 붙여넣어 주세요.'], { code: 'nogoal' });
+    return dec('nogoal', '진행 단계를 정할 수 없어요 — 목표에 확인한 제작 경로가 없어요',
+      ['지금 목표에는 확인한 제작 경로가 없어서, 이 장비가 몇 단계인지 대조할 기준이 없어요.'], { code: 'noroute' });
+  }
+  /* (3) 목표 경로의 단계별 조건과 대조 */
+  const f = factsOf(route, G), gate = route.gate(f);
+  J.table = route.steps.slice(0, lim).map(s => ({ n: s.n, prep: s.prep, miss: gate || s.need(f) }));
+  if (gate) {
+    if (!f.slotOk) return dec('mismatch', '셉터가 아니에요 — 이 경로의 조건과 달라요',
+      [`내 장비는 ${G.slotKo || '종류를 알 수 없는 장비'}예요. 이 경로는 ${route.startCond.base}에서 시작해요. 이 장비에는 이 경로의 재료 안내를 하지 않아요.`], { code: 'mismatch' });
+    if (f.ilvl == null) return dec('hold', '판단 보류: Item Level을 읽지 못했어요', ['아이템 전체를 다시 복사해 붙여넣어 주세요.'], { code: 'hold-info' });
+    return dec('impossible', `Item Level ${f.ilvl}에서는 접두 T1 「노예 감독관의 +4」가 나오지 않아요 (1.0 티어표 기준)`, [route.startCond.memo, '이 Item Level에서는 이 경로의 재료 안내를 하지 않아요.'], { code: 'ilvl' });
+  }
+  if (!G.rarity) return dec('hold', '판단 보류: 희귀도(Rarity)를 읽지 못했어요', ['아이템 전체를 다시 복사해 붙여넣어 주세요.'], { code: 'hold-info' });
+  if (G.flags.fractured) return dec('hold', '판단 보류: 「분열됨」 표시가 있어요', ['이 경로는 분열된 장비에서 확인되지 않았어요. 재료 안내를 하지 않아요.'], { code: 'hold-fractured' });
+  if (specialBlockOf(G, null).some(t => t.key !== 'fractured' && t.key !== 'form')) {
+    return dec('hold', '판단 보류: 특수 제작/일반 절차 밖 요소가 있어요',
+      ['특수 줄(CoW·칸 수 변경·Bonded·퀄리티 20% 초과)이 섞인 장비는 이 경로의 단계 조건으로 판단하지 않아요. 재료 안내를 하지 않아요.'], { code: 'hold-special' });
+  }
+
+  /* (4) 사용자가 고른 1줄을 종료 기준으로 — 보유 장비에 그 옵션이 이미 있으면 최우선 (v3.2) */
+  const gv = goal ? goal.value : route.target.value;
+  const ownsNow = (f.has4 && gv === 4) || (f.has5 && gv === 5);
+  if (ownsNow && !opts.optional) {
+    return dec('owned', `선택한 +${gv} 옵션을 이미 보유하고 있습니다. 여기서 멈춰도 됩니다.`,
+      [`목표로 고른 「${goal ? goal.text : route.label4}」 줄이 이 장비에 이미 있어요. 이 목표(+${gv})는 여기서 끝내도 돼요.`,
+       gv === 4 ? '희귀 승격이나 다른 줄 채우기는 이 목표에 꼭 필요한 조건이 아니에요. 원하면 아래 선택 경로에서 볼 수 있어요.' : '더 진행할 단계가 없어요.'], { code: 'owned' });
+  }
+
+  /* (5) 단계별 조건 대조 */
+  const hit = J.table.find(r => !r.miss);
+  if (hit) {
+    J.kind = 'step'; J.step = hit.n;
+    J.head = `${hit.n}단계 준비 조건과 맞아요`;
+    J.notes.push(opts.optional ? '선택 경로(예시)에서 이 단계를 내 장비 기준 현재 단계로 표시했어요.' : '아래 순서에서 이 단계를 내 장비 기준 현재 단계로 표시했어요.');
+    if (applied.length) J.notes.push(`지금까지 예시로 반영한 사용: ${applied.length}회 — ${appliedHist(applied)}`);
+    return J;
+  }
+  if (lim === 5 && f.rarity === 'rare' && f.has4 && f.full) {
+    return dec('complete', '+4 목표 상태예요 — 접두 3·접미 3까지 다 채웠어요', ['이 +4 목표 경로에서 더 할 단계가 없어요. +5를 원하면 +5 축성 경로를 봐요.'], { code: 'complete' });
+  }
+  if (f.rarity === 'rare' && f.has4 && f.blind) {
+    return dec('hold', '판단 보류: ' + BLIND, ['거래소 복사(P/S 표시)나 인게임 고급 복사(Ctrl+Alt+C)로 다시 붙여넣어 주세요.'], { code: 'hold-blind' });
+  }
+  if (f.rarity === 'rare' && f.has4 && !f.openP && !f.openS && !f.full) {
+    /* 안전망 — 접두·접미가 다 찼는데도 단계가 없으면 여기서 멈춘다 (v3.3 경로에서는 보통 도달하지 않음) */
+    const notes = [];
+    if (applied.length) notes.push(`지금까지 예시로 반영한 사용 ${applied.length}회: ${appliedHist(applied)}.`);
+    notes.push(`지금 상태는 접두 ${G.p}·접미 ${G.s}예요.`);
+    notes.push('이 상태에서 이어지는 확인된 재료가 없어서 여기서 멈춰요. 다음 재료 안내는 하지 않아요.');
+    return dec('halted', `여기서 멈춤 — 접두 ${G.p}·접미 ${G.s} · 이어지는 확인된 재료가 없어요`, notes, null);
+  }
+  const row = f.rarity === 'normal' ? J.table[0] : f.rarity === 'magic' ? J.table[f.lines >= 2 ? 2 : 1]
+    : f.rarity === 'rare' ? J.table[f.full ? 5 : (f.openP ? 3 : 4)] : null;
+  return dec('mismatch', '이 경로의 조건과 달라요 — ' + (row ? row.miss : '어느 단계의 준비 조건과도 맞지 않아요'),
+    ['이 상태에서 이어지는 확인된 경로가 없어요. 다음 재료 안내는 하지 않아요.'], { code: 'mismatch' });
+}
+
+/* ==================================================================
+   4. 화면 — 카드 조각
+   ================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tok = k => `<svg class="tok" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><use href="#${DATA.mats[k].sym}"></use></svg>`;
+const CIRC = ['①', '②', '③', '④', '⑤', '⑥'];
+const EMPTY = $('out').innerHTML;
+
+/* state: mode · 목표/보유 장비 글자 · view(지금 보는 단계) · stop(다르게 나옴) · prog(사용 기록 — 예시 ex / 보유 장비 real 완전 분리)
+        · example(사용자가 명시적으로 연 예시 경로) · ownPath(보유 완료 뒤 선택 경로) · exOpt(+4 목표 달성 뒤 선택으로 이어 보기)
+        · altOpen(이 단계의 다른 방법 보기 펼침) · tiers(오브 등급) */
+const S = {
+  mode: 'target', tText: '', tRan: false, sel: null, optOpen: false, gText: '', gRan: false,
+  view: 1, stop: null, stopDraft: '', stopMsg: '', rtab: null,
+  prog: { ex: [], real: [] }, example: false, ownPath: false, exOpt: false, haltView: 0, altOpen: false,
+  tiers: { trans: 'n', aug: 'n', regal: 'n', exalt: 'n', chaos: 'n' }
+};
+
+function targetGoal(validT) {
+  const m = validT && S.sel != null ? validT.mods[S.sel] : null;
+  if (!m) return null;
+  const f = famOf(m.text);
+  if (!f) return null;
+  return { key: f.key, value: f.value, text: m.text };
+}
+
+/* 보유 장비(또는 예시 시작 상태)에 사용 기록을 한 줄씩만 반영한 복사본 (v3.3 — 보유 장비와 예시 기록은 서로 다른 배열)
+   a.sanct = 예시로 가정한 축성 표시(simSanct). 실제 장비의 flags는 건드리지 않는다. */
+function buildSimGear(base, applied, goal) {
+  const sim = Object.assign({}, base, {
+    mods: base.mods.map(m => Object.assign({}, m)),
+    flags: Object.assign({}, base.flags),
+    guess: Object.assign({}, base.guess),
+    p: 0, s: 0, u: 0, o: 0, simSanct: false
+  });
+  const markGoal = m => {
+    if (!goal) return;
+    const f = famOf(m.text);
+    if (f && f.key === goal.key) { m.goal = (f.value === goal.value ? 'match' : 'diff'); m.goalNow = f.value; }
+  };
+  sim.mods.forEach(markGoal);
+  for (const a of (applied || [])) {
+    if (a.n === 1) sim.rarity = 'magic';
+    if (a.n === 3) sim.rarity = 'rare';
+    if (a.goal5) {
+      const g = sim.mods.find(m => m.goal === 'diff');
+      if (g) { g.text = goalAt(g.text, 5); g.chg = '방금 변경 · +4 → +5'; const f = famOf(g.text); g.goal = 'match'; g.goalNow = f.value; }
+      sim.simSanct = true;
+    }
+    if (a.side) {
+      sim.mods.push({ text: a.text, affix: a.side === 'p' ? 'prefix' : 'suffix', origin: a.side === 'p' ? 'prefix' : 'suffix', marks: [], badge: '', fractured: false, cow: false, ex: true, at: a.n, chg: a.chg || '' });
+      markGoal(sim.mods[sim.mods.length - 1]);
+    }
+  }
+  for (const md of sim.mods) {
+    if (md.marks && md.marks.length) { for (const k of md.marks) { if (k.affix === 'prefix') sim.p++; else sim.s++; } }
+    else if (md.origin && !isSlotOrigin(md.origin)) sim.o++;
+    else if (md.affix === 'prefix') sim.p++;
+    else if (md.affix === 'suffix') sim.s++;
+    else sim.u++;
+  }
+  return sim;
+}
+
+/* 예시 시작 상태 — 경로의 출발 조건(노말·ilvl 78 이상)만 있는 빈 장비. 내 장비가 아니다.
+   v3.3: 목표 매물의 베이스·레벨은 같은 부위(셉터)일 때만 쓰고, 다른 부위(반지 등) 목표의 베이스는섞지 않는다. */
+function exampleBaseGear(route, validT) {
+  const same = !!(validT && validT.slot === route.slot);
+  return {
+    cls: 'Sceptres', rarity: 'normal', name: '',
+    base: (same && validT.base) ? validT.base : 'Omen Sceptre',
+    ilvl: (same && validT.ilvl != null) ? validT.ilvl : 78,
+    quality: null, sockets: '', spirit: null,
+    flags: { sanctified: false, corrupted: false, fractured: false, mirrored: false, split: false, unidentified: false },
+    special: { cow: [], modcap: [], bonded: [], fractured: [], form: false },
+    mods: [], others: [], note: '', marked: false, p: 0, s: 0, u: 0, o: 0,
+    slot: route.slot, slotKo: '셉터', baseLike: true, guess: { sanct: false }, dup: null, valid: true, holdReason: '', mixed: false, over: false
+  };
+}
+
+/* compute — 목표 없음/미입력/입력 실패를 엄격히 분리한다. 경로 기본값 폴백 없음 (v3.2)
+   v3.3: 보유 장비(real)와 예시(ex) 진행 기록을 섞지 않는다. */
+function compute() {
+  const gMode = S.mode === 'gear';
+  const T = S.tRan ? parseItem(S.tText) : null;
+  const validT = T && T.valid ? T : null;
+  const TJ = validT ? judgeTarget(validT, S.sel) : null;
+  const G = (gMode && S.gRan) ? parseItem(S.gText) : null;
+  const validG = G && G.valid ? G : null;
+
+  const hasRoute = !!(TJ && TJ.st === 'route');
+  const exGoal = { key: 'minionLevel', value: 5, text: DATA.routes[0].defaultTarget };
+  let route = null, limit = 0, goal = null, isExample = false;
+  if (gMode) {
+    if (!validG) {
+      /* 내 장비 미입력/입력 실패: 기본은 재료 카드 0개. [예시 경로 보기]를 누른 경우에만 예시로 보여 준다 */
+      if (!G && S.example) { isExample = true; route = DATA.routes[0]; limit = 6; goal = exGoal; }
+    } else if (hasRoute) {
+      route = TJ.route; limit = TJ.limit; goal = targetGoal(validT);
+    } else if (S.example) {
+      isExample = true; route = DATA.routes[0]; limit = 6; goal = exGoal;
+    }
+  } else if (hasRoute) {
+    route = TJ.route; limit = TJ.limit; goal = targetGoal(validT);
+  }
+
+  /* 판정 대상 상태: 보유 장비(실제) 또는 예시 시작 상태(내 장비 없음 — 예시). 진행 기록은 각각 다른 배열 */
+  let isReal = false, simG = null, applied = [];
+  if (gMode && validG) { isReal = true; applied = S.prog.real; simG = buildSimGear(validG, applied, goal); }
+  else if (route) { isReal = false; applied = S.prog.ex; simG = buildSimGear(exampleBaseGear(route, validT), applied, goal); }
+
+  const targetState = validT ? 'has' : (S.tRan ? 'invalid' : 'none');
+  let GJ = null;
+  const optional = isReal ? S.ownPath : S.exOpt;
+  if (simG) {
+    GJ = judgeGear(route, simG, targetState, limit, goal, { optional, applied, isReal });
+    if (isReal && S.ownPath && GJ.kind === 'owned' && route) GJ = judgeGear(route, simG, targetState, limit, goal, { optional: true, applied, isReal });
+  }
+
+  /* 경로 카드(단계 카드·멈춤 카드)를 보여 줄 지 */
+  let showRoute = false;
+  if (gMode) {
+    if (validG) showRoute = !!(route && (S.stop || (GJ && (GJ.kind === 'step' || GJ.kind === 'halted' || GJ.kind === 'complete'))));
+    else if (!G && isExample) showRoute = true;
+  } else {
+    showRoute = hasRoute;
+  }
+  return { gMode, T, validT, TJ, G, validG, GJ, route, limit, hasRoute, isExample, goal, isReal, simG, applied, showRoute };
+}
+
+function syncView() {
+  const c = compute();
+  const lim = c.limit || 6;
+  if (c.GJ && c.GJ.kind === 'step') S.view = Math.min(c.GJ.step, lim);
+  if (S.view > lim) S.view = 1;
+}
+function resetProgress() { S.view = 1; S.prog.ex = []; S.prog.real = []; S.ownPath = false; S.exOpt = false; S.haltView = 0; S.altOpen = false; }
+
+/* 지금 [목표대로 나옴]을 누를 수 있는 단계 번호 (없으면 null) — 1회 클릭 = 1회 사용 = 1줄 변화 */
+function currentStepForApply(c) {
+  if (S.stop || !c.route || !c.GJ) return null;
+  const lim = c.limit || 6;
+  if (c.GJ.kind === 'step') {
+    const step = Math.min(c.GJ.step, lim);
+    return S.view === step ? step : null;
+  }
+  return null;
+}
+
+/* [목표대로 나옴] 1회 — 3단계(제왕의 오브)는 결과가 접두/접미로 갈리므로 side('p'|'s')를 받는다. 결과를 모르면 추측하지 않는다 */
+function applyOk(side) {
+  const c = compute();
+  const n = currentStepForApply(c);
+  if (!n) return;
+  const goal = c.goal;
+  const a = { n };
+  if (n === 1) { a.side = 'p'; a.text = goalAt(goal.text, 4); }
+  else if (n === 2) { a.side = 's'; a.text = '예시 · 새 접미 1줄 (무작위)'; }
+  else if (n === 3) { a.side = side === 'p' ? 'p' : 's'; a.text = side === 'p' ? '예시 · 새 접두 1줄 (무작위)' : '예시 · 새 접미 1줄 (무작위)'; }
+  else if (n === 4) { a.side = 'p'; a.text = '예시 · 새 접두 1줄 (무작위)'; }
+  else if (n === 5) { a.side = 's'; a.text = '예시 · 새 접미 1줄 (무작위)'; }
+  else if (n === 6) { a.goal5 = true; }
+  const arr = c.isReal ? S.prog.real : S.prog.ex;
+  arr.push(a);
+  S.stop = null; S.rtab = null; S.altOpen = false;
+  const c2 = compute();
+  const lim = c2.limit || 6;
+  if (c2.GJ && c2.GJ.kind === 'step') S.view = Math.min(c2.GJ.step, lim);
+  else S.haltView = Math.min(Math.max(1, S.view), lim);
+}
+
+function applyDiff() {
+  const c = compute(); if (!c.route) return;
+  const lim = c.limit || 6;
+  const v = Math.min(Math.max(1, S.view), lim);
+  S.stop = { step: v, confirmed: false };   /* v3.3 — 새 장비를 실제로 판정하기 전에는 실행 지시를 내리지 않는다 */
+  S.stopDraft = ''; S.stopMsg = ''; S.rtab = null; S.altOpen = false;
+}
+
+/* 응급처치 실행 가능 판정 — judgeGear() 의 단일 판정(J)을 그대로 사용 (v3.2)
+   v3.3: [다르게 나옴] 직후 재입력 전에는 차단, 중단·보류·변경 제한·목표 달성 상태에서는 실행 지시 없음. */
+function rescueGate(c) {
+  if (S.stop && !S.stop.confirmed) {
+    return { ok: false, code: 'reinput', reason: '[다르게 나옴]을 누른 뒤에는 변경된 장비를 다시 붙여넣고 [이 장비로 이어갈 수 있는지 확인]을 누르기 전까지 실행 지시를 보여 주지 않아요.' };
+  }
+  if (!c.validG) {
+    if (c.G) return { ok: false, code: 'badgear', reason: '다시 붙여넣은 장비 글자를 읽지 못했어요. 아이템 복사문 전체를 다시 복사해 주세요.' };
+    return { ok: false, code: 'reinput', reason: '아직 변경된 장비를 다시 붙여넣지 않았어요. 위 재입력 칸에 장비를 붙여넣고 [이 장비로 이어갈 수 있는지 확인]을 누르기 전에는 실행 지시를 보여 주지 않아요.' };
+  }
+  const J = c.GJ;
+  if (!J) return { ok: false, code: 'nojudge', reason: '판정 결과가 없어요.' };
+  if (S.stop) return { ok: false, code: (J.block && J.block.code) || J.kind, reason: '중단 상태예요 — 다시 넣은 장비가 이어갈 수 있는 단계와 맞지 않아 실행 지시를 보여 주지 않아요. (' + J.head + ')' };
+  if (J.kind === 'step' || J.kind === 'complete') return { ok: true, code: 'ok', reason: '' };
+  return { ok: false, code: (J.block && J.block.code) || J.kind, reason: J.head + (J.notes && J.notes[0] ? ' — ' + J.notes[0] : '') };
+}
+
+function afx(m) {
+  if (m.affix === 'unknown') return '<span class="afx u">미표시</span>';
+  const ko = m.affix === 'prefix' ? '접두' : '접미';
+  return `<span class="afx ${m.affix === 'prefix' ? 'p' : 's'}">${ko}${m.badge ? ' · ' + esc(m.badge) : ''}</span>`;
+}
+function slotsLine(it) {
+  const oTxt = it.o ? ` · 룬·고정 등 ${it.o}줄` : '';
+  if (!it.mods.length) return '속성 0줄' + oTxt;
+  if (it.u) return `속성 ${it.mods.length}줄 · 접두/접미 미표시 ${it.u}줄` + oTxt;
+  const cap = it.rarity === 'magic' ? 1 : 3;
+  return `접두 ${it.p}/${cap} · 접미 ${it.s}/${cap}` + oTxt;
+}
+function factLine(it) {
+  const a = [rarKo(it.rarity) + (it.rarityInferred ? '(추정)' : ''), (it.slotKo || '장비 종류 알 수 없음') + (it.base ? ` (${it.base})` : '')];
+  if (it.cls) a.push('종류 ' + it.cls);
+  if (it.ilvl != null) a.push('Item Level ' + it.ilvl);
+  a.push(slotsLine(it));
+  if (it.spirit != null) a.push('Spirit ' + it.spirit);
+  if (it.flags.sanctified) a.push('「축성됨」');
+  if (it.flags.corrupted) a.push('「타락됨」');
+  if (it.flags.fractured) a.push('「분열됨」');
+  if (it.flags.mirrored) a.push('「복제됨(Mirrored)」');
+  if (it.flags.unidentified) a.push('「미확인(Unidentified)」');
+  if (it.flags.split) a.push('「분할됨」');
+  return a.join(' · ');
+}
+
+function vHelp(which, it) {
+  const why = it && it.holdReason ? it.holdReason : '';
+  return `<section class="card help" aria-labelledby="help-h">
+    <p class="eyebrow">${which === 'gear' ? '내 장비 칸' : '목표 칸'} 확인</p>
+    <h2 id="help-h">판단을 보류했어요 — 아이템 복사문으로 보이지 않아요</h2>
+    ${why ? `<p>${esc(why)}</p>` : ''}
+    <p>거래소나 인게임에서 아이템에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd>, 고급 복사는 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>로 다시 복사해 주세요. 거래소 웹 카드는 카드 글자를 마우스로 쭉 드래그해 <kbd>Ctrl</kbd>+<kbd>C</kbd> 해도 돼요.</p>
+    <ol class="howto">
+      <li><b>1</b><span>아이템 위에 마우스를 올려요.</span></li>
+      <li><b>2</b><span><kbd>Ctrl</kbd>+<kbd>C</kbd>를 눌러요. 접두/접미 표시까지 담으려면 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>예요.</span></li>
+      <li><b>3</b><span>${which === 'gear' ? '내 장비 칸' : '목표 칸'}을 비우고 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣어요.</span></li>
+    </ol>
+    <p class="fine">읽을 수 있는 글자에는 Item Class나 베이스 이름(Omen Sceptre 등), Item Level 같은 줄이 들어 있어요. 이 글자로는 어떤 판정·재료 안내도 하지 않아요.</p>
+  </section>`;
+}
+
+function featsOf(T, m, fam) {
+  const f = [];
+  if (m) {
+    const ko = m.affix === 'prefix' ? '접두' : '접미';
+    if (m.marks.length > 1) {
+      const t0 = m.marks[0].tier, same = m.marks.every(k => k.tier === t0), tv = fam ? tierVal(fam.key, t0) : 0;
+      f.push(`${ko} 표시 ${m.badge}: ${ko} ${m.marks.length}개가 한 줄에 겹친 표시예요 (중복 ${ko})` +
+        (same && tv && tv * m.marks.length === fam.value ? ` · 티어표 기준 T${t0}는 +${tv}` : ''));
+    } else if (m.marks.length === 1) f.push(`${ko} 표시 ${m.badge || ko}`);
+    else if (m.affix === 'prefix') f.push('접두어 묶음(한글 고급 복사)에 있는 줄');
+    else if (m.affix === 'suffix') f.push('접미어 묶음(한글 고급 복사)에 있는 줄');
+    else f.push('접두/접미 미표시 (웹 드래그 복사본) — 줄 순서로 추측하지 않아요');
+  }
+  if (T.flags.sanctified) f.push('「축성됨」 표시 있음');
+  else if (T.guess.sanct) f.push('「축성됨」 표시 없음 — +5는 축성으로만 나와서 자연 상한(+4) 초과 → 축성됨 추정(복사 시 마지막 줄 누락 가능)');
+  else f.push('「축성됨」 표시 없음 — 축성 아님');
+  if (T.flags.corrupted) f.push('「타락됨」 표시 있음');
+  if (T.flags.fractured) f.push('「분열됨」 표시 있음');
+  if (T.flags.mirrored) f.push('「복제됨(Mirrored)」 표시 있음');
+  if (T.flags.unidentified) f.push('「미확인(Unidentified)」 표시 있음');
+  if (T.ilvl != null) f.push('Item Level ' + T.ilvl);
+  if (T.spirit != null) f.push('Spirit ' + T.spirit + ' (정신력, 관찰값)');
+  f.push(`${rarKo(T.rarity)}${T.rarityInferred ? '(추정)' : ''} · ${T.slotKo}${T.base ? ` (${T.base})` : ''} · ${slotsLine(T)}`);
+  if (T.dup) f.push(`중복 표시: ${T.dup.badge}`);
+  if (T.note) f.push('판매자 메모(원문): ' + T.note);
+  return f;
+}
+
+function specBox(tags, block) {
+  return `<div class="box specbox" id="specialBox">
+    <h3>${block ? '특수 제작/일반 절차 밖 — 감지된 특수 줄' : '특수 줄 감지'}</h3>
+    <p>${block ? '이 줄은 일반 제작 순서 밖의 특수 처리가 섞여 있어 여기서 억지로 순서를 추천하지 않아요.' : '이 줄은 고정이거나 특수 표시라 일반 접두·접미 칸으로 세지 않아요. 아래 순서는 고른 목표 1줄 기준이에요.'}</p>
+    <ul class="taglist">${tags.map(t => `<li><b>${esc(t.label)}</b>${esc(t.text)}${t.ex && t.ex.length ? `<span class="ex">매물에 보인 줄: ${t.ex.map(esc).join(' / ')}</span>` : ''}</li>`).join('')}</ul>
+  </div>`;
+}
+
+function vTarget(c) {
+  const T = c.validT, J = c.TJ, m = (S.sel != null && T.mods[S.sel]) ? T.mods[S.sel] : null, compact = !!c.validG;
+  const fam = m ? famOf(m.text) : null, n = T.mods.length;
+  const clsDisp = T.cls ? (T.cls === T.slotKo ? esc(T.cls) : `${esc(T.cls)} (${esc(T.slotKo || '—')})`) : esc(T.slotKo || '—');
+  let h = `<section class="card target" id="targetCard" aria-labelledby="goal-h">
+    <p class="eyebrow">목표 <span class="pill">선택한 옵션 1줄 기준</span></p>`;
+  h += m ? `<h2 id="goal-h" class="goal">${afx(m)}<span>${esc(m.text)}</span></h2>`
+         : `<h2 id="goal-h">${n ? '원하는 옵션 1줄을 골라 주세요' : '목표를 정할 수 없어요'}</h2>`;
+  h += `<p class="sub" id="targetSub">매물: <b>${esc(T.name || T.base || '이름 없음')}</b>${T.name && T.base ? ` (베이스 <b>${esc(T.base)}</b>)` : (T.base ? ` (베이스 <b>${esc(T.base)}</b>)` : '')} · 종류 ${clsDisp} · 희귀도 ${esc(rarShort(T.rarity))}${T.rarityInferred ? '(추정)' : ''}${T.ilvl != null ? ' · ilvl ' + T.ilvl : ''}${T.quality != null ? ' · 품질 +' + T.quality + '%' : ''}</p>`;
+
+  const caps = [];
+  if (T.flags.sanctified) caps.push('<span class="cap sanct">「축성됨」 표시 있음</span>');
+  else if (T.guess.sanct) caps.push('<span class="cap guess" id="guessCap">축성됨 추정(복사 시 마지막 줄 누락 가능)</span>');
+  if (fam && fam.key === 'minionLevel') {
+    if (fam.value === 5) caps.push('<span class="cap g5">자연 상한(+4) 초과 · 축성으로만 +5</span>');
+    else if (fam.value === 4) caps.push('<span class="cap ok4">일반 상한 이내(+4)</span>');
+    else if (fam.value >= 6) caps.push(`<span class="cap bad">자연 상한(+4) 초과 +${fam.value} — ${T.dup ? '특수 중복 표시 확인 · 일반 제작 경로 미확인' : '일반 제작 경로 미확인'}</span>`);
+  }
+  if (T.u > 0 && T.mods.length) caps.push(`<span class="cap mis">접두/접미 미표시 줄 ${T.u}개</span>`);
+  if (T.rarityInferred) caps.push('<span class="cap inf">희귀도 줄 없음 — 이름·베이스 줄로 추정</span>');
+  const spAll = specialsOf(T);
+  const spTag = (J && J.st === 'special') ? J.tags : specialBlockOf(T, m);
+  const spBadge = !!(J && (J.st === 'special' || (J.st === 'pick' && J.special && J.special.length)));
+  if (spTag.length && !spBadge) caps.push('<span class="cap spec" id="specialCap">특수 제작/일반 절차 밖</span>');
+  else if (!spBadge && spAll.length) caps.push(`<span class="cap fx" id="fxCap">특수 줄 ${spAll.length}개 감지 — 아래 설명 참고</span>`);
+  if (caps.length) h += `<div class="caps" id="goalCaps">${caps.join('')}</div>`;
+
+  if (n) {
+    h += `<details class="opts" id="opts"${S.optOpen || !m ? ' open' : ''}><summary>${m ? '다른 옵션 1줄로 바꾸기' : '옵션 고르기'} (${n}줄)</summary><div class="optlist">` +
+      T.mods.map((x, i) => `<button type="button" class="opt" data-act="pick" data-i="${i}" aria-pressed="${i === S.sel}">${afx(x)}<span>${esc(x.text)}</span></button>`).join('') +
+      `</div></details>`;
+    if (m && n > 1) h += `<p class="fine">매물의 나머지 ${n - 1}줄은 이 안내에 들어 있지 않아요. 고른 한 줄을 만드는 순서만 보여 줘요.</p>`;
+  }
+  if (J.st === 'route') {
+    h += `<p class="fine">대조한 경로: ${esc(J.limit === 4 ? J.route.label4 : J.route.label5)}</p>`;
+  } else if (J.st === 'noroute' || J.st === 'impossible') {
+    const impLbl = J.st !== 'impossible' ? '확인한 제작 경로 없음' : (J.dup ? '특수 중복 표시 확인 · 일반 제작 경로 미확인' : '일반 제작 경로 미확인');
+    h += `<p class="badge${J.st === 'impossible' ? ' imp' : ''}" id="goalBadge">${impLbl}</p>
+      <div class="box"><h3>안내 중단 이유</h3><p>${esc(J.why)}</p>` +
+      (J.st === 'impossible' && T.dup ? `<p>이 매물은 <b>${esc(T.dup.badge)} 중복 ${T.dup.side === 'prefix' ? '접두' : '접미'}</b> — 같은 쪽 표시가 한 줄에 겹친 특수 중복 표시예요. 이 표시를 설명하는 규칙은 따로 확인하지 않았어요.</p>` : '') +
+      `<p class="fine">「확인한 제작 경로 없음」은 만드는 순서를 아직 확인하지 못했다는 뜻이에요. 특수 중복 표시(P2 + P2 등)나 자연 상한 밖 값은 「특수 중복 표시 확인 · 일반 제작 경로 미확인」으로 표시해요. 공통 제작 순서·재료 사용은 안내하지 않아요.</p></div>` +
+      (spAll.length ? specBox(spAll, true) : '') +
+      `<div><h3>확인된 특징 <small class="fine">매물에 보이는 표시만</small></h3><ul class="feats">${featsOf(T, m, fam).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  } else if (J.st === 'special') {
+    h += `<p class="badge spec" id="goalBadge">특수 제작/일반 절차 밖</p>` + specBox(J.tags, true) +
+      `<div><h3>확인된 특징 <small class="fine">매물에 보이는 표시만</small></h3><ul class="feats">${featsOf(T, m, fam).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  } else if (J.st === 'pick' && J.special && J.special.length) {
+    h += `<p class="badge spec" id="goalBadge">특수 제작/일반 절차 밖</p>` + specBox(J.special, true);
+  } else if (J.st === 'hold') {
+    h += `<p class="badge">판단 보류</p><p>${esc(J.why)}</p>`;
+  }
+  if ((J.st === 'route' || J.st === 'noroute') && spAll.length && !spTag.length) h += specBox(spAll, false);
+  return h + `</section>`;
+}
+
+/* 시작 조건 카드 — 선택한 목표 아래, 단계 카드 위 (v3.2: 첫 화면 순서) */
+function vStart(c) {
+  const sc = c.route.startCond;
+  return `<section class="card startCard" id="startCard" aria-labelledby="start-h">
+    <p class="eyebrow">시작 조건 <span class="pill">현재 장비가 없을 때의 출발점</span></p>
+    <h2 id="start-h">처음 준비할 것</h2>
+    <div class="tiles">
+      <div class="tile wide">${tok('base')}<div><small>출발 베이스</small><b>${esc(sc.base)}</b></div></div>
+      <div class="tile"><div><small>Item Level</small><b>${esc(sc.ilvl)}</b></div></div>
+      <div class="tile"><div><small>시작 상태</small><b>${esc(sc.state)}</b></div></div>
+    </div>
+    <p class="memo">${esc(sc.memo)}</p>
+    ${sc.goalNeed ? `<p class="memo" id="goalNeed">${esc(sc.goalNeed)}</p>` : ''}
+    <p class="fine">완성품의 품질·수치·꽉 찬 칸은 준비물이 아니에요. 지금 든 장비가 있으면 [내 장비에서 이어 만들기] 모드에 붙여넣어요.</p>
+  </section>`;
+}
+
+/* 내 장비 미입력 안내 — 재료 카드 0개 (v3.2) */
+function vNoGear(c) {
+  return `<section class="card gear k-nogoal" id="noGearCard">
+    <p class="eyebrow">내 장비 칸 확인</p>
+    <h2 id="nogeal-h">내 장비가 아직 비어 있어요 — 지금 든 장비를 붙여넣어 주세요</h2>
+    <p>위 「내 장비」 칸에 지금 작업 중인 장비를 복사해 붙여넣으면, 목표와 대조해 지금 할 일 한 가지를 알려 드려요.</p>
+    <p class="fine">지금 재료·순서 안내는 하지 않아요. 순서만 먼저 보고 싶으면 [예시 경로 보기]를 눌러 주세요 — 예시로만 표시해요.</p>
+    <div class="btnrow"><button type="button" class="btn ghost" data-act="example">${S.example ? '예시 경로 닫기' : '예시 경로 보기 (+5 축성 예시)'}</button></div>
+  </section>`;
+}
+
+/* 목표 없음 안내 — 목표 입력/선택 요청 (v3.2) */
+function vNoGoal(c) {
+  return `<section class="card target needGoal" id="noGoalCard">
+    <p class="eyebrow">목표 확인</p>
+    <h2 id="nogoal-h">목표가 아직 없어요 — 목표로 삼을 매물을 넣어 주세요</h2>
+    <p>위 목표 칸에 사고 싶은 완성품 매물을 붙여넣고 [이 매물을 목표로 해부하기]를 눌러 주세요. 목표의 선택 옵션 1줄에 맞춰 이 장비와 대조해 드려요.</p>
+    <p class="fine">목표 없이는 재료·순서 안내를 하지 않아요. 예시 경로(+5 축성)만 먼저 보고 싶으면 아래 버튼을 눌러요.</p>
+    <div class="btnrow"><button type="button" class="btn ghost" data-act="example">${S.example ? '예시 경로 닫기' : '예시 경로 보기 (+5 축성 예시)'}</button></div>
+  </section>`;
+}
+
+function vGear(c) {
+  const G = c.validG, J = c.GJ, hasRoute = !!c.route;
+  const kCls = J.kind === 'owned' ? 'k-done' : (J.kind === 'complete' ? 'k-done' : (J.kind === 'halted' ? 'k-hold' : 'k-' + J.kind));
+  const realApplied = c.applied ? c.applied.length : 0;
+  let h = `<section class="card gear ${kCls}" id="gearCard" aria-labelledby="gear-h">
+    <p class="eyebrow">현재 장비 <span class="pill">실제 장비의 확인된 조건으로만 판단</span></p>
+    <h2 id="gear-h">${esc(J.head)}</h2>` + J.notes.map(x => `<p>${esc(x)}</p>`).join('') +
+    `<p class="facts" id="gearFacts">확인된 상태(붙여넣은 원문): ${esc(factLine(G))}</p>` +
+    (realApplied ? `<p class="fine" id="gearAppliedNote">※ 아래 누적 그림은 목표대로 나온 예시를 ${realApplied}회 반영한 상태예요 — 실제 게임 결과와 다를 수 있어요. 게임에서 바뀐 장비는 다시 붙여넣어 확인해요.</p>` : '');
+  if (J.kind === 'owned' && (c.goal ? c.goal.value : 4) === 4) {
+    h += `<details class="ownpath" id="ownPath"><summary>선택: 희귀 승격·다른 줄 채우기 경로 보기 (예시 경로 — 꼭 필요하지 않아요)</summary><div class="in">
+        <p class="fine">설명: 목표로 고른 1줄은 이미 있어요. 아래는 목표 매물처럼 접두 3·접미 3을 채우는 예시 경로예요. 채워야 할 칸 수(3·3)는 예시 경로 조건이고, 게임에서 +4 옵션을 쓰는 데 꼭 필요한 조건은 아니에요.</p>
+        <ol class="plain">${J.table.slice(1).map(r => `<li><b>${r.n}단계</b> ${esc(r.prep)}<br><span class="fine">게임 조건: ${esc(r.n === 2 ? '확장의 오브는 매직 아이템에만' : r.n === 3 ? '제왕의 오브는 매직 아이템에만' : r.n === 4 ? '엑잘티드 오브는 희귀 아이템의 빈 접두 칸에만(좌측 찬미의 징조)' : '엑잘티드 오브는 희귀 아이템의 빈 접미 칸에만(우측 찬미의 징조)')}</span></li>`).join('')}</ol>
+        <div class="btnrow"><button type="button" class="btn ghost" data-act="ownPath">${S.ownPath ? '선택 경로 접기' : '선택한 경로 단계별로 보기'}</button></div>
+      </div></details>`;
+  }
+  if (J.table.length && J.kind !== 'owned') {
+    h += `<details class="cmp"${J.kind === 'step' ? '' : ' open'}><summary>목표와 단계별 조건 대조</summary><ol>` +
+      J.table.map(r => `<li><b>${r.n}</b><span>${esc(r.prep)}</span><span class="res${r.miss ? '' : ' yes'}">${r.miss ? '다름 · ' + esc(r.miss) : '맞음'}</span></li>`).join('') +
+      `</ol></details>`;
+  }
+  if (J.kind === 'halted' && J.appliedCount) {
+    h += `<p class="fine">지금 그림는 예시 — 실제 장비에 아직 반영된 게 아니에요. [처음부터]를 누르면 예시 기록을 비울게요.</p>`;
+  }
+  h += `<div class="btnrow"><button type="button" class="btn" data-act="focusG">다른 장비 붙여넣기</button>` +
+    (!hasRoute && !c.isExample ? `<button type="button" class="btn ghost" data-act="example">${S.example ? '예시 경로 닫기' : '예시 경로 보기 (+5 축성 예시)'}</button>` : '') + `</div>`;
+  return h + `</section>`;
+}
+
+/* ── 단계 스트립 · 단계 카드 ── */
+function vStrip(r, limit, here, view, c) {
+  const stop = S.stop, steps = r.steps.slice(0, limit);
+  return `<ol class="strip" id="strip" style="--cols:${steps.length}" aria-label="전체 순서 ${steps.length}단계">` + steps.map(s => {
+    const cls = []; let tag = '';
+    if (stop) {
+      if (s.n === stop.step) { cls.push('is-stop'); tag = '멈춤'; }
+      else if (s.n > stop.step) { cls.push('is-lock'); tag = '참고'; }
+      if (s.n === view) cls.push('is-view');
+    } else {
+      if (s.n === view) cls.push('is-view');
+      if (s.n === here && c && c.isReal) { cls.push('is-here'); tag = '내 장비'; }
+    }
+    /* v3.3 — 중단 상태에서도 단계를 열어 「조건 충족 시 참고할 예시」로만 볼 수 있다(실행 지시 없음) */
+    return `<li class="${cls.join(' ')}" data-n="${s.n}"><button type="button" data-act="go" data-n="${s.n}"${!stop && s.n === view ? ' aria-current="step"' : ''}>` +
+      `<span class="n">${s.n}</span><span class="t">${esc(s.short)}</span>${tag ? `<span class="g">${tag}</span>` : ''}</button></li>`;
+  }).join('') + `</ol>`;
+}
+
+function tierChips(k) {
+  const t = ORB_TIERS[k], cur = S.tiers[k] || 'n';
+  return `<div class="tchips" role="group" aria-label="${esc(t.fam)} 오브 등급">` + t.tiers.map(x =>
+    `<button type="button" class="tchip${x.key === cur ? ' is-on' : ''}" data-act="tier" data-mat="${k}" data-tier="${x.key}" aria-pressed="${x.key === cur}">${esc(x.label)}${x.cut ? `<small>${x.cut}↑</small>` : ''}</button>`).join('') + `</div>`;
+}
+function tierNote(k) {
+  const t = ORB_TIERS[k], cur = t.tiers.find(x => x.key === (S.tiers[k] || 'n'));
+  if (cur.key === 'n') return `지금 고른 오브: 일반 ${t.base} — 최소 속성 레벨 컷 없음.`;
+  return `지금 고른 오브: ${cur.name} — 최소 속성 레벨 ${cur.cut} 이상만 붙어요(낮은 잡티어가 안 붙음). 컷보다 낮은 좋은 저티어 옵도 함께 잘려요.`;
+}
+
+/* 선택 안내(다른 방법) 후보 — 검증된 대안 중 지금 단계·상태에 쓸 수 있는 것만 (v3.3)
+   정보가 모자라거나 기본 경로가 이미 쓰는 징조면 숨긴다. 후보가 여러 개여도 버튼은 하나. */
+function routeMats(r) {
+  const out = [];
+  r.steps.forEach(s => (s.acts || []).forEach(a => { if (out.indexOf(a[0]) < 0) out.push(a[0]); }));
+  return out;
+}
+function altsFor(c) {
+  if (!c.route || !c.GJ || c.GJ.kind !== 'step' || c.GJ.block || S.stop) return [];
+  if (S.view !== Math.min(c.GJ.step, c.limit || 6)) return [];
+  const g = c.simG;
+  if (!g) return [];
+  const f = factsOf(c.route, g);
+  const base = routeMats(c.route);
+  const gv = c.goal ? c.goal.value : 0;
+  return (DATA.alts || []).filter(a => {
+    if (a.routeId !== c.route.id) return false;
+    if (a.step !== c.GJ.step) return false;
+    const n = a.needs || {};
+    if (!f.slotOk) return false;
+    if (n.minIlvl != null && !(g.ilvl != null && g.ilvl >= n.minIlvl)) return false;
+    if (n.rarity && g.rarity !== n.rarity) return false;
+    if (n.p != null && g.p !== n.p) return false;
+    if (n.s != null && g.s !== n.s) return false;
+    if (n.has4 && !f.has4) return false;
+    if (n.blind === false && f.blind) return false;
+    if (n.values && n.values.indexOf(gv) < 0) return false;
+    if (a.mats && a.mats.some(k => base.indexOf(k) >= 0)) return false;   /* 기본 경로 징조 중복 금지 */
+    return true;
+  });
+}
+function altRiskText(alts) {
+  return alts.some(a => a.risk && a.risk !== 'none') ? '기존 옵션이 지워질 수 있음' : '기존 옵션 손실 없음';
+}
+function vAltBox(c, alts) {
+  const open = S.altOpen;
+  const items = alts.map(a => `<div class="altitem" data-alt="${esc(a.id)}">
+      <h4>${esc(a.title)}</h4>
+      <dl class="altdl">
+        <div><dt>어느 단계를 대신하나</dt><dd>${esc(a.replaces)}</dd></div>
+        <div><dt>재료와 순서</dt><dd><span class="altmats">${(a.mats || []).map((m, i) => `${i ? ' → ' : ''}${tok(m[0])}<b>${esc(DATA.mats[m[0]].name)}</b> ${esc(m[1])}`).join('')}</span></dd></div>
+        <div><dt>확정되는 부분</dt><dd>${esc(a.fixed)}</dd></div>
+        <div><dt>무작위인 부분</dt><dd>${esc(a.random)}</dd></div>
+        <div><dt>잃을 수 있는 기존 옵션</dt><dd>${esc(a.loss)}</dd></div>
+        <div><dt>사용 후 확인할 상태</dt><dd>${esc(a.after)}</dd></div>
+      </dl>
+      <p class="fine">${esc(a.source)}</p>
+    </div>`).join('');
+  return `<div class="altbox" id="altBox">
+    <button type="button" class="altbtn" id="altBtn" data-act="alt" aria-expanded="${open}" aria-controls="altPanel">이 단계의 다른 방법 보기 ▸ <small>대안 ${alts.length}개 · ${esc(altRiskText(alts))}</small></button>
+    ${open ? `<div class="altpanel" id="altPanel" role="region" aria-label="이 단계의 다른 방법">${items}<p class="fine">펼치기·닫기는 보기만 바꿔요 — 목표·장비·진행 횟수는 그대로예요.</p></div>` : ''}
+  </div>`;
+}
+function condsHtml(st) {
+  const cd = st.conds;
+  if (!cd) return '';
+  return `<div class="conds" id="stepConds">
+      <p><b>게임 규칙 조건</b>${esc(cd.game)}</p>
+      <p><b>예시 경로 조건</b>${esc(cd.example)}</p>
+      <p><b>직접 확인할 준비 사항</b>${esc(cd.self)}</p>
+    </div>`;
+}
+
+function vStep(r, st, here, limit, c, refMode) {
+  const cut = st.check.indexOf(' → ');
+  const was = st.check.slice(0, cut), now = st.check.slice(cut + 3);
+  const isReal = !!(c && c.isReal);
+  const isCur = here === st.n;
+  const ref = !!refMode;
+  const tag = ref ? '조건 충족 시 참고' : (isReal ? (isCur ? '내 장비 기준 현재 단계' : '미리보기') : '예시');
+  const applies = !ref && isCur && !S.stop;            /* [목표대로 나옴] = 1회 사용 = 1줄 변화 */
+  const canDiff = !ref && (isReal ? isCur : true);     /* 예시에서는 어느 단계에서든 [다르게 나옴] 가능 */
+  const applied = (c && c.applied) || [];
+  const cnt = applied.filter(a => a.n === st.n).length;
+  const acts = st.acts.map(([k, verb], i) => {
+    const t = ORB_TIERS[k];
+    const nm = t ? t.tiers.find(x => x.key === (S.tiers[k] || 'n')).name : DATA.mats[k].name;
+    return (i ? '<li class="nx" aria-hidden="true">→</li>' : '') +
+      `<li class="act" data-mat="${k}"><span class="ord">${CIRC[i]}</span>${tok(k)}<span class="acttx"><span class="mat">${esc(nm)}</span><span class="verb">${esc(verb)}</span></span>${t ? tierChips(k) : ''}</li>`;
+  }).join('');
+  const notes = st.acts.filter(([k]) => ORB_TIERS[k]).map(([k]) => `<p class="tnote">${esc(tierNote(k))}</p>`).join('') +
+    (st.tierFree ? `<p class="tnote dim">${esc(st.tierFree)}</p>` : '');
+  const ev = r.evidence && r.evidence[st.n - 1];
+  const fineTxt = ref ? '※ 지금 상태로는 이 단계를 진행할 수 없어요 — 조건이 충족되면 아래 순서를 다시 확인해요.'
+    : applies
+    ? (isReal ? '※ [목표대로 나옴]을 누르면 이 단계 사용 1회가 목표대로 나온 예시로 한 줄만 반영돼요(실제 게임 결과는 무작위).' : '※ 목표대로 나온 경우의 예시 — [목표대로 나옴]을 누르면 한 줄만 반영되고, 실제 제작 완료로 기록되지 않아요.')
+    : (isReal ? `※ 지금 보는 ${st.n}단계는 미리보기예요 — 내 장비 기준 현재 단계는 ${here || '—'}단계예요. 여기서 눌러도 진행으로 기록되지 않아요.`
+              : `※ 예시 [목표대로 나옴]은 차례대로 눌러요 — 지금 보는 ${st.n}단계는 미리보기예요. [다르게 나옴]은 이 단계에서 바로 누를 수 있어요.`);
+  const alts = (!ref && isCur && c && c.GJ && c.GJ.kind === 'step') ? altsFor(c) : [];
+  const choice = ref ? '' : `<div class="choice${st.branch ? ' three' : ''}">
+      ${st.branch
+        ? `<button type="button" class="btn ok" data-act="ok" data-side="p"${applies ? '' : ' disabled'}>목표대로 나옴 · 접두에 붙음 (2·1)</button>
+           <button type="button" class="btn ok" data-act="ok" data-side="s"${applies ? '' : ' disabled'}>목표대로 나옴 · 접미에 붙음 (1·2)</button>`
+        : `<button type="button" class="btn ok" data-act="ok"${applies ? '' : ' disabled'}>목표대로 나옴</button>`}
+      <button type="button" class="btn diff" data-act="diff"${canDiff ? '' : ' disabled'}>다르게 나옴</button>
+    </div>
+    <p class="fine">${fineTxt}</p>`;
+  return `<article class="step focus-card${ref ? ' refstep' : ''}" id="stepCard" tabindex="-1" data-step="${st.n}" data-ref="${ref ? '1' : '0'}" aria-labelledby="step-h">
+    <header><span class="num">${st.n}</span><span class="of">/ ${limit}</span><h3 id="step-h">${esc(st.title)}</h3><span class="mode-tag">${tag}</span></header>
+    ${ref ? `<p class="refnote" id="refNote">조건 충족 시 참고할 예시 — 지금 상태는 이 단계의 조건과 달라요. 지금은 재료를 쓰지 않아요.</p>` : ''}
+    <dl class="rows">
+      <div class="row r-prep"><dt>준비</dt><dd>${esc(st.prep)}${condsHtml(st)}</dd></div>
+      ${st.lock && !ref ? `<div class="row r-pre"><dt>먼저</dt><dd>재료를 쓰기 전에 확인: ${esc(st.caution.split('. ')[0])}</dd></div>` : ''}
+      ${ref ? '' : `<div class="row r-act"><dt>지금 할 한 가지</dt><dd><ol class="acts">${acts}</ol>${notes ? `<div class="tiernotes">${notes}</div>` : ''}${cnt ? `<p class="rep" id="stepRep">이 단계 ${cnt}회 진행됨 — 다음은 ${cnt + 1}회차예요.</p>` : ''}</dd></div>`}
+      <div class="row r-check"><dt>확인</dt><dd><span class="was">${esc(was)}</span><span class="to">→</span><mark class="now">${esc(now)}</mark></dd></div>
+      <div class="row r-warn"><dt>멈춤 기준</dt><dd>${esc(st.caution)}</dd></div>
+      <div class="row r-next"><dt>다음 조건</dt><dd>${esc(st.next)}</dd></div>
+      ${ev ? `<div class="row r-ev"><dt>근거</dt><dd class="fine">${esc(ev)}</dd></div>` : ''}
+    </dl>
+    ${choice}
+    ${alts.length ? vAltBox(c, alts) : ''}
+    <div class="navrow"><button type="button" class="btn ghost" data-act="go" data-n="${st.n - 1}"${st.n === 1 ? ' disabled' : ''}>◀ 이전 단계</button><button type="button" class="btn ghost" data-act="restart">↺ 처음부터</button></div>
+  </article>`;
+}
+
+/* 정직한 멈춤 카드 — 검증된 접미 경로 없음 (v3.2) */
+function vHalt(J, c) {
+  return `<article class="haltcard focus-card" id="haltCard" tabindex="-1" aria-labelledby="halt-h">
+    <p class="eyebrow">여기서 멈춤</p>
+    <h3 id="halt-h">${esc(J.head)}</h3>
+    ${J.notes.map(x => `<p>${esc(x)}</p>`).join('')}
+    <p class="fine">지금 그림은 예시예요 — 실제 게임 결과는 무작위라 다를 수 있어요.</p>
+    <div class="btnrow"><button type="button" class="btn primary" data-act="restart">↺ 처음부터 다시 보기</button><button type="button" class="btn ghost" data-act="focusG">장비 다시 붙여넣기</button></div>
+  </article>`;
+}
+
+function goalAt(text, v) {
+  const t = String(text || '');
+  if (/\d+\s*to\s+Level\s+of\s+all\s+Minion\s+Skills/i.test(t)) return t.replace(/\+?\s*\d+(\s*to\s+Level\s+of\s+all\s+Minion\s+Skills)/i, '+' + v + '$1');
+  if (/모든\s*소환수\s*스킬(?:의)?\s*레벨/.test(t)) return t.replace(/(모든\s*소환수\s*스킬(?:의)?\s*레벨\s*)\+?\s*\d+(?:\s*\(\d+\))?/, '$1+' + v);
+  return '+' + v + ' to Level of all Minion Skills';
+}
+/* 누적 그림 (v3.2) — 보유 장비(또는 예시)의 줄을 그대로 보여 준다.
+   보유 장비 모드: 장비의 베이스·ilvl·접두·접미·실제 줄을 그대로 보존.
+   목표물에서는 고른 1줄만 참조하고, 줄은 절대 다른 쪽 칸으로 옮기지 않는다. 모르는 줄은 미확인. */
+function vLive(c) {
+  const sim = c.simG; if (!sim) return '';
+  const real = !!c.isReal;
+  const applied = c.applied || [];
+  const rar = (sim.flags.sanctified || sim.simSanct) ? 'sanct' : (sim.rarity || 'normal');
+  const rarLabel = { normal: 'Normal · 일반', magic: 'Magic · 매직', rare: 'Rare · 희귀', sanct: 'Sanctified · 축성됨' }[rar];
+  const cap = (sim.rarity === 'magic' && rar !== 'sanct') ? 1 : 3;
+  const P = sim.mods.filter(m => m.affix === 'prefix');
+  const Sx = sim.mods.filter(m => m.affix === 'suffix');
+  const O = sim.mods.filter(m => m.origin && !isSlotOrigin(m.origin));   /* 룬·인챈트·고정 등 — 접두·접미 칸이 아니다 */
+  const U = sim.mods.filter(m => m.affix === 'unknown' && !(m.origin && !isSlotOrigin(m.origin)));
+  const lastAt = applied.length ? applied[applied.length - 1].n : 0;
+  const exAtLast = sim.mods.filter(m => m.ex && !S.stop && m.at === lastAt);
+  const lastEx = exAtLast.length ? exAtLast[exAtLast.length - 1] : null;   /* '방금 추가'는 맨 마지막에 더한 1줄에만 */
+  const line = m => {
+    const cls = ['lli'];
+    if (m.goal === 'match' || m.goal === 'diff') cls.push('goal');
+    if (m.goal === 'diff') cls.push('goaldiff');
+    if (m.ex) cls.push('ex');
+    if (m === lastEx) cls.push('new');
+    if (m.fractured) cls.push('fx');
+    const badges = [];
+    if (m.goal === 'match') badges.push('<span class="nbadge goalb">목표 옵션</span>');
+    else if (m.goal === 'diff' && c.goal) badges.push(`<span class="nbadge goalb">목표 +${c.goal.value} · 지금 +${m.goalNow}</span>`);
+    if (m.ex) badges.push('<span class="nbadge ex">예시</span>');
+    if (m.fractured) badges.push('<span class="nbadge fx">분열 · 고정</span>');
+    if (m.cow) badges.push('<span class="nbadge cow">CoW</span>');
+    if (m.chg) badges.push(`<span class="nbadge chg">${esc(m.chg)}</span>`);
+    else if (m === lastEx) badges.push('<span class="nbadge">방금 추가</span>');
+    return `<div class="${cls.join(' ')}"><span class="ltx">${esc(m.text)}</span>${badges.join('')}</div>`;
+  };
+  const empt = '<div class="lli empty">빈 칸</div>';
+  const noEmpty = U.length > 0;   /* 접두/접미 자리를 모르는 줄이 있으면 빈 칸 수를 단정하지 않는다 */
+  const pItems = P.map(line).join('') + (noEmpty ? '' : Array(Math.max(0, cap - P.length) + 1).join(empt));
+  const sItems = Sx.map(line).join('') + (noEmpty ? '' : Array(Math.max(0, cap - Sx.length) + 1).join(empt));
+  const uItems = U.map(m => `<div class="lli u"><span class="ltx">${esc(m.text)}</span><span class="nbadge u">미확인</span></div>`).join('');
+  const oItems = O.map(m => `<div class="lli o"><span class="ltx">${esc(m.text)}</span><span class="nbadge o">${esc(ORIGIN_KO[m.origin] || '칸 아님')}</span></div>`).join('');
+  const base = sim.base || sim.name || (real ? '내 장비' : 'Omen Sceptre');
+  const ilvlTxt = sim.ilvl != null ? `${sim.cls || sim.slotKo || '셉터'}: 아이템 레벨 ${sim.ilvl}` : '';
+  const oTxt = O.length ? ` · 룬·고정 등 ${O.length}줄` : '';
+  const slots = `접두 ${P.length}/${cap} · 접미 ${Sx.length}/${cap}` + (U.length ? ` · 미확인 ${U.length}줄` : '') + oTxt;
+  const stepTxt = real
+    ? (applied.length ? `목표대로 나온 예시 반영 ${applied.length}회 (실제 확인 아님)` : '보유 장비 그대로 · 붙여넣은 원문')
+    : (applied.length ? `예시 ${applied.length}회 사용` : '예시 0회');
+  return `<section class="live r-${rar}" id="liveCard" data-rar="${rar}" data-prog="${applied.length}" data-p="${P.length}" data-s="${Sx.length}" data-u="${U.length}" data-o="${O.length}" data-real="${real ? '1' : '0'}" aria-label="누적 그림">
+    <div class="live-top">
+      <span class="live-k">${real ? (applied.length ? '내 장비 + 예시 반영' : '내 장비 그대로') : '예시 누적 그림'}</span>
+      <span class="live-rare" id="liveRare">${esc(rarLabel)}</span>
+      <span class="live-slots" id="liveSlots">${slots}</span>
+      ${S.stop ? `<span class="live-stop" id="liveStop">여기서 멈춤 · ${S.stop.step}단계에서</span>` : ''}
+      <span class="live-step" id="liveStep">${stepTxt}</span>
+    </div>
+    <div class="live-item"><b class="live-name" id="liveName">${esc(base)}</b>${ilvlTxt ? `<span class="live-ilvl">${esc(ilvlTxt)}</span>` : ''}</div>
+    <div class="live-grp"><span class="lg-h p">접두어</span><div class="lg-list" id="liveP">${pItems}</div></div>
+    <div class="live-grp"><span class="lg-h s">접미어</span><div class="lg-list" id="liveS">${sItems}</div></div>
+    ${U.length ? `<div class="live-grp"><span class="lg-h u">미확인</span><div class="lg-list" id="liveU">${uItems}</div></div>` : ''}
+    ${O.length ? `<div class="live-grp"><span class="lg-h o">칸 아님</span><div class="lg-list" id="liveO">${oItems}</div></div>` : ''}
+    ${rar === 'sanct' ? `<div class="live-sanct" id="liveSanct">축성</div>` : ''}
+    <p class="live-note">${real ? '실제 보유 장비 원문 기준 · 「예시」 칸은 무작위 결과를 가정한 칸이에요 · 실제 결과는 무작위라 다를 수 있어요' : '예시 누적 · 실제 게임 결과는 무작위라 다를 수 있어요'}</p>
+  </section>`;
+}
+
+function rTok(sym) { return `<svg class="tok" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><use href="#${sym}"></use></svg>`; }
+/* 상황별 응급처치 (v3.2) — 실제로는 무작위로 한 줄이 지워지는 것이라 '원래대로 돌린다'고 부르지 않는다.
+   실행 지시 표시 여부는 rescueGate(c) — judgeGear() 단일 판정 결과(J) 하나로만 정한다. */
+function vRescue(c) {
+  const tab = S.rtab;
+  const gate = rescueGate(c);
+  let panel = '';
+  if (tab && !gate.ok) {
+    panel = `<div class="rescue-panel blocked" id="rescuePanel" role="region" data-gate="blocked" data-code="${esc(gate.code)}">
+      <h4 id="rc-h-blocked">지금은 실행 지시를 보여 주지 않아요</h4>
+      <p class="rwarn" id="rescueReason">차단 사유: ${esc(gate.reason)}</p>
+      <p class="rnote">장비를 다시 넣기 전이거나 변경 제한(축성됨·타락됨·복제됨·미확인)·정보 부족·중단 상태에서는 실행 지시를 안내하지 않아요.</p>
+    </div>`;
+  } else if (tab === 'mod') {
+    panel = `<div class="rescue-panel" id="rescuePanel" role="region" aria-labelledby="rc-h-mod" data-gate="ok">
+      <h4 id="rc-h-mod">① 원하는 접두 / 접미가 안 떴을 때</h4>
+      <p class="rnote"><b>1·2단계(매직)</b> — 징조를 안 쓰는 구간이에요. 매직은 접두 1칸·접미 1칸이 한도라 이 응급처치를 쓰는 구간이 아니에요. <b>3단계+(레어)</b> — 접두 3칸·접미 3칸에서 원하는 쪽의 줄이 안 나왔을 때만 아래를 써요.</p>
+      <div class="rrow" id="rcPrefix">${rTok('ic-omen-al')}<span class="rarrow" aria-hidden="true">→</span>${rTok('ic-annul')}
+        <div class="rtx"><b>접두 줄 무작위 제거(다른 줄 손실 주의) · 좌측 소멸의 징조 + 소멸의 오브</b>
+          <span>① 좌측 소멸의 징조를 소지품에서 우클릭해 켜기 → ② 소멸의 오브를 장비에 사용 → 이번 소멸의 오브는 접두어 속성만 무작위로 1줄 제거해요.</span>
+          <span class="rnote">poe2db 1.0 툴팁: 소지품에서 활성화되어 있을 때 소멸의 오브를 사용하면 접두어 속성만 제거됩니다.</span></div>
+      </div>
+      <div class="rrow" id="rcSuffix">${rTok('ic-omen-ar')}<span class="rarrow" aria-hidden="true">→</span>${rTok('ic-annul')}
+        <div class="rtx"><b>접미 줄 무작위 제거(다른 줄 손실 주의) · 우측 소멸의 징조 + 소멸의 오브</b>
+          <span>① 우측 소멸의 징조를 소지품에서 우클릭해 켜기 → ② 소멸의 오브를 장비에 사용 → 이번 소멸의 오브는 접미어 속성만 무작위로 1줄 제거해요.</span>
+          <span class="rnote">poe2db 1.0 툴팁: 소지품에서 활성화되어 있을 때 소멸의 오브를 사용하면 접미어 속성만 제거됩니다.</span></div>
+      </div>
+      <p class="rwarn">접두(또는 접미) 중 무작위 1줄이 지워져서, 아끼던 다른 줄도 같이 날아갈 수 있어요.</p>
+      <p class="rnote">소멸의 오브는 원래 접두·접미를 가리지 않고 무작위 1줄을 제거해요(poe2db 1.0: 아이템에 부여된 속성을 무작위로 하나 제거). 징조를 켜야 그쪽만 제거돼요.</p>
+      <p class="rnote">지워진 칸은 다시 채워야 해요 — 빈 접두 칸은 4단계(좌측 찬미의 징조 + 엑잘티드 오브), 빈 접미 칸은 5단계(우측 찬미의 징조 + 엑잘티드 오브)로 채워요. 이 안내는 중단·보류·변경 제한 상태에서는 실행 지시를 보여 주지 않아요.</p>
+    </div>`;
+  } else if (tab === 'roll') {
+    panel = `<div class="rescue-panel" id="rescuePanel" role="region" aria-labelledby="rc-h-roll" data-gate="ok">
+      <h4 id="rc-h-roll">② 옵션은 맞는데 수치만 마음에 안 들 때</h4>
+      <div class="rrow" id="rcDivine">${rTok('ic-divine')}
+        <div class="rtx"><b>신성한 오브</b>
+          <span>현재 티어 범위 안에서 숫자만 다시 굴려요.</span>
+          <span class="rnote">poe2db 1.0 툴팁: 아이템에 부여된 속성의 수치를 무작위로 결정. 접두·접미의 종류와 티어는 그대로예요.</span></div>
+      </div>
+      <p class="rwarn">티어 자체가 낮게 뜬 것(예: T1이 아니라 T3)은 신성한 오브로 안 올라가요 → ①번처럼 그 줄을 없애고 다시 붙여야 해요.</p>
+      <p class="rnote">숫자는 올라갈 수도, 내려갈 수도 있어요. 신성한 오브는 징조 없이 장비에 바로 써요(축성의 징조는 5단계 축성용이에요).</p>
+    </div>`;
+  }
+  return `<section class="rescue" aria-label="상황별 응급처치" data-rescue="${gate.ok ? 'ok' : 'blocked'}" data-code="${esc(gate.code)}">
+    <h4>상황별 응급처치 <small>무작위 제거(다른 줄 손실 주의)</small></h4>
+    <div class="rescue-tabs" role="group" aria-label="응급처치 상황 선택">
+      <button type="button" class="rtab" data-act="rtab" data-tab="mod" aria-pressed="${tab === 'mod'}"><span>① 접두/접미가 안 떴을 때</span><small>소멸의 오브로 무작위 제거(다른 줄 손실 주의)</small></button>
+      <button type="button" class="rtab" data-act="rtab" data-tab="roll" aria-pressed="${tab === 'roll'}"><span>② 수치만 마음에 안 들 때</span><small>신성한 오브</small></button>
+    </div>
+    ${panel}
+  </section>`;
+}
+
+function vStop(stop, c) {
+  const J = c.GJ;
+  /* v3.3.1 — [다르게 나옴] 직후(재입력 전)에는 이전 장비의 판정을 보여 주지 않는다. recheck 로 새 장비를 판정한 뒤에만 표시 */
+  const jline = (stop && stop.confirmed && c.validG && J) ? `<p class="stopjudge" id="stopJudge">다시 넣은 장비 판정: <b>${esc(J.head)}</b></p>` : '';
+  return `<article class="stopcard focus-card" id="stopCard" tabindex="-1" aria-labelledby="stop-h">
+    <p class="eyebrow">${stop.step}단계에서 멈춤</p>
+    <h3 id="stop-h">다음 재료 안내를 멈췄어요</h3>
+    <p>목표는 그대로 남아 있어요. 재료를 더 쓰지 말고, 지금 장비를 다시 복사해 주세요.</p>
+    <label for="reTa">변경된 장비를 다시 붙여넣어 주세요</label>
+    <div class="taWrap">
+      <textarea id="reTa" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="바뀐 장비를 여기에 붙여넣기 (Ctrl+V)">${esc(S.stopDraft)}</textarea>
+      <button type="button" class="clr" data-act="clearS" aria-label="재입력 칸 지우기" title="지우기">×</button>
+    </div>
+    ${S.stopMsg ? `<p class="msg" role="alert">${esc(S.stopMsg)}</p>` : ''}
+    <button type="button" class="btn primary" data-act="recheck">이 장비로 이어갈 수 있는지 확인</button>
+    <p class="fine">다시 입력한 장비가 확인된 단계의 준비 조건과 맞을 때만 이어서 보여 줘요.</p>
+    ${jline}
+    <details class="try"><summary>붙여넣을 장비가 없으면 예시로 확인하기</summary>
+      <div class="samples">
+        <button type="button" class="chip v" data-act="sample" data-k="v1" data-into="s">가상: 접두 +4 매직 셉터</button>
+        <button type="button" class="chip v" data-act="sample" data-k="v2" data-into="s">가상: 다른 옵션이 붙은 매직 셉터</button>
+        <button type="button" class="chip" data-act="sample" data-k="s3" data-into="s">③ 빈칸 있는 중급 레어</button>
+      </div>
+      <p class="note">「가상」은 실측 매물이 아니라 시험용 글자예요.</p>
+    </details>
+    <button type="button" class="link" data-act="undo">잘못 눌렀어요 · ${stop.step}단계로 돌아가기</button>
+    ${vRescue(c)}
+  </article>`;
+}
+
+function vEnd(c) {
+  const r = c.route, limit = c.limit, optText = routeGoalText(c);
+  const lastCond = limit === 5 ? '접두 3·접미 3까지 채운 +4 상태' : r.nextCond;
+  return `<article class="endcard focus-card" id="endCard" tabindex="-1" aria-labelledby="end-h">
+    <h3 id="end-h">목표 상태에 도달했어요 (예시)</h3>
+    <p>목표대로 나온 경우의 예시 순서 끝이에요. 실제 제작 완료로 기록된 것은 없어요.</p>
+    <p class="facts">마지막 조건: ${esc(lastCond)} · 목표 <b>${esc(optText)}</b></p>
+    <div class="btnrow"><button type="button" class="btn primary" data-act="restart">↺ 처음부터 다시 보기</button></div>
+  </article>`;
+}
+
+/* 목표 달성 예시 — 예시 경로에서 고른 목표 값을 이미 이뤘을 때 (v3.3). 반복 사용 안내를 남기지 않는다 */
+function vGoalDone(c) {
+  const gv = c.goal ? c.goal.value : c.route.target.value;
+  const optText = routeGoalText(c);
+  const n = c.applied ? c.applied.length : 0;
+  const canMore = (gv === 4) && c.limit >= 5 && !S.exOpt;
+  return `<article class="endcard goaldone focus-card" id="goalDoneCard" tabindex="-1" aria-labelledby="goaldone-h">
+    <p class="eyebrow">목표 달성 예시</p>
+    <h3 id="goaldone-h">목표 달성 예시 — 접두 「+${gv}」가 붙었어요${gv === 5 ? ' · 「축성됨」' : ''}</h3>
+    <p>목표대로 나온 경우의 예시예요. 실제 제작 완료로 기록된 것은 없어요.</p>
+    <p class="facts">목표 옵션: <b>${esc(optText)}</b> · 예시 사용 ${n}회</p>
+    ${gv === 4 ? '<p class="fine" id="goalDoneOpt">희귀 승격·빈 칸 채우기(2~5단계)는 이 +4 목표에 꼭 필요한 조건이 아니에요 — 목표 매물처럼 접두 3·접미 3을 채우는 선택 작업이에요.</p>' : '<p class="fine">접두 +4 · 접두 3·접미 3 · 축성의 징조 + 신성한 오브 순서로 +5가 나온 예시예요. 실제 배율과 결과는 무작위예요.</p>'}
+    <div class="btnrow">
+      <button type="button" class="btn primary" data-act="restart">↺ 처음부터 다시 보기</button>
+      ${canMore ? '<button type="button" class="btn ghost" data-act="optEx" id="optExBtn">선택: 희귀 승격·칸 채우기 예시 이어 보기 (2단계부터)</button>' : ''}
+    </div>
+  </article>`;
+}
+
+function routeGoalText(c) {
+  if (c.validT && S.sel != null && c.validT.mods[S.sel]) return c.validT.mods[S.sel].text;
+  return DATA.routes[0].defaultTarget;
+}
+
+/* 이 경로에 들어가는 재료 종류 한눈에 (v3.2 추가 UX) — 단일 판정(judgeGear)을 통과해 지금 단계가 정해진 상태에서만 보여 준다.
+   차단·멈춤·보유 완료·목표 없음·입력 실패에서는 절대 표시하지 않는다. 개수·금전·성공 실패 이야기 금지. */
+function vMatChips(c) {
+  if (!c.route || S.stop || !c.GJ || c.GJ.kind !== 'step' || c.GJ.block) return '';
+  const seen = [];
+  c.route.steps.slice(0, c.limit).forEach(st => st.acts.forEach(([k]) => { if (seen.indexOf(k) < 0) seen.push(k); }));
+  if (!seen.length) return '';
+  return `<div class="matchips-wrap" id="matChips" data-kinds="${seen.join(',')}">
+    <p class="mc-head"><b>이번 제작에 쓰는 재료</b> <span class="mc-note">(${c.limit}단계 경로 · 종류별 · 실패/반복 제외)</span></p>
+    <div class="matchips">${seen.map(k => `<span class="mchip" data-mat="${k}">${rTok(DATA.mats[k].sym)}<span>${esc(DATA.mats[k].name)}</span></span>`).join('')}</div>
+    <p class="fine">목표대로 한 번에 나온 경우에 쓰는 재료 종류만 순서대로 나열했어요.</p>
+  </div>`;
+}
+
+function vRoute(c) {
+  const r = c.route, limit = c.limit, steps = r.steps.slice(0, limit), last = steps.length;
+  const GJ = c.GJ;
+  const here = (GJ && GJ.kind === 'step') ? Math.min(GJ.step, last) : 0;
+  const stop = S.stop;
+  const view = Math.min(Math.max(1, S.view), last);
+  const is5 = limit === 6;
+  const pathName = is5 ? '+5 축성 경로' : '+4 목표 경로';
+  const label = is5 ? r.label5 : r.label4;
+  const real = !!c.isReal;
+  const applied = c.applied || [];
+  const pathKind = c.isExample ? '예시 경로' : (real ? pathName : `${pathName} 예시`);
+  let status;
+  if (stop) status = `${pathKind} · ${stop.step}단계에서 멈춤 · 다음 재료 안내 중단 · 목표는 그대로`;
+  else if (GJ && GJ.kind === 'halted') status = `${pathKind} · ${applied.length ? `예시 ${applied.length}회 반영` : '지금 상태'} · 여기서 멈춤`;
+  else if (GJ && GJ.kind === 'complete') status = `${pathKind} · 목표 상태(예시)`;
+  else if (GJ && GJ.kind === 'owned') status = `${pathKind} · 목표 달성 예시`;
+  else if (here) {
+    if (real) status = `내 장비 기준 현재 ${here}단계` + (view !== here ? ` · 지금 보는 ${view}단계는 미리보기(기록 안 됨)` : '') + (applied.length ? ` · 목표대로 나온 예시 반영 ${applied.length}회(실제 확인 아님)` : '');
+    else status = `${pathKind} · ${here}단계` + (applied.length ? ` · 예시 ${applied.length}회 반영` : '') + (view !== here ? ` · 지금 보는 ${view}단계는 미리보기` : '') + ' · 실제 장비 기록 아님';
+  } else status = `${pathKind} · ${view}단계 보기 · 실제 장비 기록 아님`;
+  const mod = DATA.mods[r.target.mod];
+
+  let body;
+  if (stop) {
+    /* 중단 상태 — 멈춘 단계는 멈춤 카드, 다른 단계는 「조건 충족 시 참고할 예시」(실행 지시 없음) */
+    body = (view === Math.min(stop.step, last)) ? vStop(stop, c) : vStep(r, steps[view - 1], here, limit, c, true);
+  } else if (GJ && GJ.kind === 'complete') body = vEnd(c);
+  else if (GJ && GJ.kind === 'owned') body = vGoalDone(c);
+  else if (GJ && GJ.kind === 'halted') {
+    const hv = Math.min(Math.max(1, S.haltView || view), last);
+    body = (view === hv) ? vHalt(GJ, c) : vStep(r, steps[view - 1], here, limit, c, true);
+  } else if (GJ && GJ.kind === 'step') body = vStep(r, steps[view - 1], here, limit, c, false);
+  else body = vStep(r, steps[view - 1], here, limit, c, true);
+
+  let h = `<section class="card route" id="routeCard" aria-labelledby="route-h">
+    <p class="eyebrow">제작 순서 <span class="pill">${esc(pathKind)}</span></p>
+    <h2 id="route-h">${esc(label)}</h2>
+    <p class="notice">목표대로 나온 경우의 예시 순서예요. 실제 결과는 무작위라 다르게 나올 수 있어요.</p>
+    ${vMatChips(c)}
+    ${vStrip(r, limit, here, view, c)}
+    <p class="status" id="routeStatus">${esc(status)}</p>
+    ${body}
+    ${vLive(c)}
+    ${!stop ? `<details class="rinfo"><summary>이 경로의 근거와 바뀔 수 있는 부분</summary><div class="in">
+      <dl class="kv">
+        <div><dt>적용 버전</dt><dd>${esc(r.patchVersion)}</dd></div>
+        <div><dt>근거 수준</dt><dd id="evSummary">${esc(r.evidenceSummary)}</dd></div>
+        <div><dt>경로 근거 (완성품 관찰 기록)</dt><dd id="evSource">${esc(r.source)}</dd></div>
+        <div><dt>단계별 확인 범위</dt><dd><ol class="plain evsteps" id="evSteps">${r.evidence.map(x => `<li>${esc(x)}</li>`).join('')}</ol></dd></div>
+        <div><dt>경로 번호 · 상태</dt><dd><code>${esc(r.id)}</code> · 완성품 관찰 기록(직접 제작 실측 아님)</dd></div>
+      </dl>
+      <div><h4>바뀔 수 있는 부분</h4><ul>${r.mutates.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h4>미리 알아 둘 제한</h4><ul>${r.warnings.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h4>자연 상한 (${esc(mod.ko)} · 셉터 접두)</h4>
+        <table class="tiers"><thead><tr><th>티어</th><th>값</th><th>Item Level</th><th>접두 이름</th></tr></thead><tbody>` +
+        mod.tiers.map(t => `<tr${t[0] === 'T1' ? ' class="top"' : ''}><td>${t[0]}</td><td>+${t[1]}</td><td>${t[2]}</td><td>${esc(t[3])}</td></tr>`).join('') +
+        `</tbody></table><p class="fine">${esc(mod.cap)}</p></div>
+    </div></details>` : ''}
+  </section>`;
+  return h;
+}
+
+function vMore(c) {
+  const T = c.validT; if (!T) return '';
+  return `<section class="more moreDyn" aria-label="붙여넣은 매물 상세">
+    <details><summary>붙여넣은 매물 상세 <small>완성품의 결과값 · 준비물 아님</small></summary><div class="in">
+      <p class="facts">${esc(factLine(T))}${T.quality != null ? ' · 품질 +' + T.quality + '%' : ''}</p>
+      <ul class="lines">${T.mods.map(x => `<li${x.fractured ? ' class="fx"' : ''}>${afx(x)}<span>${esc(x.text)}</span>${x.fractured ? '<span class="afx fx">분열 · 고정</span>' : ''}${x.cow ? '<span class="afx fx">CoW</span>' : ''}</li>`).join('')}</ul>
+      ${T.others.length ? `<div><h4>접두·접미가 아닌 줄 (고정 속성 · 부여 스킬 등)</h4><ul class="lines">${T.others.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul></div>` : ''}
+      ${T.dup ? `<p class="fine">중복 표시: ${esc(T.dup.badge)} — 같은 쪽에 표시가 두 번 겹친 줄이 있어요.</p>` : ''}
+      ${T.note ? `<p class="fine">판매자 메모(원문): ${esc(T.note)}</p>` : ''}
+      <p class="fine">P1·S2 같은 표시는 접두(P)/접미(S)와 티어 번호예요. 한글 고급 복사(Ctrl+Alt+C)의 접두어·접미어 묶음도 같은 자리로 옮겼어요. 매물에 보이는 표시만 옮겼고, 어떻게 만들어졌는지는 추측하지 않아요.</p>
+    </div></details>
+  </section>`;
+}
+
+function render() {
+  const c = compute(), out = [];
+  const gMode = c.gMode;
+
+  if (!c.T && !gMode) { $('out').innerHTML = EMPTY; return; }   /* 첫 화면(목표 칸 비어 있음) */
+
+  /* 1) 선택한 목표 */
+  if (c.T) out.push(c.validT ? vTarget(c) : vHelp('target', c.T));
+  else out.push(vNoGoal(c));
+
+  /* 2) 현재 장비 또는 시작 조건 */
+  if (gMode) {
+    if (c.G) out.push(c.validG ? vGear(c) : vHelp('gear', c.G));
+    else out.push(vNoGear(c));
+    if (!c.validG && c.route) out.push(vStart(c));
+  } else if (c.route) {
+    out.push(vStart(c));
+  }
+
+  /* 3) 지금 할 한 가지 → 4) 멈춤 기준 → 누적 그림(단계 카드 아래) */
+  if (c.showRoute) out.push(vRoute(c));
+  if (c.validT) out.push(vMore(c));
+  $('out').innerHTML = out.join('');
+}
+
+function ui() {
+  const g = S.mode === 'gear';
+  $('modeTarget').classList.toggle('is-on', !g); $('modeTarget').setAttribute('aria-pressed', String(!g));
+  $('modeGear').classList.toggle('is-on', g); $('modeGear').setAttribute('aria-pressed', String(g));
+  $('gField').hidden = !g;
+  $('roleNote').textContent = g ? '목표는 그대로 두고, 지금 작업 중인 장비만 아래 칸에 따로 붙여넣어요.' : '붙여넣은 매물은 목표로만 써요. 내 제작 진도로 보지 않아요.';
+  $('ver').textContent = `${V.game} · ${V.league} · ${V.patch} · ${V.rev} · 확인일 ${V.checked}`;
+}
+
+function loadTarget(text) {
+  S.tText = text; S.tRan = !!text.trim(); S.stop = null; S.stopDraft = ''; S.stopMsg = ''; S.rtab = null;
+  S.example = false; S.ownPath = false; S.altOpen = false;
+  const T = S.tRan ? parseItem(text) : null;
+  S.sel = T && T.valid ? autoPick(T) : null;
+  S.optOpen = S.sel == null;
+  resetProgress();
+  syncView();
+}
+function loadGear(text) {
+  S.gText = text; S.gRan = !!text.trim(); S.stop = null; S.stopDraft = ''; S.stopMsg = ''; S.rtab = null;
+  S.example = false; S.ownPath = false; S.altOpen = false;
+  resetProgress();
+  syncView();
+}
+function recheck(text) {
+  S.stopDraft = text;
+  if (!text.trim()) { S.stopMsg = '장비 글자를 먼저 붙여넣어 주세요.'; return false; }
+  S.stopMsg = ''; S.mode = 'gear'; S.gText = text; S.gRan = true;
+  S.prog.real = []; S.ownPath = false; S.haltView = 0; S.altOpen = false; S.exOpt = false;
+  const ta = $('gText'); if (ta) ta.value = text;
+  const c = compute();
+  /* v3.3 — 새로 넣은 장비를 실제로 판정했을 때만 중단 상태의 조건을 다시 평가한다 */
+  if (S.stop && c.validG) S.stop.confirmed = true;
+  if (c.GJ && (c.GJ.kind === 'step' || c.GJ.kind === 'owned' || c.GJ.kind === 'complete')) {
+    S.stop = null; S.rtab = null;
+    S.view = Math.min(c.GJ.kind === 'step' ? c.GJ.step : 1, c.limit || 6);
+  }
+  return true;
+}
+
+function goTo(sel) {
+  const el = document.querySelector(sel);
+  if (!el) return;
+  if (el.hasAttribute('tabindex')) el.focus({ preventScroll: true });
+  const top = el.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.55) el.scrollIntoView({ block: 'start' });
+}
+
+function act(a, el) {
+  let land = '';
+  const d = el ? el.dataset : {};
+  if (a === 'mode') { S.mode = d.mode; S.stop = null; S.rtab = null; S.ownPath = false; S.altOpen = false; syncView(); }
+  else if (a === 'runT') { loadTarget($('tText').value); land = '#out'; }
+  else if (a === 'clearT') { $('tText').value = ''; loadTarget(''); }
+  else if (a === 'runG') { loadGear($('gText').value); land = '#out'; }
+  else if (a === 'clearG') { $('gText').value = ''; loadGear(''); }
+  else if (a === 'sample') {
+    const t = TEXTS[d.k];
+    if (d.into === 't') { $('tText').value = t; loadTarget(t); land = '#out'; }
+    else if (d.into === 'g') { $('gText').value = t; loadGear(t); land = '#out'; }
+    else { const b = $('reTa'); if (b) b.value = t; land = recheck(t) ? '#out' : '.focus-card'; }
+  }
+  else if (a === 'pick') { S.sel = +d.i; S.optOpen = false; S.stop = null; S.rtab = null; resetProgress(); syncView(); land = '#targetCard'; }
+  else if (a === 'ok') { applyOk(d.side); land = '.focus-card'; }
+  else if (a === 'go') { S.view = +d.n; S.altOpen = false; land = '.focus-card'; }
+  else if (a === 'diff') { applyDiff(); land = '.focus-card'; }
+  else if (a === 'undo') { const k = S.stop ? S.stop.step : 1; S.stop = null; S.stopMsg = ''; S.rtab = null; S.altOpen = false; S.view = k; land = '.focus-card'; }
+  else if (a === 'restart') { S.stop = null; S.rtab = null; resetProgress(); S.view = 1; land = '.focus-card'; }
+  else if (a === 'example') {
+    S.example = !S.example; S.stop = null; S.rtab = null; S.prog.ex = []; S.ownPath = false; S.exOpt = false; S.altOpen = false; S.view = 1;
+    syncView(); land = '#routeCard';
+  }
+  else if (a === 'ownPath') {
+    S.ownPath = !S.ownPath; S.view = 1; S.altOpen = false; syncView(); land = S.ownPath ? '#routeCard' : '#gearCard';
+  }
+  else if (a === 'optEx') {
+    S.exOpt = !S.exOpt; S.altOpen = false; syncView(); land = '#routeCard';
+  }
+  else if (a === 'alt') {
+    /* 펼치기·닫기는 보기만 바꿔요 — 목표·장비·단계·횟수는 그대로 */
+    S.altOpen = !S.altOpen;
+    render();
+    const b = $('altBtn');
+    if (b) b.focus({ preventScroll: true });
+    return;
+  }
+  else if (a === 'rtab') {
+    S.rtab = (S.rtab === d.tab) ? null : d.tab;
+    render();
+    const b = document.querySelector(`.rtab[data-tab="${d.tab}"]`);
+    if (b) b.focus({ preventScroll: true });
+    return;
+  }
+  else if (a === 'recheck') { const box = $('reTa'); land = recheck(box ? box.value : '') ? '#out' : '.focus-card'; }
+  else if (a === 'clearS') { S.stopDraft = ''; S.stopMsg = ''; const b = $('reTa'); if (b) { b.value = ''; b.focus(); } return; }
+  else if (a === 'focusG') { S.mode = 'gear'; ui(); render(); $('gText').focus(); $('gText').select(); return; }
+  else if (a === 'tier') {
+    S.tiers[d.mat] = d.tier;
+    ui(); render();
+    const b = document.querySelector(`.tchip[data-mat="${d.mat}"][data-tier="${d.tier}"]`);
+    if (b) b.focus({ preventScroll: true });
+    return;
+  }
+  else return;
+  ui(); render();
+  if (land) goTo(land);
+}
+
+document.addEventListener('click', e => {
+  const el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (el && !el.disabled) act(el.dataset.act, el);
+});
+document.addEventListener('toggle', e => { if (e.target && e.target.id === 'opts') S.optOpen = e.target.open; }, true);
+document.addEventListener('input', e => { if (e.target && e.target.id === 'reTa') S.stopDraft = e.target.value; });
+document.addEventListener('paste', e => {                           /* 붙여넣으면 바로 해부 */
+  const id = e.target && e.target.id;
+  const a = id === 'tText' ? 'runT' : id === 'gText' ? 'runG' : id === 'reTa' ? 'recheck' : '';
+  if (a) setTimeout(() => act(a, null), 0);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
+  const id = e.target && e.target.id;
+  const a = id === 'tText' ? 'runT' : id === 'gText' ? 'runG' : id === 'reTa' ? 'recheck' : '';
+  if (a) { e.preventDefault(); act(a, null); }
+});
+
+/* ==================================================================
+   5. 보조 자료 — 오브 등급 치트시트 · 초보 실수 · 재료 사전 103장
+   ================================================================== */
+function initTierTable() {
+  let h = '<thead><tr><th>오브</th><th>일반</th><th>상급 (최소 속성 레벨)</th><th>완벽한 (최소 속성 레벨)</th></tr></thead><tbody>';
+  ['trans', 'aug', 'regal', 'exalt', 'chaos'].forEach(k => {
+    const t = ORB_TIERS[k];
+    h += `<tr><td><b>${esc(t.fam)}</b></td>` + t.tiers.map(x => `<td>${esc(x.name)}${x.cut ? `<span class="cut">최소 속성 레벨 ${x.cut}</span>` : '<span class="cut">컷 없음</span>'}</td>`).join('') + '</tr>';
+  });
+  h += '</tbody>';
+  $('tierTable').innerHTML = h;
+}
+
+const DICT = { cat: 'all', q: '' };
+function subseq(word, hay) {
+  let i = 0;
+  for (const ch of hay) { if (ch === word[i]) i++; if (i === word.length) return true; }
+  return false;
+}
+function matchMat(m, q) {
+  if (!q) return true;
+  const catLabel = (CATS.find(c => c.id === m.cat) || { label: '' }).label;
+  const hay = (m.ko + ' ' + m.en + ' ' + (m.al || '') + ' ' + catLabel + ' ' + m.cat).toLowerCase();
+  const kohay = String(m.ko || '').toLowerCase();
+  const words = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return words.every(w => {
+    if (hay.indexOf(w) !== -1) return true;
+    const cw = w.replace(/\s+/g, '');
+    if (cw.length >= 2 && /^[가-힣]+$/.test(cw)) {
+      if (kohay.indexOf(cw) !== -1) return true;
+      if (subseq(cw, kohay)) return true;
+    }
+    return false;
+  });
+}
+const M_ICON = {
+  transmute: 'ic-trans', aug: 'ic-aug', regal: 'ic-regal', exalted: 'ic-exalt', chaos: 'ic-chaos', alch: 'ic-alch',
+  chance: 'ic-chance', annul: 'ic-annul', divine: 'ic-divine', vaal: 'ic-vaal', fracturingorb: 'ic-fracture',
+  hinekoraslock: 'ic-omen', mirror: 'ic-mirror', wisdom: 'ic-scroll', greaterseries: 'ic-tier-g', perfectseries: 'ic-tier-p',
+  whetstone: 'ic-socket', etcher: 'ic-socket', scrap: 'ic-socket', bauble: 'ic-socket', gcp: 'ic-socket', artificers: 'ic-socket',
+  jeweller_lesser: 'ic-socket', jeweller_greater: 'ic-socket', jeweller_perfect: 'ic-socket'
+};
+function iconFor(id) {
+  if (M_ICON[id]) return M_ICON[id];
+  if (id === 'omen_sanctification') return 'ic-omen-s';
+  if (id.indexOf('omen_sin_') === 0) return 'ic-omen-l';
+  if (id.indexOf('omen_dex_') === 0) return 'ic-omen-r';
+  if (id.indexOf('omen_') === 0) return 'ic-omen';
+  if (id.indexOf('ess_') === 0) return 'ic-essence';
+  if (id.indexOf('bone_') === 0) return 'ic-bone';
+  if (id === 'genesis') return 'ic-tree';
+  if (id === 'flux') return 'ic-flux';
+  if (id === 'alloy') return 'ic-alloy';
+  if (id === 'rune' || id === 'uniquerune' || id === 'soulcore') return 'ic-rune';
+  return 'ic-shot';
+}
+function renderChips() {
+  $('chips').innerHTML = CATS.map(c => `<button type="button" class="chip${DICT.cat === c.id ? ' is-on' : ''}" data-cat="${c.id}" aria-pressed="${DICT.cat === c.id}">${esc(c.label)}</button>`).join('');
+  Array.prototype.slice.call(document.querySelectorAll('#chips .chip')).forEach(b => {
+    b.addEventListener('click', () => { DICT.cat = b.dataset.cat; renderChips(); renderList(); });
+  });
+}
+function renderList() {
+  const q = DICT.q;
+  const rows = M.filter(m => (DICT.cat === 'all' || m.cat === DICT.cat) && matchMat(m, q));
+  const c = CATS.filter(x => x.id === DICT.cat)[0] || { label: '' };
+  $('mcount').innerHTML = '표시 <b>' + rows.length + '</b> / 전체 ' + M.length + '개 재료' +
+    (q ? ' · 검색어 「<b>' + esc(q) + '</b>」' : '') + (DICT.cat !== 'all' ? ' · 카테고리 「<b>' + esc(c.label) + '</b>」' : '');
+  const list = $('mlist');
+  if (!rows.length) {
+    list.innerHTML = '<div class="empty2">검색 결과가 없어요.<br>예시: <b>히네코라</b> · <b>축성</b> · <b>좌 결 징</b> · <b>균 센스</b> · <b>소멸</b> — 또는 카테고리 칩을 「전체」로 바꿔 보세요.<span class="q0">접두어 이름(예: 여백작의)은 거래소·인게임 검색용 — 이 사전엔 재료·화폐만 담아요.</span></div>';
+    return;
+  }
+  list.innerHTML = rows.map(m =>
+    '<article class="mcard' + (m.st === 'need' ? ' need' : '') + '" data-id="' + esc(m.id) + '">' +
+      '<div class="mh"><svg class="tokx" aria-hidden="true" viewBox="0 0 48 48"><use href="#' + iconFor(m.id) + '"></use></svg>' +
+        '<div class="mt"><span class="mko">' + esc(m.ko) + '</span><span class="men">' + esc(m.en) + '</span></div>' +
+        '<span class="mtag ' + (m.st === 'need' ? 'need' : 'ok') + '">' + (m.st === 'need' ? '확인 필요' : '1.0 확인') + '</span></div>' +
+      '<p class="mone">' + esc(m.one) + '</p>' +
+      (m.when ? '<p class="mrow"><span class="lab">언제</span>' + esc(m.when) + '</p>' : '') +
+      (m.warn ? '<div class="mwarn"><span class="lab">주의</span>' + esc(m.warn) + '</div>' : '') +
+    '</article>'
+  ).join('');
+}
+const qInput = $('q'), qClear = $('qclear');
+function syncClear() { qClear.hidden = !(qInput.value && qInput.value.length); }
+qInput.addEventListener('input', () => { DICT.q = qInput.value; syncClear(); renderList(); });
+qClear.addEventListener('click', () => { qInput.value = ''; DICT.q = ''; syncClear(); renderList(); qInput.focus(); });
+
+/* ---------- 초기화 ---------- */
+ui();
+render();
+initTierTable();
+$('mistakes').innerHTML = '<ol class="plain">' + DATA.mistakes.map(x => `<li><b>${esc(x[0])}</b><br>${esc(x[1])}</li>`).join('') + '</ol>';
+$('dictCnt').textContent = '재료 ' + M.length + '개 · 1.0 확인 ' + M.filter(m => m.st !== 'need').length + ' · 확인 필요 ' + M.filter(m => m.st === 'need').length;
+renderChips();
+renderList();
+syncClear();
+
+/* v3.3 — 검증용 시험 훅: 「검증된 대안을 넣은 별도 시험 데이터」를 주입해 선택 안내를 시험한다. 조회·추가만 한다. */
+window.__POE2_ALT_HOOK__ = {
+  add(alt) { DATA.alts.push(alt); return DATA.alts.length; },
+  list() { return DATA.alts.map(a => a.id); },
+  reset(arr) { DATA.alts = (arr || []).slice(); return DATA.alts.length; }
+};
+})();
+</script>
+</body>
+</html>
