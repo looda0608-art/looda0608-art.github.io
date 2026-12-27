@@ -1457,6 +1457,15 @@ const RE = {
   tail: /\s*\((?:implicit|rune|enchant|fractured|desecrated|crafted|고유|룬|인챈트|분열)\)\s*$/i
 };
 
+/* 거래소 카드 드래그 복사본에 딸려 오는 웹 UI 글자 (v3.4) — 옵션 줄이 아니다 */
+const TRADE_JUNK = [
+  /^(?:Exact Price|Asking Price|Fee)\b/i,
+  /^(?:Physical\s+)?DPS\s*:?\s*[\d.,]+$/i,
+  /^\d[\d,.]*\s*[×x]\s*\S/,
+  /^.{1,48}#\d{3,5}\s+listed\b/i,
+  /^(?:Offline|Online|AFK|Direct Whisper|Travel to Hideout|Ignore Player)$/i
+];
+
 const STATES = [
   ['sanctified', /^(?:sanctified|sanctified item|축성|축성됨|축성된|축성된 아이템)$/i],
   ['corrupted', /^(?:corrupted|타락|타락됨|타락한|타락한 아이템)$/i],
@@ -1491,7 +1500,7 @@ function parseItem(raw) {
     flags: { sanctified: false, corrupted: false, fractured: false, mirrored: false, split: false, unidentified: false },
     special: { cow: [], modcap: [], bonded: [], fractured: [], form: false },
     mods: [], others: [], note: '', marked: false, p: 0, s: 0, u: 0, o: 0, slot: '', slotKo: '', baseLike: false,
-    guess: { sanct: false }, dup: null, valid: false, holdReason: '', mixed: false, over: false
+    guess: { sanct: false }, dup: null, valid: false, holdReason: '', mixed: false, mixedWhy: '', over: false
   };
   if (!src.trim()) { it.holdReason = '빈 글자예요.'; return it; }
   const hasSec = L.some(l => RE.sec.test(l));
@@ -1499,6 +1508,9 @@ function parseItem(raw) {
   let nCls = 0, nRar = 0, nIlvl = 0;
   let seenIlvl = false, sec = null, ctx = null, m;
   let curCow = false, curFract = false, curOrigin = '';
+  /* v3.4: 섞임은 '값'으로 판단한다 — 같은 값의 중복은 오탐으로 막지 않는다 */
+  const clsSeen = [], rarSeen = [], ilvlSeen = [], postCls = [];
+  let openCls = false, hdrPairs = 0;   /* 완성된 Item Class + Rarity 헤더 쌍의 수 */
 
   const clean = s => {
     const fx = /\((?:fractured|분열)\)/i.test(s);
@@ -1515,10 +1527,10 @@ function parseItem(raw) {
     if (RE.sep.test(s)) { ctx = null; continue; }
     if ((m = s.match(RE.modcap))) { it.special.modcap.push(s); continue; }
     if (RE.formTag.test(s)) { it.special.form = true; it.others.push(s); continue; }
-    if ((m = s.match(RE.cls))) { nCls++; if (!it.cls) it.cls = m[1].trim(); continue; }
-    if ((m = s.match(RE.rar))) { nRar++; if (!it.rarity) { const r = RARITY.find(x => x.re.test(m[1].trim())); it.rarity = r ? r.key : ''; } continue; }
-    if ((m = s.match(RE.ilvl))) { nIlvl++; it.ilvl = +m[1]; seenIlvl = true; continue; }
-    if ((m = s.match(RE.clsIlvl))) { nIlvl++; const c1 = m[1].trim(); if (!it.cls && !/^(?:item\s*level|아이템\s*레벨)$/i.test(c1)) it.cls = c1; it.ilvl = +m[2]; seenIlvl = true; continue; }
+    if ((m = s.match(RE.cls))) { nCls++; const v = m[1].trim(); clsSeen.push(v); openCls = true; if (!it.cls) it.cls = v; continue; }
+    if ((m = s.match(RE.rar))) { nRar++; const v = m[1].trim(); rarSeen.push(v); if (openCls) { hdrPairs++; openCls = false; } if (!it.rarity) { const r = RARITY.find(x => x.re.test(v)); it.rarity = r ? r.key : ''; } continue; }
+    if ((m = s.match(RE.ilvl))) { nIlvl++; ilvlSeen.push(+m[1]); it.ilvl = +m[1]; seenIlvl = true; continue; }
+    if ((m = s.match(RE.clsIlvl))) { nIlvl++; ilvlSeen.push(+m[2]); const c1 = m[1].trim(); if (!it.cls && !/^(?:item\s*level|아이템\s*레벨)$/i.test(c1)) it.cls = c1; it.ilvl = +m[2]; seenIlvl = true; continue; }
     if ((m = s.match(RE.qual))) { it.quality = +m[1]; continue; }
     if ((m = s.match(RE.sock))) { it.sockets = m[1].trim(); continue; }
     if ((m = s.match(RE.note))) { it.note = m[1].trim(); continue; }
@@ -1566,10 +1578,13 @@ function parseItem(raw) {
     }
     if (RE.granted.test(s)) { it.others.push(s); continue; }
     if (RE.bonded.test(s)) { it.special.bonded.push(s); it.others.push(s); continue; }
-    if (!seenIlvl) { pre.push(s); continue; }
-    if (/^\(.*\)$/.test(s)) continue;
+    /* v3.4: 능력치 줄(무기 피해·치명타·공속·방어도 등)과 "키: 값" 줄은 Item Level 앞에 있어도 이름 줄이 아니다 — 거래소 카드 드래그 오탐 방지 */
     if (RE.prop.test(s)) continue;
     if (RE.propKC.test(s)) { it.others.push(s); continue; }
+    if (!seenIlvl) { pre.push(s); continue; }
+    if (isClassWord(s)) { postCls.push(s); continue; }     /* v3.4: Item Level 뒤에 또 나온 장비 종류 줄 = 두 번째 카드 */
+    if (/^\(.*\)$/.test(s)) continue;
+    if (TRADE_JUNK.some(rx => rx.test(s))) continue;     /* v3.4: 거래소 카드에 딸려 온 가격·판매자·상태·DPS 칩 글자 */
     if (hasSec && !sec) { it.others.push(s); continue; }   /* 한글 고급 복사: 접두어 묶음 앞 줄 = 고정 속성 */
     const txt = clean(s);
     if (!txt) continue;
@@ -1580,8 +1595,16 @@ function parseItem(raw) {
     if (curFract) it.special.fractured.push(txt);
   }
 
-  /* 섞인 입력·허용 칸 초과 감지 (v3.3) */
-  if (nCls > 1 || nRar > 1 || nIlvl > 1) it.mixed = true;
+  /* 섞인 입력 감지 (v3.4) — 진짜 다른 아이템 2개가 섞였을 때만 보류한다.
+     같은 값의 중복(같은 Item Level·헤더가 두 번)이나 거래소 카드의 웹 UI 글자는 오탐으로 막지 않는다. */
+  const uqVal = a => Array.from(new Set(a.map(x => String(x).toLowerCase().replace(/\s+/g, ' ').trim())));
+  const rarKey = v => { const r = RARITY.find(x => x.re.test(String(v).trim())); return r ? r.key : String(v).toLowerCase().trim(); };
+  if (uqVal(clsSeen).length >= 2) { it.mixed = true; it.mixedWhy = 'Item Class ' + clsSeen.slice(0, 2).join(' · '); }
+  else if (new Set(rarSeen.map(rarKey)).size >= 2) { it.mixed = true; it.mixedWhy = 'Rarity ' + rarSeen.slice(0, 2).join(' · '); }
+  else if (hdrPairs >= 2) { it.mixed = true; it.mixedWhy = 'Item Class + Rarity 헤더 ' + hdrPairs + '쌍'; }
+  else if (uqVal(ilvlSeen).length >= 2) { it.mixed = true; it.mixedWhy = 'Item Level ' + ilvlSeen.slice(0, 2).join(' · '); }
+  else if (postCls.length) { it.mixed = true; it.mixedWhy = 'Item Class 줄 “' + postCls[0] + '” 두 번째 등장 (카드 2장)'; }
+  else if (nIlvl >= 2 && pre.length > 3) { it.mixed = true; it.mixedWhy = 'Item Level ' + ilvlSeen.slice(0, 2).join(' · ') + ' (이름 줄 ' + pre.length + '개)'; }
   /* 이름·베이스·종류 — 웹 드래그 복사본은 Item Class·Rarity 줄이 없어도 베이스 줄로 추론 */
   let names = pre.slice();
   if (names.length >= 2 && isClassWord(names[names.length - 1]) && !it.cls) it.cls = names.pop();
@@ -1611,7 +1634,6 @@ function parseItem(raw) {
   if (it.rarity === 'magic' && (it.p > 1 || it.s > 1)) it.over = true;
   if (it.rarity === 'rare' && (it.p > 3 || it.s > 3)) it.over = true;
   if (it.rarity === 'normal' && (it.p + it.s + it.u + it.o) > 0) it.over = true;
-  if (pre.length > 3 && !it.mixed) it.mixed = true;
   for (const md of it.mods) {
     if (md.marks && md.marks.length > 1) {
       it.dup = { badge: md.marks.map(k => k.tok).join(' + '), side: md.affix };
@@ -1676,7 +1698,7 @@ function specialBlockOf(T, m) {
 function judgeTarget(T, sel) {
   if (T.flags.unidentified) return { st: 'special', tags: specialsOf(T) };
   if (T.flags.mirrored) return { st: 'special', tags: specialsOf(T) };
-  if (T.mixed) return { st: 'hold', why: '서로 다른 아이템 글자가 섞여 있어요. 한 아이템의 복사문만 붙여넣어 주세요.' };
+  if (T.mixed) return { st: 'hold', why: '서로 다른 아이템 글자가 섞여 있어요. 카드 1개만 다시 드래그해 주세요. 한 아이템의 복사문만 붙여넣어 주세요.' + (T.mixedWhy ? ' · 중복 감지: ' + T.mixedWhy : '') };
   if (T.over) return { st: 'hold', why: '허용 칸 수를 넘는 접두/접미 표시가 있어요(매직 접두 1·접미 1 / 희귀 접두 3·접미 3). 복사문을 다시 확인해 주세요.' };
   if (!T.slot) return { st: 'hold', why: '장비 종류를 읽지 못했어요. 아이템 전체를 다시 복사해 주세요.' };
   if (!T.mods.length) return { st: 'hold', why: '목표로 고를 옵션 줄이 없어요. 옵션이 붙은 완성품을 붙여넣어 주세요.' };
@@ -1742,7 +1764,8 @@ function judgeGear(route, G, targetState, limit, goal, opts) {
 
   /* (1) 변경 제한이 먼저 — 재료 안내·응급처치 실행 지시 모두 차단. 단, 섞인 입력·허용 칸 초과가 먼저(그 입력의 표시를 신뢰하지 않는다) */
   if (G.mixed) return dec('hold', '판단 보류: 서로 다른 아이템 글자가 섞여 있어요',
-    ['한 아이템의 복사문만 붙여넣어 주세요. 두 아이템이 섞이면 어느 장비의 칸인지 판단하지 않아요.'], { code: 'hold-mixed' });
+    ['한 아이템의 복사문만 붙여넣어 주세요. 두 아이템이 섞이면 어느 장비의 칸인지 판단하지 않아요.',
+     '카드 1개만 다시 드래그해 주세요.' + (G.mixedWhy ? ' · 중복 감지: ' + G.mixedWhy : '')], { code: 'hold-mixed' });
   if (G.over) return dec('hold', '판단 보류: 허용 칸 수를 넘는 접두/접미 표시가 있어요',
     ['매직은 접두 1·접미 1, 희귀는 접두 3·접미 3이 한도예요. 복사문을 다시 확인해 주세요.'], { code: 'hold-over' });
   if (G.flags.unidentified) return dec('locked', '현재 변경 제한: 미확인(Unidentified) — 속성이 보이지 않아요',
