@@ -302,6 +302,15 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 }
 @media (max-width:420px){.ltb .ltb-lbl{display:none}}
 @media print{.ltb{display:none}}
+
+/* 정적 판독 가이드 (P0-1) */
+.stx h3{font-size:15px;margin:16px 0 4px;color:var(--text)}
+.stx p{font-size:13.5px;line-height:1.7;color:#c3cee2;margin:0 0 8px}
+.stx .card p{font-size:13px}
+.stx .stx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.stx .stx-table{min-width:520px;margin-top:4px}
+.stx .stx-pre{background:#0a1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12.5px/1.55 ui-monospace,"SF Mono",Consolas,"D2Coding",monospace;color:#cfe0f5;overflow-x:auto;white-space:pre;margin:4px 0 8px}
+.stx a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
 </head>
@@ -551,6 +560,129 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     </div>
   </section>
 
+  <!-- 정적 판독 가이드 (JS 렌더와 무관 — 크롤러·초보자용 본문). 마커: stx-format -->
+  <section class="sec stx" id="format">
+    <h2 id="stx-format">아이템 텍스트 형식 — Ctrl+C에 무엇이 담기나요</h2>
+    <p class="sub">이 툴은 게임이 클립보드에 넣어 주는 아이템 글자를 그대로 읽어요. 형식만 맞으면 한국어(카카오게임즈)와 영문 클라이언트 모두 같은 결과를 냅니다.</p>
+    <div class="card">
+      <p class="sub" style="margin-top:0">인게임에서 아이템에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 복사한 글자는 이렇게 생겼어요. 줄 사이의 <code>--------</code> 구분선은 항목을 끊는 표시예요.</p>
+<pre class="stx-pre">아이템 종류: 활
+아이템 희귀도: 희귀
+Rimefang
+Militant Bow
+--------
+퀄리티: +20% (augmented)
+물리 피해: 119-184 (augmented)
+원소 피해: 24-41 (augmented)
+치명타 명중 확률: 5.00%
+초당 공격 횟수: 1.38 (augmented)
+--------
+요구 사항: 레벨 62, 109 민첩
+--------
+아이템 레벨: 79
+--------
+물리 피해 7~13 추가
+물리 피해 92% 증가
+냉기 피해 24~41 추가
+공격 속도 15% 증가
+치명타 피해 보너스 +21%
+정확도 +174</pre>
+      <ul class="limits">
+        <li><b>Item Class / 아이템 종류</b> — 활·갑옷·장화·반지처럼 장비 종류를 정해요. 무기는 DPS 모드, 방어구·장신구는 유효 점수 모드로 갈라져요.</li>
+        <li><b>Rarity / 아이템 희귀도</b> — 희귀(노란템)인지 매직·노말인지 읽어요. 미확인(Unidentified)은 판독하지 않아요.</li>
+        <li><b>Item Level / 아이템 레벨</b> — 무기의 기대 DPS 기준표(20 이하 25 → 75 이하 170 → 81 이하 210 → 250)와 저레벨 점수 상한에 쓰여요.</li>
+        <li><b>툴팁 수치</b> — 물리·원소·카오스 피해, 초당 공격 횟수, 치명타 확률을 읽어 pDPS·eDPS·총 DPS를 계산해요.</li>
+        <li><b>속성 줄</b> — 생명력·저항·이동 속도·능력치·정신력·방어 수치·정확도·희귀도·막기·기절 한계치를 점수로 바꿔요. 줄 끝의 (implicit)·(augmented) 표시는 그대로 읽고 무시해요.</li>
+      </ul>
+      <p class="sub"><b>고급 복사(Ctrl+Alt+C)</b>는 각 줄에 접두어/접미어 묶음과 티어 정보를 함께 담아요. 거래소 웹 카드를 드래그해 복사한 글자에도 장비 정보와 속성 줄이 들어 있지만, 접두·접미나 티어 표시는 없어요. 어느 형식이든 읽고 어디에도 저장·전송하지 않아요.</p>
+      <p class="sub" style="margin-bottom:0">형식 출처: GGG가 게임에 넣는 아이템 텍스트 형식(Item Class · Rarity · Item Level · 속성 줄) · 한국어 툴팁 용어는 <a href="https://poe2db.tw/kr/" target="_blank" rel="noopener noreferrer">PoE2DB 한국어 1.0</a> 표기와 맞춘 2026-12-17 확인값이에요.</p>
+    </div>
+  </section>
+
+  <section class="sec stx" id="weights">
+    <h2 id="stx-weights">점수 가중치 표와 4단계 판정</h2>
+    <p class="sub">점수는 100점 만점 휴리스틱이에요. 무기는 기대 DPS 대비 비율로, 방어구·장신구는 아래 항목별 상한을 두고 가중 합산해요. 주문 무기(마법봉·지팡이·셉터 등)는 공격 DPS 대신 스킬 레벨·주문 피해·시전 속도로 따로 채점해요.</p>
+    <div class="stx-scroll"><table class="cmp2 stx-table">
+      <thead><tr><th>항목 (방어구·장신구)</th><th>최대 점수</th><th>만점 기준값</th></tr></thead>
+      <tbody>
+        <tr><td>생명력 최대치</td><td>30점</td><td>+120</td></tr>
+        <tr><td>원소 저항 합계 (화염+냉기+번개)</td><td>30점</td><td>125%</td></tr>
+        <tr><td>카오스 저항</td><td>12점 (음수면 −0.6 × %만큼 감점)</td><td>+33%</td></tr>
+        <tr><td>이동 속도</td><td>12점</td><td>30%</td></tr>
+        <tr><td>능력치 합계</td><td>6점</td><td>60</td></tr>
+        <tr><td>정신력</td><td>6점</td><td>60</td></tr>
+        <tr><td>방어 수치 합계 (방어도+회피+에너지 보호막)</td><td>6점</td><td>1,500</td></tr>
+        <tr><td>방어 수치 % 증가</td><td>4점</td><td>120%</td></tr>
+        <tr><td>마나 최대치</td><td>3점</td><td>+120</td></tr>
+        <tr><td>정확도</td><td>3점</td><td>+600</td></tr>
+        <tr><td>아이템 희귀도</td><td>2점</td><td>40%</td></tr>
+        <tr><td>막기</td><td>2점</td><td>40%</td></tr>
+        <tr><td>기절 한계치</td><td>1점</td><td>300</td></tr>
+        <tr><td>물리 피해 % · 공격 속도 · 시전 속도 · 치명타 피해 보너스</td><td>2 · 2 · 1 · 1.5점</td><td>120% · 25% · 20% · 30%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card" style="margin-top:12px">
+      <h4 style="margin-top:0">4단계 판정 컷</h4>
+      <ul class="limits">
+        <li><b>방어구·장신구·주문 무기</b> — 상점행 25점 미만 · 캠페인용 25~45 · 매핑 입문 45~65 · 엔드게임 코어 65점 이상</li>
+        <li><b>공격 무기</b> — 총 DPS ÷ 기대 DPS ÷ 1.3 × 100을 점수로 쓰고, 30 미만 상점행 · 30~50 캠페인용 · 50~70 매핑 입문 · 70 이상 엔드게임 코어</li>
+        <li><b>레벨 상한</b> — 방어구는 Item Level 50 미만이면 최대 64점, 68 미만이면 최대 84점. 무기는 60 미만 64점, 75 미만 84점으로 묶어 낮은 단계의 좋은 옵이 과대평가되지 않게 해요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec stx" id="examples">
+    <h2 id="stx-examples">실전 예시 2개 — 실제 Ctrl+C 텍스트와 판독 결과</h2>
+    <p class="sub">아래 두 예시는 페이지의 「예시」 버튼에 들어 있는 실제 복사본을 그대로 판독한 값이에요(2026-12-28 재현).</p>
+    <div class="card">
+      <h4 style="margin-top:0">예시 1 — 활 「Rimefang」 (Militant Bow, 희귀, Item Level 79)</h4>
+      <p class="sub" style="margin-top:0">위 「아이템 텍스트 형식」의 활 복사본을 붙여넣은 결과예요. 툴팁 수치에서 물리 119–184, 원소 24–41, 초당 공격 1.38회를 읽어 DPS를 계산하고, 기대 DPS 210과 비교해 121%로 판정했어요.</p>
+      <div class="stx-scroll"><table class="cmp2 stx-table">
+        <thead><tr><th>판독 항목</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>장비 종류 · 베이스</td><td>활 · Militant Bow (희귀)</td></tr>
+          <tr><td>물리 DPS (pDPS)</td><td>209.1</td></tr>
+          <tr><td>원소 DPS (eDPS)</td><td>44.9</td></tr>
+          <tr><td>총 DPS</td><td>253.9 (기대 DPS 210 대비 121%)</td></tr>
+          <tr><td>초당 공격 횟수 · 치명타 확률</td><td>1.38회 · 5.00%</td></tr>
+          <tr><td>유효 점수 · 판정</td><td><b>93.0 / 100 · 엔드게임 코어</b></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h4 style="margin-top:0">예시 2 — 갑옷 「Doom Mantle」 (Strider Vest, 희귀, Item Level 76)</h4>
+      <p class="sub" style="margin-top:0">방어구는 DPS 대신 항목별 가중 합산으로 채점해요. 생명력 +92(30점 상한 중 23.0점), 원소 저항 합계 71%(화염 38%+번개 33%, 30점 상한 중 17.0점), 카오스 저항 +21%(7.6점), 회피 612와 민첩 +18이 더해져 52.8점이 나왔어요.</p>
+      <div class="stx-scroll"><table class="cmp2 stx-table">
+        <thead><tr><th>판독 항목</th><th>결과</th><th>점수</th></tr></thead>
+        <tbody>
+          <tr><td>생명력 최대치</td><td>+92</td><td>23.0</td></tr>
+          <tr><td>원소 저항 합계</td><td>71% (화염 38% · 번개 33%)</td><td>17.0</td></tr>
+          <tr><td>카오스 저항</td><td>+21%</td><td>7.6</td></tr>
+          <tr><td>회피 · 민첩</td><td>612 · +18</td><td>2.4 · 1.8</td></tr>
+          <tr><td>유효 점수 · 판정</td><td><b>52.8 / 100</b></td><td><b>매핑 입문</b></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="sub" style="margin-top:10px">페이지의 다른 예시도 같은 방식으로 판독돼요 — 장화 「Gale Stride」(이동 속도 30%, 저항 77%, 59.1점 · 매핑 입문), 반지 「Viper Loop」(저항 119%, 생명력 +88, 카오스 31%, 65.0점 · 엔드게임 코어).</p>
+  </section>
+
+  <section class="sec stx" id="faq-st">
+    <h2 id="stx-faq">자주 묻는 질문 (FAQ)</h2>
+    <h3>무엇을 붙여넣으면 되나요?</h3>
+    <p>인게임 아이템에 마우스를 올려 Ctrl+C로 복사한 텍스트를 그대로 붙여넣으면 돼요. 거래소 웹 카드의 장비 정보 글자를 드래그해 복사해도 되고, Ctrl+Alt+C 고급 복사본도 읽어요. 한국어(카카오게임즈)와 영문 클라이언트 형식을 모두 지원해요.</p>
+    <h3>점수는 어떻게 계산하나요?</h3>
+    <p>공격 무기는 총 DPS를 아이템 레벨별 기대 DPS와 비교해 비율로 채점하고, 방어구·장신구는 생명력 30점, 원소 저항 30점, 카오스 저항 12점, 이동 속도 12점 같은 항목별 가중치를 합산해요. 4단계 판정은 상점행 · 캠페인용 · 매핑 입문 · 엔드게임 코어예요.</p>
+    <h3>점수가 시세나 내 빌드 적합성까지 보장하나요?</h3>
+    <p>아니요. 가격은 거래소에서 확인해야 하고, 점수는 툴팁 수치만 본 휴리스틱이에요. 같은 점수라도 내 빌드에 필요한 옵션인지(예: 소환수 피해)는 판단하지 않아요. 패시브·스킬 젬·적 저항을 넣은 실제 딜은 데드아이 실딜 계산기로 이어져요.</p>
+    <h3>1:1 교체 비교는 어떻게 동작하나요?</h3>
+    <p>왼쪽에는 지금 끼고 있는 아이템, 오른쪽에는 새로 먹은 아이템이나 거래소 매물을 넣어요. 무기끼리는 DPS, 방어구·장신구끼리는 저항·생명력·방어 수치를 비교해 증감과 교체 추천을 보여 줘요. 장비 종류가 다르면 비교하지 않아요.</p>
+    <h3>붙여넣은 아이템이나 스크린샷이 서버로 전송되나요?</h3>
+    <p>아니요. 붙여넣은 글자는 브라우저 안에서만 읽고 계산하며 서버로 보내지 않아요. 회원가입·로그인·설치가 없고, 입력값은 페이지를 닫으면 사라져요.</p>
+    <h3>무기의 기대 DPS는 어떻게 정하나요?</h3>
+    <p>아이템 레벨 구간별 기준표를 써요. 20 이하 25, 40 이하 55, 55 이하 90, 65 이하 130, 75 이하 170, 81 이하 210, 그보다 높으면 250이에요. 총 DPS가 기대값의 130%면 100점으로 계산해요.</p>
+    <p class="sub" style="margin-top:14px">출처: <a href="https://poe2db.tw/kr/" target="_blank" rel="noopener noreferrer">PoE2DB 한국어 1.0</a> (한국어 툴팁 표기) · <a href="https://www.pathofexile2.com/" target="_blank" rel="noopener noreferrer">Path of Exile 2 공식 사이트</a> · 최종 검토일 2026-12-17 · 예시 수치 재현 2026-12-28. 비공식 팬 도구로 Grinding Gear Games·카카오게임즈와 무관해요.</p>
+  </section>
+
   <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
 
   <!-- eat:start -->
@@ -569,9 +701,12 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <div class="links">
       <a href="/" data-i18n="f-hub">전체 도구</a>
       <a href="/poe2-calc/" data-i18n="f-calc">POE2 커런시 계산기</a>
+      <a href="/poe2-craft/" data-i18n="f-craft">POE2 제작 가이드</a>
       <a href="/poe2-loot-filter/" data-i18n="f-filter">루팅 필터</a>
-      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
-      <a href="/contact.html" data-i18n="f-contact">문의</a>
+      <a href="/about/" data-i18n="f-about">소개</a>
+      <a href="/privacy/" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/terms/" data-i18n="f-terms">이용약관</a>
+      <a href="/contact/" data-i18n="f-contact">문의</a>
     </div>
     <div data-i18n="f-line">LoodaTools POE 2 아이템 판독기 · 무료 · 브라우저에서만 판독, 업로드 없음</div>
   </footer>
@@ -628,7 +763,7 @@ window.PAGE_I18N = {
     'eat-tag': '운영 정보', 'eat-k-op': '운영', 'eat-v-op': '생활자동화노트', 'eat-k-date': '최종 검토일',
     'eat-k-src': '참고 출처', 'eat-v-src': 'GGG 아이템 텍스트 형식 · Exiled Exchange 2 한국어 복사본 사례 · PoE2DB 1.0 한국어 툴팁 · 인벤 POE2 게시판',
     'eat-note': '이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 붙여넣은 아이템 텍스트는 브라우저에서만 처리되며 서버로 전송되지 않습니다.',
-    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-filter': '루팅 필터', 'f-privacy': '개인정보처리방침', 'f-contact': '문의',
+    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-craft': 'POE2 제작 가이드', 'f-filter': '루팅 필터', 'f-about': '소개', 'f-privacy': '개인정보처리방침', 'f-terms': '이용약관', 'f-contact': '문의',
     'f-line': 'LoodaTools POE 2 아이템 판독기 · 무료 · 브라우저에서만 판독, 업로드 없음'
   },
   en: {
@@ -680,7 +815,7 @@ window.PAGE_I18N = {
     'eat-tag': 'About this tool', 'eat-k-op': 'Operated by', 'eat-v-op': 'Life Automation Note', 'eat-k-date': 'Last reviewed',
     'eat-k-src': 'Sources', 'eat-v-src': 'GGG item text format · Exiled Exchange 2 Korean copy samples · PoE2DB 1.0 Korean tooltips · Inven PoE 2 board',
     'eat-note': 'Unofficial fan tool, not affiliated with GGG, Grinding Gear Games or Kakao Games. Path of Exile 2 is a trademark of Grinding Gear Games. Pasted item text is processed in your browser only and never uploaded.',
-    'f-hub': 'All tools', 'f-calc': 'PoE2 currency calculator', 'f-filter': 'Loot filter', 'f-privacy': 'Privacy', 'f-contact': 'Contact',
+    'f-hub': 'All tools', 'f-calc': 'PoE2 currency calculator', 'f-craft': 'PoE 2 crafting guide', 'f-filter': 'Loot filter', 'f-about': 'About', 'f-privacy': 'Privacy', 'f-terms': 'Terms', 'f-contact': 'Contact',
     'f-line': 'LoodaTools PoE 2 item reader · free · read in your browser, nothing uploaded'
   }
 };

@@ -243,6 +243,17 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 }
 @media (max-width:420px){.ltb .ltb-lbl{display:none}}
 @media print{.ltb{display:none}}
+
+/* 정적 URL·매핑·예시 가이드 (P0-1) + 정적 FAQ */
+.faq-item{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.faq-item h3{margin:0;font-size:14px;font-weight:800}
+.faq-item p{margin:8px 0 0;font-size:13px;color:#c7d6f0}
+.stx .stx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.stx .stx-table{min-width:560px;margin-top:4px}
+.stx .stx-list{margin:6px 0 0;padding-left:1.15em;font-size:13px;line-height:1.7;color:#c7d6f0;display:grid;gap:4px}
+.stx .stx-pre{background:#0a1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.55 ui-monospace,"SF Mono",Consolas,"D2Coding",monospace;color:#cfe0f5;overflow-x:auto;white-space:pre;margin:4px 0 8px}
+.stx code{font:12px ui-monospace,"SF Mono",Consolas,"D2Coding",monospace;background:rgba(127,127,127,.14);border-radius:4px;padding:1px 4px}
+.stx a{color:var(--cyan,var(--gold));text-decoration:underline;text-underline-offset:2px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
 </head>
@@ -472,17 +483,116 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     </table>
   </section>
 
+  <!-- 정적 URL·매핑·예시 가이드 (JS 렌더와 무관 — 크롤러·초보자용 본문). 마커: stx-url -->
+  <section class="sec stx" id="url-structure">
+    <h2 id="stx-url">검색 링크 URL 구조 분해</h2>
+    <p class="sub">이 툴이 만드는 링크는 공식 거래소가 그대로 해석하는 표준 주소예요. 주소는 호스트 · 경로 · 쿼리 세 부분으로 나뉘고, 쿼리에는 검색 조건 JSON 하나가 URL 인코딩되어 들어갑니다.</p>
+    <div class="stx-scroll"><table class="cmp stx-table">
+      <thead><tr><th>위치</th><th>실제 값</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td>호스트 (영문)</td><td><code>https://www.pathofexile.com</code></td><td>영문 거래소. 한글 거래소는 <code>https://poe.kakaogames.com</code></td></tr>
+        <tr><td>경로 (PoE2)</td><td><code>/trade2/search/poe2/{리그}</code></td><td>PoE1 코드는 <code>/trade/search/{리그}</code></td></tr>
+        <tr><td>경로 (리그)</td><td><code>Standard</code></td><td>드롭다운에서 고른 리그. 직접 입력도 가능</td></tr>
+        <tr><td>쿼리</td><td><code>?q={URL 인코딩된 JSON}</code></td><td>아래 조건 묶음 전체</td></tr>
+      </tbody>
+    </table></div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="margin:0 0 6px;font-size:15px">q 안의 JSON — 실제 생성값(장화 Sekhema Sandals) 발췌</h3>
+<pre class="stx-pre">{
+  "query": {
+    "status": { "option": "online" },
+    "type": "Sekhema Sandals",
+    "filters": { "type_filters": { "filters": { "rarity": { "option": "rare" } } } },
+    "stats": [
+      { "type": "and", "filters": [
+        { "id": "enchant.stat_3372524247", "disabled": false, "value": { "min": 25 } },
+        { "id": "enchant.stat_3780644166", "disabled": false, "value": { "min": 21 } },
+        { "id": "explicit.stat_3299347043", "disabled": false, "value": { "min": 174 } },
+        { "id": "explicit.stat_2250533757", "disabled": false, "value": { "min": 35 } },
+        { "id": "explicit.stat_4220027924", "disabled": false, "value": { "min": 42 } },
+        { "id": "explicit.stat_1671376347", "disabled": false, "value": { "min": 38 } }
+      ] }
+    ]
+  },
+  "sort": { "price": "asc" }
+}</pre>
+      <ul class="stx-list">
+        <li><b>query.status.option = online</b> — 접속 중인 판매자만 보여 줘요.</li>
+        <li><b>query.type</b> — 베이스 이름. 고유 아이템은 <b>query.name</b>(고유 이름)과 <b>type</b>(베이스)이 함께 들어가요. 예: <code>"name": "The Everlasting Gaze", "type": "Stellar Amulet"</code>.</li>
+        <li><b>query.filters.type_filters.filters.rarity.option</b> — 희귀(rare)·고유(unique) 같은 등급 조건.</li>
+        <li><b>query.stats</b> — 옵션 조건 묶음. 대부분의 옵션은 <code>type: "and"</code> 하나에 모으고, 한 옵션이 여러 stat id에 대응하면 <code>type: "or"</code> 그룹(최대 6개 id)으로 따로 묶어요.</li>
+        <li><b>filters[].disabled</b> — 체크하지 않은 옵션은 <code>true</code>. 이 툴은 체크한 옵션만 <code>false</code>로 넣어요.</li>
+        <li><b>filters[].value.min</b> — 최소 수치. 내 아이템 수치에 옵션 수치 %를 곱해 소수 첫째 자리로 반올림해요(100%면 원래 수치).</li>
+        <li><b>sort.price = asc</b> — 가격 오름차순 정렬.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec stx" id="stat-mapping">
+    <h2 id="stx-mapping">PoB 옵션 → 거래소 stat id 매핑 예시</h2>
+    <p class="sub">PoB 코드의 아이템 옵션 문장을 이 툴이 거래소의 공식 stat id로 바꿔 넣어요. 아래는 샘플 빌드의 장화에서 실제로 생성된 필터 6개예요.</p>
+    <div class="stx-scroll"><table class="cmp stx-table">
+      <thead><tr><th>아이템 옵션 (샘플 장화)</th><th>생성된 거래소 stat id</th><th>검색 최소값</th></tr></thead>
+      <tbody>
+        <tr><td>화염 저항 +25%</td><td><code>enchant.stat_3372524247</code></td><td>25</td></tr>
+        <tr><td>빙결 한계치 21% 증가</td><td><code>enchant.stat_3780644166</code></td><td>21</td></tr>
+        <tr><td>생명력 최대치 +174</td><td><code>explicit.stat_3299347043</code></td><td>174</td></tr>
+        <tr><td>이동 속도 35% 증가</td><td><code>explicit.stat_2250533757</code></td><td>35</td></tr>
+        <tr><td>냉기 저항 +42%</td><td><code>explicit.stat_4220027924</code></td><td>42</td></tr>
+        <tr><td>번개 저항 +38%</td><td><code>explicit.stat_1671376347</code></td><td>38</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin-top:10px">stat id는 영문 거래소와 한글 거래소가 같은 값을 써요. 그래서 한글 거래소에서도 베이스·고유 이름만 한글 번역표로 바꾸고 옵션은 같은 stat id로 검색합니다. 필터를 만들 수 없는 옵션(숫자 값이 없거나 거래소에 같은 문구가 없는 옵션)은 회색으로 표시하고 검색에서 빼요 — 이 샘플 빌드는 16개 옵션 중 13개가 검색 조건이 됐어요.</p>
+  </section>
+
+  <section class="sec stx" id="build-examples">
+    <h2 id="stx-examples">실전 빌드 예시 2개 — 내장 샘플 코드의 실제 출력</h2>
+    <p class="sub">「예시 코드로 체험」 버튼에 들어 있는 PoE2 샘플 빌드 코드를 2026-12-28에 그대로 돌린 결과예요(기본값: PoE2 · 영문 거래소 · Standard · 옵션 수치 100%).</p>
+    <div class="panel">
+      <h3 style="margin:0 0 6px;font-size:15px">예시 1 — 내장 샘플 빌드 (PoE2, 3개 장비 칸)</h3>
+      <p class="sub" style="margin:0 0 8px">분석 결과 <b>3개 슬롯 · 옵션 16개 중 13개</b>를 검색 조건에 넣었어요. 슬롯마다 [Search with mods]와 [Cheapest (base only)] 링크 두 개가 만들어져요.</p>
+      <div class="stx-scroll"><table class="cmp stx-table">
+        <thead><tr><th>슬롯</th><th>아이템</th><th>등급 · Item Level</th><th>검색에 들어간 조건</th></tr></thead>
+        <tbody>
+          <tr><td>장화</td><td>Sekhema Sandals</td><td>희귀 · iLvl 82 · Q20%</td><td>옵션 6개 → stat id 6개 (and)</td></tr>
+          <tr><td>목걸이</td><td>The Everlasting Gaze · Stellar Amulet</td><td>고유 · iLvl 80</td><td>고유 이름 + 베이스 + 고유 등급. stat id 조건 없음</td></tr>
+          <tr><td>반지</td><td>Amethyst Ring</td><td>희귀 · iLvl 82</td><td>고정 속성(implicit) 포함 옵션 → stat id</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3 style="margin:0 0 6px;font-size:15px">예시 2 — 고유 목걸이 슬롯: 이름 + 베이스로 검색</h3>
+      <p class="sub" style="margin:0 0 8px">고유 아이템은 옵션 문장 대신 <b>고유 이름</b>과 <b>베이스</b>로 찾아요. 목걸이 슬롯에서 만들어진 링크의 쿼리는 이렇게 시작합니다.</p>
+<pre class="stx-pre">"query": { "status": { "option": "online" },
+  "name": "The Everlasting Gaze",
+  "type": "Stellar Amulet",
+  "filters": { "type_filters": { "filters": { "rarity": { "option": "unique" } } } } }
+"sort": { "price": "asc" }</pre>
+      <p class="sub" style="margin:10px 0 0">베이스만 보고 최저가를 찾고 싶을 때는 카드의 <b>Cheapest (base only)</b> 링크를 써요. 이 링크는 stats 없이 <code>type</code> · <code>rarity</code> · <code>online</code> · <code>sort: price asc</code>만 담아요. 옵션을 100%로 걸면 매물이 거의 없는 경우가 흔하니, 그럴 때 이 링크나 옵션 수치 70%를 쓰세요.</p>
+    </div>
+  </section>
+
+  <section class="sec stx" id="sources-st">
+    <h2 id="stx-sources">출처와 확인 기준</h2>
+    <ul class="stx-list">
+      <li><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener noreferrer">Path of Building 2 Community 저장소</a> — PoE2 코드(PathOfBuilding2) 형식과 Import/Export → Generate 기능</li>
+      <li><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding" target="_blank" rel="noopener noreferrer">Path of Building Community 저장소</a> — PoE1 코드와 거래 검색 기능</li>
+      <li><a href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener noreferrer">PoE2 공식 거래소 (영문)</a> · <a href="https://poe.kakaogames.com" target="_blank" rel="noopener noreferrer">한글 거래소 (카카오게임즈)</a> — 링크를 열면 로그인 후 검색 조건이 채워져요</li>
+    </ul>
+    <p class="sub" style="margin-top:8px">확인일 2026-12-17 · 예시 출력 재현 2026-12-28 · 비공식 팬 도구이며 Grinding Gear Games·카카오게임즈와 무관해요. 코드 해독과 링크 생성은 모두 브라우저 안에서 이뤄지고 서버로 보내지 않아요.</p>
+  </section>
+
   <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
 
   <section class="sec faq" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문</h2>
     <p class="sub" data-i18n="faq-sub">로그인, PoE2, 한글 거래소, 옵션 수치, 필터가 안 되는 옵션까지.</p>
-    <details open><summary data-i18n="q1">무료인가요? 로그인이 필요한가요?</summary><p data-i18n-html="a1">이 도구는 무료이고 계정도 필요 없습니다. 코드 해독과 링크 생성은 브라우저 안에서만 이뤄집니다. 다만 링크를 눌러 열리는 공식 거래소는 Path of Exile 계정 로그인을 요구합니다(한글 거래소는 카카오게임즈 로그인). 이는 GGG 쪽 정책이고, 링크에는 검색 조건만 담겨 있습니다.</p></details>
-    <details><summary data-i18n="q2">PoE2(PoB2) 코드도 되나요?</summary><p data-i18n-html="a2">네. 코드를 풀었을 때 루트가 <code>PathOfBuilding2</code>이면 PoE2로 자동 판별하고 PoE2 거래소(<code>trade2</code>) 기준으로 링크를 만듭니다. PoE1 코드는 그대로 PoE1 거래소 링크가 됩니다.</p></details>
-    <details><summary data-i18n="q3">한글 거래소에서도 검색되나요?</summary><p data-i18n-html="a3">네. 한글 거래소는 베이스 이름과 고유 이름을 한글로, 옵션은 공식 stat ID로 검색합니다. 이 도구는 공식 거래소 데이터의 영문·한글 목록을 짝지어 만든 번역표를 싣고 있어 이름을 한글로 바꿔 넣습니다. 패치 직후 새로 추가된 베이스처럼 번역표에 없는 이름은 베이스 조건을 빼고 옵션 기준으로 검색하며 카드에 안내가 표시됩니다.</p></details>
-    <details><summary data-i18n="q4">옵션 수치(%)는 무엇인가요?</summary><p data-i18n-html="a4">내 아이템의 실제 옵션 수치를 100%로 두고 검색 최소값을 몇 %로 잡을지 정하는 값입니다. 100%는 '내 아이템과 같거나 더 좋은 옵션', 70%는 조금 부족해도 더 싼 매물까지 함께 봅니다. 옵션별 최소값은 카드에 그대로 표시됩니다.</p></details>
-    <details><summary data-i18n="q5">체크할 수 없는 옵션이 있는데 왜인가요?</summary><p data-i18n-html="a5">거래소 필터는 숫자 값이 있는 옵션에만 만들 수 있습니다. 플라스크 충전·사용 조건, 각성 옵션처럼 거래소에 같은 문구가 없거나 수치가 없는 옵션은 자동 필터에서 빼고 회색으로 표시합니다. 그런 옵션은 거래소 화면에서 직접 추가하세요.</p></details>
-    <details><summary data-i18n="q6">빌드 코드가 서버로 전송되나요?</summary><p data-i18n-html="a6">아니요. 코드는 브라우저에서만 풀리고 링크로 만들어지며 서버로 보내지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></details>
+        <div class="faq-item"><h3 data-i18n="q1">무료인가요? 로그인이 필요한가요?</h3><p data-i18n-html="a1">이 도구는 무료이고 계정도 필요 없습니다. 코드 해독과 링크 생성은 브라우저 안에서만 이뤄집니다. 다만 링크를 눌러 열리는 공식 거래소는 Path of Exile 계정 로그인을 요구합니다(한글 거래소는 카카오게임즈 로그인). 이는 GGG 쪽 정책이고, 링크에는 검색 조건만 담겨 있습니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q2">PoE2(PoB2) 코드도 되나요?</h3><p data-i18n-html="a2">네. 코드를 풀었을 때 루트가 <code>PathOfBuilding2</code>이면 PoE2로 자동 판별하고 PoE2 거래소(<code>trade2</code>) 기준으로 링크를 만듭니다. PoE1 코드는 그대로 PoE1 거래소 링크가 됩니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q3">한글 거래소에서도 검색되나요?</h3><p data-i18n-html="a3">네. 한글 거래소는 베이스 이름과 고유 이름을 한글로, 옵션은 공식 stat ID로 검색합니다. 이 도구는 공식 거래소 데이터의 영문·한글 목록을 짝지어 만든 번역표를 싣고 있어 이름을 한글로 바꿔 넣습니다. 패치 직후 새로 추가된 베이스처럼 번역표에 없는 이름은 베이스 조건을 빼고 옵션 기준으로 검색하며 카드에 안내가 표시됩니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q4">옵션 수치(%)는 무엇인가요?</h3><p data-i18n-html="a4">내 아이템의 실제 옵션 수치를 100%로 두고 검색 최소값을 몇 %로 잡을지 정하는 값입니다. 100%는 '내 아이템과 같거나 더 좋은 옵션', 70%는 조금 부족해도 더 싼 매물까지 함께 봅니다. 옵션별 최소값은 카드에 그대로 표시됩니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q5">체크할 수 없는 옵션이 있는데 왜인가요?</h3><p data-i18n-html="a5">거래소 필터는 숫자 값이 있는 옵션에만 만들 수 있습니다. 플라스크 충전·사용 조건, 각성 옵션처럼 거래소에 같은 문구가 없거나 수치가 없는 옵션은 자동 필터에서 빼고 회색으로 표시합니다. 그런 옵션은 거래소 화면에서 직접 추가하세요.</p></div>
+    <div class="faq-item"><h3 data-i18n="q6">빌드 코드가 서버로 전송되나요?</h3><p data-i18n-html="a6">아니요. 코드는 브라우저에서만 풀리고 링크로 만들어지며 서버로 보내지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></div>
   </section>
 
   <!-- eat:start -->
@@ -501,9 +611,12 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <div class="links">
       <a href="/" data-i18n="f-hub">전체 도구</a>
       <a href="/poe2-calc/" data-i18n="f-calc">POE2 커런시 계산기</a>
+      <a href="/poe2-craft/" data-i18n="f-craft">POE2 제작 가이드</a>
       <a href="/poe2-loot-filter/" data-i18n="f-filter">POE2 루팅 필터</a>
-      <a href="/privacy.html" data-i18n="f-privacy">개인정보처리방침</a>
-      <a href="/contact.html" data-i18n="f-contact">문의</a>
+      <a href="/about/" data-i18n="f-about">소개</a>
+      <a href="/privacy/" data-i18n="f-privacy">개인정보처리방침</a>
+      <a href="/terms/" data-i18n="f-terms">이용약관</a>
+      <a href="/contact/" data-i18n="f-contact">문의</a>
     </div>
     <div data-i18n="f-line">LoodaTools PoB 거래소 검색 링크 생성기 · 무료 · 브라우저에서만 처리, 업로드 없음</div>
   </footer>
@@ -584,7 +697,7 @@ window.PAGE_I18N = {
     'eat-tag': '운영 정보', 'eat-k-op': '운영', 'eat-v-op': '생활자동화노트', 'eat-k-date': '최종 검토일',
     'eat-k-src': '참고 출처', 'eat-v-src': 'GGG 공식 거래소 데이터(/api/trade/data/stats·items) · Path of Building Community 거래 검색 URL 형식 · 카카오게임즈 한글 거래소 데이터',
     'eat-note': '이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile은 Grinding Gear Games의 상표입니다. 빌드 코드는 브라우저에서만 처리되며 서버로 업로드되지 않습니다.',
-    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-filter': 'POE2 루팅 필터', 'f-privacy': '개인정보처리방침', 'f-contact': '문의',
+    'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-craft': 'POE2 제작 가이드', 'f-filter': 'POE2 루팅 필터', 'f-about': '소개', 'f-privacy': '개인정보처리방침', 'f-terms': '이용약관', 'f-contact': '문의',
     'f-line': 'LoodaTools PoB 거래소 검색 링크 생성기 · 무료 · 브라우저에서만 처리, 업로드 없음',
     'mod-nofilter': '자동 필터 불가',
     'mod-ambig': '중복 옵션',
@@ -675,7 +788,7 @@ window.PAGE_I18N = {
     'eat-tag': 'About', 'eat-k-op': 'Operated by', 'eat-v-op': 'Life Automation Note', 'eat-k-date': 'Last reviewed',
     'eat-k-src': 'Sources', 'eat-v-src': 'Official GGG trade data (/api/trade/data/stats·items) · Path of Building Community trade-query URL format · Kakao Games Korean trade data',
     'eat-note': 'Unofficial fan tool, not affiliated with GGG, Grinding Gear Games or Kakao Games. Path of Exile is a trademark of Grinding Gear Games. Build codes are processed only in your browser.',
-    'f-hub': 'All tools', 'f-calc': 'POE2 currency calculator', 'f-filter': 'POE2 loot filter', 'f-privacy': 'Privacy', 'f-contact': 'Contact',
+    'f-hub': 'All tools', 'f-calc': 'POE2 currency calculator', 'f-craft': 'PoE 2 crafting guide', 'f-filter': 'POE2 loot filter', 'f-about': 'About', 'f-privacy': 'Privacy', 'f-terms': 'Terms', 'f-contact': 'Contact',
     'f-line': 'LoodaTools PoB trade link generator · free · processed in your browser, nothing uploaded',
     'mod-nofilter': 'no filter',
     'mod-ambig': 'duplicate',

@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light">
 <title>POE2 아이템 제작 가이드 — v3.5.1 (무기 4종 확장 · 징조 안전 · 완벽한 에센스 구분 · 결속(Bonded) 수리)</title>
 <meta name="description" content="POE2 1.0 초보자용 아이템 제작 가이드 v3.5.1. 거래소 웹 드래그 복사본과 인게임 한글 Ctrl+Alt+C 복사본을 붙여넣으면 장비 종류와 베이스를 알아내고, 내 장비는 보유 장비 그대로 보여 주며, 단계마다 재료와 순서를 그림 카드로 보여 줍니다. 셉터 +5 축성과 육척봉·양손 검·활·한손 철퇴 대표 목표를 poe2db.tw/kr 1.0 원문으로 확인해 안내해요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/poe2-craft/">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -398,7 +400,36 @@ code{font:600 .8em var(--mono)}
 .altmats{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
 .altmats .tok{width:28px;height:28px;border-radius:8px;padding:1px}
 .goaldone{border-color:var(--forest)}
+
+/* 정적 제작 가이드 — JS 없이도 읽히는 본문 (P0-4) */
+.guideStatic{max-width:1180px;margin:6px auto 0;padding:0 16px 8px;display:grid;gap:12px;min-width:0}
+.guideStatic>section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:9px;min-width:0}
+.guideStatic h2{font-size:1.1rem;line-height:1.34;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+.guideStatic h3{font-size:.94rem;font-weight:900;line-height:1.45;margin-top:6px}
+.guideStatic p,.guideStatic li{font-size:.9rem;line-height:1.66}
+.guideStatic ul,.guideStatic ol{padding-left:1.2em;display:grid;gap:5px}
+.guideStatic li{min-width:0}
+.guideStatic .gscroll{min-width:0;border:1px solid var(--line);border-radius:10px}
+.guideStatic .gtable{width:100%;border-collapse:collapse;font-size:.8rem;line-height:1.5;table-layout:fixed;overflow-wrap:anywhere}
+.guideStatic .gtable th,.guideStatic .gtable td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.guideStatic .gtable th{background:var(--tint);font-weight:800}
+.guideStatic .gtable tr:last-child td{border-bottom:0}
+.guideStatic .gtable td:last-child,.guideStatic .gtable th:last-child{border-right:0}
+.guideStatic .src{font-size:.78rem;color:var(--ink2);line-height:1.6}
+.guideStatic a{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:560px){.guideStatic>section{padding:13px}.guideStatic h2{font-size:1.02rem}.guideStatic .gtable{font-size:.72rem}.guideStatic .gtable th,.guideStatic .gtable td{padding:5px 5px}}
+/* 푸터 안내 링크 (P0-2 표준 4종 + 관련 툴) */
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.foot nav a{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.foot p{margin-top:4px}
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "POE2 아이템 제작 가이드", "url": "https://loodatools.com/poe2-craft/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "패스 오브 엑자일 2(POE2) 1.0·1.0.1 초보자용 아이템 제작 가이드. 목표 매물을 붙여넣으면 시작 베이스·Item Level·화폐와 징조·에센스 순서를 한 단계씩 안내합니다.", "featureList": ["거래소 웹 드래그 복사 · 인게임 Ctrl+C · 고급 복사 Ctrl+Alt+C 입력", "셉터 +5 축성과 무기 4종(육척봉·양손 검·활·한손 철퇴) 대표 목표 경로", "징조·에센스·결속 규칙과 초보 실수 안내", "브라우저에서만 처리, 회원가입 없음"]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이 가이드는 무료인가요? 가입이나 설치가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "무료이고 회원가입·로그인·설치가 없어요. 브라우저에서만 동작하고, 붙여넣은 아이템 글자와 입력값은 서버로 전송되지 않아요. 휴대폰 브라우저에서도 열려요."}}, {"@type": "Question", "name": "아이템은 어떻게 복사해서 붙여넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "거래소 웹 카드는 글자 전체를 마우스로 드래그해 Ctrl+C, 인게임은 아이템에 마우스를 올리고 Ctrl+C(접두·접미 표시까지 보려면 Ctrl+Alt+C)를 눌러 이 페이지 칸에 Ctrl+V 하면 돼요. 한국어(카카오게임즈)와 영문 클라이언트 형식을 모두 읽어요."}}, {"@type": "Question", "name": "목표 아이템과 내 장비는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "「이런 아이템 만들기」에 붙여넣은 매물은 목표로만 쓰고 내 제작 진도로 보지 않아요. 「내 장비에서 이어 만들기」에 넣은 지금 장비는 목표와 대조해 지금 할 일 한 가지를 알려 줘요. 목표 예시의 진행과 내 장비의 진행은 따로 기록돼 서로 섞이지 않아요."}}, {"@type": "Question", "name": "접두와 접미는 어떻게 구분하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아이템의 P/S 표시나 한글 고급 복사(Ctrl+Alt+C)의 접두어/접미어 묶음이 있을 때만 구분해요. 거래소 웹 카드를 드래그한 복사본은 표시가 없어서 줄 순서만으로 추측하지 않고 미표시로 둬요. 칸 그림에서 좌측이 접두 칸(1~3), 우측이 접미 칸(1~3)이에요."}}, {"@type": "Question", "name": "징조(Omen)는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "소지품에서 우클릭으로 켜 두면 다음 화폐 사용 1회에만 적용되고 발동하면 소모돼요. 한 번에 1종류만 켤 수 있어요. 좌측 찬미의 징조는 다음 엑잘티드 오브 1회가 접두어 속성만, 우측 찬미의 징조는 접미어 속성만 추가하게 해요. 붙을 빈 칸이 없으면 쓰지 마세요."}}, {"@type": "Question", "name": "완벽한 에센스와 완벽한 엑잘티드 오브는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "완벽한 에센스는 희귀 아이템 전용으로 무작위 속성 1줄을 제거하고 확정 속성 1개를 붙여요. 그래서 아끼는 줄이 지워질 수 있어요. 완벽한 엑잘티드 오브는 아무 줄도 제거하지 않고 빈 칸에 무작위 속성 1줄을 추가하며, 최소 속성 레벨 50이라 그보다 낮은 티어는 나오지 않아요."}}, {"@type": "Question", "name": "축성은 무엇이고 왜 맨 마지막에 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "축성의 징조를 켜고 신성한 오브를 쓰면 아이템이 축성돼요. 각 속성 수치가 ×0.78~1.22 범위로 다시 적용되고(올림) 그 뒤에는 대부분의 제작·변경이 잠겨요. 되돌릴 수 없으니 품질·홈 정리까지 끝낸 뒤 마지막에 하고, 타락한 아이템엔 쓸 수 없어요."}}, {"@type": "Question", "name": "이 가이드의 수치는 어디서 왔나요? 실제로 게임에서 만들어 본 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "poe2db.tw/kr의 1.0 데이터(속성 표·화폐·징조·에센스 툴팁)와 1.0.1 패치 노트, 거래소 매물 관찰 기록을 근거로 해요. 인게임에서 1~6단계를 직접 제작해 확인한 실측은 아니므로 결과는 무작위이고 패치로 바뀔 수 있어요."}}]}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -747,9 +778,159 @@ code{font:600 .8em var(--mono)}
       <div class="in" id="mistakes"></div>
     </details>
   </section>
+
+  <!-- 정적 제작 가이드 (JS 렌더와 무관 — 크롤러·초보자용 본문). 마커: gs1-h -->
+  <section class="guideStatic" id="guide" aria-label="POE2 아이템 제작 가이드 — 정적 본문">
+    <section aria-labelledby="gs1-h">
+      <p class="eyebrow">정적 안내 · 아래 도구가 따르는 규칙의 원문</p>
+      <h2 id="gs1-h">POE2 아이템 제작 가이드 — 이 페이지가 하는 일</h2>
+      <p>이 페이지는 패스 오브 엑자일 2(POE2) 1.0 「레이클라스트의 정복자들」·1.0.1 초보자용 <b>아이템 제작 가이드</b>예요. 거래소에서 사고 싶은 완성품 매물(목표)이나 지금 작업 중인 내 장비를 그대로 붙여넣으면 장비 종류와 베이스, Item Level, 시작 상태를 읽어 다음 네 가지를 알려 줘요.</p>
+      <ol>
+        <li><b>처음 준비할 것</b> — 출발 베이스, 필요한 Item Level, 노말(흰템) 같은 시작 상태</li>
+        <li><b>목표 옵션 1줄</b> — 붙여넣은 매물에서 만들고 싶은 속성 한 줄을 골라요</li>
+        <li><b>재료와 순서</b> — 화폐·징조·에센스를 한 단계씩 그림과 함께 보여 줘요</li>
+        <li><b>단계별 확인</b> — [목표대로 나옴]을 누르면 그 사용 1회가 누적 그림에 한 줄씩 반영돼요</li>
+      </ol>
+      <p>지금 확인된 경로는 셉터(접두 「모든 소환수 스킬 레벨」 +4 → 축성 +5)와 무기 4종(육척봉·양손 검·활·한손 철퇴)의 대표 목표 12개예요. 결과는 무작위라서 목표대로 나온 경우를 예시로 보여 주고, 결과를 보장하지 않아요.</p>
+    </section>
+
+    <section aria-labelledby="gs2-h">
+      <h2 id="gs2-h">아이템 붙여넣는 방법 3가지 — 웹 드래그 · 인게임 Ctrl+C · 고급 복사 Ctrl+Alt+C</h2>
+      <ul>
+        <li><b>거래소 웹 카드</b> — 카드의 글자 전체를 마우스로 드래그해 <kbd>Ctrl</kbd>+<kbd>C</kbd>, 목표 칸에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>. 판매 문구·리그 줄까지 같이 복사돼도 이 툴은 장비 정보 줄만 읽어요. 접두·접미(P/S) 표시는 들어 있지 않아요.</li>
+        <li><b>인게임 일반 복사</b> — 아이템에 마우스를 올리고 <kbd>Ctrl</kbd>+<kbd>C</kbd>. 속성 줄은 담기지만 접두·접미 표시는 없어요.</li>
+        <li><b>인게임 고급 복사</b> — <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>. 접두어/접미어 묶음과 「축성됨」·「타락」 같은 상태 줄까지 담겨서 이 툴이 가장 정확하게 읽는 형식이에요.</li>
+      </ul>
+      <p>한국어(카카오게임즈) 클라이언트와 영문 클라이언트 형식을 모두 읽어요. 위의 「목표 아이템」 칸은 만들고 싶은 완성품, 「내 장비」 칸은 지금 작업 중인 장비예요. 내 장비 칸을 비워 두면 처음부터 경로를 미리 봐요.</p>
+      <p>실물 샘플 3종(Grim Gnarl · Rage Blow · Foe Weaver)은 1.0 거래소 웹 카드와 인게임 한글 고급 복사에서 그대로 옮긴 글자예요. 나머지 무기 4종 빠른 샘플은 예시 배지가 붙은 가상 입력이에요.</p>
+    </section>
+
+    <section aria-labelledby="gs3-h">
+      <h2 id="gs3-h">제작 규칙 ① — 접두·접미와 칸 수 (희귀 3+3, 매직 1+1)</h2>
+      <p>아이템의 속성 칸은 등급마다 정해져 있어요. <b>노말(흰템)</b>은 속성 0줄, <b>매직(파란템)</b>은 접두 1칸·접미 1칸이 한도, <b>희귀(노란템)</b>은 접두 3칸·접미 3칸이 한도예요. 칸 그림에서 <b>좌측 = 접두(Prefix) 쪽</b>, <b>우측 = 접미(Suffix) 쪽</b>이에요.</p>
+      <p>접두·접미를 아는 것이 순서의 전제예요. 좌측·우측 찬미의 징조가 어느 쪽 빈 칸에 붙는지를 정하고, 에센스도 접두어·접미어 중 지정된 쪽에 붙기 때문이에요. 그래서 이 툴은 P/S 표시나 한글 고급 복사의 접두어/접미어 묶음이 있을 때만 접두·접미를 구분하고, 웹 드래그 복사본은 줄 순서만으로 추측하지 않아요.</p>
+    </section>
+
+    <section aria-labelledby="gs4-h">
+      <h2 id="gs4-h">제작 규칙 ② — 화폐 순서: 노말 → 매직 → 희귀 → 빈 칸 채우기</h2>
+      <p>1.0의 기본 제작은 화폐를 이어 붙이는 순서예요. 단계마다 「무엇이 몇 줄 바뀌는지」만 확인하고 다음으로 넘어가요.</p>
+      <div class="gscroll"><table class="gtable">
+        <thead><tr><th>순서</th><th>재료</th><th>하는 일</th><th>꼭 기억할 점</th></tr></thead>
+        <tbody>
+          <tr><td>1 · 매직</td><td>진화의 오브</td><td>노말(흰템)을 매직으로 바꾸고 무작위 속성 1줄</td><td>원하는 줄이 아니면 여기서 멈춰요</td></tr>
+          <tr><td>2 · 매직 2줄</td><td>확장의 오브</td><td>매직의 빈 칸에 무작위 1줄 추가</td><td>매직 한도는 접두 1·접미 1</td></tr>
+          <tr><td>3 · 희귀</td><td>제왕의 오브</td><td>매직을 희귀(노란템)로 올리고 1줄 추가</td><td>새 줄이 접두/접미 중 어디에 붙는지 무작위</td></tr>
+          <tr><td>4 · 빈 칸</td><td>좌측/우측 찬미의 징조 + 엑잘티드 오브</td><td>그 방향의 빈 칸에 무작위 1줄 추가</td><td>징조는 다음 1회만, 빈 칸이 없으면 쓰지 않기</td></tr>
+          <tr><td>5 · 다시 굴리기</td><td>카오스 오브 (+ 절사의 징조 · 좌/우측 말소의 징조)</td><td>무작위 1줄 제거 후 새 1줄. 징조로 가장 낮은 레벨이나 한쪽 방향만 제거</td><td>징조 없이 바르면 지키려던 줄이 날아가요</td></tr>
+          <tr><td>6 · 수치 정리</td><td>신성한 오브</td><td>속성 수치만 범위 안에서 다시 굴림</td><td>티어와 +4 같은 정수는 안 올라가요</td></tr>
+          <tr><td>7 · 마무리</td><td>바알 오브 / 축성의 징조 + 신성한 오브</td><td>타락 또는 축성</td><td>둘 다 되돌릴 수 없어요. 맨 마지막에</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>상급·완벽한 오브</b>는 일반 등급과 하는 일은 같고, 최소 속성 레벨 컷보다 낮은 티어는 붙지 않아요. 진화·확장은 상위 44·완벽한 70, 제왕·엑잘티드·카오스는 상위 35·완벽한 50이 기준이에요. 연금술의 오브는 무작위 속성 4줄짜리 희귀를 한 번에 만들기 때문에, 6줄 목표라면 제왕 → 엑잘 경로가 정석이에요.</p>
+    </section>
+
+    <section aria-labelledby="gs5-h">
+      <h2 id="gs5-h">제작 규칙 ③ — 징조·에센스·결속에서 헷갈리는 것</h2>
+      <p>징조(Omen)는 소지품에서 <b>우클릭으로 켜 두면 다음에 쓰는 화폐 1회</b>에만 적용되고 발동하면 소모돼요. 한 번에 1종류만 켤 수 있고, 그 징조가 기다리는 화폐가 아닌 다른 화폐를 쓰면 징조는 그때까지 활성 상태로 남아요.</p>
+      <ul>
+        <li><b>좌측/우측 찬미의 징조 + 엑잘티드 오브</b> — 다음 엑잘티드 1회가 접두어 속성만(좌측) 또는 접미어 속성만(우측) 추가해요.</li>
+        <li><b>상위 찬미의 징조 + 엑잘티드 오브</b> — 무작위 속성 2개를 한 번에 추가해요. 빈 칸 2개를 엑잘 1개 값으로 채울 때 써요.</li>
+        <li><b>동질화하는 찬미의 징조 + 엑잘티드 오브</b> — 아이템에 이미 있는 속성 하나와 유형이 같은 속성이 추가돼요. 무작위라 개별 옵션이 확정되진 않아요.</li>
+        <li><b>좌측/우측 대관식의 징조 + 제왕의 오브</b> — 제왕의 오브 1회가 접두어/접미어만 추가하게 해요.</li>
+        <li><b>절사의 징조 + 카오스 오브</b> — 가장 레벨이 낮은 속성이 제거돼요. <b>좌측/우측 말소의 징조 + 카오스 오브</b>는 한쪽 방향의 속성만 제거해요.</li>
+        <li><b>축성의 징조 + 신성한 오브</b> — 아이템을 축성해요(수치 ×0.78~1.22, 올림). <b>타락의 징조 + 바알 오브</b>는 「변화 없음」 없이 항상 변화가 생겨요.</li>
+      </ul>
+      <p><b>에센스는 4등급</b>(하위·일반·상위·완벽한)이에요. 하위·일반·상위 에센스는 매직 아이템을 희귀 아이템으로 업그레이드하면서 확정 속성 1개를 붙여요. <b>완벽한 에센스</b>와 타락에서 나오는 에센스는 희귀 아이템의 무작위 속성 1줄을 제거하고 확정 속성 1개를 붙여요. 예를 들어 완벽한 전투의 에센스는 「모든 공격 스킬 레벨 +3」(양손 근접 무기·덫·석궁) 또는 +2(한손 근접 무기·활)를 접미어에 넣어요.</p>
+      <p><b>완벽한 엑잘티드 오브</b>는 완벽한 에센스와 다른 물건이에요. 아무 줄도 제거하지 않고 빈 칸에 무작위 속성 1줄을 추가하며, 최소 속성 레벨 50이라 그보다 낮은 티어는 나오지 않아요.</p>
+      <p>거래소 매물에 보이는 <b>결속(Bonded)</b> 줄은 참고 안내로 분리해서 제작 순서를 막지 않아요. <b>룬·우상 효과 줄</b>은 일반 속성 줄 수에서 세지 않아요. 혈귀 수지·혈귀 실낱은 Item Level 35 이하의 무기·방어구·허리띠·화살통에서 속성 등급을 한 단계 올릴 때 쓰고, 35를 넘으면 사용할 수 없어요.</p>
+    </section>
+
+    <section aria-labelledby="gs6-h">
+      <h2 id="gs6-h">대표 목표 5종 — 시작 베이스·Item Level·재료 순서</h2>
+      <p>아래는 이 툴이 경로를 확인해 둔 대표 목표예요. 베이스 이름은 예시이고, 시작 상태는 모두 노말(흰템)이에요.</p>
+      <div class="gscroll"><table class="gtable">
+        <thead><tr><th>목표</th><th>시작 베이스 예</th><th>Item Level</th><th>재료 순서 요약</th></tr></thead>
+        <tbody>
+          <tr><td><b>셉터 · 접두 「모든 소환수 스킬 레벨」 +4 → +5 (축성)</b></td><td>셉터 (예: Omen Sceptre)</td><td>78 이상</td><td>진화 → 확장 → 제왕 → 좌측 찬미+엑잘 → 우측 찬미+엑잘 → 축성의 징조+신성한 오브</td></tr>
+          <tr><td><b>육척봉 · 접두 「공격 스킬의 원소 피해」 T1 120–139%</b> (파괴적인)</td><td>육척봉 (예: Wrapped Quarterstaff)</td><td>81 이상</td><td>진화 → 확장 → 제왕 → 방향 징조+엑잘티드 오브 2회</td></tr>
+          <tr><td><b>양손 검 · 접두 「물리 피해」 T1 170–179%</b> (무자비한)</td><td>양손 검 (예: Greatsword)</td><td>82 이상</td><td>진화 → 확장 → 제왕 → 방향 징조+엑잘티드 오브 2회</td></tr>
+          <tr><td><b>활 · 접미 「추가 투사체 확률」 T1 +175–200%</b> (다수)</td><td>활 (예: Recurve Bow)</td><td>82 이상</td><td>진화 → 확장 → 제왕 → 방향 징조+엑잘티드 오브 2회</td></tr>
+          <tr><td><b>한손 철퇴 · 접두 「물리 피해」 T1 170–179%</b> (무자비한)</td><td>한손 철퇴 (예: Flanged Mace)</td><td>82 이상</td><td>진화 → 확장 → 제왕 → 방향 징조+엑잘티드 오브 2회</td></tr>
+        </tbody>
+      </table></div>
+      <p>셉터 +5는 1.0 거래소에서 「모든 소환수 스킬 레벨」 최소 5로 검색한 698건 가운데 확인한 매물이 모두 접두 +4와 「축성됨」이었어요. 축성 배율(×0.78~1.22)에 따라 수치가 바뀌고 낮으면 +4 그대로일 수 있어요. 무기 4종은 같은 계열의 다른 목표(상위 가속의 에센스 공속, 완벽한 전투의 에센스 스킬 레벨, 근접·투사체 스킬 레벨, 공격 속도 T1 등)까지 합쳐 12개 경로를 확인해 뒀어요.</p>
+    </section>
+
+    <section aria-labelledby="gs7-h">
+      <h2 id="gs7-h">초보가 자주 하는 실수 5가지</h2>
+      <ol>
+        <li><b>완성품의 꽉 찬 칸·품질·수치를 준비물로 착각하기</b> — 처음 준비는 출발 베이스, Item Level, 시작 상태 세 가지뿐이에요.</li>
+        <li><b>징조를 켜기 전에 화폐부터 쓰기</b> — ① 징조를 우클릭으로 켜고 → ② 화폐를 써요. 징조는 한 번에 1종류, 다음 화폐 1회에만 적용돼요.</li>
+        <li><b>좌우를 반대로 쓰기</b> — 좌측 = 접두 쪽, 우측 = 접미 쪽이에요.</li>
+        <li><b>축성을 먼저 하기</b> — 축성은 되돌릴 수 없고 그 뒤로 대부분의 제작·변경이 잠겨요. 품질·홈 정리까지 끝낸 뒤 마지막에 해요.</li>
+        <li><b>Item Level 78 미만 베이스로 시작하기</b> — 접두 T1 「노예 감독관의 +4」는 Item Level 78부터 나와요.</li>
+      </ol>
+      <p>나머지 세 가지(빈 접두 칸 없이 좌측 찬미의 징조 쓰기, 줄 순서만 보고 접두·접미 정하기, 낮은 Item Level 베이스에 상급·완벽한 오브 쓰기)는 아래 도구 안의 「초보 실수 8가지」에 정리해 뒀어요.</p>
+    </section>
+
+    <section aria-labelledby="gs8-h">
+      <h2 id="gs8-h">이 툴이 하지 않는 것</h2>
+      <ul>
+        <li><b>매물 검색·판매 문구 확인</b> — 판매 문구는 거래소나 <a href="/poe2-calc/">POE2 커런시 계산기</a>에서 확인해요.</li>
+        <li><b>결과 보장</b> — 화폐·징조·에센스 결과는 무작위예요. 목표대로 나온 경우를 예시로 보여 줄 뿐, 발생 비율을 계산하지는 않아요.</li>
+        <li><b>인게임 제작 실측</b> — poe2db.tw/kr 1.0 속성 표·툴팁 원문과 거래소 매물 관찰 기록이 기준이에요. 인게임에서 1~6단계를 직접 제작해 확인한 값은 아니고, 패치로 바뀔 수 있어요.</li>
+        <li><b>품질·홈·영혼 핵·기폭제 정리</b> — 게임 화면에서 직접 확인해야 하는 항목은 안내하지 않아요.</li>
+        <li><b>계정 로그인·게임 클라이언트 연동</b> — 없어요. 붙여넣은 글자는 브라우저에서만 처리돼요.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="gs9-h">
+      <h2 id="gs9-h">자주 묻는 질문 (FAQ)</h2>
+      <h3>이 가이드는 무료인가요? 가입이나 설치가 필요한가요?</h3>
+      <p>무료이고 회원가입·로그인·설치가 없어요. 브라우저에서만 동작하고, 붙여넣은 아이템 글자와 입력값은 서버로 전송되지 않아요. 휴대폰 브라우저에서도 열려요.</p>
+      <h3>아이템은 어떻게 복사해서 붙여넣나요?</h3>
+      <p>거래소 웹 카드는 글자 전체를 마우스로 드래그해 Ctrl+C, 인게임은 아이템에 마우스를 올리고 Ctrl+C(접두·접미 표시까지 보려면 Ctrl+Alt+C)를 눌러 이 페이지 칸에 Ctrl+V 하면 돼요. 한국어(카카오게임즈)와 영문 클라이언트 형식을 모두 읽어요.</p>
+      <h3>목표 아이템과 내 장비는 무엇이 다른가요?</h3>
+      <p>「이런 아이템 만들기」에 붙여넣은 매물은 목표로만 쓰고 내 제작 진도로 보지 않아요. 「내 장비에서 이어 만들기」에 넣은 지금 장비는 목표와 대조해 지금 할 일 한 가지를 알려 줘요. 목표 예시의 진행과 내 장비의 진행은 따로 기록돼 서로 섞이지 않아요.</p>
+      <h3>접두와 접미는 어떻게 구분하나요?</h3>
+      <p>아이템의 P/S 표시나 한글 고급 복사(Ctrl+Alt+C)의 접두어/접미어 묶음이 있을 때만 구분해요. 거래소 웹 카드를 드래그한 복사본은 표시가 없어서 줄 순서만으로 추측하지 않고 미표시로 둬요. 칸 그림에서 좌측이 접두 칸(1~3), 우측이 접미 칸(1~3)이에요.</p>
+      <h3>징조(Omen)는 어떻게 쓰나요?</h3>
+      <p>소지품에서 우클릭으로 켜 두면 다음 화폐 사용 1회에만 적용되고 발동하면 소모돼요. 한 번에 1종류만 켤 수 있어요. 좌측 찬미의 징조는 다음 엑잘티드 오브 1회가 접두어 속성만, 우측 찬미의 징조는 접미어 속성만 추가하게 해요. 붙을 빈 칸이 없으면 쓰지 마세요.</p>
+      <h3>완벽한 에센스와 완벽한 엑잘티드 오브는 어떻게 다른가요?</h3>
+      <p>완벽한 에센스는 희귀 아이템 전용으로 무작위 속성 1줄을 제거하고 확정 속성 1개를 붙여요. 그래서 아끼는 줄이 지워질 수 있어요. 완벽한 엑잘티드 오브는 아무 줄도 제거하지 않고 빈 칸에 무작위 속성 1줄을 추가하며, 최소 속성 레벨 50이라 그보다 낮은 티어는 나오지 않아요.</p>
+      <h3>축성은 무엇이고 왜 맨 마지막에 하나요?</h3>
+      <p>축성의 징조를 켜고 신성한 오브를 쓰면 아이템이 축성돼요. 각 속성 수치가 ×0.78~1.22 범위로 다시 적용되고(올림) 그 뒤에는 대부분의 제작·변경이 잠겨요. 되돌릴 수 없으니 품질·홈 정리까지 끝낸 뒤 마지막에 하고, 타락한 아이템엔 쓸 수 없어요.</p>
+      <h3>이 가이드의 수치는 어디서 왔나요? 실제로 게임에서 만들어 본 건가요?</h3>
+      <p>poe2db.tw/kr의 1.0 데이터(속성 표·화폐·징조·에센스 툴팁)와 1.0.1 패치 노트, 거래소 매물 관찰 기록을 근거로 해요. 인게임에서 1~6단계를 직접 제작해 확인한 실측은 아니므로 결과는 무작위이고 패치로 바뀔 수 있어요.</p>
+    </section>
+
+    <section aria-labelledby="gs10-h">
+      <h2 id="gs10-h">공식 출처와 확인 기준</h2>
+      <p class="src">확인일 2026-12-27 · 버전 POE2 1.0 (Conquerors of Wraeclast) · 1.0.1 · poe2db.tw/kr 1.0 원문 기준</p>
+      <ul class="src">
+        <li><a href="https://poe2db.tw/kr/" target="_blank" rel="noopener noreferrer">PoE2DB 한국어 1.0</a> — 베이스·속성 표(접두/접미·티어·Item Level)와 화폐·징조·에센스 툴팁</li>
+        <li><a href="https://poe2db.tw/kr/Version_1.0.1" target="_blank" rel="noopener noreferrer">1.0.1 패치 노트 (PoE2DB 한국어)</a> — 새 에센스·속성 수치 변경 확인</li>
+        <li><a href="https://poe2db.tw/kr/Currency_Exchange" target="_blank" rel="noopener noreferrer">PoE2DB 화폐 교환 데이터</a> — 화폐·에센스 이름과 등급</li>
+        <li><a href="https://www.pathofexile2.com/" target="_blank" rel="noopener noreferrer">Path of Exile 2 공식 사이트</a> — 패치 노트 원문</li>
+      </ul>
+    </section>
+  </section>
 </div>
 
-<footer class="foot">POE2 1.0 (Conquerors of Wraeclast) · 1.0.1 · v3.5.1 — 거래소 매물의 결속(Bonded) 줄은 참고 안내로 분리(제작 순서 차단 없음) · 룬·우상 효과 줄은 일반 속성 줄 수에서 제외 · 무기 4종(육척봉·양손 검·활·한손 철퇴) 경로 확장 · 징조 안전 카드 · 완벽한 에센스와 완벽한 엑잘티드 오브 구분 · 혈귀 수지 Item Level 35 상한 안내 · 확인일 2026-12-27 · poe2db.tw/kr 1.0 원문 기준 · 자체 제작 인라인 SVG만 사용</footer>
+<footer class="foot">
+  <nav aria-label="사이트 정보">
+    <a href="/">전체 도구</a>
+    <a href="/poe2-calc/">POE2 커런시 계산기</a>
+    <a href="/poe2-item-eval/">POE2 아이템 판독기</a>
+    <a href="/poe2-loot-filter/">POE2 루팅 필터</a>
+    <a href="/about/">사이트 소개</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/contact/">문의하기</a>
+  </nav>
+  <p>POE2 1.0 (Conquerors of Wraeclast) · 1.0.1 · v3.5.1 — 거래소 매물의 결속(Bonded) 줄은 참고 안내로 분리(제작 순서 차단 없음) · 룬·우상 효과 줄은 일반 속성 줄 수에서 제외 · 무기 4종(육척봉·양손 검·활·한손 철퇴) 경로 확장 · 징조 안전 카드 · 완벽한 에센스와 완벽한 엑잘티드 오브 구분 · 혈귀 수지 Item Level 35 상한 안내 · 확인일 2026-12-27 · poe2db.tw/kr 1.0 원문 기준 · 자체 제작 인라인 SVG만 사용</p>
+  <p>세금·금융 계산이 아닌 게임 제작 안내이며 결과는 무작위예요. © 2026 loodatools.com · 비공식 팬 도구 (Grinding Gear Games·카카오게임즈와 무관)</p>
+</footer>
 <noscript><p style="padding:16px;text-align:center">이 페이지는 JavaScript가 필요합니다.</p></noscript>
 
 <script>

@@ -213,6 +213,14 @@ table.tbl tr.sum td:first-child{color:var(--gold)}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#1d1710;border:1px solid var(--line2);color:#ffe6b8;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:99}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:420px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.wrap{padding:0 14px 60px}}
+
+/* 정적 확률·과금 가이드 + 정적 FAQ (P0-1) */
+.faq-item{border:1px solid var(--line);border-radius:var(--rs);background:#100c07;margin-bottom:9px;padding:12px 15px}
+.faq-item h3{margin:0;font-size:13.5px;font-weight:800;color:var(--txt);line-height:1.5}
+.faq-item h3::before{content:"Q ";color:var(--gold);font-weight:900}
+.faq-item p{margin:8px 0 0;font-size:13px;color:var(--txt2);line-height:1.75}
+.stx-formula{background:#100c07;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:6px 0 10px;font:13px/1.6 ui-monospace,"SF Mono",Consolas,"D2Coding",monospace;color:var(--txt);overflow-x:auto}
+#stx-guide a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 </style>
 <!-- Google tag (gtag.js) — GA4 방문자 추적 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
@@ -474,7 +482,7 @@ table.tbl tr.sum td:first-child{color:var(--gold)}
 
     <div class="disclaimer">
       <h3 data-ko="계산의 전제" data-en="Assumptions">계산의 전제</h3>
-      <p data-ko="천장 전 확률 상승(소프트 천장)은 공식적으로 확인되지 않아 기본 확률 0.4%가 끝까지 유지되는 것으로 계산합니다. 실제 게임이 구간별 확률 상승을 적용하면 기대 뽑기는 이보다 낮아집니다. 원화 금액은 한국 앱스토어 공시가 기준이고 플랫폼(PC·PS5)·환율·보너스에 따라 달라집니다. 이 사이트는 비공식 팬 도구로, Elementa·Happy Elements와 제휴하거나 승인받지 않았습니다. 모든 상표권은 원저작권자에게 있습니다." data-en="No soft pity is officially confirmed, so the calculator assumes the 0.4% base rate holds until pity. If the game ramps the rate, real expectations are lower. KRW figures use Korea App Store list prices and differ by platform (PC/PS5), exchange rate and bonuses. This is an unofficial fan tool, not affiliated with or endorsed by Elementa or Happy Elements; all trademarks belong to their owners.">천장 전 확률 상승(소프트 천장)은 공식적으로 확인되지 않아 기본 확률 0.4%가 끝까지 유지되는 것으로 계산합니다. 실제 게임이 구간별 확률 상승을 적용하면 기대 뽑기는 이보다 낮아집니다. 원화 금액은 한국 앱스토어 공시가 기준이고 플랫폼(PC·PS5)·환율·보너스에 따라 달라집니다. 이 사이트는 비공식 팬 도구로, Elementa·Happy Elements와 제휴하거나 승인받지 않았습니다. 모든 상표권은 원저작권자에게 있습니다.</p>
+      <p data-ko="천장 전 확률 상승(소프트 천장)은 12월 19일 스튜디오 서한 이후 66회부터 적용되는 것으로 커뮤니티에 정리되어 있지만, 이 계산기는 그 상승 구간을 넣지 않고 기본 확률 0.4%가 끝까지 유지되는 보수적 가정으로 계산합니다. 소프트 천장이 적용되면 기대 뽑기는 이보다 낮아집니다. 원화 금액은 한국 앱스토어 공시가 기준이고 플랫폼(PC·PS5)·환율·보너스에 따라 달라집니다. 이 사이트는 비공식 팬 도구로, Elementa·Happy Elements와 제휴하거나 승인받지 않았습니다. 모든 상표권은 원저작권자에게 있습니다." data-en="Community summaries of Silver Studio's 19 December letter put soft pity from Revelation 66; this calculator conservatively assumes the 0.4% base rate holds until pity, so real expectations are lower. KRW figures use Korea App Store list prices and differ by platform (PC/PS5), exchange rate and bonuses. This is an unofficial fan tool, not affiliated with or endorsed by Elementa or Happy Elements; all trademarks belong to their owners.">천장 전 확률 상승(소프트 천장)은 12월 19일 스튜디오 서한 이후 66회부터 적용되는 것으로 커뮤니티에 정리되어 있지만, 이 계산기는 그 상승 구간을 넣지 않고 기본 확률 0.4%가 끝까지 유지되는 보수적 가정으로 계산합니다. 소프트 천장이 적용되면 기대 뽑기는 이보다 낮아집니다. 원화 금액은 한국 앱스토어 공시가 기준이고 플랫폼(PC·PS5)·환율·보너스에 따라 달라집니다. 이 사이트는 비공식 팬 도구로, Elementa·Happy Elements와 제휴하거나 승인받지 않았습니다. 모든 상표권은 원저작권자에게 있습니다.</p>
     </div>
 
     <div class="sources">
@@ -489,28 +497,81 @@ table.tbl tr.sum td:first-child{color:var(--gold)}
     </div>
   </article>
 
+  <!-- 정적 확률·과금 가이드 (JS 렌더와 무관 — 크롤러·초보자용 본문). 마커: stx-guide -->
+  <article class="article" id="stx-guide">
+    <h2 data-ko="확률·기대값 계산 원리 — 0.4%와 천장 100뽑이 만나면" data-en="How the odds and the expected cost work — a 0.4% rate meets a 100-pull pity">확률·기대값 계산 원리 — 0.4%와 천장 100뽑이 만나면</h2>
+    <p>실버 팰리스는 캐릭터 뽑기를 「공연(Repertoire)」, 동기(무기) 뽑기를 「독백(Monologue)」이라고 부르고 뽑기 1회를 「개막(Revelation)」이라고 합니다. 1회에 탄환 1개 또는 리액터 결정 160개가 들고, 캐릭터·동기·상시·데뷔 배너마다 천장 뽑기 수가 다릅니다.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>배너</th><th>5성 기본</th><th>픽업 5성 기본</th><th>천장</th><th>천장 포함 종합</th></tr></thead>
+      <tbody>
+        <tr><td>한정 공연 (캐릭터)</td><td>0.8%</td><td>0.4%</td><td>100뽑</td><td>픽업 1.4%</td></tr>
+        <tr><td>한정 독백 (동기)</td><td>0.8%</td><td>0.4%</td><td>80뽑</td><td>픽업 1.5%</td></tr>
+        <tr><td>상시 공연·독백</td><td>0.8%</td><td>—</td><td>80뽑</td><td>1.8%</td></tr>
+        <tr><td>데뷔 공연</td><td>0.8%</td><td>—</td><td>50뽑</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px"><b>빗나가도 카운터는 유지됩니다.</b> 천장 전에 나오는 5성은 50% 확률로 픽업이에요. 빗나가서 상시 5성이 나와도 한정 픽업 카운터는 초기화되지 않고 이어지며, 100뽑(동기 80뽑)에 도달하면 픽업이 확정됩니다. '다음 5성이 확정'되는 50:50 보장 구조가 아니라 누적 횟수 자체가 확정 장치예요. 픽업을 획득하면 그때 카운터가 0으로 돌아갑니다.</p>
+    <p><b>이월은 같은 종류끼리만</b> 됩니다. 한정 공연에서 쌓은 카운터는 다음 한정 공연으로 넘어가고, 한정 독백은 다음 한정 독백으로 넘어갑니다. 한정 캐릭터 ↔ 한정 동기, 상시 → 한정 사이에는 이월되지 않아요. 그래서 이번 픽업에서 70뽑을 쌓아 두면 다음 한정 공연은 최대 30뽑 안에 확정됩니다.</p>
+    <p><b>기대값 계산.</b> 기본 확률만 있으면 1장 기대 뽑 수는 1 ÷ 0.004 = 250뽑이지만, 하드 천장 100이 걸리면 이렇게 줄어듭니다.</p>
+    <div class="stx-formula">E = Σ(n=1→99) n × 0.004 × 0.996<sup>n−1</sup> + 100 × 0.996<sup>99</sup> ≈ <b>82.6뽑</b></div>
+    <p>1뽑 = 결정 160개이므로 82.6뽑은 결정 13,209개, 6,480개 상품(119,000원 → 결정 1개당 18.36원) 기준으로 약 <b>242,567원</b>입니다. 매번 천장까지 간다는 최악의 경우는 100뽑 = 16,000개 ≈ 293,827원이에요. 이 페이지의 계산기는 이 확률(0.4%)과 하드 천장으로 몬테카를로 20,000회를 돌려 50%·80%·90% 구간을 보여 줍니다.</p>
+    <p><b>소프트 천장 참고.</b> 커뮤니티에 정리된 2026-12-19 스튜디오 서한 기준으로는 66회부터 픽업 5성 확률이 오르기 시작해 한정 캐릭터는 99회 30%, 한정 동기는 79회 14.4%까지 올라가고, 천장을 포함한 종합 확률은 한정 캐릭터 1.4%·한정 동기 1.5%·상시 1.8%예요. 이 계산기는 그 상승 구간을 넣지 않고 기본 0.4%와 하드 천장만으로 계산하므로, 실제 기대 뽑 수는 여기 숫자보다 낮을 수 있습니다.</p>
+
+    <h2 data-ko="과금 시나리오 3개 — 명함(1장) · 1돌(2장) · 풀돌(7장)" data-en="Three top-up scenarios — one copy, 1 ascension (2 copies), max ascension (7 copies)">과금 시나리오 3개 — 명함(1장) · 1돌(2장) · 풀돌(7장)</h2>
+    <p>1뽑 = 리액터 결정 160개, 6,480개 119,000원 상품의 기본 단가(결정 1개 18.36원 → 1뽑 2,938원)로 환산했어요. 1돌은 명함을 포함한 2장, 풀돌은 6돌파로 최초 획득을 포함한 7장이 필요합니다. 카운터가 0에서 시작한다고 가정했어요.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>시나리오</th><th>필요 장 수</th><th>최악 (하드 천장마다)</th><th>기대 (0.4% 고정 · 천장 반영)</th></tr></thead>
+      <tbody>
+        <tr><td>명함 (0돌)</td><td>1장</td><td>100뽑 · 16,000 결정 · 약 293,827원</td><td>82.6뽑 · 13,209 결정 · 약 242,567원</td></tr>
+        <tr><td>1돌</td><td>2장</td><td>200뽑 · 32,000 결정 · 약 587,654원</td><td>165.1뽑 · 26,417 결정 · 약 485,134원</td></tr>
+        <tr><td>풀돌 (6돌파)</td><td>7장</td><td>700뽑 · 112,000 결정 · 약 2,056,790원</td><td>577.9뽑 · 92,461 결정 · 약 1,697,970원</td></tr>
+      </tbody>
+    </table></div>
+    <ul style="margin-top:12px">
+      <li><b>월정액을 쓰면</b> 5,900원으로 30일 동안 결정 2,700개(구매일 300개 포함 3,000개)를 받아 1뽑 단가가 약 315원까지 내려갑니다. 최대 180일까지 쌓을 수 있어 18,000개(112뽑)가 됩니다.</li>
+      <li><b>초회 2배·상품 보너스</b> 결정을 쓰면 같은 뽑 수의 원화 금액이 더 낮아집니다.</li>
+      <li><b>이미 쌓은 카운터</b>가 있으면 계산기의 「현재 천장 스택」에 넣으세요. 같은 종류 배너로만 이월됩니다.</li>
+      <li>기대값은 소프트 천장을 뺀 보수적 값이라 실제 지출은 이보다 낮을 수 있습니다. 조기 획득이 나오면 그만큼 줄어요.</li>
+    </ul>
+
+    <h2 data-ko="공식 확률·픽업 공지 출처" data-en="Where the official rates and banner notices come from">공식 확률·픽업 공지 출처</h2>
+    <ul>
+      <li>공식 출시 프리뷰 방송(2026-12-05) — 한정 캐릭터 100뽑·한정 동기 80뽑·상시 80뽑·데뷔 50뽑 확정</li>
+      <li>스튜디오 서한(2026-12-19) — 5성 기본 0.8%·픽업 0.4%, 종합 1.4%/1.5%/1.8%, 66회부터 소프트 천장 (<a href="https://www.silverpalacemeta.com/guides/gacha" target="_blank" rel="noopener noreferrer">커뮤니티 정리 1</a> · <a href="https://gachafans.com/silver-palace/guides/gacha-and-pity" target="_blank" rel="noopener noreferrer">커뮤니티 정리 2</a>)</li>
+      <li>Game8 「Silver Palace Gacha System Explained」(2026-12-11) — 5성 0.8%·픽업 0.4%·4성 6%</li>
+      <li>SilverPalace.life 「가챠와 배너」(2026-12-15) — 1뽑 160 결정, 4성 10뽑 확정, 200뽑 상시 선택</li>
+      <li>한국 앱스토어·PS 스토어 공시가 — 300개 5,900원, 980개 19,000원, 1,980개 37,000원, 6,480개 119,000원, 월정액 5,900원</li>
+      <li>첫 픽업 일정 — 한정 공연 「개미의 복수」 신데렐라 ~2027-01-04 11:59:59(서버 시간), 한정 독백 「그녀의 마음, 용광로」</li>
+    </ul>
+    <p style="font-size:12.5px;color:var(--muted)">확인 2026-12-15 · 소프트 천장 항목 추가 2026-12-28 · 비공식 팬 도구이며 Elementa·Happy Elements와 무관합니다.</p>
+  </article>
+
   <section class="faq">
     <h2 style="font-size:18px;font-weight:800;letter-spacing:-.03em;margin:24px 0 12px" data-ko="자주 묻는 질문" data-en="FAQ">자주 묻는 질문</h2>
-    <details open>
-      <summary data-ko="한정 캐릭터 천장은 몇 뽑인가요?" data-en="What is the limited character pity?">한정 캐릭터 천장은 몇 뽑인가요?</summary>
-      <div class="a"><p data-ko="기간 한정 공연의 픽업 5성은 100뽑 안에 확정됩니다. 한정 동기는 80뽑, 상시 캐릭터·동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다." data-en="Featured 5★ characters are guaranteed within 100 pulls, limited motives within 80, standard banners within 80, and the debut banner within 50. Any 5★ is 0.8% per pull and the featured one is 0.4%.">기간 한정 공연의 픽업 5성은 100뽑 안에 확정됩니다. 한정 동기는 80뽑, 상시 캐릭터·동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다.</p></div>
-    </details>
-    <details>
-      <summary data-ko="뽑기 1회에 얼마가 드나요?" data-en="How much is one pull?">뽑기 1회에 얼마가 드나요?</summary>
-      <div class="a"><p data-ko="1뽑에 탄환 1개 또는 리액터 결정 160개가 듭니다. 현자의 돌은 결정과 1:1로 교환되고, 6,480개 119,000원 상품의 기본 단가로는 100뽑(16,000 결정)에 약 29만 4,000원입니다. 월정액(5,900원)을 쓰면 1뽑 단가가 약 315원까지 내려갑니다." data-en="One pull costs 1 shot or 160 Reactor Crystals. Stones trade 1:1 with crystals; at the base price of the 6,480-stone ₩119,000 package, 100 pulls (16,000 crystals) is about ₩293,800. With the ₩5,900 monthly pass the effective price drops to about ₩315 per pull.">1뽑에 탄환 1개 또는 리액터 결정 160개가 듭니다. 현자의 돌은 결정과 1:1로 교환되고, 6,480개 119,000원 상품의 기본 단가로는 100뽑(16,000 결정)에 약 29만 4,000원입니다. 월정액(5,900원)을 쓰면 1뽑 단가가 약 315원까지 내려갑니다.</p></div>
-    </details>
-    <details>
-      <summary data-ko="50:50에서 빗나가면 다음 5성이 확정인가요?" data-en="Does a lost 50/50 guarantee the next 5★?">50:50에서 빗나가면 다음 5성이 확정인가요?</summary>
-      <div class="a"><p data-ko="아닙니다. 천장 전 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 카운터가 초기화되지 않아 100뽑(동기 80뽑)에서 확정됩니다." data-en="No. A pre-pity 5★ has a 50% chance to be featured, and losing does not guarantee the next one. What is guaranteed is the counter: at 100 pulls (80 for motives) the featured item is yours.">아닙니다. 천장 전 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 카운터가 초기화되지 않아 100뽑(동기 80뽑)에서 확정됩니다.</p></div>
-    </details>
-    <details>
-      <summary data-ko="천장은 다음 픽업으로 넘어가나요?" data-en="Does pity carry over to the next banner?">천장은 다음 픽업으로 넘어가나요?</summary>
-      <div class="a"><p data-ko="같은 종류끼리만 넘어갑니다. 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다." data-en="Only within the same banner type: limited repertoires carry to the next limited repertoire, limited monologues to the next limited monologue. Character→motive and standard→limited do not carry.">같은 종류끼리만 넘어갑니다. 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다.</p></div>
-    </details>
-    <details>
-      <summary data-ko="풀돌까지 최대 얼마가 드나요?" data-en="How much is max ascension at worst?">풀돌까지 최대 얼마가 드나요?</summary>
-      <div class="a"><p data-ko="같은 캐릭터 7장이 필요하므로 매번 100뽑 천장을 채우면 최대 700뽑·결정 112,000개입니다. 6,480개 상품 기본 단가로 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다. 위 계산기의 50%/80%/90% 값이 현실적인 구간입니다." data-en="Seven copies at 100-pull pity each is up to 700 pulls / 112,000 crystals — about ₩2.06M at the base package price. Early drops reduce that; the 50/80/90% figures in the calculator show the realistic range.">같은 캐릭터 7장이 필요하므로 매번 100뽑 천장을 채우면 최대 700뽑·결정 112,000개입니다. 6,480개 상품 기본 단가로 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다. 위 계산기의 50%/80%/90% 값이 현실적인 구간입니다.</p></div>
-    </details>
+        <div class="faq-item">
+      <h3 data-ko="한정 캐릭터 천장은 몇 뽑인가요?" data-en="What is the limited character pity?">한정 캐릭터 천장은 몇 뽑인가요?</h3>
+      <p data-ko="기간 한정 공연의 픽업 5성은 100뽑 안에 확정됩니다. 한정 동기는 80뽑, 상시 캐릭터·동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다." data-en="Featured 5★ characters are guaranteed within 100 pulls, limited motives within 80, standard banners within 80, and the debut banner within 50. Any 5★ is 0.8% per pull and the featured one is 0.4%.">기간 한정 공연의 픽업 5성은 100뽑 안에 확정됩니다. 한정 동기는 80뽑, 상시 캐릭터·동기는 각각 80뽑, 데뷔 공연은 50뽑입니다. 5성 전체 기본 확률은 0.8%이고 그중 픽업 한정 5성은 0.4%입니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-ko="뽑기 1회에 얼마가 드나요?" data-en="How much is one pull?">뽑기 1회에 얼마가 드나요?</h3>
+      <p data-ko="1뽑에 탄환 1개 또는 리액터 결정 160개가 듭니다. 현자의 돌은 결정과 1:1로 교환되고, 6,480개 119,000원 상품의 기본 단가로는 100뽑(16,000 결정)에 약 29만 4,000원입니다. 월정액(5,900원)을 쓰면 1뽑 단가가 약 315원까지 내려갑니다." data-en="One pull costs 1 shot or 160 Reactor Crystals. Stones trade 1:1 with crystals; at the base price of the 6,480-stone ₩119,000 package, 100 pulls (16,000 crystals) is about ₩293,800. With the ₩5,900 monthly pass the effective price drops to about ₩315 per pull.">1뽑에 탄환 1개 또는 리액터 결정 160개가 듭니다. 현자의 돌은 결정과 1:1로 교환되고, 6,480개 119,000원 상품의 기본 단가로는 100뽑(16,000 결정)에 약 29만 4,000원입니다. 월정액(5,900원)을 쓰면 1뽑 단가가 약 315원까지 내려갑니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-ko="50:50에서 빗나가면 다음 5성이 확정인가요?" data-en="Does a lost 50/50 guarantee the next 5★?">50:50에서 빗나가면 다음 5성이 확정인가요?</h3>
+      <p data-ko="아닙니다. 천장 전 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 카운터가 초기화되지 않아 100뽑(동기 80뽑)에서 확정됩니다." data-en="No. A pre-pity 5★ has a 50% chance to be featured, and losing does not guarantee the next one. What is guaranteed is the counter: at 100 pulls (80 for motives) the featured item is yours.">아닙니다. 천장 전 5성은 50% 확률로 픽업이지만, 빗나가도 다음 5성이 픽업이라는 보장은 없습니다. 대신 카운터가 초기화되지 않아 100뽑(동기 80뽑)에서 확정됩니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-ko="천장은 다음 픽업으로 넘어가나요?" data-en="Does pity carry over to the next banner?">천장은 다음 픽업으로 넘어가나요?</h3>
+      <p data-ko="같은 종류끼리만 넘어갑니다. 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다." data-en="Only within the same banner type: limited repertoires carry to the next limited repertoire, limited monologues to the next limited monologue. Character→motive and standard→limited do not carry.">같은 종류끼리만 넘어갑니다. 한정 공연은 다음 한정 공연으로, 한정 독백은 다음 한정 독백으로 이월됩니다. 한정 캐릭터에서 한정 동기로, 상시에서 한정으로는 이월되지 않습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-ko="풀돌까지 최대 얼마가 드나요?" data-en="How much is max ascension at worst?">풀돌까지 최대 얼마가 드나요?</h3>
+      <p data-ko="같은 캐릭터 7장이 필요하므로 매번 100뽑 천장을 채우면 최대 700뽑·결정 112,000개입니다. 6,480개 상품 기본 단가로 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다. 위 계산기의 50%/80%/90% 값이 현실적인 구간입니다." data-en="Seven copies at 100-pull pity each is up to 700 pulls / 112,000 crystals — about ₩2.06M at the base package price. Early drops reduce that; the 50/80/90% figures in the calculator show the realistic range.">같은 캐릭터 7장이 필요하므로 매번 100뽑 천장을 채우면 최대 700뽑·결정 112,000개입니다. 6,480개 상품 기본 단가로 약 206만 원이고, 확률대로 조기 획득이 나오면 실제 금액은 이보다 낮습니다. 위 계산기의 50%/80%/90% 값이 현실적인 구간입니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-ko="소프트 천장이 있나요? 이 계산기는 반영하나요?" data-en="Is there soft pity, and does this calculator model it?">소프트 천장이 있나요? 이 계산기는 반영하나요?</h3>
+      <p data-ko="있습니다. 커뮤니티에 정리된 2026-12-19 스튜디오 서한 기준으로 66회부터 픽업 5성 확률이 오르기 시작해 한정 캐릭터는 99회 30%, 한정 동기는 79회 14.4%까지 올라가고, 천장을 포함한 종합 확률은 한정 캐릭터 1.4%·한정 동기 1.5%·상시 1.8%입니다. 이 계산기는 소프트 천장을 넣지 않고 기본 0.4%와 하드 천장만으로 몬테카를로 20,000회를 돌려 보수적인 값을 보여 줍니다. 실제 기대 뽑 수는 이보다 낮습니다." data-en="Yes. Community summaries of Silver Studio's 19 December letter put soft pity from Revelation 66 — the limited character reaches 30% on the 99th and a limited Motive 14.4% on the 79th, with overall rates of 1.4% / 1.5% / 1.8%. This calculator leaves soft pity out and runs 20,000 Monte Carlo trials on the 0.4% base plus the hard pity, so its numbers are conservative; real expectations are lower.">있습니다. 커뮤니티에 정리된 2026-12-19 스튜디오 서한 기준으로 66회부터 픽업 5성 확률이 오르기 시작해 한정 캐릭터는 99회 30%, 한정 동기는 79회 14.4%까지 올라가고, 천장을 포함한 종합 확률은 한정 캐릭터 1.4%·한정 동기 1.5%·상시 1.8%입니다. 이 계산기는 소프트 천장을 넣지 않고 기본 0.4%와 하드 천장만으로 몬테카를로 20,000회를 돌려 보수적인 값을 보여 줍니다. 실제 기대 뽑 수는 이보다 낮습니다.</p>
+    </div>
   </section>
 
     <!-- ADSENSE-HIDE-START: kmong-cta — 애드센스 최종 승인 전 외부 상업 링크(크몽 실무 대행 CTA) 미부착 원칙에 따라 임시 숨김. 삭제 아님(링크·CSS 그대로 보존). 복구: 이 주석의 시작 표시와 아래 'ADSENSE-HIDE-END: kmong-cta' 표시만 지우면 원래 블록이 그대로 되살아납니다. 원래 감싸던 kmong-cta:start / kmong-cta:end 표식은 이 주석 안에 흡수되어 함께 주석 처리됨.
@@ -559,9 +620,10 @@ table.tbl tr.sum td:first-child{color:var(--gold)}
     <div class="fl" data-ko="실버 팰리스 가챠 계산기 · 비공식 팬 도구 · 무료" data-en="Silver Palace gacha calculator · unofficial fan tool · free">실버 팰리스 가챠 계산기 · 비공식 팬 도구 · 무료</div>
     <nav>
       <a href="/" data-ko="웹툴 허브" data-en="Tool hub">웹툴 허브</a>
-      <a href="/about.html" data-ko="소개" data-en="About">소개</a>
-      <a href="/contact.html" data-ko="문의" data-en="Contact">문의</a>
-      <a href="/privacy.html" data-ko="개인정보" data-en="Privacy">개인정보</a>
+      <a href="/about/" data-ko="소개" data-en="About">소개</a>
+      <a href="/privacy/" data-ko="개인정보" data-en="Privacy">개인정보</a>
+      <a href="/terms/" data-ko="이용약관" data-en="Terms">이용약관</a>
+      <a href="/contact/" data-ko="문의" data-en="Contact">문의</a>
     </nav>
   </footer>
 </main>
