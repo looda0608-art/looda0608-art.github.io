@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>POE2 아이템 제작 가이드 — v3.5 (무기 4종 확장 · 징조 안전 · 완벽한 에센스 구분)</title>
-<meta name="description" content="POE2 1.0 초보자용 아이템 제작 가이드 v3.5. 거래소 웹 드래그 복사본과 인게임 한글 Ctrl+Alt+C 복사본을 붙여넣으면 장비 종류와 베이스를 알아내고, 내 장비는 보유 장비 그대로 보여 주며, 단계마다 재료와 순서를 그림 카드로 보여 줍니다. 셉터 +5 축성과 육척봉·양손 검·활·한손 철퇴 대표 목표를 poe2db.tw/kr 1.0 원문으로 확인해 안내해요.">
+<title>POE2 아이템 제작 가이드 — v3.5.1 (무기 4종 확장 · 징조 안전 · 완벽한 에센스 구분 · 결속(Bonded) 수리)</title>
+<meta name="description" content="POE2 1.0 초보자용 아이템 제작 가이드 v3.5.1. 거래소 웹 드래그 복사본과 인게임 한글 Ctrl+Alt+C 복사본을 붙여넣으면 장비 종류와 베이스를 알아내고, 내 장비는 보유 장비 그대로 보여 주며, 단계마다 재료와 순서를 그림 카드로 보여 줍니다. 셉터 +5 축성과 육척봉·양손 검·활·한손 철퇴 대표 목표를 poe2db.tw/kr 1.0 원문으로 확인해 안내해요.">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -373,6 +373,12 @@ code{font:600 .8em var(--mono)}
 .conds b{display:inline-block;margin-right:6px;font-size:.68rem;font-weight:900;border-radius:5px;padding:0 5px;background:var(--tint);color:var(--ink)}
 .refnote{margin:10px 14px 0;font-size:.82rem;font-weight:800;color:#8A4B00;background:#FFF3D6;border:1.5px dashed #E0B25A;border-radius:8px;padding:6px 9px}
 
+/* v3.5.1 — 거래소 매물의 결속(Bonded) 참고 배지·카드 (차단 아님) */
+.cap.ref{color:#175C4E;background:#EAF6F2;border-color:#9CC3B4}
+.refbox{border:1.5px solid #9CC3B4;background:#F2FAF7;margin-top:8px}
+.refbox h3{color:#175C4E}
+.refbox p{font-size:.84rem;line-height:1.5}
+
 /* v3.5 — 징조 안전 카드 · 완벽한 에센스/완엑 구분 칩 · 혈귀 수지 상한 안내 */
 .omsafe{font-size:.78rem;font-weight:800;color:#6B3A00;background:#FFF3D6;border:1.5px dashed #E0B25A;border-radius:8px;padding:5px 9px;margin:8px 14px 0}
 .esschip{font-size:.78rem;font-weight:800;color:#3C2A5E;background:#F3E8FA;border:1.5px dashed #9B7DC9;border-radius:8px;padding:5px 9px;margin:8px 14px 0}
@@ -600,7 +606,7 @@ code{font:600 .8em var(--mono)}
   <div class="brand">
     <svg class="brand-ic" aria-hidden="true" viewBox="0 0 48 48"><use href="#ic-regal"></use></svg>
     <div>
-      <h1>POE2 아이템 제작 가이드 <span class="v3">v3.5</span></h1>
+      <h1>POE2 아이템 제작 가이드 <span class="v3">v3.5.1</span></h1>
       <p class="for">POE2 1.0 초보자용 · 재료와 순서만 그림으로</p>
     </div>
   </div>
@@ -743,7 +749,7 @@ code{font:600 .8em var(--mono)}
   </section>
 </div>
 
-<footer class="foot">POE2 1.0 (Conquerors of Wraeclast) · 1.0.1 · v3.5 — 무기 4종(육척봉·양손 검·활·한손 철퇴) 경로 확장 · 징조 안전 카드 · 완벽한 에센스와 완벽한 엑잘티드 오브 구분 · 혈귀 수지 Item Level 35 상한 안내 · 확인일 2026-12-27 · poe2db.tw/kr 1.0 원문 기준 · 자체 제작 인라인 SVG만 사용</footer>
+<footer class="foot">POE2 1.0 (Conquerors of Wraeclast) · 1.0.1 · v3.5.1 — 거래소 매물의 결속(Bonded) 줄은 참고 안내로 분리(제작 순서 차단 없음) · 룬·우상 효과 줄은 일반 속성 줄 수에서 제외 · 무기 4종(육척봉·양손 검·활·한손 철퇴) 경로 확장 · 징조 안전 카드 · 완벽한 에센스와 완벽한 엑잘티드 오브 구분 · 혈귀 수지 Item Level 35 상한 안내 · 확인일 2026-12-27 · poe2db.tw/kr 1.0 원문 기준 · 자체 제작 인라인 SVG만 사용</footer>
 <noscript><p style="padding:16px;text-align:center">이 페이지는 JavaScript가 필요합니다.</p></noscript>
 
 <script>
@@ -1106,7 +1112,7 @@ const M = [
 /* ============================================================
    1. 데이터 — 화면과 분리. 패치 때는 이 블록에서 바뀐 줄만 교체해요.
    ============================================================ */
-const V = { game: 'POE2 1.0', league: 'Conquerors of Wraeclast', patch: '1.0.1', rev: 'v3.5', checked: '2026-12-27' };
+const V = { game: 'POE2 1.0', league: 'Conquerors of Wraeclast', patch: '1.0.1', rev: 'v3.5.1', checked: '2026-12-27' };
 const NO4 = '접두에 +4(노예 감독관의)가 없어요';
 const BLIND = '접두/접미 표시(미표시)뿐이라 빈 칸을 확인할 수 없어요';
 
@@ -1950,6 +1956,21 @@ function parseItem(raw) {
   /* v3.4: 섞임은 '값'으로 판단한다 — 같은 값의 중복은 오탐으로 막지 않는다 */
   const clsSeen = [], rarSeen = [], ilvlSeen = [], postCls = [];
   let openCls = false, hdrPairs = 0;   /* 완성된 Item Class + Rarity 헤더 쌍의 수 */
+  /* v3.5.1 — 거래소 웹 드래그 복사본은 룬·우상 효과 줄에 (rune) 같은 꼬리표를 붙여 주지 않는다.
+     「Bonded:」 줄 바로 앞의 속성 줄은 같은 룬·우상의 일반 효과 줄이다 — poe2db 1.0 Rabbit Idol(셉터): 「15% increased Spirit」 바로 아래
+     「Bonded: Minions have 30% increased Cooldown Recovery Rate for Command Skills」. 접두/접미 표시(P1·S1)·구분선·헤더·상태 줄이 아닌
+     맨몸 속성 줄일 때만 「룬·우상」으로 본다(명시적 접두/접미 줄은 건드리지 않는다). */
+  const bondedPrev = new Set();
+  for (let bi = 1; bi < L.length; bi++) {
+    if (!RE.bonded.test(L[bi])) continue;
+    const pv = L[bi - 1];
+    if (!pv) continue;
+    if (RE.sep.test(pv) || RE.badge.test(pv) || RE.sec.test(pv) || RE.cls.test(pv) || RE.rar.test(pv) || RE.ilvl.test(pv) || RE.clsIlvl.test(pv) ||
+        RE.qual.test(pv) || RE.sock.test(pv) || RE.note.test(pv) || RE.price.test(pv) || RE.reqStart.test(pv) || RE.reqItem.test(pv) ||
+        RE.spirit.test(pv) || RE.prop.test(pv) || RE.propKC.test(pv) || RE.granted.test(pv) || RE.bonded.test(pv)) continue;
+    if (STATES.some(stx => stx[1].test(pv)) || /^\(.*\)$/.test(pv) || TRADE_JUNK.some(rx => rx.test(pv))) continue;
+    bondedPrev.add(bi - 1);
+  }
 
   const clean = s => {
     const fx = /\((?:fractured|분열)\)/i.test(s);
@@ -1961,7 +1982,8 @@ function parseItem(raw) {
     return t;
   };
 
-  for (const s of L) {
+  for (let li = 0; li < L.length; li++) {
+    const s = L[li];
     if (!s) continue;
     if (RE.sep.test(s)) { ctx = null; continue; }
     if ((m = s.match(RE.modcap))) { it.special.modcap.push(s); continue; }
@@ -2028,7 +2050,7 @@ function parseItem(raw) {
     const txt = clean(s);
     if (!txt) continue;
     const tg = curOrigin || '';
-    const baseOrigin = tg && !isSlotOrigin(tg) ? tg : (sec || 'unknown');
+    const baseOrigin = tg && !isSlotOrigin(tg) ? tg : (bondedPrev.has(li) ? 'rune' : (sec || 'unknown'));
     it.mods.push({ text: txt, affix: sec || 'unknown', origin: baseOrigin, marks: [], badge: '', fractured: curFract, cow: curCow });
     if (curCow) it.special.cow.push(txt);
     if (curFract) it.special.fractured.push(txt);
@@ -2134,6 +2156,17 @@ function specialBlockOf(T, m) {
   return [];
 }
 
+/* v3.5.1 — 목표(매물) 해부에서 Bonded(결속) 줄은 차단 사유로 쓰지 않는다. 완성품에 소켓된 룬·우상의 덤이라
+   고른 목표 옵션의 일반 제작 순서와 별도이기 때문. 타락·복제·미확인·CoW·칸 수 변경·퀄리티 20% 초과·분열 같은
+   진짜 차단은 specialBlockOf 그대로 막는다. (내 장비 real 모드 judgeGear 는 specialBlockOf 그대로 유지) */
+function specialBlockTarget(T, m) {
+  const tags = specialsOf(T);
+  if (!tags.length) return [];
+  const hard = tags.filter(t => t.key !== 'fractured' && t.key !== 'form' && t.key !== 'bonded');
+  if (hard.length || (m && m.fractured)) return tags;
+  return [];
+}
+
 function judgeTarget(T, sel) {
   if (T.flags.unidentified) return { st: 'special', tags: specialsOf(T) };
   if (T.flags.mirrored) return { st: 'special', tags: specialsOf(T) };
@@ -2141,7 +2174,7 @@ function judgeTarget(T, sel) {
   if (T.over) return { st: 'hold', why: '허용 칸 수를 넘는 접두/접미 표시가 있어요(매직 접두 1·접미 1 / 희귀 접두 3·접미 3). 복사문을 다시 확인해 주세요.' };
   if (!T.slot) return { st: 'hold', why: '장비 종류를 읽지 못했어요. 아이템 전체를 다시 복사해 주세요.' };
   if (!T.mods.length) return { st: 'hold', why: '목표로 고를 옵션 줄이 없어요. 옵션이 붙은 완성품을 붙여넣어 주세요.' };
-  if (sel == null || !T.mods[sel]) return { st: 'pick', special: specialBlockOf(T, null) };
+  if (sel == null || !T.mods[sel]) return { st: 'pick', special: specialBlockTarget(T, null) };
   const m = T.mods[sel], fam = famOf(m.text);
   const rule = fam && DATA.rules.find(r => r.slot === T.slot && r.mod === fam.key && r.when(m, fam, T));
   if (rule) return { st: 'impossible', rule: true, why: rule.text, fam };
@@ -2149,7 +2182,7 @@ function judgeTarget(T, sel) {
     return { st: 'impossible', fam, v: fam.value, dup: !!T.dup,
       why: `1.0 셉터 「모든 소환수 스킬 레벨」의 자연 상한은 접두 T1 +4(ilvl 78)이고, +5는 축성으로만 나와요. +${fam.value} 이상은 1.0에 확인된 일반 제작 경로가 없어요.` };
   }
-  const blk = specialBlockOf(T, m);
+  const blk = specialBlockTarget(T, m);
   if (blk.length) return { st: 'special', tags: blk, fam };
   if (fam && fam.key === 'minionLevel' && T.slot === 'sceptre' && (fam.value === 4 || fam.value === 5) && (m.affix === 'unknown' || m.affix === 'prefix')) {
     return { st: 'route', route: DATA.routes[0], fam, v: fam.value, limit: fam.value === 4 ? 5 : 6 };
@@ -2554,14 +2587,16 @@ function rescueGate(c) {
 }
 
 function afx(m) {
+  if (m.affix === 'unknown' && m.origin && !isSlotOrigin(m.origin)) return `<span class="afx u">${esc(m.origin === 'rune' ? '룬·우상' : (ORIGIN_KO[m.origin] || '칸 아님'))}</span>`;   /* v3.5.1 — 룬·우상 줄은 미표시가 아니다 */
   if (m.affix === 'unknown') return '<span class="afx u">미표시</span>';
   const ko = m.affix === 'prefix' ? '접두' : '접미';
   return `<span class="afx ${m.affix === 'prefix' ? 'p' : 's'}">${ko}${m.badge ? ' · ' + esc(m.badge) : ''}</span>`;
 }
 function slotsLine(it) {
   const oTxt = it.o ? ` · 룬·고정 등 ${it.o}줄` : '';
-  if (!it.mods.length) return '속성 0줄' + oTxt;
-  if (it.u) return `속성 ${it.mods.length}줄 · 접두/접미 미표시 ${it.u}줄` + oTxt;
+  const nSlot = it.mods.length - (it.o || 0);   /* v3.5.1 — 룬·우상 등 칸 아님 줄은 일반 속성 줄 수에서 뺀다 */
+  if (!nSlot) return '속성 0줄' + oTxt;
+  if (it.u) return `속성 ${nSlot}줄 · 접두/접미 미표시 ${it.u}줄` + oTxt;
   const cap = it.rarity === 'magic' ? 1 : 3;
   return `접두 ${it.p}/${cap} · 접미 ${it.s}/${cap}` + oTxt;
 }
@@ -2654,10 +2689,13 @@ function vTarget(c) {
   if (T.u > 0 && T.mods.length) caps.push(`<span class="cap mis">접두/접미 미표시 줄 ${T.u}개</span>`);
   if (T.rarityInferred) caps.push('<span class="cap inf">희귀도 줄 없음 — 이름·베이스 줄로 추정</span>');
   const spAll = specialsOf(T);
-  const spTag = (J && J.st === 'special') ? J.tags : specialBlockOf(T, m);
+  const spBonded = spAll.filter(t => t.key === 'bonded');     /* v3.5.1 — 차단이 아닌 참고 안내 */
+  const spRest = spAll.filter(t => t.key !== 'bonded');
+  const spTag = (J && J.st === 'special') ? J.tags : specialBlockTarget(T, m);
   const spBadge = !!(J && (J.st === 'special' || (J.st === 'pick' && J.special && J.special.length)));
   if (spTag.length && !spBadge) caps.push('<span class="cap spec" id="specialCap">특수 제작/일반 절차 밖</span>');
-  else if (!spBadge && spAll.length) caps.push(`<span class="cap fx" id="fxCap">특수 줄 ${spAll.length}개 감지 — 아래 설명 참고</span>`);
+  else if (!spBadge && spRest.length) caps.push(`<span class="cap fx" id="fxCap">특수 줄 ${spRest.length}개 감지 — 아래 설명 참고</span>`);
+  if (spBonded.length) caps.push('<span class="cap ref" id="bondedCap">참고 · 완성품 결속(Bonded) 효과 — 룬/우상 덤이라 일반 제작 순서와 별도</span>');
   if (caps.length) h += `<div class="caps" id="goalCaps">${caps.join('')}</div>`;
 
   if (n) {
@@ -2674,7 +2712,7 @@ function vTarget(c) {
       <div class="box"><h3>안내 중단 이유</h3><p>${esc(J.why)}</p>` +
       (J.st === 'impossible' && T.dup ? `<p>이 매물은 <b>${esc(T.dup.badge)} 중복 ${T.dup.side === 'prefix' ? '접두' : '접미'}</b> — 같은 쪽 표시가 한 줄에 겹친 특수 중복 표시예요. 이 표시를 설명하는 규칙은 따로 확인하지 않았어요.</p>` : '') +
       `<p class="fine">「확인한 제작 경로 없음」은 만드는 순서를 아직 확인하지 못했다는 뜻이에요. 특수 중복 표시(P2 + P2 등)나 자연 상한 밖 값은 「특수 중복 표시 확인 · 일반 제작 경로 미확인」으로 표시해요. 공통 제작 순서·재료 사용은 안내하지 않아요.</p></div>` +
-      (spAll.length ? specBox(spAll, true) : '') +
+      (spRest.length ? specBox(spRest, true) : '') +
       `<div><h3>확인된 특징 <small class="fine">매물에 보이는 표시만</small></h3><ul class="feats">${featsOf(T, m, fam).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   } else if (J.st === 'special') {
     h += `<p class="badge spec" id="goalBadge">특수 제작/일반 절차 밖</p>` + specBox(J.tags, true) +
@@ -2684,8 +2722,21 @@ function vTarget(c) {
   } else if (J.st === 'hold') {
     h += `<p class="badge">판단 보류</p><p>${esc(J.why)}</p>`;
   }
-  if ((J.st === 'route' || J.st === 'noroute') && spAll.length && !spTag.length) h += specBox(spAll, false);
+  if ((J.st === 'route' || J.st === 'noroute') && spRest.length && !spTag.length) h += specBox(spRest, false);
+  if (spBonded.length) h += bondedRefBox(spBonded);
   return h + `</section>`;
+}
+
+/* v3.5.1 — 완성품에 적힌 Bonded(결속) 줄 안내. 차단 사유가 아니라 참고다 */
+function bondedRefBox(tags) {
+  const ex = [];
+  tags.forEach(t => (t.ex || []).forEach(x => { if (ex.indexOf(x) < 0) ex.push(x); }));
+  return `<div class="box refbox" id="bondedNote">
+    <h3>참고 · 완성품 결속(Bonded) 효과</h3>
+    <p>붙여넣은 완성품에 <b>Bonded(결속)</b> 줄이 들어 있어요. 룬·우상(Idol)에 붙는 결속 속성이라 완성품에 소켓된 룬·우상에서 오는 덤이고, 선택한 옵션의 일반 제작 순서와는 별도예요(poe2db 1.0 · 샤먼 「마지의 지혜」 전직 패시브를 할당해야 적용).</p>
+    <p>그래서 이 줄은 일반 접두·접미 칸으로 세지 않고, 목표 옵션의 제작 순서를 막지도 않아요.</p>
+    ${ex.length ? `<p class="fine">매물에 보인 줄: ${ex.map(esc).join(' / ')}</p>` : ''}
+  </div>`;
 }
 
 /* 시작 조건 카드 — 선택한 목표 아래, 단계 카드 위 (v3.2: 첫 화면 순서) */
