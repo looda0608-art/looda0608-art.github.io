@@ -255,15 +255,24 @@ footer a{margin:0 4px}
   </div>
 </div>
 
-<section class="card guide" aria-labelledby="refH">
-  <h2 id="refH" style="font-size:15.5px;margin:0 0 8px">27특성 컷 상수 한눈에 보기</h2>
-  <div id="refList"></div>
-  <p class="note">주 컷은 63레벨 레이드 보스(3레벨 위) 기준입니다. 특성 적중은 최대 투자 기준이며, '장비만' 모드에서 특성을 골라 더할 수 있습니다. 힐러 5특성은 적중 컷이 없습니다.</p>
-</section>
+<details class="card guide" aria-labelledby="refH" style="cursor:default">
+  <summary id="refH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
+    <span>27특성 컷 상수 한눈에 보기</span>
+    <span style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500">펼치기 ▾</span>
+  </summary>
+  <div style="margin-top:10px">
+    <div id="refList"></div>
+    <p class="note">주 컷은 63레벨 레이드 보스(3레벨 위) 기준입니다. 특성 적중은 최대 투자 기준이며, '장비만' 모드에서 특성을 골라 더할 수 있습니다. 힐러 5특성은 적중 컷이 없습니다.</p>
+  </div>
+</details>
 
-<section class="card guide" aria-labelledby="howH">
-  <h2 id="howH" style="font-size:15.5px;margin:0 0 8px">공식과 읽는 법</h2>
-  <div class="formula">
+<details class="card guide" aria-labelledby="howH" style="cursor:default">
+  <summary id="howH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
+    <span>공식과 읽는 법</span>
+    <span style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500">펼치기 ▾</span>
+  </summary>
+  <div style="margin-top:10px">
+    <div class="formula">
     빗맞힘 = 5% + 0.04% × (방어숙련 − 300)<br>
     보스 치명타 = 5.6% − 0.04% × (방어숙련 − 300) → 440에서 0%<br>
     강타 면역 = 빗맞힘 + 회피 + 무기 막기 + 방패 막기(+방패 막기 기술) ≥ 102.4%<br>
@@ -288,11 +297,16 @@ footer a{margin:0 4px}
     <li>탱커는 정면에서 무기 막기까지 지우는 <b>14%</b>(수치 140, 56점)가 최대 목표입니다(필수 아님).</li>
     <li>숙련은 적중과 별개 — 빗나감을 줄이는 건 적중, 회피·무기 막기를 줄이는 건 숙련입니다.</li>
   </ul>
-</section>
+  </div>
+</details>
 
-<section class="card guide" aria-labelledby="srcH">
-  <h2 id="srcH" style="font-size:15.5px;margin:0 0 8px">값의 근거 (2026-12-28 확인)</h2>
-  <ul class="src">
+<details class="card guide" aria-labelledby="srcH" style="cursor:default">
+  <summary id="srcH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
+    <span>값의 근거 (2026-12-28 확인)</span>
+    <span style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500">펼치기 ▾</span>
+  </summary>
+  <div style="margin-top:10px">
+    <ul class="src">
     <li>인게임 적중 툴팁 정리(2026-09-21): “8.00% melee, 17.00% spell against raid bosses”, 방어숙련 440 — <a href="https://wowforever.be/news/the-character-panel-now-explains-every-stat/" target="_blank" rel="noopener">wowforever.be</a></li>
     <li>적중률 정리(2026-11-26): 근접·원거리 8% · 주문 17% · 쌍수 평타 27%, 클래식 9/16과 다름 — <a href="https://begchi.com/15053" target="_blank" rel="noopener">begchi.com/15053</a></li>
     <li>캐스터 17% 만적중·특성 보정표(2026-12-10) — <a href="https://begchi.com/27420" target="_blank" rel="noopener">begchi.com/27420</a> · 마법사 정밀함 3/3 +6%(2026-12-04) — <a href="https://begchi.com/18555" target="_blank" rel="noopener">begchi.com/18555</a></li>
@@ -303,7 +317,8 @@ footer a{margin:0 4px}
     <li>적중 1% = 적중도 10, 치명타 1% = 14(2026-12-22 갱신) — <a href="https://metabot.gg/ko_KR/wow-forever/guides/item-changes-vs-classic" target="_blank" rel="noopener">metabot.gg</a> · 드워프 장인의 정밀함 +1% 적중(10-26 노트) — <a href="https://wofwforever.com/ko/guides/wow-forever-weapon-skill-scaling/" target="_blank" rel="noopener">wofwforever.com</a></li>
   </ul>
   <p class="note"><b>한계:</b> 블리자드가 포에버의 보스 공격 판정표를 문서로 공개하지 않아, 적중 캡과 판정표는 클라이언트 표시값과 커뮤니티 검증에 기댑니다. 레이드 로그가 쌓이면 수치가 바뀔 수 있습니다. 특성 수치는 2026-12-14 클라이언트 기준입니다.</p>
-</section>
+  </div>
+</details>
 
 <!-- looda:recent -->
 <div class="lrec" id="looda-recent" data-looda-recent hidden></div>
