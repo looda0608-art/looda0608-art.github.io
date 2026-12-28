@@ -246,6 +246,19 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:#0d1422;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq-item h3{margin:0;font-size:13.8px;font-weight:800;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.faq-item h3::before{content:"Q";color:var(--gold);font-size:12px;font-weight:900;border:1px solid rgba(245,185,66,.5);border-radius:6px;padding:0 5px;line-height:1.5;flex:0 0 auto}
+.faq-item p{margin:8px 0 0 27px;font-size:13px;color:#c3cee3;line-height:1.7}
+.faq-item p code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:rgba(127,127,127,.16);border-radius:4px;padding:1px 4px}
+.p1-code{margin-top:10px;background:#0b101b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.p1-code pre{margin:0;padding:12px 14px 14px;overflow:auto;max-height:420px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.55;color:#c9d6ee;white-space:pre;tab-size:4}
+.p1-ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:#c3cee3;line-height:1.75}
+.p1-ul li{margin:4px 0}
+.p1-ul code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:rgba(127,127,127,.16);border-radius:4px;padding:1px 4px}
+.p1-src a{color:#8fb6ff}
+</style>
 </head>
 <body>
 
@@ -412,13 +425,56 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
 
-  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <!-- P1 정적 가이드: 액트 5~6 필터 규칙·기준일·출처 (마커: cf-p1) -->
+  <section class="sec" id="camp-syntax" aria-labelledby="cs-h">
+    <h2 id="cs-h">액트 5~6 필터가 실제로 숨기는 규칙 — Show 다음 Hide</h2>
+    <p class="sub">이 페이지의 🔥 액트 5~6 구간을 골라 2026-12-28에 내려받은 Looda_POE2_Campaign.filter의 후반부입니다. 강조(Show) 블록이 먼저, 숨김(Hide) 블록이 마지막에 옵니다.</p>
+    <div class="p1-code"><pre>Show # Normal / Magic gear with Quality 15%+
+    Rarity Normal Magic
+    Quality >= 15
+    Class == "Amulets" "Belts" "Body Armours" ... "Wands"
+    SetFontSize 30
+    SetBorderColor 170 170 170 255
+    MinimapIcon 2 White Square
+
+Show # Normal / Magic gear with 2+ sockets
+    Rarity Normal Magic
+    Sockets >= 2
+    Class == "Amulets" "Belts" "Body Armours" ... "Wands"
+    SetFontSize 30
+    MinimapIcon 2 White Square
+
+Hide # Normal (white) gear hidden from Act 5-6
+    Rarity Normal
+    Class == "Amulets" "Belts" "Body Armours" ... "Wands"
+    SetFontSize 18
+    SetBackgroundColor 20 20 0 0</pre></div>
+    <ul class="p1-ul">
+      <li><b>순서가 규칙</b> — 퀄리티 15%·소켓 2개 강조(Show)가 Hide보다 위에 있어, 흰색 일반 장비를 숨겨도 조건에 맞는 장비는 그대로 보입니다.</li>
+      <li><b>Rarity Normal만 숨김</b> — 매직·레어·고유는 이 Hide 규칙에 걸리지 않습니다.</li>
+      <li><b>장비 26개 클래스만 대상</b> — 화폐·플라스크·젬·웨이스톤은 별도의 Show 규칙으로 표시됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="camp-sources" aria-labelledby="csrc-h">
+    <h2 id="csrc-h">기준일과 공식 출처</h2>
+    <p class="sub">기준일: 2026-12-28. 액트 1~2·3~4·5~6 세 구간의 필터는 모두 PoE 2 1.0 공식 문법만 출력하며, 1.0에서 사라진 PoE 1 전용 구문은 쓰지 않습니다. 이 사이트는 Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다.</p>
+    <ul class="p1-ul p1-src">
+      <li><a href="https://www.pathofexile2.com/news" target="_blank" rel="noopener nofollow">Path of Exile 2 공식 뉴스 · 패치노트</a></li>
+      <li><a href="https://www.pathofexile2.com/" target="_blank" rel="noopener nofollow">Path of Exile 2 공식 홈페이지</a></li>
+      <li><a href="https://poe2db.tw/kr/" target="_blank" rel="noopener nofollow">PoE2DB 한국어 — 아이템 클래스·베이스 목록</a></li>
+    </ul>
+  </section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">❓ 자주 묻는 질문 (캠페인 편)</h2>
-    <details open><summary>캠페인 중에 잡템을 숨기면 안 되나요?</summary><p>액트 1~4에서는 숨기지 않는 편이 안전합니다. 캠페인에서는 저레벨 베이스 장비와 퀄리티·소켓 장비가 아직 쓸모 있고, 상점에 팔면 골드가 됩니다. 이 페이지의 액트 1~2·액트 3~4 필터는 아무것도 숨기지 않고, 액트 5~6에서부터 흰색(일반) 장비만 숨깁니다.</p></details>
-    <details><summary>언컷 젬은 무조건 보여야 하나요?</summary><p>캠페인에서는 그렇습니다. <code>Uncut Skill Gem</code>·<code>Uncut Support Gem</code>·<code>Uncut Spirit Gem</code>은 스킬·보조·영혼 젬을 직접 잘라 쓰는 성장 재료라 놓치면 빌드가 멈춥니다. 세 구간 모두 초록 글자와 빛기둥으로 크게 표시하고, 본툴의 매핑 프리셋에서도 표시가 유지됩니다.</p></details>
-    <details><summary>액트 몇부터 매핑 프리셋으로 바꾸나요?</summary><p>액트 6을 클리어하고 웨이스톤으로 엔드게임에 들어가는 시점이 기준입니다. 액트 5~6까지는 이 페이지의 캠페인 필터를 쓰고, 웨이스톤을 돌기 시작하면 본툴 <a href="/poe2-loot-filter/">루팅 필터 생성기</a>의 <b>매핑/중수</b> 프리셋으로 바꿔 일반·매직 잡템을 숨기세요.</p></details>
-    <details><summary>캠페인 필터에서 소리·빛기둥은 어떻게 두는 게 좋나요?</summary><p>최상위 커런시·고유 아이템·언컷 젬은 빛기둥과 효과음으로 크게, 일반 커런시는 빛기둥과 작은 소리로, 골드와 플라스크는 소리 없이 글자와 미니맵 아이콘만으로 충분합니다. 액트 1~2에서 소리가 너무 자주 울리면 <a href="/poe2-loot-filter/?preset=campaign">본툴 캠페인 프리셋</a>에서 소리를 줄이고, 색·크기·효과음도 거기서 바꿀 수 있습니다.</p></details>
-    <details><summary>필터를 넣었는데 적용이 안 되면?</summary><p><code>Looda_POE2_Campaign.filter</code> 파일이 게임이 읽는 폴더에 있는지 확인하세요. 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 누르면 실제 폴더가 열립니다. 목록에서 <b>Looda_POE2_Campaign</b>을 고르고 새로고침을 누른 뒤, 채팅창에 초록색 <b>Item Filter loaded successfully</b>가 뜨는지 확인하세요. 폴더에 파일이 보이지 않으면 게임을 한 번 껐다 켜면 목록에 나타납니다.</p></details>
+    <div class="faq-item"><h3 >캠페인 중에 잡템을 숨기면 안 되나요?</h3><p>액트 1~4에서는 숨기지 않는 편이 안전합니다. 캠페인에서는 저레벨 베이스 장비와 퀄리티·소켓 장비가 아직 쓸모 있고, 상점에 팔면 골드가 됩니다. 이 페이지의 액트 1~2·액트 3~4 필터는 아무것도 숨기지 않고, 액트 5~6에서부터 흰색(일반) 장비만 숨깁니다.</p></div>
+    <div class="faq-item"><h3 >언컷 젬은 무조건 보여야 하나요?</h3><p>캠페인에서는 그렇습니다. <code>Uncut Skill Gem</code>·<code>Uncut Support Gem</code>·<code>Uncut Spirit Gem</code>은 스킬·보조·영혼 젬을 직접 잘라 쓰는 성장 재료라 놓치면 빌드가 멈춥니다. 세 구간 모두 초록 글자와 빛기둥으로 크게 표시하고, 본툴의 매핑 프리셋에서도 표시가 유지됩니다.</p></div>
+    <div class="faq-item"><h3 >액트 몇부터 매핑 프리셋으로 바꾸나요?</h3><p>액트 6을 클리어하고 웨이스톤으로 엔드게임에 들어가는 시점이 기준입니다. 액트 5~6까지는 이 페이지의 캠페인 필터를 쓰고, 웨이스톤을 돌기 시작하면 본툴 <a href="/poe2-loot-filter/">루팅 필터 생성기</a>의 <b>매핑/중수</b> 프리셋으로 바꿔 일반·매직 잡템을 숨기세요.</p></div>
+    <div class="faq-item"><h3 >캠페인 필터에서 소리·빛기둥은 어떻게 두는 게 좋나요?</h3><p>최상위 커런시·고유 아이템·언컷 젬은 빛기둥과 효과음으로 크게, 일반 커런시는 빛기둥과 작은 소리로, 골드와 플라스크는 소리 없이 글자와 미니맵 아이콘만으로 충분합니다. 액트 1~2에서 소리가 너무 자주 울리면 <a href="/poe2-loot-filter/?preset=campaign">본툴 캠페인 프리셋</a>에서 소리를 줄이고, 색·크기·효과음도 거기서 바꿀 수 있습니다.</p></div>
+    <div class="faq-item"><h3 >필터를 넣었는데 적용이 안 되면?</h3><p><code>Looda_POE2_Campaign.filter</code> 파일이 게임이 읽는 폴더에 있는지 확인하세요. 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 누르면 실제 폴더가 열립니다. 목록에서 <b>Looda_POE2_Campaign</b>을 고르고 새로고침을 누른 뒤, 채팅창에 초록색 <b>Item Filter loaded successfully</b>가 뜨는지 확인하세요. 폴더에 파일이 보이지 않으면 게임을 한 번 껐다 켜면 목록에 나타납니다.</p></div>
+  
+    <div class="faq-item"><h3>액트 5~6에서 흰색 장비를 숨기면 퀄리티 높은 장비도 사라지나요?</h3><p>아니요. 숨김(Hide) 규칙보다 퀄리티 15% 이상·소켓 2개 이상을 강조하는 Show 규칙이 앞에 있어, 흰색 일반 장비라도 조건에 맞으면 그대로 보입니다. 흰색 장비까지 전부 숨기고 싶다면 액트 6 클리어 뒤 본툴의 매핑/중수 프리셋으로 바꾸세요.</p></div>
   </section>
 
   <!-- ideabox:start -->

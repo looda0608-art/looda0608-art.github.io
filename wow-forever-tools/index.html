@@ -225,6 +225,24 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.faq-item h3{margin:0;font-weight:800;font-size:13.8px;line-height:1.45;color:var(--text)}
+.faq-item h3::before{content:"Q. ";color:var(--gold2);font-weight:800}
+.faq-item .a{margin-top:8px;font-size:13px;line-height:1.7;color:var(--muted)}
+.faq-item .a p{margin:0}
+.p1-tbl{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:6px}
+.p1-tbl th,.p1-tbl td{border-top:1px solid #221c12;padding:7px 8px;text-align:right}
+.p1-tbl th{font-size:11px;color:var(--muted);font-weight:800;border-top:0;padding-top:0}
+.p1-tbl th:first-child,.p1-tbl td:first-child{text-align:left}
+.p1-tbl td:first-child{font-weight:700;color:var(--gold2)}
+.p1-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p1-sec{margin-top:12px}
+.p1-sec h2{font-size:16px;margin:0 0 8px;color:var(--gold2)}
+.p1-sec p{font-size:13px;line-height:1.7;color:var(--muted);margin:6px 0}
+.p1-sec a{color:#8fb6ff}
+.p1-sec ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--muted)}
+</style>
 </head>
 <body>
 <header>
@@ -535,32 +553,39 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 })();
 </script>
 <!-- ideabox:end -->
+<section class="faqsec p1-sec" id="wft-examples">
+  <h2>🧪 예시 — 무기 숙련 300→305는 +157 AP, 300→308은 +207 AP</h2>
+  <p>이 페이지 계산기의 기본 프리셋(무기 숙련 305 · 장비 적중 6% · 치명타 22% · 보스 63레벨)으로 2026-12-18 기준 계산한 값입니다. 「✨ 예시로 바로 보기」를 누르면 같은 조건이 입력됩니다.</p>
+  <div class="p1-scroll"><table class="p1-tbl">
+    <thead><tr><th>무기 숙련</th><th>미스</th><th>회피</th><th>무막</th><th>강타 피해</th><th>적중 캡</th><th>평타 계수</th></tr></thead>
+    <tbody>
+      <tr><td>300</td><td>3.0%</td><td>6.5%</td><td>14.0%</td><td>65%</td><td>9.0%</td><td>0.985</td></tr>
+      <tr><td>305</td><td>0.0%</td><td>6.0%</td><td>13.5%</td><td>85%</td><td>6.0%</td><td>1.100</td></tr>
+      <tr><td>308</td><td>0.0%</td><td>5.7%</td><td>13.2%</td><td>95%</td><td>5.7%</td><td>1.143</td></tr>
+    </tbody>
+  </table></div>
+  <p>같은 프리셋에서 1% 스탯의 전투력 등가는 <b>치명타 1% = 19.9 AP(+0.89%)</b>, <b>무기 숙련 +1 = 19.5 AP(+0.87%)</b>(300~307 구간), <b>전투력 10 = 10 AP(+0.45%)</b>입니다. 두 계단을 합치면 <b>무기 숙련 300→305 = +157 AP(+7.54%)</b>, <b>300→308 = +207 AP(+9.92%)</b>로, 장비 한 부위를 무기 숙련에 쓰는 값어치를 이 숫자와 비교하면 됩니다.</p>
+  <p>적중 6%가 이미 305의 캡(6%)에 딱 맞아 305 구간의 미스가 0.0%로 계산된 점도 눈여겨보세요. 적중이 6% 미만이면 305의 이득이 미스로 일부 깎이고, 적중이 9%처럼 캡을 넘으면 그 초과분은 다른 스탯으로 돌리는 편이 낫습니다.</p>
+</section>
+
+<section class="faqsec p1-sec" id="wft-sources">
+  <h2>📌 기준일과 공식 출처</h2>
+  <p>기준일: 2026-12-18 계산(12월 8일 핫픽스 반영), 2026-12-28 확인. 적중·숙련·방어숙련 수치는 블리자드가 공식 확인한 클래식 규칙(미스 = 5 + 차이×0.1/0.2, 63레벨 보스 방어 숙련 315)을 따랐고, 경매장 원가·계약서·보급품 데이터는 Blizzard 게임 데이터 API와 공개 패치노트를 썼습니다. 이 계산기는 블리자드와 무관한 비공식 팬 도구입니다.</p>
+  <ul>
+    <li><a href="https://worldofwarcraft.blizzard.com/ko-kr/" target="_blank" rel="noopener nofollow">월드 오브 워크래프트 공식 홈페이지(블리자드)</a></li>
+    <li><a href="https://develop.battle.net/documentation/world-of-warcraft" target="_blank" rel="noopener nofollow">Battle.net API 문서 — WoW Game Data</a></li>
+    <li><a href="https://www.wowhead.com/" target="_blank" rel="noopener nofollow">Wowhead — 아이템·전문기술 데이터베이스</a></li>
+  </ul>
+</section>
+
 <section class="faqsec" aria-labelledby="faq-h">
   <h2 id="faq-h">자주 묻는 질문</h2>
-  <details open>
-    <summary>무기 숙련 305가 왜 그렇게 중요한가요?</summary>
-    <div class="a"><p>63레벨 보스(방어 숙련 315)를 상대로 무기 숙련 300은 특수 공격 미스가 8%이고, 게임 코드가 장비·특성의 적중 1%를 무시해서 실제 적중 캡은 9%가 됩니다. 무기 숙련이 305가 되면 이 1% 무시가 사라져 캡이 6%로 내려가고, 강타 피해도 65%에서 85%로 올라갑니다.</p></div>
-  </details>
-  <details>
-    <summary>강타(글랜싱) 피해는 어디까지 오르나요?</summary>
-    <div class="a"><p>평타의 40%가 강타로 나가고, 300에서는 피해가 65%만 들어갑니다. 305에서 85%, 306에서 89%, 307에서 93%, 308에서 95%로 올라가며 308이 실질 상한입니다.</p></div>
-  </details>
-  <details>
-    <summary>적중 1%는 전투력 얼마와 같나요?</summary>
-    <div class="a"><p>평타·특수 공격 비중과 무기 숙련에 따라 달라지지만, 이 계산기는 14 전투력 = 평타 1 DPS 관계식을 써서 사용자의 무기 공격력·치명타·적중 상황에서 1% 적중이 늘리는 피해를 전투력으로 환산합니다.</p></div>
-  </details>
-  <details>
-    <summary>장인의 계약서는 어떤 걸 깨야 하나요?</summary>
-    <div class="a"><p>계약서 값과 요구 제작품 값을 더한 총 원가에서 12월 8일 핫픽스로 늘어난 퀘스트 완료 보상 골드(수습 최대 1골드·숙련 최대 2골드 50실버·전문 최대 6골드)를 빼고, 그 순비용을 등급 평판(수습 175·숙련 225·전문 300)으로 나눈 '평판 1점당 골드'가 낮은 것부터 처리하는 게 효율적입니다. 순비용이 마이너스면 돈을 벌면서 평판을 얻는 계약서라 맨 위로 올라옵니다.</p></div>
-  </details>
-  <details>
-    <summary>잘못 놓인 보급품 상자는 어떻게 고르나요?</summary>
-    <div class="a"><p>빈 상자 경매장 최저가와 묶음 중 가장 싼 재료값을 더하고 골드 보상을 빼서, 상인의 호의 1개당 골드로 바꿔 비교합니다. 상자 30종과 묶음 96개를 모두 한국어로 보여 주며, 같은 호의를 가장 싸게 모으는 상자부터 정렬합니다.</p></div>
-  </details>
-  <details>
-    <summary>방어 숙련 440은 무엇인가요?</summary>
-    <div class="a"><p>보스의 치명타를 완전히 막는 방어 숙련 기준입니다. 보스가 63레벨일 때 방어 숙련 440에서 보스의 치명타율이 0이 됩니다.</p></div>
-  </details>
+  <div class="faq-item"><h3>무기 숙련 305가 왜 그렇게 중요한가요?</h3><div class="a"><p>63레벨 보스(방어 숙련 315)를 상대로 무기 숙련 300은 특수 공격 미스가 8%이고, 게임 코드가 장비·특성의 적중 1%를 무시해서 실제 적중 캡은 9%가 됩니다. 무기 숙련이 305가 되면 이 1% 무시가 사라져 캡이 6%로 내려가고, 강타 피해도 65%에서 85%로 올라갑니다.</p></div></div>
+  <div class="faq-item"><h3>강타(글랜싱) 피해는 어디까지 오르나요?</h3><div class="a"><p>평타의 40%가 강타로 나가고, 300에서는 피해가 65%만 들어갑니다. 305에서 85%, 306에서 89%, 307에서 93%, 308에서 95%로 올라가며 308이 실질 상한입니다.</p></div></div>
+  <div class="faq-item"><h3>적중 1%는 전투력 얼마와 같나요?</h3><div class="a"><p>평타·특수 공격 비중과 무기 숙련에 따라 달라지지만, 이 계산기는 14 전투력 = 평타 1 DPS 관계식을 써서 사용자의 무기 공격력·치명타·적중 상황에서 1% 적중이 늘리는 피해를 전투력으로 환산합니다.</p></div></div>
+  <div class="faq-item"><h3>장인의 계약서는 어떤 걸 깨야 하나요?</h3><div class="a"><p>계약서 값과 요구 제작품 값을 더한 총 원가에서 12월 8일 핫픽스로 늘어난 퀘스트 완료 보상 골드(수습 최대 1골드·숙련 최대 2골드 50실버·전문 최대 6골드)를 빼고, 그 순비용을 등급 평판(수습 175·숙련 225·전문 300)으로 나눈 '평판 1점당 골드'가 낮은 것부터 처리하는 게 효율적입니다. 순비용이 마이너스면 돈을 벌면서 평판을 얻는 계약서라 맨 위로 올라옵니다.</p></div></div>
+  <div class="faq-item"><h3>잘못 놓인 보급품 상자는 어떻게 고르나요?</h3><div class="a"><p>빈 상자 경매장 최저가와 묶음 중 가장 싼 재료값을 더하고 골드 보상을 빼서, 상인의 호의 1개당 골드로 바꿔 비교합니다. 상자 30종과 묶음 96개를 모두 한국어로 보여 주며, 같은 호의를 가장 싸게 모으는 상자부터 정렬합니다.</p></div></div>
+  <div class="faq-item"><h3>방어 숙련 440은 무엇인가요?</h3><div class="a"><p>보스의 치명타를 완전히 막는 방어 숙련 기준입니다. 보스가 63레벨일 때 방어 숙련 440에서 보스의 치명타율이 0이 됩니다.</p></div></div>
 </section>
 
 <!-- ADSENSE-HIDE-START: kmong-cta — 애드센스 최종 승인 전 외부 상업 링크(크몽 실무 대행 CTA) 미부착 원칙에 따라 임시 숨김. 삭제 아님(링크·CSS 그대로 보존). 복구: 이 주석의 시작 표시와 아래 'ADSENSE-HIDE-END: kmong-cta' 표시만 지우면 원래 블록이 그대로 되살아납니다. 원래 감싸던 kmong-cta:start / kmong-cta:end 표식은 이 주석 안에 흡수되어 함께 주석 처리됨.

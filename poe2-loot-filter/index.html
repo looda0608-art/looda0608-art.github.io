@@ -353,6 +353,19 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:#0d1422;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq-item h3{margin:0;font-size:13.8px;font-weight:800;line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.faq-item h3::before{content:"Q";color:var(--gold);font-size:12px;font-weight:900;border:1px solid rgba(245,185,66,.5);border-radius:6px;padding:0 5px;line-height:1.5;flex:0 0 auto}
+.faq-item p{margin:8px 0 0 27px;font-size:13px;color:#c3cee3;line-height:1.7}
+.faq-item p code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:rgba(127,127,127,.16);border-radius:4px;padding:1px 4px}
+.p1-code{margin-top:10px;background:#0b101b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.p1-code pre{margin:0;padding:12px 14px 14px;overflow:auto;max-height:420px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.55;color:#c9d6ee;white-space:pre;tab-size:4}
+.p1-ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:#c3cee3;line-height:1.75}
+.p1-ul li{margin:4px 0}
+.p1-ul code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:rgba(127,127,127,.16);border-radius:4px;padding:1px 4px}
+.p1-src a{color:#8fb6ff}
+</style>
 </head>
 <body>
 
@@ -639,18 +652,63 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     </ul>
   </section>
 
-  <section class="sec faq" id="faq" aria-labelledby="faq-h">
+    <!-- P1 정적 가이드: 실제 출력 문법·기준일·출처 (마커: pf-p1) -->
+  <section class="sec" id="filter-syntax" aria-labelledby="fs-h">
+    <h2 id="fs-h">필터 파일 문법 — 실제로 출력되는 블록</h2>
+    <p class="sub">「⚔️ 매핑/중수」 프리셋으로 이 생성기가 2026-12-28에 만든 Looda_POE2_Filter.filter의 앞부분입니다. 필터는 위에서부터 먼저 맞는 규칙이 적용되므로, 강조(Show) 블록이 숨김(Hide)보다 위에 있어야 합니다.</p>
+    <div class="p1-code"><pre>Show # Top currency (Mirror, Divine, Perfect ...)
+    Class == "Stackable Currency"
+    BaseType == "Mirror of Kalandra" "Divine Orb" "Hinekora's Lock" ...
+    SetFontSize 45
+    SetTextColor 255 224 102 255
+    SetBorderColor 255 138 0 255
+    SetBackgroundColor 58 26 0 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show # Waystones - all tiers
+    Class == "Waystones"
+    WaystoneTier >= 1
+    SetFontSize 36
+    SetTextColor 168 216 255 255
+    SetBorderColor 43 108 176 255
+    SetBackgroundColor 13 27 42 255
+    PlayAlertSound 4 300
+    PlayEffect Blue
+    MinimapIcon 1 Blue Square</pre></div>
+    <ul class="p1-ul">
+      <li><b>Class · BaseType · Rarity</b> — 게임 엔진이 읽는 영문 내부 이름입니다. 화면이 한국어여도 파일 안에는 영문만 써야 합니다.</li>
+      <li><b>SetFontSize 18~45</b> — 1.0 문법에서 이 범위를 벗어나면 필터 로드가 거부됩니다. 슬라이더가 범위를 고정합니다.</li>
+      <li><b>색 R G B A</b> — 각 0~255. <code>SetTextColor</code>·<code>SetBorderColor</code>·<code>SetBackgroundColor</code>의 마지막 값이 불투명도입니다.</li>
+      <li><b>소리·빛기둥·미니맵</b> — <code>PlayAlertSound 번호(1~16) 볼륨(0~300)</code>, <code>PlayEffect 색</code>(11종), <code>MinimapIcon 크기(0~2) 색 모양</code>.</li>
+      <li><b>조건 나열</b> — 조건은 줄마다 하나씩 씁니다. <code>BaseType == "A" "B"</code>처럼 한 줄에 여러 값을 쓰면 그중 하나라도 맞을 때 규칙이 적용됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="filter-sources" aria-labelledby="fsrc-h">
+    <h2 id="fsrc-h">기준일과 공식 출처</h2>
+    <p class="sub">기준일: 2026-12-28. 문법 검증은 GGG 공식 아이템 필터 문서와 NeverSink PoE2 필터 1.0.1a 목록을 대조했고, 1.0에서 없어진 PoE 1 전용 클래스(Currency·Shields·MapTier)는 출력하지 않습니다. 이 사이트는 Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다.</p>
+    <ul class="p1-ul p1-src">
+      <li><a href="https://www.pathofexile2.com/news" target="_blank" rel="noopener nofollow">Path of Exile 2 공식 뉴스 · 패치노트</a></li>
+      <li><a href="https://www.pathofexile2.com/" target="_blank" rel="noopener nofollow">Path of Exile 2 공식 홈페이지</a></li>
+      <li><a href="https://www.filterblade.xyz/" target="_blank" rel="noopener nofollow">FilterBlade (NeverSink) — 비교 대상 편집기</a></li>
+      <li><a href="https://poe2db.tw/kr/" target="_blank" rel="noopener nofollow">PoE2DB 한국어 — 아이템 클래스·베이스 목록</a></li>
+    </ul>
+  </section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h" data-i18n="faq-h">자주 묻는 질문 (FAQ)</h2>
     <p class="sub" data-i18n="faq-sub">한국어 클라이언트, 설치 경로, 오류 대처, FilterBlade 비교까지 한 번에 정리했습니다.</p>
-    <details open><summary data-i18n="q1">POE2 루팅 필터 생성기는 무료인가요?</summary><p data-i18n-html="a1">네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄지며, 파일 다운로드 외에는 아무 데이터도 서버로 전송되지 않습니다.</p></details>
-    <details><summary data-i18n="q2">한국어(카카오게임즈) 클라이언트에서도 작동하나요?</summary><p data-i18n-html="a2">네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.</p></details>
-    <details><summary data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</summary><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></details>
-    <details><summary data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</summary><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></details>
-    <details><summary data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</summary><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></details>
-    <details><summary data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</summary><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다.</p></details>
-    <details><summary data-i18n="q7">필터가 제대로 적용됐는지 어떻게 확인하나요?</summary><p data-i18n="a7">게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다.</p></details>
-    <details><summary data-i18n="q8">최신 1.0 패치에서도 안전하게 쓸 수 있나요?</summary><p data-i18n="a8">생성에 쓰는 클래스와 베이스 이름은 GGG 공식 필터 문서와 네버싱크 PoE2 필터 1.0.1a에서 확인한 것만 사용합니다. 1.0에서 Shields가 Tower Shields·Crest Shields·Targes로 나뉘고 Currency가 Stackable Currency로 바뀐 점도 반영했습니다. 패치로 아이템 이름이 바뀌면 목록을 갱신합니다.</p></details>
-    <details><summary data-i18n="q9">제 설정이 서버에 저장되나요?</summary><p data-i18n="a9">아니요. 고른 색·크기·프리셋은 사용자의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></details>
+    <div class="faq-item"><h3 data-i18n="q1">POE2 루팅 필터 생성기는 무료인가요?</h3><p data-i18n-html="a1">네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄지며, 파일 다운로드 외에는 아무 데이터도 서버로 전송되지 않습니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q2">한국어(카카오게임즈) 클라이언트에서도 작동하나요?</h3><p data-i18n-html="a2">네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</h3><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</h3><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></div>
+    <div class="faq-item"><h3 data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</h3><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q7">필터가 제대로 적용됐는지 어떻게 확인하나요?</h3><p data-i18n="a7">게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q8">최신 1.0 패치에서도 안전하게 쓸 수 있나요?</h3><p data-i18n="a8">생성에 쓰는 클래스와 베이스 이름은 GGG 공식 필터 문서와 네버싱크 PoE2 필터 1.0.1a에서 확인한 것만 사용합니다. 1.0에서 Shields가 Tower Shields·Crest Shields·Targes로 나뉘고 Currency가 Stackable Currency로 바뀐 점도 반영했습니다. 패치로 아이템 이름이 바뀌면 목록을 갱신합니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q9">제 설정이 서버에 저장되나요?</h3><p data-i18n="a9">아니요. 고른 색·크기·프리셋은 사용자의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></div>
   </section>
 
   <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>

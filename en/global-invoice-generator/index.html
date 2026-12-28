@@ -371,6 +371,22 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
+.faq-item h3{margin:0;font-size:13.4px;font-weight:800;color:var(--accent2);line-height:1.5}
+.faq-item h3::before{content:"Q ";color:var(--muted)}
+.faq-item .a{font-size:13px;margin-top:7px;line-height:1.68}
+.p1-tbl{width:100%;border-collapse:collapse;font-size:12.8px;font-variant-numeric:tabular-nums}
+.p1-tbl th,.p1-tbl td{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.p1-tbl th{font-size:11.5px;color:var(--muted);font-weight:800;border-top:0}
+.p1-tbl td:first-child{font-weight:700;color:var(--accent2);white-space:nowrap}
+.p1-tbl td.num{text-align:right;white-space:nowrap}
+.p1-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p1-card p{font-size:13px;line-height:1.72;color:var(--muted);margin:8px 0 0}
+.p1-card p b{color:var(--text)}
+.p1-card ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.72;color:var(--muted)}
+.p1-card a{color:#8fb6ff}
+</style>
 </head>
 <body>
 <header>
@@ -743,16 +759,47 @@ The Lantern Keeper	United Kingdom	12800	10	10"></textarea>
     </div>
   </section>
 
+    <section class="card p1-card" id="inv-example">
+    <h2>A worked example — USD 10,000 net sales at 12% with 10% treaty withholding</h2>
+    <p>The settlement mode uses two lines: <b>royalty fee = net sales × rate</b> and <b>amount due = subtotal − withholding</b>. Below is a Korean copyright royalty billed to a US licensee.</p>
+    <div class="p1-scroll"><table class="p1-tbl">
+      <thead><tr><th>Step</th><th>Working</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Net sales</td><td>Reported by the licensee</td><td class="num">USD 10,000</td></tr>
+        <tr><td>Royalty fee</td><td>10,000 × 12%</td><td class="num">USD 1,200</td></tr>
+        <tr><td>Withholding (W-8BEN-E on file, 10% treaty rate)</td><td>1,200 × 10%</td><td class="num">−USD 120</td></tr>
+        <tr><td><b>Amount due</b></td><td>1,200 − 120</td><td class="num"><b>USD 1,080</b></td></tr>
+        <tr><td>No W-8BEN: 30% domestic rate</td><td>1,200 × 30% → 1,200 − 360</td><td class="num">USD 840</td></tr>
+        <tr><td>Japanese licensee, 10% treaty rate</td><td>1,200 − 120</td><td class="num">USD 1,080</td></tr>
+        <tr><td>EU or UK reverse charge</td><td>0% with the reverse charge note</td><td class="num">USD 1,200 (no tax added)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Withholding is the payer's obligation: the licensee deducts it, remits it to its own tax office and sends you the rest. The invoice should therefore show both the gross royalty and the tax taken out — that paper is what supports a foreign tax credit or a refund later. If the contract makes the royalty tax-free for you, switch Tax treatment to add the tax on top instead of deducting it. Choosing the wrong direction changes the amount due by twice the tax.</p>
+  </section>
+
+  <section class="card p1-card" id="inv-sources">
+    <h2>Basis date and official sources</h2>
+    <p>Basis: rates and rules as of 17 December 2026 (re-checked 28 December 2026). This page is a document-preparation tool, not tax or legal advice. Residence, beneficial ownership, a permanent establishment and the anti-abuse rules can change what a licensee accepts, so on a first cross-border royalty invoice ask the licensee to confirm the rate and the form it needs before you send it.</p>
+    <ul>
+      <li><a href="https://www.irs.gov/" target="_blank" rel="noopener nofollow">IRS — US Internal Revenue Service</a></li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/26/1441" target="_blank" rel="noopener nofollow">26 U.S.C. §1441 — withholding of tax on nonresident aliens (Cornell LII)</a></li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/26/871" target="_blank" rel="noopener nofollow">26 U.S.C. §871 — tax on nonresident alien individuals (Cornell LII)</a></li>
+      <li><a href="https://www.gov.uk/tax-uk-income-live-abroad" target="_blank" rel="noopener nofollow">GOV.UK — tax on foreign income for UK residents abroad</a></li>
+      <li><a href="https://www.nta.go.jp/english/index.htm" target="_blank" rel="noopener nofollow">Japan National Tax Agency (English)</a></li>
+      <li><a href="https://taxation-customs.ec.europa.eu/index_en" target="_blank" rel="noopener nofollow">European Commission — Taxation and Customs Union (EU VAT)</a></li>
+    </ul>
+  </section>
+
   <section class="card" aria-labelledby="faq">
     <h2 id="faq">Questions people ask before the first invoice</h2>
-    <details class="faq"><summary>Can I upload an .xlsx royalty statement directly?</summary><div class="a">Yes. The page reads .xlsx, .xlsm, .xlsb and .xls with a spreadsheet engine that loads the first time you upload a file, and CSV or tab-separated text without it. Nothing is sent anywhere: the file is parsed in the browser tab. If the workbook has several sheets you pick one, then pick the header row and the five columns you need.</div></details>
-    <details class="faq"><summary>The statement has a title block above the header. Will it find the columns?</summary><div class="a">It tries. The first 25 rows are scored against the usual header words (Title, Product, Territory, Net Sales, Royalty Rate, Withholding Tax) and the best row is selected. You see the top rows of the sheet with the chosen header highlighted in yellow, so a wrong guess is visible before any number is used. Change the header row in the dropdown and the column list rebuilds.</div></details>
-    <details class="faq"><summary>How is the royalty fee calculated, and what about tiered rates or a minimum guarantee?</summary><div class="a">Fee = net sales × royalty rate, line by line, then the lines are added. That is all. A stepped contract (10% up to 50,000 copies, 12% after) only works if the statement already applied the steps, or if you load each tier as its own row. A minimum guarantee, an advance still being recouped, returns reserves and exchange-rate adjustments are not modelled; type the corrected figure into the row.</div></details>
-    <details class="faq"><summary>How do I handle withholding tax and Form W-8BEN?</summary><div class="a">Set Tax treatment to deduct from the royalty. The tax line is then subtracted from the royalty total and shown on the invoice, which is what the licensee will pay net. The rate belongs to the payer, not to you: 30% on US royalties to a foreign person until a W-8BEN or W-8BEN-E claiming a treaty is on file, 20.42% in Japan until Form 3 reaches the payer, 22% in Korea without a treaty claim. Enter the treaty rate once the paperwork is accepted and keep it beside the invoice.</div></details>
-    <details class="faq"><summary>What is the difference between royalty settlement and the plain invoice mode?</summary><div class="a">Royalty settlement multiplies sales by a rate and prints product, territory, sales, rate and fee. The plain invoice multiplies quantity by unit price. Both use the same country presets, bank block and paper size, so a month with royalties and services can go out as one royalty page plus one service page.</div></details>
-    <details class="faq"><summary>Can I print on US Letter instead of A4?</summary><div class="a">Yes. Paper size sits with the rest of the document settings: A4 (210 × 297 mm) or US Letter (8.5 × 11 in). It changes the preview width and the print page box together, and either fits a normal statement of 10 to 15 lines on one page. Longer statements continue onto a second page rather than shrinking to type nobody will read.</div></details>
-    <details class="faq"><summary>Is my royalty statement uploaded to a server?</summary><div class="a">No. The file is read with the browser File API, the spreadsheet engine is a static script, and there is no upload endpoint. Refresh the tab and everything is gone. To keep a copy, print to PDF.</div></details>
-    <details class="faq"><summary>The statement is in one currency and my contract in another. What now?</summary><div class="a">One invoice carries one currency. Convert the sales figures to the contract currency before you upload, or change the currency field and type the converted totals. The page does not fetch exchange rates, because a rate that moves under a figure you already sent is worse than a figure you fixed yourself. Write the rate and the date you used into the notes.</div></details>
+    <div class="faq-item"><h3>Can I upload an .xlsx royalty statement directly?</h3><div class="a">Yes. The page reads .xlsx, .xlsm, .xlsb and .xls with a spreadsheet engine that loads the first time you upload a file, and CSV or tab-separated text without it. Nothing is sent anywhere: the file is parsed in the browser tab. If the workbook has several sheets you pick one, then pick the header row and the five columns you need.</div></div>
+    <div class="faq-item"><h3>The statement has a title block above the header. Will it find the columns?</h3><div class="a">It tries. The first 25 rows are scored against the usual header words (Title, Product, Territory, Net Sales, Royalty Rate, Withholding Tax) and the best row is selected. You see the top rows of the sheet with the chosen header highlighted in yellow, so a wrong guess is visible before any number is used. Change the header row in the dropdown and the column list rebuilds.</div></div>
+    <div class="faq-item"><h3>How is the royalty fee calculated, and what about tiered rates or a minimum guarantee?</h3><div class="a">Fee = net sales × royalty rate, line by line, then the lines are added. That is all. A stepped contract (10% up to 50,000 copies, 12% after) only works if the statement already applied the steps, or if you load each tier as its own row. A minimum guarantee, an advance still being recouped, returns reserves and exchange-rate adjustments are not modelled; type the corrected figure into the row.</div></div>
+    <div class="faq-item"><h3>How do I handle withholding tax and Form W-8BEN?</h3><div class="a">Set Tax treatment to deduct from the royalty. The tax line is then subtracted from the royalty total and shown on the invoice, which is what the licensee will pay net. The rate belongs to the payer, not to you: 30% on US royalties to a foreign person until a W-8BEN or W-8BEN-E claiming a treaty is on file, 20.42% in Japan until Form 3 reaches the payer, 22% in Korea without a treaty claim. Enter the treaty rate once the paperwork is accepted and keep it beside the invoice.</div></div>
+    <div class="faq-item"><h3>What is the difference between royalty settlement and the plain invoice mode?</h3><div class="a">Royalty settlement multiplies sales by a rate and prints product, territory, sales, rate and fee. The plain invoice multiplies quantity by unit price. Both use the same country presets, bank block and paper size, so a month with royalties and services can go out as one royalty page plus one service page.</div></div>
+    <div class="faq-item"><h3>Can I print on US Letter instead of A4?</h3><div class="a">Yes. Paper size sits with the rest of the document settings: A4 (210 × 297 mm) or US Letter (8.5 × 11 in). It changes the preview width and the print page box together, and either fits a normal statement of 10 to 15 lines on one page. Longer statements continue onto a second page rather than shrinking to type nobody will read.</div></div>
+    <div class="faq-item"><h3>Is my royalty statement uploaded to a server?</h3><div class="a">No. The file is read with the browser File API, the spreadsheet engine is a static script, and there is no upload endpoint. Refresh the tab and everything is gone. To keep a copy, print to PDF.</div></div>
+    <div class="faq-item"><h3>The statement is in one currency and my contract in another. What now?</h3><div class="a">One invoice carries one currency. Convert the sales figures to the contract currency before you upload, or change the currency field and type the converted totals. The page does not fetch exchange rates, because a rate that moves under a figure you already sent is worse than a figure you fixed yourself. Write the rate and the date you used into the notes.</div></div>
   </section>
 
   <section class="nsb" aria-labelledby="nsbTitle">

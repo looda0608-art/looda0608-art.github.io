@@ -285,6 +285,12 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
+.faq-item h3{margin:0;font-size:13.4px;font-weight:800;color:var(--gold2);line-height:1.5}
+.faq-item h3::before{content:"Q ";color:var(--muted)}
+.faq-item .a{font-size:13px;color:var(--text);margin-top:7px;line-height:1.65}
+</style>
 </head>
 <body>
 <header>
@@ -443,24 +449,24 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <section class="card guide" aria-labelledby="faqH">
     <h2 id="faqH"><span class="ko">❓ 자주 묻는 질문</span><span class="en">❓ FAQ</span></h2>
     <div class="ko">
-      <details><summary>공포의 영역은 몇 분마다 바뀌나요?</summary><div class="a">온라인 공포의 영역은 매시 정각(:00)과 30분(:30), 30분마다 바뀝니다. 단 22 Nights of Terror 이벤트 기간(2026-12-16 04:00 ~ 2027-01-07 04:00 KST)에는 인기 19개 구역(7개 묶음)이 하루 종일 열려 있고, 매일 04:00(KST)에 다음 창으로 넘어갑니다. 이벤트가 끝나면 30분 로테이션이 재개됩니다.</div></details>
-      <details><summary>데이터가 실제 게임과 조금 다를 때가 있는데 왜인가요?</summary><div class="a">이 트래커의 원본은 d2r.org가 게임 서버에서 판독한 공포의 영역 정보와 배틀넷 공지입니다. 그 값이 공개 API에 반영되기까지, 그리고 이 페이지가 5분 주기로 받아 오기까지 시간이 걸려 경계 시각 직후에는 직전 구역이 잠깐 남아 있을 수 있습니다. 게임 안 <code>/terrorized</code> 명령어가 항상 최종 기준입니다.</div></details>
-      <details><summary>싱글플레이(오프라인) 공포의 영역도 보이나요?</summary><div class="a">아니요. 이 페이지는 온라인 공포의 영역만 다룹니다. 싱글플레이(오프라인) 공포의 영역은 로컬 시드와 컴퓨터 시계로 따로 정해져 온라인 일정과 다릅니다.</div></details>
-      <details><summary>공포의 영역은 어떻게 켜나요?</summary><div class="a">확장팩 캐릭터로 해당 난이도의 바알을 쓰러뜨린 뒤, 게임 생성 화면에서 공포의 영역 옵션을 켜면 됩니다. 게임에 들어가면 대화창에 현재 구역이 표시되고, 현재 공포의 영역에 가장 가까운 순간이동진 이름이 보라색으로 바뀝니다.</div></details>
-      <details><summary>티어(S/A/B/C)는 무슨 기준인가요?</summary><div class="a">경험치와 아이템 효율에 대한 커뮤니티 티어리스트(인벤·트레디아 등급, Maxroll, diablo2.io, d2db)를 종합해 S/A/B/C 4단계로 압축한 참고값입니다. 내 빌드의 면역 계열에 따라 C티어가 S티어보다 빠를 수도 있으니 티어표의 지옥 면역 아이콘을 함께 확인하세요.</div></details>
-      <details><summary>S티어 알림은 어떻게 받나요?</summary><div class="a">위 알림 카드에서 '알림 켜기'를 누르고 브라우저 알림 권한을 허용하면, 이 페이지가 열려 있는 동안 60초마다 데이터를 다시 읽어 새로 열린 구역이 S티어(또는 직접 고른 구역)일 때 브라우저 알림과 소리로 알려 줍니다. 컴퓨터·안드로이드 Chrome에서는 소리가 납니다. 아이폰 사파리는 웹 알림에 제약이 있고, 모바일 브라우저는 백그라운드 탭 알림을 제한할 수 있으니 탭을 켜 둔 채로 쓰는 것이 가장 확실합니다.</div></details>
-      <details><summary>공포의 전령(Herald)과 파괴 부적은 뭔가요?</summary><div class="a">공포의 전령은 지옥 난이도 공포의 영역에서 등장할 수 있는 추격형 적으로, 마주칠 때마다 위험해집니다. 대신 파괴 부적(선더드 참)을 추가로 떨어뜨릴 확률이 있습니다. 파괴 부적은 지옥 난이도의 아이템 레벨 75 이상 몬스터라면 공포의 영역 밖에서도 떨어집니다.</div></details>
-      <details><summary>이 페이지에서 룬워드나 장비도 계산할 수 있나요?</summary><div class="a">네. 아래 '다음에 볼 도구'에서 디아2R 통합 계산기(패캐·패힛·공속 프레임·룬 큐빙·카오스 큐브 CP)와 보우아마존 공속·패힛 컷 계산기로 이어집니다. 공포의 영역에서 나온 룬으로 무엇을 만들 수 있는지 바로 확인해 보세요.</div></details>
+      <div class="faq-item"><h3>공포의 영역은 몇 분마다 바뀌나요?</h3><div class="a">온라인 공포의 영역은 매시 정각(:00)과 30분(:30), 30분마다 바뀝니다. 단 22 Nights of Terror 이벤트 기간(2026-12-16 04:00 ~ 2027-01-07 04:00 KST)에는 인기 19개 구역(7개 묶음)이 하루 종일 열려 있고, 매일 04:00(KST)에 다음 창으로 넘어갑니다. 이벤트가 끝나면 30분 로테이션이 재개됩니다.</div></div>
+      <div class="faq-item"><h3>데이터가 실제 게임과 조금 다를 때가 있는데 왜인가요?</h3><div class="a">이 트래커의 원본은 d2r.org가 게임 서버에서 판독한 공포의 영역 정보와 배틀넷 공지입니다. 그 값이 공개 API에 반영되기까지, 그리고 이 페이지가 5분 주기로 받아 오기까지 시간이 걸려 경계 시각 직후에는 직전 구역이 잠깐 남아 있을 수 있습니다. 게임 안 <code>/terrorized</code> 명령어가 항상 최종 기준입니다.</div></div>
+      <div class="faq-item"><h3>싱글플레이(오프라인) 공포의 영역도 보이나요?</h3><div class="a">아니요. 이 페이지는 온라인 공포의 영역만 다룹니다. 싱글플레이(오프라인) 공포의 영역은 로컬 시드와 컴퓨터 시계로 따로 정해져 온라인 일정과 다릅니다.</div></div>
+      <div class="faq-item"><h3>공포의 영역은 어떻게 켜나요?</h3><div class="a">확장팩 캐릭터로 해당 난이도의 바알을 쓰러뜨린 뒤, 게임 생성 화면에서 공포의 영역 옵션을 켜면 됩니다. 게임에 들어가면 대화창에 현재 구역이 표시되고, 현재 공포의 영역에 가장 가까운 순간이동진 이름이 보라색으로 바뀝니다.</div></div>
+      <div class="faq-item"><h3>티어(S/A/B/C)는 무슨 기준인가요?</h3><div class="a">경험치와 아이템 효율에 대한 커뮤니티 티어리스트(인벤·트레디아 등급, Maxroll, diablo2.io, d2db)를 종합해 S/A/B/C 4단계로 압축한 참고값입니다. 내 빌드의 면역 계열에 따라 C티어가 S티어보다 빠를 수도 있으니 티어표의 지옥 면역 아이콘을 함께 확인하세요.</div></div>
+      <div class="faq-item"><h3>S티어 알림은 어떻게 받나요?</h3><div class="a">위 알림 카드에서 '알림 켜기'를 누르고 브라우저 알림 권한을 허용하면, 이 페이지가 열려 있는 동안 60초마다 데이터를 다시 읽어 새로 열린 구역이 S티어(또는 직접 고른 구역)일 때 브라우저 알림과 소리로 알려 줍니다. 컴퓨터·안드로이드 Chrome에서는 소리가 납니다. 아이폰 사파리는 웹 알림에 제약이 있고, 모바일 브라우저는 백그라운드 탭 알림을 제한할 수 있으니 탭을 켜 둔 채로 쓰는 것이 가장 확실합니다.</div></div>
+      <div class="faq-item"><h3>공포의 전령(Herald)과 파괴 부적은 뭔가요?</h3><div class="a">공포의 전령은 지옥 난이도 공포의 영역에서 등장할 수 있는 추격형 적으로, 마주칠 때마다 위험해집니다. 대신 파괴 부적(선더드 참)을 추가로 떨어뜨릴 확률이 있습니다. 파괴 부적은 지옥 난이도의 아이템 레벨 75 이상 몬스터라면 공포의 영역 밖에서도 떨어집니다.</div></div>
+      <div class="faq-item"><h3>이 페이지에서 룬워드나 장비도 계산할 수 있나요?</h3><div class="a">네. 아래 '다음에 볼 도구'에서 디아2R 통합 계산기(패캐·패힛·공속 프레임·룬 큐빙·카오스 큐브 CP)와 보우아마존 공속·패힛 컷 계산기로 이어집니다. 공포의 영역에서 나온 룬으로 무엇을 만들 수 있는지 바로 확인해 보세요.</div></div>
     </div>
     <div class="en">
-      <details><summary>How often does the Terror Zone change?</summary><div class="a">Online Terror Zones rotate every 30 minutes, on the hour and half hour. During 22 Nights of Terror (04:00 KST Dec 16 – 04:00 KST Jan 7) the 19 popular areas stay open all day as 7 groups and roll over once a day at 04:00 KST (19:00 UTC). The 30-minute rotation returns afterwards.</div></details>
-      <details><summary>Why does the tracker sometimes differ from my game?</summary><div class="a">The source is D2R.ORG's reading of the game server's Terror Zone frame and the Battle.net notice. It takes a moment to reach their public API, and this page pulls it every 5 minutes, so a zone can briefly linger right after a boundary. The in-game <code>/terrorized</code> command is always the final word.</div></details>
-      <details><summary>Is single-player (offline) covered?</summary><div class="a">No. This page tracks online Terror Zones only. Offline zones are derived from a local seed and your computer's clock, so they follow a separate schedule.</div></details>
-      <details><summary>How do I turn Terror Zones on?</summary><div class="a">Beat Baal on that difficulty with an expansion character, then tick Terror Zones when creating a game. Inside the game the chat shows the current zone, and the nearest waypoint name turns purple.</div></details>
-      <details><summary>What do the S/A/B/C tiers mean?</summary><div class="a">They compress community efficiency rankings (Inven/Tradia grades, Maxroll, diablo2.io, d2db) into four steps. Check the Hell immunity icons: for your build a C-tier zone can be faster than an S-tier one.</div></details>
-      <details><summary>How do the S-tier alerts work?</summary><div class="a">Press "Enable alerts" above and allow browser notifications. While the page stays open it re-reads the data every 60 seconds and sends a notification with a sound when a newly opened zone is S-tier (or one you picked). Mobile browsers may limit alerts from background tabs, so keeping the tab open is the reliable way.</div></details>
-      <details><summary>What are Heralds and Sundered Charms?</summary><div class="a">In Hell Terror Zones a Herald can spawn; it grows more dangerous each time you meet it, and has an extra chance to drop a Sundered Charm. Hell monsters with item level 75+ can drop Latent Sundered Charms anywhere, not only in Terror Zones.</div></details>
-      <details><summary>Can I calculate runewords or gear here too?</summary><div class="a">Yes — the "Next tools" cards below link to the D2R all-in-one calculator (FCR/FHR/IAS frames, rune cubing, Chaos Cube CP) and the bowazon IAS/FHR calculator.</div></details>
+      <div class="faq-item"><h3>How often does the Terror Zone change?</h3><div class="a">Online Terror Zones rotate every 30 minutes, on the hour and half hour. During 22 Nights of Terror (04:00 KST Dec 16 – 04:00 KST Jan 7) the 19 popular areas stay open all day as 7 groups and roll over once a day at 04:00 KST (19:00 UTC). The 30-minute rotation returns afterwards.</div></div>
+      <div class="faq-item"><h3>Why does the tracker sometimes differ from my game?</h3><div class="a">The source is D2R.ORG's reading of the game server's Terror Zone frame and the Battle.net notice. It takes a moment to reach their public API, and this page pulls it every 5 minutes, so a zone can briefly linger right after a boundary. The in-game <code>/terrorized</code> command is always the final word.</div></div>
+      <div class="faq-item"><h3>Is single-player (offline) covered?</h3><div class="a">No. This page tracks online Terror Zones only. Offline zones are derived from a local seed and your computer's clock, so they follow a separate schedule.</div></div>
+      <div class="faq-item"><h3>How do I turn Terror Zones on?</h3><div class="a">Beat Baal on that difficulty with an expansion character, then tick Terror Zones when creating a game. Inside the game the chat shows the current zone, and the nearest waypoint name turns purple.</div></div>
+      <div class="faq-item"><h3>What do the S/A/B/C tiers mean?</h3><div class="a">They compress community efficiency rankings (Inven/Tradia grades, Maxroll, diablo2.io, d2db) into four steps. Check the Hell immunity icons: for your build a C-tier zone can be faster than an S-tier one.</div></div>
+      <div class="faq-item"><h3>How do the S-tier alerts work?</h3><div class="a">Press "Enable alerts" above and allow browser notifications. While the page stays open it re-reads the data every 60 seconds and sends a notification with a sound when a newly opened zone is S-tier (or one you picked). Mobile browsers may limit alerts from background tabs, so keeping the tab open is the reliable way.</div></div>
+      <div class="faq-item"><h3>What are Heralds and Sundered Charms?</h3><div class="a">In Hell Terror Zones a Herald can spawn; it grows more dangerous each time you meet it, and has an extra chance to drop a Sundered Charm. Hell monsters with item level 75+ can drop Latent Sundered Charms anywhere, not only in Terror Zones.</div></div>
+      <div class="faq-item"><h3>Can I calculate runewords or gear here too?</h3><div class="a">Yes — the "Next tools" cards below link to the D2R all-in-one calculator (FCR/FHR/IAS frames, rune cubing, Chaos Cube CP) and the bowazon IAS/FHR calculator.</div></div>
     </div>
   </section>
 

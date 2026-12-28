@@ -298,6 +298,13 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:linear-gradient(180deg,var(--card2,#141a26),var(--card,#101620));border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.faq-item h3{margin:0;font-size:14px;font-weight:800;line-height:1.5}
+.faq-item h3::before{content:"Q ";color:var(--gold);font-weight:900}
+.faq-item p{margin:8px 0 0;font-size:13px;color:#c7d6f0;line-height:1.7}
+.faq-item + .faq-item{margin-top:0}
+</style>
 </head>
 <body>
 
@@ -685,32 +692,62 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <p data-ko="골드 수수료는 poe2db의 화폐 거래소 표(2026-12-17 확인)를 기본값으로 넣었습니다. 실제 게임은 거래 규모와 희귀도에 따라 표시값이 달라지므로, 주문 직전에 게임 창에 뜬 숫자를 확인하고, 계산기에서는 ‘시세 직접 수정’의 시세와 교환 카드의 ‘골드/개’ 칸을 직접 고칠 수 있습니다. 이 도구는 비공식 팬 도구이며 Grinding Gear Games와 제휴하거나 보증받지 않았습니다." data-en="Gold fees default to poe2db's Currency Exchange table (checked 2026-12-17). The game scales the displayed fee with trade size and rarity, so confirm the number in the order window, and edit the rate under “Edit rates” or the “Gold per item” field in the exchange card if it differs. This is an unofficial fan tool, not affiliated with or endorsed by Grinding Gear Games.">골드 수수료는 poe2db의 화폐 거래소 표(2026-12-17 확인)를 기본값으로 넣었습니다. 실제 게임은 거래 규모와 희귀도에 따라 표시값이 달라지므로, 주문 직전에 게임 창에 뜬 숫자를 확인하고, 계산기에서는 ‘시세 직접 수정’의 시세와 교환 카드의 ‘골드/개’ 칸을 직접 고칠 수 있습니다. 이 계산기는 비공식 팬 도구이며 Grinding Gear Games와 제휴하거나 보증받지 않았습니다.</p>
     </section>
 
-    <section class="faq">
+<!-- P1 정적 가이드: 예시·공식·기준일·출처 (마커: pc-p1-guide) -->
+    <section id="pc-p1-guide">
+      <h2 data-ko="예시 3개 — 창고 2,737ex, 6% 비싼 호가, 90% 구간 244ex" data-en="Three worked examples — a 2,737 ex stash, an order 6% over market, a 244 ex 90% case">예시 3개 — 창고 2,737ex, 6% 비싼 호가, 90% 구간 244ex</h2>
+      <p data-ko="2026-12-28 07:13(KST) 자동 갱신 시세(1 디바인 = 395.4 엑잘티드)와 이 페이지의 「예시 채우기」 버튼으로 그대로 돌린 결과입니다. 시세는 매시간 바뀌므로 숫자는 흐름을 읽는 용도로 보세요." data-en="Figures below come from the 28 December 2026 07:13 KST auto-refreshed snapshot (1 Divine = 395.4 Exalted) and the page's own “Fill sample” button. Rates move every hour, so read these as the shape of the arithmetic rather than today's price.">2026-12-28 07:13(KST) 자동 갱신 시세(1 디바인 = 395.4 엑잘티드)와 이 페이지의 「예시 채우기」 버튼으로 그대로 돌린 결과입니다. 시세는 매시간 바뀌므로 숫자는 흐름을 읽는 용도로 보세요.</p>
+      <div class="tscroll"><table class="cmp">
+        <thead><tr>
+          <th data-ko="탭" data-en="Tab">탭</th>
+          <th data-ko="입력" data-en="Input">입력</th>
+          <th data-ko="결과" data-en="Result">결과</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td data-ko="① 창고 환산" data-en="① Stash value">① 창고 환산</td>
+            <td data-ko="신성한 오브 3 · 카오스 60 · 엑잘티드 420 · 연금술 30 · 바알 8 · 제왕 12" data-en="Divine 3 · Chaos 60 · Exalted 420 · Alchemy 30 · Vaal 8 · Regal 12">신성한 오브 3 · 카오스 60 · 엑잘티드 420 · 연금술 30 · 바알 8 · 제왕 12</td>
+            <td data-ko="총 2,737ex = 6.92 div · 신성한 오브 43% · 카오스 38% · 엑잘티드 15%" data-en="2,737 ex = 6.92 div total · Divine 43% · Chaos 38% · Exalted 15%">총 2,737ex = 6.92 div · 신성한 오브 43% · 카오스 38% · 엑잘티드 15%</td>
+          </tr>
+          <tr>
+            <td data-ko="② 거래소 손익" data-en="② Exchange &amp; fees">② 거래소 손익</td>
+            <td data-ko="디바인 5개를 시장 395.9ex 대신 419.15ex/개로 주문 (골드 800/개 = 4,000골드)" data-en="Buy 5 Divine at 419.15 ex each instead of the 395.9 ex market (gold 800 each = 4,000 gold)">디바인 5개를 시장 395.9ex 대신 419.15ex/개로 주문 (골드 800/개 = 4,000골드)</td>
+            <td data-ko="⚠ 시장보다 6% 비쌈 · 실제 지출 2,096ex · 시장가 대비 +118.6ex · 골드 포함 실질 419.6ex/개" data-en="⚠ 6% over market · 2,096 ex paid · +118.6 ex vs market · 419.6 ex each with gold">⚠ 시장보다 6% 비쌈 · 실제 지출 2,096ex · 시장가 대비 +118.6ex · 골드 포함 실질 419.6ex/개</td>
+          </tr>
+          <tr>
+            <td data-ko="③ 크래프팅 vs 직구" data-en="③ Craft vs buy">③ 크래프팅 vs 직구</td>
+            <td data-ko="1회 적중 0.8%(1/125) · 1회 비용 1ex · 회수 15% · 직구 30 div(11,863ex)" data-en="0.8% hit per try (1 in 125) · 1 ex per try · 15% recovered · buy at 30 div (11,863 ex)">1회 적중 0.8%(1/125) · 1회 비용 1ex · 회수 15% · 직구 30 div(11,863ex)</td>
+            <td data-ko="기대 125회 106.3ex · 90% 구간 287회 244ex · 99% 구간 574회 487.9ex → 90% 구간까지 직구보다 싸 제작 유리" data-en="Average 125 tries 106.3 ex · 90% case 287 tries 244 ex · 99% case 574 tries 487.9 ex → even the 90% case beats buying">기대 125회 106.3ex · 90% 구간 287회 244ex · 99% 구간 574회 487.9ex → 90% 구간까지 직구보다 싸 제작 유리</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p data-ko="②에서 골드 4,000을 더해도 차이가 118.6ex로 계산되는 이유는, 위의 「골드 가치 환산」에 10,000골드 = 6엑잘티드가 들어가 있기 때문입니다. 4,000골드 ≈ 2.4ex가 비용에 얹혀 실질 단가가 419.6ex가 됐습니다. 골드 환산을 0으로 두면 골드를 빼고 호가만 비교합니다." data-en="In ② the 4,000 gold is valued through the “Gold value” field (10,000 gold = 6 Exalted), which adds about 2.4 ex and lifts the effective unit cost to 419.6 ex. Set gold value to 0 to compare the ratio alone.">②에서 골드 4,000을 더해도 차이가 118.6ex로 계산되는 이유는, 위의 「골드 가치 환산」에 10,000골드 = 6엑잘티드가 들어가 있기 때문입니다. 4,000골드 ≈ 2.4ex가 비용에 얹혀 실질 단가가 419.6ex가 됐습니다. 골드 환산을 0으로 두면 골드를 빼고 호가만 비교합니다.</p>
+
+      <h2 data-ko="계산 공식 — 환산·괴리율·기하분포" data-en="The formulas — conversion, divergence, geometric distribution">계산 공식 — 환산·괴리율·기하분포</h2>
+      <ul>
+        <li data-ko="보유 총액 = Σ(수량 × 개당 엑잘 시세), 디바인 환산 = 총액 ÷ 디바인 시세. 예: 1,186 + 1,043 + 420 + 42.35 + 33.14 + 12.33 = 2,737ex → 2,737 ÷ 395.4 = 6.92 div." data-en="Stash total = Σ(quantity × ex price); Divine total = total ÷ Divine rate. Example: 1,186 + 1,043 + 420 + 42.35 + 33.14 + 12.33 = 2,737 ex → 2,737 ÷ 395.4 = 6.92 div.">보유 총액 = Σ(수량 × 개당 엑잘 시세), 디바인 환산 = 총액 ÷ 디바인 시세. 예: 1,186 + 1,043 + 420 + 42.35 + 33.14 + 12.33 = 2,737ex → 2,737 ÷ 395.4 = 6.92 div.</li>
+        <li data-ko="호가 괴리율 = 내 단가 ÷ 시장 단가 − 1. 419.15 ÷ 395.9 − 1 = +5.9%(표시 6%). 15% 이상이면 경고 배지가 붙습니다." data-en="Order divergence = my ratio ÷ market ratio − 1. 419.15 ÷ 395.9 − 1 = +5.9% (shown as 6%); 15% or more triggers the warning badge.">호가 괴리율 = 내 단가 ÷ 시장 단가 − 1. 419.15 ÷ 395.9 − 1 = +5.9%(표시 6%). 15% 이상이면 경고 배지가 붙습니다.</li>
+        <li data-ko="골드 포함 실질 단가 = 내 단가 + 개당 골드 × 골드 엑잘 환산. 419.15 + 800 × 6/10,000 = 419.6ex로, 시장가 395.9ex보다 개당 23.7ex(약 6%) 비싸고 5개면 +118.6ex입니다." data-en="Effective unit cost with gold = my ratio + gold per item × gold-to-Exalted value. 419.15 + 800 × 6/10,000 = 419.6 ex, about 23.7 ex (6%) over the 395.9 ex market, or +118.6 ex on five.">골드 포함 실질 단가 = 내 단가 + 개당 골드 × 골드 엑잘 환산. 419.15 + 800 × 6/10,000 = 419.6ex로, 시장가 395.9ex보다 개당 23.7ex(약 6%) 비싸고 5개면 +118.6ex입니다.</li>
+        <li data-ko="기대 시도 = 1 ÷ p (0.8% → 125회). n회 안에 성공할 확률 = 1 − (1−p)^n이라 125회면 63.4%, 90% 구간은 올림(ln(0.1) ÷ ln(0.992)) = 287회, 99% 구간은 574회입니다." data-en="Average tries = 1 ÷ p (0.8% → 125). The chance of a hit within n tries is 1 − (1−p)^n: 63.4% at 125 tries, 287 tries for the 90% case (ceil(ln 0.1 ÷ ln 0.992)) and 574 for 99%.">기대 시도 = 1 ÷ p (0.8% → 125회). n회 안에 성공할 확률 = 1 − (1−p)^n이라 125회면 63.4%, 90% 구간은 올림(ln(0.1) ÷ ln(0.992)) = 287회, 99% 구간은 574회입니다.</li>
+        <li data-ko="1회 순비용 = 시도 비용 × (1 − 회수율). 1ex 시도에 15%를 회수하면 0.85ex가 쌓이고, 287회 × 0.85ex = 244ex가 90% 구간 비용입니다." data-en="Net cost per try = cost × (1 − recovery). With 1 ex a try and 15% recovered, 0.85 ex per try × 287 tries = 244 ex for the 90% case.">1회 순비용 = 시도 비용 × (1 − 회수율). 1ex 시도에 15%를 회수하면 0.85ex가 쌓이고, 287회 × 0.85ex = 244ex가 90% 구간 비용입니다.</li>
+      </ul>
+
+      <h2 data-ko="기준일과 공식 출처" data-en="Basis date and official sources">기준일과 공식 출처</h2>
+      <p data-ko="기준일: 2026-12-28 07:13 KST(시세 자동 갱신 시각). 시세는 poe2scout 공개 API가 게임 내 화폐 거래소 체결을 집계한 값을 1시간마다 받아 같은 사이트의 rates.json에 저장합니다. 골드 수수료 기본값은 poe2db 화폐 거래소 수수료표(2026-12-17 확인)입니다. 이 도구는 비공식 팬 도구이며 Grinding Gear Games와 제휴·보증 관계가 없습니다." data-en="Basis: 28 December 2026, 07:13 KST (the last automatic refresh). Prices come from the public poe2scout API, which aggregates in-game Currency Exchange fills, stored hourly in this site's rates.json. Gold fees default to poe2db's exchange fee table (checked 17 December 2026). An unofficial fan tool, not affiliated with Grinding Gear Games.">기준일: 2026-12-28 07:13 KST(시세 자동 갱신 시각). 시세는 poe2scout 공개 API가 게임 내 화폐 거래소 체결을 집계한 값을 1시간마다 받아 같은 사이트의 rates.json에 저장합니다. 골드 수수료 기본값은 poe2db 화폐 거래소 수수료표(2026-12-17 확인)입니다. 이 도구는 비공식 팬 도구이며 Grinding Gear Games와 제휴·보증 관계가 없습니다.</p>
+      <ul>
+        <li><a href="https://poe2db.tw/kr/Currency_Exchange" target="_blank" rel="noopener nofollow">PoE2DB — 화폐 거래소(Currency Exchange) 골드 수수료표</a></li>
+        <li><a href="https://www.pathofexile2.com/news" target="_blank" rel="noopener nofollow">Path of Exile 2 공식 뉴스 · 패치노트</a></li>
+        <li><a href="https://poe2scout.com/" target="_blank" rel="noopener nofollow">poe2scout — 화폐 거래소 시세 집계</a></li>
+      </ul>
+    </section>
+
+        <section class="faq">
       <h2 data-ko="자주 묻는 질문" data-en="FAQ">자주 묻는 질문</h2>
-      <details open>
-        <summary data-ko="지금 1 디바인은 엑잘 몇 개인가요?" data-en="How many Exalted is one Divine right now?">지금 1 디바인은 엑잘 몇 개인가요?</summary>
-        <div class="a"><p data-ko="1시간마다 자동 갱신되는 거래소 실시간 시세 기준입니다. 페이지에 고정 환율을 적어 두지 않고, poe2scout가 집계한 게임 내 화폐 거래소 체결값을 1시간마다 받아 계산하므로 1 디바인의 엑잘 환율은 화면 상단 시세 배지의 갱신 시각과 ‘시세 직접 수정’ 표에서 항상 최신 값을 확인할 수 있습니다. 리그 초반에는 하루에도 여러 번 움직이므로 큰 거래 전에는 게임 내 거래소 비율을 마지막으로 확인하세요." data-en="The rate is live: poe2scout aggregates in-game Currency Exchange fills and the page reloads that snapshot every hour, so no fixed number is baked into the page. Check the refresh time in the badge at the top and the Divine value under Edit rates; early-league rates move several times a day, so confirm the in-game exchange before a large trade.">1시간마다 자동 갱신되는 거래소 실시간 시세 기준입니다. 페이지에 고정 환율을 적어 두지 않고, poe2scout가 집계한 게임 내 화폐 거래소 체결값을 1시간마다 받아 계산하므로 1 디바인의 엑잘 환율은 화면 상단 시세 배지의 갱신 시각과 ‘시세 직접 수정’ 표에서 항상 최신 값을 확인할 수 있습니다.</p></div>
-      </details>
-      <details>
-        <summary data-ko="화폐 거래소 골드 수수료는 얼마인가요?" data-en="What does the Currency Exchange gold fee cost?">화폐 거래소 골드 수수료는 얼마인가요?</summary>
-        <div class="a"><p data-ko="획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다. 거래 규모·희귀도에 따라 실제 값이 달라질 수 있어 게임 주문 창의 숫자가 우선입니다." data-en="Gold is charged per item received: Exalted 120, Chaos 160, Divine 800, Mirror of Kalandra 25,000 as published defaults. The in-game order window is authoritative because the fee scales with size and rarity.">획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다.</p></div>
-      </details>
-      <details>
-        <summary data-ko="주문을 취소하면 골드를 돌려받나요?" data-en="Is the gold refunded if I cancel an order?">주문을 취소하면 골드를 돌려받나요?</summary>
-        <div class="a"><p data-ko="아니요. 쓰지 않은 화폐는 돌아오지만 골드는 환불되지 않습니다. 비율을 바꿔 다시 등록할 때마다 골드가 또 나가므로, 등록 전에 시장 비율과 경쟁 호가를 확인하는 편이 좋습니다." data-en="No. Unused currency returns but the gold does not, and each re-listing costs gold again — check the market ratio and competing offers before you place the order.">아니요. 쓰지 않은 화폐는 돌아오지만 골드는 환불되지 않습니다.</p></div>
-      </details>
-      <details>
-        <summary data-ko="50%·90%·99% 구간은 어떻게 계산하나요?" data-en="How are the 50% / 90% / 99% ranges calculated?">50%·90%·99% 구간은 어떻게 계산하나요?</summary>
-        <div class="a"><p data-ko="시도마다 성공 확률이 일정하다고 보고 기하분포의 정확한 공식(⌈ln(1−목표확률)/ln(1−p)⌉)으로 계산합니다. 근사나 표본이 아니므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다. 화면의 시뮬레이션은 같은 조건을 실제로 반복해 정확값과 비교하는 교차검증입니다." data-en="It uses the exact geometric-distribution quantile ⌈ln(1−target)/ln(1−p)⌉, not an approximation or a sample, so even 1-in-10,000 odds are exact. The simulation button re-runs the same process to cross-check those numbers.">시도마다 성공 확률이 일정하다고 보고 기하분포의 정확한 공식으로 계산합니다. 근사나 표본이 아니므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다.</p></div>
-      </details>
-      <details>
-        <summary data-ko="제작 vs 직구 판정은 무엇을 비교하나요?" data-en="What does craft-vs-buy compare?">제작 vs 직구 판정은 무엇을 비교하나요?</summary>
-        <div class="a"><p data-ko="평균 기대비용과 90% 구간 비용을 완제품 가격과 각각 비교합니다. 평균이 싸더라도 90% 구간이 완제품보다 비싸면 운 나쁜 경우 큰 손실이므로, 두 값을 함께 보여 주고 판정은 보수적으로 합니다. 손익분기 확률(시도 비용 ÷ 완제품 가격)도 함께 표시합니다." data-en="It compares both the average expected cost and the 90% case with the finished price. If the 90% case already exceeds the buy price, an unlucky run costs more than just buying, so the verdict is deliberately conservative. The break-even hit chance (cost ÷ buy price) is shown too.">평균 기대비용과 90% 구간 비용을 완제품 가격과 각각 비교합니다. 평균이 싸더라도 90% 구간이 완제품보다 비싸면 운 나쁜 경우 큰 손실이므로 보수적으로 판정합니다.</p></div>
-      </details>
-      <details>
-        <summary data-ko="계정 정보나 아이템이 서버로 가나요?" data-en="Is my account or item data sent anywhere?">계정 정보나 아이템이 서버로 가나요?</summary>
-        <div class="a"><p data-ko="아니요. 계산은 전부 브라우저에서 이뤄지고 입력값은 전송되지 않습니다. 페이지는 같은 사이트의 시세 파일만 읽으며, 방문 수 확인용 GA4 스크립트가 동작합니다. 게임 계정 로그인을 요구하지 않습니다." data-en="No. All calculations run in your browser and inputs are never uploaded. The page reads only the same-site rate file, and GA4 counts visits. It never asks for a game login.">아니요. 계산은 전부 브라우저에서 이뤄지고 입력값은 전송되지 않습니다. 페이지는 같은 사이트의 시세 파일만 읽고, 방문 수 확인용 GA4만 동작합니다.</p></div>
-      </details>
+      <div class="faq-item"><h3 data-ko="지금 1 디바인은 엑잘 몇 개인가요?" data-en="How many Exalted is one Divine right now?">지금 1 디바인은 엑잘 몇 개인가요?</h3><p data-ko="1시간마다 자동 갱신되는 거래소 실시간 시세 기준입니다. 페이지에 고정 환율을 적어 두지 않고, poe2scout가 집계한 게임 내 화폐 거래소 체결값을 1시간마다 받아 계산하므로 1 디바인의 엑잘 환율은 화면 상단 시세 배지의 갱신 시각과 ‘시세 직접 수정’ 표에서 항상 최신 값을 확인할 수 있습니다. 리그 초반에는 하루에도 여러 번 움직이므로 큰 거래 전에는 게임 내 거래소 비율을 마지막으로 확인하세요." data-en="The rate is live: poe2scout aggregates in-game Currency Exchange fills and the page reloads that snapshot every hour, so no fixed number is baked into the page. Check the refresh time in the badge at the top and the Divine value under Edit rates; early-league rates move several times a day, so confirm the in-game exchange before a large trade.">1시간마다 자동 갱신되는 거래소 실시간 시세 기준입니다. 페이지에 고정 환율을 적어 두지 않고, poe2scout가 집계한 게임 내 화폐 거래소 체결값을 1시간마다 받아 계산하므로 1 디바인의 엑잘 환율은 화면 상단 시세 배지의 갱신 시각과 ‘시세 직접 수정’ 표에서 항상 최신 값을 확인할 수 있습니다.</p></div>
+      <div class="faq-item"><h3 data-ko="화폐 거래소 골드 수수료는 얼마인가요?" data-en="What does the Currency Exchange gold fee cost?">화폐 거래소 골드 수수료는 얼마인가요?</h3><p data-ko="획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다. 거래 규모·희귀도에 따라 실제 값이 달라질 수 있어 게임 주문 창의 숫자가 우선입니다." data-en="Gold is charged per item received: Exalted 120, Chaos 160, Divine 800, Mirror of Kalandra 25,000 as published defaults. The in-game order window is authoritative because the fee scales with size and rarity.">획득하는 아이템 1개당 골드가 차감됩니다. 공개된 기본값은 엑잘티드 120, 카오스 160, 신성한 오브 800, 칼란드라의 거울 25,000골드입니다.</p></div>
+      <div class="faq-item"><h3 data-ko="주문을 취소하면 골드를 돌려받나요?" data-en="Is the gold refunded if I cancel an order?">주문을 취소하면 골드를 돌려받나요?</h3><p data-ko="아니요. 쓰지 않은 화폐는 돌아오지만 골드는 환불되지 않습니다. 비율을 바꿔 다시 등록할 때마다 골드가 또 나가므로, 등록 전에 시장 비율과 경쟁 호가를 확인하는 편이 좋습니다." data-en="No. Unused currency returns but the gold does not, and each re-listing costs gold again — check the market ratio and competing offers before you place the order.">아니요. 쓰지 않은 화폐는 돌아오지만 골드는 환불되지 않습니다.</p></div>
+      <div class="faq-item"><h3 data-ko="50%·90%·99% 구간은 어떻게 계산하나요?" data-en="How are the 50% / 90% / 99% ranges calculated?">50%·90%·99% 구간은 어떻게 계산하나요?</h3><p data-ko="시도마다 성공 확률이 일정하다고 보고 기하분포의 정확한 공식(올림(ln(1−목표확률) ÷ ln(1−p)))으로 계산합니다. 근사나 표본이 아니므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다. 화면의 시뮬레이션은 같은 조건을 실제로 반복해 정확값과 비교하는 교차검증입니다." data-en="It uses the exact geometric-distribution quantile ceil(ln(1−target) ÷ ln(1−p)), not an approximation or a sample, so even 1-in-10,000 odds are exact. The simulation button re-runs the same process to cross-check those numbers.">시도마다 성공 확률이 일정하다고 보고 기하분포의 정확한 공식으로 계산합니다. 근사나 표본이 아니므로 1/10,000 같은 낮은 확률에서도 오차가 없습니다.</p></div>
+      <div class="faq-item"><h3 data-ko="제작 vs 직구 판정은 무엇을 비교하나요?" data-en="What does craft-vs-buy compare?">제작 vs 직구 판정은 무엇을 비교하나요?</h3><p data-ko="평균 기대비용과 90% 구간 비용을 완제품 가격과 각각 비교합니다. 평균이 싸더라도 90% 구간이 완제품보다 비싸면 운 나쁜 경우 큰 손실이므로, 두 값을 함께 보여 주고 판정은 보수적으로 합니다. 손익분기 확률(시도 비용 ÷ 완제품 가격)도 함께 표시합니다." data-en="It compares both the average expected cost and the 90% case with the finished price. If the 90% case already exceeds the buy price, an unlucky run costs more than just buying, so the verdict is deliberately conservative. The break-even hit chance (cost ÷ buy price) is shown too.">평균 기대비용과 90% 구간 비용을 완제품 가격과 각각 비교합니다. 평균이 싸더라도 90% 구간이 완제품보다 비싸면 운 나쁜 경우 큰 손실이므로 보수적으로 판정합니다.</p></div>
+      <div class="faq-item"><h3 data-ko="계정 정보나 아이템이 서버로 가나요?" data-en="Is my account or item data sent anywhere?">계정 정보나 아이템이 서버로 가나요?</h3><p data-ko="아니요. 계산은 전부 브라우저에서 이뤄지고 입력값은 전송되지 않습니다. 페이지는 같은 사이트의 시세 파일만 읽으며, 방문 수 확인용 GA4 스크립트가 동작합니다. 게임 계정 로그인을 요구하지 않습니다." data-en="No. All calculations run in your browser and inputs are never uploaded. The page reads only the same-site rate file, and GA4 counts visits. It never asks for a game login.">아니요. 계산은 전부 브라우저에서 이뤄지고 입력값은 전송되지 않습니다. 페이지는 같은 사이트의 시세 파일만 읽고, 방문 수 확인용 GA4만 동작합니다.</p></div>
     </section>
 
   </article>

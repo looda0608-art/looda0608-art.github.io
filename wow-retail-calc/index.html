@@ -349,6 +349,23 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
 @media print{.tabs,.ratebar{display:none}.panel{display:block!important}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px}
+.faq-item h3{margin:0;font-size:13.5px;font-weight:700;color:var(--gold-strong);line-height:1.5}
+.faq-item h3::before{content:"Q. ";color:var(--gold);font-weight:700}
+.faq-item p{margin:8px 0 0;font-size:13px;color:#c8bda7;line-height:1.75}
+.p1-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.p1-tbl th,.p1-tbl td{border-top:1px solid rgba(51,43,28,.6);padding:7px 6px;text-align:right;color:#c8bda7}
+.p1-tbl th{font-size:11.5px;color:var(--muted);font-weight:700;border-top:0}
+.p1-tbl th:first-child,.p1-tbl td:first-child{text-align:left}
+.p1-tbl td b{color:var(--gold-strong)}
+.p1-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p1-list{margin:8px 0 0;padding-left:18px;font-size:12.8px;line-height:1.7;color:#c8bda7}
+.p1-list li{margin:4px 0}
+.p1-list a,#wr-guide a{color:#8fb6ff}
+#wr-guide h2{margin-top:22px}
+#wr-guide h2:first-child{margin-top:0}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -692,6 +709,41 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
   </details>
 </section>
 
+<div class="card" id="wr-guide">
+  <h2>💰 예시 — 손님 3명 × 80,000골드, N+1 정산</h2>
+  <p class="desc">한국 본섭 손님팟 표준인 N+1(수행 인원 5명이면 6인분)로 계산한 예시입니다(경비 10,000골드, 탱 1·힐 1·딜 3, 소요 2.5시간).</p>
+  <div class="p1-scroll"><table class="p1-tbl">
+    <thead><tr><th>단계</th><th>계산</th><th>값</th></tr></thead>
+    <tbody>
+      <tr><td>손님이 낸 골드</td><td>80,000 × 3명</td><td>240,000G</td></tr>
+      <tr><td>경비 차감</td><td>240,000 − 10,000</td><td>230,000G</td></tr>
+      <tr><td>N+1 나눗셈</td><td>수행 5명 + 공장 1인분 = 6인분</td><td>1인분 38,333G</td></tr>
+      <tr><td>딜러 · 탱커 · 힐러 1인</td><td>230,000 ÷ 6 (버림)</td><td>각 38,333G</td></tr>
+      <tr><td><b>공장</b></td><td>자기 몫 + 1인분 + 나머지</td><td><b>76,668G</b></td></tr>
+      <tr><td>딜러 시간당</td><td>38,333 ÷ 2.5시간</td><td>약 15,333G/h</td></tr>
+    </tbody>
+  </table></div>
+  <p class="desc">골드는 1골드 단위로 버림하기 때문에 몇 골드가 남습니다. 남은 골드는 공장이 회수하거나 다음 판 경비로 넘기세요. 모집·대기 시간을 소요 시간에 넣어야 시간당 골드가 실제와 맞습니다.</p>
+
+  <h2>🪙 토큰 환산과 경매장 수수료 공식</h2>
+  <ul class="p1-list">
+    <li><b>1만 골드당 원</b> = 토큰 상점가 ÷ (토큰 골드가 ÷ 10,000). 토큰이 380,000골드라면 22,000 ÷ 38 = 578.9원/1만 골드, <b>1골드당 0.0579원</b>입니다.</li>
+    <li><b>30일 게임시간</b> = 토큰 1개 = 380,000골드 = 22,000원. 내 골드 1,000,000골드면 토큰 2.63개, 원화 환산 약 57,895원입니다.</li>
+    <li><b>경매장 실수령</b> = 등록가 × (1 − 0.05). 10,000골드에 팔면 9,500골드가 우편으로 옵니다.</li>
+    <li><b>필요 등록가</b> = 원하는 실수령 ÷ 0.95 (올림). 9,500골드를 받으려면 10,000골드에 올립니다.</li>
+    <li><b>손익분기 등록가</b> = 원가 ÷ 0.95. 원가 8,000골드짜리 물건은 8,421골드 아래로 팔면 손해입니다.</li>
+  </ul>
+  <p class="desc">토큰 시세가 오르면 같은 골드로 살 수 있는 게임시간이 줄어듭니다. 골드로 산 토큰은 되팔 수 없고 게임시간·배틀넷 잔액으로만 바꿀 수 있으며, 골드와 현금의 직접 거래는 블리자드 이용약관 위반으로 계정 제재 대상입니다. 위 원화 환산은 토큰 가격 기준 참고값입니다.</p>
+
+  <h2>📌 기준일과 공식 출처</h2>
+  <p class="desc">기준일: 2026-12-28. 토큰 상점가 22,000원, 경매장 수수료 5%, 2026년 12월 KR 본섭 토큰 시세 36만~40만 골드(12월 11일 사상 최고 405,359골드)는 한밤(12.1) 시즌2 기준입니다. 시세·가격·재료는 모두 직접 입력하는 방식이라 시즌이 바뀌어도 계산식은 그대로입니다. 이 계산기는 블리자드와 무관한 비공식 팬 도구입니다.</p>
+  <ul class="p1-list">
+    <li><a href="https://worldofwarcraft.blizzard.com/ko-kr/" target="_blank" rel="noopener nofollow">월드 오브 워크래프트 공식 홈페이지(블리자드)</a></li>
+    <li><a href="https://develop.battle.net/documentation/world-of-warcraft" target="_blank" rel="noopener nofollow">Battle.net API 문서 — WoW Game Data</a></li>
+    <li><a href="https://www.wowhead.com/" target="_blank" rel="noopener nofollow">Wowhead — 아이템·전문기술 데이터베이스</a></li>
+  </ul>
+</div>
+
 <h2 class="sec">자주 묻는 질문</h2>
 <!-- ideabox:start -->
 <aside class="idb" aria-label="원하는 툴 · 불편한 점 제보">
@@ -779,30 +831,24 @@ h2.sec{font-family:Georgia,"Noto Serif KR",serif;font-size:19px;color:var(--gold
 </script>
 <!-- ideabox:end -->
 <div class="faq">
-  <details>
-    <summary>손님팟(버스) 정산은 어떻게 나누나요?</summary>
+  <div class="faq-item"><h3>손님팟(버스) 정산은 어떻게 나누나요?</h3>
     <p>손님이 낸 골드와 경매 낙찰액을 더한 총액에서 경비(수리·도핑·수수료)를 먼저 빼고, 남은 금액을 수행 인원 기준으로 나눕니다. 기본값은 한국 본섭 표준인 <b>N+1</b>입니다. 예를 들어 손님 3명×80,000골드=240,000골드, 경비 10,000골드, 수행 5명(탱1·힐1·딜3)이면 230,000÷6=38,333골드가 1인당 몫이고, 공장은 남는 골드까지 합쳐 76,668골드를 받습니다(자기 몫 + 1인분). 탱커·힐러 우대를 주면 그 가중치만큼 딜러 몫이 줄어듭니다.</p>
-  </details>
-  <details>
-    <summary>와우 토큰 가격은 얼마이고 골드로 얼마인가요?</summary>
+  </div>
+  <div class="faq-item"><h3>와우 토큰 가격은 얼마이고 골드로 얼마인가요?</h3>
     <p>한국(KR) 지역 토큰은 상점에서 22,000원에 판매되고, 경매장 골드 가격은 블리자드가 지역 단위로 정해 약 20분 간격으로 갱신하며 모든 서버가 같은 값을 씁니다. 2026년 12월 기준 KR 본섭 토큰은 36만~40만 골드대에서 움직였습니다(12월 11일 사상 최고 405,359골드). 시세는 하루에도 수만 골드씩 변하므로 거래 직전 경매장에서 확인해 위 계산기에 넣으세요.</p>
-  </details>
-  <details>
-    <summary>경매장 수수료 5%는 어떻게 계산하나요?</summary>
+  </div>
+  <div class="faq-item"><h3>경매장 수수료 5%는 어떻게 계산하나요?</h3>
     <p>경매장에서 물건이 팔리면 등록가의 5%가 수수료로 빠지고 나머지가 우편으로 들어옵니다. 10,000골드에 팔면 9,500골드가 실수령입니다. 반대로 9,500골드를 손에 넣고 싶다면 9,500÷0.95=10,000골드에 등록해야 하고, 원가 8,000골드짜리 물건의 손익분기 등록가는 8,000÷0.95≈8,421골드입니다.</p>
-  </details>
-  <details>
-    <summary>제작 원가와 판매 손익은 어떻게 비교하나요?</summary>
+  </div>
+  <div class="faq-item"><h3>제작 원가와 판매 손익은 어떻게 비교하나요?</h3>
     <p>재료 수량×단가를 모두 더해 1회 제작 원가를 구하고, 제작 결과 수량으로 나눠 개당 원가를 냅니다. 판매가에서 5% 수수료를 뺀 실수령액이 개당 원가보다 크면 이익입니다. 재료를 그대로 경매장에 파는 것과 완성품으로 만들어 파는 것 중 어느 쪽 실수령이 큰지도 같이 비교해야 하며, 제작 품질(1~5성)과 재료 등급에 따라 결과 수량·원가가 달라집니다.</p>
-  </details>
-  <details>
-    <summary>시간당 골드는 어떻게 계산하나요?</summary>
+  </div>
+  <div class="faq-item"><h3>시간당 골드는 어떻게 계산하나요?</h3>
     <p>한 판에 번 총 골드를 소요 시간(시간)으로 나눈 값입니다. 예를 들어 240,000골드를 2.5시간에 벌었다면 시간당 96,000골드이고, 수행 1인 몫 38,333골드 기준으로는 시간당 약 15,333골드입니다. 대기·모집 시간을 포함해 계산해야 실제 효율이 나옵니다.</p>
-  </details>
-  <details>
-    <summary>한밤(12.1) 시즌2에서도 이 계산기를 쓸 수 있나요?</summary>
+  </div>
+  <div class="faq-item"><h3>한밤(12.1) 시즌2에서도 이 계산기를 쓸 수 있나요?</h3>
     <p>네. 분배·수수료·환산 계산은 확장팩과 무관하게 같은 식이고, 시세·가격·재료는 모두 직접 입력하는 방식이라 시즌이 바뀌어도 그대로 씁니다. 경매장 수수료 5%와 토큰 가격 22,000원은 한밤 기준입니다. 골드를 현금으로 직접 사고파는 행위는 블리자드 이용약관에 위배되므로, 원화 환산은 토큰 기준 참고값으로만 쓰세요.</p>
-  </details>
+  </div>
 </div>
 
     <!-- ADSENSE-HIDE-START: kmong-cta — 애드센스 최종 승인 전 외부 상업 링크(크몽 실무 대행 CTA) 미부착 원칙에 따라 임시 숨김. 삭제 아님(링크·CSS 그대로 보존). 복구: 이 주석의 시작 표시와 아래 'ADSENSE-HIDE-END: kmong-cta' 표시만 지우면 원래 블록이 그대로 되살아납니다. 원래 감싸던 kmong-cta:start / kmong-cta:end 표식은 이 주석 안에 흡수되어 함께 주석 처리됨.

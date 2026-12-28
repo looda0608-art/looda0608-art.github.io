@@ -209,6 +209,21 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 @media print{.ltb{display:none}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="p1-faq-css">
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.faq-item h3{margin:0;font-weight:800;font-size:13.8px;line-height:1.45;color:var(--text)}
+.faq-item h3::before{content:"Q. ";color:var(--gold2);font-weight:800}
+.faq-item .a{margin-top:8px;font-size:13px;line-height:1.72;color:var(--muted)}
+.faq-item .a p{margin:0}
+.p1-tbl{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:6px}
+.p1-tbl th,.p1-tbl td{border-top:1px solid #221c12;padding:7px 8px;text-align:right}
+.p1-tbl th{font-size:11px;color:var(--muted);font-weight:800;border-top:0;padding-top:0}
+.p1-tbl th:first-child,.p1-tbl td:first-child{text-align:left}
+.p1-tbl td:first-child{font-weight:700;color:var(--gold2)}
+.p1-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.p1-list{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--muted)}
+.p1-list a{color:#8fb6ff}
+</style>
 </head>
 <body>
 <header class="top">
@@ -371,28 +386,42 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <div class="ad-slot" data-ad-slot="bottom" hidden aria-hidden="true"></div>
 
-  <section class="faqsec" aria-labelledby="faq-h">
+  <section class="panel" id="ws-summary" aria-labelledby="ws-sum-h">
+  <h2 id="ws-sum-h">📊 한 표로 다시 보기 — 300 · 305 · 308의 DPS와 EP</h2>
+  <p class="desc">본툴 계산기가 2026-12-18 기준으로 내놓은 예시 값입니다. 두 예시 모두 무기 DPS 60 · 전투력 1400 · 치명타 25% · 적중 9% · 특수 공격 비중 45% 조건입니다.</p>
+  <div class="p1-scroll"><table class="p1-tbl">
+    <thead><tr><th>구분</th><th>무기 숙련</th><th>강타 피해</th><th>적중 캡</th><th>기대 DPS</th><th>300 대비 DPS</th><th>300 대비 EP</th></tr></thead>
+    <tbody>
+      <tr><td>한 자루</td><td>300</td><td>65%</td><td>9.0%</td><td>172.5</td><td>—</td><td>—</td></tr>
+      <tr><td>한 자루</td><td>305</td><td>85%</td><td>6.0%</td><td>180.3</td><td>+7.8 (+4.55%)</td><td>+97 AP</td></tr>
+      <tr><td>한 자루</td><td>308</td><td>95%</td><td>5.7%</td><td>184.3</td><td>+11.8 (+6.86%)</td><td>+147 AP</td></tr>
+      <tr><td>쌍수</td><td>300</td><td>65%</td><td>9.0%</td><td>155.8</td><td>—</td><td>—</td></tr>
+      <tr><td>쌍수</td><td>305</td><td>85%</td><td>6.0%</td><td>163.6</td><td>+7.8 (+5.03%)</td><td>+107 AP</td></tr>
+      <tr><td>쌍수</td><td>308</td><td>95%</td><td>5.7%</td><td>167.6</td><td>+11.8 (+7.60%)</td><td>+162 AP</td></tr>
+    </tbody>
+  </table></div>
+  <p class="desc">305→308 구간만 따지면 한 자루 기준 +4.0 DPS(+2.22%), 약 +50 AP입니다. 300→305의 계단(+7.8, +4.55%)이 훨씬 크므로 305를 먼저 맞추고, 308은 남는 장비가 있을 때 노리는 순서가 합리적입니다. 쌍수는 평타 미스가 19% 붙어 1 AP가 바꾸는 DPS가 낮아지므로 EP 이득이 오히려 조금 커집니다.</p>
+</section>
+
+<section class="panel" id="ws-sources" aria-labelledby="ws-src-h">
+  <h2 id="ws-src-h">📌 기준일과 공식 출처</h2>
+  <p class="desc">기준일: 2026-12-18 계산, 2026-12-28 확인. 63레벨 보스(방어 숙련 315) 기준 미스·회피·무막·강타 피해 계수는 블리자드가 공식 확인한 클래식 규칙을 따랐고, 포에버의 종족 특성 변경과 장비 무기 숙련(+1~+4) 수치는 2026-10-26 개발자 노트와 게임 데이터 집계 기준입니다. 실제 게임 내 툴팁이 항상 우선합니다.</p>
+  <ul class="p1-list">
+    <li><a href="https://worldofwarcraft.blizzard.com/ko-kr/" target="_blank" rel="noopener nofollow">월드 오브 워크래프트 공식 홈페이지(블리자드)</a></li>
+    <li><a href="https://develop.battle.net/documentation/world-of-warcraft" target="_blank" rel="noopener nofollow">Battle.net API 문서 — WoW Game Data</a></li>
+    <li><a href="https://www.wowhead.com/" target="_blank" rel="noopener nofollow">Wowhead — 아이템·전문기술 데이터베이스</a></li>
+  </ul>
+</section>
+
+<section class="faqsec" aria-labelledby="faq-h">
     <h2 id="faq-h">❓ 자주 묻는 질문</h2>
-    <details open>
-      <summary>무기 숙련 305와 308은 얼마나 차이나요?</summary>
-      <div class="a"><p>63레벨 보스 기준으로 305에서 308로 가면 강타 피해가 85%에서 95%로 10%p 오르고, 미스·회피·무막이 각각 0.3%p 내려가며 적중 캡은 6.0%에서 5.7%로 내려갑니다. 기본 조건(무기 DPS 60·전투력 1400·치명타 25%·적중 9%)에서 DPS 차이는 180.3에서 184.3(+4.0, +2.22%)이고, 300에서 305로 갈 때의 +7.8(+4.55%)보다 작습니다.</p></div>
-    </details>
-    <details>
-      <summary>포에버에서 무기 숙련 305는 어떻게 올리나요?</summary>
-      <div class="a"><p>포에버에서는 종족 무기 전문화가 없어져 종족 보너스로는 올릴 수 없습니다. 60레벨 기본 상한 300까지만 무기를 쓰며 채우고, 그 위 5점은 무기 숙련이 붙은 장비(+1~+4)를 여러 부위에서 합쳐 채웁니다. 클래식에서 +7이던 에지마스터의 손보호대는 포에버에서 +1로 줄었습니다.</p></div>
-    </details>
-    <details>
-      <summary>무기 숙련 300이면 적중은 몇 % 맞춰야 하나요?</summary>
-      <div class="a"><p>63레벨 레이드 보스 상대 특수 공격 기준으로, 300에서는 미스 8%에 게임이 장비·특성의 적중 첫 1%를 무시하는 규칙이 붙어 적중 캡이 9%입니다. 305가 되면 그 무시가 사라져 캡이 6%로 내려가고, 305~308에서는 1점마다 0.1%p씩 더 내려갑니다.</p></div>
-    </details>
-    <details>
-      <summary>쌍수 무기도 305가 기준인가요?</summary>
-      <div class="a"><p>네. 무기 종류마다 숙련이 따로 있어도 63레벨 보스 상대 강타 피해와 적중 캡의 계단은 같습니다. 다만 쌍수는 평타 미스가 +19% 붙어 평타 비중이 낮아지고 1 전투력이 바꾸는 DPS도 낮아지므로, 같은 조건에서 300→305의 EP 이득은 한 자루(+97 AP)보다 쌍수(+107 AP)가 조금 더 큽니다.</p></div>
-    </details>
-    <details>
-      <summary>탱커도 무기 숙련 305와 방어 숙련 440을 같이 봐야 하나요?</summary>
-      <div class="a"><p>탱커는 방어 숙련 440으로 63레벨 보스의 치명타를 0%로 만드는 것이 먼저이고, 그다음이 무기 숙련과 적중입니다. 방어 숙련 440을 맞춘 뒤에도 적중이 캡(305면 6%)에 못 미치면 어그로 유지가 흔들리므로 두 값을 함께 보고 장비를 고르세요. 방어 숙련 계산은 <a href="/wow-forever-spec-cut/">탱커 102.4%·적중 컷 계산기</a>에서 이어집니다.</p></div>
-    </details>
+    <div class="faq-item"><h3>무기 숙련 305와 308은 얼마나 차이나요?</h3><div class="a"><p>63레벨 보스 기준으로 305에서 308로 가면 강타 피해가 85%에서 95%로 10%p 오르고, 미스·회피·무막이 각각 0.3%p 내려가며 적중 캡은 6.0%에서 5.7%로 내려갑니다. 기본 조건(무기 DPS 60·전투력 1400·치명타 25%·적중 9%)에서 DPS 차이는 180.3에서 184.3(+4.0, +2.22%)이고, 300에서 305로 갈 때의 +7.8(+4.55%)보다 작습니다.</p></div></div>
+    <div class="faq-item"><h3>포에버에서 무기 숙련 305는 어떻게 올리나요?</h3><div class="a"><p>포에버에서는 종족 무기 전문화가 없어져 종족 보너스로는 올릴 수 없습니다. 60레벨 기본 상한 300까지만 무기를 쓰며 채우고, 그 위 5점은 무기 숙련이 붙은 장비(+1~+4)를 여러 부위에서 합쳐 채웁니다. 클래식에서 +7이던 에지마스터의 손보호대는 포에버에서 +1로 줄었습니다.</p></div></div>
+    <div class="faq-item"><h3>무기 숙련 300이면 적중은 몇 % 맞춰야 하나요?</h3><div class="a"><p>63레벨 레이드 보스 상대 특수 공격 기준으로, 300에서는 미스 8%에 게임이 장비·특성의 적중 첫 1%를 무시하는 규칙이 붙어 적중 캡이 9%입니다. 305가 되면 그 무시가 사라져 캡이 6%로 내려가고, 305~308에서는 1점마다 0.1%p씩 더 내려갑니다.</p></div></div>
+    <div class="faq-item"><h3>쌍수 무기도 305가 기준인가요?</h3><div class="a"><p>네. 무기 종류마다 숙련이 따로 있어도 63레벨 보스 상대 강타 피해와 적중 캡의 계단은 같습니다. 다만 쌍수는 평타 미스가 +19% 붙어 평타 비중이 낮아지고 1 전투력이 바꾸는 DPS도 낮아지므로, 같은 조건에서 300→305의 EP 이득은 한 자루(+97 AP)보다 쌍수(+107 AP)가 조금 더 큽니다.</p></div></div>
+    <div class="faq-item"><h3>탱커도 무기 숙련 305와 방어 숙련 440을 같이 봐야 하나요?</h3><div class="a"><p>탱커는 방어 숙련 440으로 63레벨 보스의 치명타를 0%로 만드는 것이 먼저이고, 그다음이 무기 숙련과 적중입니다. 방어 숙련 440을 맞춘 뒤에도 적중이 캡(305면 6%)에 못 미치면 어그로 유지가 흔들리므로 두 값을 함께 보고 장비를 고르세요. 방어 숙련 계산은 <a href="/wow-forever-spec-cut/">탱커 102.4%·적중 컷 계산기</a>에서 이어집니다.</p></div></div>
+  
+    <div class="faq-item"><h3>숙련(Expertise) 스탯과 무기 숙련은 같은 건가요?</h3><div class="a"><p>다릅니다. 무기 숙련은 미스·회피·무막 확률과 강타(글랜싱) 피해를 바꾸는 값이고, 포에버의 새 능력치 숙련(Expertise)은 상대의 회피·무막 확률을 낮추는 별개 스탯입니다. 이름이 비슷해 헷갈리기 쉬우니 툴팁의 표기를 확인하세요.</p></div></div>
   </section>
 
   <!-- ideabox:start -->
