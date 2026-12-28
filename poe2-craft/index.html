@@ -733,6 +733,10 @@ a{color:var(--brass-hi)}
 #panel-guide .ilvlguard.ok{color:#8fd3b8;background:#18261f}
 #panel-guide .mf-ver{color:var(--ink2)}
 
+/* 상단 헤더 전체 툴 버튼 */
+.v4home{margin-left:auto;flex:none;display:inline-flex;align-items:center;border:1.5px solid var(--brass-lo);border-radius:999px;background:var(--slab);color:var(--brass-hi);padding:5px 12px;min-height:34px;font:700 .8rem/1 var(--sans-dk);text-decoration:none;white-space:nowrap}
+.v4home:hover{border-color:var(--brass);background:var(--slab2)}
+.v4home:focus-visible{outline:3px solid var(--brass-hi);outline-offset:2px}
 /* ── 상단 통합 바 ── */
 .v4top{position:sticky;top:0;z-index:70;background:rgba(18,16,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--seam);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .v4top-in{max-width:1320px;margin:0 auto;padding:9px 16px 7px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
@@ -872,6 +876,8 @@ a{color:var(--brass-hi)}
 
 @media (max-width:640px){
   .v4top{position:static}
+  .v4auto .v4home{order:1;min-height:28px;padding:3px 10px;font-size:.72rem}
+  .v4auto .v4auto-msg{order:2}
   .v4top-in{padding:6px 10px 4px;gap:5px 10px}
   .v4brand{gap:6px;flex:1 1 100%}
   .v4brand-ic{width:24px;height:24px;padding:2px;border-radius:6px}
@@ -1180,6 +1186,7 @@ a{color:var(--brass-hi)}
   <div class="v4auto">
     <button type="button" class="v4switch" id="v4AutoBtn" role="switch" aria-checked="false"><span class="v4rail" aria-hidden="true"></span>Alt+Tab 클립보드 자동 읽기</button>
     <span class="v4auto-msg" id="v4AutoMsg" role="status" aria-live="polite">게임에서 Ctrl+C 한 뒤 이 창으로 돌아오면 지금 보이는 탭에 아이템 텍스트를 넣어요. 켤 때 한 번 권한을 묻습니다. (권한이 막히면 아래 수동 붙여넣기)</span>
+    <a class="v4home" href="/">← 전체 툴</a>
   </div>
 </header>
 
