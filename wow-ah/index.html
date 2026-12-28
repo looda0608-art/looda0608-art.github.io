@@ -538,6 +538,42 @@ html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
 #dpBreakCard{scroll-margin-top:84px}
 @media (min-width:720px){ #tab-doping .dp-cls-grid{grid-template-columns:repeat(9,1fr)} }
 @media (max-width:400px){ #tab-doping .dp-optrow .dp-fire{font-size:10.5px;padding:4px 7px} }
+
+/* ==== 2026-12-28 업그레이드: 힐러 음식 택1 + 에코 7종 카드 ==== */
+#tab-doping .dp-healfood{margin-top:9px;padding:8px 9px 9px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}
+#tab-doping .dp-healfood .hd{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:-.01em;line-height:1.3}
+#tab-doping .dp-healfood .hd small{display:block;font-weight:500;color:var(--muted);font-size:10.5px;margin-top:1px;letter-spacing:0}
+#tab-doping .dp-foodopts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+#tab-doping .dp-foodopt{position:relative;text-align:left;min-height:62px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;cursor:pointer;line-height:1.2}
+#tab-doping .dp-foodopt.on{border-color:#6a5722;background:#221c0d}
+#tab-doping .dp-foodopt .nm{display:block;font-size:13px;font-weight:800;padding-right:46px;letter-spacing:-.01em}
+#tab-doping .dp-foodopt .ef{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+#tab-doping .dp-foodopt .pr{display:block;font-size:12px;font-weight:800;color:var(--gold2);margin-top:3px;line-height:1.2}
+#tab-doping .dp-foodopt .pr b{display:block;font-size:12.5px;font-weight:800;color:var(--gold2)}
+#tab-doping .dp-foodopt .pr small{display:block;font-size:10px;font-weight:600;color:var(--muted);margin-top:1px}
+#tab-doping .dp-foodopt.none .pr{color:var(--warn);font-weight:700}
+#tab-doping .dp-foodopt .sel{position:absolute;right:5px;top:5px;font-size:9.5px;font-weight:900;background:var(--gold);color:#1a1405;border-radius:5px;padding:1px 4px;white-space:nowrap}
+#tab-doping .dp-healfood .note{font-size:10.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+#tab-doping .dp-healfood .note b{color:var(--text)}
+#tab-doping .dp-eko-intro{font-size:11.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+#tab-doping .dp-eko-intro b{color:var(--text)}
+#tab-doping .dp-ekolist{margin-top:6px;border-top:1px solid var(--line2)}
+#tab-doping .dp-ekorow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px dashed #1a2638}
+#tab-doping .dp-ekorow:last-child{border-bottom:0}
+#tab-doping .dp-ekorow .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+#tab-doping .dp-ekorow .use{font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 5px;background:#16233a;border:1px solid var(--line2);color:#9fc3f5;white-space:nowrap}
+#tab-doping .dp-ekorow .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+#tab-doping .dp-ekorow .sub b{color:var(--gold2);font-weight:700}
+#tab-doping .dp-ekorow .sub .en{font-size:10px;color:var(--muted);font-weight:600;opacity:.85}
+#tab-doping .dp-ekorow .pr{text-align:right;white-space:nowrap}
+#tab-doping .dp-ekorow .pr b{display:block;font-size:13.5px;font-weight:800}
+#tab-doping .dp-ekorow .pr small{display:block;font-size:10.5px;color:var(--muted)}
+#tab-doping .dp-ekorow .pr .warn{color:var(--warn);font-weight:800;font-size:11.5px}
+#tab-doping .dp-ekorow.miss .nm{opacity:.6}
+@media (max-width:360px){
+  #tab-doping .dp-ekorow .nm{font-size:12.5px}
+  #tab-doping .dp-foodopt .nm{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -795,6 +831,11 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <section class="dp-card" id="dpSwapCard">
         <h2>🔁 자동 최저가 스왑 <small>같은 효과면 싼 쪽</small></h2>
         <div id="dpSwapIn"></div>
+      </section>
+
+      <section class="dp-card" id="dpEkoCard">
+        <h2>❄️ 에코 7종 → 부적 시세 <small>여명의 설원 교환 재료</small></h2>
+        <div id="dpEkoIn"></div>
       </section>
 
       <section class="dp-card" id="dpBreakCard">
@@ -1818,7 +1859,7 @@ ADSENSE-HIDE-END: kmong-cta -->
 
 var FALLBACK = window.WOW_DOPING_SNAPSHOT || null;
 var DATA_URL = "data/forever-kr.json", NAME_URL = "data/items-ko.json";
-var REVIEW_DATE = "2026-12-27";
+var REVIEW_DATE = "2026-12-28";
 
 var HOUSES = [
   {key:"pvp:alliance",   realm:"pvp", faction:"alliance",   label:"PvP 얼라이언스", short:"PvP 얼라"},
@@ -1920,7 +1961,15 @@ var C = {
   '12404':{k:'stone', e:'날무기 공격력 +8 · 30분 · 죽어도 유지 (둔기·지팡이는 무게추)'},
   '12643':{k:'stone', e:'둔기·지팡이 피해 +8 · 30분 · 죽어도 유지'},
   '18262':{k:'stone', e:'근접 무기 치명타 +2% · 30분 · 죽어도 유지'},
-  '7676':{k:'tea', e:'기력 100 즉시 회복 · 5분 쿨 · 도적·드루이드'}
+  '7676':{k:'tea', e:'기력 100 즉시 회복 · 5분 쿨 · 도적·드루이드'},
+  /* 여명의 설원 에코 7종 (의술사 마우아리 3:3 교환 재료 · 경매장 거래) */
+  '12430':{k:'eko', e:'→ 돌풍의 부적 (공격 속도 +3% · 20초)'},
+  '12431':{k:'eko', e:'→ 마력의 부적 (힘 +30 · 30분)'},
+  '12432':{k:'eko', e:'→ 불꽃의 부적 (화염 저항 +15 · 10분)'},
+  '12433':{k:'eko', e:'→ 계략의 부적 (지능 +30 · 30분)'},
+  '12434':{k:'eko', e:'→ 냉기의 부적 (냉기 저항 +15 · 10분)'},
+  '12435':{k:'eko', e:'→ 회피의 부적 (회피 +5% · 10초)'},
+  '12436':{k:'eko', e:'→ 힘의 부적 (전투력 +40 · 10분)'}
 };
 
 /* 치명타 2% 비약 5종 — 치명타 보너스는 하나만 적용 */
@@ -1941,6 +1990,16 @@ var FOOD_GROUPS = {
 };
 /* 화주 동급(전투력 +35 · 30분) */
 var FIREWATER = ['12820','246948'];
+/* 여명의 설원 에코 7종 — 눈망루 마을 의술사 마우아리에게 에코 3개 → 부적 3개 (Wowhead Forever 1.60.1 · azeroth.wiki · 퀘스트 4801~4807) */
+var EKO = [
+  {id:'12431', juju:'마력의 부적', en:'Juju Power',  eff:'힘 +30 · 30분',       use:'근딜·탱커'},
+  {id:'12436', juju:'힘의 부적',   en:'Juju Might',  eff:'전투력 +40 · 10분',    use:'근딜·탱커·냥꾼'},
+  {id:'12433', juju:'계략의 부적', en:'Juju Guile',  eff:'지능 +30 · 30분',      use:'캐스터·힐러'},
+  {id:'12430', juju:'돌풍의 부적', en:'Juju Flurry', eff:'공격 속도 +3% · 20초', use:'근딜'},
+  {id:'12432', juju:'불꽃의 부적', en:'Juju Ember',  eff:'화염 저항 +15 · 10분', use:'생존'},
+  {id:'12434', juju:'냉기의 부적', en:'Juju Chill',  eff:'냉기 저항 +15 · 10분', use:'생존'},
+  {id:'12435', juju:'회피의 부적', en:'Juju Escape', eff:'회피 +5% · 10초',      use:'탱커'}
+];
 
 /* 도핑학개론 2·3·4편 + Wowhead 포에버 특성 가이드(12/9) 기준 특성별 세트 */
 var CLASSES = [
@@ -1968,7 +2027,7 @@ var SPECS = {
     food:'sta20', weapon:'20750', potion:'13455', recover:'13444', rune:true, rum:true,
     full:['12217','12820','10646','9088','13446']},
   pal_holy:{cls:'paladin', name:'신성', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
-    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    food:'heal44', foodAlt:'spirit20', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
     full:['250949']},
   dru_cat:{cls:'druid', name:'야성(표범)', role:'근딜', crit:'pair', core:[], basicElix:[], flask:'13510', nature:'274274',
     food:'agi20', weapon:'12643', potion:'250943', recover:'13444', rune:true, rum:false,
@@ -1980,7 +2039,7 @@ var SPECS = {
     food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
     full:['250341']},
   dru_resto:{cls:'druid', name:'회복', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
-    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    food:'heal44', foodAlt:'spirit20', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
     full:['250949']},
   rogue:{cls:'rogue', name:'도적', role:'근딜', crit:'pair', core:[], basicElix:[], flask:'13510', nature:'274275',
     food:'agi20', weapon:'12404', fullWeapon:'18262', dualDefault:true, potion:'250943', recover:'13446', rune:false, rum:false,
@@ -1998,7 +2057,7 @@ var SPECS = {
     food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
     full:['250341']},
   priest_heal:{cls:'priest', name:'신성·수양', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
-    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    food:'heal44', foodAlt:'spirit20', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
     full:['250949']},
   sham_ele:{cls:'shaman', name:'정기', role:'캐스터', crit:'cheap', core:['13454'], basicElix:['250343'], flask:'13512',
     food:'sp28', weapon:'20750', potion:'250937', recover:'13444', rune:true, rum:false,
@@ -2007,7 +2066,7 @@ var SPECS = {
     food:'crit1', weapon:'12404', fullWeapon:'18262', potion:'250943', recover:'13444', rune:true, rum:false,
     full:['250341','12217','12820','10646','247755','5206','8956'], fullElix:['250329']},
   sham_resto:{cls:'shaman', name:'복원', role:'힐러', crit:'cheap', core:['250333'], basicElix:['250341'], flask:'13511',
-    food:'heal44', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
+    food:'heal44', foodAlt:'spirit20', weapon:'20747', potion:null, recover:'13444', rune:true, rum:false,
     full:['250949']}
 };
 var PRESETS = {
@@ -2028,7 +2087,7 @@ var FULL_CAT = {'250341':'elixir', '250949':'combat', '13446':'combat'};
 
 /* ---------- state ---------- */
 var S = { realm:'pvp', faction:'alliance', house:null, cls:'warrior', spec:'war_dps', preset:'basic', hours:2, wipes:0, fire:false,
-          dual:false, eng:false, hyjal:false, weave:false, critPin:null, unchecked:{} };
+          dual:false, eng:false, hyjal:false, weave:false, critPin:null, spiritFood:false, unchecked:{} };
 function setHouse(){ S.house = S.realm + ':' + S.faction; }
 var ITEMS = null, META = null;
 var MODE = "loading";       /* loading | live | fallback | error */
@@ -2137,11 +2196,13 @@ function buildRows(specId, preset){
   /* 영약 (하이잘·지하굴 토글이면 자연 영약으로 교체) */
   if(!min) add(flaskId, 'flask');
 
-  /* 음식(동급 최저가 자동) + 술 */
-  var fg = FOOD_GROUPS[sp.food];
+  /* 음식(동급 최저가 자동) + 술 — 힐러는 현자의 차 ↔ 사악한 스무디 택1 */
+  var foodKey = (sp.foodAlt && S.spiritFood) ? sp.foodAlt : sp.food;
+  var fg = FOOD_GROUPS[foodKey];
   var fp = pickCheapest(fg, hk);
-  if(fp) add(fp.id, 'food', {badge:(fp.id!==fg[0]) ? '🔁 동급 최저가' : '', badgeCls:'swap'});
-  else add(fg[0], 'food');
+  var fBadge = (foodKey !== sp.food) ? '힐러 대체' : ((fp && fp.id!==fg[0]) ? '🔁 동급 최저가' : '');
+  if(fp) add(fp.id, 'food', {badge:fBadge, badgeCls:'swap'});
+  else add(fg[0], 'food', {badge:fBadge, badgeCls:'swap'});
   if(sp.rum) add('21151', 'food');
 
   /* 무기 강화 (풀 도핑에는 풀 전용 무기 강화가 있으면 교체) */
@@ -2287,6 +2348,7 @@ function syncOptRow(){
   if(hasBomb) h += optBtn('eng', S.eng, '기계공학', '켜야 풀 도핑에 고블린 공병 폭탄이 들어갑니다 — 기계공학 전용 품목');
   if(sp.nature) h += optBtn('hyjal', S.hyjal, '하이잘 영약', '켜면 영약이 자연 영약으로 바뀝니다 — 추가 효과는 하이잘 산·하이잘 정상·지하굴에서만 켜짐');
   if(sp.cls === 'hunter') h += optBtn('weave', S.weave, '근접 위빙', '냥꾼 근접 위빙: 켜면 풀 도핑에 용숨결 칠리를 넣습니다 — 근접전에 들어갈 때만');
+  if(sp.foodAlt) h += optBtn('spiritfood', S.spiritFood, '사악한 스무디', '켜면 힐러 음식이 현자의 차(치유량 +44) 대신 사악한 스무디(정신력 +20)로 바뀝니다 — 둘 다 15분·마나 3525 회복, 음식(잘 먹음) 한 칸이라 택1');
   var dis = (S.preset === 'min');
   h += '<button type="button" class="dp-fire'+(S.fire && !dis ? ' on' : '')+(dis ? ' dp-dis' : '')+'" id="dpFireBtn" data-dp-opt="fire" aria-pressed="'+(S.fire && !dis)+'" title="'+(dis ? '양심 프리셋에는 적용되지 않습니다 (기본·풀에서)' : '오닉시아 기믹: 상급 화염 보호 물약 ×2')+'"'+(dis ? ' disabled' : '')+'><span class="box"></span>화염보호 ×2</button>';
   box.innerHTML = h;
@@ -2337,6 +2399,7 @@ function renderList(rows, t){
         '<span class="sub">'+esc(r.effect)+'</span></span>'+
         '<span class="pr">'+right+'</span></label>';
     });
+    if(cat.k === 'food') html += healFoodHTML();
     html += '</div>';
   });
   if(t.miss > 0){
@@ -2489,8 +2552,47 @@ function footHTML(){
     : (MODE === 'fallback' ? '내장 스냅샷(실시간 시세 불러오기 실패) · <b>' + esc(META.updatedKst||'-') + ' KST</b>'
     : '시세 없음');
   return '데이터: ' + src + ' · 최종 검토일 <b>' + REVIEW_DATE + '</b> · 기준 패치 <b>12/11</b> 비약 1h · <b>12/22</b> 용숨결 칠리 주문력 계수 제거(데이터마이닝) · ' +
-    '출처 <b>도핑학개론 2~4편</b> · Wowhead 포에버 특성 가이드 · wowcalc·foreverwiki · 참고용(최저가·물량은 실제 체결가와 다를 수 있음) · ' +
+    '출처 <b>도핑학개론 2~4편</b> · Wowhead 포에버 특성 가이드 · 에코 7종 Wowhead Forever 1.60.1 · wowcalc·foreverwiki · 참고용(최저가·물량은 실제 체결가와 다를 수 있음) · ' +
     '정산은 <a href="/wow-calc/">wow-calc 「도핑 항목」</a> 탭.';
+}
+
+function healFoodHTML(){
+  var sp = SPECS[S.spec];
+  if(sp.role !== '힐러' || !sp.foodAlt) return '';
+  var hk = S.house, q = S.hours * 4, cur = S.spiritFood ? 'spirit20' : 'heal44';
+  var opts = [
+    {key:'heal44',   id:'249870', nm:'현자의 차',     ef:'치유량 +44 · 15분'},
+    {key:'spirit20', id:'249876', nm:'사악한 스무디', ef:'정신력 +20 · 15분'}
+  ];
+  var h = '<div class="dp-healfood" id="dpHealFood"><div class="hd">🍵 힐러 음식 택1 <small>카드를 누르면 그 음식으로 바뀜 · 둘 다 마나 3525 회복 · 음식(잘 먹음) 1칸</small></div><div class="dp-foodopts">';
+  opts.forEach(function(o){
+    var u = price(o.id, hk), on = (o.key === cur), has = qtyAt(o.id, hk);
+    var prHtml = (u == null) ? '매물 없음' : '<b>' + fmt(u * q) + '</b><small>×' + q + ' · 개당 ' + fmt(u) + '</small>';
+    h += '<button type="button" class="dp-foodopt' + (on ? ' on' : '') + (u == null ? ' none' : '') + '" data-dp-food="' + o.key + '" aria-pressed="' + on + '">' +
+         (on ? '<span class="sel">✓ 선택됨</span>' : '') +
+         '<span class="nm">' + esc(o.nm) + '</span><span class="ef">' + esc(o.ef) + '</span>' +
+         '<span class="pr">' + prHtml + '</span></button>';
+  });
+  h += '</div><p class="note">둘 다 15분 · 마나 3525 회복 · 음식(잘 먹음) 버프 한 칸을 같이 써서 <b>같이 못 먹고 하나만</b>. 정신력은 마나 재생에 보탬이 되고, 사제는 특성 <b>영적 지도력</b>(5/5)으로 정신력의 최대 25%가 치유량으로 환산됩니다(정신력 +20 → 최대 치유량 +5). 치유량이 바로 필요하면 현자의 차, 장기전 마나가 빠듯하면 사악한 스무디.</p></div>';
+  return h;
+}
+function renderEko(){
+  var box = $('dpEkoIn'); if(!box) return;
+  if(!ITEMS){ box.innerHTML = '<div class="dp-empty">' + (MODE === 'error' ? '시세를 불러오지 못했습니다.' : '시세를 불러오는 중입니다…') + '</div>'; return; }
+  var html = '';
+  html += '<p class="dp-eko-intro">여명의 설원 <b>눈망루 마을</b>의 의술사 마우아리에게 <b>에코 3개 → 부적 3개</b>로 바꿉니다(선행 퀘스트 <b>마우아리의 부적</b>). 부적은 획득 시 귀속(거래 불가)이라 경매장엔 <b>에코만</b> 팔림.</p>';
+  html += '<div class="dp-ekolist">';
+  EKO.forEach(function(e){
+    var it = ITEMS[e.id], unit = price(e.id, S.house), has = qtyAt(e.id, S.house);
+    var nm = it ? it.n : ('아이템 #' + e.id);
+    var right = (unit == null) ? '<span class="warn">매물 없음</span><small>—</small>'
+      : '<b>' + fmt(unit) + '</b><small>물량 ' + has + '개</small>';
+    html += '<div class="dp-ekorow' + (unit == null ? ' miss' : '') + '" data-eko="' + e.id + '"><div><span class="nm">' + esc(nm) + ' <span class="use">' + esc(e.use) + '</span></span>' +
+            '<span class="sub">→ <b>' + esc(e.juju) + '</b> <span class="en">' + esc(e.en) + '</span> ' + esc(e.eff) + '</span></div><div class="pr">' + right + '</div></div>';
+  });
+  html += '</div>';
+  html += '<p class="dp-note">에코 3개가 부적 3개로 바뀌니 <b>에코 1개 가격 = 부적 1개 원가</b>입니다. 부적 하나마다 1분 쿨 · 일부는 같은 계열 버프와 겹치지 않습니다(예: 계략의 부적 ↔ 지능의 오라, Wowhead 주석). 출처: Wowhead Forever 1.60.1 · azeroth.wiki 한국어명 (퀘스트 4801~4807).</p>';
+  box.innerHTML = html;
 }
 
 /* ---------- 렌더: 마스터 ---------- */
@@ -2501,6 +2603,7 @@ function renderDynamic(){
   renderList(rows, t);
   renderSwap();
   renderBreak();
+  renderEko();
   $('dpCopyText').textContent = copyText(rows, t);
   $('dpFoot').innerHTML = footHTML();
 }
@@ -2512,6 +2615,7 @@ function renderAll(){
     $('dpListIn').innerHTML = '<div class="dp-empty">' + (MODE === 'error' ? '시세를 불러오지 못했습니다. 위의 <b>다시 불러오기</b>를 눌러 주세요.' : '시세를 불러오는 중입니다…') + '</div>';
     $('dpSwapIn').innerHTML = '';
     $('dpBreakOut').innerHTML = '';
+    var ek0 = $('dpEkoIn'); if(ek0) ek0.innerHTML = '<div class="dp-empty">' + (MODE === 'error' ? '시세를 불러오지 못했습니다.' : '시세를 불러오는 중입니다…') + '</div>';
     $('dpCopyText').textContent = '';
     $('dpFoot').innerHTML = footHTML();
     return;
@@ -2605,6 +2709,7 @@ if(root){
     }
     if(t.dataset.dpPreset){ S.preset = t.dataset.dpPreset; S.unchecked = {}; renderAll(); return; }
     if(t.dataset.dpHour){ S.hours = +t.dataset.dpHour; renderAll(); return; }
+    if(t.dataset.dpFood){ S.spiritFood = (t.dataset.dpFood === 'spirit20'); renderAll(); return; }
     if(t.dataset.dpCrit){ if(S.critPin === t.dataset.dpCrit) S.critPin = null; else S.critPin = t.dataset.dpCrit; S.unchecked = {}; renderAll(); return; }
     if(t.dataset.dpOpt){
       var ok = t.dataset.dpOpt;
@@ -2613,6 +2718,7 @@ if(root){
       else if(ok === 'eng') S.eng = !S.eng;
       else if(ok === 'hyjal') S.hyjal = !S.hyjal;
       else if(ok === 'weave') S.weave = !S.weave;
+      else if(ok === 'spiritfood') S.spiritFood = !S.spiritFood;
       renderAll(); return;
     }
     if(t.id === 'dpJumpBreak'){ var bc = $('dpBreakCard'); if(bc) bc.scrollIntoView({behavior:'smooth', block:'start'}); return; }
