@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <!-- 단독 실행 파일: 이 파일 안의 스크립트·스타일만 쓰고 외부 요청은 CSP로 막는다(라이브 병합본은 GA4·AdSense만 허용). 아이템 텍스트는 서버로 보내지 않는다. -->
 <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google-analytics.com https://*.doubleclick.net https://adservice.google.com https://www.google.com https://tpc.googlesyndication.com https://adtrafficquality.google https://*.adtrafficquality.google; style-src &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: https://*.google-analytics.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://www.google.com https://adtrafficquality.google https://*.adtrafficquality.google; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google.com https://adtrafficquality.google https://*.adtrafficquality.google https://adservice.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://tpc.googlesyndication.com https://www.google.com https://*.google-analytics.com https://adtrafficquality.google https://*.adtrafficquality.google; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
-<meta name="description" content="POE2 1.0.1 아이템 감별기 정식판 v5.3. 아이템을 Ctrl+C로 복사해 붙여넣으면 내 템 평가표가 맨 위에 크게 나오고, poe2db.tw/kr 1.0·1.0.1 원문 기준 무기 8종·장신구 3종 티어 대조·부위별 기본 체크리스트 자동 전환·0·1·2순위 공통 기준 배지·착용템 핀 고정 연속 비교·Alt+Tab 자동 읽기를 지원합니다. 시세·교체 유불리는 판단하지 않으며 인게임 직접 실측 아님.">
+<meta name="description" content="POE2 1.0.1 아이템 감별기 정식판 v6. 아이템을 Ctrl+C로 복사해 붙여넣으면 내 템 평가표가 맨 위에 크게 나오고, poe2db.tw/kr 1.0·1.0.1 원문 기준 무기 8종·장신구 3종 티어 대조·부위별 기본 체크리스트 자동 전환·0·1·2순위 공통 기준 배지·착용템 핀 고정 연속 비교·Alt+Tab 자동 읽기를 지원합니다. 시세·교체 유불리는 판단하지 않으며 인게임 직접 실측 아님.">
 <meta name="theme-color" content="#12100d">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/poe2-item-eval/">
@@ -36,7 +36,7 @@
   gtag('config', 'G-T49T0RE5WC', { page_location: location.origin + location.pathname });
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"POE2 아이템 감별기","url":"https://loodatools.com/poe2-item-eval/","applicationCategory":"GameApplication","operatingSystem":"Web (Windows, macOS, Linux, Android, iOS)","inLanguage":"ko","browserRequirements":"Runs in any modern browser. No sign-up, no install, no upload, no external library.","description":"붙여넣은 아이템의 내 템 평가표, 부위별 공통 기준 배지, poe2db 1.0·1.0.1 원문 기준 티어 대조(무기 8종·장신구 3종), 착용템 핀 고정 비교와 줄 단위 차이표를 보여 주는 무료 웹 도구입니다. 인게임 직접 실측 아님.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"featureList":["Ctrl+C 텍스트 붙여넣기만으로 판독 — 설치·로그인·계정 연동 없음","한국어(카카오게임즈) 형식과 영문 클라이언트 문구(기존 무기 5종)를 읽어요 — 신규 무기 3종·장신구 3종은 한국어 문구만 · Ctrl+Alt+C 고급 복사도 지원","내 템 평가표 — 내가 켠 기준(생명력·원소저항·정신력 등)을 몇 개 채웠는지 카드 맨 위에 표시","부위별 기본 체크리스트 자동 전환 · 공통 인기 옵션 0·1·2순위 배지(참고 기준 초안)","poe2db 1.0·1.0.1 원문 티어 대조 — 무기 8종·장신구 3종(인게임 직접 실측 아님) · 방어구는 참고 기준 초안","착용템 핀 고정 연속 비교 · 줄 단위 차이표 · 복합 속성 두 줄 결합 매칭","거래소 검색 링크와 조건 텍스트 복사(실험 기능) · 모바일 지원"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"웹툴 허브","item":"https://loodatools.com/"},{"@type":"ListItem","position":2,"name":"POE2 아이템 감별기","item":"https://loodatools.com/poe2-item-eval/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"게임에서 아이템을 어떻게 복사하나요?","acceptedAnswer":{"@type":"Answer","text":"인벤토리나 창고에서 아이템 위에 커서를 올린 채 Ctrl+C를 누르면 아이템 정보가 텍스트로 클립보드에 담깁니다. 이 페이지에 Ctrl+V로 붙여넣으면 됩니다. Ctrl+Alt+C(고급 아이템 정보)로 복사하면 수치 범위와 접두·접미 표시까지 함께 들어오고, 판독기는 두 형식을 모두 읽습니다."}},{"@type":"Question","name":"이 도구는 무엇을 보여 주나요?","acceptedAnswer":{"@type":"Answer","text":"붙여넣은 아이템의 「내 템 평가표」(내가 켠 기준을 몇 개 채웠는지), 부위별 공통 인기 옵션 배지(0·1·2순위 참고 기준 초안), poe2db 원문 기준 티어 대조(무기 8종·장신구 3종), 착용템과 새 템의 줄 단위 차이표를 보여 줍니다. 가격·시세는 말하지 않고 교체 유불리도 판단하지 않습니다."}},{"@type":"Question","name":"티어 대조는 무엇을 기준으로 하나요?","acceptedAnswer":{"@type":"Answer","text":"무기 8종(셉터·육척봉·양손 검·활·한손 철퇴·마법봉·지팡이·쇠뇌)과 장신구 3종(목걸이·반지·허리띠)은 poe2db.tw/kr 1.0·1.0.1 원문(ModsView)의 티어 표와 대조합니다(인게임 직접 실측 아님). 방어구 4부위는 속성 변형이 25종이라 티어 표 연계에서 빠져 있고 참고 기준 초안 표로만 계산합니다."}},{"@type":"Question","name":"착용템과 비교하려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"착용 중인 템을 붙여넣고 「내 착용템으로 핀 고정」을 누른 뒤 비교할 템을 붙여넣으면 줄 단위 차이표가 나옵니다. 핀 고정한 템은 자기 부위 기준 스냅샷으로 계속 평가되고, 비교 템을 비워도 핀 기준이 유지됩니다."}},{"@type":"Question","name":"붙여넣은 아이템 정보가 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아이템 텍스트는 서버로 보내지 않습니다 — 판독과 계산은 브라우저 안에서만 하고, 핀 고정 아이템과 내 기준은 이 브라우저 localStorage에만 저장됩니다. 「공유 URL 복사」를 누르면 템 텍스트와 기준을 주소의 #data= 뒤에 담아 클립보드에 복사하며, 주소창(히스토리)에는 #data=를 남기지 않습니다. 그 주소를 보내면 내용이 함께 보입니다. 라이브 페이지에는 방문 통계 GA4(주소 경로만 전송 · 해시 제외)와 광고 AdSense 스크립트가 있습니다."}},{"@type":"Question","name":"시세도 알려 주나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 거래소 시세·매물은 조회하지 않고, 거래소 검색 링크와 조건 텍스트만 만들어 줍니다."}}]}]}</script>
-<title>POE2 아이템 감별기 — 정식판 v5.3 · 내 템 평가표 — loodatools</title>
+<title>POE2 아이템 감별기 — 정식판 v6 · 내 템 평가표 — loodatools</title>
 <style>
 :root{
   --vault:#12100d; --slab:#1a1713; --slab2:#231f19; --well:#0c0a08;
@@ -241,7 +241,7 @@ details.fold>summary:hover{color:var(--ink)}
 .common-list li{grid-template-columns:auto minmax(0,1fr) 5.2rem}
 .common-list select{padding:4px 6px}
 
-/* ── 정식판 v5.3: 내 템 평가표(히어로) · 공통 기준 블록 분리 ── */
+/* ── 정식판 v6: 내 템 평가표(히어로) · 공통 기준 블록 분리 ── */
 .evalbox{padding:14px 16px 14px;border-top:1px solid var(--seam-soft);border-bottom:1px solid var(--seam-soft);background:linear-gradient(180deg,rgba(201,164,103,.16),rgba(201,164,103,.05) 70%,rgba(0,0,0,.18));display:grid;gap:8px;position:relative}
 .evalbox::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--brass-hi),var(--brass-lo))}
 .evalbox-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
@@ -352,6 +352,339 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
 @media (max-width:760px){.seo-static{padding:12px;margin:6px 12px 0}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2416;border:1px solid var(--brass);color:var(--ink);padding:8px 16px;border-radius:3px;font-size:.88rem;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:calc(100vw - 24px);z-index:20}
 .toast[hidden]{display:none}
+
+/* ════════════════════════════════════════════════════════════════════════
+   정식판 v6 — UI 다이어트 (상단 1줄 헤더 52px · 큰 숫자 평가표 · 옵션 행 +(i) 툴팁+상세 보기 · 내 수치 기준 접기)
+   v5.3 엔진·규칙 그대로. 이 블록이 뒤에 와서 같은 선택자를 덮어쓴다.
+   ════════════════════════════════════════════════════════════════════════ */
+:root{--vault:#111010;--slab:#191715;--slab2:#1f1c19;--well:#0c0a08;--seam:#2b2723;--seam-soft:#23201c;
+  --brass:#a8853f;--brass-hi:#d9b46a;--brass-lo:#6f5a38;--ink:#ece5d8;--ink-dim:#b7aea0;--ink-faint:#867f73;
+  --rare:#ecd08f;--unique:#e08a52;--magic:#9cb8ff;--rune:#a6c1ee;--bonded:#bda9dc;--up:#e3c686;--down:#93abc6;
+  --pass:#58c08d;--corrupt:#e2604f;--judge:#74c7e8;}
+html{font-size:13.5px}
+body{background:#111010;background-image:none;color:#ece5d8;font-size:13px;line-height:1.45;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+
+/* 상단 1줄 헤더 */
+.top.vmast{height:52px;display:flex;align-items:center;gap:18px;padding:0 18px;border-bottom:1px solid #2b2723;background:#131211;position:sticky;top:0;z-index:70}
+.top.vmast .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:none}
+.top.vmast .brand .mark{width:26px;height:26px;flex:0 0 26px}
+.top.vmast h1{margin:0;font:700 15.5px/1 var(--sans);letter-spacing:-.02em;color:#ece5d8;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.top.vmast h1 b{font-weight:700}
+.top.vmast .ver{font:500 10.5px/1.3 var(--sans);color:#d9b46a;border:1px solid rgba(217,180,106,.4);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.top.vmast .topnav{display:flex;gap:2px;margin-left:6px;flex:none;align-items:center}
+.top.vmast .topnav button,.top.vmast .topnav a{font:500 12.5px/1.2 var(--sans);color:#b7aea0;padding:7px 13px;border-radius:9px;white-space:nowrap;text-decoration:none;background:none;border:0;cursor:pointer}
+.top.vmast .topnav button:hover,.top.vmast .topnav a:hover{color:#ece5d8;background:#1d1a17}
+.top.vmast .topnav button.on{color:#1a1408;background:#d9b46a;font-weight:700}
+.top.vmast .topnav .to-craft{border:1px solid #3a352f;background:#1a1816}
+.top.vmast .topright{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.scope-chip{display:inline-flex;align-items:center;gap:7px;font:500 12px/1.2 var(--sans);color:#b7aea0;border:1px solid #3a352f;border-radius:999px;padding:6px 11px 6px 10px;white-space:nowrap;background:#1a1816;cursor:pointer}
+.scope-chip:hover{border-color:#a8853f;color:#ece5d8}
+.scope-chip .dot{width:7px;height:7px;border-radius:50%;background:#58c08d;flex:none}
+.scope-chip .q{width:16px;height:16px;border-radius:50%;border:1px solid #3a352f;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;color:#867f73;font-style:normal}
+.scope-chip .lbl-m{display:none}
+.top.vmast a.hometop{display:inline-flex;align-items:center;border:1px solid #3a352f;border-radius:999px;background:#1a1816;color:#d9b46a;padding:6px 11px;font:600 11.5px/1.2 var(--sans);text-decoration:none;white-space:nowrap;order:0}
+.top.vmast a.hometop:hover{border-color:#d9b46a;color:#ece5d8}
+
+/* 툴팁 · 모달 */
+#tip.vtip{position:fixed;z-index:96;max-width:300px;background:#231f1b;border:1px solid #4a4238;border-radius:10px;padding:8px 10px;font:400 12px/1.45 var(--sans);color:#ece5d8;box-shadow:0 10px 26px rgba(0,0,0,.55);pointer-events:none;white-space:normal;word-break:keep-all;margin:0}
+#tip.vtip[hidden]{display:none!important}
+dialog#scopeModal{border:1px solid #3a352f;border-radius:16px;background:#191715;color:#ece5d8;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+dialog#scopeModal::backdrop{background:rgba(0,0,0,.6)}
+dialog#scopeModal .md-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid #2b2723}
+dialog#scopeModal .md-head h3{margin:0;font:700 14px/1.2 var(--sans);color:#ece5d8}
+dialog#scopeModal .md-head .ver{font:500 10.5px/1.3 var(--sans);color:#d9b46a;border:1px solid rgba(217,180,106,.4);border-radius:999px;padding:1px 7px}
+dialog#scopeModal .md-head button{margin-left:auto;width:28px;height:28px;border-radius:8px;color:#867f73;font-size:13px;background:none;border:0;cursor:pointer}
+dialog#scopeModal .md-head button:hover{color:#ece5d8;background:#23201c}
+dialog#scopeModal .md-body{padding:14px 18px;display:flex;flex-direction:column;gap:12px;font-size:12.5px;line-height:1.55}
+dialog#scopeModal .md-sec .h{font-size:12px;font-weight:700;margin-bottom:3px}
+dialog#scopeModal .md-sec.ok .h{color:#58c08d}
+dialog#scopeModal .md-sec.ref .h{color:#74c7e8}
+dialog#scopeModal .md-sec.no .h{color:#e2604f}
+dialog#scopeModal .md-sec.warn .h{color:#eaa94d}
+dialog#scopeModal .md-sec p{color:#b7aea0;margin:0 0 4px}
+dialog#scopeModal .md-sec p b{color:#ece5d8;font-weight:600}
+dialog#scopeModal .md-foot{font-size:11.5px;color:#867f73;border-top:1px solid #2b2723;padding:10px 18px 14px}
+
+/* 레이아웃 */
+.wrap.layout{max-width:1280px;margin:0 auto;padding:12px 16px 44px;display:grid;gap:12px;align-items:start;grid-template-columns:270px minmax(0,1fr) 284px}
+.panel{background:#191715;border:1px solid #2b2723;border-radius:14px;padding:12px 12px 10px}
+.panel h2{font-family:var(--sans);font-size:13px;font-weight:700;color:#ece5d8;margin:0;letter-spacing:.01em}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.panel-head h2{margin:0}
+.ghost{font:500 11.5px/1.2 var(--sans);color:#b7aea0;border:1px solid #3a352f;border-radius:8px;padding:5px 9px;white-space:nowrap;background:#1a1816;cursor:pointer}
+.ghost:hover{border-color:#a8853f;color:#ece5d8}
+.ghost:disabled{opacity:.45;cursor:default}
+.hint{font-size:11px;color:#867f73}
+.link{font:500 11.5px/1.2 var(--sans);color:#b7aea0;border:0;border-bottom:1px dashed #3a352f;background:none;padding:1px 0;cursor:pointer}
+.link:hover{color:#d9b46a;border-color:#a8853f}
+.link[aria-pressed="true"]{color:#d9b46a;border-color:#a8853f}
+.sub-h{font-size:10.5px;color:#867f73;letter-spacing:.05em;margin:12px 2px 6px}
+@media (min-width:1101px){.wrap.layout #intake,.wrap.layout #criteria{position:sticky;top:62px;max-height:calc(100vh - 74px);overflow:auto}}
+
+/* 왼쪽: 붙여넣기 */
+#intake textarea#paste{width:100%;min-height:190px;resize:none;display:block;background:#131110;border:1px solid #2b2723;border-radius:11px;padding:9px 10px;font:12px/1.55 var(--mono-dk,ui-monospace,Consolas,monospace);color:#ddd5c6;outline:none}
+#intake textarea#paste:focus{border-color:#a8853f}
+.under{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.switch{display:inline-flex;align-items:center;gap:7px;font:500 11.5px/1.2 var(--sans);color:#b7aea0;background:none;border:0;padding:0;cursor:pointer}
+.switch .track,.switch .rail{width:30px;height:17px;border-radius:999px;background:#2a2622;border:1px solid #3a352f;position:relative;flex:0 0 30px;transition:background .15s,border-color .15s}
+.switch .track::after,.switch .rail::after{content:"";position:absolute;left:2px;top:1.5px;width:12px;height:12px;border-radius:50%;background:#8b8477;transition:left .15s,background .15s;transform:none}
+.switch[aria-checked="true"]{color:#d9b46a}
+.switch[aria-checked="true"] .track,.switch[aria-checked="true"] .rail{background:rgba(217,180,106,.28);border-color:#a8853f}
+.switch[aria-checked="true"] .track::after,.switch[aria-checked="true"] .rail::after{left:14px;background:#d9b46a;transform:none}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sample.smp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:7px 8px;border-radius:10px;background:#201d1a;border:1px solid #2b2723;text-align:left;line-height:1.25;min-width:0}
+.sample.smp:hover{border-color:#3a352f;background:#26221e}
+.sample.smp b{font-size:11.5px;font-weight:600;color:#ece5d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sample.smp i{font-style:normal;font-size:9.5px;color:#867f73;border:1px solid #3a352f;border-radius:999px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sample.smp i.real{color:#58c08d;border-color:rgba(88,192,141,.4)}
+.history{list-style:none;margin:0;padding:0}
+.history li+li{margin-top:2px}
+.history button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:4px 7px;display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#b7aea0}
+.history button:hover{border-color:#2b2723;background:#1f1c19;color:#ece5d8}
+.history .h-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history .h-tally{color:#867f73;font-variant-numeric:tabular-nums;flex:none}
+.history-empty{font-size:11px;color:#867f73;list-style:none}
+.auto-msg{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;max-width:calc(100vw - 24px);background:#231f1b;border:1px solid #4a4238;border-radius:999px;padding:8px 14px;font:500 12px/1.4 var(--sans);color:#ece5d8;box-shadow:0 10px 26px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.auto-msg[hidden]{display:none!important}
+.auto-msg.warn{border-color:#a8853f;color:#f0d9a6}
+
+/* 가운데: 결과 */
+#bench{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:#191715;border:1px solid #2b2723;border-top:1px solid #2b2723;border-radius:14px;min-width:0}
+.card.rar-rare{--rar:#ecd08f}.card.rar-unique{--rar:#e08a52}.card.rar-magic{--rar:#9cb8ff}
+.ih.card-head{display:flex;align-items:flex-start;gap:10px;padding:12px 14px 2px;min-width:0}
+.ih-main{min-width:0;flex:1}
+.ih-role{font-size:10.5px;color:#867f73;letter-spacing:.03em}
+.ih-name{font-family:var(--sans);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--rar,#ecd08f);margin:2px 0 0;overflow-wrap:anywhere}
+.ih-base{font-size:11.5px;color:#867f73;margin-top:1px}
+.ih-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.card-actions{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.badge{display:inline-block;font:500 10px/1.5 var(--sans);padding:1px 7px;border-radius:999px;border:1px solid #3a352f;color:#b7aea0;background:#1a1816;white-space:nowrap}
+.badge.real{color:#58c08d;border-color:rgba(88,192,141,.4)}
+.badge.ex{color:#d9b46a;border-color:rgba(217,180,106,.4)}
+.badge.unk{color:#eaa94d;border-style:dashed;border-color:rgba(234,169,77,.5)}
+.badge.cor{color:#ff9d8a;border-color:rgba(226,96,79,.5)}
+.badge.sanct{color:#cfa8e8;border-color:rgba(200,145,230,.45)}
+.btn{border:1px solid #3a352f;border-radius:10px;background:#1f1c19;padding:6px 12px;font:600 11.5px/1.25 var(--sans);color:#ece5d8;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.btn:hover{border-color:#a8853f}
+.btn.primary{background:#d9b46a;border-color:#d9b46a;color:#1a1408;font-weight:700}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.quiet{background:none;border-color:#2b2723;color:#b7aea0;font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* 내 템 평가표 (히어로 카드) */
+.evalbox.card.score{padding:12px 16px 12px;margin-top:8px;background:linear-gradient(180deg,#1d1914,#181512);border:1px solid #4c3f26;border-radius:14px;display:grid;gap:8px;position:static}
+.evalbox::before{display:none}
+.evalbox-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.evalbox-title{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#ece5d8;margin:0}
+.evalbox-sub{font-size:10.5px;color:#867f73}
+.evalbox-head .link{margin-left:auto}
+.evalbox-main{display:flex;align-items:center;gap:18px;min-width:0}
+.evalbox-num.big{font-family:var(--sans);font-size:46px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#e9cf95;min-width:92px;text-shadow:none;white-space:nowrap}
+.evalbox-num.big span{display:inline;font-size:19px;font-weight:500;color:#867f73;margin-left:1px}
+.evalbox-num.big em{display:block;font-style:normal;font-size:10.5px;font-weight:500;color:#867f73;letter-spacing:0;margin-top:2px}
+.evalbox-crits{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;flex:1;min-width:0}
+.ecrit{display:flex;align-items:center;gap:7px;font-size:12px;min-width:0}
+.ecrit i{font-style:normal;width:17px;height:17px;flex:0 0 17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.ecrit.pass i{background:rgba(88,192,141,.16);color:#58c08d;border:1px solid rgba(88,192,141,.45)}
+.ecrit.miss i{background:#1d1a17;color:#736d64;border:1px solid #3a352f}
+.ecrit b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ece5d8}
+.ecrit.miss b{color:#b7aea0}
+.ecrit small{font-size:10.5px;color:#867f73;white-space:nowrap}
+.evalbox-bar.bar{height:5px;border-radius:4px;background:#26221d;border:0;margin-top:2px;overflow:hidden;position:relative}
+.evalbox-fill{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#a8853f,#e3c078);position:static}
+.evalbox-none{font-size:12px;color:#b7aea0}
+
+/* 공통 인기 옵션 */
+.commonbox.card{padding:12px 16px 10px;margin-top:10px;background:#191715;border:1px solid #2b2723;border-radius:14px;display:block}
+.commonbox-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:6px}
+.commonbox-title{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#ece5d8;margin:0}
+.commonbox-cap{font-size:10.5px;color:#867f73}
+.commonbox-main.tally.common{display:flex;align-items:center;gap:16px;padding:0;background:none;border:0}
+.commonbox .tally-num.big.amber{font-family:var(--sans);font-size:32px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#e9b05d;min-width:68px;white-space:nowrap}
+.commonbox .tally-num.big.amber span{display:inline;font-size:15px;font-weight:500;color:#867f73;margin:0}
+.pchips{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
+.pchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:4px 8px 4px 7px;border-radius:999px;border:1px solid #3a352f;color:#867f73;background:#1a1816;white-space:nowrap}
+.pchip i{width:6px;height:6px;border-radius:50%;background:#4e4942}
+.pchip b{font-size:9.5px;font-weight:600;color:#867f73;border:1px solid #3a352f;border-radius:999px;padding:0 4px;margin-left:1px}
+.pchip.on{color:#ece5d8;border-color:rgba(217,180,106,.42);background:#221d14}
+.pchip.on i{background:#d9b46a}
+.pchip.on b{color:#d9b46a;border-color:rgba(217,180,106,.4)}
+.common-note{font-size:10.5px;color:#867f73;padding:6px 0 0;margin:0;background:none}
+.commonbox .common-note{padding:6px 0 0;background:none}
+.commonbox .tally-none{border-top:0;padding:2px 0 4px;background:none;font-size:12px;color:#b7aea0}
+.common-info strong{color:#ece5d8}
+
+/* 본체 옵션 행 */
+.sect{padding:10px 0 2px;border-top:1px solid #23201c;min-width:0}
+.sect:first-child{border-top:0}
+.sect-title{font-size:11px;font-weight:700;letter-spacing:.05em;color:#b7aea0;padding:0 14px 4px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.sect-extra{margin-left:auto;display:flex;gap:8px;align-items:center;font-weight:500}
+.sect-note{font-size:11px;color:#867f73;padding:2px 14px 6px;margin:0}
+.props{margin:0;display:flex;flex-wrap:wrap;gap:3px 16px;padding:0 14px 6px;font-size:12px;font-variant-numeric:tabular-nums}
+.props dt{display:inline;color:#867f73}
+.props dd{display:inline;margin:0 0 0 5px;color:#ece5d8;font-weight:600}
+.props div.calc dd{color:#e3c686}
+.mods{padding:0}
+.mods li.mrow.mod{display:grid;grid-template-columns:46px minmax(0,1fr) auto 22px;align-items:center;column-gap:9px;row-gap:0;padding:8px 14px 8px 8px;border-top:1px solid #23201c;min-width:0}
+.mods li.mrow.mod:first-child{border-top:0}
+.pri{font-size:10px;color:#d9b46a;border:1px solid rgba(217,180,106,.35);border-radius:6px;text-align:center;padding:2px 0;background:#221d14;white-space:nowrap}
+.pri.other{color:#867f73;border-color:#3a352f;background:#1a1816}
+.mtxt{font-size:14px;font-weight:600;letter-spacing:-.01em;color:#ece5d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:flex;align-items:center;gap:5px}
+.kind-rune .mtxt,.kind-enchant .mtxt,.kind-idol .mtxt{color:var(--rune)}
+.kind-implicit .mtxt{color:#cdbfa6}
+.kind-bonded .mtxt{color:var(--bonded)}
+.affix{font-size:9.5px;color:#867f73;border:1px solid #3a352f;border-radius:4px;padding:0 4px;vertical-align:.05em;flex:none}
+.mtxt .badge{flex:none}
+.tierwrap{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;min-width:0}
+.tier.chipc{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap;font-size:11px;color:#b7aea0}
+.tier .tnum{font-family:var(--sans);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:6px;border:1px solid #3a352f;background:#131110;color:#b3ab9c;line-height:1.3}
+.tier .tsub{display:none;font-size:10.5px;color:#867f73}
+.tier .badge{font-size:9.5px}
+.tier.chipc.t1 .tnum,.tier.chipc.t2 .tnum{color:#f0cf8a;border-color:rgba(240,207,138,.45)}
+.tier.chipc.t3 .tnum,.tier.chipc.t4 .tnum,.tier.chipc.t5 .tnum{color:#9cc6ff;border-color:rgba(125,183,255,.4)}
+.tier.chipc.t6 .tnum,.tier.chipc.t7 .tnum,.tier.chipc.t8 .tnum,.tier.chipc.t9 .tnum,.tier.chipc.t10 .tnum,.tier.chipc.t11 .tnum{color:#b3ab9c}
+.tier.chipc.out .tnum{color:#867f73}
+.tier .ladder{display:inline-flex;gap:2px;align-items:center}
+.tier .ladder i{width:4px;height:11px;border-radius:2px;background:#2c2823;border:0;display:block}
+.tier .ladder i.cur{background:#d9b46a}
+.tier .ladder i.lock{background:#2c2823;border:1px dashed #5a5347;opacity:.8}
+.info{width:22px;height:22px;border-radius:50%;border:1px solid #3a352f;color:#867f73;font:600 10.5px/1 var(--sans);display:inline-flex;align-items:center;justify-content:center;background:#1a1816;cursor:pointer;padding:0}
+.info:hover{color:#ece5d8;border-color:#a8853f}
+.info.none{opacity:.25;pointer-events:none}
+.mdetail{display:none;grid-column:2 / -1;font-size:11px;color:#867f73;margin-top:4px;line-height:1.5;min-width:0}
+.card.detail .mdetail,.pinfold[open] .mdetail{display:block}
+.card.detail .tier .tsub{display:inline}
+.card.detail .mods li.mrow.mod{padding-top:6px;padding-bottom:6px}
+.mdetail .mod-sub{font-size:11px;color:#867f73;margin-top:1px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.mdetail .mod-sub strong{color:#ece5d8}
+.mdetail .range{margin-top:3px}
+.mdetail .split b{color:#e3c686}
+.detail-toggle{font-size:11.5px}
+.tip{margin:0;padding:8px 14px;border-top:1px solid #23201c;font-size:11.5px;color:#ece5d8;background:rgba(138,59,52,.08)}
+.tip b{color:#e6b0a2;font-weight:600}
+details.fold>summary{cursor:pointer;padding:8px 14px;font-size:11.5px;color:#b7aea0;border-top:1px solid #23201c}
+details.fold>summary:hover{color:#ece5d8}
+.pinfold>summary{padding:8px 14px}
+
+/* 차이 표 · 다음 행동 */
+.diff-wrap{background:#191715;border:1px solid #2b2723;border-radius:14px;overflow:hidden}
+.diff-wrap h2{font-family:var(--sans);font-size:12.5px;font-weight:700;padding:12px 14px 2px;margin:0}
+.diff-wrap .hint{padding:0 14px 8px;display:block}
+.diff-row{display:grid;grid-template-columns:minmax(0,1fr) 5.2rem 5.2rem 6rem;gap:8px;padding:5px 14px;align-items:baseline;font-variant-numeric:tabular-nums;border-top:1px solid #23201c;font-size:12px}
+.diff-head{font-size:10.5px;color:#867f73;background:#15130f}
+.diff-group{font-size:10.5px;color:#867f73;font-weight:600;padding:7px 14px 3px;border-top:1px solid #23201c}
+.d-name{overflow-wrap:anywhere}
+.d-val{text-align:right}
+.d-delta{text-align:right;font-weight:700;white-space:nowrap}
+.panel.next{padding:0}
+.panel.next-fold>summary{list-style:none;cursor:pointer;padding:11px 14px;font:600 12px/1.3 var(--sans);color:#b7aea0;display:flex;align-items:center;gap:7px;border-top:0}
+.panel.next-fold>summary::-webkit-details-marker{display:none}
+.panel.next-fold>summary::before{content:"▸";font-size:9px;color:#867f73}
+.panel.next-fold[open]>summary::before{content:"▾"}
+.panel.next-fold[open]>summary{border-bottom:1px solid #23201c;color:#ece5d8}
+.panel.next-fold[open]{padding-bottom:12px}
+.panel.next-fold h2{display:none}
+.panel.next-fold>.next-grid{padding:12px 14px 0}
+.next-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.field{display:grid;gap:4px;font-size:12px;margin-bottom:8px}
+.field>span,.field>label{color:#867f73}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #3a352f;border-radius:8px;overflow:hidden}
+.seg label{display:block;padding:6px 8px;cursor:pointer;line-height:1.25;font-size:12px;color:#b7aea0}
+.seg label+label{border-left:1px solid #3a352f}
+.seg label:has(input:checked){background:#2a2216;color:#d9b46a}
+.seg small{display:block;font-size:10px;color:#867f73}
+input[type=text],input[type=number],select{background:#131110;border:1px solid #3a352f;border-radius:7px;padding:5px 7px;min-width:0;width:100%;color:#ece5d8;font-size:12px}
+.check{display:flex;gap:7px;align-items:flex-start;font-size:12px;margin:3px 0}
+.cond{white-space:pre-wrap;background:#131110;border:1px solid #2b2723;padding:8px 9px;font-size:11.5px;line-height:1.5;max-height:170px;overflow:auto;margin:0 0 8px;font-family:var(--sans);color:#ece5d8;border-radius:8px}
+.url-out{font-size:10.5px;color:#867f73;overflow-wrap:anywhere;margin-top:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.next-notes{font-size:11px;color:#867f73;margin-top:6px}
+.next-notes li{padding-left:.9em;text-indent:-.9em}
+.next-notes li::before{content:"· "}
+.notice{border:1px solid #6a5327;background:#221c12;border-radius:10px;padding:8px 12px;font-size:12px;color:#e3c686}
+.notice.err{border-color:#7a3b31;background:#2a1714;color:#ffb3a6}
+.empty{border:1px dashed #3a352f;border-radius:14px;padding:44px 20px;text-align:center;color:#867f73;background:#15130f}
+.empty h2{font-family:var(--sans);color:#ece5d8;font-size:15px;margin:0 0 6px;font-weight:700}
+.empty p{margin:0;font-size:12px}
+.empty kbd,.hint kbd{font-family:inherit;font-size:.85em;border:1px solid #3a352f;border-radius:4px;padding:0 5px;color:#ece5d8;background:#1f1c19}
+
+/* 오른쪽: 내 기준 */
+#criteria .common-box{background:#15130f;border:1px solid #2b2723;border-radius:11px;padding:9px 10px 6px}
+#criteria .common-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#criteria .common-body .hint{margin:4px 0 6px;display:block}
+#criteria .row{margin-bottom:8px}
+#criteria select{flex:1;min-width:0}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.checks li{display:flex;align-items:center;gap:7px;padding:6px 1px;border-top:1px solid #23201c;min-width:0}
+.checks li:first-child{border-top:0}
+.checks li label{display:flex;align-items:center;gap:7px;flex:1;min-width:0;font-size:12px;font-weight:600;color:#ece5d8;cursor:pointer}
+.checks li.off label{color:#867f73}
+.checks input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
+.checks .box{width:15px;height:15px;border-radius:4px;border:1px solid #3a352f;background:#131110;flex:0 0 15px;display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;color:transparent}
+.checks input:checked + .box{background:#d9b46a;border-color:#d9b46a;color:#1a1408}
+.checks input:checked + .box::after{content:"✓";font-weight:800}
+.checks li select{flex:0 0 70px;width:70px;padding:3px 5px;font-size:11px}
+.crit-list li{display:flex;align-items:center;gap:7px;padding:5px 1px}
+.crit-list li label{flex:1}
+.crit-list input[type=number]{flex:0 0 66px;width:66px;text-align:right;padding:4px 6px}
+.crit-unit{font-size:11px;color:#867f73;flex:0 0 auto;min-width:1.6em}
+.crit-del{background:none;border:0;color:#867f73;padding:2px 4px;font-size:11px;cursor:pointer}
+.crit-del:hover{color:#ece5d8}
+details.fold#myCritFold{border-top:1px solid #2b2723;margin-top:10px}
+details.fold#myCritFold>summary{list-style:none;padding:9px 2px 4px;font-size:12px;color:#b7aea0;border-top:0;display:flex;align-items:center;gap:6px}
+details.fold#myCritFold>summary::-webkit-details-marker{display:none}
+details.fold#myCritFold>summary::before{content:"▸";font-size:9px;color:#867f73}
+details.fold#myCritFold[open]>summary::before{content:"▾"}
+details.fold#myCritFold .fs{color:#d9b46a;font-size:11px}
+.crit-body{padding-top:6px}
+.basis{margin:10px 0 8px;padding:8px 0 4px;border-top:1px solid #23201c;border-bottom:1px solid #23201c;display:grid;gap:2px}
+.basis legend{font-size:11px;font-weight:600;color:#867f73;padding:0;margin-bottom:3px}
+.basis .check{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#b7aea0}
+.inline-form{display:grid;grid-template-columns:minmax(0,1fr) 4.6rem auto;gap:5px;margin-top:6px}
+.inline-form.two{grid-template-columns:minmax(0,1fr) auto}
+.inline-form .ghost{min-height:30px}
+#criteria details.fold .addrow{display:flex;gap:6px;margin-top:6px}
+#criteria details.fold .addrow select{flex:1}
+
+/* 바닥 · 토스트 */
+.foot{max-width:1280px;margin:0 auto;padding:0 16px 36px;font-size:11.5px;color:#867f73}
+.foot details{border:1px solid #2b2723;border-radius:12px;background:#191715;padding:0 14px}
+.foot summary{cursor:pointer;padding:10px 0;color:#b7aea0;font-weight:600;font-size:11.5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2a2419;border:1px solid #a8853f;color:#ece5d8;padding:8px 14px;border-radius:999px;font-size:12px;box-shadow:0 10px 26px rgba(0,0,0,.5);max-width:calc(100vw - 24px);z-index:95;white-space:nowrap}
+
+/* 모바일 390 — 46px 헤더 · 평가표 먼저 */
+@media (max-width:820px){
+  .top.vmast{height:46px;padding:0 10px;gap:8px}
+  .top.vmast .brand .mark{width:22px;height:22px;flex-basis:22px}
+  .top.vmast h1{font-size:11.5px;gap:5px}
+  .top.vmast h1 .bt b{display:none}
+  .top.vmast .ver{display:none}
+  .top.vmast .topnav{margin-left:0;gap:0}
+  .top.vmast .topnav button{display:none}
+  .top.vmast .topnav .to-craft{padding:6px 8px;font-size:11px}
+  .top.vmast .scope-chip{padding:5px 7px;gap:5px}
+  .top.vmast .scope-chip .lbl{display:none}
+  .top.vmast .scope-chip .lbl-m{display:inline}
+  .top.vmast .scope-chip .q{display:none}
+  .top.vmast a.hometop{padding:5px 8px;font-size:10.5px}
+  .wrap.layout{display:flex;flex-direction:column;padding:8px 10px 24px;gap:9px;max-width:none}
+  .wrap.layout #bench{order:1;width:100%}
+  .wrap.layout #intake{order:2;width:100%}
+  .wrap.layout #criteria{order:3;width:100%}
+  #intake textarea#paste{min-height:110px}
+  .evalbox-main{flex-wrap:wrap;gap:10px}
+  .evalbox-num.big{font-size:40px;min-width:80px}
+  .evalbox-crits{grid-template-columns:1fr}
+  .mods li.mrow.mod{grid-template-columns:42px minmax(0,1fr) auto 22px;column-gap:6px;padding:7px 8px 7px 4px}
+  .mtxt{font-size:13px}
+  .tier .ladder{display:none}
+  .diff-row{grid-template-columns:1fr 1fr 1fr}
+  .diff-row .d-name{grid-column:1/-1}
+  .diff-head .d-name{display:none}
+}
+
 </style>
 <style>
 /* ── 라이브 병합 셸 (dist-live-ready 전용) ── */
@@ -372,96 +705,122 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
 </head>
 <body>
 
-<header class="mast">
-  <div class="mast-in">
-    <div>
-      <h1>POE2 아이템 감별기 <span class="verp">정식판 v5.3 · 1.0.1</span></h1>
-      <p>맨 위 <b>내 템 평가표</b>부터 — 붙여넣는 순간 결과가 바뀝니다.</p>
-    </div>
-    <div class="legend" aria-label="표기 안내">
-      <a class="hometop" href="/">← 전체 툴</a>
-      <span class="pair"><span class="badge real">poe2db 1.0.1</span> 무기 8종·장신구 3종 티어 대조(원문 기준·인게임 실측 아님)</span>
-      <span class="pair"><span class="badge ex">참고 기준</span> 방어구 티어·부위별 공통 기준 초안</span>
-      <span class="pair"><span class="badge unk">미확인</span> 이 도구가 모르는 값</span>
-      <span class="pair"><a class="to-craft" href="/poe2-craft/">제작 가이드 · 연습장 →</a></span>
-    </div>
+<header class="top vmast">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#1d1710" stroke="#a8853f" stroke-width="2"/><path d="M20 8.5l3.2 7.9 8.4.6-6.4 5.4 2 8.2L20 26.3l-7.2 4.3 2-8.2-6.4-5.4 8.4-.6z" fill="#d9b46a"/></svg>
+    <h1 class="bt"><b>POE2 아이템 감별기</b> <span class="ver">정식판 v6 · 1.0.1</span></h1>
+  </div>
+  <nav class="topnav" aria-label="주 메뉴">
+    <button type="button" class="on" aria-current="page">감별기</button>
+    <a class="to-craft" href="/poe2-craft/">제작 연습장 →</a>
+  </nav>
+  <div class="topright">
+    <button type="button" class="scope-chip" id="scopeBtn" aria-haspopup="dialog" aria-controls="scopeModal" data-tip="티어 대조 범위·버전 자세히 보기"><span class="dot" aria-hidden="true"></span><span class="lbl">무기 8 · 장신구 3 · 방어구 4</span><span class="lbl-m">범위</span><span class="q" aria-hidden="true">i</span></button>
+    <a class="hometop" href="/">← 전체 툴</a>
   </div>
 </header>
 
-<main class="layout">
+<main class="wrap layout">
 
-  <section id="intake" class="panel" aria-labelledby="h-intake">
-    <h2 id="h-intake">붙여넣기</h2>
-    <div class="slot">
-      <textarea id="paste" spellcheck="false" autocomplete="off" aria-label="아이템 텍스트 붙여넣기"
-        placeholder="인게임에서 아이템에 마우스를 올리고 Ctrl+C,&#10;이 화면 어디서든 Ctrl+V.&#10;&#10;거래소에서 복사한 아이템 텍스트도 읽습니다."></textarea>
+  <section id="intake" class="panel col-left" aria-labelledby="h-intake">
+    <div class="panel-head">
+      <h2 id="h-intake">붙여넣기</h2>
+      <button type="button" class="ghost" id="clearBtn">비우기</button>
     </div>
-    <div class="intake-foot">
-      <p class="hint">누를 버튼이 없습니다. 새 템을 붙여넣으면 이전 내용은 자동으로 바뀝니다.</p>
-      <button type="button" class="btn quiet" id="clearBtn">비우기</button>
-    </div>
-
-    <div class="auto">
-      <button type="button" class="switch" id="autoBtn" role="switch" aria-checked="false" aria-describedby="autoMsg">
-        <span class="rail" aria-hidden="true"></span>Alt+Tab 자동 읽기
-      </button>
-      <p class="auto-msg" id="autoMsg">게임에서 <kbd>Ctrl+C</kbd> 한 뒤 이 창으로 돌아오면 클립보드를 알아서 읽습니다. 켤 때 한 번 권한을 묻습니다.</p>
+    <textarea id="paste" spellcheck="false" autocomplete="off" aria-label="아이템 텍스트 붙여넣기"
+      placeholder="게임에서 아이템에 마우스를 올리고 Ctrl+C → 여기서 Ctrl+V.&#10;거래소에서 복사한 텍스트도 읽습니다."></textarea>
+    <div class="under">
+      <span class="hint">Ctrl+C → Ctrl+V</span>
+      <button type="button" class="switch" id="autoBtn" role="switch" aria-checked="false" aria-describedby="autoMsg" data-tip="게임에서 Ctrl+C → 창으로 돌아오면 자동으로 읽어요. 켤 때 한 번 권한을 묻습니다."><span class="track" aria-hidden="true"></span><span>Alt+Tab</span></button>
     </div>
 
-    <h3>샘플로 먼저 보기 <span class="badge real">[실물 샘플]</span> <span class="badge ex">[샘플·예시]</span></h3>
+    <div class="sub-h">샘플</div>
     <div class="samples" id="samples"></div>
 
-    <h3>최근 붙여넣은 템</h3>
+    <div class="sub-h">최근</div>
     <ol class="history" id="history"></ol>
+    <p class="auto-msg" id="autoMsg" hidden>게임에서 Ctrl+C 한 뒤 이 창으로 돌아오면 클립보드를 알아서 읽습니다. 켤 때 한 번 권한을 묻습니다.</p>
   </section>
 
   <section id="bench" aria-live="polite" aria-label="감별 결과"></section>
 
-  <aside id="criteria" class="panel" aria-labelledby="h-crit">
-    <h2 id="h-crit">내 기준 체크리스트</h2>
+  <aside id="criteria" class="panel col-right" aria-labelledby="h-crit">
+    <div class="panel-head"><h2 id="h-crit">내 기준</h2></div>
     <section class="common-box" id="commonBox" aria-label="부위별 공통 기준">
       <div class="common-head">
-        <button type="button" class="switch" id="commonBtn" role="switch" aria-checked="true"><span class="rail" aria-hidden="true"></span>부위별 공통 기준 배지 (기본 켬)</button>
-        <span class="badge ex">참고 기준 초안</span>
+        <button type="button" class="switch" id="commonBtn" role="switch" aria-checked="true"><span class="track" aria-hidden="true"></span><span>공통 기준</span></button>
+        <span class="badge ex" data-tip="부위별 공통 인기 옵션 0·1·2순위 참고 기준 초안 — 빌드마다 달라요">참고</span>
       </div>
       <div class="common-body">
-        <p class="hint" id="commonHint"></p>
-        <div class="preset-row">
+        <p class="hint" id="commonHint" hidden></p>
+        <div class="row">
           <select id="commonSlot" aria-label="공통 기준을 고칠 부위"></select>
-          <button type="button" class="btn" id="commonReset">기본값으로</button>
+          <button type="button" class="ghost" id="commonReset">기본값</button>
         </div>
-        <ul class="crit-list common-list" id="commonList"></ul>
-        <div class="inline-form two">
-          <select id="commonAddSel" aria-label="이 부위에 추가할 항목"></select>
-          <button type="button" class="btn" id="commonAdd">항목 추가</button>
-        </div>
+        <ul class="checks common-list" id="commonList"></ul>
+        <details class="fold"><summary>+ 항목 추가</summary>
+          <div class="addrow">
+            <select id="commonAddSel" aria-label="이 부위에 추가할 항목"></select>
+            <button type="button" class="ghost" id="commonAdd">추가</button>
+          </div>
+        </details>
       </div>
-      <p class="common-note">※ 공통 인기 옵션 기준 초안(0·1·2순위) · 빌드별 상이 · 오른쪽에서 직접 켜기·순위 변경 가능 · 1.0 통계 재검증 전 참고용</p>
+      <p class="common-note">※ 참고 기준 초안 · 재검증 전</p>
     </section>
-    <h3>내 수치 기준</h3>
-    <p class="hint">켠 항목만 셉니다(내 최소 수치 커트라인). 처음 들어 있는 수치는 <span class="badge ex">[초안 기준]</span>이니 내 캐릭터에 맞게 고치세요.</p>
-    <div class="preset-row">
-      <select id="presetSel" aria-label="기준 프리셋"></select>
-      <button type="button" class="btn" id="presetDel">프리셋 삭제</button>
-    </div>
-    <ul class="crit-list" id="critList"></ul>
-    <fieldset class="basis">
-      <legend>집계 기준</legend>
-      <label class="check"><input type="radio" name="basis" value="rune"> <span>본체 + 룬 <span class="hint">(지금 끼워진 그대로)</span></span></label>
-      <label class="check"><input type="radio" name="basis" value="base"> <span>본체만 <span class="hint">(룬은 갈아 끼울 수 있으므로 제외)</span></span></label>
-      <label class="check"><input type="checkbox" id="bondedOpt"> <span>Bonded 줄 포함 <span class="hint">(조건이 맞는 캐릭터만 켜세요)</span></span></label>
-    </fieldset>
-    <form class="inline-form" id="critAdd">
-      <input type="text" id="kw" aria-label="줄에 들어간 글자" placeholder="줄에 들어간 글자 (예: 치명타)">
-      <input type="number" id="kwTh" aria-label="최소 수치" placeholder="수치" step="any">
-      <button class="btn" type="submit">기준 추가</button>
-    </form>
-    <form class="inline-form two" id="presetSave">
-      <input type="text" id="presetName" aria-label="새 프리셋 이름" placeholder="프리셋 이름 (예: 내 몽크 장화)" maxlength="24">
-      <button class="btn" type="submit">프리셋 저장</button>
-    </form>
+
+    <details class="fold" id="myCritFold">
+      <summary>내 수치 기준 <span class="fs" id="presetNameLbl"></span></summary>
+      <div class="crit-body">
+        <div class="row">
+          <select id="presetSel" aria-label="기준 프리셋"></select>
+          <button type="button" class="ghost" id="presetDel">프리셋 삭제</button>
+        </div>
+        <ul class="checks crit-list" id="critList"></ul>
+        <fieldset class="basis">
+          <legend>집계 기준</legend>
+          <label class="check"><input type="radio" name="basis" value="rune"> <span>본체 + 룬 <span class="hint">(지금 끼워진 그대로)</span></span></label>
+          <label class="check"><input type="radio" name="basis" value="base"> <span>본체만 <span class="hint">(룬은 갈아 끼울 수 있으므로 제외)</span></span></label>
+          <label class="check"><input type="checkbox" id="bondedOpt"> <span>Bonded 줄 포함 <span class="hint">(조건이 맞는 캐릭터만 켜세요)</span></span></label>
+        </fieldset>
+        <form class="inline-form" id="critAdd">
+          <input type="text" id="kw" aria-label="줄에 들어간 글자" placeholder="줄에 들어간 글자 (예: 치명타)">
+          <input type="number" id="kwTh" aria-label="최소 수치" placeholder="수치" step="any">
+          <button class="ghost" type="submit">기준 추가</button>
+        </form>
+        <form class="inline-form two" id="presetSave">
+          <input type="text" id="presetName" aria-label="새 프리셋 이름" placeholder="프리셋 이름 (예: 내 몽크 장화)" maxlength="24">
+          <button class="ghost" type="submit">프리셋 저장</button>
+        </form>
+      </div>
+    </details>
   </aside>
 </main>
+
+<div id="tip" class="vtip" role="tooltip" hidden></div>
+
+<dialog id="scopeModal" aria-labelledby="scopeTitle">
+  <div class="md-head"><h3 id="scopeTitle">티어 대조 범위</h3><span class="ver">poe2db 1.0.1</span><button type="button" id="scopeClose" aria-label="닫기">✕</button></div>
+  <div class="md-body" id="scopeModalBody">
+    <div class="md-sec ok">
+      <div class="h">✅ 됨</div>
+      <p><b>무기 8종</b> — 셉터 · 육척봉 · 양손 검 · 활 · 한손 철퇴 · 마법봉 · 지팡이 · 쇠뇌<br><b>장신구 3종</b> — 목걸이 · 반지 · 허리띠</p>
+      <p><span class="badge real">poe2db 1.0.1</span> 무기 8종·장신구 3종 티어 대조(원문 기준·인게임 실측 아님)</p>
+    </div>
+    <div class="md-sec ref">
+      <div class="h">📎 참고</div>
+      <p><b>방어구 4부위</b> — 부위별 공통 기준 배지 초안. 방어구 티어는 속성 변형 25종이라 티어 대조에서 빠져 있어요.</p>
+    </div>
+    <div class="md-sec no">
+      <div class="h">❌ 안 됨</div>
+      <p>방패 · 화살통 · 주얼 · 고유 아이템 · 시세·매물 조회 · 교체 유불리 판단</p>
+    </div>
+    <div class="md-sec warn">
+      <div class="h">⚠ 미확인</div>
+      <p>이 도구가 모르는 값(요구 iLvl 미확인 등) · 방어구 티어 인게임 실측 · 거래소 조건 링크의 능력치 ID(실험 기능)</p>
+    </div>
+  </div>
+  <div class="md-foot">원문 기준 · 인게임 실측 아님 · poe2db 1.0.1 · 아이템 텍스트는 서버로 보내지 않습니다(브라우저 안에서만 판독·계산)</div>
+</dialog>
 
 <section class="seo-static" aria-label="소개와 자주 묻는 질문">
   <h2>POE2 아이템 감별기 — 붙여넣으면 내 템 평가표가 먼저 보입니다</h2>
@@ -487,7 +846,7 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
     <a href="/contact/">문의하기</a>
   </nav>
   <details>
-    <summary>이 도구가 아는 것과 모르는 것 (정식판 v5.3)</summary>
+    <summary>아는 것 · 모르는 것</summary>
     <div class="cols">
       <div>
         <h3>확인하고 넣은 것 (2026-12-28 기준)</h3>
@@ -541,7 +900,7 @@ var TIERS = {
   skill_level:   {slots:{weapon:SKILL5, sceptre:SKILL5}}
 };
 
-/* ── 정식판 v5.3: poe2db 1.0.1 무기 5종(셉터·육척봉·양손 검·활·한손 철퇴) 실측 티어 ──
+/* ── 정식판 v6: poe2db 1.0.1 무기 5종(셉터·육척봉·양손 검·활·한손 철퇴) 실측 티어 ──
    수치·티어·최소 ilvl·티어명 = poe2db.tw/kr 1.0 원본(2026-12-27 수집분 그대로).
    영어 문구 = poe2db.tw/us 1.0(2026-12-28 수집, 같은 family+Level 1:1 대응 검증). */
 var POE_TIERS = (typeof window!=='undefined' && window.__POE_TIERS__) || null;
@@ -722,7 +1081,7 @@ var SAMPLES = [
     '화염 저항 +14% (rune)','--------',
     '이동 속도 30% 증가','생명력 최대치 +96','화염 저항 +30%','냉기 저항 +33%','번개 저항 +22%','회피 68% 증가'
   ].join('\n')},
-  {id:'s3', kind:'실물 셉터 · Bonded + 우상', title:'Sorrow Crack (실물)', real:true, raw:[
+  {id:'s3', kind:'실물 셉터 · Bonded + 우상', title:'Sorrow Crack', real:true, raw:[
     'Sorrow Crack','Shrine Sceptre','Sceptre',
     'Quality: +20%','Spirit: 176','Item Level: 81','Requires: Level 64, 11 Str, 26 Int',
     '15% increased Spirit',
@@ -890,7 +1249,7 @@ var COMMON = {
 };
 var COMMON_ORDER = ['boots','armour','weapon','sceptre','amulet','ringbelt'];
 var SLOT_TO_COMMON = {boots:'boots', gloves:'armour', helmet:'armour', body:'armour', shield:'armour', weapon:'weapon', wand:'weapon', staff:'weapon', crossbow:'weapon', sceptre:'sceptre', amulet:'amulet', ring:'ringbelt', belt:'ringbelt'};
-var COMMON_NOTE = '※ 공통 인기 옵션 기준 초안(0·1·2순위) · 빌드별 상이 · 오른쪽에서 직접 켜기·순위 변경 가능 · 1.0 통계 재검증 전 참고용';
+var COMMON_NOTE = '※ 참고 기준 초안';
 
 /* 1.0 우상(Idol) 셉터 줄 — poe2db.tw/kr/Idol > 토끼 우상: 셉터 「정신력 15% 증가」 (+ 결속됨 줄).
    명시적 속성 「61% increased Spirit」 같은 줄과 구분하려 수치 15 고정만 우상으로 본다. */
@@ -1462,40 +1821,44 @@ function ingest(text, src){
 }
 
 /* ── 결과 카드 ── */
-/* ── 정식판 v5.3: 「내 템 평가표」 — 카드 맨 위, 가장 크게 · 한눈에 ── */
+/* ── 정식판 v6: 「내 템 평가표」 — 카드 맨 위, 가장 크게 · 한눈에 ── */
 function renderTally(item){
   var cs=critOf(item), t=computeTally(item, cs.crit);
   var pname = cs.name || '직접 고친 기준';
   var head=el('div',{class:'evalbox-head'},
     el('h2',{class:'evalbox-title'},'내 템 평가표'),
-    el('span',{class:'evalbox-sub'},'내 기준 일치 · 부위별 기본 체크리스트('+pname+')'+(cs.own?' · 핀 고정 아이템은 자기 부위 프리셋 유지':' · 오른쪽 「내 수치 기준」에서 고치면 바로 바뀝니다')));
+    el('span',{class:'evalbox-sub'}, pname+' 기준'+(cs.own?' · 핀 고정 아이템은 자기 부위 프리셋 유지':'')));
+
   if(!t.total){
-    return el('section',{class:'evalbox', 'aria-label':'내 템 평가표'}, head,
+    return el('section',{class:'evalbox card score', 'aria-label':'내 템 평가표'}, head,
       el('p',{class:'evalbox-none'},'내 기준이 모두 꺼져 있습니다. 오른쪽 「내 수치 기준」에서 셀 항목을 켜세요.'));
   }
   var pct = Math.round(t.pass/t.total*100);
-  return el('section',{class:'evalbox', 'aria-label':'내 템 평가표 · 내 기준 '+t.total+'개 중 '+t.pass+'개 일치'},
+  return el('section',{class:'evalbox card score', 'aria-label':'내 템 평가표 · 내 기준 '+t.total+'개 중 '+t.pass+'개 일치'},
     head,
     el('div',{class:'evalbox-main'},
-      el('div',{class:'evalbox-num'}, t.pass+'/'+t.total, el('span',null,'내 기준 일치 · '+pct+'%')),
-      el('ul',{class:'evalbox-list'}, t.rows.map(function(r){
-        return el('li',{class:r.ok?'hit':'miss'}, r.label+' ', el('strong',null, r.has?fmt(r.val)+r.unit:'없음'), el('em',null,' (기준 '+fmt(r.th)+r.unit+' 이상'+(r.note?', '+r.note:'')+')'));
+      el('div',{class:'evalbox-num big'}, t.pass+'/'+t.total, el('em',null,pct+'%')),
+      el('div',{class:'evalbox-crits'}, t.rows.map(function(r){
+        return el('div',{class:'ecrit '+(r.ok?'pass':'miss'), 'data-tip': r.label+' — '+(r.has?fmt(r.val)+r.unit:'없음')+' (기준 '+fmt(r.th)+r.unit+' 이상'+(r.note?', '+r.note:'')+')'},
+          el('i',null, r.ok?'✓':'✕'), el('b',null, r.label+' '+(r.has?fmt(r.val)+r.unit:'없음')), el('small',null,'≥'+fmt(r.th)+r.unit));
       }))),
-    el('div',{class:'evalbox-bar', role:'img', 'aria-label':pct+'% 일치'}, el('div',{class:'evalbox-fill', style:'width:'+pct+'%'})));
+    el('div',{class:'evalbox-bar bar', role:'img', 'aria-label':pct+'% 일치'}, el('div',{class:'evalbox-fill', style:'width:'+pct+'%'})));
 }
 function rankBadge(rank){ return rank==null ? el('span',{class:'rank rx'},'기타') : el('span',{class:'rank r'+rank}, rank+'순위'); }
 function renderCommon(item, cm){
   if(cm.kind==='off') return null;
-  var note=el('p',{class:'common-note'}, COMMON_NOTE);
-  var head=function(extra){ return el('div',{class:'commonbox-head'}, el('h2',{class:'commonbox-title'},'공통 인기 옵션'), el('span',{class:'commonbox-cap'},'0·1·2순위 배지'+(extra?' · '+extra:'')), badge('ex','참고 기준')); };
-  if(cm.kind==='unique') return el('section',{class:'commonbox', 'aria-label':'공통 인기 옵션'}, head('고유 아이템'), el('p',{class:'tally-none common-info'}, el('strong',null,'공통 기준 · 고유 아이템: '), '옵션 구성이 고정이라 순위 배지를 붙이지 않습니다. 아래 롤 범위 막대와 타락 전 홈·퀄리티 팁을 보세요.'), note);
-  if(cm.kind==='none') return el('section',{class:'commonbox', 'aria-label':'공통 인기 옵션'}, head(), el('p',{class:'tally-none common-info'}, el('strong',null,'공통 기준: '), '이 부위'+(item.itemClass?'('+item.itemClass+')':'')+'는 공통 기준 표가 없습니다. ', badge('unk','미확인')), note);
-  if(!cm.total) return el('section',{class:'commonbox', 'aria-label':'공통 인기 옵션'}, head(), el('p',{class:'tally-none common-info'}, el('strong',null,'공통 기준: '), cm.label+' 항목이 모두 꺼져 있습니다. 오른쪽 「부위별 공통 기준 배지」에서 켜면 배지가 다시 붙습니다.'), note);
-  return el('section',{class:'commonbox', 'aria-label':'공통 인기 옵션'}, head(cm.label),
-    el('div',{class:'tally common'},
-      el('div',{class:'tally-num', 'aria-label':'공통 기준 '+cm.total+'개 중 '+cm.pass+'개 매칭'}, cm.pass+'/'+cm.total, el('span',null,'공통 기준 매칭')),
-      el('div',null,
-        el('ul',{class:'tally-list'}, cm.rows.map(function(r){ return el('li',{class:r.hit?'hit':'miss'}, rankBadge(r.rank), r.label, el('em',null, r.hit?' 있음':' 없음')); })))),
+  var note=el('p',{class:'common-note', 'data-tip':'공통 인기 옵션 기준 초안(0·1·2순위) · 빌드별 상이 · 오른쪽에서 직접 켜기·순위 변경 가능 · 1.0 통계 재검증 전 참고용'}, COMMON_NOTE);
+  var head=function(extra){ return el('div',{class:'commonbox-head'}, el('h2',{class:'commonbox-title'},'공통 인기 옵션'), el('span',{class:'commonbox-cap'}, '0·1·2순위'+(extra?' · '+extra:'').replace(' · 반지·허리띠','')), badge('ex','참고')); };
+  if(cm.kind==='unique') return el('section',{class:'commonbox card', 'aria-label':'공통 인기 옵션'}, head('고유 아이템'), el('p',{class:'tally-none common-info'}, el('strong',null,'공통 기준 · 고유 아이템: '), '옵션 구성이 고정이라 순위 배지를 붙이지 않습니다. 아래 롤 범위 막대와 타락 전 홈·퀄리티 팁을 보세요.'), note);
+  if(cm.kind==='none') return el('section',{class:'commonbox card', 'aria-label':'공통 인기 옵션'}, head(), el('p',{class:'tally-none common-info'}, el('strong',null,'공통 기준: '), '이 부위'+(item.itemClass?'('+item.itemClass+')':'')+'는 공통 기준 표가 없습니다. ', badge('unk','미확인')), note);
+  if(!cm.total) return el('section',{class:'commonbox card', 'aria-label':'공통 인기 옵션'}, head(), el('p',{class:'tally-none common-info'}, el('strong',null,'공통 기준: '), cm.label+' 항목이 모두 꺼져 있습니다. 오른쪽 「부위별 공통 기준 배지」에서 켜면 배지가 다시 붙습니다.'), note);
+  return el('section',{class:'commonbox card', 'aria-label':'공통 인기 옵션'}, head(cm.label),
+    el('div',{class:'commonbox-main tally common'},
+      el('div',{class:'tally-num big amber', 'aria-label':'공통 기준 '+cm.total+'개 중 '+cm.pass+'개 매칭'}, cm.pass+'/'+cm.total),
+      el('div',{class:'pchips'}, cm.rows.map(function(r){
+        return el('span',{class:'pchip'+(r.hit?' on':''), 'data-tip': r.label+' — '+(r.hit?'있음':'없음')+' · '+r.rank+'순위'},
+          el('i',null), r.label, el('b',null,String(r.rank)));
+      }))),
     note);
 }
 function renderProps(item){
@@ -1515,20 +1878,22 @@ function renderWeaponTier(m, item, wt){
   var ilBadge = wt.ilvlShort ? badge('cor','최소 ilvl 미달') : null;
   var hintBadge = wt.hintRange ? badge('ex','범위 표시 일치') : (wt.hint ? badge('ex', wt.hintTier ? '등급 표시 일치' : '이름 표시 일치') : null);
   if(!wt.inRange && !wt.hint){
-    box.appendChild(el('span',null,'범위 밖 · 최근접 ', el('b',null,'T'+wt.tier)));
-    box.appendChild(badge('real','poe2db 1.0.1'));
+    box.appendChild(el('b',{class:'tnum'},'T'+wt.tier));
+    box.appendChild(el('span',{class:'tsub'},' · 범위 밖 · 최근접'));
+    box.appendChild(badge('real','1.0.1'));
     var sub=el('div',{class:'mod-sub'});
     sub.appendChild(el('span',null,'최근접 T'+wt.tier+' '+(wt.tierName||'')+' ('+wt.range+') · 최소 ilvl '+wt.minIlvl+' — 수치가 어느 티어 구간에도 안 들어감(축성·수치 변형 가능, 단정 안 함)'));
-    return {top:box, sub:sub};
+    return {top:box, sub:sub, chip:'out'};
   }
   if(!wt.inRange && wt.hint){
     /* v5.3(R2 P1-4): 등급·이름 표시만 맞고 범위가 다르면 '확정 · 범위 표시 일치'라고 적지 않는다 */
     var rangeOk = !!wt.hintRange;
-    box.appendChild(el('span',null, el('b',null,'T'+wt.tier), '/'+wt.total+'단계 · 1이 최고 · ' + (rangeOk ? '확정' : '등급 표시 일치')));
+    box.appendChild(el('b',{class:'tnum'},'T'+wt.tier));
+    box.appendChild(el('span',{class:'tsub'},'/'+wt.total+'단계 · 1이 최고 · ' + (rangeOk ? '확정' : '등급 표시 일치')));
     var ladH=el('span',{class:'ladder', 'aria-hidden':'true'});
     for(var hi=1;hi<=wt.total;hi++) ladH.appendChild(el('i',{class:hi===wt.tier?'cur':''}));
     box.appendChild(ladH);
-    box.appendChild(badge('real','poe2db 1.0.1'));
+    box.appendChild(badge('real','1.0.1'));
     if(hintBadge) box.appendChild(hintBadge);
     if(!rangeOk) box.appendChild(badge('cor','범위 표시 다름'));
     if(ilBadge) box.appendChild(ilBadge);
@@ -1543,15 +1908,16 @@ function renderWeaponTier(m, item, wt){
     }
     if(wt.ilvlShort) subH.appendChild(el('span',null,'이 템 ilvl '+item.ilvl+' < 이 티어 최소 ilvl '+wt.minIlvl+' — 이 아이템 레벨에서는 이 티어가 정상적으로 나오지 않아요(축성·수치 변형 가능 · 단정 안 함)'));
     else if(item.ilvl!=null) subH.appendChild(el('span',null,'이 템 ilvl '+item.ilvl+' → 조건 충족'));
-    return {top:box, sub:subH};
+    return {top:box, sub:subH, chip:(rangeOk?'t'+wt.tier:'out')};
   }
-  box.appendChild(el('span',null, el('b',null,'T'+wt.tier), '/'+wt.total+'단계 · 1이 최고'));
+  box.appendChild(el('b',{class:'tnum'},'T'+wt.tier));
+  box.appendChild(el('span',{class:'tsub'},'/'+wt.total+'단계 · 1이 최고'));
   var lad=el('span',{class:'ladder', 'aria-hidden':'true'});
   for(var i=1;i<=wt.total;i++) lad.appendChild(el('i',{class:i===wt.tier?'cur':''}));
   box.appendChild(lad);
-  box.appendChild(badge('real','poe2db 1.0.1'));
+  box.appendChild(badge('real','1.0.1'));
   if(hintBadge) box.appendChild(hintBadge);
-  if(!wt.hint && m.tierIn==null) box.appendChild(badge('plain','수치 추정'));
+  if(!wt.hint && m.tierIn==null) box.appendChild(badge('plain','추정'));
   if(ilBadge) box.appendChild(ilBadge);
   var sub=el('div',{class:'mod-sub'});
   sub.appendChild(el('span',null,'티어명 '+(wt.tierName||'—')+' · 구간 '+wt.range+' · 최소 ilvl '+wt.minIlvl));
@@ -1561,7 +1927,7 @@ function renderWeaponTier(m, item, wt){
   if(!wt.hint && m.tierIn==null) sub.appendChild(el('span',null,'일반 복사 수치만으로 추정 — 고급 복사(Ctrl+Alt+C)에는 범위가 함께 찍혀요'));
   if(wt.ilvlShort) sub.appendChild(el('span',null,'이 템 ilvl '+item.ilvl+' < 이 티어 최소 ilvl '+wt.minIlvl+' — 이 아이템 레벨에서는 이 티어가 정상적으로 나오지 않아요(축성·수치 변형 가능 · 단정 안 함)'));
   else if(item.ilvl!=null) sub.appendChild(el('span',null,'이 템 ilvl '+item.ilvl+' → 조건 충족'));
-  return {top:box, sub:sub};
+  return {top:box, sub:sub, chip:'t'+wt.tier};
 }
 function renderTier(m, item, altDisplays){
   var wt=matchWeaponTier(m, item, altDisplays);
@@ -1569,15 +1935,16 @@ function renderTier(m, item, altDisplays){
   if(item.wBaseKey){
     var wbox=el('span',{class:'tier'});
     wbox.appendChild(badge('unk','티어 미확인 — poe2db 1.0.1 속성 풀에서 이 줄의 계열 매칭 실패'));
-    return {top:wbox, sub:null};
+    return {top:wbox, sub:null, chip:'out'};
   }
   var t=tierInfo(m,item), box=el('span',{class:'tier'});
   if(t.tier==null){
     box.appendChild(badge('unk','티어 · T1 요구 iLvl 미확인'));
     if(t.hasTable) box.appendChild(document.createTextNode('값이 예시 표 구간 밖'));
-    return {top:box, sub:null};
+    return {top:box, sub:null, chip:'out'};
   }
-  box.appendChild(el('span',null, el('b',null,'T'+t.tier), t.total?'/'+t.total+'단계':' · 단계 수 미확인', ' · 1이 최고'));
+  box.appendChild(el('b',{class:'tnum'},'T'+t.tier));
+  box.appendChild(el('span',{class:'tsub'},(t.total?'/'+t.total+'단계':' · 단계 수 미확인')+' · 1이 최고'));
   if(t.total){
     var lad=el('span',{class:'ladder', 'aria-hidden':'true'});
     for(var i=1;i<=t.total;i++) lad.appendChild(el('i',{class:(i===t.tier?'cur':'')+(t.reach!=null && i<t.reach?' lock':'')}));
@@ -1591,7 +1958,7 @@ function renderTier(m, item, altDisplays){
   else if(item.ilvl==null) sub.appendChild(el('span',null,'성장 한계: T1 요구 iLvl '+t.t1ilvl+', 이 템 iLvl ', badge('unk','미확인')));
   else if(item.ilvl>=t.t1ilvl) sub.appendChild(el('span',null,'성장 한계: T1 요구 iLvl '+t.t1ilvl+', 이 템 iLvl '+item.ilvl+' → ', el('strong',null,'T1까지 열림')));
   else sub.appendChild(el('span',null,'성장 한계: T1 요구 iLvl '+t.t1ilvl+', 이 템 iLvl '+item.ilvl+' → ', el('strong',null, t.reach?'T'+t.reach+'까지':'도달 가능 티어 미확인')));
-  return {top:box, sub:sub};
+  return {top:box, sub:sub, chip:(t.tier?'t'+t.tier:'out')};
 }
 function renderRanges(m){
   var out=[];
@@ -1608,11 +1975,12 @@ function renderRanges(m){
   return out;
 }
 function renderMod(m, item, aggAll, cm){
-  var li=el('li',{class:'mod kind-'+m.kind});
-  var rk = cm && cm.kind==='ok' && cm.total && isActiveMod(m) ? rankBadge(rankOfLine(m,cm)) : null;
+  var li=el('li',{class:'mrow mod kind-'+m.kind});
+  var rk = cm && cm.kind==='ok' && cm.total && isActiveMod(m) ? rankOfLine(m,cm) : null;
+  var pri = el('span',{class:'pri'+(rk==null?' other':'')}, rk==null ? '기타' : rk+'순위');
   var extraBadge = m.kind==='idol' ? badge('plain', m.inferred?'룬·우상 줄 추정(Bonded 바로 앞줄)':'룬·우상 줄') : (m.kind==='rune' ? badge('plain','룬 줄') : null);
-  var text=el('span',{class:'mod-text'}, rk, m.affix?el('span',{class:'affix'}, m.affix==='prefix'?'접두':'접미'):null, m.display, extraBadge);
-  var top=el('div',{class:'mod-top'}, text), sub=null;
+  var text=el('span',{class:'mtxt'}, m.affix?el('span',{class:'affix'}, m.affix==='prefix'?'접두':'접미'):null, m.display, extraBadge);
+  var tw=el('span',{class:'tierwrap'}), sub=null, tierBox=null;
   var tiered = item.rarity!=='unique' && (m.kind==='explicit'||m.kind==='crafted'||m.kind==='fractured'||m.kind==='desecrated');
   if(tiered && m.scalar!=null){
     /* v5.1(P0-3): 복합 속성은 인게임에서 두 줄로 찍힌다 — 앞뒤 줄과 이어 붙인 문구도 함께 맞춰 본다 */
@@ -1627,19 +1995,25 @@ function renderMod(m, item, aggAll, cm){
         ad.push({text:x.display+' '+item.mods[mi].display});
       });
     }
-    var t=renderTier(m,item,ad); top.appendChild(t.top); sub=t.sub;
+    var t=renderTier(m,item,ad);
+    tierBox=t.top; tierBox.className=(tierBox.className||'tier')+' chipc'+(t.chip?' '+t.chip:'');
+    tw.appendChild(tierBox); sub=t.sub;
   }
-  li.appendChild(top);
-  if(sub) li.appendChild(sub);
-  append(li, renderRanges(m));
+  var det=el('div',{class:'mdetail'});
+  if(sub) det.appendChild(sub);
+  renderRanges(m).forEach(function(r){ det.appendChild(r); });
   var a=aggAll.get(m.key);
   if(a && a.numeric && a.nRune){
     if(m.kind==='rune' || m.kind==='idol'){
-      li.appendChild(el('div',{class:'mod-sub split'}, '장비 본체 '+(a.nBase?fmtV(a,a.base):'없음')+' / 룬·우상 '+fmtV(a,a.rune)+' / ', el('b',null,'합계 '+fmtV(a,a.base+a.rune))));
+      det.appendChild(el('div',{class:'mod-sub split'}, '장비 본체 '+(a.nBase?fmtV(a,a.base):'없음')+' / 룬·우상 '+fmtV(a,a.rune)+' / ', el('b',null,'합계 '+fmtV(a,a.base+a.rune))));
     } else if(m.kind!=='bonded'){
-      li.appendChild(el('div',{class:'mod-sub split'}, '룬·우상 '+fmtV(a,a.rune)+'은 「홈·룬·우상」 칸에 따로 있음 → ', el('b',null,'합계 '+fmtV(a,a.base+a.rune)), ' (한 번만 더함)'));
+      det.appendChild(el('div',{class:'mod-sub split'}, '룬·우상 '+fmtV(a,a.rune)+'은 「홈·룬·우상」 칸에 따로 있음 → ', el('b',null,'합계 '+fmtV(a,a.base+a.rune)), ' (한 번만 더함)'));
     }
   }
+  var tipTxt = (sub ? sub.textContent : (tierBox ? tierBox.textContent : '')).replace(/\s+/g,' ').trim();
+  li.appendChild(pri); li.appendChild(text); li.appendChild(tw);
+  li.appendChild(tipTxt ? el('button',{type:'button', class:'info', 'aria-label':'티어 상세', 'data-tip':tipTxt}, 'i') : el('span',{class:'info none', 'aria-hidden':'true'}));
+  li.appendChild(det);
   return li;
 }
 function section(title, extra, mods, item, aggAll, note, cm){
@@ -1672,21 +2046,22 @@ function renderBody(item, cm){
   if(item.unidentified && !explicit.length) exNote='미확인 아이템입니다. 감정한 뒤 다시 붙여넣으세요.';
   if(item.rarity!=='unique' && !item.wBaseKey && explicit.some(function(m){ return m.scalar!=null && ladderFor(m,item); }))
     exNote=el('span',null,'티어 구간과 T1 요구 iLvl은 ', badge('ex','참고 기준 초안'), ' 표로 계산한 값입니다. 네모 칸은 왼쪽이 T1이고, 점선 칸은 이 아이템 레벨에서 나오지 않는 티어입니다(무기 8종·장신구 3종은 poe2db 1.0·1.0.1 원문 티어로 대체됨 · 인게임 실측 아님).');
-  append(frag, section(item.rarity==='unique'?'고유 속성':'본체 옵션', hasRange&&item.rarity==='unique'?el('span',{class:'hint'},'막대는 범위 안의 위치만 보여 줍니다'):null, explicit, item, aggAll, exNote, cm));
+  var dtBtn=el('button',{type:'button', class:'link detail-toggle', 'aria-pressed':'false', 'data-tip':'상세 범위 보기 — 티어 등급·구간·최소 ilvl·롤 막대', onclick:function(e){ var ce=e.target.closest('article.card'); var on=ce.classList.toggle('detail'); e.target.setAttribute('aria-pressed', on?'true':'false'); e.target.textContent=on?'상세 숨기기':'상세 보기'; }},'상세 보기');
+  append(frag, section(item.rarity==='unique'?'고유 속성':'본체 옵션', el('span',{class:'sect-extra'}, hasRange&&item.rarity==='unique'?el('span',{class:'hint'},'막대는 범위 안의 위치만 보여 줍니다'):null, dtBtn), explicit, item, aggAll, exNote, cm));
   if(item.grants.length) frag.appendChild(el('div',{class:'sect'}, el('div',{class:'sect-title'},'부여 스킬'), el('p',{class:'sect-note'}, item.grants.join(', '))));
   // 타락 팁 — v4.2 ③-7: 축성·복제 아이템에는 "타락 전 소켓 확인" 대신 그 상태에 맞는 안내 (항상 표시)
   if(item.corrupted) frag.appendChild(el('p',{class:'tip'}, el('b',null,'타락된 아이템입니다. '), '일반 화폐로는 더 고칠 수 없는 상태입니다.'));
   else if(item.sanctified) frag.appendChild(el('p',{class:'tip'}, el('b',null,'축성된 아이템입니다. '), '축성 뒤에는 홈 추가·퀄리티 상승 같은 일반 화폐 작업을 할 수 없어요. 이미 있는 홈('+(item.sockets?'현재 '+item.sockets.count+'개':'표기 없음')+')의 룬·우상 교체만 됩니다.'));
   else if(item.mirrored) frag.appendChild(el('p',{class:'tip'}, el('b',null,'복제된 아이템입니다. '), '복제본은 다시 고칠 수 없어요.'));
-  else frag.appendChild(el('p',{class:'tip'}, el('b',null,'타락 전 확인: '),
-    '룬 홈('+(item.sockets?'현재 '+item.sockets.count+'개':'표기 없음')+')과 퀄리티('+(item.quality!=null?'현재 +'+item.quality+'%':'표기 없음')+')를 먼저 보세요. 타락한 아이템은 일반 화폐로 홈 추가와 퀄리티 작업을 할 수 없습니다.'));
+  else frag.appendChild(el('p',{class:'tip', 'data-tip':'룬 홈과 퀄리티를 먼저 보세요. 타락한 아이템은 일반 화폐로 홈 추가와 퀄리티 작업을 할 수 없습니다.'}, el('b',null,'타락 전 확인: '),
+    '홈 '+(item.sockets?item.sockets.count+'개':'—')+' · 퀄 '+(item.quality!=null?'+'+item.quality+'%':'—')));
   if(item.loose) frag.appendChild(el('p',{class:'sect-note', style:'padding-top:8px'}, '구분선(--------)이 없는 텍스트라 줄 분류가 부정확할 수 있습니다.'));
   return frag;
 }
 function renderCard(item, role, flash){
   var smp=sampleOf(item.raw);
   var rarityGuess = item.rarity==='unknown' && item.mods.length>=3;
-  var chips=el('div',{class:'chips'},
+  var chips=el('div',{class:'chips ih-tags'},
     badge('plain', rarityGuess?'희귀 추정(희귀도 줄 없음)':(RARITY_KO[item.rarity]||item.rarityRaw)),
     item.itemClass?badge('plain',item.itemClass):null,
     item.ilvl!=null?badge('plain','iLvl '+item.ilvl):badge('unk','iLvl 미확인'),
@@ -1700,16 +2075,18 @@ function renderCard(item, role, flash){
     actions.appendChild(el('button',{type:'button', class:'btn quiet', onclick:function(){ state.guest=false; state.pin=null; state.pinCrit=null; state.pinPresetName=''; store.save(); renderBench(); renderCommonPanel(); renderCriteria(); toast('핀을 해제했습니다'); }},'핀 해제'));
   } else {
     var same = state.pin && state.pin.raw===item.raw;
-    if(!same) actions.appendChild(el('button',{type:'button', class:'btn primary', onclick:function(){ state.guest=false; state.pin=item; state.pinCrit=cloneCrit(state.crit); state.pinPresetName=state.presetName; state.cur=null; $('paste').value=''; store.save(); renderBench(); renderCommonPanel(); toast('착용템으로 핀 고정했습니다. 이제 새 템을 붙여넣으세요'); }}, state.pin?'이 템으로 핀 교체':'내 착용템으로 핀 고정'));
+    if(!same) actions.appendChild(el('button',{type:'button', class:'btn primary', onclick:function(){ state.guest=false; state.pin=item; state.pinCrit=cloneCrit(state.crit); state.pinPresetName=state.presetName; state.cur=null; $('paste').value=''; store.save(); renderBench(); renderCommonPanel(); toast('착용템으로 핀 고정했습니다. 이제 새 템을 붙여넣으세요'); }}, state.pin?'이 템으로 핀 교체':'착용템으로 핀 고정'));
   }
-  var head=el('header',{class:'card-head'},
-    el('div',{class:'card-role'}, el('span',null, role==='pin'?'내 착용템 (핀 고정)':(state.pin?'방금 붙여넣은 템':'붙여넣은 템')), actions),
-    el('h2',{class:'card-name'}, item.name||item.base||'이름 없는 아이템'),
-    item.base && item.base!==item.name ? el('div',{class:'card-base'}, item.base) : null,
-    chips);
+  var head=el('header',{class:'ih card-head'},
+    el('div',{class:'ih-main'},
+      el('div',{class:'ih-role card-role'}, el('span',null, role==='pin'?'내 착용템 (핀 고정)':(state.pin?'방금 붙여넣은 템':'붙여넣은 템'))),
+      el('h2',{class:'ih-name card-name'}, item.name||item.base||'이름 없는 아이템'),
+      item.base && item.base!==item.name ? el('div',{class:'ih-base card-base'}, item.base) : null,
+      chips),
+    actions);
   var cm=computeCommon(item);
   var card=el('article',{class:'card rar-'+item.rarity+(flash?' flash':'')}, head, renderTally(item), renderCommon(item,cm));
-  if(role==='pin') card.appendChild(el('details',{class:'fold'}, el('summary',null,'착용템 줄 펼쳐 보기'), renderBody(item,cm)));
+  if(role==='pin') card.appendChild(el('details',{class:'fold pinfold'}, el('summary',null,'착용템 줄 펼쳐 보기'), renderBody(item,cm)));
   else card.appendChild(renderBody(item,cm));
   return card;
 }
@@ -1740,7 +2117,8 @@ function renderDiff(pin, cur){
 
 function renderNext(item){
   var t=buildTrade(item);
-  var wrap=el('section',{class:'panel next', 'aria-labelledby':'h-next'});
+  var wrap=el('details',{class:'panel next fold next-fold', id:'nextFold'});
+  wrap.appendChild(el('summary',null,'다음 행동 · 거래소 조건 · 공유 URL'));
   wrap.appendChild(el('h2',{id:'h-next'},'다음 행동'));
   var realmSeg=el('div',{class:'seg', role:'radiogroup', 'aria-label':'거래소 선택'}, Object.keys(TRADE_HOSTS).map(function(k){
     var h=TRADE_HOSTS[k];
@@ -1814,7 +2192,7 @@ function renderHistory(){
 function renderSamples(){
   var box=$('samples');
   SAMPLES.forEach(function(s){
-    box.appendChild(el('button',{type:'button', class:'sample', onclick:function(){ ingest(s.raw,'sample'); }}, el('small',null,s.kind), el('b',null,s.title), el('br'), s.real?badge('real','[실물 샘플]'):badge('ex','[샘플·예시]')));
+    box.appendChild(el('button',{type:'button', class:'sample smp', 'data-tip':s.kind, onclick:function(){ ingest(s.raw,'sample'); }}, el('b',null,s.title), el('i',{class:s.real?'real':''}, s.real?'실물':'예시')));
   });
 }
 
@@ -1824,6 +2202,7 @@ function renderPresetSel(){
   if(!state.presetName || !state.presets[state.presetName]) sel.appendChild(el('option',{value:'', selected:true},'직접 고친 기준 (프리셋 아님)'));
   Object.keys(state.presets).forEach(function(n){ sel.appendChild(el('option',{value:n, selected:n===state.presetName}, n)); });
   $('presetDel').disabled = !state.presetName || !!DEFAULT_PRESETS[state.presetName];
+  var lbl=$('presetNameLbl'); if(lbl) lbl.textContent = '';
 }
 function critChanged(){
   state.guest=false; state.presetName='';
@@ -1836,10 +2215,14 @@ function renderCriteria(){
     var id='crit-'+idx, def=CRIT_DEFS[c.id], custom=c.id.indexOf('kw:')===0;
     var li=el('li',{class:c.on?'':'off'});
     li.appendChild(el('input',{type:'checkbox', id:id, checked:c.on, onchange:function(e){ c.on=e.target.checked; li.className=c.on?'':'off'; critChanged(); }}));
-    li.appendChild(el('label',{'for':id}, critLabel(c), def&&def.hint?el('small',null,def.hint):null, custom?el('small',null,'글자가 들어간 줄의 수치 합'):null));
+    li.appendChild(el('span',{class:'box', 'aria-hidden':'true'}));
+    var tip = custom ? '글자가 들어간 줄의 수치 합' : (def&&def.hint ? def.hint : null);
+    var lab = el('label',{'for':id}, critLabel(c));
+    if(tip) lab.setAttribute('data-tip', tip);
+    li.appendChild(lab);
     li.appendChild(el('input',{type:'number', step:'any', value:c.th, 'aria-label':critLabel(c)+' 최소 수치', oninput:function(e){ c.th=e.target.value===''?0:Number(e.target.value); critChanged(); }}));
     li.appendChild(custom ? el('button',{type:'button', class:'crit-del', 'aria-label':critLabel(c)+' 기준 지우기', onclick:function(){ state.crit.splice(idx,1); renderCriteria(); critChanged(); }},'지우기')
-                          : el('span',{class:'crit-unit'}, (critUnit(c)||'')+' 이상'));
+                          : el('span',{class:'crit-unit'}, (critUnit(c)||'')+'↑'));
     ul.appendChild(li);
   });
   renderPresetSel();
@@ -1854,19 +2237,22 @@ function renderCommonPanel(){
   $('commonBox').className='common-box'+(on?'':' off');
   if(!COMMON[state.common.view]) state.common.view='boots';
   var ck=state.common.view;
-  $('commonHint').textContent = !ref ? '템을 붙여넣으면 그 부위의 공통 기준이 자동으로 열립니다.'
-    : ref.rarity==='unique' ? '지금 템은 고유 아이템이라 순위 배지 대신 롤 범위 막대를 봅니다.'
-    : refKey ? '켜고 끄거나 순위를 바꾸면 줄 옆 배지와 매칭 수가 바로 바뀝니다.'
-    : '지금 템의 부위는 공통 기준 표가 없습니다. 다른 부위 표는 아래에서 고칠 수 있습니다.';
+  $('commonHint').textContent = !ref ? '템을 넣으면 부위 기준이 열려요.'
+    : ref.rarity==='unique' ? '고유 템은 순위 배지 대신 롤 막대'
+    : refKey ? '켜기·순위 변경 → 배지 즉시 반영'
+    : '이 부위는 공통 기준 표 없음';
   var sel=$('commonSlot'); sel.textContent='';
-  COMMON_ORDER.forEach(function(k){ sel.appendChild(el('option',{value:k, selected:k===ck}, COMMON[k].label+(k===refKey && ref.rarity!=='unique'?' · 지금 템':''))); });
+  COMMON_ORDER.forEach(function(k){ sel.appendChild(el('option',{value:k, selected:k===ck}, COMMON[k].label)); });
   var ul=$('commonList'); ul.textContent='';
   var has={};
   commonRows(ck).forEach(function(r, idx){
     has[r.gid]=1;
     var g=GROUPS[r.gid], id='cm-'+idx, li=el('li',{class:r.on?'':'off'});
     li.appendChild(el('input',{type:'checkbox', id:id, checked:r.on, onchange:function(e){ li.className=e.target.checked?'':'off'; setCommon(ck,r.gid,'on',e.target.checked); }}));
-    li.appendChild(el('label',{'for':id}, g.label, g.hint?el('small',null,g.hint):null));
+    li.appendChild(el('span',{class:'box', 'aria-hidden':'true'}));
+    var lab=el('label',{'for':id}, g.label);
+    if(g.hint) lab.setAttribute('data-tip', g.hint);
+    li.appendChild(lab);
     li.appendChild(el('select',{'aria-label':g.label+' 순위', onchange:function(e){ setCommon(ck,r.gid,'rank',Number(e.target.value)); }},
       [0,1,2].map(function(n){ return el('option',{value:String(n), selected:n===r.rank}, n+'순위'); })));
     ul.appendChild(li);
@@ -1886,8 +2272,8 @@ function setCommon(ck, gid, k, v){          // 패널은 다시 그리지 않아
 var lastRead=0;
 function setAuto(on, msg, warn){
   state.auto=on; $('autoBtn').setAttribute('aria-checked', on?'true':'false');
-  var p=$('autoMsg'); p.className='auto-msg'+(warn?' warn':'');
-  if(msg) p.textContent=msg;
+  var p=$('autoMsg'); p.className='auto-msg'+(warn?' warn':''); if(msg) p.textContent=msg;
+  if(msg){ p.hidden=false; clearTimeout(setAuto._t); setAuto._t=setTimeout(function(){ p.hidden=true; }, warn?9000:4500); }
   store.save();
 }
 async function readClipboard(fromToggle){
@@ -1991,6 +2377,24 @@ function init(){
     store.save(); renderCommonPanel(); renderBench(); toast(GROUPS[gid].label+' 항목을 2순위로 추가했습니다');
   });
   $('bondedOpt').addEventListener('change', function(e){ state.opts.bonded=e.target.checked; store.save(); renderBench(); renderHistory(); });
+
+  /* v6: [data-tip] 툴팁 + 지원 범위 모달 */
+  var tipEl=$('tip');
+  function showTip(el2){ if(!tipEl) return; var txt=el2.getAttribute('data-tip'); if(!txt) return; tipEl.textContent=txt; tipEl.hidden=false;
+    var r=el2.getBoundingClientRect(), tw=tipEl.offsetWidth, th=tipEl.offsetHeight, x=r.left+r.width/2-tw/2, y=r.top-th-8; if(y<8) y=r.bottom+8;
+    x=Math.max(8,Math.min(window.innerWidth-tw-8,x)); tipEl.style.left=x+'px'; tipEl.style.top=y+'px'; }
+  function hideTip(){ if(tipEl) tipEl.hidden=true; }
+  document.addEventListener('mouseover', function(e){ var el2=e.target&&e.target.closest?e.target.closest('[data-tip]'):null; if(el2) showTip(el2); });
+  document.addEventListener('mouseout', function(e){ var el2=e.target&&e.target.closest?e.target.closest('[data-tip]'):null; if(el2 && !el2.contains(e.relatedTarget)) hideTip(); });
+  document.addEventListener('focusin', function(e){ var el2=e.target&&e.target.closest?e.target.closest('[data-tip]'):null; if(el2) showTip(el2); });
+  document.addEventListener('focusout', hideTip);
+  window.addEventListener('scroll', hideTip, true);
+  var scopeBtnEl=$('scopeBtn'), scopeModalEl=$('scopeModal');
+  if(scopeBtnEl && scopeModalEl){
+    scopeBtnEl.addEventListener('click', function(){ if(scopeModalEl.showModal){ try{ scopeModalEl.showModal(); }catch(e){ scopeModalEl.setAttribute('open',''); } } else scopeModalEl.setAttribute('open',''); });
+    var scEl=$('scopeClose'); if(scEl) scEl.addEventListener('click', function(){ if(scopeModalEl.close) scopeModalEl.close(); else scopeModalEl.removeAttribute('open'); });
+    scopeModalEl.addEventListener('click', function(e){ if(e.target===scopeModalEl){ if(scopeModalEl.close) scopeModalEl.close(); else scopeModalEl.removeAttribute('open'); } });
+  }
 }
 async function restoreFromHash(){
   var m=location.hash.match(/^#data=([A-Za-z0-9_.\-]+)$/);
