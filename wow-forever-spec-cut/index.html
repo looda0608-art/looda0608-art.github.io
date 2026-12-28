@@ -2,79 +2,145 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script id="i18n-dict">window.__I18N_DICT__={"0.1초 · 50KB(전송 16KB)":"0.1 s · 50 KB (16 KB gzipped)","300 (+1% 무시 규칙)":"300 (1% ignored rule)","305 미만에서 클라이언트가 장비·특성 적중 첫 1%를 무시합니다. 그래서 300에서는 1% 더 필요하고 305부터는 표시 캡 그대로입니다.":"Below 305 the client ignores the first 1% of hit from gear and talents, so at 300 you need 1% more; from 305 the sheet cap is correct.","440을 맞춰도 회피·무막·방막 합계가 102.4%에 못 미치면 강타는 남습니다.":"440 crit immunity alone leaves crushing blows if dodge, parry and block do not reach 102.4% together.","4개 입력으로 판정":"Verdict from 4 values","63레벨 보스 기본 치명타율 5.6%가 300 초과 1점당 0.04%씩 줄어 440에서 0이 됩니다. 440 미만이면 남은 치명타율을 %로 보여 줍니다.":"A level 63 boss starts at 5.6% crit and loses 0.04% per point above 300, reaching zero at 440. Below 440 the calculator shows the crit chance you are still taking.","© 2026 loodatools.com · 팬 제작 도구이며 Blizzard Entertainment와 무관합니다.":"© 2026 loodatools.com · Fan-made tool, not affiliated with Blizzard Entertainment.","값의 근거":"Where the numbers come from","강타 면역":"Crush immunity","강타 면역 (102.4% 합산)":"Crush immune (102.4% sum)","강타 면역 = 빗맞힘 + 회피 + 무막 + 방막(방패 막기 +75%) ≥ 102.4%":"Crushing immunity = miss + dodge + parry + block (shield block +75%) ≥ 102.4%","강타 면역은 왜 100%가 아니라 102.4%인가요?":"Why is crushing immunity 102.4% rather than 100%?","개인정보처리방침":"Privacy","결과 복사":"Copy summary","계산 종류":"Calculation","계산기":"Calculator","계정·로그인":"Account / login","계정·애드온":"Account and addon","공격 결과":"Attack outcome","공격 종류":"Type","공격 종류 (63레벨 보스)":"Attack type (level 63 boss)","공식과 실전 판단":"The formula, and what it means at the boss","교체 판정":"Swap verdict","교체 후":"After swap","교체 후 9%가 되어 캡 8%를 넘으면 1%는 버려집니다. 그 1%를 치명타·공격력으로 바꾸는 편이 낫습니다.":"Going from 8% to 9% against an 8% cap throws 1% away — better spent on crit or attack power.","교체할 장비 적중 (%)":"Replacement gear hit (%)","근거":"Basis","근접 특수":"Melee special","근접 특수 (8%)":"Melee special (8%)","기본 빗맞힘 5%·기본 치명타 5%, 레벨당 0.2%(숙련 1점당 0.04%) 페널티, 3레벨 차 강타 15%는 1.12 클래식에서 정리된 값이며, 포에버 1.60.1 베타 데이터에서도 같은 표가 확인됩니다. 방어숙련 440 치명타 면역과 102.4% 강타 면역은 이 표에서 그대로 계산됩니다.":"Base 5% miss, 5% base crit, a 0.2% per level penalty (0.04% per point of defence skill) and the 15% crushing band at a three-level gap are the values settled in 1.12 Classic, and the same table shows up in the Forever 1.60.1 beta data. The 440 crit immunity and the 102.4% crushing immunity are read straight off that table.","다시 계산":"Recalculate","드워프 총기 +1%":"Dwarf gun +1%","드워프 총기 1%, 침착함 3% 같은 고정 보너스를 빼고 장비 목표를 잡아야 낭비가 없습니다.":"Take fixed bonuses such as dwarf gun 1% and 3% from talents off the target so nothing is wasted.","메모":"Note","면역":"Immune","무거운 시뮬·엑셀 대신 10초":"Ten seconds instead of a simulator","무기 막기 (%) — 캐릭터 창 값":"Parry (%) — character sheet","무기 숙련":"Weapon skill","무기 숙련 300에서는 클라이언트가 장비·특성 적중 첫 1%를 무시해 실제 필요치가 1% 높아집니다(근접·원거리·쌍수). 주문에는 적용하지 않습니다.":"At weapon skill 300 the client ignores the first 1% of gear/talent hit, so melee, ranged and dual-wield need 1% more; spells are unaffected.","무기 숙련 300이면 적중 캡이 왜 1% 높아지나요?":"Why is the hit cap 1% higher at 300 weapon skill?","무기 숙련별 강타 피해·적중 EP 환산":"Glancing damage and hit EP by weapon skill","문의":"Contact","방어구·장신구 교체 비용 확인":"Price the gear you are about to swap","방어숙련 (Defense skill)":"Defense skill","방어숙련 440이면 치명타가 완전히 막히나요?":"Does 440 defence skill stop crits completely?","방패 막기 (%) — 캐릭터 창 값":"Block (%) — character sheet","방패 막기 기술 사용 중 (+75%) — 전사 방패막기·성기사 신성 방패":"Shield Block active (+75%) — Warrior Shield Block / Paladin Holy Shield","방패 막기 없이 비교":"Compare without Shield Block","보내기":"Send","보스 치명타율 = 5.6% − 0.04% × (방어숙련 − 300) → 440에서 0%":"Boss crit chance = 5.6% − 0.04% × (defence skill − 300) → 0% at 440","보스가 3레벨 높으면 내 네 방어 항목이 각각 0.6%씩 깎입니다. 합계 2.4%가 사라지므로 캐릭터 창 기준으로 102.4%를 채워야 보스 앞에서 실제 100%가 되고, 그때 강타 15% 구간이 표에서 밀려납니다. 방패 막기를 쓰지 않는 순간에는 이 75%가 빠져 대부분의 탱커가 강타를 맞게 되므로, “방패 막기 없이” 비교 버튼으로 5초 동안의 실제 노출을 확인해 두는 게 좋습니다.":"A boss three levels above you shaves 0.6% off each of your four defensive stats. That is 2.4% gone, so you need 102.4% on the character sheet for it to be a real 100% in front of the boss — and only then does the 15% crushing band get pushed off the table. The moment you are not using a shield, that 75% disappears and most tanks start eating crushing blows, so use the “without shield block” compare button to see your real exposure over five seconds.","보스가 3레벨 높으면 빗맞힘·회피·무막·방막이 각각 0.6%씩, 합계 2.4% 깎입니다. 캐릭터 창 기준 102.4%를 채워야 보스 앞에서 실제 100%가 되어 강타 15% 구간이 밀려납니다.":"A boss three levels above you takes 0.6% off miss, dodge, parry and block each — 2.4% in total. You need 102.4% on the character sheet for it to be a real 100% in front of the boss, which is what pushes the 15% crushing band off.","분배금·풀도핑 비용·역할별 캡":"Gold splits, consumable cost, caps by role","불가":"No","빗맞힘 = 5% + 0.04% × (방어숙련 − 300)":"Miss = 5% + 0.04% × (defence skill − 300)","빗맞힘은 캐릭터 창에 안 뜨므로 5% + 0.04%×(방어숙련−300)로 계산합니다. 회피·무막·방막은 창에 표시된 값(방어숙련 보너스 포함)을 그대로 씁니다.":"Miss is not on the sheet, so it is 5% + 0.04%×(defense−300). Dodge, parry and block take the sheet values as shown (defence bonus already included).","사냥꾼·하이브리드: 보스 적중 컷":"Hunter / hybrid: boss hit cap","사실상 불가":"Impractical","생활자동화노트":"Life Automation Note","수식 직접 입력":"Build the formulas","스펙 컷":"Stat Caps","실제 필요 적중":"Effective hit needed","쌍수 패널티 포함, 우선순위 낮음":"Includes the dual-wield penalty","쌍수 평타":"Dual-wield white","쌍수 평타 (27%)":"Dual-wield white (27%)","쌍수 평타 적중 27%는 꼭 맞춰야 하나요?":"Do I need the 27% dual-wield white-hit cap?","애드온·클라이언트 설치":"Addon or client install","없는 계산기, 막힌 부분 — 한 줄로 알려 주세요":"A missing calculator or something broken — one line is enough","없음":"None","없음·무료":"None, free","엑셀·손계산":"Spreadsheet by hand","예) 성기사 신성 방패 수치 / 결과가 잘려요":"e.g. paladin Holy Shield value / the result is cut off","와우 골팟 계산기":"WoW gold-run calculator","와우 포에버":"WoW Forever","운영":"Run by","운영 정보":"About","원거리":"Ranged","원거리 (8%)":"Ranged (8%)","원하는 툴 · 불편한 점":"Tool request · problem","이 결과 다음에 볼 도구":"Next tools","이 페이지":"This page","인게임 창에 적중이 뜨는데 왜 계산기가 필요한가요?":"The in-game sheet already shows hit — why a calculator?","자주 묻는 질문":"FAQ","장비 교체":"Gear swap","장비 교체 전에 확인할 것":"Check this before you swap a piece","장비 시뮬레이터":"Gear simulator","장비를 실제로 교체":"Swap items for real","적중은 캡까지는 1%가 그대로 딜이지만, 캡을 넘으면 그 초과분은 아무 효과가 없습니다. 근접·원거리 특수 공격은 8%, 주문은 17%, 쌍수 평타는 27%가 캡입니다. 무기 숙련이 305 미만이면 클라이언트가 장비·특성 적중 첫 1%를 무시해서 실제 필요치가 1% 올라가고, 305부터는 표시된 캡 그대로 맞추면 됩니다.":"Hit is 1:1 damage up to the cap, and anything over it does nothing. The caps are 8% for melee and ranged special attacks, 17% for spells and 27% for dual-wield white hits. Below 305 weapon skill the client ignores the first 1% of hit from gear and talents, so you actually need 1% more; from 305 the sheet cap is the real number.","적중은 캡을 넘는 순간 0이 된다":"Hit is worth nothing past the cap","전체 도구":"All tools","전후 나란히 비교":"Before/after side by side","종족 보너스":"Racial bonus","종족·특성은 먼저 더한다.":"Add racials and talents first.","주력 딜 스킬, 305 숙련부터 8%":"Main abilities; 8% from 305 skill","주문":"Spell","주문 (17%)":"Spell (17%)","주문 미스는 별도 계산":"Spell miss is separate","준비":"Setup","참고 출처":"Sources","창은 지금 낀 장비 기준입니다. 교체 후 캡을 넘는지, 넘으면 몇 %가 버려지는지는 알려 주지 않습니다.":"The sheet reflects the gear you have on right now. It does not tell you whether a swap goes over the cap, or how much of it gets thrown away if it does.","최종 검토일":"Last checked","치명타 면역 (440 컷)":"Crit immune (440 cut)","침착함 + 정밀 3/3 (+6%)":"Surefooted + Precision (+6%)","침착함(Surefooted) +3%":"Surefooted +3%","캡":"Cap","캡 초과분은 딜이 아니다.":"Overcap is not damage.","탱커: 치명타 면역 · 강타 면역":"Tank: crit and crush immunity","탱커는 방어숙련과 회피를 같이 본다.":"Tanks read defence skill and dodge together.","특성 적중":"Talent hit","평타 미스가 커서 우선순위가 낮습니다. 특수 공격 8%를 먼저 맞추고 남는 장비에서 올리는 편이 효율적입니다.":"White-hit misses matter far less than specials, so it is a low priority: hit the 8% special cap first and take the rest from spare gear.","포에버 1.60.1 · 63레벨 보스 기준 · 탱커 강타·치명타 면역 + 사냥꾼 적중 컷":"Forever 1.60.1 · against level 63 bosses · tank crit and crushing immunity + hunter hit cap","포에버 1.60.1 베타 데이터 · 1.12 클래식 공격 결과 표(공개 정리) · 게임 내 캐릭터 창 표기":"Forever 1.60.1 beta data · published 1.12 Classic attack-table research · in-game character sheet","포에버 경매장 시세":"Forever auction house","포에버 스탯 EP 비교기":"WoW Forever stat EP comparer","포에버의 근접 공격은 하나의 주사위로 결과가 정해집니다. 빗맞힘 → 회피 → 무막 → 방막 → 치명타 → 강타 → 평타 순서로 구간이 쌓이고, 앞 구간이 길어지면 뒤 구간이 밀려납니다. 그래서 방어숙련을 올리면 네 구간이 동시에 길어지고, 그만큼 치명타와 강타 구간이 짧아집니다.":"A melee attack in Forever is settled by a single roll. The bands stack in this order — miss → dodge → parry → block → crit → crushing blow → normal hit — and a longer early band pushes the later ones out. Raising defence skill lengthens four bands at once, which is exactly how the crit and crushing bands shrink.","폰(390px)":"Phone (390 px)","폼에서 직접 보내기":"Open the form","표시되지 않음":"Not shown","한 줄 제보":"One-line feedback","한 화면, 넘침 0":"One screen, no overflow","한국어":"Korean","합산식을 직접":"Sum by hand","항목":"Aspect","현재 장비 적중 (%)":"Current gear hit (%)","현재 합계":"Now","홈":"Home","확률":"Chance","활·총, 사냥꾼 기본":"Bow and gun, hunter default","회피 (%) — 캐릭터 창 값":"Dodge (%) — character sheet","🏹 적중 컷":"🏹 Hit cap","🛡️ 와우 포에버":"🛡️ WoW Forever","🛡️ 탱커 방어 컷":"🛡️ Tank defence","@title":"WoW Forever Tank Crit/Crush Immunity & Hit Cap Calculator","@desc":"WoW Forever (1.60.1) tank and hunter caps calculator: 440 defence crit immunity, 102.4% crush immunity and hit caps by attack type (melee & ranged 8%, spell 17%, dual-wield 27%). Works on phone, no login."};</script>
-<script id="i18n-loader" src="/assets/looda-i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>와우 포에버 탱커 102.4%·치명타 면역 컷 계산기</title>
-<meta name="description" content="와우 포에버(1.60.1) 63레벨 보스 기준 탱커 방어숙련 440 치명타 면역과 강타 면역 102.4% 합산, 사냥꾼·하이브리드 적중 컷(근접·원거리 8%, 주문 17%, 쌍수 27%)과 장비 교체 시뮬레이션을 10초 만에 계산합니다. 로그인·설치 없이 무료.">
-<meta name="keywords" content="와우 포에버 탱커, 방어숙련 440, 치명타 면역, 강타 면역, 102.4, 무막 회피 방막 합산, 사냥꾼 적중 캡, 침착함 3%, 드워프 적중, 와우 포에버 장비 교체, 쌍수 적중 27%">
+<title>와우 포에버 27특성 스펙 컷 판정기 · 적중 8/17/27% · 방숙 440 · 강타 102.4%</title>
+<meta name="description" content="와우 포에버(1.60.1) 9직업 27특성 공대 스펙 컷 판정기. 캐릭터 창 적중률을 넣으면 특성별 컷(근접·원거리 8%, 주문 17%, 쌍수 평타 27%, 방어숙련 440, 강타 면역 102.4%, 숙련 6.5/14%) 대비 부족·초과(낭비)%를 바로 판정하고, 장비 교체 전후를 시뮬레이션합니다.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#080a0d">
 <link rel="canonical" href="https://loodatools.com/wow-forever-spec-cut/">
-<link rel="alternate" hreflang="ko" href="https://loodatools.com/wow-forever-spec-cut/">
-<link rel="alternate" hreflang="en" href="https://loodatools.com/wow-forever-spec-cut/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://loodatools.com/wow-forever-spec-cut/">
-<meta name="google-site-verification" content="NUF4fiMq0T3cERy-iq_B7KkY7V-pi--slnQC7ZoZkrg">
-<meta name="naver-site-verification" content="a16dbe80e89e8d970fc5b7e8a5c85c16edbacf37">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="와우 포에버 스펙 컷 계산기">
-<meta property="og:title" content="와우 포에버 탱커 102.4%·치명타 면역 컷 계산기">
-<meta property="og:description" content="방어숙련·회피·무막·방막 4개로 강타 면역, 적중 3개로 보스 적중 컷. 장비 교체 전에 10초 시뮬.">
+<meta property="og:title" content="와우 포에버 27특성 스펙 컷 판정기 · 적중 8/17/27% · 방숙 440 · 강타 102.4%">
+<meta property="og:description" content="9직업 27특성 스펙 컷 판정. 캐릭터 창 적중률로 특성별 컷 대비 부족·초과(낭비)와 교체 후를 바로 판정합니다.">
 <meta property="og:url" content="https://loodatools.com/wow-forever-spec-cut/">
 <meta property="og:image" content="https://loodatools.com/wow-forever-spec-cut/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="와우 포에버 탱커 102.4%·치명타 면역 컷 계산기">
-<meta name="twitter:description" content="강타 면역 102.4%와 적중 컷을 10초 만에.">
+<meta name="twitter:title" content="와우 포에버 27특성 스펙 컷 판정기 · 적중 8/17/27% · 방숙 440 · 강타 102.4%">
+<meta name="twitter:description" content="9직업 27특성 스펙 컷 판정 — 적중 8/17/27% · 방어숙련 440 · 강타 102.4%.">
 <meta name="twitter:image" content="https://loodatools.com/wow-forever-spec-cut/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080a0d'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "name": "와우 포에버 탱커 102.4%·치명타 면역 컷 계산기",
-      "alternateName": "WoW Forever tank crit/crush immunity and hunter hit cut calculator",
-      "url": "https://loodatools.com/wow-forever-spec-cut/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Android, iOS, Windows, macOS",
-      "inLanguage": ["ko-KR", "en-US"],
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-      "description": "63레벨 보스 기준 방어숙련 440 치명타 면역과 빗맞힘·회피·무막·방막 합산 102.4% 강타 면역, 근접·원거리 8%·주문 17%·쌍수 평타 27% 적중 컷과 장비 교체 전후를 계산합니다.",
-      "featureList": [
-        "방어숙련 440 치명타 면역 판정과 부족 숙련",
-        "빗맞힘 5%+방어숙련+회피+무막+방막 102.4% 강타 면역 합산",
-        "방패 막기(+75%) 켜고 끄기 비교",
-        "근접·원거리 8%, 주문 17%, 쌍수 평타 27% 적중 컷",
-        "종족·특성·장비 적중 합산과 교체 전후 초과/부족",
-        "무기 숙련 300의 1% 적중 무시 규칙 반영"
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "강타 면역은 왜 100%가 아니라 102.4%인가요?", "acceptedAnswer": {"@type": "Answer", "text": "보스가 3레벨 높으면 내 빗맞힘·회피·무막·방막 네 항목이 각각 0.6%씩 깎입니다. 합계로 2.4%가 사라지므로, 캐릭터 창 기준으로 102.4%를 채워야 보스 앞에서 실제 100%가 되어 강타 15% 구간이 밀려납니다."}},
-        {"@type": "Question", "name": "방어숙련 440이면 치명타가 완전히 막히나요?", "acceptedAnswer": {"@type": "Answer", "text": "63레벨 보스의 기본 치명타율은 5.6%이고, 방어숙련 300을 넘는 1점마다 0.04%씩 줄어 440에서 0이 됩니다. 440 미만이면 남은 치명타율을 이 계산기가 %로 보여 줍니다."}},
-        {"@type": "Question", "name": "인게임 캐릭터 창에 적중이 뜨는데 왜 계산기가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "캐릭터 창은 지금 낀 장비 기준 값만 보여 줍니다. 장비를 바꾸기 전에 캡을 넘는지, 넘으면 몇 %가 버려지는지는 알려 주지 않습니다. 이 계산기는 교체 전후를 나란히 놓고 초과(낭비)와 부족을 같이 보여 줍니다."}},
-        {"@type": "Question", "name": "무기 숙련 300이면 적중 캡이 왜 1% 높아지나요?", "acceptedAnswer": {"@type": "Answer", "text": "포에버 클라이언트는 무기 숙련이 305 미만일 때 장비·특성의 적중 첫 1%를 무시합니다. 그래서 300에서는 표시 캡보다 1% 더 필요하고, 305부터는 그 무시가 사라져 표시된 캡 그대로 맞추면 됩니다."}},
-        {"@type": "Question", "name": "쌍수 평타 적중 27%는 꼭 맞춰야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "쌍수 평타는 미스가 27%로 커서 우선순위가 낮습니다. 특수 공격(8%)을 먼저 맞추고 남는 장비에서 평타 적중을 올리는 것이 일반적입니다. 이 계산기는 두 값을 따로 보여 주니 어느 쪽이 얼마나 모자란지 바로 보입니다."}}
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "생활·게임 웹툴", "item": "https://loodatools.com/"},
-        {"@type": "ListItem", "position": 2, "name": "와우 포에버 스펙 컷 계산기", "item": "https://loodatools.com/wow-forever-spec-cut/"}
-      ]
-    }
-  ]
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080a0d'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#080a0d;--panel:#10141a;--panel2:#0c1015;--line:#232c36;--line2:#34404d;
+  --text:#e8eef6;--muted:#93a1b1;--acc:#8fc7ff;--acc2:#c3e3ff;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:960px;padding:12px 12px 36px;background:radial-gradient(900px 420px at 50% -160px,#16222f 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
+a{color:#a9d3f7}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.topnav .sp{flex:1 1 auto}
+.nl{display:inline-flex;align-items:center;gap:4px;font-size:12.4px;font-weight:800;text-decoration:none;color:var(--acc2);
+  border:1px solid var(--line2);background:var(--panel2);border-radius:999px;padding:6px 11px;white-space:nowrap;line-height:1.2}
+.nl.back{color:var(--muted)}
+.nl.dope{color:#231a00;background:#f59e0b;border-color:#f59e0b}
+header{text-align:center;padding:2px 0 6px}
+h1{font-size:clamp(19px,5vw,26px);margin:0 0 4px;letter-spacing:-.02em;line-height:1.28}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);font-size:12.5px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 13px 14px;margin:11px 0}
+.lead{background:linear-gradient(180deg,#121c26,#0e1319);border-color:var(--line2)}
+.lead p{margin:0;font-size:13.8px;line-height:1.6}
+.lead b{color:var(--acc2)}
+.cols{display:block}
+.col-input{min-width:0}.col-out{min-width:0}
+@media (min-width:1000px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;align-items:start}
+  .cols .card{margin-top:0}
+  .cols .card:last-child{margin-bottom:11px}
 }
-</script>
+.stephead{display:flex;align-items:center;gap:7px;margin:0 0 8px;flex-wrap:wrap}
+.stepno{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--acc);color:#08111a;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.stept{font-size:14.5px;font-weight:900}
+.hint{font-size:11.6px;color:var(--muted);font-weight:700}
+.selbadge{margin-left:auto;font-size:11.4px;font-weight:900;color:#08111a;background:var(--ok);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.chips{display:grid;gap:5px;margin-bottom:9px}
+.clsgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.specgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.feralgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chip{appearance:none;border:1px solid var(--line2);background:#0d1319;color:var(--text);font:inherit;font-size:13px;font-weight:800;
+  padding:9px 4px;border-radius:11px;cursor:pointer;line-height:1.25;text-align:center;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#08111a}
+.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.feralwrap{margin:0 0 4px}
+.feralwrap .selbadge{margin-left:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.field{min-width:0}
+.field label{display:block;font-size:12px;color:var(--acc2);font-weight:800;margin-bottom:4px;line-height:1.3}
+.field input,.field select{width:100%;font:inherit;font-size:17px;font-weight:900;padding:11px 10px;border-radius:11px;
+  border:2px solid #ffffff;background:#ffffff;color:#0b1116;appearance:none;min-width:0}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#0b1116 50%),linear-gradient(135deg,#0b1116 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  padding-right:28px;font-size:14px;font-weight:800;text-overflow:ellipsis}
+.field input:focus,.field select:focus{outline:3px solid var(--acc);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 9px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.4px;font-weight:900;padding:9px 4px;border-radius:9px;cursor:pointer;line-height:1.25}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#08111a}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:8px;font-size:12.4px;font-weight:800;color:var(--acc2);margin-top:9px}
+.sw input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:42px;height:24px;border-radius:999px;background:#2b3742;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--acc);border-color:var(--acc)}
+.sw input:checked::after{left:20px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+.note b{color:var(--acc2)}
+.vblock{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--panel2);margin-top:9px}
+.vblock:first-child{margin-top:0}
+.vt{font-size:11.8px;color:var(--muted);font-weight:800;display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;line-height:1.35}
+.vt b{color:var(--acc2)}
+.vrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:7px;align-items:center;margin-top:6px}
+.vrow .lbl{font-size:11.5px;color:var(--muted);font-weight:800;line-height:1.2}
+.vrow .num{font-size:clamp(20px,5vw,25px);font-weight:900;color:var(--acc2);line-height:1.1;letter-spacing:-.02em}
+.vrow .num small{font-size:12px;color:var(--muted);font-weight:700}
+.bdg{font-size:12px;font-weight:900;border-radius:999px;padding:4px 9px;white-space:nowrap;line-height:1.25}
+.bdg.ok{background:rgba(126,226,168,.15);color:var(--ok);border:1px solid #2c5a41}
+.bdg.bad{background:rgba(242,139,130,.15);color:var(--bad);border:1px solid #5a2c2c}
+.bdg.warn{background:rgba(240,179,77,.15);color:var(--warn);border:1px solid #5a4a21}
+.vsub{font-size:11.8px;color:var(--muted);margin-top:4px;line-height:1.5}
+.bar{height:7px;border-radius:99px;background:#1a222b;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f9be0,#8fc7ff);border-radius:99px}
+.bar.over i{background:linear-gradient(90deg,#f0b34d,#f28b82)}
+.swapline{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2);font-size:12.8px;font-weight:800;line-height:1.5;color:var(--text)}
+.swapline b{color:var(--acc2)}
+.one{margin:0 0 10px;padding:10px 12px;border-radius:12px;font-size:14.2px;font-weight:900;line-height:1.5;border:1px solid var(--line2);background:#0b1117;color:var(--text)}
+.one.ok{border-color:#2c5a41;background:#0e1a14;color:#9df0bd}
+.one.bad{border-color:#5a2c2c;background:#1c1012;color:#ffb4ac}
+.one.warn{border-color:#5a4a21;background:#1a150b;color:#ffd28a}
+.rhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.rhead .sp{font-size:14.5px;font-weight:900;color:var(--acc2)}
+.role{font-size:11.4px;font-weight:900;border-radius:999px;padding:2px 8px;background:#182532;color:var(--acc);border:1px solid var(--line2);white-space:nowrap}
+.caveat{font-size:11.6px;color:var(--muted);margin:10px 0 0;line-height:1.55;border-top:1px solid var(--line);padding-top:8px}
+.caveat b{color:var(--warn)}
+table.d{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+table.d th{font-size:10.8px;color:var(--muted);text-align:right;padding:0 5px 5px;font-weight:800;white-space:nowrap}
+table.d td{padding:6px 5px;border-top:1px solid #1a222b;text-align:right;white-space:nowrap}
+table.d td:first-child,table.d th:first-child{text-align:left;white-space:normal}
+table.d tr.sum td{border-top:1px solid var(--line2);font-weight:900;color:var(--acc2)}
+table.d td.m{color:var(--muted);white-space:normal}
+.scroll{overflow-x:auto}
+.guide p{font-size:13.5px;margin:0 0 8px;line-height:1.68}
+.guide h3{font-size:14px;margin:12px 0 5px;color:var(--acc2)}
+.guide ul{margin:0 0 8px;padding-left:18px;font-size:13.4px;line-height:1.66}
+.guide li{margin-bottom:4px}
+.formula{background:#0b1117;border:1px solid var(--line2);border-radius:11px;padding:9px 11px;font-size:12.6px;overflow-x:auto;line-height:1.65}
+.refrow{display:grid;grid-template-columns:108px minmax(0,1fr);gap:2px 8px;padding:6px 0;border-top:1px solid #1a222b;font-size:12.2px;line-height:1.45}
+.refrow b{color:var(--acc2);font-weight:800}
+.refrow .rr{display:flex;flex-wrap:wrap;gap:1px 9px;min-width:0}
+.refrow .rc{font-weight:800}
+.refrow .rt,.refrow .re{color:var(--muted)}
+.src{font-size:11.8px;line-height:1.65;color:var(--muted);margin:0;padding-left:16px}
+.src li{margin-bottom:3px}
+.src a{word-break:break-all}
+footer{font-size:11.6px;color:var(--muted);text-align:center;line-height:1.7;margin-top:14px}
+footer a{margin:0 4px}
+@media (max-width:420px){
+  .refrow{grid-template-columns:100px minmax(0,1fr)}
+  .field input{font-size:16px;padding:10px 8px}
+}
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -82,595 +148,745 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
-<style>
-:root{--bg:#080a0d;--panel:#10141a;--panel2:#0c1015;--line:#232c36;--line2:#34404d;
-  --text:#e8eef6;--muted:#93a1b1;--acc:#8fc7ff;--acc2:#c3e3ff;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0 auto;max-width:940px;padding:14px 12px 40px;background:radial-gradient(900px 420px at 50% -160px,#16222f 0%,var(--bg) 60%) no-repeat,var(--bg);
-  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
-  font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
-a{color:#a9d3f7}
-header{text-align:center;padding:4px 0 8px;position:relative}
-h1{font-size:clamp(18px,5vw,25px);margin:0 0 6px;letter-spacing:-.02em;line-height:1.3}
-h1 span{color:var(--acc)}
-.sub{color:var(--muted);font-size:12.7px;margin:0}
-.langbtn{position:absolute;right:0;top:2px;appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--acc);
-  font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
-.lead{background:linear-gradient(180deg,#121c26,#0e1319);border:1px solid var(--line2)}
-.lead p{margin:0;font-size:14.1px;line-height:1.62}
-.lead b{color:var(--acc2)}
-h2{font-size:16.5px;margin:0 0 9px;letter-spacing:-.01em}
-h3{font-size:14.5px;margin:14px 0 6px;color:var(--acc2)}
-.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;background:var(--panel2);border:1px solid var(--line);
-  border-radius:14px;padding:5px;margin:12px 0 0}
-.tab{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:800;
-  padding:11px 6px;border-radius:10px;cursor:pointer;line-height:1.25}
-.tab[aria-selected="true"]{background:var(--acc);color:#08111a}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.field{min-width:0}
-.field label{display:block;font-size:11.8px;color:var(--muted);font-weight:700;margin-bottom:4px}
-.field input,.field select{width:100%;font:inherit;font-size:16px;font-weight:800;padding:11px 10px;border-radius:11px;
-  border:1px solid var(--line2);background:#0a0e13;color:var(--text);appearance:none}
-.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
-.field input:focus,.field select:focus{outline:2px solid var(--acc)}
-.sw{display:flex;align-items:center;gap:8px;font-size:12.4px;font-weight:700;color:var(--muted);margin-top:2px}
-.sw input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:40px;height:23px;border-radius:999px;background:#2b3742;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
-.sw input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s}
-.sw input:checked{background:var(--acc);border-color:var(--acc)}
-.sw input:checked::after{left:19px}
-.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-.btn{appearance:none;border:0;font:inherit;font-size:13px;font-weight:800;padding:11px 15px;border-radius:11px;cursor:pointer}
-.btn.p{background:var(--acc);color:#08111a}
-.btn.s{background:#0e141b;color:var(--acc2);border:1px solid var(--line2)}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.rbox{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 10px;min-width:0}
-.rbox .k{font-size:11.4px;color:var(--muted);font-weight:700;display:block;margin-bottom:3px}
-.rbox .v{font-size:clamp(19px,5.2vw,24px);font-weight:900;color:var(--acc2);line-height:1.12;letter-spacing:-.02em}
-.rbox .v small{font-size:12px;color:var(--muted);font-weight:700}
-.rbox .n{display:block;font-size:11.6px;color:var(--muted);margin-top:5px;line-height:1.45}
-.rbox.ok{border-color:#2c5a41}.rbox.ok .v{color:var(--ok)}
-.rbox.no{border-color:#5a2c2c}.rbox.no .v{color:var(--bad)}
-.rbox.warn{border-color:#5a4a21}.rbox.warn .v{color:var(--warn)}
-table.d{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:8px}
-table.d th{font-size:11px;color:var(--muted);text-align:right;padding:0 5px 6px;font-weight:800;white-space:nowrap}
-table.d td{padding:7px 5px;border-top:1px solid #1a222b;text-align:right;white-space:nowrap}
-table.d td:first-child,table.d th:first-child{text-align:left;white-space:normal}
-table.d tr.sum td{border-top:1px solid var(--line2);font-weight:900;color:var(--acc2)}
-.scroll{overflow-x:auto}
-.cmp{width:100%;border-collapse:collapse;font-size:12.6px;margin-top:6px;table-layout:fixed;word-break:break-word;overflow-wrap:anywhere}
-.cmp th,.cmp td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;min-width:0}
-.cmp th{background:#121a23;font-size:11.5px;color:var(--acc2)}
-.cmp td b{color:var(--acc2)}
-.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
-.guide p{font-size:13.6px;margin:0 0 9px;line-height:1.68}
-.guide ul,.guide ol{margin:0 0 10px;padding-left:19px;font-size:13.6px;line-height:1.68}
-.guide li{margin-bottom:4px}
-code{background:#0b1117;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.4px;color:var(--acc2)}
-.formula{background:#0b1117;border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font-size:13px;overflow-x:auto}
-details{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:7px}
-details summary{cursor:pointer;font-size:13.4px;font-weight:800;color:var(--acc2);list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"Q ";color:var(--muted)}
-details .a{font-size:13px;margin-top:7px;line-height:1.65}
-.ad-slot{margin:14px auto;padding:0 12px;min-height:0}
-.ad-slot:not([hidden]){min-height:280px;margin:18px auto}
-.nsb{margin:14px 0}
-.nsb-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.nsb-k{font-size:10.5px;letter-spacing:.08em;font-weight:900;color:#08111a;background:var(--acc);border-radius:999px;padding:3px 8px}
-.nsb-h h2{margin:0;font-size:14px}
-.nsb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.nsb-card{display:block;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
-.nsb-card b{display:block;font-size:12.6px;color:var(--acc2);margin-bottom:3px}
-.nsb-card span{display:block;font-size:11.4px;color:var(--muted);line-height:1.4}
-.eat-row{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:11.6px;color:var(--muted);border:1px solid var(--line);
-  background:var(--panel2);border-radius:11px;padding:9px 11px;margin:11px 0}
-.eat-tag{font-weight:900;color:var(--acc)}
-.eat-row b{color:var(--text)}
-footer{font-size:11.6px;color:var(--muted);text-align:center;line-height:1.6;margin-top:16px}
-footer a{margin:0 4px}
-.idb{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line2);
-  border-radius:14px;padding:14px;margin:14px 0 6px}
-.idb-in{flex:1 1 300px;min-width:0;text-align:left}
-.idb-tag{display:inline-block;font-size:11.5px;font-weight:700;color:#231a00;background:#f59e0b;border-radius:999px;padding:3px 10px;margin-bottom:8px}
-.idb-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;text-align:left}
-.idb-f{flex:1 1 340px;min-width:0;margin:0}
-.idb-r{display:flex;gap:7px;flex-wrap:wrap}
-.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:10px;border:1px solid var(--line2);
-  background:#0a0e13;color:inherit;line-height:1.3}
-.idb-i::placeholder{color:currentColor;opacity:.45}
-.idb-b{font:inherit;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:#f59e0b;color:#231a00;cursor:pointer;white-space:nowrap}
-.idb-b:disabled{opacity:.6}
-.idb-meta{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:11.8px;min-height:17px}
-.idb-lnk{color:inherit;opacity:.62;text-decoration:underline;text-underline-offset:2px}
-.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-html[lang="en"] .ko{display:none}
-html[lang="ko"] .en{display:none}
-@media (max-width:560px){
-  .grid{grid-template-columns:1fr}
-  .res{grid-template-columns:1fr}
-  .nsb-grid{grid-template-columns:1fr}
-  .idb{padding:13px}.idb-t{font-size:14.2px}
-  .langbtn{position:static;display:inline-block;margin:0 0 6px}
-  .cmp{font-size:11.6px}
-  .cmp th,.cmp td{padding:5px 4px}
-}
-</style>
-<style id="ltb-css">
-.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
-width:100%;max-width:1140px;margin:14px auto 0;padding:0 16px;box-sizing:border-box;font-family:inherit;text-align:left}
-.ltb *{box-sizing:border-box}
-.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
-.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
-.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
-.ltb .ltb-chips::-webkit-scrollbar{height:4px}
-.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
-.ltb .ltb-chips::-webkit-scrollbar-track{background:transparent}
-.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
-.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
-.ltb .ltb-a:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:2px}
-.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
-.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
-.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
-html[lang="en"] .ltb .ltb-ko,.ltb[data-lang="en"] .ltb-ko{display:none}
-html:not([lang="en"]) .ltb:not([data-lang="en"]) .ltb-en{display:none}
-@media (max-width:640px){
- .ltb{margin-top:10px;padding:0 10px}
- .ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}
- .ltb .ltb-lbl{font-size:11px}
- .ltb .ltb-a{font-size:12px;padding:6px 9px}
-}
-@media (max-width:420px){.ltb .ltb-lbl{display:none}}
-@media print{.ltb{display:none}}
-</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
 </head>
 <body>
-<header>
-  <button class="langbtn" id="langBtn" type="button" aria-label="Language">EN</button>
-  <h1 id="h1">🛡️ 와우 포에버 <span>스펙 컷</span> 계산기</h1>
-  <p class="sub" id="sub">포에버 1.60.1 · 63레벨 보스 기준 · 탱커 강타·치명타 면역 + 사냥꾼 적중 컷</p>
-</header>
-<!-- ltb:nav -->
-<nav class="ltb" id="ltb-nav" aria-label="와우 포에버 — 같은 시리즈 도구">
-<div class="ltb-in">
-<span class="ltb-lbl" data-ko="와우 포에버" data-en="WoW Forever"><span class="ltb-ko">와우 포에버</span><span class="ltb-en">WoW Forever</span></span>
-<div class="ltb-chips" id="ltb-chips">
-<a class="ltb-a" href="/wow-ah/"><span class="ltb-ko">경매장</span><span class="ltb-en">Auction</span></a>
-<a class="ltb-a" href="/wow-forever-tools/" data-ko-href="/wow-forever-tools/" data-en-href="/wow-forever-tools/?lang=en"><span class="ltb-ko">스탯 EP</span><span class="ltb-en">Stats EP</span></a>
-<a class="ltb-a" href="/wow-forever-spec-cut/" data-ko-href="/wow-forever-spec-cut/" data-en-href="/wow-forever-spec-cut/?lang=en" aria-current="page"><span class="ltb-ko">탱컷</span><span class="ltb-en">Caps</span></a>
-<a class="ltb-a" href="/wow-calc/" data-ko-href="/wow-calc/" data-en-href="/wow-calc/?lang=en"><span class="ltb-ko">골팟 분배</span><span class="ltb-en">Gold split</span></a>
-<a class="ltb-a" href="/wow-undermine-crate/"><span class="ltb-ko">언더마인 상자</span><span class="ltb-en">Crate</span></a>
-</div>
-<a class="ltb-a ltb-hub" href="/" data-ko-href="/" data-en-href="/en/"><span class="ltb-ko">전체 도구</span><span class="ltb-en">All tools</span></a>
-</div>
+
+<nav class="topnav" aria-label="도구 이동">
+  <a class="nl back" href="https://loodatools.com/">&larr; 전체 툴</a>
+  <a class="nl" href="https://loodatools.com/wow-forever-tools/">스탯 EP</a>
+  <span class="sp"></span>
+  <a class="nl dope" id="dopeLink" href="https://loodatools.com/wow-ah/?tab=doping">도핑 장바구니 →</a>
 </nav>
-<script>(function(){var n=document.getElementById('ltb-nav');if(!n)return;
-function pick(){var l=(document.documentElement.lang||'').toLowerCase();return l.indexOf('en')===0?'en':'ko';}
-function apply(){var g=pick();n.setAttribute('data-lang',g);
-var t=n.querySelector('.ltb-lbl');if(t){var k=t.getAttribute('data-ko'),e=t.getAttribute('data-en');t.textContent=g==='en'?e:k;n.setAttribute('aria-label',(g==='en'?e:k)+' — related tools');}
-var as=n.querySelectorAll('a[data-en-href]');for(var i=0;i<as.length;i++){as[i].setAttribute('href',g==='en'?as[i].getAttribute('data-en-href'):as[i].getAttribute('data-ko-href'));}
-var c=document.getElementById('ltb-chips'),a=c&&c.querySelector('[aria-current="page"]');if(a&&c.scrollWidth>c.clientWidth+4){c.scrollLeft=Math.max(0,a.offsetLeft-(c.clientWidth-a.offsetWidth)/2);}}
-apply();
-try{new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
-document.addEventListener('click',function(){setTimeout(apply,40);},true);
-document.addEventListener('DOMContentLoaded',apply);window.addEventListener('load',apply);
-})();</script>
-<!-- /ltb:nav -->
 
-<main>
-  <section class="card lead">
-    <p class="ko"><b>탱커의 102.4%는 인게임 어디에도 표시되지 않고, 사냥꾼 적중은 장비를 바꾼 뒤에야 알 수 있습니다.</b> 캐릭터 창이 기본 적중을 보여 주기 시작했지만 지금 낀 장비 기준일 뿐이라, 교체 전에 캡을 넘는지·몇 %가 버려지는지는 알려 주지 않습니다. 이 페이지는 방어숙련·회피·무막·방막 네 값과 종족·특성·장비 적중 세 값만 넣으면 두 가지를 10초 만에 판정합니다.</p>
-    <p class="en"><b>The tank's 102.4% is shown nowhere in game, and a hunter's hit cap is only known after the swap.</b> The character sheet now lists base hit, but only for the gear you already wear — not whether a replacement pushes you over the cap or how much of it gets wasted. Enter four defensive numbers or three hit numbers and this page settles both in ten seconds.</p>
-  </section>
+<header>
+  <h1>와우 포에버 <span>27특성 스펙 컷</span> 판정기</h1>
+  <p class="sub">1.60.1 · 63레벨 보스 기준 · 적중 8 / 17 / 27% · 방어숙련 440 · 강타 면역 102.4% · 숙련 6.5 / 14%</p>
+</header>
 
-  <div class="tabs" role="tablist" aria-label="계산 종류">
-    <button class="tab" id="tabA" role="tab" aria-selected="true" aria-controls="panelA" type="button"><span class="ko">🛡️ 탱커 방어 컷</span><span class="en">🛡️ Tank defence</span></button>
-    <button class="tab" id="tabB" role="tab" aria-selected="false" aria-controls="panelB" type="button"><span class="ko">🏹 적중 컷</span><span class="en">🏹 Hit cap</span></button>
+<section class="card lead">
+  <p><b>1줄 사용법:</b> ① 직업·특성 고르기 → ② 캐릭터 창 적중률 넣기 → ③ 바꿀 장비의 적중률 넣기. 판정 결과는 바로 옆(폰은 아래)에 즉시 나옵니다.</p>
+</section>
+
+<div class="cols">
+  <div class="col-input">
+
+    <section class="card" id="step1" aria-label="직업과 특성 선택">
+      <div class="stephead">
+        <span class="stepno">1</span><span class="stept">직업</span>
+        <span class="selbadge" id="clsBadge">✓ 선택됨: 마법사</span>
+      </div>
+      <div class="chips clsgrid" id="clsGrid" role="group" aria-label="직업 9개"></div>
+
+      <div class="stephead">
+        <span class="stepno">2</span><span class="stept">특성</span>
+        <span class="selbadge" id="specBadge">✓ 선택됨: 화염</span>
+      </div>
+      <div class="chips specgrid" id="specGrid" role="group" aria-label="특성 3개"></div>
+
+      <div class="feralwrap" id="feralWrap" hidden>
+        <div class="stephead" style="margin-bottom:6px">
+          <span class="stept" style="font-size:13px">야성 역할</span>
+          <span class="selbadge" id="feralBadge">✓ 선택됨: 표범 딜러</span>
+        </div>
+        <div class="chips feralgrid" id="feralGrid" role="group" aria-label="야성 역할"></div>
+      </div>
+      <p class="note" id="specNote"></p>
+    </section>
+
+    <section class="card" id="step2" aria-label="내 캐릭터 수치 입력">
+      <div class="stephead">
+        <span class="stepno">3</span><span class="stept">내 캐릭터 수치</span>
+        <span class="hint">캐릭터 창 숫자 그대로</span>
+      </div>
+
+      <div id="tankArea" hidden>
+        <div class="grid2">
+          <div class="field"><label for="defIn">방어숙련 (Defense)</label><input id="defIn" type="number" inputmode="decimal" step="1" min="0" max="600" value="440"></div>
+          <div class="field"><label for="dodgeIn">회피 (%) — 캐릭터 창</label><input id="dodgeIn" type="number" inputmode="decimal" step="0.1" min="0" max="95" value="14"></div>
+          <div class="field" id="parryField"><label for="parryIn">무기 막기 (%) — 캐릭터 창</label><input id="parryIn" type="number" inputmode="decimal" step="0.1" min="0" max="95" value="13"></div>
+          <div class="field" id="blockField"><label for="blockIn">방패 막기 (%) — 캐릭터 창</label><input id="blockIn" type="number" inputmode="decimal" step="0.1" min="0" max="95" value="22"></div>
+        </div>
+        <label class="sw" id="sbWrap" for="sbIn"><input id="sbIn" type="checkbox" checked> <span id="sbLab">방패 막기 기술 사용 중 (+75%)</span></label>
+      </div>
+
+      <div id="hitArea">
+        <div id="basisArea">
+          <div class="seg" role="group" aria-label="입력 기준">
+            <button id="basisIncl" type="button" aria-pressed="true">✓ 특성·종족 포함</button>
+            <button id="basisGear" type="button" aria-pressed="false">장비만 (특성 더하기)</button>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="hitNow" id="labNow">지금 적중률 (%)</label><input id="hitNow" type="number" inputmode="decimal" step="0.1" min="0" max="60" value="12.5"></div>
+            <div class="field"><label for="hitSwap" id="labSwap">바꾸면 적중률 (%)</label><input id="hitSwap" type="number" inputmode="decimal" step="0.1" min="0" max="60" value="15.5"></div>
+          </div>
+          <div class="grid2" id="talentArea" style="margin-top:8px" hidden></div>
+          <div class="grid2" id="dwArea" style="margin-top:8px" hidden></div>
+          <p class="note" id="basisNote"></p>
+        </div>
+      </div>
+
+      <div id="expArea" style="margin-top:9px">
+        <div class="field" style="max-width:260px"><label for="expIn" id="expLab">숙련 수치 (10 = 1%)</label><input id="expIn" type="number" inputmode="decimal" step="1" min="0" max="400" value="10"></div>
+      </div>
+
+      <div id="healArea" hidden>
+        <div class="vblock">
+          <div class="vrow"><span class="lbl">컷</span><span class="num">없음</span><span class="bdg ok">적중 불필요</span></div>
+          <div class="vsub">치유 전문화는 적중 컷이 없습니다. 적중에 장비를 쓰지 말고 치유량 · 5초당 마나 회복 · 지능 · 정신력으로 가세요.</div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
-  <section class="card" id="panelA" role="tabpanel" aria-labelledby="tabA">
-    <h2><span class="ko">탱커: 치명타 면역 · 강타 면역</span><span class="en">Tank: crit and crush immunity</span></h2>
-    <div class="grid">
-      <div class="field">
-        <label for="def"><span class="ko">방어숙련 (Defense skill)</span><span class="en">Defense skill</span></label>
-        <input id="def" type="number" value="440" min="0" max="600" step="1" inputmode="numeric">
+  <div class="col-out">
+    <section class="card result" id="result" aria-live="polite">
+      <div class="rhead">
+        <span class="sp" id="vSpec">마법사 · 화염</span>
+        <span class="role" id="vRole">주문 딜러</span>
       </div>
-      <div class="field">
-        <label for="dodge"><span class="ko">회피 (%) — 캐릭터 창 값</span><span class="en">Dodge (%) — character sheet</span></label>
-        <input id="dodge" type="number" value="15" min="0" max="90" step="0.1" inputmode="decimal">
-      </div>
-      <div class="field">
-        <label for="parry"><span class="ko">무기 막기 (%) — 캐릭터 창 값</span><span class="en">Parry (%) — character sheet</span></label>
-        <input id="parry" type="number" value="15" min="0" max="90" step="0.1" inputmode="decimal">
-      </div>
-      <div class="field">
-        <label for="block"><span class="ko">방패 막기 (%) — 캐릭터 창 값</span><span class="en">Block (%) — character sheet</span></label>
-        <input id="block" type="number" value="25" min="0" max="90" step="0.1" inputmode="decimal">
-      </div>
-      <div class="field" style="grid-column:1/-1">
-        <label class="sw" for="sb"><input id="sb" type="checkbox" checked> <span class="ko">방패 막기 기술 사용 중 (+75%) — 전사 방패막기·성기사 신성 방패</span><span class="en">Shield Block active (+75%) — Warrior Shield Block / Paladin Holy Shield</span></label>
-      </div>
-    </div>
-
-    <div class="res">
-      <div class="rbox" id="critBox">
-        <span class="k"><span class="ko">치명타 면역 (440 컷)</span><span class="en">Crit immune (440 cut)</span></span>
-        <span class="v" id="critOut">면역</span>
-        <span class="n" id="critNote"></span>
-      </div>
-      <div class="rbox" id="crushBox">
-        <span class="k"><span class="ko">강타 면역 (102.4% 합산)</span><span class="en">Crush immune (102.4% sum)</span></span>
-        <span class="v" id="crushOut">면역</span>
-        <span class="n" id="crushNote"></span>
-      </div>
-    </div>
-
-    <div class="scroll">
-      <table class="d" id="atkTable">
-        <thead><tr><th><span class="ko">공격 결과</span><span class="en">Attack outcome</span></th><th><span class="ko">확률</span><span class="en">Chance</span></th><th><span class="ko">근거</span><span class="en">Basis</span></th></tr></thead>
-        <tbody id="atkBody"></tbody>
-      </table>
-    </div>
-    <p class="note"><span class="ko">빗맞힘은 캐릭터 창에 안 뜨므로 5% + 0.04%×(방어숙련−300)로 계산합니다. 회피·무막·방막은 창에 표시된 값(방어숙련 보너스 포함)을 그대로 씁니다.</span><span class="en">Miss is not on the sheet, so it is 5% + 0.04%×(defense−300). Dodge, parry and block take the sheet values as shown (defence bonus already included).</span></p>
-    <div class="btns">
-      <button class="btn s" id="sbToggleDemo" type="button"><span class="ko">방패 막기 없이 비교</span><span class="en">Compare without Shield Block</span></button>
-      <button class="btn s" id="copyA" type="button"><span class="ko">결과 복사</span><span class="en">Copy</span></button>
-    </div>
-  </section>
-
-  <section class="card" id="panelB" role="tabpanel" aria-labelledby="tabB" hidden>
-    <h2><span class="ko">사냥꾼·하이브리드: 보스 적중 컷</span><span class="en">Hunter / hybrid: boss hit cap</span></h2>
-    <div class="grid">
-      <div class="field">
-        <label for="atk"><span class="ko">공격 종류 (63레벨 보스)</span><span class="en">Attack type (level 63 boss)</span></label>
-        <select id="atk">
-          <option value="8" selected><span class="ko">근접 특수 (8%)</span><span class="en">Melee special (8%)</span></option>
-          <option value="8"><span class="ko">원거리 (8%)</span><span class="en">Ranged (8%)</span></option>
-          <option value="17"><span class="ko">주문 (17%)</span><span class="en">Spell (17%)</span></option>
-          <option value="27"><span class="ko">쌍수 평타 (27%)</span><span class="en">Dual-wield white (27%)</span></option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="ws"><span class="ko">무기 숙련</span><span class="en">Weapon skill</span></label>
-        <select id="ws">
-          <option value="300"><span class="ko">300 (+1% 무시 규칙)</span><span class="en">300 (1% ignored rule)</span></option>
-          <option value="305" selected>305</option>
-          <option value="308">308</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="race"><span class="ko">종족 보너스</span><span class="en">Racial bonus</span></label>
-        <select id="race">
-          <option value="0" selected><span class="ko">없음</span><span class="en">None</span></option>
-          <option value="1"><span class="ko">드워프 총기 +1%</span><span class="en">Dwarf gun +1%</span></option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="talent"><span class="ko">특성 적중</span><span class="en">Talent hit</span></label>
-        <select id="talent">
-          <option value="0" selected><span class="ko">없음</span><span class="en">None</span></option>
-          <option value="3"><span class="ko">침착함(Surefooted) +3%</span><span class="en">Surefooted +3%</span></option>
-          <option value="6"><span class="ko">침착함 + 정밀 3/3 (+6%)</span><span class="en">Surefooted + Precision (+6%)</span></option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="hitNow"><span class="ko">현재 장비 적중 (%)</span><span class="en">Current gear hit (%)</span></label>
-        <input id="hitNow" type="number" value="6" min="0" max="40" step="0.1" inputmode="decimal">
-      </div>
-      <div class="field">
-        <label for="hitNext"><span class="ko">교체할 장비 적중 (%)</span><span class="en">Replacement gear hit (%)</span></label>
-        <input id="hitNext" type="number" value="9" min="0" max="40" step="0.1" inputmode="decimal">
-      </div>
-    </div>
-
-    <div class="res">
-      <div class="rbox" id="capBox">
-        <span class="k"><span class="ko">실제 필요 적중</span><span class="en">Effective hit needed</span></span>
-        <span class="v" id="capOut">8%</span>
-        <span class="n" id="capNote"></span>
-      </div>
-      <div class="rbox" id="nowBox">
-        <span class="k"><span class="ko">현재 합계</span><span class="en">Now</span></span>
-        <span class="v" id="nowOut">0%</span>
-        <span class="n" id="nowNote"></span>
-      </div>
-      <div class="rbox" id="nextBox">
-        <span class="k"><span class="ko">교체 후</span><span class="en">After swap</span></span>
-        <span class="v" id="nextOut">0%</span>
-        <span class="n" id="nextNote"></span>
-      </div>
-      <div class="rbox" id="diffBox">
-        <span class="k"><span class="ko">교체 판정</span><span class="en">Swap verdict</span></span>
-        <span class="v" id="diffOut">—</span>
-        <span class="n" id="diffNote"></span>
-      </div>
-    </div>
-
-    <div class="scroll">
-      <table class="d">
-        <thead><tr><th><span class="ko">공격 종류</span><span class="en">Type</span></th><th><span class="ko">캡</span><span class="en">Cap</span></th><th><span class="ko">메모</span><span class="en">Note</span></th></tr></thead>
-        <tbody>
-          <tr><td><span class="ko">근접 특수</span><span class="en">Melee special</span></td><td>8%</td><td><span class="ko">주력 딜 스킬, 305 숙련부터 8%</span><span class="en">Main abilities; 8% from 305 skill</span></td></tr>
-          <tr><td><span class="ko">원거리</span><span class="en">Ranged</span></td><td>8%</td><td><span class="ko">활·총, 사냥꾼 기본</span><span class="en">Bow and gun, hunter default</span></td></tr>
-          <tr><td><span class="ko">주문</span><span class="en">Spell</span></td><td>17%</td><td><span class="ko">주문 미스는 별도 계산</span><span class="en">Spell miss is separate</span></td></tr>
-          <tr><td><span class="ko">쌍수 평타</span><span class="en">Dual-wield white</span></td><td>27%</td><td><span class="ko">쌍수 패널티 포함, 우선순위 낮음</span><span class="en">Includes the dual-wield penalty</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note"><span class="ko">무기 숙련 300에서는 클라이언트가 장비·특성 적중 첫 1%를 무시해 실제 필요치가 1% 높아집니다(근접·원거리·쌍수). 주문에는 적용하지 않습니다.</span><span class="en">At weapon skill 300 the client ignores the first 1% of gear/talent hit, so melee, ranged and dual-wield need 1% more; spells are unaffected.</span></p>
-  </section>
-
-  <div class="ad-slot" data-ad-slot="top" hidden aria-hidden="true"></div>
-
-  <section class="card" aria-labelledby="cmpH">
-    <h2 id="cmpH"><span class="ko">무거운 시뮬·엑셀 대신 10초</span><span class="en">Ten seconds instead of a simulator</span></h2>
-    <table class="cmp">
-      <thead><tr><th><span class="ko">항목</span><span class="en">Item</span></th><th><span class="ko">장비 시뮬레이터</span><span class="en">Gear simulator</span></th><th><span class="ko">엑셀·손계산</span><span class="en">Spreadsheet</span></th><th><span class="ko">이 페이지</span><span class="en">This page</span></th></tr></thead>
-      <tbody>
-        <tr><td><span class="ko">준비</span><span class="en">Setup</span></td><td><span class="ko">애드온·클라이언트 설치</span><span class="en">Addon or client install</span></td><td><span class="ko">수식 직접 입력</span><span class="en">Build the formulas</span></td><td><b><span class="ko">0.1초 · 50KB(전송 16KB)</span><span class="en">0.1 s · 50 KB (16 KB gzipped)</span></b></td></tr>
-        <tr><td><span class="ko">강타 면역</span><span class="en">Crush immunity</span></td><td><span class="ko">표시되지 않음</span><span class="en">Not shown</span></td><td><span class="ko">합산식을 직접</span><span class="en">Sum by hand</span></td><td><b><span class="ko">4개 입력으로 판정</span><span class="en">Verdict from 4 values</span></b></td></tr>
-        <tr><td><span class="ko">장비 교체</span><span class="en">Gear swap</span></td><td><span class="ko">장비를 실제로 교체</span><span class="en">Swap items for real</span></td><td><span class="ko">다시 계산</span><span class="en">Recalculate</span></td><td><b><span class="ko">전후 나란히 비교</span><span class="en">Before/after side by side</span></b></td></tr>
-        <tr><td><span class="ko">폰(390px)</span><span class="en">Phone (390 px)</span></td><td><span class="ko">사실상 불가</span><span class="en">Impractical</span></td><td><span class="ko">불가</span><span class="en">No</span></td><td><b><span class="ko">한 화면, 넘침 0</span><span class="en">One screen, no overflow</span></b></td></tr>
-        <tr><td><span class="ko">계정·로그인</span><span class="en">Account</span></td><td><span class="ko">계정·애드온</span><span class="en">Account and addon</span></td><td>-</td><td><b><span class="ko">없음·무료</span><span class="en">None, free</span></b></td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="card guide lang-ko" aria-labelledby="gH">
-    <h2 id="gH">공식과 실전 판단</h2>
-    <p>포에버의 근접 공격은 하나의 주사위로 결과가 정해집니다. 빗맞힘 → 회피 → 무막 → 방막 → 치명타 → 강타 → 평타 순서로 구간이 쌓이고, 앞 구간이 길어지면 뒤 구간이 밀려납니다. 그래서 방어숙련을 올리면 네 구간이 동시에 길어지고, 그만큼 치명타와 강타 구간이 짧아집니다.</p>
-    <div class="formula">빗맞힘 = 5% + 0.04% × (방어숙련 − 300)<br>보스 치명타율 = 5.6% − 0.04% × (방어숙련 − 300) → 440에서 0%<br>강타 면역 = 빗맞힘 + 회피 + 무막 + 방막(방패 막기 +75%) ≥ 102.4%</div>
-    <p>보스가 3레벨 높으면 내 네 방어 항목이 각각 0.6%씩 깎입니다. 합계 2.4%가 사라지므로 캐릭터 창 기준으로 102.4%를 채워야 보스 앞에서 실제 100%가 되고, 그때 강타 15% 구간이 표에서 밀려납니다. 방패 막기를 쓰지 않는 순간에는 이 75%가 빠져 대부분의 탱커가 강타를 맞게 되므로, “방패 막기 없이” 비교 버튼으로 5초 동안의 실제 노출을 확인해 두는 게 좋습니다.</p>
-    <h3>적중은 캡을 넘는 순간 0이 된다</h3>
-    <p>적중은 캡까지는 1%가 그대로 딜이지만, 캡을 넘으면 그 초과분은 아무 효과가 없습니다. 근접·원거리 특수 공격은 8%, 주문은 17%, 쌍수 평타는 27%가 캡입니다. 무기 숙련이 305 미만이면 클라이언트가 장비·특성 적중 첫 1%를 무시해서 실제 필요치가 1% 올라가고, 305부터는 표시된 캡 그대로 맞추면 됩니다.</p>
-    <h3>장비 교체 전에 확인할 것</h3>
-    <ul>
-      <li><b>캡 초과분은 딜이 아니다.</b> 교체 후 9%가 되어 캡 8%를 넘으면 1%는 버려집니다. 그 1%를 치명타·공격력으로 바꾸는 편이 낫습니다.</li>
-      <li><b>종족·특성은 먼저 더한다.</b> 드워프 총기 1%, 침착함 3% 같은 고정 보너스를 빼고 장비 목표를 잡아야 낭비가 없습니다.</li>
-      <li><b>탱커는 방어숙련과 회피를 같이 본다.</b> 440을 맞춰도 회피·무막·방막 합계가 102.4%에 못 미치면 강타는 남습니다.</li>
-    </ul>
-    <h3>값의 근거</h3>
-    <p>기본 빗맞힘 5%·기본 치명타 5%, 레벨당 0.2%(숙련 1점당 0.04%) 페널티, 3레벨 차 강타 15%는 1.12 클래식에서 정리된 값이며, 포에버 1.60.1 베타 데이터에서도 같은 표가 확인됩니다. 방어숙련 440 치명타 면역과 102.4% 강타 면역은 이 표에서 그대로 계산됩니다.</p>
-  </section>
-
-  <section class="card guide lang-en" hidden aria-labelledby="gHEn">
-    <h2 id="gHEn">The maths and how to read it</h2>
-    <p>A melee swing in Forever is one roll. The intervals stack in order — miss, dodge, parry, block, crit, crush, ordinary hit — and lengthening one pushes the later ones off the ruler. Defence skill lengthens four intervals at once, which is why it shortens crit and crush at the same time.</p>
-    <div class="formula">miss = 5% + 0.04% × (defense − 300)<br>boss crit = 5.6% − 0.04% × (defense − 300) → 0% at 440<br>uncrushable = miss + dodge + parry + block (Shield Block +75%) ≥ 102.4%</div>
-    <p>A boss three levels above you shaves 0.6% off each of those four outcomes — 2.4% in total — so the character sheet has to reach 102.4% for the real total to be 100%, at which point the 15% crushing interval falls off the table. Without Shield Block that 75% disappears and most tanks take crushes again; the “without Shield Block” button shows how exposed you are between charges.</p>
-    <h3>Past the cap, hit does nothing</h3>
-    <p>Hit converts to damage one-for-one up to the cap and nothing beyond it: 8% for melee and ranged specials, 17% for spells, 27% for dual-wield white hits. Below 305 weapon skill the client ignores the first 1% of gear and talent hit, so you need one point more; from 305 the displayed cap is the real one.</p>
-    <h3>Before you swap an item</h3>
-    <ul>
-      <li><b>Excess hit is not damage.</b> Going from 6% to 9% against an 8% cap wastes 1%; that point is better spent on crit or attack power.</li>
-      <li><b>Add racials and talents first.</b> Dwarf gun 1% and Surefooted 3% are free, so set the gear target after them.</li>
-      <li><b>Tanks check both numbers.</b> 440 defence stops crits, but crushes remain until miss + dodge + parry + block reaches 102.4%.</li>
-    </ul>
-    <h3>What 440 defence actually buys</h3>
-    <p>Every point of defence above 300 adds 0.04% to miss, dodge, parry and block at once — 0.16% of the attack table in total — and removes 0.04% from the boss's crit. At 425 the boss still crits you for 0.6%; at 440 the crit interval is gone and you have also gained 22.4% of avoidance along the way. That is why tanks chase the last 15 points even when the sheet already looks comfortable: below 440 a single unlucky crit can end a pull, above it the same gear is suddenly reliable.</p>
-    <p>Defence does not, however, remove crushing blows on its own. Crush is a level-difference mechanic: it exists because the boss is three levels above you, and it sits above crit on the roll. The only way to remove it is to make miss + dodge + parry + block add up to 102.4% so the whole lower part of the table is pushed past the 100 mark. Gear alone rarely gets there — Shield Block's +75% is what carries a warrior over the line, which is also why the uncrushable state is a five-second window rather than a permanent stat.</p>
-    <h3>Reading the attack table line by line</h3>
-    <p>The table under the tank tab lists each outcome with its chance and how it was derived. Miss is the only number you cannot read in game, so it is calculated from defence skill; dodge, parry and block are taken straight from the character sheet and already include the defence bonus. If the sum of the four is below 102.4% the page prints exactly how many points are missing, and that number is what you shop for: one ring with 1% dodge is worth 1 point, 25 defence skill is worth 4 points.</p>
-    <h3>Hit priorities by role</h3>
-    <p>For a hunter or a hybrid the special-attack cap comes first: 8% against a level 63 boss, one point more at weapon skill 300 because of the client rule. Racials and talents are free hit — a dwarf with a gun and three points in Surefooted starts at 4% before a single item. After the cap is met, extra hit is worth nothing at all, so the question is always which item gets you to the cap with the least damage lost, not which item has the most hit on it.</p>
-    <p>Spell hit is a separate ladder at 17% and only matters for hybrid casters; dual-wield white hits at 27% are the last thing anyone gears for. The swap panel shows both the current and the replacement total, so you can see a 6% to 9% swap land exactly on the 8% cap or overshoot it by a point that could have been crit.</p>
-    <h3>Where the numbers come from</h3>
-    <p>Base 5% miss and 5% crit, the 0.2%-per-level (0.04% per skill point) penalty and the 15% crushing interval at three levels are the values established for 1.12 and confirmed by the Forever 1.60.1 beta data. 440 defence for crit immunity and 102.4% for uncrushable follow directly from that table.</p>
-  </section>
-
-  <section class="card" aria-labelledby="faqH">
-    <h2 id="faqH"><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2>
-    <div class="lang-ko">
-      <details><summary>강타 면역은 왜 100%가 아니라 102.4%인가요?</summary><div class="a">보스가 3레벨 높으면 빗맞힘·회피·무막·방막이 각각 0.6%씩, 합계 2.4% 깎입니다. 캐릭터 창 기준 102.4%를 채워야 보스 앞에서 실제 100%가 되어 강타 15% 구간이 밀려납니다.</div></details>
-      <details><summary>방어숙련 440이면 치명타가 완전히 막히나요?</summary><div class="a">63레벨 보스 기본 치명타율 5.6%가 300 초과 1점당 0.04%씩 줄어 440에서 0이 됩니다. 440 미만이면 남은 치명타율을 %로 보여 줍니다.</div></details>
-      <details><summary>인게임 창에 적중이 뜨는데 왜 계산기가 필요한가요?</summary><div class="a">창은 지금 낀 장비 기준입니다. 교체 후 캡을 넘는지, 넘으면 몇 %가 버려지는지는 알려 주지 않습니다.</div></details>
-      <details><summary>무기 숙련 300이면 적중 캡이 왜 1% 높아지나요?</summary><div class="a">305 미만에서 클라이언트가 장비·특성 적중 첫 1%를 무시합니다. 그래서 300에서는 1% 더 필요하고 305부터는 표시 캡 그대로입니다.</div></details>
-      <details><summary>쌍수 평타 적중 27%는 꼭 맞춰야 하나요?</summary><div class="a">평타 미스가 커서 우선순위가 낮습니다. 특수 공격 8%를 먼저 맞추고 남는 장비에서 올리는 편이 효율적입니다.</div></details>
-    </div>
-    <div class="lang-en" hidden>
-      <details><summary>Why is crush immunity 102.4% and not 100%?</summary><div class="a">A boss three levels higher takes 0.6% off each of miss, dodge, parry and block — 2.4% total. The sheet has to show 102.4% so the real total is 100% and the 15% crush interval is pushed off.</div></details>
-      <details><summary>Does 440 defence really remove crits?</summary><div class="a">The 5.6% crit of a level 63 boss drops by 0.04% per point above 300, reaching zero at 440. Below that the page shows the remaining crit chance.</div></details>
-      <details><summary>The sheet shows hit now — why a calculator?</summary><div class="a">It only shows the gear you wear. It cannot tell you whether a replacement goes over the cap or how much is wasted.</div></details>
-      <details><summary>Why is the cap 1% higher at 300 weapon skill?</summary><div class="a">Below 305 the client ignores the first 1% of gear and talent hit, so you need one point more. From 305 the displayed cap applies.</div></details>
-      <details><summary>Must I reach 27% for dual-wield white hits?</summary><div class="a">No — white-hit miss is large and low priority. Fill the 8% special cap first and take white hit with spare itemisation.</div></details>
-    </div>
-  </section>
-
-  <section class="nsb" aria-labelledby="nsbTitle">
-    <div class="nsb-h"><span class="nsb-k">NEXT STEP</span><h2 id="nsbTitle"><span class="ko">이 결과 다음에 볼 도구</span><span class="en">Next tools</span></h2></div>
-    <div class="nsb-grid">
-      <a class="nsb-card" href="https://loodatools.com/wow-forever-tools/"><b>포에버 스탯 EP 비교기</b><span class="ko">무기 숙련별 강타 피해·적중 EP 환산</span><span class="en">Glancing damage and hit EP by weapon skill</span></a>
-      <a class="nsb-card" href="https://loodatools.com/wow-calc/"><b>와우 골팟 계산기</b><span class="ko">분배금·풀도핑 비용·역할별 캡</span><span class="en">Gold splits, consumable cost, caps by role</span></a>
-      <a class="nsb-card" href="https://loodatools.com/wow-ah/"><b>포에버 경매장 시세</b><span class="ko">방어구·장신구 교체 비용 확인</span><span class="en">Price the gear you are about to swap</span></a>
-    </div>
-  </section>
-
-  <div class="ad-slot" data-ad-slot="result" hidden aria-hidden="true"></div>
-
-  <div class="idb">
-    <div class="idb-in">
-      <span class="idb-tag">💡 <span class="ko">원하는 툴 · 불편한 점</span><span class="en">Tool request · problem</span></span>
-      <p class="idb-t"><span class="ko">없는 계산기, 막힌 부분 — 한 줄로 알려 주세요</span><span class="en">A missing calculator or something broken — one line is enough</span></p>
-    </div>
-    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
-      <div class="idb-r">
-        <label class="idb-sr" for="idb-q">한 줄 제보</label>
-        <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="예) 성기사 신성 방패 수치 / 결과가 잘려요">
-        <button class="idb-b" id="idb-btn" type="submit"><span class="ko">보내기</span><span class="en">Send</span></button>
-      </div>
-    </form>
-    <div class="idb-meta">
-      <span id="idb-ok" role="status" aria-live="polite"></span>
-      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer"><span class="ko">폼에서 직접 보내기</span><span class="en">Open the form</span></a>
-    </div>
-    <iframe name="idb-sink" id="idb-sink" title="제보 전송" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
+      <p class="one" id="oneLine">계산 중…</p>
+      <div id="tankOut"></div>
+      <div id="hitOut"></div>
+      <div id="extraOut"></div>
+      <p class="caveat" id="caveat">⚠️ <b>판정표 비공개:</b> 블리자드는 포에버 63레벨 보스의 공격 판정표를 공개하지 않았습니다. 여기 적중 8/17/27%는 1.60.1 인게임 적중 툴팁과 커뮤니티 정리 기준이고, 일부 사이트는 클래식 표(9/16/28%)를 가정합니다.</p>
+    </section>
   </div>
+</div>
 
-  <p class="eat-row"><span class="eat-tag"><span class="ko">운영 정보</span><span class="en">About this page</span></span>
-    <span><b><span class="ko">운영</span><span class="en">Operated by</span></b> 생활자동화노트</span>
-    <span><b><span class="ko">최종 검토일</span><span class="en">Last reviewed</span></b> <time datetime="2026-12-17">2026-12-17</time></span>
-    <span><b><span class="ko">참고 출처</span><span class="en">Sources</span></b> <span class="ko">포에버 1.60.1 베타 데이터 · 1.12 클래식 공격 결과 표(공개 정리) · 게임 내 캐릭터 창 표기</span><span class="en">Forever 1.60.1 beta data · published 1.12 Classic attack-table research · in-game character sheet</span></span>
-  </p>
+<section class="card guide" aria-labelledby="refH">
+  <h2 id="refH" style="font-size:15.5px;margin:0 0 8px">27특성 컷 상수 한눈에 보기</h2>
+  <div id="refList"></div>
+  <p class="note">주 컷은 63레벨 레이드 보스(3레벨 위) 기준입니다. 특성 적중은 최대 투자 기준이며, '장비만' 모드에서 특성을 골라 더할 수 있습니다. 힐러 5특성은 적중 컷이 없습니다.</p>
+</section>
 
-  
+<section class="card guide" aria-labelledby="howH">
+  <h2 id="howH" style="font-size:15.5px;margin:0 0 8px">공식과 읽는 법</h2>
+  <div class="formula">
+    빗맞힘 = 5% + 0.04% × (방어숙련 − 300)<br>
+    보스 치명타 = 5.6% − 0.04% × (방어숙련 − 300) → 440에서 0%<br>
+    강타 면역 = 빗맞힘 + 회피 + 무기 막기 + 방패 막기(+방패 막기 기술) ≥ 102.4%<br>
+    적중 1% = 적중도 10 · 숙련 1% = 숙련 수치 10 (6.5% = 65, 14% = 140) · 특성 적중은 %로 합산
+  </div>
+  <h3>적중 캡 (63레벨 보스)</h3>
+  <ul>
+    <li><b>근접 · 원거리 특수 공격 8%</b> — 1.60.1 인게임 적중 툴팁 “8.00% melee”, 클래식 9%에서 바뀜.</li>
+    <li><b>주문 17%</b> — 인게임 툴팁 “17.00% spell”, 클래식 16%에서 바뀜.</li>
+    <li><b>쌍수 평타 27%</b> — 보조 무기 평타 한정, 우선순위 낮음. 분노 전사는 격노한 정밀함 3/3(+10%)으로 17%까지 내려감.</li>
+    <li><b>적중은 캡까지가 딜, 초과분은 0</b> — 캡을 넘긴 %는 치명타·주문력으로 바꾸는 게 낫습니다.</li>
+  </ul>
+  <h3>탱커 (방어숙련 440 · 강타 102.4%)</h3>
+  <ul>
+    <li>방어숙련 440에서 63레벨 보스의 치명타(5.6%)가 0%가 됩니다. 1포인트당 빗맞힘·회피·무기 막기·방패 막기 +0.04%, 피치명 −0.04%.</li>
+    <li>보스가 3레벨 위면 네 방어 항목이 각각 0.6%씩(합계 2.4%) 깎이므로, 캐릭터 창 기준 102.4%를 채워야 실제 100%가 되어 강타 15% 구간이 밀려납니다.</li>
+    <li>전사 방패 막기(+75%, 5초)는 그 5초 동안만 강타 면역을 만듭니다. 성기사 신성한 방패(+30%)와 곰은 102.4%에 원리상 닿지 못합니다(체력·방어도로 버팀).</li>
+  </ul>
+  <h3>숙련 (6.5% · 14%)</h3>
+  <ul>
+    <li>근접 딜러는 <b>6.5%</b>(수치 65, 옛 표기 26점)로 보스의 기본 회피를 지웁니다.</li>
+    <li>탱커는 정면에서 무기 막기까지 지우는 <b>14%</b>(수치 140, 56점)가 최대 목표입니다(필수 아님).</li>
+    <li>숙련은 적중과 별개 — 빗나감을 줄이는 건 적중, 회피·무기 막기를 줄이는 건 숙련입니다.</li>
+  </ul>
+</section>
+
+<section class="card guide" aria-labelledby="srcH">
+  <h2 id="srcH" style="font-size:15.5px;margin:0 0 8px">값의 근거 (2026-12-28 확인)</h2>
+  <ul class="src">
+    <li>인게임 적중 툴팁 정리(2026-09-21): “8.00% melee, 17.00% spell against raid bosses”, 방어숙련 440 — <a href="https://wowforever.be/news/the-character-panel-now-explains-every-stat/" target="_blank" rel="noopener">wowforever.be</a></li>
+    <li>적중률 정리(2026-11-26): 근접·원거리 8% · 주문 17% · 쌍수 평타 27%, 클래식 9/16과 다름 — <a href="https://begchi.com/15053" target="_blank" rel="noopener">begchi.com/15053</a></li>
+    <li>캐스터 17% 만적중·특성 보정표(2026-12-10) — <a href="https://begchi.com/27420" target="_blank" rel="noopener">begchi.com/27420</a> · 마법사 정밀함 3/3 +6%(2026-12-04) — <a href="https://begchi.com/18555" target="_blank" rel="noopener">begchi.com/18555</a></li>
+    <li>숙련 6.5% / 탱커 최대 14%(2026-12-28) — <a href="https://begchi.com/47954" target="_blank" rel="noopener">begchi.com/47954</a> · 방어숙련 440(2026-12-04) — <a href="https://begchi.com/18234" target="_blank" rel="noopener">begchi.com/18234</a></li>
+    <li>특성별 상한 검사기(장비 + 특성 / 캡 표기): 마법사 화염 · 사제 암흑 · 흑마 고통 · 주술 정기·고양 · 성기사 징벌·보호 · 전사 무기·분노·방어 · 도적 전투 · 사냥꾼 사격 · 드루 조화 — <a href="https://wowf.io/ko/bis/mage/fire" target="_blank" rel="noopener">wowf.io/ko/bis</a></li>
+    <li>특성 수치(클라이언트 빌드 1.60.1.71427): 억제 +5% — <a href="https://bindonforever.com/ko/spell/18174" target="_blank" rel="noopener">bindonforever 18174</a> · 해일의 집중 +5% — <a href="https://bindonforever.com/ko/spell/16179" target="_blank" rel="noopener">16179</a> · 격노한 정밀함 +4/7/10% — <a href="https://bindonforever.com/ko/spell/1323963" target="_blank" rel="noopener">1323963</a></li>
+    <li>전문화 우선순위·특성(신성한 방패 +30%, 소용돌이치는 무기 주문 적중 +9%, 성기사·곰 강타 도달 불가, 클래식 표 가정 명시) — <a href="https://wowcalc.net/ko/forever/guides/stats" target="_blank" rel="noopener">wowcalc.net/ko/forever/guides/stats</a></li>
+    <li>적중 1% = 적중도 10, 치명타 1% = 14(2026-12-22 갱신) — <a href="https://metabot.gg/ko_KR/wow-forever/guides/item-changes-vs-classic" target="_blank" rel="noopener">metabot.gg</a> · 드워프 장인의 정밀함 +1% 적중(10-26 노트) — <a href="https://wofwforever.com/ko/guides/wow-forever-weapon-skill-scaling/" target="_blank" rel="noopener">wofwforever.com</a></li>
+  </ul>
+  <p class="note"><b>한계:</b> 블리자드가 포에버의 보스 공격 판정표를 문서로 공개하지 않아, 적중 캡과 판정표는 클라이언트 표시값과 커뮤니티 검증에 기댑니다. 레이드 로그가 쌓이면 수치가 바뀔 수 있습니다. 특성 수치는 2026-12-14 클라이언트 기준입니다.</p>
+</section>
+
 <!-- looda:recent -->
 <div class="lrec" id="looda-recent" data-looda-recent hidden></div>
 <!-- /looda:recent -->
 
 <footer>
-    <span class="ko">© 2026 loodatools.com · 팬 제작 도구이며 Blizzard Entertainment와 무관합니다.</span>
-    <span class="en">© 2026 loodatools.com · Fan-made tool, not affiliated with Blizzard Entertainment.</span>
-    <br><a href="https://loodatools.com/">홈</a><a href="https://loodatools.com/about/">소개</a><a href="https://loodatools.com/privacy/">개인정보처리방침</a><a href="https://loodatools.com/terms/">이용약관</a><a href="https://loodatools.com/contact/">문의</a>
-  </footer>
-</main>
+  <span>© 2026 loodatools.com · 팬 제작 도구이며 Blizzard Entertainment와 무관합니다.</span><br>
+  <a href="https://loodatools.com/">홈</a><a href="https://loodatools.com/about/">소개</a><a href="https://loodatools.com/privacy/">개인정보처리방침</a><a href="https://loodatools.com/terms/">이용약관</a><a href="https://loodatools.com/contact/">문의</a><a href="https://loodatools.com/wow-ah/?tab=doping">도핑 장바구니 →</a>
+</footer>
 
 <script>
 (function(){
   "use strict";
-  var LANG=(window.I18N_LANG==='en'?'en':'ko'), $=function(id){return document.getElementById(id);};
-  function t(ko,en){return LANG==='ko'?ko:en;}
-  function n(id,d){var v=parseFloat($(id).value);return isFinite(v)?v:d;}
-  function fx(v,d){return (Math.round(v*10)/10).toFixed(d===undefined?1:d).replace(/\.0$/,'');}
+  var $=function(id){return document.getElementById(id);};
+  function num(id,d){var v=parseFloat($(id).value);return isFinite(v)?v:d;}
+  function r2(v){return Math.round(v*100)/100;}
+  function fmt(v){return String(+r2(v).toFixed(2));}
 
-  function calcTank(){
-    var def=n('def',300), dodge=n('dodge',0), parry=n('parry',0), block=n('block',0);
-    var sb=$('sb').checked;
-    var defBonus=0.04*Math.max(-300,def-300);
-    var miss=5+defBonus;
-    var blockTot=block+(sb?75:0);
-    var total=miss+dodge+parry+blockTot;
-    var critChance=Math.max(0,5.6-defBonus);
-    var need=102.4-total;
+  /* ---------- 특성 적중 옵션 (1.60.1 클라이언트·상한 검사기 기준) ---------- */
+  var OPT={
+    none:[{l:'해당 특성 없음 (0%)',v:0}],
+    precisionMage:[{l:'정밀함 3/3 (+6%)',v:6},{l:'정밀함 2/3 (+4%)',v:4},{l:'정밀함 1/3 (+2%)',v:2},{l:'정밀함 0/3 (0%)',v:0}],
+    precision3:[{l:'정밀함 3/3 (+3%)',v:3},{l:'정밀함 2/3 (+2%)',v:2},{l:'정밀함 1/3 (+1%)',v:1},{l:'정밀함 0/3 (0%)',v:0}],
+    divinePrecision:[{l:'신의 정밀함 2/2 (+8%)',v:8},{l:'신의 정밀함 1/2 (+4%)',v:4},{l:'신의 정밀함 0/2 (0%)',v:0}],
+    suppression:[{l:'억제 5/5 (+5%)',v:5},{l:'억제 4/5 (+4%)',v:4},{l:'억제 3/5 (+3%)',v:3},{l:'억제 2/5 (+2%)',v:2},{l:'억제 1/5 (+1%)',v:1},{l:'억제 0/5 (0%)',v:0}],
+    shadowFocus:[{l:'암흑 마법 집중 5/5 (+5%)',v:5},{l:'암흑 마법 집중 4/5 (+4%)',v:4},{l:'암흑 마법 집중 3/5 (+3%)',v:3},{l:'암흑 마법 집중 2/5 (+2%)',v:2},{l:'암흑 마법 집중 1/5 (+1%)',v:1},{l:'암흑 마법 집중 0/5 (0%)',v:0}],
+    tidal:[{l:'해일의 집중 5/5 (+5%)',v:5},{l:'해일의 집중 4/5 (+4%)',v:4},{l:'해일의 집중 3/5 (+3%)',v:3},{l:'해일의 집중 2/5 (+2%)',v:2},{l:'해일의 집중 1/5 (+1%)',v:1},{l:'해일의 집중 0/5 (0%)',v:0}],
+    shamanSpell:[{l:'해일의 집중 + 소용돌이치는 무기 (+14%)',v:14},{l:'해일의 집중 5/5만 (+5%)',v:5},{l:'소용돌이치는 무기 5/5만 (+9%)',v:9},{l:'특성 없음 (0%)',v:0}],
+    naturesEdge:[{l:'자연의 테두리 2/2 (+4%)',v:4},{l:'자연의 테두리 1/2 (+2%)',v:2},{l:'자연의 테두리 0/2 (0%)',v:0}],
+    surefooted:[{l:'침착함 3/3 (+3%)',v:3},{l:'침착함 2/3 (+2%)',v:2},{l:'침착함 1/3 (+1%)',v:1},{l:'침착함 0/3 (0%)',v:0}],
+    furious:[{l:'격노한 정밀함 3/3 (+10%)',v:10},{l:'격노한 정밀함 2/3 (+7%)',v:7},{l:'격노한 정밀함 1/3 (+4%)',v:4},{l:'격노한 정밀함 0/3 (0%)',v:0}]
+  };
+  var KIND={melee:'근접 적중',ranged:'원거리 적중',spell:'주문 적중'};
 
-    var critImmune=def>=440;
-    $('critOut').textContent=critImmune?t(LT('면역'),'Immune'):t('치명타 '+fx(critChance,2)+'%','Crit '+fx(critChance,2)+'%');
-    $('critNote').textContent=critImmune?t('방어숙련 '+fx(def,0)+' · 440 컷 통과','Defense '+fx(def,0)+' · past the 440 cut')
-      :t((440-def)+' 숙련 부족 ('+fx(critChance,2)+'% 치명타)','Need '+(440-def)+' more skill ('+fx(critChance,2)+'% crit)');
-    $('critBox').className='rbox '+(critImmune?'ok':'no');
+  /* ---------- 9직업 27특성 프로필 ---------- */
+  var SPECS={
+  'warrior-arms':{cls:'warrior',name:'무기',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'none'}],exp:6.5,defNow:6.0,defSwap:8.5,basis:'incl',
+    note:'무기 전사는 적중을 올리는 특성이 없어 장비로 8%를 채웁니다. 특수 공격 8%가 먼저, 쌍수 평타 27%는 낮은 우선순위.',
+    s:{cap:'근접 8%',tal:'없음',etc:'숙련 6.5%'}},
+  'warrior-fury':{cls:'warrior',name:'분노',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'none'}],dw:{cap:27,opts:'furious'},exp:6.5,defNow:6.0,defSwap:8.5,basis:'incl',
+    note:'쌍수 평타 27%는 보조 무기 한정 격노한 정밀함 3/3(+10%)을 더해 계산합니다. 주력 특수 공격 캡은 8%.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'쌍수 격노한 정밀함 +10%',etc:'숙련 6.5%'}},
+  'warrior-protection':{cls:'warrior',name:'방어',role:'탱커',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'none',threat:true}],
+    tank:{def:440,crush:102.4,skill:{name:'방패 막기',bonus:75},reachable:true},
+    exp:6.5,tankExpMax:14,defNow:8.0,defSwap:9.0,basis:'incl',
+    note:'방어숙련 440 = 치명타 면역. 강타 면역 102.4%는 방패 막기(+75%) 5초 동안만 유지됩니다. 적중 8%·숙련은 위협 수준용.',
+    s:{cap:'방숙 440 · 강타 102.4% (+위협 8%)',tal:'없음 (직감 = 방숙 +20)',etc:'숙련 6.5~14%'}},
+  'paladin-holy':{cls:'paladin',name:'신성',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'paladin-protection':{cls:'paladin',name:'보호',role:'탱커',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'},{id:'spell',kind:'spell',cap:17,opts:'divinePrecision',secondary:true}],
+    tank:{def:440,crush:102.4,skill:{name:'신성한 방패',bonus:30},reachable:false},
+    exp:6.5,tankExpMax:14,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'직감 5/5 = 방어숙련 +20. 성기사는 신성한 방패(+30%)로도 102.4%에 닿지 못해 강타를 완전히 막지 못합니다(체력·방어도로 버팀). 위협은 주문력.',
+    s:{cap:'방숙 440 · 강타 도달 불가 · 근접 8% · 주문 17%',tal:'정밀함 +3% · 신의 정밀함 +8%',etc:'숙련 6.5%(최대 14%)'}},
+  'paladin-retribution':{cls:'paladin',name:'징벌',role:'하이브리드 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'},{id:'spell',kind:'spell',cap:17,opts:'divinePrecision',secondary:true}],
+    exp:6.5,defNow:5.0,defSwap:8.0,basis:'gear',
+    note:'근접 특수 8%(정밀함 +3%)과 신성 주문 17%(신의 정밀함 +8%)를 함께 봅니다. 심판은 원거리 적중을 쓰며 정밀함이 안 붙을 수 있습니다.',
+    s:{cap:'근접 8% · 주문 17%',tal:'정밀함 +3% · 신의 정밀함 +8%',etc:'숙련 6.5%'}},
+  'hunter-beast-mastery':{cls:'hunter',name:'야수',role:'원거리 딜러',
+    rows:[{id:'ranged',kind:'ranged',cap:8,opts:'surefooted'}],defNow:5.0,defSwap:6.0,basis:'gear',
+    note:'사냥꾼 세 특성 모두 원거리 8%. 침착함(생존 트리) 3/3 +3% → 장비 5%면 만적중.',
+    s:{cap:'원거리 8%',tal:'침착함 +3%',etc:'—'}},
+  'hunter-marksmanship':{cls:'hunter',name:'사격',role:'원거리 딜러',
+    rows:[{id:'ranged',kind:'ranged',cap:8,opts:'surefooted'}],defNow:5.0,defSwap:6.0,basis:'gear',
+    note:'사냥꾼 세 특성 모두 원거리 8%. 침착함(생존 트리) 3/3 +3% → 장비 5%면 만적중.',
+    s:{cap:'원거리 8%',tal:'침착함 +3%',etc:'—'}},
+  'hunter-survival':{cls:'hunter',name:'생존',role:'원거리 딜러',
+    rows:[{id:'ranged',kind:'ranged',cap:8,opts:'surefooted'}],defNow:5.0,defSwap:6.0,basis:'gear',
+    note:'사냥꾼 세 특성 모두 원거리 8%. 침착함(생존 트리) 3/3 +3% → 장비 5%면 만적중.',
+    s:{cap:'원거리 8%',tal:'침착함 +3%',etc:'—'}},
+  'rogue-assassination':{cls:'rogue',name:'암살',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'}],dw:{cap:27,opts:null},exp:6.5,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'정밀함 3/3(+3%) → 장비 5%면 만적중. 숙련 6.5%(수치 65)는 따로 챙기고, 쌍수 평타 27%는 우선순위가 낮습니다.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'정밀함 +3%',etc:'숙련 6.5%'}},
+  'rogue-combat':{cls:'rogue',name:'전투',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'}],dw:{cap:27,opts:null},exp:6.5,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'정밀함 3/3(+3%) → 장비 5%면 만적중. 숙련 6.5%(수치 65)는 따로 챙기고, 쌍수 평타 27%는 우선순위가 낮습니다.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'정밀함 +3%',etc:'숙련 6.5%(무기 전문가 +2%)'}},
+  'rogue-subtlety':{cls:'rogue',name:'잠행',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'}],dw:{cap:27,opts:null},exp:6.5,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'정밀함 3/3(+3%) → 장비 5%면 만적중. 숙련 6.5%(수치 65)는 따로 챙기고, 쌍수 평타 27%는 우선순위가 낮습니다.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'정밀함 +3%',etc:'숙련 6.5%'}},
+  'priest-discipline':{cls:'priest',name:'수양',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'priest-holy':{cls:'priest',name:'신성',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'priest-shadow':{cls:'priest',name:'암흑',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'shadowFocus'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'암흑 마법 집중은 암흑 주문 한정 5/5 +5%(클래식 10%에서 줄어듦) → 장비 12% 필요. 요즘 암사가 12% 전후를 맞추는 이유입니다.',
+    s:{cap:'주문 17%',tal:'암흑 마법 집중 +5%',etc:'—'}},
+  'shaman-elemental':{cls:'shaman',name:'정기',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'shamanSpell'}],defNow:16.0,defSwap:17.5,basis:'incl',
+    note:'해일의 집중(복원 1줄) 5/5 +5%, 소용돌이치는 무기(고양 6줄) 5/5 주문 적중 +9%. 둘 다면 +14% → 장비 3%.',
+    s:{cap:'주문 17%',tal:'해일의 집중 +5% · 소용돌이 +9%',etc:'—'}},
+  'shaman-enhancement':{cls:'shaman',name:'고양',role:'하이브리드 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'tidal'},{id:'spell',kind:'spell',cap:17,opts:'shamanSpell',secondary:true}],
+    exp:6.5,defNow:3.0,defSwap:5.0,basis:'gear',
+    note:'해일의 집중 하나로 근접·주문 적중이 함께 오릅니다(5/5 +5%). 주문 캡까지 보려면 소용돌이치는 무기 5/5(+9%)를 더합니다.',
+    s:{cap:'근접 8% · 주문 17%',tal:'해일의 집중 +5% · 소용돌이 +9%',etc:'숙련 6.5%'}},
+  'shaman-restoration':{cls:'shaman',name:'복원',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 해일의 집중은 마나 절감 목적이고, 적중 몫은 힐에 필요 없습니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'warlock-affliction':{cls:'warlock',name:'고통',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'suppression'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'억제 5/5 +5%(모든 적중) → 장비 12%. 고통·악마·파괴 모두 억제를 씁니다.',
+    s:{cap:'주문 17%',tal:'억제 +5%',etc:'—'}},
+  'warlock-demonology':{cls:'warlock',name:'악마',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'suppression'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'억제 5/5 +5%(모든 적중) → 장비 12%. 고통·악마·파괴 모두 억제를 씁니다.',
+    s:{cap:'주문 17%',tal:'억제 +5%',etc:'—'}},
+  'warlock-destruction':{cls:'warlock',name:'파괴',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'suppression'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'억제 5/5 +5%(모든 적중) → 장비 12%. 고통·악마·파괴 모두 억제를 씁니다.',
+    s:{cap:'주문 17%',tal:'억제 +5%',etc:'—'}},
+  'mage-arcane':{cls:'mage',name:'비전',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'precisionMage'}],defNow:12.5,defSwap:15.5,basis:'incl',
+    note:'정밀함(냉기 1줄) 3/3 +6% → 장비 11%면 만적중. 비전·화염 주문에도 적용됩니다.',
+    s:{cap:'주문 17%',tal:'정밀함 +6%',etc:'—'}},
+  'mage-fire':{cls:'mage',name:'화염',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'precisionMage'}],defNow:12.5,defSwap:15.5,basis:'incl',
+    note:'정밀함(냉기 1줄) 3/3 +6% → 장비 11%면 만적중. 비전·화염 주문에도 적용됩니다. 캐릭터 창 적중이 12.5%면 정밀함 6% 포함 시 장비는 6.5%인 셈.',
+    s:{cap:'주문 17%',tal:'정밀함 +6%',etc:'—'}},
+  'mage-frost':{cls:'mage',name:'냉기',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'precisionMage'}],defNow:12.5,defSwap:15.5,basis:'incl',
+    note:'정밀함(냉기 1줄) 3/3 +6% → 장비 11%면 만적중. 비전·화염 주문에도 적용됩니다.',
+    s:{cap:'주문 17%',tal:'정밀함 +6%',etc:'—'}},
+  'druid-balance':{cls:'druid',name:'조화',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'naturesEdge'}],defNow:13.0,defSwap:15.5,basis:'incl',
+    note:'자연의 테두리 2/2 +4% → 장비 13%면 만적중.',
+    s:{cap:'주문 17%',tal:'자연의 테두리 +4%',etc:'—'}},
+  'druid-feral':{cls:'druid',name:'야성',role:'근접 딜러 / 탱커',feral:true,
+    cat:{rows:[{id:'melee',kind:'melee',cap:8,opts:'naturesEdge'}],exp:6.5,defNow:4.0,defSwap:6.0,basis:'gear',
+      note:'야성 자체엔 적중 특성이 없고, 조화 트리 자연의 테두리 2/2(+4%)까지 찍으면 장비 4%. 숙련 6.5%는 따로.'},
+    bear:{rows:[{id:'melee',kind:'melee',cap:8,opts:'naturesEdge',odef:2,threat:true}],
+      tank:{def:440,crush:102.4,skill:null,reachable:false},exp:6.5,tankExpMax:14,defNow:6.0,defSwap:8.0,basis:'gear',
+      note:'곰은 방패 막기·무기 막기가 없어 강타를 못 밀어냅니다. 방어숙련 440(도달 어려움)과 체력·방어도로 버팁니다.'},
+    s:{cap:'표범 근접 8% · 곰 방숙 440/강타 도달 불가',tal:'자연의 테두리 +4%',etc:'숙련 6.5%(탱커 최대 14%)'}},
+  'druid-restoration':{cls:'druid',name:'회복',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}}
+  };
 
-    var crushImmune=total>=102.4;
-    $('crushOut').textContent=crushImmune?t(LT('면역'),'Immune'):t(fx(need,1)+'% 부족',fx(need,1)+'% short');
-    $('crushNote').textContent=t('합산 '+fx(total,1)+'% / 102.4%'+(crushImmune?' · 여유 +'+fx(total-102.4,1)+'%':' · 강타 15% 남음'),
-      'Sum '+fx(total,1)+'% / 102.4%'+(crushImmune?' · +'+fx(total-102.4,1)+'% spare':' · 15% crush remains'));
-    $('crushBox').className='rbox '+(crushImmune?'ok':'no');
+  var CLASSES=[
+    {id:'warrior',name:'전사',em:'⚔️',specs:['warrior-arms','warrior-fury','warrior-protection']},
+    {id:'paladin',name:'성기사',em:'🛡️',specs:['paladin-holy','paladin-protection','paladin-retribution']},
+    {id:'hunter',name:'사냥꾼',em:'🏹',specs:['hunter-beast-mastery','hunter-marksmanship','hunter-survival']},
+    {id:'rogue',name:'도적',em:'🗡️',specs:['rogue-assassination','rogue-combat','rogue-subtlety']},
+    {id:'priest',name:'사제',em:'✨',specs:['priest-discipline','priest-holy','priest-shadow']},
+    {id:'shaman',name:'주술사',em:'⚡',specs:['shaman-elemental','shaman-enhancement','shaman-restoration']},
+    {id:'warlock',name:'흑마법사',em:'🔥',specs:['warlock-affliction','warlock-demonology','warlock-destruction']},
+    {id:'mage',name:'마법사',em:'❄️',specs:['mage-arcane','mage-fire','mage-frost']},
+    {id:'druid',name:'드루이드',em:'🐾',specs:['druid-balance','druid-feral','druid-restoration']}
+  ];
+  var CLSNAME={};CLASSES.forEach(function(c){CLSNAME[c.id]=c.name;});
 
-    var rows=[
-      [t('빗맞힘','Miss'),miss,'5% + 0.04×(def−300)'],
-      [t('회피','Dodge'),dodge,t('캐릭터 창','sheet')],
-      [t('무기 막기','Parry'),parry,t('캐릭터 창','sheet')],
-      [t('방패 막기','Block'),blockTot,(sb?'sheet + 75' : 'sheet')],
-      [t('합계','Total'),total,'≥ 102.4'],
-      [t('보스 치명타','Boss crit'),critChance,'5.6 − 0.04×(def−300)']
-    ];
-    $('atkBody').innerHTML=rows.map(function(r,i){
-      return '<tr'+(i===4?' class="sum"':'')+'><td>'+r[0]+'</td><td>'+fx(r[1],2)+'%</td><td style="color:var(--muted)">'+r[2]+'</td></tr>';
-    }).join('');
-  }
-
-  function calcHit(){
-    var base=parseFloat($('atk').value);
-    var ws=parseFloat($('ws').value);
-    var race=n('race',0), talent=n('talent',0);
-    var quirk=(ws<305 && base!==17)?1:0;
-    var cap=base+quirk;
-    var now=n('hitNow',0), next=n('hitNext',0);
-    var nowTot=now+race+talent, nextTot=next+race+talent;
-
-    $('capOut').textContent=fx(cap,0)+'%';
-    $('capNote').textContent = quirk ? t('숙련 300 → +1% 무시 규칙','Skill 300 → 1% ignored') : t('숙련 '+ws+' 기준 표시 캡','Displayed cap at '+ws);
-
-    function verdict(tot){
-      var d=tot-cap;
-      if(d<0) return {cls:'no',txt:t(fx(-d,1)+'% 부족',fx(-d,1)+'% short')};
-      if(d>0) return {cls:'warn',txt:t(fx(d,1)+'% 초과(낭비)',fx(d,1)+'% over (wasted)')};
-      return {cls:'ok',txt:t('정확히 캡','Exactly at cap')};
-    }
-    $('nowOut').textContent=fx(nowTot,1)+'%';
-    var v1=verdict(nowTot); $('nowNote').textContent=v1.txt; $('nowBox').className='rbox '+v1.cls;
-    $('nextOut').textContent=fx(nextTot,1)+'%';
-    var v2=verdict(nextTot); $('nextNote').textContent=v2.txt; $('nextBox').className='rbox '+v2.cls;
-
-    var diff=nextTot-nowTot;
-    $('diffOut').textContent=(diff>0?'+':'')+fx(diff,1)+'%';
-    if(nextTot<cap){
-      $('diffBox').className='rbox no';
-      $('diffNote').textContent=t('교체해도 ' + fx(cap-nextTot,1) + '% 모자람','Still '+fx(cap-nextTot,1)+'% short');
-    } else if(nowTot>=cap && nextTot>cap){
-      $('diffBox').className='rbox warn';
-      $('diffNote').textContent=t('이미 캡 · 교체분 ' + fx(nextTot-cap,1) + '%는 효과 없음','Already capped; '+fx(nextTot-cap,1)+'% does nothing');
-    } else if(nowTot<cap && nextTot>=cap){
-      $('diffBox').className='rbox ok';
-      $('diffNote').textContent=t('교체로 캡 달성 (초과 ' + fx(nextTot-cap,1) + '%)','Swap caps you (+'+fx(nextTot-cap,1)+'% over)');
+  /* 펼친 프로필 맵 (야성은 cat / bear 두 프로필) */
+  var PROF={};
+  Object.keys(SPECS).forEach(function(k){
+    var s=SPECS[k];
+    if(s.feral){
+      PROF[k+':cat']=Object.assign({},s.cat,{cls:s.cls,name:s.name,role:'근접 딜러',base:k,mode:'cat',note:s.cat.note});
+      PROF[k+':bear']=Object.assign({},s.bear,{cls:s.cls,name:s.name,role:'탱커',base:k,mode:'bear',note:s.bear.note});
     } else {
-      $('diffBox').className='rbox ok';
-      $('diffNote').textContent=t('둘 다 캡 아래 · 차이 ' + fx(diff,1) + '%','Both under cap; '+fx(diff,1)+'% difference');
+      PROF[k]=Object.assign({},s,{base:k});
     }
-  }
+  });
 
-  function calc(){ calcTank(); calcHit(); }
+  var curCls='mage',curSpec='mage-fire',feralMode='cat';
+  var BS={}, TS={}, DWS={};
 
-  ['input','change'].forEach(function(ev){
-    ['def','dodge','parry','block','sb','atk','ws','race','talent','hitNow','hitNext'].forEach(function(id){
-      $(id).addEventListener(ev,calc);
+  function curKey(){ return curSpec + (curSpec==='druid-feral' ? ':'+feralMode : ''); }
+  function curProf(){ return PROF[curKey()]; }
+  function specDef(id){ return SPECS[id]; }
+
+  /* ---------- 칩 렌더 ---------- */
+  function renderChips(){
+    var cg=$('clsGrid'); cg.innerHTML='';
+    CLASSES.forEach(function(c){
+      var b=document.createElement('button');
+      b.type='button'; b.className='chip'; b.id='cls_'+c.id;
+      b.setAttribute('aria-pressed', c.id===curCls ? 'true':'false');
+      b.textContent=(c.id===curCls?'✓ ':'')+c.name;
+      b.addEventListener('click',function(){
+        curCls=c.id; curSpec=c.specs[0]; if(curSpec==='druid-feral') feralMode='cat';
+        renderChips(); applySpec(true);
+      });
+      cg.appendChild(b);
     });
-  });
+    var clsObj=null; CLASSES.forEach(function(c){if(c.id===curCls)clsObj=c;});
+    $('clsBadge').textContent='✓ 선택됨: '+clsObj.name;
 
-  // tabs
-  var tabA=$('tabA'), tabB=$('tabB'), panelA=$('panelA'), panelB=$('panelB');
-  function select(which){
-    var a = which==='A';
-    tabA.setAttribute('aria-selected',a?'true':'false');
-    tabB.setAttribute('aria-selected',a?'false':'true');
-    panelA.hidden=!a; panelB.hidden=a;
+    var sg=$('specGrid'); sg.innerHTML='';
+    clsObj.specs.forEach(function(sid){
+      var s=SPECS[sid];
+      var b=document.createElement('button');
+      b.type='button'; b.className='chip'; b.id='spec_'+sid;
+      b.setAttribute('aria-pressed', sid===curSpec ? 'true':'false');
+      b.textContent=(sid===curSpec?'✓ ':'')+s.name;
+      b.addEventListener('click',function(){
+        curSpec=sid; if(sid==='druid-feral' && curSpec===sid) feralMode=feralMode||'cat';
+        renderChips(); applySpec(true);
+      });
+      sg.appendChild(b);
+    });
+    $('specBadge').textContent='✓ 선택됨: '+SPECS[curSpec].name;
+
+    var fw=$('feralWrap');
+    if(curSpec==='druid-feral'){
+      fw.hidden=false;
+      var fg=$('feralGrid'); fg.innerHTML='';
+      [['cat','표범 딜러'],['bear','곰 탱커']].forEach(function(p){
+        var b=document.createElement('button');
+        b.type='button'; b.className='chip'; b.id='feral_'+p[0];
+        b.setAttribute('aria-pressed', p[0]===feralMode ? 'true':'false');
+        b.textContent=(p[0]===feralMode?'✓ ':'')+p[1];
+        b.addEventListener('click',function(){ feralMode=p[0]; if(!(curKey() in BS)) BS[curKey()]=curProf().basis; renderChips(); applySpec(true); });
+        fg.appendChild(b);
+      });
+      $('feralBadge').textContent='✓ 선택됨: '+(feralMode==='cat'?'표범 딜러':'곰 탱커');
+    } else { fw.hidden=true; }
   }
-  tabA.addEventListener('click',function(){select('A');});
-  tabB.addEventListener('click',function(){select('B');});
 
-  $('sbToggleDemo').addEventListener('click',function(){ $('sb').checked=!$('sb').checked; calc(); });
-  $('copyA').addEventListener('click',function(){
-    var txt=t('탱커 ','Tank ')+'def '+n('def',0)+' → '
-      +$('critOut').textContent+' / '+$('crushOut').textContent
-      +' ('+$('crushNote').textContent+')';
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt);}
-  });
+  /* ---------- 입력 UI 구성 ---------- */
+  function applySpec(reset){
+    var p=curProf(), key=curKey();
+    BS[key]=p.basis||'incl';
+    $('specNote').textContent=p.note||'';
+    if(p.healer){
+      $('tankArea').hidden=true; $('hitArea').hidden=true; $('expArea').hidden=true; $('healArea').hidden=false;
+      renderResult();
+      return;
+    }
+    $('healArea').hidden=true;
+    // tank fields
+    if(p.tank){
+      $('tankArea').hidden=false;
+      var t=p.tank;
+      $('parryField').hidden=!t.skill; $('blockField').hidden=!t.skill; $('sbWrap').hidden=!t.skill;
+      $('sbLab').textContent=t.skill ? (t.skill.name+' 사용 중 (+'+t.skill.bonus+'%)') : '';
+      if(reset){
+        $('defIn').value=440; $('dodgeIn').value=(p.mode==='bear'?18:14);
+        $('parryIn').value=13; $('blockIn').value=22; $('sbIn').checked=true;
+      }
+    } else { $('tankArea').hidden=true; }
 
-  var langBtn=$('langBtn');
-  var KO_TITLE='와우 포에버 탱커 102.4%·치명타 면역 컷 계산기';
-  var EN_TITLE='WoW Forever Tank Crit/Crush Immunity & Hit Cap Calculator';
-  langBtn.addEventListener('click',function(){
-    LANG=LANG==='ko'?'en':'ko';
-    document.documentElement.lang=LANG;
-    document.title=LANG==='ko'?KO_TITLE:EN_TITLE;
-    langBtn.textContent=LANG==='ko'?'EN':LT('한국어');
-    document.getElementById('h1').innerHTML = LANG==='ko'?'🛡️ 와우 포에버 <span>스펙 컷</span> 계산기':'🛡️ WoW Forever <span>Spec Cut</span> Calculator';
-    document.getElementById('sub').textContent = LANG==='ko'?LT('포에버 1.60.1 · 63레벨 보스 기준 · 탱커 강타·치명타 면역 + 사냥꾼 적중 컷'):'Forever 1.60.1 · level 63 boss · tank crit/crush immunity + hunter hit caps';
-    document.querySelectorAll('.lang-ko').forEach(function(x){x.hidden=LANG!=='ko';});
-    document.querySelectorAll('.lang-en').forEach(function(x){x.hidden=LANG!=='en';});
-    calc();
-  });
+    $('hitArea').hidden=false;
+    if(reset){ $('hitNow').value=p.defNow; $('hitSwap').value=p.defSwap; }
+    $('expArea').hidden=!p.exp;
+    if(p.exp){ if(reset) $('expIn').value=10; }
 
-  calc();
-})();
-</script>
-<script>
-(function(){
-  var f=document.getElementById('idb-f'); if(!f) return;
-  var b=document.getElementById('idb-btn'), ok=document.getElementById('idb-ok'), sk=document.getElementById('idb-sink');
-  var T={send:LT('보내기'),sending:'보내는 중…',done:'접수됐습니다. 고맙습니다!',empty:'한 줄만 적어 주세요.'};
-  f.addEventListener('submit',function(e){
-    if(!document.getElementById('idb-q').value.trim()){ e.preventDefault(); ok.textContent=T.empty; return; }
-    b.disabled=true; b.textContent=T.sending; ok.textContent='';
-    var done=false;
-    function fin(){ if(done) return; done=true; b.disabled=false; b.textContent=T.send; ok.textContent=T.done; f.reset(); }
-    sk.addEventListener('load',fin); setTimeout(fin,4000);
+    renderBasis();
+    renderResult();
+  }
+
+  function talInfoText(p){
+    // 특성 몫 안내: 각 행의 기본 옵션
+    return p.rows.map(function(r){
+      var o=OPT[r.opts][r.odef||0];
+      return o.v>0 ? (o.l.replace(/\s*\(.*\)/,'')) : null;
+    }).filter(Boolean).join(' · ') || '없음';
+  }
+
+  function renderBasis(){
+    var p=curProf(), key=curKey(), b=BS[key];
+    $('basisIncl').setAttribute('aria-pressed', b==='incl'?'true':'false');
+    $('basisGear').setAttribute('aria-pressed', b==='gear'?'true':'false');
+    $('basisIncl').textContent=(b==='incl'?'✓ ':'')+'특성·종족 포함';
+    $('basisGear').textContent=(b==='gear'?'✓ ':'')+'장비만 (특성 더하기)';
+
+    var hyb=p.rows.length>1;
+    $('labNow').textContent = b==='gear' ? '지금 장비 적중률 (%)' : '지금 적중률 (%)';
+    $('labSwap').textContent = b==='gear' ? '바꾸면 장비 적중률 (%)' : '바꾸면 적중률 (%)';
+
+    var ta=$('talentArea');
+    if(b==='gear'){
+      ta.hidden=false;
+      var h='';
+      p.rows.forEach(function(r){
+        var o=OPT[r.opts], tid=key+'|'+r.id;
+        if(!(tid in TS)) TS[tid]=(r.odef||0);
+        var sel=TS[tid];
+        h+='<div class="field"><label for="tal_'+r.id+'">'+(r.threat?'위협 ':'')+KIND[r.kind]+' 특성</label><select id="tal_'+r.id+'" data-row="'+r.id+'">';
+        o.forEach(function(op,i){ h+='<option value="'+i+'"'+(i===sel?' selected':'')+'>'+op.l+'</option>'; });
+        h+='</select></div>';
+      });
+      h+='<div class="field"><label for="raceSel">종족 적중</label><select id="raceSel"><option value="0">드워프 아님 (0%)</option><option value="1">드워프 · 장인의 정밀함 (+1%)</option></select></div>';
+      ta.innerHTML=h;
+      ta.querySelectorAll('select[data-row]').forEach(function(s){
+        s.addEventListener('change',function(){
+          TS[key+'|'+s.getAttribute('data-row')]=parseInt(s.value,10)||0;
+          renderResult();
+        });
+      });
+      $('raceSel').addEventListener('change',renderResult);
+      $('basisNote').innerHTML='<b>장비만 모드:</b> 장비에 붙은 적중(%)만 넣습니다. 위에서 고른 특성 적중과 종족(+1%, 드워프)을 더해 판정합니다.'+(hyb?' 하이브리드는 근접·주문 행의 특성을 따로 고릅니다.':'');
+    } else {
+      ta.hidden=true; ta.innerHTML='';
+      var extra='';
+      if(b==='incl' && hyb) extra=' <b>하이브리드 주의:</b> 캐릭터 창 적중 한 줄이 근접 기준인지 주문 기준인지 애매하면 <b>장비만</b> 모드로 특성을 골라 보세요.';
+      $('basisNote').innerHTML='<b>특성·종족 포함 모드:</b> 캐릭터 창에 보이는 적중 한 줄을 그대로 넣습니다. 특성 몫('+talInfoText(p)+')·종족이 이미 더해진 값으로 봅니다.'+extra;
+    }
+
+    var da=$('dwArea');
+    if(p.dw && p.dw.opts){
+      da.hidden=false;
+      if(!(key in DWS)) DWS[key]=0;
+      var o=OPT[p.dw.opts];
+      var h2='<div class="field"><label for="dwSel">쌍수 평타 특성 (보조 무기 한정)</label><select id="dwSel">';
+      o.forEach(function(op,i){ h2+='<option value="'+i+'"'+(i===DWS[key]?' selected':'')+'>'+op.l+'</option>'; });
+      h2+='</select></div>';
+      da.innerHTML=h2;
+      $('dwSel').addEventListener('change',function(){ DWS[key]=parseInt($('dwSel').value,10)||0; renderResult(); });
+    } else { da.hidden=true; da.innerHTML=''; }
+  }
+
+  /* ---------- 판정 ---------- */
+  function vd(total,cap){
+    var d=r2(total-cap);
+    if(d < -0.005) return {cls:'bad',badge:fmt(-d)+'% 부족',d:d};
+    if(d > 0.005) return {cls:'warn',badge:fmt(d)+'% 초과(낭비)',d:d};
+    return {cls:'ok',badge:'정확히 캡',d:0};
+  }
+  function subNow(total,cap,v){
+    if(v.d<0) return '적중도 '+Math.round(-v.d*10)+' 부족 · 보스에게 '+fmt(-v.d)+'% 빗나감';
+    if(v.d>0) return fmt(v.d)+'% = 적중도 '+Math.round(v.d*10)+'이 효과 없음(낭비)';
+    return '캡에 딱 맞음 · 적중도 '+Math.round(total*10)+' ('+cap+'% = 적중도 '+Math.round(cap*10)+')';
+  }
+  function swapText(cap,now,after){
+    var d0=r2(now-cap), d1=r2(after-cap), delta=r2(after-now);
+    if(d1 < -0.005){
+      var s='교체 후 '+fmt(after)+'% — 아직 '+fmt(-d1)+'% 부족';
+      if(delta>0 && d0<0) s+=' (부족분 '+fmt(-d0)+'% → '+fmt(-d1)+'%로 '+fmt(-d0+d1)+'% 줄어듦)';
+      else if(delta>0) s+=' ('+fmt(delta)+'% 늘었지만 캡 아래)';
+      else if(delta<0) s+=' (교체로 '+fmt(-delta)+'% 줄어 더 나빠짐)';
+      return s;
+    }
+    if(d1 <= 0.005){
+      if(d0 >= -0.005) return '이미 캡 — 교체 후에도 '+fmt(after)+'% 그대로 캡';
+      return '교체로 캡 달성 — '+fmt(after)+'% 딱 캡';
+    }
+    if(d0 >= -0.005) return '이미 캡 — 교체분 '+fmt(d1)+'%는 효과 없음(낭비)';
+    return '교체로 캡 달성 — 다만 '+fmt(d1)+'% 초과(낭비)';
+  }
+
+  function hitRowMath(p,row,key,basis){
+    var now=num('hitNow',0), swap=num('hitSwap',0);
+    var add=0;
+    if(basis==='gear'){
+      var sel=(key+'|'+row.id);
+      var idx=(sel in TS)?TS[sel]:(row.odef||0);
+      var o=OPT[row.opts]; if(idx<0||idx>=o.length) idx=0;
+      add+=o[idx].v;
+      add+=(parseInt($('raceSel').value,10)||0);
+    }
+    return {now:r2(now+add), after:r2(swap+add), add:add};
+  }
+
+  function blockHtml(o){
+    var v0=vd(o.now,o.cap), v1=vd(o.after,o.cap);
+    var w0=Math.max(0,Math.min(100,o.now/o.cap*100)), w1=Math.max(0,Math.min(100,o.after/o.cap*100));
+    var s0=subNow(o.now,o.cap,v0);
+    var s1=subNow(o.after,o.cap,v1);
+    if(o.extra0) s0+=' · '+o.extra0;
+    return '<div class="vblock" data-row="'+o.key+'">'
+      +'<div class="vt"><span>'+o.title+' 캡 <b>'+o.cap+'%</b></span><span>'+o.right+'</span></div>'
+      +'<div class="vrow"><span class="lbl">지금</span><span class="num">'+fmt(o.now)+'%</span><span class="bdg '+v0.cls+'">'+v0.badge+'</span></div>'
+      +'<div class="vsub">'+s0+'</div>'
+      +'<div class="bar'+(o.now>o.cap?' over':'')+'"><i style="width:'+w0.toFixed(1)+'%"></i></div>'
+      +'<div class="vrow"><span class="lbl">교체 후</span><span class="num">'+fmt(o.after)+'%</span><span class="bdg '+v1.cls+'">'+v1.badge+'</span></div>'
+      +'<div class="vsub">'+s1+'</div>'
+      +'<div class="swapline">↔ 교체 판정: <b>'+swapText(o.cap,o.now,o.after)+'</b></div>'
+      +'</div>';
+  }
+
+  function renderResult(){
+    var p=curProf(), key=curKey();
+    $('vSpec').textContent=CLSNAME[p.cls]+' · '+p.name;
+    $('vRole').textContent=p.role;
+    var one=$('oneLine');
+
+    if(p.healer){
+      one.className='one ok';
+      one.textContent='결론: 힐러는 적중 컷이 없습니다 — 적중에 장비를 쓰지 말고 치유량·마나로 가세요.';
+      $('tankOut').innerHTML=''; $('hitOut').innerHTML=''; $('extraOut').innerHTML='';
+      return;
+    }
+
+    var basis=BS[key]||'incl';
+    var hitOut='', extraOut='', tankOut='', lines=[], firstRow=null;
+
+    /* 탱커 */
+    if(p.tank){
+      var t=p.tank, def=num('defIn',440), dodge=num('dodgeIn',0), parry=num('parryIn',0), block=num('blockIn',0);
+      var sb = t.skill ? $('sbIn').checked : false;
+      var defBonus=0.04*Math.max(-300,def-300);
+      var miss=5+defBonus;
+      var blockTot=block+(sb?t.skill.bonus:0);
+      var total=miss+dodge+parry+blockTot;
+      var totalNo=miss+dodge+parry+block;
+      var critChance=Math.max(0,5.6-defBonus);
+      var critImmune=def>=440-0.005;
+      var critSub, critBadge, critCls;
+      if(critImmune){ critBadge='면역'; critCls='ok'; critSub='440 컷 통과 · 보스 치명타 0%'+(def>440?' (숙련 '+fmt(def-440)+' 여유)':''); }
+      else { critBadge=fmt(critChance)+'% 치명타'; critCls='bad'; critSub='방어숙련 '+fmt(440-def)+' 부족 (440 컷)'; }
+      var wDef=Math.max(0,Math.min(100,def/440*100));
+      var crushImmune = t.reachable && total>=102.4-0.005;
+      var crushDiff=r2(total-102.4);
+      var cBadge,cCls,cSub;
+      if(!t.reachable){
+        cBadge='원리상 불가'; cCls='bad';
+        if(t.skill){
+          cSub='합산 '+fmt(total)+'% / 102.4% ('+fmt(-crushDiff)+'% 부족) — 성기사는 '+(t.skill.name)+' +'+t.skill.bonus+'%로도 102.4%에 못 닿습니다. 체력·방어도로 버팁니다.';
+        } else {
+          cSub='합산 '+fmt(total)+'% / 102.4% ('+fmt(-crushDiff)+'% 부족) — 곰은 방패 막기·무기 막기가 없어 강타를 못 밀어냅니다. 체력·방어도로 버팁니다.';
+        }
+      } else if(crushImmune){
+        cBadge='면역 · 여유 +'+fmt(total-102.4)+'%'; cCls='ok';
+        cSub='합산 '+fmt(total)+'% / 102.4%'+(misNote(t,miss,dodge,parry,block,sb));
+      } else {
+        cBadge=fmt(-crushDiff)+'% 부족'; cCls='bad';
+        cSub='합산 '+fmt(total)+'% / 102.4% — 강타 15% 구간이 남습니다'+misNote(t,miss,dodge,parry,block,sb);
+      }
+      var wCr=Math.max(0,Math.min(100,total/102.4*100));
+      var rowsT=[];
+      rowsT.push(['빗맞힘',fmt(miss)+'%','5% + 0.04×('+fmt(def)+'−300)']);
+      rowsT.push(['회피',fmt(dodge)+'%','캐릭터 창']);
+      if(t.skill){
+        rowsT.push(['무기 막기',fmt(parry)+'%','캐릭터 창']);
+        rowsT.push(['방패 막기',fmt(blockTot)+'%', (sb?'창 '+fmt(block)+'% + '+t.skill.name+' +'+t.skill.bonus+'%':'창 '+fmt(block)+'% (기술 꺼짐)')]);
+      } else {
+        rowsT.push(['무기 막기','—','곰은 불가']);
+        rowsT.push(['방패 막기','—','곰은 불가']);
+      }
+      rowsT.push(['합계',fmt(total)+'%','≥ 102.4']);
+      if(t.skill) rowsT.push(['방패 막기 없이',fmt(totalNo)+'%', (totalNo>=102.4-0.005?'면역':'부족 '+fmt(102.4-totalNo)+'%')]);
+      rowsT.push(['보스 치명타',fmt(critChance)+'%','5.6 − 0.04×(방숙−300)']);
+      var tbl='<div class="scroll"><table class="d"><thead><tr><th>공격 결과</th><th>확률</th><th>근거</th></tr></thead><tbody>'
+        +rowsT.map(function(r,i){return '<tr'+(i===4?' class="sum"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="m">'+r[2]+'</td></tr>';}).join('')
+        +'</tbody></table></div>';
+      tankOut='<div class="vblock" data-block="crit">'
+        +'<div class="vt"><span>치명타 면역 캡 <b>440</b> (방어숙련)</span><span>보스 치명타 5.6% − 0.04%×(방숙−300)</span></div>'
+        +'<div class="vrow"><span class="lbl">방숙</span><span class="num">'+fmt(def)+'</span><span class="bdg '+critCls+'">'+critBadge+'</span></div>'
+        +'<div class="vsub">'+critSub+'</div>'
+        +'<div class="bar'+(def>440?' over':'')+'"><i style="width:'+wDef.toFixed(1)+'%"></i></div>'
+        +'</div>'
+        +'<div class="vblock" data-block="crush">'
+        +'<div class="vt"><span>강타 면역 캡 <b>102.4%</b> (합산)</span><span>빗맞힘+회피+무기 막기+방패 막기</span></div>'
+        +'<div class="vrow"><span class="lbl">합산</span><span class="num">'+fmt(total)+'%</span><span class="bdg '+cCls+'">'+cBadge+'</span></div>'
+        +'<div class="vsub">'+cSub+'</div>'
+        +'<div class="bar'+(total>102.4?' over':'')+'"><i style="width:'+wCr.toFixed(1)+'%"></i></div>'
+        +'<div class="swapline">'+ (t.skill ? (t.skill.name+' 끄면 <b>'+fmt(totalNo)+'%</b> → '+(totalNo>=102.4-0.005?'그래도 면역':'<b>'+fmt(102.4-totalNo)+'% 부족</b> · 강타 15% 남음')) : '곰은 방패 막기 기술이 없어 상시 <b>'+fmt(totalNo)+'%</b> → <b>'+fmt(102.4-totalNo)+'% 부족</b>') +'</div>'
+        +tbl
+        +'</div>';
+
+      var c1 = critImmune ? '방숙 '+fmt(def)+' 치명타 면역 ✓' : '방숙 '+fmt(def)+'는 치명타 '+fmt(critChance)+'% 남음(440 부족)';
+      var c2;
+      if(!t.reachable) c2='강타는 원리상 102.4% 불가(합산 '+fmt(total)+'%) — '+(t.skill?'신성한 방패(+30%)로 확률만 줄임':'체력·방어도로 버팀');
+      else if(crushImmune) c2=(t.skill.name+' 켜면 강타 면역 '+fmt(total)+'%, 끄면 '+fmt(102.4-totalNo)+'% 부족해 강타 15% 남음');
+      else c2='강타 '+fmt(-crushDiff)+'% 부족(합산 '+fmt(total)+'%)'+(t.skill?' — '+t.skill.name+' 켜고 방어 합산을 더 채우세요':'');
+      lines.push(c1); lines.push(c2);
+      one.className='one '+((!critImmune)?'bad':(t.reachable&&crushImmune?'ok':'warn'));
+      one.textContent='결론: '+c1+' · '+c2+'.';
+    }
+
+    /* 적중 행 */
+    var prio=[];
+    p.rows.forEach(function(row){
+      var m=hitRowMath(p,row,key,basis);
+      var cnt=(row.threat?'위협 ':'')+KIND[row.kind];
+      var extra0='';
+      if(basis==='incl'){
+        var tv=OPT[row.opts][row.odef||0].v;
+        if(tv>0) extra0='특성 '+tv+'% 포함 시 장비 기여 '+fmt(Math.max(0,m.now-tv))+'%';
+      }
+      var h=blockHtml({key:row.id,title:cnt,cap:row.cap,now:m.now,after:m.after,right:'63레벨 보스'+(row.secondary?' · 보조 캡':''),extra0:extra0});
+      hitOut+=h;
+      var v0=vd(m.now,row.cap), v1=vd(m.after,row.cap);
+      prio.push({label:cnt,cap:row.cap,now:m.now,after:m.after,v0:v0,v1:v1,secondary:row.secondary});
+      if(p.tank){
+        // 탱커는 위협 적중은 보조 — oneLine은 탱커 결론 유지
+      }
+    });
+    if(!p.tank && prio.length){
+      var a=prio[0], s;
+      if(a.v0.d<0) s='지금 '+fmt(a.now)+'%는 '+a.cap+'% 캡까지 '+fmt(-a.v0.d)+'% 부족(적중도 '+Math.round(-a.v0.d*10)+')';
+      else if(a.v0.d>0) s='지금 '+fmt(a.now)+'%는 '+a.cap+'% 캡을 '+fmt(a.v0.d)+'% 초과 — 그 '+fmt(a.v0.d)+'%는 효과 없음(낭비)';
+      else s='지금 '+fmt(a.now)+'%는 '+a.cap+'% 캡에 딱 맞음';
+      var tt;
+      if(a.v1.d<0) tt='교체 후 '+fmt(a.after)+'%도 '+fmt(-a.v1.d)+'% 부족';
+      else if(a.v1.d>0) tt='교체 후 '+fmt(a.after)+'%는 '+fmt(a.v1.d)+'% 초과(낭비)';
+      else tt='교체 후 '+fmt(a.after)+'%는 정확히 캡';
+      s+=' · '+tt;
+      if(prio.length>1){
+        var b2=prio[1];
+        s+=' · '+(b2.label)+' '+b2.cap+'%는 지금 '+fmt(b2.now)+'% '+(b2.v0.d<0?fmt(-b2.v0.d)+'% 부족':(b2.v0.d>0?fmt(b2.v0.d)+'% 초과':'캡'));
+      }
+      one.className='one '+(a.v1.d < -0.005 ? 'bad' : (a.v1.d > 0.005 ? 'warn' : 'ok'));
+      one.textContent='결론: '+s+'.';
+    }
+
+    /* 쌍수 평타 */
+    if(p.dw){
+      var main=p.rows[0];
+      var m0=hitRowMath(p,main,key,basis);
+      var dAdd=0;
+      if(p.dw.opts){ var di=(key in DWS)?DWS[key]:0; dAdd=OPT[p.dw.opts][di].v; }
+      var dwNow=r2(m0.now+dAdd), dwAfter=r2(m0.after+dAdd);
+      var w0=vd(dwNow,p.dw.cap), w1=vd(dwAfter,p.dw.cap);
+      var noteDw=p.dw.opts ? OPT[p.dw.opts][(key in DWS)?DWS[key]:0].l+' 더함 · 보조 무기 평타 한정이라 보통은 8%만 맞춥니다.' : '보조 무기 평타 한정, 우선순위가 낮아 보통은 8%만 맞춥니다.';
+      extraOut+='<div class="vblock ex" data-block="dw">'
+        +'<div class="vt"><span>쌍수 평타 캡 <b>'+p.dw.cap+'%</b></span><span>우선순위 낮음</span></div>'
+        +'<div class="vrow"><span class="lbl">지금</span><span class="num">'+fmt(dwNow)+'%</span><span class="bdg '+w0.cls+'">'+w0.badge+'</span></div>'
+        +'<div class="vrow"><span class="lbl">교체 후</span><span class="num">'+fmt(dwAfter)+'%</span><span class="bdg '+w1.cls+'">'+w1.badge+'</span></div>'
+        +'<div class="vsub">'+noteDw+'</div>'
+        +'</div>';
+    }
+
+    /* 숙련 */
+    if(p.exp){
+      var er=num('expIn',0), ep=r2(er/10);
+      var vE=vd(ep,p.exp);
+      var tgt=p.exp;
+      var subE;
+      if(vE.d<0) subE='캡까지 수치 '+Math.round(-vE.d*10)+' 부족 ('+fmt(tgt)+'% = 수치 '+Math.round(tgt*10)+')';
+      else if(vE.d>0) subE=fmt(vE.d)+'% 초과 — 캡 밖이라 다른 능력치로 돌리는 게 낫습니다';
+      else subE='캡에 딱 맞음 ('+fmt(tgt)+'% = 수치 '+Math.round(tgt*10)+')';
+      if(p.tankExpMax) subE+=' · 탱커 최대 목표 '+fmt(p.tankExpMax)+'% (수치 '+Math.round(p.tankExpMax*10)+')';
+      extraOut+='<div class="vblock ex" data-block="exp">'
+        +'<div class="vt"><span>숙련 캡 <b>'+fmt(tgt)+'%</b></span><span>수치 10 = 1% · 옛 표기 '+(tgt===6.5?'26점':fmt(tgt*4)+'점')+'</span></div>'
+        +'<div class="vrow"><span class="lbl">지금</span><span class="num">'+fmt(ep)+'%</span><span class="bdg '+vE.cls+'">'+vE.badge+'</span></div>'
+        +'<div class="vsub">숙련 수치 '+fmt(er)+' · '+subE+'</div>'
+        +'</div>';
+    }
+
+    $('tankOut').innerHTML=tankOut;
+    $('hitOut').innerHTML=hitOut;
+    $('extraOut').innerHTML=extraOut;
+  }
+  function misNote(t,miss,dodge,parry,block,sb){
+    return ' = 빗맞힘 '+fmt(miss)+' + 회피 '+fmt(dodge)+' + 무기 막기 '+fmt(parry)+' + 방패 막기 '+fmt(block)+(sb?' + '+t.skill.name+' 기술 '+t.skill.bonus:'');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $('basisIncl').addEventListener('click',function(){ BS[curKey()]='incl'; renderBasis(); renderResult(); });
+  $('basisGear').addEventListener('click',function(){ BS[curKey()]='gear'; renderBasis(); renderResult(); });
+  ['hitNow','hitSwap','defIn','dodgeIn','parryIn','blockIn','expIn'].forEach(function(id){
+    $(id).addEventListener('input',renderResult);
+    $(id).addEventListener('change',renderResult);
   });
+  $('sbIn').addEventListener('change',renderResult);
+
+  /* ---------- 27특성 컷 표 ---------- */
+  function renderRef(){
+    var order=['warrior-arms','warrior-fury','warrior-protection','paladin-holy','paladin-protection','paladin-retribution',
+      'hunter-beast-mastery','hunter-marksmanship','hunter-survival','rogue-assassination','rogue-combat','rogue-subtlety',
+      'priest-discipline','priest-holy','priest-shadow','shaman-elemental','shaman-enhancement','shaman-restoration',
+      'warlock-affliction','warlock-demonology','warlock-destruction','mage-arcane','mage-fire','mage-frost',
+      'druid-balance','druid-feral','druid-restoration'];
+    var h='';
+    order.forEach(function(k){
+      var s=SPECS[k];
+      h+='<div class="refrow" data-spec="'+k+'"><b>'+CLSNAME[s.cls]+' · '+s.name+'</b>'
+        +'<div class="rr"><span class="rc">'+s.s.cap+'</span><span class="rt">특성 '+s.s.tal+'</span><span class="re">'+s.s.etc+'</span></div></div>';
+    });
+    $('refList').innerHTML=h;
+  }
+
+  /* ---------- 시작 ---------- */
+  renderRef();
+  renderChips();
+  applySpec(true);
 })();
 </script>
 <!-- looda:cfg -->
-<script>window.LOODA_PAGE={"key":"wow-forever-spec-cut","name":"탱커 컷 계산기","name_en":"Tank caps","group":LT("와우 포에버")};</script>
+<script>window.LOODA_PAGE={"key":"wow-forever-spec-cut","name":"27특성 스펙 컷 판정기","name_en":"27-spec stat cut checker","group":"와우 포에버"};</script>
 <script src="/assets/looda-ux.js?v=20261218d" defer></script>
 <!-- /looda:cfg -->
 </body>
