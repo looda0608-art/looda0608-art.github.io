@@ -26,6 +26,7 @@
 :root{--bg:#080a0d;--panel:#10141a;--panel2:#0c1015;--line:#232c36;--line2:#34404d;
   --text:#e8eef6;--muted:#93a1b1;--acc:#8fc7ff;--acc2:#c3e3ff;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0 auto;max-width:960px;padding:12px 12px 36px;background:radial-gradient(900px 420px at 50% -160px,#16222f 0%,var(--bg) 60%) no-repeat,var(--bg);
   color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
@@ -85,6 +86,8 @@ h1 span{color:var(--acc)}
 .sw input::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
 .sw input:checked{background:var(--acc);border-color:var(--acc)}
 .sw input:checked::after{left:20px}
+.fold-lbl .f-close,details[open] .fold-lbl .f-open{display:none}
+details[open] .fold-lbl .f-close{display:inline}
 .note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
 .note b{color:var(--acc2)}
 .vblock{border:1px solid var(--line);border-radius:13px;padding:11px;background:var(--panel2);margin-top:9px}
@@ -258,7 +261,7 @@ footer a{margin:0 4px}
 <details class="card guide" aria-labelledby="refH" style="cursor:default">
   <summary id="refH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
     <span>27특성 컷 상수 한눈에 보기</span>
-    <span style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500">펼치기 ▾</span>
+    <span class="fold-lbl" style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500"><span class="f-open">펼치기 ▾</span><span class="f-close">접기 ▴</span></span>
   </summary>
   <div style="margin-top:10px">
     <div id="refList"></div>
@@ -269,7 +272,7 @@ footer a{margin:0 4px}
 <details class="card guide" aria-labelledby="howH" style="cursor:default">
   <summary id="howH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
     <span>공식과 읽는 법</span>
-    <span style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500">펼치기 ▾</span>
+    <span class="fold-lbl" style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500"><span class="f-open">펼치기 ▾</span><span class="f-close">접기 ▴</span></span>
   </summary>
   <div style="margin-top:10px">
     <div class="formula">
@@ -303,7 +306,7 @@ footer a{margin:0 4px}
 <details class="card guide" aria-labelledby="srcH" style="cursor:default">
   <summary id="srcH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
     <span>값의 근거 (2026-12-28 확인)</span>
-    <span style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500">펼치기 ▾</span>
+    <span class="fold-lbl" style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500"><span class="f-open">펼치기 ▾</span><span class="f-close">접기 ▴</span></span>
   </summary>
   <div style="margin-top:10px">
     <ul class="src">
@@ -568,7 +571,8 @@ footer a{margin:0 4px}
       $('sbLab').textContent=t.skill ? (t.skill.name+' 사용 중 (+'+t.skill.bonus+'%)') : '';
       if(reset){
         $('defIn').value=440; $('dodgeIn').value=(p.mode==='bear'?18:14);
-        $('parryIn').value=13; $('blockIn').value=22; $('sbIn').checked=true;
+        // 곰(t.skill 없음)은 무기 막기·방패 막기 항목이 없으므로 0으로 둔다
+        $('parryIn').value=t.skill?13:0; $('blockIn').value=t.skill?22:0; $('sbIn').checked=!!t.skill;
       }
     } else { $('tankArea').hidden=true; }
 
@@ -719,11 +723,13 @@ footer a{margin:0 4px}
 
     /* 탱커 */
     if(p.tank){
-      var t=p.tank, def=num('defIn',440), dodge=num('dodgeIn',0), parry=num('parryIn',0), block=num('blockIn',0);
+      var t=p.tank, def=num('defIn',440), dodge=num('dodgeIn',0);
+      // P0: 곰(t.skill 없음)은 숨은 무기 막기·방패 막기 입력을 합산하지 않는다
+      var parry = t.skill ? num('parryIn',0) : 0, block = t.skill ? num('blockIn',0) : 0;
       var sb = t.skill ? $('sbIn').checked : false;
       var defBonus=0.04*Math.max(-300,def-300);
       var miss=5+defBonus;
-      var blockTot=block+(sb?t.skill.bonus:0);
+      var blockTot = t.skill ? block+(sb?t.skill.bonus:0) : 0;
       var total=miss+dodge+parry+blockTot;
       var totalNo=miss+dodge+parry+block;
       var critChance=Math.max(0,5.6-defBonus);
@@ -735,7 +741,13 @@ footer a{margin:0 4px}
       var crushImmune = t.reachable && total>=102.4-0.005;
       var crushDiff=r2(total-102.4);
       var cBadge,cCls,cSub;
-      if(!t.reachable){
+      var unreachOver = !t.reachable && total>=102.4-0.005; // 합산은 102.4% 이상이지만 판정표상 도달 불가 가정
+      if(unreachOver){
+        // P1-1: 102.4%를 넘겼는데 '원리상 불가' 배지·음수 부족을 띄우지 않는다
+        if(crushDiff>0.005){ cBadge='초과 +'+fmt(crushDiff)+'%'; cCls='warn'; }
+        else { cBadge='이론치 도달'; cCls='ok'; }
+        cSub='합산 '+fmt(total)+'% / 102.4% ('+(crushDiff>0.005?'초과 +'+fmt(crushDiff)+'%':'정확히 102.4%')+') — 합산은 102.4%를 넘지만 '+(t.skill?'성기사는 '+(t.skill.name)+' +'+t.skill.bonus+'%로도 ':'곰은 ')+'판정표상 강타 면역에 원리상 닿지 못한다고 봅니다. 체력·방어도로 버팁니다.';
+      } else if(!t.reachable){
         cBadge='원리상 불가'; cCls='bad';
         if(t.skill){
           cSub='합산 '+fmt(total)+'% / 102.4% ('+fmt(-crushDiff)+'% 부족) — 성기사는 '+(t.skill.name)+' +'+t.skill.bonus+'%로도 102.4%에 못 닿습니다. 체력·방어도로 버팁니다.';
@@ -777,13 +789,14 @@ footer a{margin:0 4px}
         +'<div class="vrow"><span class="lbl">합산</span><span class="num">'+fmt(total)+'%</span><span class="bdg '+cCls+'">'+cBadge+'</span></div>'
         +'<div class="vsub">'+cSub+'</div>'
         +'<div class="bar'+(total>102.4?' over':'')+'"><i style="width:'+wCr.toFixed(1)+'%"></i></div>'
-        +'<div class="swapline">'+ (t.skill ? (t.skill.name+' 끄면 <b>'+fmt(totalNo)+'%</b> → '+(totalNo>=102.4-0.005?'그래도 면역':'<b>'+fmt(102.4-totalNo)+'% 부족</b> · 강타 15% 남음')) : '곰은 방패 막기 기술이 없어 상시 <b>'+fmt(totalNo)+'%</b> → <b>'+fmt(102.4-totalNo)+'% 부족</b>') +'</div>'
+        +'<div class="swapline">'+ (t.skill ? (t.skill.name+' 끄면 <b>'+fmt(totalNo)+'%</b> → '+(totalNo>=102.4-0.005?'그래도 면역':'<b>'+fmt(102.4-totalNo)+'% 부족</b> · 강타 15% 남음')) : '곰은 방패 막기 기술이 없어 상시 <b>'+fmt(totalNo)+'%</b> → '+(totalNo>=102.4-0.005?'<b>102.4% '+(totalNo>102.4+0.005?'초과 +'+fmt(totalNo-102.4)+'%':'충족')+'</b> · 판정표상 도달 불가 가정':'<b>'+fmt(102.4-totalNo)+'% 부족</b>')) +'</div>'
         +tbl
         +'</div>';
 
       var c1 = critImmune ? '방숙 '+fmt(def)+' 치명타 면역 ✓' : '방숙 '+fmt(def)+'는 치명타 '+fmt(critChance)+'% 남음(440 부족)';
       var c2;
-      if(!t.reachable) c2='강타는 원리상 102.4% 불가(합산 '+fmt(total)+'%) — '+(t.skill?'신성한 방패(+30%)로 확률만 줄임':'체력·방어도로 버팀');
+      if(unreachOver) c2='강타 합산 '+fmt(total)+'%'+(crushDiff>0.005?'(초과 +'+fmt(crushDiff)+'%)':'')+' — 102.4%를 넘지만 판정표상 도달 불가 가정('+(t.skill?'신성한 방패(+30%)로 확률만 줄임':'체력·방어도로 버팀')+')';
+      else if(!t.reachable) c2='강타는 원리상 102.4% 불가(합산 '+fmt(total)+'%) — '+(t.skill?'신성한 방패(+30%)로 확률만 줄임':'체력·방어도로 버팀');
       else if(crushImmune) c2=(t.skill.name+' 켜면 강타 면역 '+fmt(total)+'%, 끄면 '+fmt(102.4-totalNo)+'% 부족해 강타 15% 남음');
       else c2='강타 '+fmt(-crushDiff)+'% 부족(합산 '+fmt(total)+'%)'+(t.skill?' — '+t.skill.name+' 켜고 방어 합산을 더 채우세요':'');
       lines.push(c1); lines.push(c2);
