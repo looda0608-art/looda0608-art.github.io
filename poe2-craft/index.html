@@ -1188,7 +1188,16 @@ dialog#scopeModal .v5sc-long{display:inline}
 #panel-sandbox .ic-counts .sl{border:0;background:none;padding:0;font-weight:400}
 #panel-sandbox .ic-counts b{font-weight:700;color:var(--vink)}
 #panel-sandbox .ic-counts .pf b{color:var(--vpf)}#panel-sandbox .ic-counts .sf b{color:var(--vsf)}
+/* v6.1(#4): 잠김 상태(축성·타락·복제) 남은 가능 행동 1줄 배지 */
+#panel-sandbox .remline{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin:0 0 8px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.55;letter-spacing:0;color:#f0d9a6;background:#241d12;border:1px solid rgba(217,180,106,.45);word-break:keep-all}
+#panel-sandbox .remline b{color:var(--vgold);font-weight:700;white-space:nowrap}
+#panel-sandbox .remline.is-none{color:var(--vink2);background:#1b1916;border-color:var(--vline2)}
+#panel-sandbox .remline.is-none b{color:var(--vink2)}
 #panel-sandbox .affixes{display:flex;flex-direction:column;gap:2px;margin-bottom:6px;min-width:0}
+/* v6.1(#1): 2열 접두·접미는 넓은 화면(≥1220px)만 — 좁은 폭에서는 1열로 전환해 수치가 잘리거나 세로로 길게 찢어지지 않게 */
+@media (min-width:900px) and (max-width:1219px){
+  #panel-sandbox .mods{grid-template-columns:minmax(0,1fr)}
+}
 #panel-sandbox .ag-head{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.07em;margin:2px 0 4px}
 #panel-sandbox .ag-head b{font-weight:700;letter-spacing:.02em}
 #panel-sandbox .ag-head i{font-style:normal;font-size:9.5px;letter-spacing:.12em;opacity:.55}
@@ -1207,7 +1216,8 @@ dialog#scopeModal .v5sc-long{display:inline}
 #panel-sandbox .lli .tb.ess{color:#cfa8e8;border-color:rgba(200,145,230,.45)}
 #panel-sandbox .lli .tb.fix{color:#9fd0ea;border-color:rgba(116,199,232,.45)}
 #panel-sandbox .lli .tx{min-width:0;flex:1 1 auto}
-#panel-sandbox .lli .tx b{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v6.1(#1): 옵션 줄 수치 … 잘림 제거 — 줄바꿈 허용(최대 줄 수 제한 없음 · 자르지 않음), 좁은 폭은 아래 미디어 쿼리에서 1열 전환 */
+#panel-sandbox .lli .tx b{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.35;display:block;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
 #panel-sandbox .mgroup.pf .lli .tx b{color:#9cc6ff}
 #panel-sandbox .mgroup.sf .lli .tx b{color:#f1bb6a}
 #panel-sandbox .lli .tx .meta{display:none;font-size:11px;color:var(--vmute);margin-top:1px;font-weight:400}
@@ -1273,6 +1283,14 @@ dialog#scopeModal .v5sc-long{display:inline}
 #panel-sandbox .pbtn.tile.is-on{border-color:#8f7ad6;background:#241d3a;box-shadow:0 0 0 1px rgba(143,122,214,.25) inset}
 #panel-sandbox .pbtn.tile.is-on .nm{color:#e2d8ff}
 #panel-sandbox .pbtn.tile .onb{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font:700 9.5px/1.4 var(--sans-dk);color:#1b1430;background:#c9b6f5;border-radius:999px;padding:0 6px;white-space:nowrap}
+/* v6.1(#2): 홈·룬·우상 필터 칩 + 검색 1칸 */
+#panel-sandbox .pal-filter{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:nowrap;min-width:0}
+#panel-sandbox .pal-filter .seg{flex:0 0 auto}
+#panel-sandbox .pal-filter .seg button{padding:4px 8px;font-size:11px}
+#panel-sandbox .pal-filter input{flex:1 1 70px;min-width:0;height:26px;background:#131110;border:1px solid var(--vline);border-radius:8px;color:var(--vink);font:400 11.5px/1.2 var(--sans-dk);padding:0 8px}
+#panel-sandbox .pal-filter input::placeholder{color:var(--vmute)}
+#panel-sandbox .pal-filter input:focus{outline:none;border-color:var(--vgold2)}
+#panel-sandbox .pal-empty{font-size:11.5px;color:var(--vmute);border:1px dashed var(--vline2);border-radius:9px;padding:8px 10px;margin-top:2px;line-height:1.45;word-break:keep-all}
 #panel-sandbox .grp-label{font-size:10.5px;color:var(--vmute);letter-spacing:.05em;margin:12px 2px 6px;display:flex;gap:6px;align-items:center}
 #panel-sandbox .grp-label b{color:var(--vink2);font-weight:500;letter-spacing:0}
 #panel-sandbox .grp-label .gdot{width:5px;height:5px;border-radius:50%;background:var(--vjudge);opacity:.8;flex:none}
@@ -6013,7 +6031,8 @@ syncClear();
   var S = {
     tab: 'weapon', base: 'quarterstaff', state: null, omens: { active: null },
     history: [], selected: null, tierFilter: 'all', palMode: 'step', last: null, scen: null, seed: 1000,
-    pick: null, pickLabel: '', vpick: null, vpickLabel: '', detail: false
+    pick: null, pickLabel: '', vpick: null, vpickLabel: '', detail: false,
+    rFilter: 'all', rQuery: ''   /* v6.1(#2): 우측 홈·룬·우상 필터 칩(전체|룬|우상) + 검색어 */
   };
 
   function $(id) { return document.getElementById(id); }
@@ -6043,6 +6062,7 @@ syncClear();
     S.state = E.newItem(S.base, 82, rar);
     S.omens = { active: null };
     S.history = []; S.selected = null; S.tierFilter = 'all'; S.last = null; S.scen = null;
+    S.rFilter = 'all'; S.rQuery = '';
   }
 
   function loadScenario(key) {
@@ -6051,6 +6071,7 @@ syncClear();
     S.state = E.buildState({ base: sc.base, ilvl: sc.ilvl, rarity: sc.rarity, mods: sc.mods, quality: sc.quality || 0, sockets: sc.sockets || [] });
     S.omens = { active: sc.omens.active || null };
     S.history = []; S.selected = null; S.pick = null; S.pickLabel = ''; S.vpick = null; S.vpickLabel = ''; S.tierFilter = 'all'; S.last = null;
+    S.rFilter = 'all'; S.rQuery = '';
     render();
     /* v4.2: 시나리오 설명이 접힌 <details> 안에 있어 보이지 않던 문제 → 펼쳐서 보여 줌 */
     var d = $('guideDet'); if (d) d.open = true;
@@ -6235,6 +6256,48 @@ syncClear();
       '</div></div></span></div>';
   }
 
+  /* ── v6.1(#4): 잠김 상태(축성·타락·복제·이중 타락)에서 남은 가능 행동 1줄 배지 ──
+     엔진의 previewFor() 결과(status==='ok')만 세므로 잠금 규칙(locks.json)과 100% 같은 판정.
+     징조(켜기/끄기)는 잠긴 아이템에서 쓸 수 없으므로 제외하고, 실행 가능한 행동만 센다. */
+  function lockedStateAdj(st) {
+    if (st.flags.mirrored) return '복제된';
+    if (st.flags.sanctified) return '축성된';
+    if (st.flags.twiceCorrupted) return '이중 타락한';
+    if (st.flags.corrupted) return '타락한';
+    return '';
+  }
+  function isIdolAct(a) { return a.tierLabel === '우상' || String(a.id).indexOf('idol.') === 0; }
+  function remainingHintHtml() {
+    var st = S.state;
+    var adj = lockedStateAdj(st);
+    if (!adj) return '';
+    var acts = actionsForBase().filter(function (a) {
+      return a.depth === 'exec' && a.kind !== 'omen' && a.op !== 'omenSet' && a.op !== 'omenOff';
+    });
+    var oks = acts.filter(function (a) { return previewFor(a).status === 'ok'; });
+    var parts = [];
+    var runeOks = oks.filter(function (a) { return a.op === 'rune'; });
+    if (runeOks.length) {
+      var hasIdol = runeOks.some(isIdolAct);
+      var hasRune = runeOks.some(function (a) { return !isIdolAct(a); });
+      var what = (hasIdol && hasRune) ? '룬·우상' : hasIdol ? '우상' : '룬';
+      var rt = E.runeTarget(st);
+      if (rt.mode === 'empty') parts.push('빈 홈에 ' + what + ' 장착');
+      else if (rt.mode === 'replace') parts.push('홈의 ' + what + ' 교체');
+      else parts.push(what + ' 장착');
+    }
+    var other = oks.filter(function (a) { return a.op !== 'rune'; });
+    if (other.length) {
+      var names = [];
+      other.forEach(function (a) { if (names.indexOf(a.ko) < 0) names.push(a.ko); });
+      parts.push(names.join(' · '));
+    }
+    if (!parts.length) {
+      return '<div class="remline is-none" id="remainingHint"><b>남은 가능:</b> 없음 — ' + esc(adj) + ' 아이템이라 더 쓸 수 있는 화폐가 없어요</div>';
+    }
+    return '<div class="remline" id="remainingHint"><b>남은 가능:</b> ' + esc(parts.join(' / ')) + '</div>';
+  }
+
   /* ── 렌더: 아이템 카드 (PoE 툴팁풍 · 히어로 카드) ───────────────────────── */
   function renderItem() {
     var st = S.state, meta = baseMeta(st.base) || { ko: st.base, cls: '' };
@@ -6271,6 +6334,7 @@ syncClear();
     h += '<div class="ic-counts slots"><span class="sl pf">접두 <b>' + u.prefix + '</b>/' + c.prefix + '</span>' +
       '<span class="sl sf">접미 <b>' + u.suffix + '</b>/' + c.suffix + '</span>' +
       (maxSock ? '<span class="sl">홈 <b>' + st.sockets.length + '</b>/' + maxSock + '</span>' : '') + '</div>';
+    h += remainingHintHtml();
 
     h += '<div class="mods">';
     ['prefix', 'suffix'].forEach(function (side) {
@@ -6382,7 +6446,8 @@ syncClear();
     var why = stripLabel(t.label, t.why || a.hint || '');
     return '<b>' + esc(a.ko) + (a.tierLabel && a.tierLabel !== '일반' ? ' · ' + esc(a.tierLabel) : '') + '</b> — ' + esc((t.label ? t.label + ' — ' : '') + why);
   }
-  function renderPalette() {
+  /* v6.1(#2): '이 단계' 허용 목록 — 팔레트와 우측 룬 필터 다시 그리기가 같은 목록을 쓰도록 분리 */
+  function paletteList() {
     var all = actionsForBase();
     var step = currentStep();
     /* v4.2 「이 단계」 허용 목록: 그 단계 재료 + 징조(3단계부터) + 마무리(신성·바알)는 5단계부터 + 7단계에서는 마무리 전 체크(퀄리티·홈·룬) */
@@ -6394,6 +6459,35 @@ syncClear();
       if (step === 7 && a.step === 6) return true;
       return false;
     }) : all;
+    return { all: all, list: list };
+  }
+  /* v6.1(#2): 우측 홈·룬·우상 필터 — 칩(전체|룬|우상) + 검색어 1칸 */
+  function runeMatch(a) {
+    var f = S.rFilter || 'all';
+    var isRuneAct = a.op === 'rune';
+    /* 룬 칩 = 룬만(우상·숙련공의 오브 제외) · 우상 칩 = 우상만 — 칩 이름과 정확히 맞춘다 */
+    if (f === 'rune' && !(isRuneAct && !isIdolAct(a))) return false;
+    if (f === 'idol' && !(isRuneAct && isIdolAct(a))) return false;
+    var q = String(S.rQuery || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    if (q && String(a.ko).toLowerCase().indexOf(q) < 0 && String(a.short || '').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  }
+  function socketGroupHtml(sockAll) {
+    var shown = sockAll.filter(runeMatch);
+    var cnt = shown.length + (shown.length !== sockAll.length ? ' / ' + sockAll.length : '');
+    var h = '<div class="grp-label"><span class="gdot" style="background:#74c7e8"></span>홈 · 룬 <b id="palRCount">' + cnt + '</b></div>';
+    if (!shown.length) return h + '<div class="pal-empty" id="palREmpty">조건에 맞는 룬·우상이 없어요 — 칩을 바꾸거나 검색어를 지워 보세요.</div>';
+    return h + tileList(shown);
+  }
+  /* 검색 입력 중에는 입력칸을 다시 그리지 않고 타일 묶음만 갈아 끼운다(포커스 유지) */
+  function refreshPalRGroup() {
+    var host = $('rgroupSocket');
+    if (!host) return;
+    var sock = paletteList().list.filter(function (a) { return sectionOf(a) === 'socket'; });
+    host.innerHTML = socketGroupHtml(sock);
+  }
+  function renderPalette() {
+    var pl = paletteList(), all = pl.all, list = pl.list;
     var secs = { cur: [], ess: [], omen: [], socket: [], vaal: [], judge: [], cat: [] };
     list.forEach(function (a) { secs[sectionOf(a)].push(a); });
     var essOpen = wasOpen('#palL details[data-sec="ess"]', secs.ess.length <= 12);
@@ -6411,13 +6505,25 @@ syncClear();
     if (secs.omen.length) L += '<div class="grp-label" style="margin-top:12px"><span class="gdot" style="background:#8f7ad6"></span>징조 <b>' + secs.omen.length + '</b></div>' +
       '<div class="omen-grid">' + secs.omen.map(function (a) { return pbtnHtml(a, previewFor(a)); }).join('') + '</div>';
     if (hasVb) L += '<div class="pill-note">II 상위 · III 완벽 · 0 하위</div>';
-    L += '<div class="status" id="palStatus" role="status" aria-live="polite">' + (S.selected && BY_ID[S.selected] ? descHtml(S.selected) : '타일 설명') + '</div></div>';
+    /* v6.1(#3): 선택한 타일 설명은 가운데 미리보기 카드 1곳에만 — 왼쪽 하단 상태바는 호버 설명 자리(기본 '타일 설명')만 둔다 */
+    L += '<div class="status" id="palStatus" role="status" aria-live="polite">타일 설명</div></div>';
     $('palL').innerHTML = L;
 
     var R = '';
     if (secs.socket.length || secs.vaal.length || secs.judge.length || secs.cat.length) {
       R += '<div class="pal"><div class="panel-head"><h2>홈 · 룬 · 바알 · 판정</h2></div>';
-      R += grpHtml('홈 · 룬', '#74c7e8', secs.socket);
+      if (secs.socket.length) {
+        var rf = S.rFilter || 'all';
+        R += '<div class="pal-filter" id="palRFilter" role="group" aria-label="홈·룬·우상 필터">' +
+          '<div class="seg" id="palRSeg" role="group" aria-label="종류 필터">' +
+          '<button type="button" data-rfilter="all" class="' + (rf === 'all' ? 'is-on' : '') + '" aria-pressed="' + (rf === 'all' ? 'true' : 'false') + '">전체</button>' +
+          '<button type="button" data-rfilter="rune" class="' + (rf === 'rune' ? 'is-on' : '') + '" aria-pressed="' + (rf === 'rune' ? 'true' : 'false') + '">룬</button>' +
+          '<button type="button" data-rfilter="idol" class="' + (rf === 'idol' ? 'is-on' : '') + '" aria-pressed="' + (rf === 'idol' ? 'true' : 'false') + '">우상</button>' +
+          '</div>' +
+          '<input type="search" id="palRSearch" value="' + esc(S.rQuery || '') + '" placeholder="룬·우상 검색" aria-label="룬·우상 이름 검색" autocomplete="off" spellcheck="false">' +
+          '</div>';
+        R += '<div id="rgroupSocket">' + socketGroupHtml(secs.socket) + '</div>';
+      }
       R += grpHtml('바알', '#e2604f', secs.vaal);
       R += grpHtml('판정', '#74c7e8', secs.judge);
       if (secs.cat.length) R += '<details class="fold acc" data-sec="cat"' + (catOpen ? ' open' : '') + '><summary>카탈로그 <b>' + secs.cat.length + '</b></summary>' + tileList(secs.cat) + '</details>';
@@ -7095,6 +7201,7 @@ syncClear();
     if ((id = t.getAttribute('data-ilvl'))) { changeIlvl(id, true); return; }
     if ((id = t.getAttribute('data-palmode'))) { S.palMode = id; render(); return; }
     if ((id = t.getAttribute('data-tier'))) { S.tierFilter = id === 'all' ? 'all' : Number(id); render(); return; }
+    if ((id = t.getAttribute('data-rfilter'))) { S.rFilter = id; render(); return; }   /* v6.1(#2): 우측 홈·룬·우상 칩 필터 */
     if (t.id === 'btnApply') {
       if (S.selected) {
         var selA = E.actionFor(S.selected, S.base);
@@ -7125,10 +7232,20 @@ syncClear();
     if (!t) return;
     var host = t.closest('#palL') ? $('palStatus') : $('palStatusR');
     if (!host) return;
+    /* v6.1(#3): 지금 미리보기 카드에 떠 있는 타일과 같은 설명은 상태바에 또 띄우지 않는다(2중 중복 제거) */
+    if (t.getAttribute('data-act') === S.selected) { host.innerHTML = '타일 설명'; return; }
     host.innerHTML = descHtml(t.getAttribute('data-act'));
   }
   ROOT.addEventListener('mouseover', onPalHover);
   ROOT.addEventListener('focusin', onPalHover);
+  /* v6.1(#3): 타일에서 포인터가 벗어나면 상태바를 기본 자리('타일 설명')로 되돌린다 — 호버 설명이 화면에 계속 남아 미리보기와 중복되지 않게 */
+  ROOT.addEventListener('mouseout', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('#panel-sandbox .pbtn[data-act]') : null;
+    if (!t) return;
+    if (ev.relatedTarget && t.contains(ev.relatedTarget)) return;
+    var host = t.closest('#palL') ? $('palStatus') : $('palStatusR');
+    if (host) host.innerHTML = '타일 설명';
+  });
   document.addEventListener('click', function (ev) {
     var pp = $('presetPop');
     if (pp && !pp.hidden && !(ev.target && ev.target.closest && ev.target.closest('.ilvl .pop-anchor'))) {
@@ -7140,6 +7257,7 @@ syncClear();
   });
   ROOT.addEventListener('input', function (ev) {
     var t = ev.target;
+    if (t && t.id === 'palRSearch') { S.rQuery = t.value; refreshPalRGroup(); return; }   /* v6.1(#2): 우측 룬·우상 검색 */
     if (t && t.id === 'ilvlRange') {
       if (S._ilvlPre == null) S._ilvlPre = S.state.ilvl;      // 드래그 시작 전 ilvl 기억
       var out = $('ilvlOut'); if (out) out.textContent = t.value;
