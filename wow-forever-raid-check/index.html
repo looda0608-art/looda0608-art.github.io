@@ -244,7 +244,7 @@ footer a{color:#a9d3f7;margin:0 4px}
         <button class="btn ghost" id="clearBtn" type="button">지우기</button>
         <button class="btn primary" id="checkBtn" type="button">스펙컷 검사</button>
       </div>
-      <p class="note">한 줄에 한 명씩 <b>이름 성</b> — <b>홍길동 성기사 탱</b>처럼 뒤에 메모가 붙어도 첫 두 단어만 사용 · 쉼표·탭·<b>이름-성</b>·번호 매김 허용 · 빈 줄·중복은 자동으로 합칩니다 · 최대 30명 · 한 명만 넣으면 <b>Enter</b>로 바로 검사 · 한 글자 이름·성 허용</p>
+      <p class="note">한 줄에 한 명씩 <b>이름 성</b> — <b>홍길동 성기사 탱</b>처럼 뒤에 메모가 붙어도 첫 두 단어만 사용 · 쉼표·탭·<b>이름-성</b>·번호 매김 허용 · 빈 줄·중복은 자동으로 합칩니다 · 최대 30명 · <b>Enter</b> 줄바꿈 · <b>Ctrl+Enter</b> 조회 · 한 글자 이름·성 허용</p>
     </section>
 
     <section class="card" id="step2" aria-label="공대장 기준컷">
@@ -799,10 +799,15 @@ function judge(res){
       fails.push({type:'row',id:row.id,label:label,val:val,cap:cap,d:d,pct:-d});
       gapBad.push(prefix+label+' −'+fmt(-d)+'%');
     } else if(d > 0.005){
-      rowChecks.push({k:row.id,cls:'warn',pct:bp,html:prefix+label+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% · 초과 +'+fmt(d)+'% (낭비) <i>적중도 '+Math.round(d*10)+'</i>'});
-      overAny=true;
-      gapWarn.push(prefix+label+' +'+fmt(d)+'% 초과');
-      overDesc.push(prefix+label+' '+fmt(val)+'/'+fmt(cap)+'% (+'+fmt(d)+'%)');
+      if(p.dw && row.kind==='melee' && val <= p.dw.cap + 0.005){
+        /* 쌍수 특성: 근접 8% 초과분도 쌍수 평타 최대(27%)까지는 유효 구간 — 낭비 아님 */
+        rowChecks.push({k:row.id,cls:'ok',pct:bp,html:prefix+label+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✓ <i>유효 구간 · 쌍수 최대 '+p.dw.cap+'%</i>'});
+      } else {
+        rowChecks.push({k:row.id,cls:'warn',pct:bp,html:prefix+label+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% · 초과 +'+fmt(d)+'% (낭비) <i>적중도 '+Math.round(d*10)+'</i>'});
+        overAny=true;
+        gapWarn.push(prefix+label+' +'+fmt(d)+'% 초과');
+        overDesc.push(prefix+label+' '+fmt(val)+'/'+fmt(cap)+'% (+'+fmt(d)+'%)');
+      }
     } else {
       rowChecks.push({k:row.id,cls:'ok',pct:bp,html:prefix+label+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✓'});
     }
@@ -868,11 +873,16 @@ function judge(res){
       expChecks.push({k:'exp',cls:'bad',pct:ep,html:'숙련'+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✗ '+fmt(-ed)+'% 부족 <i>수치 '+Math.round(-ed*10)+' 부족'+(p.tankExpMax?' · 탱커 최대 '+p.tankExpMax+'%':'')+'</i>'});
       fails.push({type:'exp',d:ed,pct:-ed});
       gapBad.push('숙련 −'+fmt(-ed)+'%');
+    } else if(p.tankExpMax && ev <= p.tankExpMax + 0.005){
+      /* 탱커 숙련: 최소(6.5%) 이상 ~ 최대 탱커 캡(14%)까지는 낭비가 아닌 유효 구간 */
+      expChecks.push({k:'exp',cls:'ok',pct:ep,html:'숙련'+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✓ <i>탱커 유효 구간 · 최대 '+p.tankExpMax+'%</i>'});
     } else if(ed > 0.005){
-      expChecks.push({k:'exp',cls:'warn',pct:ep,html:'숙련'+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% · 초과 +'+fmt(ed)+'% (낭비)'});
+      var expOver = p.tankExpMax ? p.tankExpMax : expCap;
+      var expXd = r2(ev-expOver);
+      expChecks.push({k:'exp',cls:'warn',pct:ep,html:'숙련'+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expOver)+'% · 초과 +'+fmt(expXd)+'% (낭비)'+(p.tankExpMax?' <i>탱커 최대 '+p.tankExpMax+'%</i>':'')});
       overAny=true;
-      gapWarn.push('숙련 +'+fmt(ed)+'% 초과');
-      overDesc.push('숙련 '+fmt(ev)+'/'+fmt(expCap)+'% (+'+fmt(ed)+'%)');
+      gapWarn.push('숙련 +'+fmt(expXd)+'% 초과');
+      overDesc.push('숙련 '+fmt(ev)+'/'+fmt(expOver)+'% (+'+fmt(expXd)+'%)');
     } else {
       expChecks.push({k:'exp',cls:'ok',pct:ep,html:'숙련'+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✓'+(p.tankExpMax?' <i>탱커 최대 '+p.tankExpMax+'%</i>':'')});
     }
@@ -1187,10 +1197,8 @@ $('namesIn').addEventListener('input', updateLineCount);
 $('namesIn').addEventListener('keydown', function(e){
   if(e.key!=='Enter') return;
   if(e.isComposing || e.keyCode===229) return;   /* 한글 IME 조합 확정 Enter는 무시 */
-  if(e.ctrlKey || e.metaKey){ e.preventDefault(); runCheck(); return; }
-  if(e.shiftKey) return;
-  var v=$('namesIn').value.replace(/\s+$/,'');
-  if(v && v.indexOf('\n')<0){ e.preventDefault(); runCheck(); }   /* 한 명만 넣었으면 Enter=검사 */
+  if(e.ctrlKey || e.metaKey){ e.preventDefault(); runCheck(); return; }   /* Ctrl/Cmd+Enter만 조회 실행 */
+  /* 그 밖의 Enter는 항상 기본 줄바꿈 유지 */
 });
 $('clearBtn').addEventListener('click', function(){
   state.gen++;
