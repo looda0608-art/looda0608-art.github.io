@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>와우 포에버 공대원 스펙컷 체커</title>
+<meta name="description" content="와우 포에버 공대원 스펙컷 체커 — 캐릭터 아이디(이름 성)를 한 줄에 한 명씩 붙여넣으면 27특성 기준 적중·숙련·방어숙련·강타 면역 합격/부족을 자동 판정합니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080a0d">
+<link rel="canonical" href="https://loodatools.com/wow-forever-raid-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="와우 포에버 공대원 스펙컷 체커">
+<meta property="og:title" content="와우 포에버 공대원 스펙컷 체커">
+<meta property="og:description" content="공대원 캐릭터 아이디를 붙여넣으면 27특성 기준 적중·숙련·방어숙련·강타 면역을 한눈에 합격·부족 판정합니다. 설치 없이 PC·모바일 무료.">
+<meta property="og:url" content="https://loodatools.com/wow-forever-raid-check/">
+<meta property="og:image" content="https://loodatools.com/wow-forever-raid-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와우 포에버 공대원 스펙컷 체커">
+<meta name="twitter:description" content="27특성 기준 적중·숙련·방숙·강타 면역 한눈에 판정 — 설치 없이 무료.">
+<meta name="twitter:image" content="https://loodatools.com/wow-forever-raid-check/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080a0d'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#080a0d;--panel:#10141a;--panel2:#0c1015;--line:#232c36;--line2:#34404d;
+  --text:#e8eef6;--muted:#93a1b1;--acc:#8fc7ff;--acc2:#c3e3ff;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:1220px;padding:10px 12px 28px;
+  background:radial-gradient(900px 420px at 50% -160px,#16222f 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+header{text-align:center;padding:0 0 4px}
+h1{font-size:clamp(19px,4.6vw,25px);margin:0 0 2px;letter-spacing:-.02em;line-height:1.25}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);font-size:11.8px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 11px;margin:8px 0}
+.lead{padding:8px 12px;background:linear-gradient(180deg,#121c26,#0e1319);border-color:var(--line2)}
+.lead p{margin:0;font-size:13.2px;line-height:1.55}
+.lead b{color:var(--acc2)}
+.cols{display:block}
+@media (min-width:1000px){
+  .cols{display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);gap:12px;align-items:start}
+  .cols .card{margin-top:0;margin-bottom:8px}
+}
+.stephead{display:flex;align-items:center;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.stepno{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#08111a;font-size:11.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.stept{font-size:14px;font-weight:900}
+.hint{font-size:11.3px;color:var(--muted);font-weight:700}
+.selbadge{margin-left:auto;font-size:11px;font-weight:900;color:#08111a;background:var(--ok);border-radius:999px;padding:2px 8px;white-space:nowrap}
+textarea#namesIn{width:100%;min-height:196px;resize:vertical;border:2px solid #ffffff;background:#ffffff;color:#0b1116;
+  border-radius:10px;padding:8px 10px;font:inherit;font-size:14.5px;font-weight:700;line-height:1.5;display:block}
+textarea#namesIn::placeholder{color:#7b8794;font-weight:600}
+textarea#namesIn:focus{outline:3px solid var(--acc);outline-offset:1px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.btn{appearance:none;font:inherit;font-size:12.8px;font-weight:900;padding:8px 11px;border-radius:10px;border:1px solid var(--line2);
+  background:#18222d;color:var(--text);cursor:pointer;line-height:1.2}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#08111a}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn:focus-visible,.fchip:focus-visible,.seg button:focus-visible,.fbtn:focus-visible,.sw input:focus-visible,details summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.note b{color:var(--acc2)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:4px;margin:0 0 8px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.2px;font-weight:900;padding:8px 4px;border-radius:8px;cursor:pointer;line-height:1.25}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#08111a}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.span2{grid-column:1/-1}
+.field{min-width:0}
+.field label{display:block;font-size:11.5px;color:var(--acc2);font-weight:800;margin-bottom:3px;line-height:1.3}
+.field input{width:100%;font:inherit;font-size:16px;font-weight:900;padding:9px 9px;border-radius:10px;border:2px solid #ffffff;background:#ffffff;color:#0b1116;appearance:none;min-width:0}
+.field input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.field input::placeholder{color:#8a96a3;font-weight:700}
+.sw{display:flex;align-items:flex-start;gap:8px;font-size:11.8px;font-weight:800;color:var(--acc2);margin-top:9px;line-height:1.4}
+.sw input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:40px;height:23px;border-radius:999px;background:#2b3742;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--acc);border-color:var(--acc)}
+.sw input:checked::after{left:19px}
+.summary{font-size:12.8px;font-weight:900;color:var(--text);margin:0 0 4px;line-height:1.4}
+.summary .sok{color:var(--ok)}
+.summary .sbad{color:var(--bad)}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 5px}
+.fchip{appearance:none;font:inherit;font-size:11.8px;font-weight:900;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:#0d1319;color:var(--text);cursor:pointer;line-height:1.25;white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#08111a}
+#resultList{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.empty{font-size:12.5px;color:var(--muted);padding:14px 8px;text-align:center;border:1px dashed var(--line2);border-radius:11px}
+.empty b{color:var(--acc2)}
+.rrow{border:1px solid var(--line);border-radius:11px;padding:5px 9px 5px;background:var(--panel2);border-left:3px solid var(--line2)}
+.rrow[data-group="pass"]{border-left-color:#2c5a41}
+.rrow[data-group="short"]{border-left-color:#8a3a3a}
+.rrow[data-group="healer"]{border-left-color:#3d4c5c}
+.rrow[data-group="hidden"]{border-left-color:#5c4a6e}
+.rhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.25}
+.rbadge{font-size:11.3px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.35}
+.rbadge.ok{background:rgba(126,226,168,.15);color:var(--ok);border:1px solid #2c5a41}
+.rbadge.over,.rbadge.warn{background:rgba(240,179,77,.15);color:var(--warn);border:1px solid #5a4a21}
+.rbadge.bad{background:rgba(242,139,130,.15);color:var(--bad);border:1px solid #5a2c2c}
+.rbadge.muted{background:#18202a;color:#a8b6c6;border:1px solid var(--line2)}
+.rname{font-size:13.4px;font-weight:900;color:#fff;white-space:nowrap}
+.rmeta{font-size:11.6px;font-weight:800;color:var(--acc2);white-space:nowrap;background:#121b25;border:1px solid var(--line2);border-radius:999px;padding:0 8px;line-height:1.6}
+.rright{margin-left:auto;font-size:10.8px;color:var(--muted);white-space:nowrap;font-weight:700}
+.rgap{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.gchip{font-size:11.3px;font-weight:900;border-radius:999px;padding:1px 8px;white-space:nowrap;line-height:1.55}
+.gchip.bad{color:#ffc4bd;background:rgba(242,139,130,.12);border:1px solid #6a3434}
+.gchip.warn{color:#ffd28a;background:rgba(240,179,77,.12);border:1px solid #5a4a21}
+.rchecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:2px 14px;font-size:11.5px;color:#c6d1dd;margin-top:4px;line-height:1.5}
+.chk b{color:#fff}
+.chk.ok{color:#a9dcc0}
+.chk.bad{color:#ffb4ac;font-weight:800}
+.chk.warn{color:#ffd28a}
+.chk.info,.chk.muted{color:var(--muted)}
+.chk i{font-style:normal;color:var(--muted);font-weight:700}
+.chk{display:flex;align-items:center;gap:6px;min-width:0}
+.chk .ct{flex:1 1 auto;min-width:0}
+.mbar{flex:0 0 auto;width:46px;height:6px;border-radius:999px;background:#1b2430;overflow:hidden;display:inline-block}
+.mbar i{display:block;height:100%;border-radius:999px;background:#5b6b7c}
+.chk.ok .mbar i{background:var(--ok)}
+.chk.bad .mbar i{background:var(--bad)}
+.chk.warn .mbar i{background:var(--warn)}
+.feraltog{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.ftlab{font-size:10.8px;color:var(--muted);font-weight:800}
+.fbtn{appearance:none;font:inherit;font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;border:1px solid var(--line2);background:#0d1319;color:var(--text);cursor:pointer;line-height:1.25}
+.fbtn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#08111a}
+.fsel{font-size:10.5px;font-weight:900;color:#08111a;background:var(--ok);border-radius:999px;padding:2px 8px;white-space:nowrap}
+#copyRow{margin-top:6px}
+#copyBtn{width:100%}
+.legal p{margin:0}
+.legal-line{font-size:11.6px;color:var(--muted);font-weight:700;line-height:1.5}
+details{margin-top:6px}
+details summary{cursor:pointer;font-size:12px;font-weight:900;color:var(--acc2);list-style:none;padding:4px 0}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"\25B8 ";color:var(--acc)}
+details[open] summary::before{content:"\25BE "}
+.fold-lbl{display:inline-block;font-size:10.5px;font-weight:900;border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-right:4px;color:var(--muted)}
+details .f-close{display:none}
+details[open] .f-open{display:none}
+details[open] .f-close{display:inline}
+.guide{margin-top:4px;border-top:1px solid var(--line);padding-top:6px}
+.guide h3{font-size:12.5px;margin:8px 0 3px;color:var(--acc2)}
+.guide ul{margin:0 0 4px;padding-left:17px;font-size:12px;line-height:1.6;color:#c9d4df}
+.guide li{margin-bottom:2px}
+.guide b{color:#fff}
+.guide code{font-size:11px;background:#0b1117;border:1px solid var(--line2);border-radius:5px;padding:0 4px}
+.src{font-size:11px;line-height:1.55;color:var(--muted);margin:6px 0 0;border-top:1px solid var(--line);padding-top:6px}
+footer{font-size:10.8px;color:var(--muted);text-align:center;line-height:1.6;margin-top:10px}
+.specsel{font:inherit;font-size:12.5px;font-weight:900;background:#ffffff;color:#0b1116;border-radius:8px;padding:5px 8px;border:1px solid #ffffff;max-width:100%}
+.specsel:focus{outline:2px solid var(--acc);outline-offset:2px}
+.adslot{border-style:dashed;text-align:center;padding:14px 12px}
+.adslot .adlab{display:inline-block;font-size:10.5px;font-weight:900;color:#93a1b1;border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+.adslot .adnote{font-size:11.3px;color:var(--muted);margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#e8eef6;color:#08111a;
+  font-size:12.5px;font-weight:900;padding:9px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45);
+  transition:opacity .18s,transform .18s;max-width:calc(100vw - 24px);text-align:center;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  textarea#namesIn{height:132px;min-height:132px}
+  .fchip{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;font-size:12.2px}
+  .fbtn{display:inline-flex;align-items:center;min-height:34px;padding:5px 10px;font-size:11.6px}
+  .rchecks{grid-template-columns:1fr;font-size:11.9px}
+  .gchip{font-size:11.8px}
+}
+@media (max-width:420px){
+  body{padding:8px 10px 24px}
+  .field input{font-size:15px;padding:8px}
+  .rname{font-size:12.8px}
+  .rright{margin-left:0}
+  .rchecks{font-size:11.6px}
+}
+
+.topnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.topnav .sp{flex:1 1 auto}
+.nl{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;text-decoration:none;color:var(--acc2);
+  border:1px solid var(--line2);background:var(--panel2);border-radius:999px;padding:5px 10px;white-space:nowrap;line-height:1.2}
+.nl.back{color:var(--muted)}
+.nl.dope{color:#231a00;background:#f59e0b;border-color:#f59e0b}
+footer a{color:#a9d3f7;margin:0 4px}
+.faq h2{font-size:14px;margin:0 0 4px;color:var(--acc2);letter-spacing:-.01em}
+.faq h3{font-size:12.8px;margin:10px 0 2px;color:#fff;line-height:1.45}
+.faq h3:first-of-type{margin-top:6px}
+.faq p{margin:0;font-size:12.2px;line-height:1.65;color:#c9d4df}
+.faq b{color:#fff}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="topnav" aria-label="도구 이동">
+  <a class="nl back" href="https://loodatools.com/">&larr; 전체 툴</a>
+  <a class="nl" href="https://loodatools.com/wow-forever-spec-cut/">27특성 스펙 컷 계산기</a>
+  <span class="sp"></span>
+  <a class="nl dope" href="https://loodatools.com/wow-ah/?tab=doping">도핑 장바구니 →</a>
+</nav>
+
+<header>
+  <h1>와우 포에버 <span>공대원 스펙컷 체커</span></h1>
+  <p class="sub">캐릭터 아이디 검색 · 마지막 로그아웃 스냅샷 기준</p>
+</header>
+
+<section class="card lead">
+  <p><b>1줄 사용법:</b> ① 공대원 <b>이름 성</b> 붙여넣기 → ② <b>기준컷 고르기</b> → ③ <b>스펙컷 검사</b> → ④ 초록 <b>합격</b> · 빨강 <b>부족</b> 확인 → ⑤ <b>디코·공대챗 복사</b></p>
+</section>
+
+<div class="cols">
+  <div class="col-in">
+
+    <section class="card" id="step1" aria-label="공대원 이름 입력">
+      <div class="stephead">
+        <span class="stepno">1</span><span class="stept">공대원 이름</span>
+        <span class="hint" id="lineCount">0명 · 최대 30명</span>
+      </div>
+      <label class="sr-only" for="namesIn">공대원 이름 (한 줄에 한 명, 이름 성)</label>
+      <textarea id="namesIn" rows="10" spellcheck="false" autocomplete="off" placeholder="예: 가나다 김전사&#10;또는 이름-성 형태로 한 줄에 한 명 (최대 30명)"></textarea>
+      <div class="btnrow">
+        <button class="btn ghost" id="clearBtn" type="button">지우기</button>
+        <button class="btn primary" id="checkBtn" type="button">스펙컷 검사</button>
+      </div>
+      <p class="note">한 줄에 한 명씩 <b>이름 성</b> — <b>홍길동 성기사 탱</b>처럼 뒤에 메모가 붙어도 첫 두 단어만 사용 · 쉼표·탭·<b>이름-성</b>·번호 매김 허용 · 빈 줄·중복은 자동으로 합칩니다 · 최대 30명 · 한 명만 넣으면 <b>Enter</b>로 바로 검사 · 한 글자 이름·성 허용</p>
+    </section>
+
+    <section class="card" id="step2" aria-label="공대장 기준컷">
+      <div class="stephead">
+        <span class="stepno">2</span><span class="stept">공대장 기준컷</span>
+        <span class="selbadge" id="cutBadge">✓ 선택됨: 기본 27특성 캡</span>
+      </div>
+      <div class="seg" role="group" aria-label="기준컷 방식">
+        <button id="cutBasic" type="button" aria-pressed="true">✓ 기본 — 27특성 캡</button>
+        <button id="cutCustom" type="button" aria-pressed="false">커스텀 컷</button>
+      </div>
+      <div id="customArea" hidden>
+        <div class="grid2">
+          <div class="field"><label for="cutMelee">근접 적중 %</label><input id="cutMelee" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 8"></div>
+          <div class="field"><label for="cutSpell">주문 적중 %</label><input id="cutSpell" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 17"></div>
+          <div class="field"><label for="cutExp">숙련 %</label><input id="cutExp" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 6.5"></div>
+          <div class="field"><label for="cutDef">방숙</label><input id="cutDef" type="number" inputmode="numeric" step="1" min="0" max="999" placeholder="기본 440"></div>
+          <div class="field span2"><label for="cutCrush">강타 합산 %</label><input id="cutCrush" type="number" inputmode="decimal" step="0.1" min="0" max="200" placeholder="기본 102.4"></div>
+        </div>
+        <p class="note">빈칸은 그 특성의 <b>기본 캡</b>을 씁니다. 숫자를 바꾸면 결과가 <b>즉시</b> 다시 판정됩니다. (원거리 적중은 기본 8% 유지)</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="saveBtn" type="button">내 공대 컷 저장</button>
+        <button class="btn" id="loadBtn" type="button">불러오기</button>
+        <button class="btn ghost" id="resetBtn" type="button">초기화</button>
+      </div>
+      <label class="sw" for="sbIn"><input id="sbIn" type="checkbox" checked> <span id="sbLab">탱커 방패 막기 기술 ON — 전사 방패 막기 +75% · 성기사 신성한 방패 +30% (사용 가정)</span></label>
+    </section>
+
+  </div>
+
+  <div class="col-out">
+    <section class="card" id="result" aria-label="판정 결과">
+      <div class="stephead">
+        <span class="stepno">3</span><span class="stept">판정 결과</span>
+        <span class="hint" id="resHint">아직 검사 전 — 공대원 이름을 넣고 [스펙컷 검사]를 눌러 주세요</span>
+      </div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="filters" id="filters" role="group" aria-label="결과 필터" hidden>
+        <button class="fchip" id="fAll" type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button class="fchip" id="fPass" type="button" data-filter="pass" aria-pressed="false">합격</button>
+        <button class="fchip" id="fShort" type="button" data-filter="short" aria-pressed="false">부족</button>
+        <button class="fchip" id="fHealer" type="button" data-filter="healer" aria-pressed="false">힐러</button>
+        <button class="fchip" id="fHidden" type="button" data-filter="hidden" aria-pressed="false">비공개·오류</button>
+      </div>
+      <div id="resultList" role="list" aria-label="캐릭터별 판정" data-done="1"></div>
+      <div class="btnrow" id="copyRow" hidden>
+        <button class="btn primary" id="copyBtn" type="button">디코·공대챗 복사 (부족·초과 요약)</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="card legal" id="legalCard" aria-label="출처와 한계">
+  <p class="legal-line" id="legalLine">비공식 팬 도구 · Battle.net API 마지막 로그아웃 스냅샷 기준 · Blizzard Entertainment와 제휴·보증 관계 없음</p>
+  <details id="apiDetails">
+    <summary><span class="fold-lbl"><span class="f-open">펼치기</span><span class="f-close">접기</span></span>값의 근거 및 API 한계</summary>
+    <div class="guide">
+      <h3>값의 근거 — 판정 기준 (63레벨 보스, 1.60.1)</h3>
+      <ul>
+        <li><b>적중</b>: 근접·원거리 <b>8%</b> · 주문 <b>17%</b> · 쌍수 보조 무기 평타 <b>27%</b>(참고, 합격을 막지 않음)</li>
+        <li><b>숙련</b>: <b>6.5%</b> (수치 65 · 1% = 수치 10) · 탱커 최대 목표 <b>14%</b></li>
+        <li><b>방어숙련 440</b> = 보스 치명타 면역 (보스 치명타 5.6% − 0.04% × (방숙 − 300))</li>
+        <li><b>강타 합산 102.4%</b> = 빗맞힘 5% + 0.04% × (방숙 − 300) + 회피 + 무기 막기 + 방패 막기 + 방패 막기 기술</li>
+        <li>탱커 <b>방패 막기 기술</b>: 전사 <b>방패 막기 +75%</b>(5초 지속, 사용 가정) · 성기사 <b>신성한 방패 +30%</b> — 위 토글로 켜고 끕니다.</li>
+        <li>성기사 보호와 드루이드 야성 곰은 판정표상 강타 102.4%에 <b>원리상 도달 불가</b>로 봅니다(체력·방어도로 버팀).</li>
+        <li><b>곰은 무기 막기·방패 막기 0 처리</b> — 곰에게는 그 항목이 없으므로 API 값이 와도 합산하지 않습니다.</li>
+        <li>힐러 5특성(성기사 신성 · 사제 수양/신성 · 주술사 복원 · 드루이드 회복)은 적중 컷이 없어 <b>판정에서 제외</b>합니다.</li>
+        <li>합격 = 필수 항목(그 특성의 모든 적중 행 + 탱커면 방숙·강타, 숙련이 있는 특성이면 숙련)이 모두 캡 이상. 캡을 넘긴 항목은 합격을 막지 않고 <b>초과(낭비)</b>로 표시합니다.</li>
+      </ul>
+      <h3>API 한계 (Battle.net 연결)</h3>
+      <ul>
+        <li>Battle.net Forever API의 <code>statistics</code> 값은 <b>마지막 로그아웃 시점 스냅샷</b>입니다. 로그아웃 후에 갱신되며, 장비를 바꿔도 다시 접속·로그아웃하기 전에는 그대로입니다.</li>
+        <li><code>melee_hit · ranged_hit · spell_hit · off_hand_hit</code> 의 <code>value</code> 는 <b>장비 + 특성 + 종족을 모두 합한 캐릭터 창 적중</b>으로 취급합니다. <code>expertise</code> 는 % 단위(10 = 1%, 수치 65 = 6.5%)입니다.</li>
+        <li><b>방패 막기 기술(+75 / +30)</b>은 API에 없는 임시 기술이라 직접 토글합니다. <b>야성 곰/표범</b>은 API에서 구분되지 않아 결과 카드에서 역할을 고릅니다.</li>
+        <li><b>404(비공개)</b>는 ① 10레벨 미만 ② 마지막 로그아웃 전 ③ 이름 변경·삭제 ④ 배틀넷 계정의 '커뮤니티 사이트 및 앱' 꺼짐 ⑤ 철자 오류 중 하나입니다.</li>
+        <li>2026-11-05 이전 로그아웃 시트는 적중·방숙 필드가 비어 있을 수 있습니다(스탯 없음 안내).</li>
+        <li>캐릭터 조회는 Cloudflare Worker 프록시로 Battle.net API(<code>profile-forever-kr</code>, 한국 지역)에 요청하며, 응답은 10분간 캐시됩니다. 캐시가 살아 있는 동안에는 같은 캐릭터를 다시 조회해도 블리자드 API를 다시 부르지 않습니다. 지금은 한국 지역만 조회됩니다.</li>
+        <li>이름과 성은 <b>이름 성</b> 순서로, 한글·영문 1~12글자(첫 글자 + 뒤 0~11글자)까지 받습니다.</li>
+      </ul>
+      <p class="src">캐릭터 정보 출처: Blizzard Entertainment — Battle.net API (World of Warcraft: Forever). 이 도구는 Blizzard Entertainment와 제휴하거나 보증받은 비공식 팬 도구가 아닙니다. World of Warcraft 및 Warcraft는 Blizzard Entertainment, Inc.의 상표입니다.</p>
+    </div>
+  </details>
+</section>
+
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">자주 묻는 질문 · 사용법 (FAQ)</h2>
+  <div class="faqItem">
+    <h3>Q1. 와우 포에버 공대원 스펙컷 체커는 어떤 도구인가요?</h3>
+    <p>와우 포에버(1.60.1) 공대원의 캐릭터 아이디(<b>이름 성</b>)를 한 줄에 한 명씩 붙여넣으면, Battle.net API의 마지막 로그아웃 스냅샷으로 9직업 27특성 기준 <b>적중·숙련·방어숙련·강타 면역</b> 합격/부족을 자동으로 판정하는 무료 도구입니다. 설치·로그인 없이 PC와 모바일 브라우저에서 바로 씁니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q2. 어떻게 사용하나요?</h3>
+    <p>① 1단계에 공대원 <b>이름 성</b>을 한 줄에 한 명 붙여넣고 → ② <b>공대장 기준컷</b>(기본 27특성 캡 또는 커스텀 컷)을 고르고 → ③ <b>[스펙컷 검사]</b>를 누릅니다. ④ 결과 카드에서 초록 <b>합격</b>·빨강 <b>부족</b>을 확인하고 → ⑤ <b>[디코·공대챗 복사]</b>로 부족·초과 요약을 공유하면 됩니다. 한 번에 최대 30명까지 검사합니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q3. 캐릭터 이름은 어떤 형식으로 적어야 하나요?</h3>
+    <p><b>이름 성</b> 순서로 한 줄에 한 명씩 적습니다. <b>이름-성</b>도 되고, <b>홍길동 성기사 탱</b>처럼 뒤에 메모가 붙어도 첫 두 단어만 사용합니다. 쉼표·세미콜론·탭·번호 매김(‘1. ’, ‘- ’)을 허용하고, 빈 줄과 중복은 자동으로 합칩니다. 한글·영문 1~12글자(첫 글자 + 뒤 0~11글자)까지 받습니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q4. 합격·부족은 어떤 기준으로 판정하나요?</h3>
+    <p>63레벨 보스 기준으로 근접·원거리 적중 <b>8%</b>, 주문 적중 <b>17%</b>, 숙련 <b>6.5%</b>(탱커 최대 14%), 탱커는 방어숙련 <b>440</b>(치명타 면역)과 강타 합산 <b>102.4%</b>(방패 막기 기술 토글 반영)를 봅니다. 캡을 넘긴 항목은 합격을 막지 않고 <b>초과(낭비)</b>로 표시하고, 적중 컷이 없는 힐러 5특성은 판정에서 제외합니다. 공대 컷은 <b>[내 공대 컷 저장]</b>으로 이 브라우저에 저장할 수 있습니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q5. 조회가 안 되거나 값이 실제와 다른 이유는 무엇인가요?</h3>
+    <p>값은 Battle.net API의 <b>마지막 로그아웃 시점 스냅샷</b>이라, 장비를 바꿔도 다시 접속·로그아웃하기 전에는 그대로입니다. 404(비공개)로 나오면 10레벨 미만, 마지막 로그아웃 전, 이름 변경·삭제, 배틀넷 계정의 ‘커뮤니티 사이트 및 앱’ 꺼짐, 철자 오류 중 하나입니다. 지금은 한국 지역 캐릭터만 조회되며 응답은 10분간 캐시됩니다.</p>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"와우 포에버 공대원 스펙컷 체커는 어떤 도구인가요?","acceptedAnswer":{"@type":"Answer","text":"와우 포에버(1.60.1) 공대원의 캐릭터 아이디(이름 성)를 한 줄에 한 명씩 붙여넣으면, Battle.net API의 마지막 로그아웃 스냅샷으로 9직업 27특성 기준 적중·숙련·방어숙련·강타 면역 합격/부족을 자동으로 판정하는 무료 도구입니다. 설치·로그인 없이 PC와 모바일 브라우저에서 바로 씁니다."}},{"@type":"Question","name":"어떻게 사용하나요?","acceptedAnswer":{"@type":"Answer","text":"① 1단계에 공대원 이름 성을 한 줄에 한 명 붙여넣고 → ② 공대장 기준컷(기본 27특성 캡 또는 커스텀 컷)을 고르고 → ③ [스펙컷 검사]를 누릅니다. ④ 결과 카드에서 초록 합격·빨강 부족을 확인하고 → ⑤ [디코·공대챗 복사]로 부족·초과 요약을 공유하면 됩니다. 한 번에 최대 30명까지 검사합니다."}},{"@type":"Question","name":"캐릭터 이름은 어떤 형식으로 적어야 하나요?","acceptedAnswer":{"@type":"Answer","text":"이름 성 순서로 한 줄에 한 명씩 적습니다. 이름-성도 되고, 홍길동 성기사 탱처럼 뒤에 메모가 붙어도 첫 두 단어만 사용합니다. 쉼표·세미콜론·탭·번호 매김(1. , - )을 허용하고, 빈 줄과 중복은 자동으로 합칩니다. 한글·영문 1~12글자(첫 글자 + 뒤 0~11글자)까지 받습니다."}},{"@type":"Question","name":"합격·부족은 어떤 기준으로 판정하나요?","acceptedAnswer":{"@type":"Answer","text":"63레벨 보스 기준으로 근접·원거리 적중 8%, 주문 적중 17%, 숙련 6.5%(탱커 최대 14%), 탱커는 방어숙련 440(치명타 면역)과 강타 합산 102.4%(방패 막기 기술 토글 반영)를 봅니다. 캡을 넘긴 항목은 합격을 막지 않고 초과(낭비)로 표시하고, 적중 컷이 없는 힐러 5특성은 판정에서 제외합니다. 공대 컷은 [내 공대 컷 저장]으로 이 브라우저에 저장할 수 있습니다."}},{"@type":"Question","name":"조회가 안 되거나 값이 실제와 다른 이유는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"값은 Battle.net API의 마지막 로그아웃 시점 스냅샷이라, 장비를 바꿔도 다시 접속·로그아웃하기 전에는 그대로입니다. 404(비공개)로 나오면 10레벨 미만, 마지막 로그아웃 전, 이름 변경·삭제, 배틀넷 계정의 커뮤니티 사이트 및 앱 꺼짐, 철자 오류 중 하나입니다. 지금은 한국 지역 캐릭터만 조회되며 응답은 10분간 캐시됩니다."}}]}
+</script>
+
+<!-- 광고 자리 (숨김) -->
+<section class="card adslot" id="adSlot" aria-label="광고 영역" hidden>
+  <span class="adlab">광고</span>
+</section>
+
+<footer>
+  <span>© 2026 loodatools.com · 비공식 팬 도구 · Blizzard Entertainment와 제휴·보증 관계 없음 · World of Warcraft 및 Warcraft는 Blizzard Entertainment, Inc.의 상표 · 공대 컷 저장은 이 브라우저 localStorage에만 저장됩니다</span><br>
+  <a href="https://loodatools.com/">홈</a><a href="https://loodatools.com/wow-forever-spec-cut/">27특성 스펙 컷 계산기</a><a href="https://loodatools.com/about/">소개</a><a href="https://loodatools.com/privacy/">개인정보처리방침</a><a href="https://loodatools.com/terms/">이용약관</a><a href="https://loodatools.com/contact/">문의</a>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){return String(+r2(v).toFixed(2));}
+function pctOf(v,cap){var n=Number(v),c=Number(cap);if(!isFinite(n)||!isFinite(c)||c<=0)return 0;return Math.max(0,Math.min(100,Math.round(n/c*100)));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pad2(n){return (n<10?'0':'')+n;}
+function nowStamp(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+
+/* ---------- 9직업 27특성 프로필 (기존 27특성 스펙 컷 판정기와 동일 소스) ---------- */
+  var SPECS={
+  'warrior-arms':{cls:'warrior',name:'무기',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'none'}],exp:6.5,defNow:6.0,defSwap:8.5,basis:'incl',
+    note:'무기 전사는 적중을 올리는 특성이 없어 장비로 8%를 채웁니다. 특수 공격 8%가 먼저, 쌍수 평타 27%는 낮은 우선순위.',
+    s:{cap:'근접 8%',tal:'없음',etc:'숙련 6.5%'}},
+  'warrior-fury':{cls:'warrior',name:'분노',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'none'}],dw:{cap:27,opts:'furious'},exp:6.5,defNow:6.0,defSwap:8.5,basis:'incl',
+    note:'쌍수 평타 27%는 보조 무기 한정 격노한 정밀함 3/3(+10%)을 더해 계산합니다. 주력 특수 공격 캡은 8%.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'쌍수 격노한 정밀함 +10%',etc:'숙련 6.5%'}},
+  'warrior-protection':{cls:'warrior',name:'방어',role:'탱커',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'none',threat:true}],
+    tank:{def:440,crush:102.4,skill:{name:'방패 막기',bonus:75},reachable:true},
+    exp:6.5,tankExpMax:14,defNow:8.0,defSwap:9.0,basis:'incl',
+    note:'방어숙련 440 = 치명타 면역. 강타 면역 102.4%는 방패 막기(+75%) 5초 동안만 유지됩니다. 적중 8%·숙련은 위협 수준용.',
+    s:{cap:'방숙 440 · 강타 102.4% (+위협 8%)',tal:'없음 (직감 = 방숙 +20)',etc:'숙련 6.5~14%'}},
+  'paladin-holy':{cls:'paladin',name:'신성',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'paladin-protection':{cls:'paladin',name:'보호',role:'탱커',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'},{id:'spell',kind:'spell',cap:17,opts:'divinePrecision',secondary:true}],
+    tank:{def:440,crush:102.4,skill:{name:'신성한 방패',bonus:30},reachable:false},
+    exp:6.5,tankExpMax:14,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'직감 5/5 = 방어숙련 +20. 성기사는 신성한 방패(+30%)로도 102.4%에 닿지 못해 강타를 완전히 막지 못합니다(체력·방어도로 버팀). 위협은 주문력.',
+    s:{cap:'방숙 440 · 강타 도달 불가 · 근접 8% · 주문 17%',tal:'정밀함 +3% · 신의 정밀함 +8%',etc:'숙련 6.5%(최대 14%)'}},
+  'paladin-retribution':{cls:'paladin',name:'징벌',role:'하이브리드 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'},{id:'spell',kind:'spell',cap:17,opts:'divinePrecision',secondary:true}],
+    exp:6.5,defNow:5.0,defSwap:8.0,basis:'gear',
+    note:'근접 특수 8%(정밀함 +3%)과 신성 주문 17%(신의 정밀함 +8%)를 함께 봅니다. 심판은 원거리 적중을 쓰며 정밀함이 안 붙을 수 있습니다.',
+    s:{cap:'근접 8% · 주문 17%',tal:'정밀함 +3% · 신의 정밀함 +8%',etc:'숙련 6.5%'}},
+  'hunter-beast-mastery':{cls:'hunter',name:'야수',role:'원거리 딜러',
+    rows:[{id:'ranged',kind:'ranged',cap:8,opts:'surefooted'}],defNow:5.0,defSwap:6.0,basis:'gear',
+    note:'사냥꾼 세 특성 모두 원거리 8%. 침착함(생존 트리) 3/3 +3% → 장비 5%면 만적중.',
+    s:{cap:'원거리 8%',tal:'침착함 +3%',etc:'—'}},
+  'hunter-marksmanship':{cls:'hunter',name:'사격',role:'원거리 딜러',
+    rows:[{id:'ranged',kind:'ranged',cap:8,opts:'surefooted'}],defNow:5.0,defSwap:6.0,basis:'gear',
+    note:'사냥꾼 세 특성 모두 원거리 8%. 침착함(생존 트리) 3/3 +3% → 장비 5%면 만적중.',
+    s:{cap:'원거리 8%',tal:'침착함 +3%',etc:'—'}},
+  'hunter-survival':{cls:'hunter',name:'생존',role:'원거리 딜러',
+    rows:[{id:'ranged',kind:'ranged',cap:8,opts:'surefooted'}],defNow:5.0,defSwap:6.0,basis:'gear',
+    note:'사냥꾼 세 특성 모두 원거리 8%. 침착함(생존 트리) 3/3 +3% → 장비 5%면 만적중.',
+    s:{cap:'원거리 8%',tal:'침착함 +3%',etc:'—'}},
+  'rogue-assassination':{cls:'rogue',name:'암살',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'}],dw:{cap:27,opts:null},exp:6.5,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'정밀함 3/3(+3%) → 장비 5%면 만적중. 숙련 6.5%(수치 65)는 따로 챙기고, 쌍수 평타 27%는 우선순위가 낮습니다.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'정밀함 +3%',etc:'숙련 6.5%'}},
+  'rogue-combat':{cls:'rogue',name:'전투',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'}],dw:{cap:27,opts:null},exp:6.5,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'정밀함 3/3(+3%) → 장비 5%면 만적중. 숙련 6.5%(수치 65)는 따로 챙기고, 쌍수 평타 27%는 우선순위가 낮습니다.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'정밀함 +3%',etc:'숙련 6.5%(무기 전문가 +2%)'}},
+  'rogue-subtlety':{cls:'rogue',name:'잠행',role:'근접 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'precision3'}],dw:{cap:27,opts:null},exp:6.5,defNow:5.0,defSwap:7.0,basis:'gear',
+    note:'정밀함 3/3(+3%) → 장비 5%면 만적중. 숙련 6.5%(수치 65)는 따로 챙기고, 쌍수 평타 27%는 우선순위가 낮습니다.',
+    s:{cap:'근접 8% · 쌍수 평타 27%',tal:'정밀함 +3%',etc:'숙련 6.5%'}},
+  'priest-discipline':{cls:'priest',name:'수양',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'priest-holy':{cls:'priest',name:'신성',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'priest-shadow':{cls:'priest',name:'암흑',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'shadowFocus'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'암흑 마법 집중은 암흑 주문 한정 5/5 +5%(클래식 10%에서 줄어듦) → 장비 12% 필요. 요즘 암사가 12% 전후를 맞추는 이유입니다.',
+    s:{cap:'주문 17%',tal:'암흑 마법 집중 +5%',etc:'—'}},
+  'shaman-elemental':{cls:'shaman',name:'정기',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'shamanSpell'}],defNow:16.0,defSwap:17.5,basis:'incl',
+    note:'해일의 집중(복원 1줄) 5/5 +5%, 소용돌이치는 무기(고양 6줄) 5/5 주문 적중 +9%. 둘 다면 +14% → 장비 3%.',
+    s:{cap:'주문 17%',tal:'해일의 집중 +5% · 소용돌이 +9%',etc:'—'}},
+  'shaman-enhancement':{cls:'shaman',name:'고양',role:'하이브리드 딜러',
+    rows:[{id:'melee',kind:'melee',cap:8,opts:'tidal'},{id:'spell',kind:'spell',cap:17,opts:'shamanSpell',secondary:true}],
+    exp:6.5,defNow:3.0,defSwap:5.0,basis:'gear',
+    note:'해일의 집중 하나로 근접·주문 적중이 함께 오릅니다(5/5 +5%). 주문 캡까지 보려면 소용돌이치는 무기 5/5(+9%)를 더합니다.',
+    s:{cap:'근접 8% · 주문 17%',tal:'해일의 집중 +5% · 소용돌이 +9%',etc:'숙련 6.5%'}},
+  'shaman-restoration':{cls:'shaman',name:'복원',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 해일의 집중은 마나 절감 목적이고, 적중 몫은 힐에 필요 없습니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}},
+  'warlock-affliction':{cls:'warlock',name:'고통',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'suppression'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'억제 5/5 +5%(모든 적중) → 장비 12%. 고통·악마·파괴 모두 억제를 씁니다.',
+    s:{cap:'주문 17%',tal:'억제 +5%',etc:'—'}},
+  'warlock-demonology':{cls:'warlock',name:'악마',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'suppression'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'억제 5/5 +5%(모든 적중) → 장비 12%. 고통·악마·파괴 모두 억제를 씁니다.',
+    s:{cap:'주문 17%',tal:'억제 +5%',etc:'—'}},
+  'warlock-destruction':{cls:'warlock',name:'파괴',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'suppression'}],defNow:12.0,defSwap:14.5,basis:'incl',
+    note:'억제 5/5 +5%(모든 적중) → 장비 12%. 고통·악마·파괴 모두 억제를 씁니다.',
+    s:{cap:'주문 17%',tal:'억제 +5%',etc:'—'}},
+  'mage-arcane':{cls:'mage',name:'비전',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'precisionMage'}],defNow:12.5,defSwap:15.5,basis:'incl',
+    note:'정밀함(냉기 1줄) 3/3 +6% → 장비 11%면 만적중. 비전·화염 주문에도 적용됩니다.',
+    s:{cap:'주문 17%',tal:'정밀함 +6%',etc:'—'}},
+  'mage-fire':{cls:'mage',name:'화염',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'precisionMage'}],defNow:12.5,defSwap:15.5,basis:'incl',
+    note:'정밀함(냉기 1줄) 3/3 +6% → 장비 11%면 만적중. 비전·화염 주문에도 적용됩니다. 캐릭터 창 적중이 12.5%면 정밀함 6% 포함 시 장비는 6.5%인 셈.',
+    s:{cap:'주문 17%',tal:'정밀함 +6%',etc:'—'}},
+  'mage-frost':{cls:'mage',name:'냉기',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'precisionMage'}],defNow:12.5,defSwap:15.5,basis:'incl',
+    note:'정밀함(냉기 1줄) 3/3 +6% → 장비 11%면 만적중. 비전·화염 주문에도 적용됩니다.',
+    s:{cap:'주문 17%',tal:'정밀함 +6%',etc:'—'}},
+  'druid-balance':{cls:'druid',name:'조화',role:'주문 딜러',
+    rows:[{id:'spell',kind:'spell',cap:17,opts:'naturesEdge'}],defNow:13.0,defSwap:15.5,basis:'incl',
+    note:'자연의 테두리 2/2 +4% → 장비 13%면 만적중.',
+    s:{cap:'주문 17%',tal:'자연의 테두리 +4%',etc:'—'}},
+  'druid-feral':{cls:'druid',name:'야성',role:'근접 딜러 / 탱커',feral:true,
+    cat:{rows:[{id:'melee',kind:'melee',cap:8,opts:'naturesEdge'}],exp:6.5,defNow:4.0,defSwap:6.0,basis:'gear',
+      note:'야성 자체엔 적중 특성이 없고, 조화 트리 자연의 테두리 2/2(+4%)까지 찍으면 장비 4%. 숙련 6.5%는 따로.'},
+    bear:{rows:[{id:'melee',kind:'melee',cap:8,opts:'naturesEdge',odef:2,threat:true}],
+      tank:{def:440,crush:102.4,skill:null,reachable:false},exp:6.5,tankExpMax:14,defNow:6.0,defSwap:8.0,basis:'gear',
+      note:'곰은 방패 막기·무기 막기가 없어 강타를 못 밀어냅니다. 방어숙련 440(도달 어려움)과 체력·방어도로 버팁니다.'},
+    s:{cap:'표범 근접 8% · 곰 방숙 440/강타 도달 불가',tal:'자연의 테두리 +4%',etc:'숙련 6.5%(탱커 최대 14%)'}},
+  'druid-restoration':{cls:'druid',name:'회복',role:'힐러',healer:true,
+    note:'치유 전문화는 적중 컷이 없습니다. 치유량·5초당 마나·지능·정신력이 우선입니다.',
+    s:{cap:'없음 (힐러)',tal:'—',etc:'치유량·마나'}}
+  };
+
+  var CLASSES=[
+    {id:'warrior',name:'전사',em:'⚔️',specs:['warrior-arms','warrior-fury','warrior-protection']},
+    {id:'paladin',name:'성기사',em:'🛡️',specs:['paladin-holy','paladin-protection','paladin-retribution']},
+    {id:'hunter',name:'사냥꾼',em:'🏹',specs:['hunter-beast-mastery','hunter-marksmanship','hunter-survival']},
+    {id:'rogue',name:'도적',em:'🗡️',specs:['rogue-assassination','rogue-combat','rogue-subtlety']},
+    {id:'priest',name:'사제',em:'✨',specs:['priest-discipline','priest-holy','priest-shadow']},
+    {id:'shaman',name:'주술사',em:'⚡',specs:['shaman-elemental','shaman-enhancement','shaman-restoration']},
+    {id:'warlock',name:'흑마법사',em:'🔥',specs:['warlock-affliction','warlock-demonology','warlock-destruction']},
+    {id:'mage',name:'마법사',em:'❄️',specs:['mage-arcane','mage-fire','mage-frost']},
+    {id:'druid',name:'드루이드',em:'🐾',specs:['druid-balance','druid-feral','druid-restoration']}
+  ];
+  var CLSNAME={};CLASSES.forEach(function(c){CLSNAME[c.id]=c.name;});
+/* 펼친 프로필 맵 (야성은 cat / bear 두 프로필) */
+var PROF={};
+Object.keys(SPECS).forEach(function(k){
+  var s=SPECS[k];
+  if(s.feral){
+    PROF[k+':cat']=Object.assign({},s.cat,{cls:s.cls,name:s.name,role:'근접 딜러',base:k,mode:'cat',note:s.cat.note});
+    PROF[k+':bear']=Object.assign({},s.bear,{cls:s.cls,name:s.name,role:'탱커',base:k,mode:'bear',note:s.bear.note});
+  } else {
+    PROF[k]=Object.assign({},s,{base:k});
+  }
+});
+var KIND={melee:'근접 적중',ranged:'원거리 적중',spell:'주문 적중'};
+
+/* 27특성 자동 매칭용: API classId → 직업 키 (클래식 직업 ID) + 한국어 직업명 fallback */
+var CLS_ID_TO_KEY={1:'warrior',2:'paladin',3:'hunter',4:'rogue',5:'priest',7:'shaman',8:'mage',9:'warlock',11:'druid'};
+var CLS_KO_TO_ID={'전사':'warrior','성기사':'paladin','사냥꾼':'hunter','도적':'rogue','사제':'priest','주술사':'shaman','흑마법사':'warlock','마법사':'mage','드루이드':'druid'};
+
+/* ---------- 실서버 API (Cloudflare Worker 프록시 → Battle.net API) ---------- */
+var API_BASE='https://looda-wow-raid-check-api.looda0608.workers.dev';
+var REGION='kr';
+var CONCURRENCY=3;
+var NAME_RE=/^[\p{L}\p{M}][\p{L}\p{M}'\-]{0,11}$/u;
+function fmtLogin(ms){
+  if(ms==null) return '—';
+  var t=Number(ms); if(!isFinite(t)) return '—';
+  if(t<1e12) t*=1000;
+  var d=new Date(t+9*3600*1000);
+  return pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())+' '+pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes());
+}
+var FETCH_TIMEOUT_MS=12000;
+function fetchOne(name,surname){
+  var url=API_BASE+'/api/char?region='+REGION+'&name='+encodeURIComponent(name)+'&surname='+encodeURIComponent(surname);
+  var ac=null, timer=null, opt={headers:{'Accept':'application/json'}};
+  if(typeof AbortController!=='undefined'){ ac=new AbortController(); opt.signal=ac.signal; timer=setTimeout(function(){ try{ ac.abort(); }catch(e){} }, FETCH_TIMEOUT_MS); }
+  function done(){ if(timer){ clearTimeout(timer); timer=null; } }
+  return fetch(url,opt).then(function(res){
+    done();
+    return res.text().then(function(txt){
+      var j=null; try{ j=JSON.parse(txt); }catch(e){}
+      if(res.ok && j && j.ok===true) return {ok:true, rec:j};
+      var err=(j&&j.error)||{};
+      var code=err.code||('http_'+res.status), msg=err.message||'';
+      if(code==='origin_not_allowed') msg='이 주소에서는 조회가 막혀 있어요 — loodatools.com 정식 페이지에서 열어 주세요.';
+      return {ok:false, code:code, status:res.status, message:msg, retryAfter:err.retryAfter||null};
+    });
+  }).catch(function(){
+    done();
+    var to=!!(ac && ac.signal && ac.signal.aborted);
+    return {ok:false, code: to?'timeout':'network_error', status:0, message: to?'응답이 너무 늦어요. 잠시 후 다시 시도하세요.':'네트워크 연결을 확인하고 다시 시도하세요.'};
+  });
+}
+
+/* ---------- 상태 ---------- */
+var state={mode:'basic',sb:true,filter:'all',feralRoles:{},manualSpec:{},results:[],gen:0};
+var custom={melee:null,spell:null,exp:null,def:null,crush:null};
+var CUSTOM_EL={melee:'cutMelee',spell:'cutSpell',exp:'cutExp',def:'cutDef',crush:'cutCrush'};
+var LS_KEY='wowRaidCheckCut.v1';
+var toastT=null;
+
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('on');
+  if(toastT) clearTimeout(toastT);
+  toastT=setTimeout(function(){ t.classList.remove('on'); }, 2400);
+}
+
+/* ---------- 이름 줄 파싱 ---------- */
+/* 한 줄 = 한 명. 채팅에서 긁어온 줄도 받는다:
+   '홍길동 성기사 탱' · '홍길동 성기사 (탱)' → 첫 두 단어(이름·성)만 사용
+   '1. 홍길동 성기사' · '- 홍길동 성기사' → 번호·글머리표 제거
+   '홍길동, 성기사' · '홍길동,성기사' · '홍길동 ; 성기사' · 탭 구분 · '홍길동-성기사' · '홍길동 - 성기사' → 모두 같은 결과 */
+function cleanToken(t){
+  return String(t).replace(/^[\(\[\{<「『"']+/,'').replace(/[\)\]\}>」』"':;,.!?~]+$/,'');
+}
+function parseNames(text){
+  var out=[],seen={},okCount=0,truncated=false;
+  var lines=String(text||'').split(/\r?\n/);
+  for(var i=0;i<lines.length;i++){
+    var raw=lines[i].trim();
+    var t=raw.normalize('NFC').replace(/\u00a0/g,' ');
+    if(!t) continue;
+    if(okCount>=30){ truncated=true; break; }
+    /* 번호·글머리표 제거: '1. ' · '1) ' · '- ' · '• ' */
+    t=t.replace(/^(?:[-•·*>]+|\d{1,2}[\.\)\]])\s*/,'').trim();
+    if(!t) continue;
+    var toks=[];
+    t.split(/[\s,;\/\uFF0C]+/).forEach(function(p){
+      var c=cleanToken(p); if(!c) return;
+      if(c.indexOf('-')>0 && c.indexOf('-')<c.length-1){ c.split('-').forEach(function(x){ var y=cleanToken(x); if(y) toks.push(y); }); }
+      else toks.push(c);
+    });
+    var valid=toks.filter(function(p){ return NAME_RE.test(p); });
+    if(valid.length<2){
+      out.push(toks.length<2 ? {raw:raw,err:true,why:'two'} : {raw:raw,err:true,why:'fmt'});
+      continue;
+    }
+    var name=valid[0], surname=valid[1];
+    var key=(name+'-'+surname).toLowerCase();
+    if(seen[key]) continue;
+    seen[key]=1; okCount++;
+    out.push({raw:raw,name:name,surname:surname,key:key,extra:valid.length>2?1:0});
+  }
+  return {items:out,truncated:truncated};
+}
+function updateLineCount(){
+  var parsed=parseNames($('namesIn').value);
+  var okN=0,errN=0,extN=0;
+  parsed.items.forEach(function(p){ if(p.err) errN++; else { okN++; if(p.extra) extN++; } });
+  var txt=okN+'명';
+  if(errN) txt+=' · 형식 오류 '+errN+'줄';
+  if(extN) txt+=' · 뒤 단어 무시 '+extN+'줄';
+  if(parsed.truncated) txt+=' · 30명까지만 검사';
+  txt+=' · 최대 30명';
+  $('lineCount').textContent=txt;
+}
+
+/* ---------- 기준컷 ---------- */
+function effectiveCut(){ return state.mode==='custom' ? custom : {melee:null,spell:null,exp:null,def:null,crush:null}; }
+function cutCap(row,cut){
+  if(row.kind==='melee' && cut.melee!=null) return cut.melee;
+  if(row.kind==='spell' && cut.spell!=null) return cut.spell;
+  return row.cap;
+}
+function cutLabel(){
+  if(state.mode!=='custom') return '27특성 캡';
+  var bits=[];
+  if(custom.melee!=null) bits.push('근접 '+fmt(custom.melee));
+  if(custom.spell!=null) bits.push('주문 '+fmt(custom.spell));
+  if(custom.exp!=null) bits.push('숙련 '+fmt(custom.exp));
+  if(custom.def!=null) bits.push('방숙 '+fmt(custom.def));
+  if(custom.crush!=null) bits.push('강타 '+fmt(custom.crush));
+  return bits.length ? '커스텀 컷 ('+bits.join(' · ')+')' : '커스텀 컷 (기본값)';
+}
+function readCustom(){
+  Object.keys(CUSTOM_EL).forEach(function(k){
+    var v=$(CUSTOM_EL[k]).value.trim();
+    var f=parseFloat(v);
+    custom[k]=(v!=='' && isFinite(f)) ? f : null;
+  });
+}
+function fillCustomInputs(){
+  Object.keys(CUSTOM_EL).forEach(function(k){ $(CUSTOM_EL[k]).value = custom[k]==null ? '' : custom[k]; });
+}
+
+/* ---------- 특성 판정 ---------- */
+/* 27특성 자동 매칭: API의 classId + 한국어 spec.name으로 정확히 찾는다 (spec.id 는 클래식 ID가 아님) */
+function findSpec(res){
+  var rec=res.rec;
+  var man=state.manualSpec[res.slug];
+  if(man && SPECS[man]) return man;
+  var cls=CLS_ID_TO_KEY[rec.char && rec.char.classId] || CLS_KO_TO_ID[rec.char && rec.char.className];
+  var nm=String((rec.spec && rec.spec.name) || '').trim();
+  if(cls && nm){
+    var hit=null;
+    Object.keys(SPECS).forEach(function(k){ if(SPECS[k].cls===cls && SPECS[k].name===nm) hit=k; });
+    return hit;
+  }
+  return null;
+}
+function specOptionsHtml(sel){
+  var h='<option value="">— 특성 고르세요 —</option>';
+  CLASSES.forEach(function(c){
+    h+='<optgroup label="'+esc(c.name)+'">';
+    c.specs.forEach(function(k){
+      h+='<option value="'+k+'"'+(sel===k?' selected':'')+'>'+esc(c.name)+' · '+esc(SPECS[k].name)+'</option>';
+    });
+    h+='</optgroup>';
+  });
+  return h;
+}
+
+function judge(res){
+  res.isFeral=false; res.feralRole=null; res.roleText=''; res.rright=''; res.copyLine='';
+  res.badge=''; res.badgeCls='muted'; res.checks=[]; res.gaps=[];
+  if(res.state==='loading'){ res.group='loading'; res.badge='⏳ 조회 중'; res.badgeCls='muted'; return res; }
+  if(res.state==='error'){
+    res.group='hidden'; res.badge='⚠️ 조회 오류'; res.badgeCls='warn';
+    res.checks=[{k:'err',cls:'warn',html:'조회 실패 — '+esc(res.errMsg||'잠시 후 다시 시도하세요')+' <i>'+esc(res.errCode||'')+'</i>'}];
+    res.copyLine='조회 오류'; return res;
+  }
+  if(res.kind==='inputerr'){
+    res.state='inputerr'; res.group='hidden';
+    res.badge='⚠️ 이름 확인'; res.badgeCls='warn';
+    var fmtMsg = res.why==='fmt' ? '이름·성은 한글·영문 1~12글자만 (첫 글자 뒤 최대 11글자)'
+      : (res.why==='api' ? '서버가 이 이름을 받지 않았어요 — 이름·성을 다시 확인해 주세요' : '이름과 성 두 단어만 적어 주세요 (예: 홍길동 성기사)');
+    res.checks=[{k:'fmt',cls:'warn',html:fmtMsg}];
+    return res;
+  }
+  var rec=res.rec;
+  if(!rec || rec.ok===false){
+    res.state='hidden'; res.group='hidden';
+    res.badge='🔒 비공개·로그아웃 필요'; res.badgeCls='muted';
+    res.checks=[{k:'404',cls:'muted',html:'10렙 미만 · 마지막 로그아웃 전 · 이름 변경 · 배틀넷 \'커뮤니티 사이트 및 앱\' 꺼짐 중 하나입니다 <i>HTTP 404</i>'}];
+    res.copyLine='비공개/로그아웃';
+    return res;
+  }
+  var ch=rec.char||{}, st=rec.stats||{};
+  res.rright=(typeof ch.level==='number' && isFinite(ch.level) && ch.level ? ch.level+'렙 · ' : '')+'로그아웃 '+fmtLogin(ch.lastLogin)+' KST';
+  var specKey=findSpec(res);
+  if(!specKey){
+    res.state='unknown'; res.group='hidden';
+    res.badge='⚠️ 특성 확인'; res.badgeCls='warn';
+    res.roleText=(ch.className||'')+' · '+(rec.spec && rec.spec.name ? rec.spec.name : '?');
+    res.checks=[{k:'spec',cls:'warn',html:'특성을 자동으로 맞추지 못했습니다 — 아래에서 직접 고르면 바로 판정합니다.'}];
+    res.copyLine='특성 확인 필요';
+    return res;
+  }
+  var feral = (specKey==='druid-feral');
+  var role = feral ? (state.feralRoles[res.slug]||'cat') : null;
+  var profKey = feral ? specKey+':'+role : specKey;
+  var p=PROF[profKey];
+  res.isFeral=feral; res.feralRole=role; res.prof=p; res.specKey=specKey;
+  res.roleText=CLSNAME[p.cls]+' · '+p.name+(feral?(role==='bear'?' (곰) 🐻':' (표범)'):'');
+
+  if(p.healer){
+    res.state='healer'; res.group='healer';
+    res.badge='➖ 힐러'; res.badgeCls='muted';
+    res.checks=[{k:'heal',cls:'muted',html:'판정 제외 — 적중 컷 없음 <i>치유량·마나 우선</i>'}];
+    res.copyLine='힐러(판정 제외)';
+    return res;
+  }
+  var hasAny=(st.melee_hit&&st.melee_hit.value!=null)||(st.ranged_hit&&st.ranged_hit.value!=null)||(st.spell_hit&&st.spell_hit.value!=null);
+  if(!hasAny){
+    res.state='nostat'; res.group='hidden';
+    res.badge='⚠️ 스탯 없음'; res.badgeCls='warn';
+    res.checks=[{k:'nostat',cls:'warn',html:'2026-11-05 이전 로그아웃 시트라 적중·방숙 값이 없습니다 — 게임에 한 번 접속 후 로그아웃하면 갱신됩니다'}];
+    res.copyLine='스탯 없음';
+    return res;
+  }
+
+  var cut=effectiveCut();
+  var rowChecks=[],tankChecks=[],expChecks=[],dwChecks=[];
+  var fails=[],overAny=false,gapBad=[],gapWarn=[],gapInfo=[],overDesc=[];
+  var defCap=440,def=0,dd=0,miss=0,total=0,crushCap=102.4,cd=0,expCap=0,ev=0,ed=0;
+
+  /* 적중 행 */
+  p.rows.forEach(function(row){
+    var raw = row.kind==='melee' ? st.melee_hit : (row.kind==='ranged' ? st.ranged_hit : st.spell_hit);
+    var val = raw && raw.value!=null ? raw.value : 0;
+    var cap = cutCap(row,cut);
+    var d = r2(val-cap);
+    var label=(row.threat?'위협 ':'')+KIND[row.kind];
+    var prefix=row.secondary?'보조 ':'';
+    var bp=pctOf(val,cap);
+    if(d < -0.005){
+      rowChecks.push({k:row.id,cls:'bad',pct:bp,html:prefix+label+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✗ '+fmt(-d)+'% 부족 <i>적중도 '+Math.round(-d*10)+' 부족</i>'});
+      fails.push({type:'row',id:row.id,label:label,val:val,cap:cap,d:d,pct:-d});
+      gapBad.push(prefix+label+' −'+fmt(-d)+'%');
+    } else if(d > 0.005){
+      rowChecks.push({k:row.id,cls:'warn',pct:bp,html:prefix+label+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% · 초과 +'+fmt(d)+'% (낭비) <i>적중도 '+Math.round(d*10)+'</i>'});
+      overAny=true;
+      gapWarn.push(prefix+label+' +'+fmt(d)+'% 초과');
+      overDesc.push(prefix+label+' '+fmt(val)+'/'+fmt(cap)+'% (+'+fmt(d)+'%)');
+    } else {
+      rowChecks.push({k:row.id,cls:'ok',pct:bp,html:prefix+label+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✓'});
+    }
+  });
+
+  /* 탱커: 방숙 440 · 강타 합산 102.4% */
+  if(p.tank){
+    var t=p.tank;
+    defCap = cut.def!=null ? cut.def : 440;
+    def = st.defense && st.defense.effective!=null ? st.defense.effective : 0;
+    dd = r2(def-defCap);
+    var critChance = Math.max(0, 5.6 - 0.04*Math.max(-300, def-300));
+    if(dd < -0.005){
+      var defNote = cut.def!=null ? ('공대장 컷 '+fmt(defCap)) : ('보스 치명타 '+fmt(critChance)+'% 남음');
+      tankChecks.push({k:'def',cls:'bad',pct:pctOf(def,defCap),html:'방숙 <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✗ '+fmt(-dd)+' 부족 <i>'+defNote+'</i>'});
+      fails.push({type:'def',diff:dd});
+      gapBad.push('방숙 −'+fmt(-dd));
+    } else {
+      tankChecks.push({k:'def',cls:'ok',pct:pctOf(def,defCap),html:'방숙 <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✓ <i>치명타 면역'+(dd>0.005?' · 여유 +'+fmt(dd):'')+'</i>'});
+    }
+    var dodge = st.dodge && st.dodge.value!=null ? st.dodge.value : 0;
+    /* 곰(t.skill 없음)은 무기 막기·방패 막기를 0으로 처리한다 (API에 값이 와도 합산하지 않음) */
+    var parry = t.skill && st.parry && st.parry.value!=null ? st.parry.value : 0;
+    var block = t.skill && st.block && st.block.value!=null ? st.block.value : 0;
+    var sbOn = !!(t.skill && state.sb);
+    var defBonus = 0.04*Math.max(-300, def-300);
+    miss = r2(5 + defBonus);
+    total = r2(miss + dodge + parry + block + (sbOn ? t.skill.bonus : 0));
+    crushCap = cut.crush!=null ? cut.crush : 102.4;
+    cd = r2(total-crushCap);
+    var cp0=pctOf(total,crushCap);
+    if(t.reachable){
+      var tag = t.skill ? (t.skill.name+' '+(sbOn?'ON':'OFF')) : '';
+      if(cd < -0.005){
+        tankChecks.push({k:'crush',cls:'bad',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✗ '+fmt(-cd)+'% 부족 <i>'+tag+'</i>'});
+        fails.push({type:'crush',diff:cd});
+        gapBad.push('강타 −'+fmt(-cd)+'%');
+      } else if(cd > 0.005){
+        tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>면역 · 여유 +'+fmt(cd)+'% · '+tag+'</i>'});
+      } else {
+        tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>면역 · '+tag+'</i>'});
+      }
+    } else {
+      var why = t.skill
+        ? (t.skill.name+(sbOn?' +'+t.skill.bonus+' 포함':' OFF'))
+        : ('곰은 무기 막기·방패 막기 0 처리');
+      tankChecks.push({k:'crush',cls:'warn',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% · 원리상 불가 <i>'+why+'</i>'});
+      gapInfo.push('강타 원리상 불가');
+    }
+  }
+
+  /* 숙련 */
+  if(p.exp){
+    expCap = cut.exp!=null ? cut.exp : p.exp;
+    ev = st.expertise!=null ? st.expertise : 0;
+    ed = r2(ev-expCap);
+    var ep=pctOf(ev,expCap);
+    if(ed < -0.005){
+      expChecks.push({k:'exp',cls:'bad',pct:ep,html:'숙련 <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✗ '+fmt(-ed)+'% 부족 <i>수치 '+Math.round(-ed*10)+' 부족'+(p.tankExpMax?' · 탱커 최대 '+p.tankExpMax+'%':'')+'</i>'});
+      fails.push({type:'exp',d:ed,pct:-ed});
+      gapBad.push('숙련 −'+fmt(-ed)+'%');
+    } else if(ed > 0.005){
+      expChecks.push({k:'exp',cls:'warn',pct:ep,html:'숙련 <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% · 초과 +'+fmt(ed)+'% (낭비)'});
+      overAny=true;
+      gapWarn.push('숙련 +'+fmt(ed)+'% 초과');
+      overDesc.push('숙련 '+fmt(ev)+'/'+fmt(expCap)+'% (+'+fmt(ed)+'%)');
+    } else {
+      expChecks.push({k:'exp',cls:'ok',pct:ep,html:'숙련 <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✓'+(p.tankExpMax?' <i>탱커 최대 '+p.tankExpMax+'%</i>':'')});
+    }
+  }
+
+  /* 쌍수 평타 27% — 참고(합격을 막지 않음) */
+  if(p.dw){
+    var dwRaw = st.off_hand_hit && st.off_hand_hit.value!=null ? st.off_hand_hit.value : (st.melee_hit && st.melee_hit.value!=null ? st.melee_hit.value : 0);
+    var dwd = r2(dwRaw - p.dw.cap);
+    var dp=pctOf(dwRaw,p.dw.cap);
+    if(dwd < -0.005){
+      dwChecks.push({k:'dw',cls:'info',pct:dp,html:'쌍수 평타 <b>'+fmt(dwRaw)+'</b>/'+p.dw.cap+'% <i>참고 · '+fmt(-dwd)+'% 부족 (우선순위 낮음)</i>'});
+    } else if(dwd > 0.005){
+      dwChecks.push({k:'dw',cls:'info',pct:dp,html:'쌍수 평타 <b>'+fmt(dwRaw)+'</b>/'+p.dw.cap+'% <i>참고 · 초과 +'+fmt(dwd)+'%</i>'});
+    } else {
+      dwChecks.push({k:'dw',cls:'info',pct:dp,html:'쌍수 평타 <b>'+fmt(dwRaw)+'</b>/'+p.dw.cap+'% <i>참고 ✓</i>'});
+    }
+  }
+
+  var rowFail=null,expFail=null,defFail=null,crushFail=null;
+  fails.forEach(function(x){
+    if(x.type==='row' && !rowFail) rowFail=x;
+    else if(x.type==='exp' && !expFail) expFail=x;
+    else if(x.type==='def' && !defFail) defFail=x;
+    else if(x.type==='crush' && !crushFail) crushFail=x;
+  });
+
+  if(fails.length){
+    res.state='short'; res.group='short'; res.badgeCls='bad';
+    if(rowFail) res.badge='❌ 부족 (−'+fmt(rowFail.pct)+'%)';
+    else if(expFail) res.badge='❌ 부족 (−'+fmt(expFail.pct)+'%)';
+    else if(defFail) res.badge='❌ 부족 (방숙 −'+fmt(-defFail.diff)+')';
+    else res.badge='❌ 부족 (강타 −'+fmt(-crushFail.diff)+'%)';
+    var parts=[res.roleText];
+    fails.forEach(function(x){
+      if(x.type==='row') parts.push(x.label+' '+fmt(x.val)+'/'+fmt(x.cap)+'% (−'+fmt(-x.d)+'%)');
+      else if(x.type==='exp') parts.push('숙련 '+fmt(ev)+'/'+fmt(expCap)+'% (−'+fmt(-x.d)+'%)');
+      else if(x.type==='def') parts.push('방숙 '+fmt(def)+'/'+fmt(defCap)+' (−'+fmt(-x.diff)+')');
+      else if(x.type==='crush') parts.push('강타 합산 '+fmt(total)+'/'+fmt(crushCap)+'% (−'+fmt(-x.diff)+'%)');
+    });
+    res.copyLine=parts.join(' · ');
+  } else if(overAny){
+    res.state='over'; res.group='pass'; res.badgeCls='over';
+    res.badge='✅ 초과(낭비)';
+    res.copyLine='초과(낭비)'+(overDesc.length?' · '+overDesc.join(' · '):'');
+  } else if(p.tank && !p.tank.reachable){
+    res.state='warnpass'; res.group='pass'; res.badgeCls='warn';
+    res.badge='⚠️ 합격(강타 불가)';
+    res.copyLine='합격(강타 불가) · 강타 합산 '+fmt(total)+'/'+fmt(crushCap)+'%';
+  } else {
+    res.state='ok'; res.group='pass'; res.badgeCls='ok';
+    res.badge='✅ 합격';
+    res.copyLine='합격';
+  }
+  res.gaps = res.state==='ok' ? []
+    : gapBad.map(function(g){ return {cls:'bad',text:g}; })
+      .concat(gapWarn.map(function(g){ return {cls:'warn',text:g}; }))
+      .concat(gapInfo.map(function(g){ return {cls:'warn',text:g}; }));
+  res.checks=tankChecks.concat(rowChecks,expChecks,dwChecks);
+  return res;
+}
+
+/* ---------- 렌더 ---------- */
+function rowHtml(r,idx){
+  if(!r._loaded){
+    return '<div class="rrow loading" role="listitem" data-slug="'+esc(r.slug||('line'+idx))+'" data-state="loading" data-group="loading">'
+      +'<div class="rhead"><span class="rbadge muted">⏳ 조회 중</span><span class="rname">'+esc(r.display)+'</span></div></div>';
+  }
+  var h='<div class="rrow" role="listitem" data-slug="'+esc(r.slug||('line'+idx))+'" data-state="'+r.state+'" data-group="'+r.group+'">';
+  h+='<div class="rhead"><span class="rbadge '+r.badgeCls+'">'+r.badge+'</span><span class="rname">'+esc(r.display)+'</span>';
+  if(r.roleText) h+='<span class="rmeta">'+esc(r.roleText)+'</span>';
+  if(r.rright) h+='<span class="rright">'+esc(r.rright)+'</span>';
+  h+='</div>';
+  if(r.gaps && r.gaps.length){
+    h+='<div class="rgap" aria-label="핵심 요약">'+r.gaps.map(function(g){ return '<span class="gchip '+g.cls+'">'+esc(g.text)+'</span>'; }).join('')+'</div>';
+  }
+  if(r.isFeral && r.feralRole){
+    h+='<div class="feraltog" role="group" aria-label="야성 역할">'
+      +'<span class="ftlab">야성 역할</span>'
+      +'<button type="button" class="fbtn" data-feral="cat" data-slug="'+esc(r.slug)+'" aria-pressed="'+(r.feralRole==='cat'?'true':'false')+'">'+(r.feralRole==='cat'?'✓ ':'')+'표범 딜러</button>'
+      +'<button type="button" class="fbtn" data-feral="bear" data-slug="'+esc(r.slug)+'" aria-pressed="'+(r.feralRole==='bear'?'true':'false')+'">'+(r.feralRole==='bear'?'✓ ':'')+'곰 탱커</button>'
+      +'<span class="fsel">✓ 선택됨: '+(r.feralRole==='bear'?'곰':'표범')+'</span></div>';
+  }
+  if(r.state==='unknown'){
+    h+='<div class="feraltog"><span class="ftlab">특성 직접 선택</span>'
+      +'<select class="specsel" data-specsel="'+esc(r.slug)+'" aria-label="특성 선택">'+specOptionsHtml(state.manualSpec[r.slug]||'')+'</select></div>';
+  }
+  if(r.state==='error'){
+    h+='<div class="feraltog"><button type="button" class="fbtn" data-retry="'+esc(r.slug)+'">↻ 다시 조회</button></div>';
+  }
+  h+='<div class="rchecks">'+r.checks.map(function(c){
+    var inner = c.pct==null ? c.html : '<span class="ct">'+c.html+'</span><span class="mbar" aria-hidden="true"><i style="width:'+c.pct+'%"></i></span>';
+    return '<span class="chk '+c.cls+'" data-k="'+c.k+'">'+inner+'</span>';
+  }).join('')+'</div>';
+  h+='</div>';
+  return h;
+}
+
+function renderAll(){
+  var counts={pass:0,short:0,healer:0,hidden:0};
+  var loading=0;
+  state.results.forEach(function(r){ if(r.state==='loading') loading++; else counts[r.group]=(counts[r.group]||0)+1; });
+  var hasAny=state.results.length>0;
+  $('summary').innerHTML = hasAny
+    ? (loading>0
+        ? '<span class="sok">조회 중… '+(state.results.length-loading)+'/'+state.results.length+'명</span>'
+        : '<span class="sok">합격 '+counts.pass+'</span> · <span class="sbad">부족 '+counts.short+'</span> · <span>힐러 '+counts.healer+'</span> · <span>비공개·오류 '+counts.hidden+'</span>')
+    : '';
+  $('filters').hidden=!hasAny;
+  var lab={all:'전체',pass:'합격',short:'부족',healer:'힐러',hidden:'비공개·오류'};
+  ['all','pass','short','healer','hidden'].forEach(function(k){
+    var el=$('f'+k.charAt(0).toUpperCase()+k.slice(1));
+    var n = k==='all' ? state.results.length : counts[k];
+    el.textContent=(state.filter===k?'✓ ':'')+lab[k]+' '+n;
+    el.setAttribute('aria-pressed', state.filter===k ? 'true' : 'false');
+  });
+  var html='';
+  if(!hasAny){
+    html='<div class="empty">아직 검사 전이에요 — 왼쪽(폰은 위)에서 이름을 붙여넣고 <b>스펙컷 검사</b>를 누르세요.</div>';
+  } else {
+    state.results.forEach(function(r,i){
+      if(state.filter!=='all' && r.group!==state.filter) return;
+      html+=rowHtml(r,i);
+    });
+    if(!html) html='<div class="empty">이 필터에 해당하는 캐릭터가 없어요.</div>';
+  }
+  $('resultList').innerHTML=html;
+  $('copyRow').hidden=!hasAny;
+  $('resHint').textContent = hasAny ? ('기준: '+cutLabel()+(loading>0?' · 조회 중…':' · 실서버 조회 완료')) : '아직 검사 전 — 공대원 이름을 넣고 [스펙컷 검사]를 눌러 주세요';
+}
+
+function rejudgeAll(){
+  state.results.forEach(function(r){ judge(r); });
+  renderAll();
+}
+
+function applyFetch(r,out){
+  if(out.ok){ r.rec=out.rec; return; }
+  if(out.code==='character_not_found'){ r.rec={ok:false,error:{code:'character_not_found'}}; return; }
+  if(out.code==='bad_request'){ r.kind='inputerr'; r.why='api'; r.rec=null; return; }
+  r.state='error'; r.errCode=out.code; r.errMsg=out.message||('HTTP '+out.status); r.rec=null;
+}
+function loadRows(list, gen){
+  var idx=0, active=0, closed=false;
+  function maybeDone(){
+    if(gen!==state.gen) return;
+    if(idx>=list.length && active===0 && !closed){ closed=true; $('resultList').dataset.done='1'; renderAll(); }
+  }
+  function pump(){
+    if(gen!==state.gen) return;
+    if(idx>=list.length){ maybeDone(); return; }
+    var r=list[idx++]; active++;
+    fetchOne(r.name, r.surname).then(function(out){
+      if(gen!==state.gen) return;
+      active--;
+      applyFetch(r,out); r._loaded=true; if(r.state==='loading') r.state=''; judge(r); renderAll();
+      pump(); maybeDone();
+    });
+  }
+  for(var k=0;k<CONCURRENCY && k<list.length;k++) pump();
+  maybeDone();
+}
+function retryRow(slug){
+  var r=null; state.results.forEach(function(x){ if(x.slug===slug) r=x; });
+  if(!r || r.kind!=='char') return;
+  r._loaded=false; r.rec=null; r.errCode=null; r.errMsg=null; r.state='loading'; r.group='loading';
+  $('resultList').dataset.done='0';
+  renderAll();
+  loadRows([r], state.gen);
+}
+function scrollResultIntoView(){
+  try{
+    if(window.matchMedia && window.matchMedia('(max-width:999px)').matches){
+      var el=$('result');
+      if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }catch(e){}
+}
+function runCheck(){
+  var gen=++state.gen;
+  var parsed=parseNames($('namesIn').value).items;
+  state.results=parsed.map(function(p){
+    var key=p.err ? null : p.key;
+    var res={
+      slug:key,
+      display: p.err ? p.raw : (p.name+' '+p.surname),
+      name: p.err ? null : p.name,
+      surname: p.err ? null : p.surname,
+      why: p.err ? p.why : null,
+      kind: p.err ? 'inputerr' : 'char',
+      rec: null,
+      _loaded: p.err ? true : false,
+      state: p.err ? 'inputerr' : 'loading',
+      group: p.err ? 'hidden' : 'loading'
+    };
+    judge(res);
+    return res;
+  });
+  $('resultList').dataset.done='0';
+  renderAll();
+  var todo=state.results.filter(function(r){ return r.kind==='char' && !r._loaded; });
+  if(!todo.length){ $('resultList').dataset.done='1'; scrollResultIntoView(); return; }
+  loadRows(todo, gen);
+  scrollResultIntoView();
+}
+
+/* ---------- 기준컷 모드 ---------- */
+function setMode(m){
+  state.mode = (m==='custom') ? 'custom' : 'basic';
+  var isC=state.mode==='custom';
+  $('cutBasic').setAttribute('aria-pressed', isC?'false':'true');
+  $('cutCustom').setAttribute('aria-pressed', isC?'true':'false');
+  $('cutBasic').textContent=(isC?'':'✓ ')+'기본 — 27특성 캡';
+  $('cutCustom').textContent=(isC?'✓ ':'')+'커스텀 컷';
+  $('cutBadge').textContent = isC ? '✓ 선택됨: 커스텀 컷' : '✓ 선택됨: 기본 27특성 캡';
+  $('customArea').hidden = !isC;
+  rejudgeAll();
+}
+
+/* ---------- 저장/불러오기/초기화 ---------- */
+function saveCut(){
+  var data={mode:state.mode,melee:custom.melee,spell:custom.spell,exp:custom.exp,def:custom.def,crush:custom.crush};
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+    toast('공대 컷 저장됨 — 다음에 [불러오기]');
+  }catch(e){
+    toast('이 브라우저에서는 저장할 수 없어요');
+  }
+}
+function loadCut(){
+  var raw=null;
+  try{ raw=localStorage.getItem(LS_KEY); }catch(e){}
+  if(!raw){ toast('저장된 공대 컷이 없어요'); return; }
+  try{
+    var d=JSON.parse(raw)||{};
+    ['melee','spell','exp','def','crush'].forEach(function(k){ custom[k]=(typeof d[k]==='number' && isFinite(d[k])) ? d[k] : null; });
+    fillCustomInputs();
+    setMode(d.mode==='custom' ? 'custom' : 'basic');
+    toast('저장한 공대 컷을 불러왔어요');
+  }catch(e){
+    toast('저장된 값을 읽지 못했어요');
+  }
+}
+function resetCut(){
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  custom={melee:null,spell:null,exp:null,def:null,crush:null};
+  fillCustomInputs();
+  setMode('basic');
+  toast('초기화됨 — 기본 27특성 캡');
+}
+
+/* ---------- 복사 ---------- */
+function buildCopyText(){
+  var lines=[];
+  var counts={pass:0,short:0,healer:0,hidden:0};
+  lines.push('📋 공대 스펙컷 판정 · 기준: '+cutLabel()+' · '+nowStamp());
+  state.results.forEach(function(r){
+    counts[r.group]++;
+    if(r.state==='short') lines.push('❌ '+r.display+' — '+r.copyLine);
+    else if(r.state==='over') lines.push('⚠️ '+r.display+' — '+r.copyLine);
+    else if(r.state==='warnpass') lines.push('⚠️ '+r.display+' — '+r.copyLine);
+    else if(r.state==='hidden') lines.push('🔒 '+r.display+' — 비공개/로그아웃');
+    else if(r.state==='nostat') lines.push('⚠️ '+r.display+' — 스탯 없음');
+    else if(r.state==='unknown') lines.push('⚠️ '+r.display+' — 특성 확인 필요');
+    else if(r.state==='inputerr') lines.push('⚠️ '+r.display+' — 이름 확인 (이름 성 두 단어)');
+    else if(r.state==='error') lines.push('⚠️ '+r.display+' — 조회 오류');
+    else if(r.state==='loading') lines.push('⏳ '+r.display+' — 조회 중');
+  });
+  lines.push('합격 '+counts.pass+' · 부족 '+counts.short+' · 힐러 '+counts.healer+' · 비공개·오류 '+counts.hidden);
+  return lines.join('\n');
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function doCopy(){
+  if(!state.results.length){ toast('먼저 [스펙컷 검사]를 실행하세요'); return; }
+  var text=buildCopyText();
+  window.__lastCopyText=text;
+  function done(ok){ toast(ok ? '복사됨 — 디코·공대챗에 붙여넣으세요' : '복사 실패 — 브라우저가 막았어요'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+/* ---------- 방패 막기 토글 라벨 ---------- */
+function syncSbLabel(){
+  $('sbLab').textContent = $('sbIn').checked
+    ? '탱커 방패 막기 기술 ON — 전사 방패 막기 +75% · 성기사 신성한 방패 +30% (사용 가정)'
+    : '탱커 방패 막기 기술 OFF — 방패 막기 기술 보너스 0으로 판정 (전사·성기사 강타 합산에서 제외)';
+}
+
+/* ---------- 이벤트 ---------- */
+$('namesIn').addEventListener('input', updateLineCount);
+$('namesIn').addEventListener('keydown', function(e){
+  if(e.key!=='Enter') return;
+  if(e.isComposing || e.keyCode===229) return;   /* 한글 IME 조합 확정 Enter는 무시 */
+  if(e.ctrlKey || e.metaKey){ e.preventDefault(); runCheck(); return; }
+  if(e.shiftKey) return;
+  var v=$('namesIn').value.replace(/\s+$/,'');
+  if(v && v.indexOf('\n')<0){ e.preventDefault(); runCheck(); }   /* 한 명만 넣었으면 Enter=검사 */
+});
+$('clearBtn').addEventListener('click', function(){
+  state.gen++;
+  $('namesIn').value='';
+  state.results=[]; state.filter='all';
+  updateLineCount();
+  $('resultList').dataset.done='1';
+  renderAll();
+});
+$('checkBtn').addEventListener('click', function(){ runCheck(); });
+$('cutBasic').addEventListener('click', function(){ setMode('basic'); });
+$('cutCustom').addEventListener('click', function(){ setMode('custom'); });
+Object.keys(CUSTOM_EL).forEach(function(k){
+  var el=$(CUSTOM_EL[k]);
+  function h(){ if(state.mode!=='custom') return; readCustom(); rejudgeAll(); }
+  el.addEventListener('input', h);
+  el.addEventListener('change', h);
+});
+$('saveBtn').addEventListener('click', saveCut);
+$('loadBtn').addEventListener('click', loadCut);
+$('resetBtn').addEventListener('click', resetCut);
+$('sbIn').addEventListener('change', function(){ state.sb=$('sbIn').checked; syncSbLabel(); rejudgeAll(); });
+$('filters').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-filter]') : null;
+  if(!b) return;
+  state.filter=b.getAttribute('data-filter');
+  renderAll();
+});
+$('resultList').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-feral]') : null;
+  if(b){
+    var slug=b.getAttribute('data-slug');
+    state.feralRoles[slug]=b.getAttribute('data-feral');
+    rejudgeAll();
+    return;
+  }
+  var rt=e.target.closest ? e.target.closest('[data-retry]') : null;
+  if(rt){ retryRow(rt.getAttribute('data-retry')); }
+});
+$('resultList').addEventListener('change', function(e){
+  var s=e.target.closest ? e.target.closest('[data-specsel]') : null;
+  if(!s) return;
+  var slug=s.getAttribute('data-specsel');
+  if(s.value){ state.manualSpec[slug]=s.value; } else { delete state.manualSpec[slug]; }
+  rejudgeAll();
+});
+$('copyBtn').addEventListener('click', doCopy);
+
+/* ---------- 시작 ---------- */
+updateLineCount();
+syncSbLabel();
+setMode('basic');
+})();
+</script>
+</body>
+</html>
