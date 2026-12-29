@@ -170,6 +170,23 @@ footer{font-size:10.8px;color:var(--muted);text-align:center;line-height:1.6;mar
   .rchecks{font-size:11.6px}
 }
 
+.flab{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 3px}
+.flab>label:first-child{display:block;font-size:11.5px;color:var(--acc2);font-weight:800;line-height:1.3;margin:0;min-width:0}
+.field label.cutsw{display:inline-flex;align-items:center;gap:3px;margin:0;font-size:10.8px;font-weight:900;color:var(--acc2);cursor:pointer;white-space:nowrap;flex:0 0 auto;line-height:1.2;padding:2px 0}
+.field label.cutsw input{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;padding:0;border:2px solid var(--line2);border-radius:4px;background:#0b1117;cursor:pointer;position:relative;flex:0 0 auto;min-width:0}
+.field label.cutsw input:checked{background:var(--ok);border-color:var(--ok)}
+.field label.cutsw input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #08111a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.field label.cutsw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.field.off .flab>label:first-child{color:var(--muted)}
+.field.off label.cutsw{color:var(--muted)}
+.field input:disabled{opacity:.42;border-color:#8b96a3;background:#d8dee6;color:#4a5560;-webkit-text-fill-color:#4a5560;cursor:not-allowed}
+.cutnone{font-size:11.8px;font-weight:900;color:#ffd28a;background:rgba(240,179,77,.12);border:1px solid #5a4a21;border-radius:9px;padding:6px 8px;margin:6px 0 0;line-height:1.45}
+@media (max-width:640px){
+  .field label.cutsw{padding:4px 0}
+  .field label.cutsw input{width:18px;height:18px}
+  .field label.cutsw input:checked::after{left:5px;top:2px}
+}
+
 .topnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
 .topnav .sp{flex:1 1 auto}
 .nl{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;text-decoration:none;color:var(--acc2);
@@ -238,13 +255,14 @@ footer a{color:#a9d3f7;margin:0 4px}
       </div>
       <div id="customArea" hidden>
         <div class="grid2">
-          <div class="field"><label for="cutMelee">근접 적중 %</label><input id="cutMelee" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 8"></div>
-          <div class="field"><label for="cutSpell">주문 적중 %</label><input id="cutSpell" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 17"></div>
-          <div class="field"><label for="cutExp">숙련 %</label><input id="cutExp" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 6.5"></div>
-          <div class="field"><label for="cutDef">방숙</label><input id="cutDef" type="number" inputmode="numeric" step="1" min="0" max="999" placeholder="기본 440"></div>
-          <div class="field span2"><label for="cutCrush">강타 합산 %</label><input id="cutCrush" type="number" inputmode="decimal" step="0.1" min="0" max="200" placeholder="기본 102.4"></div>
+          <div class="field"><div class="flab"><label for="cutMelee">근접 적중 %</label><label class="cutsw"><input type="checkbox" id="enMelee" data-k="melee" checked aria-label="근접 적중 % 검사 ON/OFF"><span>검사</span></label></div><input id="cutMelee" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 8"></div>
+          <div class="field"><div class="flab"><label for="cutSpell">주문 적중 %</label><label class="cutsw"><input type="checkbox" id="enSpell" data-k="spell" checked aria-label="주문 적중 % 검사 ON/OFF"><span>검사</span></label></div><input id="cutSpell" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 17"></div>
+          <div class="field"><div class="flab"><label for="cutExp">숙련 %</label><label class="cutsw"><input type="checkbox" id="enExp" data-k="exp" checked aria-label="숙련 % 검사 ON/OFF"><span>검사</span></label></div><input id="cutExp" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="기본 6.5"></div>
+          <div class="field"><div class="flab"><label for="cutDef">방숙</label><label class="cutsw"><input type="checkbox" id="enDef" data-k="def" checked aria-label="방숙 검사 ON/OFF"><span>검사</span></label></div><input id="cutDef" type="number" inputmode="numeric" step="1" min="0" max="999" placeholder="기본 440"></div>
+          <div class="field span2"><div class="flab"><label for="cutCrush">강타 합산 %</label><label class="cutsw"><input type="checkbox" id="enCrush" data-k="crush" checked aria-label="강타 합산 % 검사 ON/OFF"><span>검사</span></label></div><input id="cutCrush" type="number" inputmode="decimal" step="0.1" min="0" max="200" placeholder="기본 102.4"></div>
         </div>
-        <p class="note">빈칸은 그 특성의 <b>기본 캡</b>을 씁니다. 숫자를 바꾸면 결과가 <b>즉시</b> 다시 판정됩니다. (원거리 적중은 기본 8% 유지)</p>
+        <p class="note" id="cutNote">빈칸은 <b>기본 캡</b>을 씁니다. 체크를 끄면 해당 항목은 <b>판정·낭비 계산</b>에서 빠집니다.</p>
+        <p class="cutnone" id="cutNoneMsg" hidden>검사 항목 없음 — 모든 항목의 체크를 껐습니다. 하나 이상 체크하면 다시 판정합니다.</p>
       </div>
       <div class="btnrow">
         <button class="btn" id="saveBtn" type="button">내 공대 컷 저장</button>
@@ -544,6 +562,9 @@ function fetchOne(name,surname){
 var state={mode:'basic',sb:true,filter:'all',feralRoles:{},manualSpec:{},results:[],gen:0};
 var custom={melee:null,spell:null,exp:null,def:null,crush:null};
 var CUSTOM_EL={melee:'cutMelee',spell:'cutSpell',exp:'cutExp',def:'cutDef',crush:'cutCrush'};
+var CUTKEYS=['melee','spell','exp','def','crush'];
+var cutEn={melee:true,spell:true,exp:true,def:true,crush:true};
+var CUTEN_EL={melee:'enMelee',spell:'enSpell',exp:'enExp',def:'enDef',crush:'enCrush'};
 var LS_KEY='wowRaidCheckCut.v1';
 var toastT=null;
 
@@ -604,7 +625,14 @@ function updateLineCount(){
 }
 
 /* ---------- 기준컷 ---------- */
-function effectiveCut(){ return state.mode==='custom' ? custom : {melee:null,spell:null,exp:null,def:null,crush:null}; }
+function allCutOn(){ return {melee:true,spell:true,exp:true,def:true,crush:true}; }
+function anyCutOn(){ return !!(cutEn.melee||cutEn.spell||cutEn.exp||cutEn.def||cutEn.crush); }
+function effectiveCut(){
+  if(state.mode!=='custom') return {melee:null,spell:null,exp:null,def:null,crush:null,en:allCutOn()};
+  var c={melee:custom.melee,spell:custom.spell,exp:custom.exp,def:custom.def,crush:custom.crush,en:{}};
+  CUTKEYS.forEach(function(k){ c.en[k]=!!cutEn[k]; });
+  return c;
+}
 function cutCap(row,cut){
   if(row.kind==='melee' && cut.melee!=null) return cut.melee;
   if(row.kind==='spell' && cut.spell!=null) return cut.spell;
@@ -612,13 +640,16 @@ function cutCap(row,cut){
 }
 function cutLabel(){
   if(state.mode!=='custom') return '27특성 캡';
-  var bits=[];
-  if(custom.melee!=null) bits.push('근접 '+fmt(custom.melee));
-  if(custom.spell!=null) bits.push('주문 '+fmt(custom.spell));
-  if(custom.exp!=null) bits.push('숙련 '+fmt(custom.exp));
-  if(custom.def!=null) bits.push('방숙 '+fmt(custom.def));
-  if(custom.crush!=null) bits.push('강타 '+fmt(custom.crush));
-  return bits.length ? '커스텀 컷 ('+bits.join(' · ')+')' : '커스텀 컷 (기본값)';
+  var bits=[],off=[];
+  var L={melee:'근접',spell:'주문',exp:'숙련',def:'방숙',crush:'강타'};
+  CUTKEYS.forEach(function(k){
+    if(!cutEn[k]){ off.push(L[k]); return; }
+    if(custom[k]!=null) bits.push(L[k]+' '+fmt(custom[k]));
+  });
+  if(off.length===CUTKEYS.length) return '커스텀 컷 (검사 항목 없음)';
+  var s='커스텀 컷 ('+(bits.length?bits.join(' · '):'기본값');
+  if(off.length) s+=(bits.length?' · ':'')+'제외: '+off.join('·');
+  return s+')';
 }
 function readCustom(){
   Object.keys(CUSTOM_EL).forEach(function(k){
@@ -629,6 +660,16 @@ function readCustom(){
 }
 function fillCustomInputs(){
   Object.keys(CUSTOM_EL).forEach(function(k){ $(CUSTOM_EL[k]).value = custom[k]==null ? '' : custom[k]; });
+}
+function syncCutEn(){
+  CUTKEYS.forEach(function(k){
+    var cb=$(CUTEN_EL[k]), inp=$(CUSTOM_EL[k]);
+    cb.checked=!!cutEn[k];
+    inp.disabled=!cutEn[k];
+    var fld=inp.closest ? inp.closest('.field') : null;
+    if(fld) fld.classList.toggle('off', !cutEn[k]);
+  });
+  var nm=$('cutNoneMsg'); if(nm) nm.hidden=anyCutOn();
 }
 
 /* ---------- 특성 판정 ---------- */
@@ -718,12 +759,28 @@ function judge(res){
   }
 
   var cut=effectiveCut();
+  var en=cut.en;
+  var anyToggle=!!(en.melee||en.spell||en.exp||en.def||en.crush);
+  var activeChecks=0;
+  (p.rows||[]).forEach(function(row){ if(row.kind==='melee' ? en.melee : (row.kind==='spell' ? en.spell : true)) activeChecks++; });
+  if(p.tank && (en.def || en.crush)) activeChecks++;
+  if(p.exp && en.exp) activeChecks++;
+  if(!anyToggle || !activeChecks){
+    res.state='nocut'; res.group='nocut';
+    res.badge='➖ 검사 항목 없음'; res.badgeCls='muted';
+    res.checks=[{k:'nocut',cls:'muted',html:'검사 항목 없음 — 커스텀 컷에서 검사할 항목을 하나 이상 켜세요'}];
+    res.copyLine='검사 항목 없음';
+    res.gaps=[];
+    return res;
+  }
   var rowChecks=[],tankChecks=[],expChecks=[],dwChecks=[];
   var fails=[],overAny=false,gapBad=[],gapWarn=[],gapInfo=[],overDesc=[];
   var defCap=440,def=0,dd=0,miss=0,total=0,crushCap=102.4,cd=0,expCap=0,ev=0,ed=0;
 
   /* 적중 행 */
   p.rows.forEach(function(row){
+    if(row.kind==='melee' && !en.melee) return;
+    if(row.kind==='spell' && !en.spell) return;
     var raw = row.kind==='melee' ? st.melee_hit : (row.kind==='ranged' ? st.ranged_hit : st.spell_hit);
     var val = raw && raw.value!=null ? raw.value : 0;
     var cap = cutCap(row,cut);
@@ -745,54 +802,58 @@ function judge(res){
     }
   });
 
-  /* 탱커: 방숙 440 · 강타 합산 102.4% */
+  /* 탱커: 방숙 440 · 강타 합산 102.4% (항목별 검사 ON/OFF) */
   if(p.tank){
     var t=p.tank;
     defCap = cut.def!=null ? cut.def : 440;
     def = st.defense && st.defense.effective!=null ? st.defense.effective : 0;
     dd = r2(def-defCap);
     var critChance = Math.max(0, 5.6 - 0.04*Math.max(-300, def-300));
-    if(dd < -0.005){
-      var defNote = cut.def!=null ? ('공대장 컷 '+fmt(defCap)) : ('보스 치명타 '+fmt(critChance)+'% 남음');
-      tankChecks.push({k:'def',cls:'bad',pct:pctOf(def,defCap),html:'방숙 <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✗ '+fmt(-dd)+' 부족 <i>'+defNote+'</i>'});
-      fails.push({type:'def',diff:dd});
-      gapBad.push('방숙 −'+fmt(-dd));
-    } else {
-      tankChecks.push({k:'def',cls:'ok',pct:pctOf(def,defCap),html:'방숙 <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✓ <i>치명타 면역'+(dd>0.005?' · 여유 +'+fmt(dd):'')+'</i>'});
-    }
-    var dodge = st.dodge && st.dodge.value!=null ? st.dodge.value : 0;
-    /* 곰(t.skill 없음)은 무기 막기·방패 막기를 0으로 처리한다 (API에 값이 와도 합산하지 않음) */
-    var parry = t.skill && st.parry && st.parry.value!=null ? st.parry.value : 0;
-    var block = t.skill && st.block && st.block.value!=null ? st.block.value : 0;
-    var sbOn = !!(t.skill && state.sb);
-    var defBonus = 0.04*Math.max(-300, def-300);
-    miss = r2(5 + defBonus);
-    total = r2(miss + dodge + parry + block + (sbOn ? t.skill.bonus : 0));
-    crushCap = cut.crush!=null ? cut.crush : 102.4;
-    cd = r2(total-crushCap);
-    var cp0=pctOf(total,crushCap);
-    if(t.reachable){
-      var tag = t.skill ? (t.skill.name+' '+(sbOn?'ON':'OFF')) : '';
-      if(cd < -0.005){
-        tankChecks.push({k:'crush',cls:'bad',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✗ '+fmt(-cd)+'% 부족 <i>'+tag+'</i>'});
-        fails.push({type:'crush',diff:cd});
-        gapBad.push('강타 −'+fmt(-cd)+'%');
-      } else if(cd > 0.005){
-        tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>면역 · 여유 +'+fmt(cd)+'% · '+tag+'</i>'});
+    if(en.def){
+      if(dd < -0.005){
+        var defNote = cut.def!=null ? ('공대장 컷 '+fmt(defCap)) : ('보스 치명타 '+fmt(critChance)+'% 남음');
+        tankChecks.push({k:'def',cls:'bad',pct:pctOf(def,defCap),html:'방숙 <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✗ '+fmt(-dd)+' 부족 <i>'+defNote+'</i>'});
+        fails.push({type:'def',diff:dd});
+        gapBad.push('방숙 −'+fmt(-dd));
       } else {
-        tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>면역 · '+tag+'</i>'});
+        tankChecks.push({k:'def',cls:'ok',pct:pctOf(def,defCap),html:'방숙 <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✓ <i>치명타 면역'+(dd>0.005?' · 여유 +'+fmt(dd):'')+'</i>'});
       }
-    } else {
-      var why = t.skill
-        ? (t.skill.name+(sbOn?' +'+t.skill.bonus+' 포함':' OFF'))
-        : ('곰은 무기 막기·방패 막기 0 처리');
-      tankChecks.push({k:'crush',cls:'warn',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% · 원리상 불가 <i>'+why+'</i>'});
-      gapInfo.push('강타 원리상 불가');
+    }
+    if(en.crush){
+      var dodge = st.dodge && st.dodge.value!=null ? st.dodge.value : 0;
+      /* 곰(t.skill 없음)은 무기 막기·방패 막기를 0으로 처리한다 (API에 값이 와도 합산하지 않음) */
+      var parry = t.skill && st.parry && st.parry.value!=null ? st.parry.value : 0;
+      var block = t.skill && st.block && st.block.value!=null ? st.block.value : 0;
+      var sbOn = !!(t.skill && state.sb);
+      var defBonus = 0.04*Math.max(-300, def-300);
+      miss = r2(5 + defBonus);
+      total = r2(miss + dodge + parry + block + (sbOn ? t.skill.bonus : 0));
+      crushCap = cut.crush!=null ? cut.crush : 102.4;
+      cd = r2(total-crushCap);
+      var cp0=pctOf(total,crushCap);
+      if(t.reachable){
+        var tag = t.skill ? (t.skill.name+' '+(sbOn?'ON':'OFF')) : '';
+        if(cd < -0.005){
+          tankChecks.push({k:'crush',cls:'bad',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✗ '+fmt(-cd)+'% 부족 <i>'+tag+'</i>'});
+          fails.push({type:'crush',diff:cd});
+          gapBad.push('강타 −'+fmt(-cd)+'%');
+        } else if(cd > 0.005){
+          tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>면역 · 여유 +'+fmt(cd)+'% · '+tag+'</i>'});
+        } else {
+          tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>면역 · '+tag+'</i>'});
+        }
+      } else {
+        var why = t.skill
+          ? (t.skill.name+(sbOn?' +'+t.skill.bonus+' 포함':' OFF'))
+          : ('곰은 무기 막기·방패 막기 0 처리');
+        tankChecks.push({k:'crush',cls:'warn',pct:cp0,html:'강타 합산 <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% · 원리상 불가 <i>'+why+'</i>'});
+        gapInfo.push('강타 원리상 불가');
+      }
     }
   }
 
   /* 숙련 */
-  if(p.exp){
+  if(p.exp && en.exp){
     expCap = cut.exp!=null ? cut.exp : p.exp;
     ev = st.expertise!=null ? st.expertise : 0;
     ed = r2(ev-expCap);
@@ -811,8 +872,8 @@ function judge(res){
     }
   }
 
-  /* 쌍수 평타 27% — 참고(합격을 막지 않음) */
-  if(p.dw){
+  /* 쌍수 평타 27% — 참고(합격을 막지 않음) · 근접 적중 검사 OFF면 함께 숨김 */
+  if(p.dw && en.melee){
     var dwRaw = st.off_hand_hit && st.off_hand_hit.value!=null ? st.off_hand_hit.value : (st.melee_hit && st.melee_hit.value!=null ? st.melee_hit.value : 0);
     var dwd = r2(dwRaw - p.dw.cap);
     var dp=pctOf(dwRaw,p.dw.cap);
@@ -851,7 +912,7 @@ function judge(res){
     res.state='over'; res.group='pass'; res.badgeCls='over';
     res.badge='✅ 초과(낭비)';
     res.copyLine='초과(낭비)'+(overDesc.length?' · '+overDesc.join(' · '):'');
-  } else if(p.tank && !p.tank.reachable){
+  } else if(p.tank && !p.tank.reachable && en.crush){
     res.state='warnpass'; res.group='pass'; res.badgeCls='warn';
     res.badge='⚠️ 합격(강타 불가)';
     res.copyLine='합격(강타 불가) · 강타 합산 '+fmt(total)+'/'+fmt(crushCap)+'%';
@@ -905,14 +966,17 @@ function rowHtml(r,idx){
 }
 
 function renderAll(){
-  var counts={pass:0,short:0,healer:0,hidden:0};
+  var counts={pass:0,short:0,healer:0,hidden:0,nocut:0};
   var loading=0;
   state.results.forEach(function(r){ if(r.state==='loading') loading++; else counts[r.group]=(counts[r.group]||0)+1; });
   var hasAny=state.results.length>0;
+  var noToggle = state.mode==='custom' && !anyCutOn();
   $('summary').innerHTML = hasAny
-    ? (loading>0
-        ? '<span class="sok">조회 중… '+(state.results.length-loading)+'/'+state.results.length+'명</span>'
-        : '<span class="sok">합격 '+counts.pass+'</span> · <span class="sbad">부족 '+counts.short+'</span> · <span>힐러 '+counts.healer+'</span> · <span>비공개·오류 '+counts.hidden+'</span>')
+    ? (noToggle
+        ? '<span class="sbad">검사 항목 없음</span> — 커스텀 컷에서 검사할 항목을 하나 이상 체크하세요'
+        : (loading>0
+            ? '<span class="sok">조회 중… '+(state.results.length-loading)+'/'+state.results.length+'명</span>'
+            : '<span class="sok">합격 '+counts.pass+'</span> · <span class="sbad">부족 '+counts.short+'</span> · <span>힐러 '+counts.healer+'</span> · <span>비공개·오류 '+counts.hidden+'</span>'+(counts.nocut?' · <span>검사 항목 없음 '+counts.nocut+'</span>':'')))
     : '';
   $('filters').hidden=!hasAny;
   var lab={all:'전체',pass:'합격',short:'부족',healer:'힐러',hidden:'비공개·오류'};
@@ -1027,7 +1091,7 @@ function setMode(m){
 
 /* ---------- 저장/불러오기/초기화 ---------- */
 function saveCut(){
-  var data={mode:state.mode,melee:custom.melee,spell:custom.spell,exp:custom.exp,def:custom.def,crush:custom.crush};
+  var data={mode:state.mode,melee:custom.melee,spell:custom.spell,exp:custom.exp,def:custom.def,crush:custom.crush,cutEn:{melee:!!cutEn.melee,spell:!!cutEn.spell,exp:!!cutEn.exp,def:!!cutEn.def,crush:!!cutEn.crush}};
   try{
     localStorage.setItem(LS_KEY, JSON.stringify(data));
     toast('공대 컷 저장됨 — 다음에 [불러오기]');
@@ -1041,8 +1105,11 @@ function loadCut(){
   if(!raw){ toast('저장된 공대 컷이 없어요'); return; }
   try{
     var d=JSON.parse(raw)||{};
-    ['melee','spell','exp','def','crush'].forEach(function(k){ custom[k]=(typeof d[k]==='number' && isFinite(d[k])) ? d[k] : null; });
+    CUTKEYS.forEach(function(k){ custom[k]=(typeof d[k]==='number' && isFinite(d[k])) ? d[k] : null; });
+    var de=(d.cutEn && typeof d.cutEn==='object') ? d.cutEn : null;
+    CUTKEYS.forEach(function(k){ cutEn[k]=!(de && de[k]===false); });
     fillCustomInputs();
+    syncCutEn();
     setMode(d.mode==='custom' ? 'custom' : 'basic');
     toast('저장한 공대 컷을 불러왔어요');
   }catch(e){
@@ -1052,7 +1119,9 @@ function loadCut(){
 function resetCut(){
   try{ localStorage.removeItem(LS_KEY); }catch(e){}
   custom={melee:null,spell:null,exp:null,def:null,crush:null};
+  cutEn=allCutOn();
   fillCustomInputs();
+  syncCutEn();
   setMode('basic');
   toast('초기화됨 — 기본 27특성 캡');
 }
@@ -1060,7 +1129,7 @@ function resetCut(){
 /* ---------- 복사 ---------- */
 function buildCopyText(){
   var lines=[];
-  var counts={pass:0,short:0,healer:0,hidden:0};
+  var counts={pass:0,short:0,healer:0,hidden:0,nocut:0};
   lines.push('📋 공대 스펙컷 판정 · 기준: '+cutLabel()+' · '+nowStamp());
   state.results.forEach(function(r){
     counts[r.group]++;
@@ -1072,9 +1141,10 @@ function buildCopyText(){
     else if(r.state==='unknown') lines.push('⚠️ '+r.display+' — 특성 확인 필요');
     else if(r.state==='inputerr') lines.push('⚠️ '+r.display+' — 이름 확인 (이름 성 두 단어)');
     else if(r.state==='error') lines.push('⚠️ '+r.display+' — 조회 오류');
+    else if(r.state==='nocut') lines.push('➖ '+r.display+' — 검사 항목 없음');
     else if(r.state==='loading') lines.push('⏳ '+r.display+' — 조회 중');
   });
-  lines.push('합격 '+counts.pass+' · 부족 '+counts.short+' · 힐러 '+counts.healer+' · 비공개·오류 '+counts.hidden);
+  lines.push('합격 '+counts.pass+' · 부족 '+counts.short+' · 힐러 '+counts.healer+' · 비공개·오류 '+counts.hidden+(counts.nocut?' · 검사 항목 없음 '+counts.nocut:''));
   return lines.join('\n');
 }
 function fallbackCopy(text){
@@ -1133,6 +1203,14 @@ Object.keys(CUSTOM_EL).forEach(function(k){
   el.addEventListener('input', h);
   el.addEventListener('change', h);
 });
+Object.keys(CUTEN_EL).forEach(function(k){
+  var cb=$(CUTEN_EL[k]);
+  cb.addEventListener('change', function(){
+    cutEn[k]=!!cb.checked;
+    syncCutEn();
+    rejudgeAll();
+  });
+});
 $('saveBtn').addEventListener('click', saveCut);
 $('loadBtn').addEventListener('click', loadCut);
 $('resetBtn').addEventListener('click', resetCut);
@@ -1166,6 +1244,7 @@ $('copyBtn').addEventListener('click', doCopy);
 /* ---------- 시작 ---------- */
 updateLineCount();
 syncSbLabel();
+syncCutEn();
 setMode('basic');
 })();
 </script>
