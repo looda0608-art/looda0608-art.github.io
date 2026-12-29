@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>POE2 루팅 필터 생성기 — 한국어 10초 초경량 .filter | LoodaTools</title>
-<meta name="description" content="패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 3단계 프리셋(캠페인·매핑·엔드게임)을 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.">
-<meta name="keywords" content="POE2 루팅 필터, 패스오브엑자일2 아이템 필터, POE2 필터 생성기, 네버싱크 필터, 필터블레이드 대체, POE2 1.0 필터, 루팅 필터 한국어, Path of Exile 2 loot filter, poe2 loot filter generator, filterblade alternative">
+<meta name="description" content="패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 3단계 프리셋(캠페인·매핑·엔드게임)을 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음(기본 1~16 또는 내 PC의 커스텀 사운드 파일, CustomAlertSound)을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 커스텀 파일은 브라우저 안에서만 미리듣기하며 업로드하지 않습니다. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.">
+<meta name="keywords" content="POE2 루팅 필터, 패스오브엑자일2 아이템 필터, POE2 필터 생성기, 네버싱크 필터, 필터블레이드 대체, POE2 1.0 필터, 루팅 필터 한국어, POE2 커스텀 사운드 필터, CustomAlertSound, Path of Exile 2 loot filter, poe2 loot filter generator, filterblade alternative">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#0a0d14">
@@ -41,14 +41,14 @@
       "operatingSystem": "Web (Windows, macOS, Linux, Android, iOS)",
       "inLanguage": ["ko", "en"],
       "browserRequirements": "Runs in any modern browser. No sign-up, no upload, no external library.",
-      "description": "A lightweight Korean-first loot filter generator for Path of Exile 2 (1.0). Pick one of three one-click presets (Campaign/Beginner, Mapping/Intermediate, Endgame/Fast farming), customise text, border and background colours, font size (18-45), light beam (PlayEffect), minimap icon and alert sound (1-16, with Web Audio preview) for top currency, regular currency, Waystones, Uncut Gems, Uniques, Gold and junk hiding, watch a live ground-drop preview, then download Looda_POE2_Filter.filter. Only verified PoE 2 1.0 filter grammar is emitted.",
+      "description": "A lightweight Korean-first loot filter generator for Path of Exile 2 (1.0). Pick one of three one-click presets (Campaign/Beginner, Mapping/Intermediate, Endgame/Fast farming), customise text, border and background colours, font size (18-45), light beam (PlayEffect), minimap icon and alert sound (built-in 1-16 or your own custom sound file via CustomAlertSound, previewed locally and never uploaded) for top currency, regular currency, Waystones, Uncut Gems, Uniques, Gold and junk hiding, watch a live ground-drop preview, then download Looda_POE2_Filter.filter. Only verified PoE 2 1.0 filter grammar is emitted.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "원클릭 3단계 프리셋 — 캠페인/입문자, 매핑/중수, 엔드게임/고속 파밍",
-        "카테고리별 한국어 커스텀 — 글자·테두리·배경색, 글자 크기 18~45, 빛기둥(PlayEffect 11색), 미니맵 아이콘(크기 0~2·색·모양), 효과음 1~16 + 웹오디오 미리듣기",
+        "카테고리별 한국어 커스텀 — 글자·테두리·배경색, 글자 크기 18~45, 빛기둥(PlayEffect 11색), 미니맵 아이콘(크기 0~2·색·모양), 효과음 기본 1~16 또는 내 PC의 커스텀 사운드 파일(CustomAlertSound 파일명·볼륨) + 로컬 미리듣기",
         "실시간 드롭 미리보기 — 바닥 라벨(색·테두리·크기)과 빛기둥을 즉시 반영",
         "Looda_POE2_Filter.filter 원클릭 다운로드 (UTF-8, BOM 없음) + 한국어 적용 경로 안내",
-        "PoE 2 1.0 공식 문법만 출력 — Class == \"Stackable Currency\", Waystones, Rarity Unique, SetFontSize 18~45, PlayAlertSound 1~16, MinimapIcon, PlayEffect",
+        "PoE 2 1.0 공식 문법만 출력 — Class == \"Stackable Currency\", Waystones, Rarity Unique, SetFontSize 18~45, PlayAlertSound 1~16, CustomAlertSound \"파일명\" 볼륨, MinimapIcon, PlayEffect",
         "잡템 숨기기(일반·매직·레어 장비), 저가 커런시·14티어 미만 웨이스트 숨기기, 퀄리티·홈 장비 강조 토글",
         "한국어 / English 전환, 회원가입·서버 업로드 없음"
       ]
@@ -91,7 +91,7 @@
         {
           "@type": "Question",
           "name": "빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음은 기본 1~16번 또는 내 PC의 커스텀 파일(.mp3/.wav/.ogg → CustomAlertSound \"파일명\" 볼륨) 중에서 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤이고, 커스텀 파일 미리듣기는 파일 선택으로 고른 로컬 파일만 브라우저 안에서 재생하며 업로드하지 않습니다. 커스텀 사운드 파일은 Looda_POE2_Filter.filter와 같은 폴더에 두어야 게임에서 재생됩니다." }
         },
         {
           "@type": "Question",
@@ -161,7 +161,7 @@ section{scroll-margin-top:64px}
 .pv-cat{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
 .pv-icon{position:absolute;top:74px;right:calc(50% - 76px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;line-height:1;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55)}
 .pv-off .pv-label{opacity:.32;text-decoration:line-through;border-style:dashed}
-.pv-sound{font-size:10px;color:var(--muted);margin-top:3px}
+.pv-sound{font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 
 /* presets */
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -215,6 +215,25 @@ details.code pre{margin:0;padding:12px 14px 14px;border-top:1px solid var(--line
 .snd-btn{appearance:none;font:inherit;font-size:12px;font-weight:800;border:1px solid #3b5279;background:#16233c;color:var(--cyan);border-radius:8px;padding:0 10px;cursor:pointer;white-space:nowrap;height:34px}
 .snd-btn:hover{background:#1c2d4d}
 .snd-btn:disabled{opacity:.45;cursor:default}
+.snd-field .snd-main{flex-wrap:wrap}
+.snd-field .snd-mode{width:auto;flex:0 1 auto;max-width:100%}
+.snd-field select.snd-def{width:auto;flex:1 1 auto;min-width:0}
+.snd-cus{display:flex;gap:6px;align-items:stretch;flex:1 1 100%;min-width:0}
+.snd-field[data-mode="default"] .snd-cus{display:none}
+.snd-field[data-mode="custom"] .snd-def{display:none}
+.snd-name{flex:1 1 auto;min-width:0;height:34px;background:#fff;color:#111;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;padding:0 8px}
+.snd-name::placeholder{color:#64748b}
+.snd-pick{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;height:34px;padding:0 10px;border:1px solid #3b5279;background:#16233c;color:var(--cyan);border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.snd-pick:hover{background:#1c2d4d}
+.snd-pick.is-set{border-color:#2f855a;background:#12281c;color:#86efac}
+.snd-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.snd-vol{align-items:center}
+.vol-row{flex:1 1 auto;min-width:0}
+.vol-row output{min-width:34px}
+.snd-local{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.45;overflow-wrap:anywhere}
+.snd-local:empty{display:none}
+.snd-local.is-on{color:#86efac}
+.snd-local.is-warn{color:#fcd34d}
 .icon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sound-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.45}
 
@@ -323,6 +342,10 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
   .size-row{flex-wrap:nowrap}
   .sound-row{flex-wrap:wrap}
   .sound-row .snd-btn{width:100%;height:32px}
+  .snd-mode{flex:1 1 100%}
+  .snd-cus{flex:1 1 100%;flex-wrap:wrap}
+  .snd-cus .snd-name{flex:1 1 100%}
+  .snd-cus .snd-pick{flex:1 1 100%;width:100%;height:32px}
 }
 </style>
 <style id="ltb-css">
@@ -421,7 +444,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <ul class="chips">
       <li data-i18n="chip1">3단계 원클릭 프리셋</li>
       <li data-i18n="chip2">실시간 드롭 미리보기</li>
-      <li data-i18n="chip3">효과음 1~16 미리듣기</li>
+      <li data-i18n="chip3">효과음 1~16 · 커스텀 사운드 미리듣기</li>
       <li data-i18n="chip4">회원가입 없음 · 100% 브라우저</li>
     </ul>
   </section>
@@ -475,9 +498,10 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <section class="sec" id="custom-sec" aria-labelledby="cat-h">
     <h2 id="cat-h" data-i18n="cat-h">3. 카테고리별 한국어 커스텀</h2>
-    <p class="sub" data-i18n="cat-sub">각 카테고리의 표시 여부, 글자·테두리·배경색, 글자 크기(18~45), 빛기둥 색, 미니맵 아이콘, 효과음 번호(1~16)를 바꿔 보세요. 바꾸는 즉시 위 미리보기와 .filter 코드에 반영됩니다.</p>
+    <p class="sub" data-i18n="cat-sub">각 카테고리의 표시 여부, 글자·테두리·배경색, 글자 크기(18~45), 빛기둥 색, 미니맵 아이콘, 효과음(기본 1~16번 또는 커스텀 파일)을 바꿔 보세요. 바꾸는 즉시 위 미리보기와 .filter 코드에 반영됩니다.</p>
     <div class="cats" id="cats"></div>
-    <p class="sound-note" data-i18n="sound-note">※ 미리듣기 버튼은 브라우저가 합성한 참고용 톤입니다. 게임 내 실제 효과음과는 다르며, 생성되는 파일에는 PlayAlertSound 번호와 볼륨만 기록됩니다.</p>
+    <p class="sound-note" data-i18n="sound-custom-note">※ 커스텀 사운드(.mp3/.wav)는 Looda_POE2_Filter.filter와 같은 폴더(내 문서\My Games\Path of Exile 2\)에 넣어 두어야 게임에서 재생됩니다. 선택한 파일은 브라우저 밖으로 전송되지 않습니다.</p>
+    <p class="sound-note" data-i18n="sound-note">※ 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤입니다. 커스텀 사운드는 파일명과 볼륨을 CustomAlertSound로 기록하며, 미리듣기는 [파일 선택]으로 고른 로컬 파일만 브라우저 안에서 재생합니다(업로드 없음).</p>
   </section>
 
   <section class="sec panel" id="junk-sec" aria-labelledby="junk-h">
@@ -616,7 +640,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
           <tr><th scope="row" data-i18n="cmp-r1-k">UI 언어</th><td class="this" data-i18n="cmp-r1-a">완전 한국어(버튼·설명·프리셋) + 한·영 토글</td><td data-i18n="cmp-r1-b">영문 전용</td><td data-i18n="cmp-r1-c">한국어(편집기마다 번역 편차)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r2-k">첫 필터까지</th><td class="this" data-i18n="cmp-r2-a">프리셋 1번 클릭 → 다운로드, 약 10초</td><td data-i18n="cmp-r2-b">엄격도 선택 → Customize → Export 등 수 분</td><td data-i18n="cmp-r2-c">네버싱크 파일 가져오기 → 규칙 편집, 수 분</td></tr>
           <tr><th scope="row" data-i18n="cmp-r3-k">화면·로딩</th><td class="this" data-i18n="cmp-r3-a">바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩</td><td data-i18n="cmp-r3-b">편집 화면·로드 시뮬레이터 등 다단계 무거운 UI</td><td data-i18n="cmp-r3-c">대부분 정적 HTML 한 페이지</td></tr>
-          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 6분류 + 잡템 숨김: 색 3종·크기·빛기둥·아이콘·소리</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 6분류 + 잡템 숨김: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
           <tr><th scope="row" data-i18n="cmp-r5-k">회원가입·계정</th><td class="this" data-i18n="cmp-r5-a">불필요(브라우저 localStorage에만 저장)</td><td data-i18n="cmp-r5-b">저장·동기화에 계정/로그인 필요</td><td data-i18n="cmp-r5-c">편집기마다 다름(로그인 저장 있는 곳도 있음)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r6-k">모바일</th><td class="this" data-i18n="cmp-r6-a">지원 — 같은 화면에서 탭으로 편집</td><td data-i18n="cmp-r6-b">데스크톱 권장</td><td data-i18n="cmp-r6-c">지원 편차</td></tr>
           <tr><th scope="row" data-i18n="cmp-r7-k">1.0 문법 검증</th><td class="this" data-i18n="cmp-r7-a">공식 문서 + NeverSink 1.0.1a 목록 대조, 전수 자동 파서 검수</td><td data-i18n="cmp-r7-b">1.0 대응(방대한 룰셋, 작성자 업데이트)</td><td data-i18n="cmp-r7-c">작성자 관리에 따라 구버전 클래스 위험</td></tr>
@@ -633,7 +657,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <ul class="res">
       <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 6개 카테고리 카드 한 화면으로 정리했습니다.</li>
       <li data-i18n-html="res2"><b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.</li>
-      <li data-i18n-html="res3"><b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 효과음 번호(1~16)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.</li>
+      <li data-i18n-html="res3"><b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.</li>
       <li data-i18n-html="res4"><b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 18~45를 벗어나면 거부됩니다. → 이 툴은 1.0.1a 기준 목록만 출력하고, 프리셋 3종 전부를 자동 파서로 검수했습니다.</li>
       <li data-i18n-html="res5"><b>한국어 클라이언트에서 영문 내부명을 써야 하는 점:</b> 화면은 한국어인데 필터 파일은 영문 Class·BaseType이어야 해서 처음엔 헷갈립니다. → 이 툴은 UI·설명·경로 안내는 완전 한국어, 파일 구문만 공식 영문으로 출력합니다.</li>
       <li data-i18n-html="res6"><b>7단계 엄격도 중 고르기 어려움·니치 베이스 숨김:</b> 네버싱크는 입문~고속 파밍까지 7단계가 있어 초보가 고르기 어렵고, 너무 엄격하면 쓸 만한 베이스까지 숨겨집니다. → 이 툴은 3단계 프리셋과 항목별 표시 토글만 둡니다.</li>
@@ -645,7 +669,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <p class="sub" data-i18n="syn-p">생성기는 보수적으로, PoE 2 1.0 공식 필터 문서와 NeverSink PoE2 필터 1.0.1a 파일에서 실제로 확인한 클래스·베이스 이름과 지시어만 출력합니다.</p>
     <ul>
       <li data-i18n-html="syn1"><b>공식 클래스만:</b> <code>Stackable Currency</code>, <code>Waystones</code>, <code>Rarity Unique</code>, <code>Rarity Normal Magic Rare</code>, 장비 26개 클래스(예: <code>Body Armours</code>, <code>Rings</code>, <code>Tower Shields</code>, <code>Crest Shields</code>, <code>Targes</code>). 1.0에서 없어진 <code>Currency</code>·<code>Shields</code>·<code>MapTier</code> 같은 PoE 1 전용 구문은 넣지 않습니다.</li>
-      <li data-i18n-html="syn2"><b>값 범위를 지킵니다:</b> <code>SetFontSize</code> 18~45(슬라이더로 고정), 색 <code>R G B A</code> 0~255, <code>PlayAlertSound</code> 번호 1~16·볼륨 0~300, <code>MinimapIcon</code> 크기 0~2·색 11종·모양 12종, <code>PlayEffect</code> 색 11종.</li>
+      <li data-i18n-html="syn2"><b>값 범위를 지킵니다:</b> <code>SetFontSize</code> 18~45(슬라이더로 고정), 색 <code>R G B A</code> 0~255, <code>PlayAlertSound</code> 번호 1~16·볼륨 0~300, <code>CustomAlertSound "파일명" 볼륨</code> 0~300, <code>MinimapIcon</code> 크기 0~2·색 11종·모양 12종, <code>PlayEffect</code> 색 11종.</li>
       <li data-i18n-html="syn3"><b>따옴표·줄 구조:</b> 모든 문자열은 ASCII 직선 따옴표 <code>"</code>로만 감싸고, <code>Show</code>/<code>Hide</code> 블록마다 조건 → 지시어 순서를 지키며, 주석은 <code>#</code>으로만 씁니다.</li>
       <li data-i18n-html="syn4"><b>한국어 클라이언트 호환:</b> 게임 엔진은 클라이언트 언어와 무관하게 영문 내부 이름으로 판별하므로, 파일 안에는 영문만 넣고 화면에는 한국어 이름이 표시됩니다.</li>
       <li data-i18n-html="syn5"><b>자동 검수:</b> 프리셋 3종의 <code>.filter</code> 출력을 파서로 전수 검사해 규칙 밖 키워드·범위 위반·따옴표 불일치·BOM 유무를 0건으로 확인한 뒤 배포합니다.</li>
@@ -705,7 +729,7 @@ Show # Waystones - all tiers
     <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</h3><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</h3><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></div>
-    <div class="faq-item"><h3 data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</h3><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</h3><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음은 기본 1~16번 또는 내 PC의 커스텀 파일(.mp3/.wav/.ogg → CustomAlertSound "파일명" 볼륨) 중에서 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤이고, 커스텀 파일 미리듣기는 파일 선택으로 고른 로컬 파일만 브라우저 안에서 재생하며 업로드하지 않습니다. 커스텀 사운드 파일은 Looda_POE2_Filter.filter와 같은 폴더에 두어야 게임에서 재생됩니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q7">필터가 제대로 적용됐는지 어떻게 확인하나요?</h3><p data-i18n="a7">게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q8">최신 1.0 패치에서도 안전하게 쓸 수 있나요?</h3><p data-i18n="a8">생성에 쓰는 클래스와 베이스 이름은 GGG 공식 필터 문서와 네버싱크 PoE2 필터 1.0.1a에서 확인한 것만 사용합니다. 1.0에서 Shields가 Tower Shields·Crest Shields·Targes로 나뉘고 Currency가 Stackable Currency로 바뀐 점도 반영했습니다. 패치로 아이템 이름이 바뀌면 목록을 갱신합니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q9">제 설정이 서버에 저장되나요?</h3><p data-i18n="a9">아니요. 고른 색·크기·프리셋은 사용자의 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다. 페이지에는 방문 통계용 GA4 스크립트만 있습니다.</p></div>
@@ -715,7 +739,7 @@ Show # Waystones - all tiers
 
   <!-- eat:start -->
   <aside class="eat">
-    <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">GGG 공식 아이템 필터 문서 · NeverSink PoE2 필터 1.0.1a · PoE2Loot · POE2GG · 인벤 POE2 게시판</span></span></p>
+    <p class="eat-row"><span class="eat-tag" data-i18n="eat-tag">운영 정보</span><span><b data-i18n="eat-k-op">운영</b> <span data-i18n="eat-v-op">생활자동화노트</span></span><span><b data-i18n="eat-k-date">최종 검토일</b> <time datetime="2026-12-29">2026-12-29</time></span><span><b data-i18n="eat-k-src">참고 출처</b> <span data-i18n="eat-v-src">GGG 공식 아이템 필터 문서 · NeverSink PoE2 필터 1.0.1a · PoE2Loot · POE2GG · 인벤 POE2 게시판</span></span></p>
     <p class="eat-note" data-i18n="eat-note">이 페이지는 GGG·Grinding Gear Games·카카오게임즈와 무관한 비공식 팬 도구입니다. Path of Exile 2는 Grinding Gear Games의 상표입니다. 필터 파일은 브라우저에서만 생성되며 서버로 업로드되지 않습니다.</p>
   </aside>
   <!-- eat:end -->
@@ -744,7 +768,7 @@ Show # Waystones - all tiers
 window.PAGE_I18N = {
   ko: {
     'meta-title': 'POE2 루팅 필터 생성기 — 한국어 10초 초경량 .filter | LoodaTools',
-    'meta-desc': '패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 3단계 프리셋(캠페인·매핑·엔드게임)을 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.',
+    'meta-desc': '패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 3단계 프리셋(캠페인·매핑·엔드게임)을 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음(기본 1~16 또는 내 PC의 커스텀 사운드 파일, CustomAlertSound)을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 커스텀 파일은 브라우저 안에서만 미리듣기하며 업로드하지 않습니다. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.',
     'brand': 'POE2 필터 생성기',
     'nav-all': '전체 도구',
     'nav-calc': 'POE2 계산기',
@@ -755,7 +779,7 @@ window.PAGE_I18N = {
     'lede': '결론부터: 필터블레이드(FilterBlade)를 열 필요 없습니다. 프리셋 하나 고르고 색·글자 크기·빛기둥·효과음만 바꾼 다음 <b>Looda_POE2_Filter.filter</b> 파일 하나를 내려받아 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 넣으면 끝, 약 10초입니다. 버튼·설명·프리셋은 전부 한국어이고, 파일 안의 Class·BaseType은 PoE 2 1.0 공식 영문 문법만 씁니다. 카카오게임즈 한국어 클라이언트에서도 그대로 동작합니다.',
     'chip1': '3단계 원클릭 프리셋',
     'chip2': '실시간 드롭 미리보기',
-    'chip3': '효과음 1~16 미리듣기',
+    'chip3': '효과음 1~16 · 커스텀 사운드 미리듣기',
     'chip4': '회원가입 없음 · 100% 브라우저',
 
     'pv-h': '실시간 드롭 미리보기',
@@ -785,7 +809,7 @@ window.PAGE_I18N = {
     'dl-code-h': '생성된 .filter 코드 보기',
 
     'cat-h': '3. 카테고리별 한국어 커스텀',
-    'cat-sub': '각 카테고리의 표시 여부, 글자·테두리·배경색, 글자 크기(18~45), 빛기둥 색, 미니맵 아이콘, 효과음 번호(1~16)를 바꿔 보세요. 바꾸는 즉시 위 미리보기와 .filter 코드에 반영됩니다.',
+    'cat-sub': '각 카테고리의 표시 여부, 글자·테두리·배경색, 글자 크기(18~45), 빛기둥 색, 미니맵 아이콘, 효과음(기본 1~16번 또는 커스텀 파일)을 바꿔 보세요. 바꾸는 즉시 위 미리보기와 .filter 코드에 반영됩니다.',
     'f-text': '글자색',
     'f-border': '테두리색',
     'f-bg': '배경색',
@@ -798,6 +822,16 @@ window.PAGE_I18N = {
     'f-sound': '효과음 (1~16)',
     'f-volume': '볼륨',
     'f-preview': '미리듣기',
+    'f-sound-mode': '효과음 방식',
+    'mode-default': '기본 효과음 1~16',
+    'mode-custom': '커스텀 파일 (.mp3/.wav)',
+    'f-sound-file': '사운드 파일명',
+    'f-sound-pick': '파일 선택',
+    'f-sound-ph': '예: divine_drop.mp3',
+    'f-sound-local-on': '✓ 미리듣기 파일: {name}',
+    'f-sound-tone-fallback': '로컬 파일이 없어 참고 톤으로 재생했습니다. [파일 선택]으로 파일을 고르면 실제 소리로 미리들을 수 있어요.',
+    'f-sound-empty-fallback': '파일명을 입력하거나 [파일 선택]으로 파일을 골라 주세요.',
+    'sound-custom-note': '※ 커스텀 사운드(.mp3/.wav)는 Looda_POE2_Filter.filter와 같은 폴더(내 문서\\My Games\\Path of Exile 2\\)에 넣어 두어야 게임에서 재생됩니다. 선택한 파일은 브라우저 밖으로 전송되지 않습니다.',
     'f-show': '표시',
     'opt-none': '없음',
     'cat.top.name': '최상위 커런시',
@@ -822,7 +856,7 @@ window.PAGE_I18N = {
     'shape.Circle': '원', 'shape.Diamond': '다이아', 'shape.Hexagon': '육각형', 'shape.Square': '사각형', 'shape.Star': '별', 'shape.Triangle': '삼각형', 'shape.Cross': '십자', 'shape.Moon': '초승달', 'shape.Raindrop': '물방울', 'shape.Kite': '연', 'shape.Pentagon': '오각형', 'shape.UpsideDownHouse': '거꾸로 집',
     'icon.none': '없음', 'icon.0': '0 · 큼', 'icon.1': '1 · 중간', 'icon.2': '2 · 작음',
     'vol.100': '100 (작게)', 'vol.200': '200 (중간)', 'vol.300': '300 (최대)',
-    'sound-note': '※ 미리듣기 버튼은 브라우저가 합성한 참고용 톤입니다. 게임 내 실제 효과음과는 다르며, 생성되는 파일에는 PlayAlertSound 번호와 볼륨만 기록됩니다.',
+    'sound-note': '※ 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤입니다. 커스텀 사운드는 파일명과 볼륨을 CustomAlertSound로 기록하며, 미리듣기는 [파일 선택]으로 고른 로컬 파일만 브라우저 안에서 재생합니다(업로드 없음).',
 
     'junk-h': '4. 잡템 숨기기 · 고급 설정',
     'junk-sub': '캠페인에서는 모두 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.',
@@ -857,7 +891,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI 언어', 'cmp-r1-a': '완전 한국어(버튼·설명·프리셋) + 한·영 토글', 'cmp-r1-b': '영문 전용', 'cmp-r1-c': '한국어(편집기마다 번역 편차)',
     'cmp-r2-k': '첫 필터까지', 'cmp-r2-a': '프리셋 1번 클릭 → 다운로드, 약 10초', 'cmp-r2-b': '엄격도 선택 → Customize → Export 등 수 분', 'cmp-r2-c': '네버싱크 파일 가져오기 → 규칙 편집, 수 분',
     'cmp-r3-k': '화면·로딩', 'cmp-r3-a': '바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩', 'cmp-r3-b': '편집 화면·로드 시뮬레이터 등 다단계 무거운 UI', 'cmp-r3-c': '대부분 정적 HTML 한 페이지',
-    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 6분류 + 잡템 숨김: 색 3종·크기·빛기둥·아이콘·소리', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
+    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 6분류 + 잡템 숨김: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
     'cmp-r5-k': '회원가입·계정', 'cmp-r5-a': '불필요(브라우저 localStorage에만 저장)', 'cmp-r5-b': '저장·동기화에 계정/로그인 필요', 'cmp-r5-c': '편집기마다 다름(로그인 저장 있는 곳도 있음)',
     'cmp-r6-k': '모바일', 'cmp-r6-a': '지원 — 같은 화면에서 탭으로 편집', 'cmp-r6-b': '데스크톱 권장', 'cmp-r6-c': '지원 편차',
     'cmp-r7-k': '1.0 문법 검증', 'cmp-r7-a': '공식 문서 + NeverSink 1.0.1a 목록 대조, 전수 자동 파서 검수', 'cmp-r7-b': '1.0 대응(방대한 룰셋, 작성자 업데이트)', 'cmp-r7-c': '작성자 관리에 따라 구버전 클래스 위험',
@@ -868,7 +902,7 @@ window.PAGE_I18N = {
     'res-sub': '2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.',
     'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 6개 카테고리 카드 한 화면으로 정리했습니다.',
     'res2': '<b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.',
-    'res3': '<b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 효과음 번호(1~16)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.',
+    'res3': '<b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.',
     'res4': '<b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 18~45를 벗어나면 거부됩니다. → 이 툴은 1.0.1a 기준 목록만 출력하고, 프리셋 3종 전부를 자동 파서로 검수했습니다.',
     'res5': '<b>한국어 클라이언트에서 영문 내부명을 써야 하는 점:</b> 화면은 한국어인데 필터 파일은 영문 Class·BaseType이어야 해서 처음엔 헷갈립니다. → 이 툴은 UI·설명·경로 안내는 완전 한국어, 파일 구문만 공식 영문으로 출력합니다.',
     'res6': '<b>7단계 엄격도 중 고르기 어려움·니치 베이스 숨김:</b> 네버싱크는 입문~고속 파밍까지 7단계가 있어 초보가 고르기 어렵고, 너무 엄격하면 쓸 만한 베이스까지 숨겨집니다. → 이 툴은 3단계 프리셋과 항목별 표시 토글만 둡니다.',
@@ -876,7 +910,7 @@ window.PAGE_I18N = {
     'syn-h': '왜 이 파일은 "Failed to load item filter"가 안 나나',
     'syn-p': '생성기는 보수적으로, PoE 2 1.0 공식 필터 문서와 NeverSink PoE2 필터 1.0.1a 파일에서 실제로 확인한 클래스·베이스 이름과 지시어만 출력합니다.',
     'syn1': '<b>공식 클래스만:</b> <code>Stackable Currency</code>, <code>Waystones</code>, <code>Rarity Unique</code>, <code>Rarity Normal Magic Rare</code>, 장비 26개 클래스(예: <code>Body Armours</code>, <code>Rings</code>, <code>Tower Shields</code>, <code>Crest Shields</code>, <code>Targes</code>). 1.0에서 없어진 <code>Currency</code>·<code>Shields</code>·<code>MapTier</code> 같은 PoE 1 전용 구문은 넣지 않습니다.',
-    'syn2': '<b>값 범위를 지킵니다:</b> <code>SetFontSize</code> 18~45(슬라이더로 고정), 색 <code>R G B A</code> 0~255, <code>PlayAlertSound</code> 번호 1~16·볼륨 0~300, <code>MinimapIcon</code> 크기 0~2·색 11종·모양 12종, <code>PlayEffect</code> 색 11종.',
+    'syn2': '<b>값 범위를 지킵니다:</b> <code>SetFontSize</code> 18~45(슬라이더로 고정), 색 <code>R G B A</code> 0~255, <code>PlayAlertSound</code> 번호 1~16·볼륨 0~300, <code>CustomAlertSound "파일명" 볼륨</code> 0~300, <code>MinimapIcon</code> 크기 0~2·색 11종·모양 12종, <code>PlayEffect</code> 색 11종.',
     'syn3': '<b>따옴표·줄 구조:</b> 모든 문자열은 ASCII 직선 따옴표 <code>"</code>로만 감싸고, <code>Show</code>/<code>Hide</code> 블록마다 조건 → 지시어 순서를 지키며, 주석은 <code>#</code>으로만 씁니다.',
     'syn4': '<b>한국어 클라이언트 호환:</b> 게임 엔진은 클라이언트 언어와 무관하게 영문 내부 이름으로 판별하므로, 파일 안에는 영문만 넣고 화면에는 한국어 이름이 표시됩니다.',
     'syn5': '<b>자동 검수:</b> 프리셋 3종의 <code>.filter</code> 출력을 파서로 전수 검사해 규칙 밖 키워드·범위 위반·따옴표 불일치·BOM 유무를 0건으로 확인한 뒤 배포합니다.',
@@ -894,7 +928,7 @@ window.PAGE_I18N = {
     'q5': "게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?",
     'a5': '이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.1a 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.',
     'q6': '빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?',
-    'a6': '카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음 번호 1~16과 볼륨을 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 미리듣기 버튼은 브라우저가 합성한 참고용 톤이며 게임 내 실제 효과음과는 다릅니다.',
+    'a6': '카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음은 기본 1~16번 또는 내 PC의 커스텀 파일(.mp3/.wav/.ogg → CustomAlertSound "파일명" 볼륨) 중에서 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤이고, 커스텀 파일 미리듣기는 파일 선택으로 고른 로컬 파일만 브라우저 안에서 재생하며 업로드하지 않습니다. 커스텀 사운드 파일은 Looda_POE2_Filter.filter와 같은 폴더에 두어야 게임에서 재생됩니다.',
     'q7': '필터가 제대로 적용됐는지 어떻게 확인하나요?',
     'a7': "게임 설정의 아이템 필터 목록에서 Looda_POE2_Filter를 선택하고 새로고침(저장)을 누르면 채팅창에 초록색 'Item Filter loaded successfully' 메시지가 뜹니다. 바닥 아이템 이름표의 크기·테두리·빛기둥이 바뀌면 정상 적용입니다. Alt 키를 누르고 있으면 숨겨진 아이템까지 잠시 표시됩니다.",
     'q8': '최신 1.0 패치에서도 안전하게 쓸 수 있나요?',
@@ -915,7 +949,7 @@ window.PAGE_I18N = {
 
   en: {
     'meta-title': 'PoE 2 Loot Filter Generator — Free Korean-English Builder, Instant .filter | LoodaTools',
-    'meta-desc': 'Free Path of Exile 2 (1.0) loot filter generator. Pick one of three presets (Campaign, Mapping, Endgame), recolour top currency, regular currency, Waystones, Uncut Gems, Uniques and Gold, set font size 18-45, light beams, minimap icons and alert sounds 1-16, then download Looda_POE2_Filter.filter in 10 seconds. Verified PoE 2 filter grammar, no sign-up.',
+    'meta-desc': 'Free Path of Exile 2 (1.0) loot filter generator. Pick one of three presets (Campaign, Mapping, Endgame), recolour top currency, regular currency, Waystones, Uncut Gems, Uniques and Gold, set font size 18-45, light beams, minimap icons and alert sounds — built-in 1-16 or your own custom sound file (CustomAlertSound, previewed locally, never uploaded) — then download Looda_POE2_Filter.filter in 10 seconds. Verified PoE 2 filter grammar, no sign-up.',
     'brand': 'PoE 2 Filter Builder',
     'nav-all': 'All tools',
     'nav-calc': 'PoE 2 calculator',
@@ -926,7 +960,7 @@ window.PAGE_I18N = {
     'lede': 'Bottom line: you do not need to open FilterBlade. Pick one preset, tweak colours, font size, light beam and alert sound if you like, then download a single <b>Looda_POE2_Filter.filter</b> file into <code>Documents\\My Games\\Path of Exile 2\\</code> — about 10 seconds. The interface is fully translated, and the file uses only verified PoE 2 1.0 official English filter grammar. It works on the Korean (Kakao Games) client too, because the game engine reads English internal class and base names while showing Korean item names on screen.',
     'chip1': '3 one-click presets',
     'chip2': 'Live ground-drop preview',
-    'chip3': 'Alert sounds 1-16 with preview',
+    'chip3': 'Alert sounds 1-16 or custom, with preview',
     'chip4': 'No sign-up · 100% in your browser',
 
     'pv-h': 'Live drop preview',
@@ -956,7 +990,7 @@ window.PAGE_I18N = {
     'dl-code-h': 'View the generated .filter code',
 
     'cat-h': '3. Customise each category in plain language',
-    'cat-sub': 'For every category you can toggle visibility, set text, border and background colours, font size (18-45), light beam colour, minimap icon and alert sound number (1-16). Changes appear immediately in the preview and the .filter code.',
+    'cat-sub': 'For every category you can toggle visibility, set text, border and background colours, font size (18-45), light beam colour, minimap icon and alert sound (built-in 1-16 or a custom file). Changes appear immediately in the preview and the .filter code.',
     'f-text': 'Text colour',
     'f-border': 'Border colour',
     'f-bg': 'Background',
@@ -969,6 +1003,16 @@ window.PAGE_I18N = {
     'f-sound': 'Alert sound (1-16)',
     'f-volume': 'Volume',
     'f-preview': 'Preview',
+    'f-sound-mode': 'Sound mode',
+    'mode-default': 'Built-in 1-16',
+    'mode-custom': 'Custom file (.mp3/.wav)',
+    'f-sound-file': 'Sound file name',
+    'f-sound-pick': 'Choose file',
+    'f-sound-ph': 'e.g. divine_drop.mp3',
+    'f-sound-local-on': '✓ Preview file: {name}',
+    'f-sound-tone-fallback': 'No local file selected, so a reference tone played. Press Choose file to preview the real audio.',
+    'f-sound-empty-fallback': 'Type a file name or press Choose file first.',
+    'sound-custom-note': 'Note: custom sound files (.mp3/.wav) must be placed in the same folder as Looda_POE2_Filter.filter (Documents\\My Games\\Path of Exile 2\\) to play in game. Chosen files are never sent outside your browser.',
     'f-show': 'Show',
     'opt-none': 'None',
     'cat.top.name': 'Top currency',
@@ -993,7 +1037,7 @@ window.PAGE_I18N = {
     'shape.Circle': 'Circle', 'shape.Diamond': 'Diamond', 'shape.Hexagon': 'Hexagon', 'shape.Square': 'Square', 'shape.Star': 'Star', 'shape.Triangle': 'Triangle', 'shape.Cross': 'Cross', 'shape.Moon': 'Moon', 'shape.Raindrop': 'Raindrop', 'shape.Kite': 'Kite', 'shape.Pentagon': 'Pentagon', 'shape.UpsideDownHouse': 'UpsideDownHouse',
     'icon.none': 'None', 'icon.0': '0 · Large', 'icon.1': '1 · Medium', 'icon.2': '2 · Small',
     'vol.100': '100 (quiet)', 'vol.200': '200 (medium)', 'vol.300': '300 (max)',
-    'sound-note': 'Note: the Preview button plays a reference tone synthesised by your browser, not the in-game sound. The generated file only stores the PlayAlertSound number and volume.',
+    'sound-note': 'Note: built-in Preview plays a reference tone synthesised by your browser. Custom sounds record the file name and volume as CustomAlertSound; Preview plays only the local file you chose, inside your browser (no upload).',
 
     'junk-h': '4. Junk filter · advanced',
     'junk-sub': 'Leave all of these off during the campaign and switch them on one by one from mapping onward. Every option uses verified PoE 2 1.0 classes and conditions only.',
@@ -1028,7 +1072,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI language', 'cmp-r1-a': 'Korean-first UI (buttons, docs, presets) plus EN toggle', 'cmp-r1-b': 'English only', 'cmp-r1-c': 'Korean (translation quality varies)',
     'cmp-r2-k': 'Time to first filter', 'cmp-r2-a': 'One preset click → download, about 10 seconds', 'cmp-r2-b': 'Strictness → Customize → Export, several minutes', 'cmp-r2-c': 'Import NeverSink → edit rules, several minutes',
     'cmp-r3-k': 'Weight & loading', 'cmp-r3-a': 'Vanilla HTML/CSS/JS, zero external libraries, instant load', 'cmp-r3-b': 'Multi-screen heavy UI (customizer, loot simulator)', 'cmp-r3-c': 'Mostly static single-page HTML',
-    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '6 core categories + junk hiding: 3 colours, size, beam, icon, sound', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
+    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '6 core categories + junk hiding: 3 colours, size, beam, icon, built-in or custom sound', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
     'cmp-r5-k': 'Account needed', 'cmp-r5-a': 'No — settings stay in browser localStorage', 'cmp-r5-b': 'Account / login required to save and sync', 'cmp-r5-c': 'Varies (some require login to save)',
     'cmp-r6-k': 'Mobile', 'cmp-r6-a': 'Yes — edit by tap in the same screen', 'cmp-r6-b': 'Desktop recommended', 'cmp-r6-c': 'Varies',
     'cmp-r7-k': '1.0 grammar validation', 'cmp-r7-a': 'Matches official docs + NeverSink 1.0.1a lists; full automated parser check', 'cmp-r7-b': '1.0 ready (huge rule set maintained by the author)', 'cmp-r7-c': 'Risk of outdated class names depending on the maintainer',
@@ -1039,7 +1083,7 @@ window.PAGE_I18N = {
     'res-sub': 'Research as of 2026-12-17: NeverSink\'s own public poll, Inven PoE 2 board, DCinside PoE 2 gallery, Korean Tistory install guides, PoE2Loot, poe2lootfilters and POE2GG guides.',
     'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with six category cards.',
     'res2': '<b>Editing filter code by hand in Notepad for three hours:</b> a Korean guide describes breaking colours just trying to change one sound. → Here you use colour pickers, sliders and a live drop preview.',
-    'res3': '<b>High friction for sound changes:</b> changing one sound in FilterBlade means an account and Export steps. → Here you pick alert sound 1-16, volume, preview it and download instantly.',
+    'res3': '<b>High friction for sound changes:</b> changing one sound in FilterBlade means an account and Export steps. → Here you pick a built-in sound 1-16 or a custom sound file (CustomAlertSound), set volume, preview it and download instantly.',
     'res4': '<b>Old filters failing after the 1.0 syntax change:</b> in 1.0, Shields split into Tower Shields, Crest Shields and Targes, Currency became Stackable Currency, and SetFontSize outside 18-45 is rejected. → This tool emits only 1.0.1a-verified names and every preset is checked by an automated parser.',
     'res5': '<b>English internal names on a Korean client:</b> the screen is Korean but the filter file must use English Class and BaseType, which confuses newcomers. → The UI, docs and paths are Korean; only the file syntax stays in official English.',
     'res6': '<b>Seven strictness tiers and hidden niche bases:</b> choosing among seven tiers is hard for beginners, and very strict tiers can hide useful bases. → This tool offers three presets plus per-category visibility toggles.',
@@ -1047,7 +1091,7 @@ window.PAGE_I18N = {
     'syn-h': 'Why this file will not throw "Failed to load item filter"',
     'syn-p': 'The generator is deliberately conservative: it only emits class names, base names and directives actually confirmed in GGG\'s official item-filter documentation and NeverSink\'s PoE 2 filter 1.0.1a.',
     'syn1': '<b>Official classes only:</b> <code>Stackable Currency</code>, <code>Waystones</code>, <code>Rarity Unique</code>, <code>Rarity Normal Magic Rare</code> and 26 equipment classes (e.g. <code>Body Armours</code>, <code>Rings</code>, <code>Tower Shields</code>, <code>Crest Shields</code>, <code>Targes</code>). PoE 1-only syntax such as <code>Currency</code>, <code>Shields</code> or <code>MapTier</code> is never written.',
-    'syn2': '<b>Ranges are enforced:</b> <code>SetFontSize</code> 18-45 (the slider cannot leave the range), colours <code>R G B A</code> 0-255, <code>PlayAlertSound</code> id 1-16 with volume 0-300, <code>MinimapIcon</code> size 0-2 with 11 colours and 12 shapes, <code>PlayEffect</code> with 11 colours.',
+    'syn2': '<b>Ranges are enforced:</b> <code>SetFontSize</code> 18-45 (the slider cannot leave the range), colours <code>R G B A</code> 0-255, <code>PlayAlertSound</code> id 1-16 with volume 0-300, <code>CustomAlertSound "file.mp3" volume</code> 0-300, <code>MinimapIcon</code> size 0-2 with 11 colours and 12 shapes, <code>PlayEffect</code> with 11 colours.',
     'syn3': '<b>Quotes and block layout:</b> every string uses straight ASCII double quotes, every <code>Show</code> / <code>Hide</code> block lists conditions before directives, and comments start with <code>#</code> only.',
     'syn4': '<b>Korean client compatible:</b> the engine matches English internal names regardless of client language, so the file stays English and the screen shows Korean names.',
     'syn5': '<b>Automated check:</b> the generated <code>.filter</code> output of all three presets is run through a parser that checks unknown keywords, out-of-range values, quote balance and the absence of a BOM before release.',
@@ -1065,7 +1109,7 @@ window.PAGE_I18N = {
     'q5': 'What if the game says "Failed to load item filter"?',
     'a5': 'This generator only outputs PoE 2 1.0 official grammar and class / base names confirmed in NeverSink 1.0.1a, so its files are built not to fail. If another filter fails, the usual causes are old class names (Currency, Shields) or a BaseType removed in 1.0. Check the line number in the error and switch to an up-to-date filter.',
     'q6': 'How do light beams, minimap icons and alert sounds work?',
-    'a6': 'For each category you choose one of 11 PlayEffect beam colours, a MinimapIcon (size 0-2, 11 colours, 12 shapes) and a PlayAlertSound number 1-16 with volume; the generator writes them into the .filter file. The preview button plays a reference tone synthesised by the browser, not the actual in-game sound.',
+    'a6': 'For each category you choose one of 11 PlayEffect beam colours, a MinimapIcon (size 0-2, 11 colours, 12 shapes) and a sound: either a built-in PlayAlertSound number 1-16 or a custom file from your PC (.mp3/.wav/.ogg → CustomAlertSound "filename" volume). The generator writes these into the .filter file. Built-in preview plays a reference tone synthesised by the browser; custom preview plays only the local file chosen with Choose file, inside your browser, with no upload. Custom sound files must sit in the same folder as Looda_POE2_Filter.filter to play in game.',
     'q7': 'How can I tell the filter is active?',
     'a7': 'Select Looda_POE2_Filter in Options → Item Filter and press Refresh (Save). A green "Item Filter loaded successfully" line appears in chat, and ground labels change size, border and beams. Hold Alt to briefly reveal hidden items.',
     'q8': 'Is it safe after the latest 1.0 patches?',
@@ -1133,12 +1177,12 @@ var STORE_KEY = 'looda.poe2filter.v1';
 
 function baseCats(){
   return {
-    top:      { show:true, text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300 },
-    currency: { show:true, text:'#FFD27F', border:'#B8862B', bg:'#2A1E0A', size:36, effect:'Yellow', iconSize:'1', iconColor:'Yellow', iconShape:'Circle',   sound:2, volume:300 },
-    waystone: { show:true, text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300 },
-    uncut:    { show:true, text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300 },
-    unique:   { show:true, text:'#FFA657', border:'#F97316', bg:'#2B1200', size:40, effect:'Orange', iconSize:'0', iconColor:'Orange', iconShape:'Star',     sound:7, volume:300 },
-    gold:     { show:true, text:'#FFE9A8', border:'#D4AF37', bg:'#2A2200', size:28, effect:'None',   iconSize:'2', iconColor:'Yellow', iconShape:'Circle',   sound:1, volume:300 }
+    top:      { show:true, text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300, soundMode:'default', customSound:'' },
+    currency: { show:true, text:'#FFD27F', border:'#B8862B', bg:'#2A1E0A', size:36, effect:'Yellow', iconSize:'1', iconColor:'Yellow', iconShape:'Circle',   sound:2, volume:300, soundMode:'default', customSound:'' },
+    waystone: { show:true, text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300, soundMode:'default', customSound:'' },
+    uncut:    { show:true, text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300, soundMode:'default', customSound:'' },
+    unique:   { show:true, text:'#FFA657', border:'#F97316', bg:'#2B1200', size:40, effect:'Orange', iconSize:'0', iconColor:'Orange', iconShape:'Star',     sound:7, volume:300, soundMode:'default', customSound:'' },
+    gold:     { show:true, text:'#FFE9A8', border:'#D4AF37', bg:'#2A2200', size:28, effect:'None',   iconSize:'2', iconColor:'Yellow', iconShape:'Circle',   sound:1, volume:300, soundMode:'default', customSound:'' }
   };
 }
 function baseJunk(){
@@ -1177,6 +1221,15 @@ function hexToRgb(hex){
   return r + ' ' + g + ' ' + b + ' 255';
 }
 function clampSize(n){ n = Math.round(Number(n)); if (isNaN(n)) n = 30; return Math.max(18, Math.min(45, n)); }
+function clampVol(n){ n = Math.round(Number(n)); if (isNaN(n)) n = 300; return Math.max(0, Math.min(300, n)); }
+function sanitizeSoundFile(name){
+  var s = String(name == null ? '' : name);
+  s = s.replace(/^.*[\\\/]/, '');
+  s = s.replace(/[\u0000-\u001F\u007F"\\<>|:*?]/g, '');
+  s = s.replace(/\s+/g, ' ').trim();
+  if (s.length > 64) s = s.slice(0, 64).trim();
+  return s;
+}
 function q(list){ return list.map(function(x){ return '"' + x + '"'; }).join(' '); }
 
 function styleActions(c){
@@ -1185,9 +1238,12 @@ function styleActions(c){
   a.push('SetTextColor ' + hexToRgb(c.text));
   a.push('SetBorderColor ' + hexToRgb(c.border));
   a.push('SetBackgroundColor ' + hexToRgb(c.bg));
-  if (c.sound && Number(c.sound) >= 1 && Number(c.sound) <= 16){
-    var vol = Math.max(0, Math.min(300, Number(c.volume) || 0));
-    a.push('PlayAlertSound ' + Math.round(Number(c.sound)) + ' ' + Math.round(vol));
+  var vol = clampVol(c.volume);
+  if (c.soundMode === 'custom'){
+    var fn = sanitizeSoundFile(c.customSound);
+    if (fn) a.push('CustomAlertSound "' + fn + '" ' + vol);
+  } else if (c.sound && Number(c.sound) >= 1 && Number(c.sound) <= 16){
+    a.push('PlayAlertSound ' + Math.round(Number(c.sound)) + ' ' + vol);
   }
   if (c.effect && c.effect !== 'None' && EFFECT_COLORS.indexOf(c.effect) >= 0) a.push('PlayEffect ' + c.effect);
   if (c.iconSize === '0' || c.iconSize === '1' || c.iconSize === '2'){
@@ -1218,6 +1274,9 @@ function buildFilter(st){
   L.push('#  Syntax   : GGG official item-filter docs + NeverSink PoE2 filter 1.0.1a');
   L.push('#             (Class / BaseType / Rarity stay in official English)');
   L.push('# ===========================================================================');
+  var hasCustom = false;
+  CATS.forEach(function(cid){ var cc = st.cats[cid]; if (cc && cc.show && cc.soundMode === 'custom' && sanitizeSoundFile(cc.customSound)) hasCustom = true; });
+  if (hasCustom) L.push('#  Custom sounds: put the CustomAlertSound files in this same folder');
   L.push('');
 
   // 1. Top currency
@@ -1291,11 +1350,23 @@ try {
         if (saved.cats[id]) for (var k in base.cats[id]) if (saved.cats[id][k] !== undefined) base.cats[id][k] = saved.cats[id][k];
       }
       for (var jk in base.junk) if (saved.junk[jk] !== undefined) base.junk[jk] = !!saved.junk[jk];
+      for (var ci = 0; ci < CATS.length; ci++){
+        var sc = base.cats[CATS[ci]];
+        sc.soundMode = sc.soundMode === 'custom' ? 'custom' : 'default';
+        sc.customSound = sanitizeSoundFile(sc.customSound);
+        sc.volume = clampVol(sc.volume);
+      }
       state = base;
     }
   }
 } catch(e){}
 
+var localFiles = {};
+function clearLocalFile(id){
+  if (localFiles[id] && localFiles[id].url){ try { URL.revokeObjectURL(localFiles[id].url); } catch(e){} }
+  delete localFiles[id];
+}
+function clearAllLocalFiles(){ for (var i = 0; i < CATS.length; i++) clearLocalFile(CATS[i]); }
 function saveState(){
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
 }
@@ -1311,6 +1382,23 @@ var $presets = document.getElementById('presets');
 var $junk = document.getElementById('junk');
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function canPreview(id, c){
+  if (c.soundMode === 'custom') return !!(localFiles[id] || sanitizeSoundFile(c.customSound));
+  return !!c.sound;
+}
+function updatePreviewBtn(card, id){
+  var c = state.cats[id]; if (!c) return;
+  var pb = card.querySelector('.snd-field [data-act="preview"]');
+  if (pb) pb.disabled = !canPreview(id, c);
+}
+function sndLocalOn(name){ return T('f-sound-local-on').replace('{name}', function(){ return name; }); }
+function setSndInfo(card, id, msg, cls){
+  var el = card.querySelector('[data-snd-info]');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'snd-local' + (msg && cls ? ' ' + cls : '');
+}
 
 function optionList(items, cur, labelFn){
   return items.map(function(v){
@@ -1351,18 +1439,36 @@ function renderCats(){
     html += '<label class="fld"><span>' + esc(T('f-icon-shape')) + '</span><select data-k="iconShape">' +
       optionList(ICON_SHAPES, c.iconShape, function(v){ return T('shape.' + v) + ' (' + v + ')'; }) + '</select></label>';
 
-    html += '<div class="fld wide"><span>' + esc(T('f-sound')) + '</span><div class="sound-row"><select data-k="sound" aria-label="' + esc(T('f-sound')) + '">' +
+    var mode = c.soundMode === 'custom' ? 'custom' : 'default';
+    var safeName = sanitizeSoundFile(c.customSound);
+    var lf = localFiles[id];
+    var volNow = clampVol(c.volume);
+    var canPv = mode === 'custom' ? !!(lf || safeName) : !!c.sound;
+    html += '<div class="fld wide snd-field" data-mode="' + mode + '"><span>' + esc(T('f-sound-mode')) + '</span><div class="sound-row snd-main">' +
+      '<select data-k="soundMode" class="snd-mode" aria-label="' + esc(T('f-sound-mode')) + '">' +
+      '<option value="default"' + (mode === 'default' ? ' selected' : '') + '>' + esc(T('mode-default')) + '</option>' +
+      '<option value="custom"' + (mode === 'custom' ? ' selected' : '') + '>' + esc(T('mode-custom')) + '</option>' +
+      '</select>' +
+      '<select data-k="sound" class="snd-def" aria-label="' + esc(T('f-sound')) + '">' +
       '<option value="0"' + (!c.sound ? ' selected' : '') + '>' + esc(T('opt-none')) + '</option>' +
       (function(){ var o=''; for (var n=1;n<=16;n++) o += '<option value="' + n + '"' + (Number(c.sound) === n ? ' selected' : '') + '>' + n + (window.Looda && Looda.lang() === 'en' ? ' (' : '번 (') + n + ')</option>'; return o; })() +
-      '</select><select data-k="volume" aria-label="' + esc(T('f-volume')) + '">' +
-      '<option value="100"' + (Number(c.volume) === 100 ? ' selected' : '') + '>' + esc(T('vol.100')) + '</option>' +
-      '<option value="200"' + (Number(c.volume) === 200 ? ' selected' : '') + '>' + esc(T('vol.200')) + '</option>' +
-      '<option value="300"' + (Number(c.volume) === 300 ? ' selected' : '') + '>' + esc(T('vol.300')) + '</option>' +
-      '</select><button type="button" class="snd-btn" data-act="preview"' + (!c.sound ? ' disabled' : '') + '>' + esc(T('f-preview')) + ' ▶</button></div></div>';
+      '</select>' +
+      '<span class="snd-cus"><input type="text" class="snd-name" data-k="customSound" value="' + esc(c.customSound || '') + '" placeholder="' + esc(T('f-sound-ph')) + '" maxlength="80" autocomplete="off" spellcheck="false" aria-label="' + esc(T('f-sound-file')) + '"><label class="snd-pick' + (lf ? ' is-set' : '') + '">' + esc(T('f-sound-pick')) + '<input type="file" data-act="soundFile" accept=".mp3,.wav,.ogg,audio/*" aria-label="' + esc(T('f-sound-pick')) + '"></label></span>' +
+      '</div>' +
+      '<div class="sound-row snd-vol"><div class="size-row vol-row"><input type="range" min="0" max="300" step="10" data-k="volume" value="' + volNow + '" aria-label="' + esc(T('f-volume')) + '"><output data-out="vol">' + volNow + '</output></div>' +
+      '<button type="button" class="snd-btn" data-act="preview"' + (canPv ? '' : ' disabled') + '>' + esc(T('f-preview')) + ' ▶</button></div>' +
+      '<div class="snd-local" data-snd-info></div></div>';
 
     html += '</div></article>';
   });
   $cats.innerHTML = html;
+  for (var ci = 0; ci < CATS.length; ci++){
+    var cid = CATS[ci];
+    if (state.cats[cid] && state.cats[cid].soundMode === 'custom' && localFiles[cid]){
+      var cardEl = $cats.querySelector('.cat[data-cat="' + cid + '"]');
+      if (cardEl) setSndInfo(cardEl, cid, sndLocalOn(localFiles[cid].name), 'is-on');
+    }
+  }
 }
 
 function renderPreview(){
@@ -1382,7 +1488,15 @@ function renderPreview(){
       var col = COLOR_HEX[c.iconColor] || '#fff';
       icon = '<span class="pv-icon" style="width:' + s + 'px;height:' + s + 'px;color:' + col + ';border-color:' + col + '" aria-hidden="true">' + (ICON_GLYPH[c.iconShape] || '●') + '</span>';
     }
-    var snd = (c.show && c.sound) ? ('♪ ' + T('f-sound') + ' ' + c.sound + (c.volume ? ' · ' + c.volume : '')) : '';
+    var snd = '';
+    if (c.show){
+      if (c.soundMode === 'custom'){
+        var fnp = sanitizeSoundFile(c.customSound);
+        if (fnp) snd = '♪ CustomAlertSound: ' + fnp + ' · ' + clampVol(c.volume);
+      } else if (c.sound){
+        snd = '♪ ' + T('f-sound') + ' ' + c.sound + (c.volume ? ' · ' + c.volume : '');
+      }
+    }
     html += '<div class="pv-item' + (c.show ? '' : ' pv-off') + '" data-pv="' + id + '">' + beam +
       '<div style="position:relative">' + icon +
       '<div class="pv-label" style="color:' + c.text + ';border-color:' + c.border + ';background:' + c.bg + ';--fs:' + sizePx + 'px;font-size:var(--fs)">' + esc(c.show ? label : (label + ' · ' + T('pv-hidden'))) + '</div></div>' +
@@ -1426,6 +1540,7 @@ function refreshAll(){
 
 function applyPreset(id){
   if (!PRESET_NAMES[id]) return;
+  clearAllLocalFiles();
   state = makeState(id);
   saveState();
   refreshAll();
@@ -1446,8 +1561,22 @@ $cats.addEventListener('input', function(e){
   if (!c || !k) return;
   if (k === 'show') c.show = !!el.checked;
   else if (k === 'size'){ c.size = clampSize(el.value); var o = card.querySelector('[data-out="size"]'); if (o) o.textContent = c.size; }
-  else if (k === 'sound'){ c.sound = Number(el.value) || 0; var pb = card.querySelector('.snd-btn'); if (pb) pb.disabled = !c.sound; }
-  else if (k === 'volume') c.volume = Number(el.value) || 300;
+  else if (k === 'sound'){ c.sound = Number(el.value) || 0; updatePreviewBtn(card, id); }
+  else if (k === 'volume'){ c.volume = clampVol(el.value); var vo = card.querySelector('[data-out="vol"]'); if (vo) vo.textContent = c.volume; }
+  else if (k === 'soundMode'){
+    c.soundMode = el.value === 'custom' ? 'custom' : 'default';
+    var fld = card.querySelector('.snd-field'); if (fld) fld.setAttribute('data-mode', c.soundMode);
+    var lf = localFiles[id];
+    if (c.soundMode === 'custom' && lf && !sanitizeSoundFile(c.customSound)){
+      c.customSound = sanitizeSoundFile(lf.name);
+      var ni = card.querySelector('[data-k="customSound"]'); if (ni) ni.value = c.customSound;
+      setSndInfo(card, id, sndLocalOn(lf.name), 'is-on');
+    } else if (c.soundMode !== 'custom'){
+      setSndInfo(card, id, '', '');
+    }
+    updatePreviewBtn(card, id);
+  }
+  else if (k === 'customSound'){ c.customSound = el.value; updatePreviewBtn(card, id); }
   else c[k] = el.value;
   if (k === 'show') card.classList.toggle('is-off', !c.show);
   if (k === 'text' || k === 'border' || k === 'bg'){
@@ -1459,10 +1588,34 @@ $cats.addEventListener('input', function(e){
   refreshOutput();
 });
 $cats.addEventListener('change', function(e){
-  if (e.target && e.target.getAttribute && e.target.getAttribute('data-k') === 'show'){
+  var el = e.target;
+  if (!el || !el.getAttribute) return;
+  if (el.getAttribute('data-act') === 'soundFile'){
+    var fcard = el.closest ? el.closest('.cat') : null;
+    if (!fcard) return;
+    var fid = fcard.getAttribute('data-cat'), fc = state.cats[fid];
+    if (!fc) return;
+    var f = el.files && el.files[0];
+    if (!f) return;
+    var url = null;
+    try { url = URL.createObjectURL(f); } catch(err){ url = null; }
+    if (!url) return;
+    clearLocalFile(fid);
+    localFiles[fid] = { name: f.name, url: url };
+    var safe = sanitizeSoundFile(f.name);
+    fc.customSound = safe; fc.soundMode = 'custom';
+    var ffld = fcard.querySelector('.snd-field'); if (ffld) ffld.setAttribute('data-mode', 'custom');
+    var fni = fcard.querySelector('[data-k="customSound"]'); if (fni) fni.value = safe;
+    var fpick = fcard.querySelector('.snd-pick'); if (fpick) fpick.classList.add('is-set');
+    setSndInfo(fcard, fid, sndLocalOn(f.name), 'is-on');
+    updatePreviewBtn(fcard, fid);
+    saveState(); renderPreview(); refreshOutput();
+    return;
+  }
+  if (el.getAttribute('data-k') === 'show'){
     // handled in input; this keeps behavior consistent across browsers
-    var card = e.target.closest ? e.target.closest('.cat') : null;
-    if (card){ var id = card.getAttribute('data-cat'); state.cats[id].show = !!e.target.checked; card.classList.toggle('is-off', !e.target.checked); saveState(); renderPreview(); refreshOutput(); }
+    var card = el.closest ? el.closest('.cat') : null;
+    if (card){ var id = card.getAttribute('data-cat'); state.cats[id].show = !!el.checked; card.classList.toggle('is-off', !el.checked); saveState(); renderPreview(); refreshOutput(); }
   }
 });
 
@@ -1470,8 +1623,23 @@ $cats.addEventListener('click', function(e){
   var btn = e.target.closest ? e.target.closest('[data-act="preview"]') : null;
   if (!btn) return;
   var card = btn.closest('.cat'); if (!card) return;
-  var c = state.cats[card.getAttribute('data-cat')];
-  if (c && c.sound) playPreview(Number(c.sound), Number(c.volume) || 300);
+  var id = card.getAttribute('data-cat'), c = state.cats[id];
+  if (!c) return;
+  var vol = clampVol(c.volume);
+  if (c.soundMode === 'custom'){
+    var lf = localFiles[id];
+    if (lf){
+      playLocalFile(lf.url, vol);
+      setSndInfo(card, id, sndLocalOn(lf.name), 'is-on');
+    } else if (sanitizeSoundFile(c.customSound)){
+      playPreview(1, vol || 300);
+      setSndInfo(card, id, T('f-sound-tone-fallback'), 'is-warn');
+    } else {
+      setSndInfo(card, id, T('f-sound-empty-fallback'), 'is-warn');
+    }
+  } else if (c.sound){
+    playPreview(Number(c.sound), vol);
+  }
 });
 
 $junk.addEventListener('change', function(e){
@@ -1538,8 +1706,20 @@ document.getElementById('btn-copy-path').addEventListener('click', function(){
 
 /* ------------------------------ sound preview ------------------------ */
 var audioCtx = null;
+var currentAudio = null;
+function playLocalFile(url, vol){
+  try {
+    if (currentAudio){ try { currentAudio.pause(); } catch(_){} currentAudio = null; }
+    var a = new Audio(url);
+    a.volume = Math.max(0, Math.min(1, (Number(vol) || 0) / 300));
+    currentAudio = a;
+    var p = a.play();
+    if (p && p.catch) p.catch(function(){});
+  } catch(e){}
+}
 function playPreview(num, vol){
   try {
+    if (currentAudio){ try { currentAudio.pause(); } catch(_){} currentAudio = null; }
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     if (!audioCtx) audioCtx = new AC();
@@ -1574,6 +1754,7 @@ window.__poe2Filter = {
   getState: function(){ return JSON.parse(JSON.stringify(state)); },
   build: function(){ return buildFilter(state); },
   buildPreset: function(id){ return buildFilter(makeState(id)); },
+  sanitize: sanitizeSoundFile,
   applyPreset: applyPreset,
   refresh: refreshAll
 };
