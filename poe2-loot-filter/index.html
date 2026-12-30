@@ -2749,12 +2749,41 @@ try {
   }
 } catch(e){}
 
-var localFiles = {};
+var localFiles = {}; /* { catId: { fileNameLower: { file, url, name } } } */
+var lastPreviewInfo = null;
 function clearLocalFile(id){
-  if (localFiles[id] && localFiles[id].url){ try { URL.revokeObjectURL(localFiles[id].url); } catch(e){} }
+  var m = localFiles[id];
+  if (!m) return;
+  for (var k in m){
+    if (Object.prototype.hasOwnProperty.call(m, k) && m[k] && m[k].url){ try { URL.revokeObjectURL(m[k].url); } catch(e){} }
+  }
   delete localFiles[id];
 }
 function clearAllLocalFiles(){ for (var i = 0; i < CATS.length; i++) clearLocalFile(CATS[i]); }
+/* 현재 입력칸(customSound) 목록 순서대로, 로컬 파일이 등록된 항목만 돌려준다. fallbackAll 이면 목록에 없어도 등록된 파일 전체. */
+function localFileEntries(id, fallbackAll){
+  var m = localFiles[id]; if (!m) return [];
+  var c = state.cats[id];
+  var arr = c ? parseSoundList(c.customSound) : [];
+  var out = [], seen = {};
+  for (var i = 0; i < arr.length; i++){
+    var key = arr[i].toLowerCase();
+    var e = m[key];
+    if (e && !seen[key]){ out.push(e); seen[key] = true; }
+  }
+  if (!out.length && fallbackAll){
+    for (var k in m){
+      if (Object.prototype.hasOwnProperty.call(m, k) && m[k] && !seen[k]){ out.push(m[k]); seen[k] = true; }
+    }
+  }
+  return out;
+}
+function localFileNames(id){
+  var list = localFileEntries(id, false), names = [];
+  for (var i = 0; i < list.length; i++) names.push(list[i].name);
+  return names;
+}
+function localFileDisplay(id){ return localFileNames(id).join(', '); }
 function saveState(){
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
 }
@@ -2772,7 +2801,7 @@ var $junk = document.getElementById('junk');
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function canPreview(id, c){
-  if (c.soundMode === 'custom') return !!(localFiles[id] || parseSoundList(c.customSound).length);
+  if (c.soundMode === 'custom') return !!(localFileEntries(id, true).length || parseSoundList(c.customSound).length);
   return !!c.sound;
 }
 function updatePreviewBtn(card, id){
@@ -2845,7 +2874,7 @@ function renderCats(){
       '<option value="0"' + (!c.sound ? ' selected' : '') + '>' + esc(T('opt-none')) + '</option>' +
       (function(){ var o=''; for (var n=1;n<=16;n++) o += '<option value="' + n + '"' + (Number(c.sound) === n ? ' selected' : '') + '>' + n + (window.Looda && Looda.lang() === 'en' ? ' (' : '번 (') + n + ')</option>'; return o; })() +
       '</select>' +
-      '<span class="snd-cus"><input type="text" class="snd-name" data-k="customSound" value="' + esc(c.customSound || '') + '" placeholder="' + esc(T('f-sound-ph')) + '" maxlength="240" autocomplete="off" spellcheck="false" aria-label="' + esc(T('f-sound-file')) + '"><label class="snd-pick' + (lf ? ' is-set' : '') + '">' + esc(T('f-sound-pick')) + '<input type="file" data-act="soundFile" accept=".mp3,.wav,.ogg,audio/*" aria-label="' + esc(T('f-sound-pick')) + '"></label></span>' +
+      '<span class="snd-cus"><input type="text" class="snd-name" data-k="customSound" value="' + esc(c.customSound || '') + '" placeholder="' + esc(T('f-sound-ph')) + '" maxlength="240" autocomplete="off" spellcheck="false" aria-label="' + esc(T('f-sound-file')) + '"><label class="snd-pick' + (lf ? ' is-set' : '') + '">' + esc(T('f-sound-pick')) + '<input type="file" data-act="soundFile" accept=".mp3,.wav,.ogg,audio/*" multiple aria-label="' + esc(T('f-sound-pick')) + '"></label></span>' +
       '</div>' +
       '<p class="snd-hint">' + esc(T('f-sound-hint')) + '</p>' +
       '<div class="sound-row snd-vol"><div class="size-row vol-row"><input type="range" min="0" max="300" step="10" data-k="volume" value="' + volNow + '" aria-label="' + esc(T('f-volume')) + '"><output data-out="vol">' + volNow + '</output></div>' +
@@ -2863,9 +2892,9 @@ function renderCats(){
   $cats.innerHTML = html;
   for (var ci = 0; ci < CATS.length; ci++){
     var cid = CATS[ci];
-    if (state.cats[cid] && state.cats[cid].soundMode === 'custom' && localFiles[cid]){
+    if (state.cats[cid] && state.cats[cid].soundMode === 'custom' && localFileDisplay(cid)){
       var cardEl = $cats.querySelector('.cat[data-cat="' + cid + '"]');
-      if (cardEl) setSndInfo(cardEl, cid, sndLocalOn(localFiles[cid].name), 'is-on');
+      if (cardEl) setSndInfo(cardEl, cid, sndLocalOn(localFileDisplay(cid)), 'is-on');
     }
   }
 }
@@ -3185,11 +3214,11 @@ $cats.addEventListener('input', function(e){
   else if (k === 'soundMode'){
     c.soundMode = el.value === 'custom' ? 'custom' : 'default';
     var fld = card.querySelector('.snd-field'); if (fld) fld.setAttribute('data-mode', c.soundMode);
-    var lf = localFiles[id];
-    if (c.soundMode === 'custom' && lf && !parseSoundList(c.customSound).length){
-      c.customSound = sanitizeSoundFile(lf.name);
+    var lfn = localFileNames(id);
+    if (c.soundMode === 'custom' && lfn.length && !parseSoundList(c.customSound).length){
+      c.customSound = lfn.join('; ');
       var ni = card.querySelector('[data-k="customSound"]'); if (ni) ni.value = c.customSound;
-      setSndInfo(card, id, sndLocalOn(lf.name), 'is-on');
+      setSndInfo(card, id, sndLocalOn(localFileDisplay(id)), 'is-on');
     } else if (c.soundMode !== 'custom'){
       setSndInfo(card, id, '', '');
     }
@@ -3229,21 +3258,34 @@ $cats.addEventListener('change', function(e){
     if (!fcard) return;
     var fid = fcard.getAttribute('data-cat'), fc = state.cats[fid];
     if (!fc) return;
-    var f = el.files && el.files[0];
-    if (!f) return;
-    var url = null;
-    try { url = URL.createObjectURL(f); } catch(err){ url = null; }
-    if (!url) return;
-    clearLocalFile(fid);
-    localFiles[fid] = { name: f.name, url: url };
-    var safe = sanitizeSoundFile(f.name);
-    fc.customSound = safe; fc.soundMode = 'custom';
+    var picked = el.files ? Array.prototype.slice.call(el.files) : [];
+    if (!picked.length) return;
+    var fmap = localFiles[fid] || (localFiles[fid] = {});
+    var addedNames = [];
+    for (var fi = 0; fi < picked.length; fi++){
+      var f = picked[fi]; if (!f) continue;
+      var safeName = sanitizeSoundFile(f.name);
+      if (!safeName) continue;
+      var fkey = safeName.toLowerCase();
+      if (fmap[fkey] && fmap[fkey].url){ try { URL.revokeObjectURL(fmap[fkey].url); } catch(err){} }
+      var url = null;
+      try { url = URL.createObjectURL(f); } catch(err){ url = null; }
+      if (!url) continue;
+      fmap[fkey] = { file: f, url: url, name: safeName };
+      addedNames.push(safeName);
+    }
+    if (!addedNames.length) return;
+    var merged = parseSoundList(parseSoundList(fc.customSound).concat(addedNames).join('; '));
+    var canon = merged.join('; ');
+    fc.customSound = canon; fc.soundMode = 'custom';
     var ffld = fcard.querySelector('.snd-field'); if (ffld) ffld.setAttribute('data-mode', 'custom');
-    var fni = fcard.querySelector('[data-k="customSound"]'); if (fni) fni.value = safe;
+    var fsm = fcard.querySelector('select[data-k="soundMode"]'); if (fsm) fsm.value = 'custom';
+    var fni = fcard.querySelector('[data-k="customSound"]'); if (fni) fni.value = canon;
     var fpick = fcard.querySelector('.snd-pick'); if (fpick) fpick.classList.add('is-set');
-    setSndInfo(fcard, fid, sndLocalOn(f.name), 'is-on');
+    setSndInfo(fcard, fid, sndLocalOn(localFileDisplay(fid)), 'is-on');
     updatePreviewBtn(fcard, fid);
     saveState(); renderPreview(); refreshOutput();
+    el.value = '';
     return;
   }
   if (el.getAttribute('data-k') === 'customSound'){
@@ -3285,10 +3327,12 @@ $cats.addEventListener('click', function(e){
   if (!c) return;
   var vol = clampVol(c.volume);
   if (c.soundMode === 'custom'){
-    var lf = localFiles[id];
-    if (lf){
-      playLocalFile(lf.url, vol);
-      setSndInfo(card, id, sndLocalOn(lf.name), 'is-on');
+    var entries = localFileEntries(id, true);
+    if (entries.length){
+      var pick = entries[Math.floor(Math.random() * entries.length) % entries.length];
+      lastPreviewInfo = { id: id, name: pick.name, url: pick.url };
+      playLocalFile(pick.url, vol);
+      setSndInfo(card, id, sndLocalOn(localFileDisplay(id) || pick.name), 'is-on');
     } else if (parseSoundList(c.customSound).length){
       playPreview(1, vol || 300);
       setSndInfo(card, id, T('f-sound-tone-fallback'), 'is-warn');
@@ -3536,6 +3580,8 @@ window.__poe2Filter = {
   countContentBlocks: countContentBlocks,
   sanitize: sanitizeSoundFile,
   sanitizeList: parseSoundList,
+  localFiles: function(id){ return localFileEntries(id, false).map(function(e){ return { name: e.name, url: e.url, size: e.file ? e.file.size : 0 }; }); },
+  lastPreview: function(){ return lastPreviewInfo; },
   applyPreset: applyPreset,
   refresh: refreshAll,
   refreshAll: refreshAll
