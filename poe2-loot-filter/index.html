@@ -354,6 +354,19 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
 .cnt-tx b{display:block;font-size:13.5px;letter-spacing:-.01em}
 .cnt-tx>span{display:block;font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:2px}
 .cnt-prev-h{margin:18px 0 4px;font-size:14.5px;letter-spacing:-.01em}
+/* v3.2 per-content font size */
+.cnt-size-h{margin:18px 0 4px;font-size:14.5px;letter-spacing:-.01em}
+.cnt-size-note{margin:0 0 10px;font-size:11.8px;color:var(--muted);line-height:1.5}
+.cnt-sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,#101a2c,#0c1320)}
+.cs-row{display:grid;grid-template-columns:18px minmax(48px,max-content) minmax(56px,1fr) 26px 26px;align-items:center;gap:7px;min-width:0;padding:2px 0}
+.cs-ico{font-size:13px;line-height:1;text-align:center}
+.cs-name{font-size:12.3px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cs-range{width:100%;min-width:0;height:22px;margin:0;accent-color:var(--cc,var(--gold));cursor:pointer}
+.cs-out{font-size:12.5px;font-weight:800;color:var(--cc,var(--gold));text-align:center;font-variant-numeric:tabular-nums}
+.cs-reset{width:26px;height:24px;padding:0;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:12px;line-height:1;cursor:pointer}
+.cs-reset:hover:not(:disabled){border-color:var(--line2,#3b5279);color:var(--text)}
+.cs-reset:disabled{opacity:.28;cursor:default}
+.cs-reset:focus-visible,.cs-range:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .cnt-status{margin:0 0 10px;font-size:12px;color:var(--gold)}
 .cnt-prev{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:14px 12px 15px;border-radius:16px;border:1px solid #2b2318;background:
   radial-gradient(760px 220px at 50% -4%,rgba(255,206,110,.075),transparent 70%),
@@ -387,6 +400,7 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
   .cats{grid-template-columns:1fr}
   .junk-grid{grid-template-columns:1fr}
   .cnt-toggles{grid-template-columns:1fr}
+  .cnt-sizes{grid-template-columns:1fr}
 }
 @media(max-width:560px){
   .wrap{padding:0 12px 32px}
@@ -728,6 +742,9 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
         <span class="cnt-tx"><b data-i18n="cnt-cs-toggle">색약 모드 (Color-safe)</b><span data-i18n="cnt-cs-toggle-d">빨강·초록·주황 대신 노랑·파랑·흰색·검정(고대비) 팔레트로 .filter와 미리보기 색을 한 번에 전환합니다. 끄면 저장해 둔 색이 그대로 돌아옵니다.</span></span>
       </label>
     </div>
+    <h3 class="cnt-size-h" data-i18n="cnt-size-h">콘텐츠별 글자 크기 — 콘텐츠마다 따로</h3>
+    <p class="cnt-size-note" data-i18n="cnt-size-note">슬라이더 값은 그 콘텐츠의 최상급(금테) 글자 크기예요(42 = 기본). 고급·보통·저급은 같은 비율로 함께 바뀌고, .filter의 SetFontSize와 아래 배지 미리보기에 바로 반영됩니다.</p>
+    <div class="cnt-sizes" data-cs-wrap></div>
     <h3 class="cnt-prev-h" data-i18n="cnt-prev-h">콘텐츠별 배지 미리보기 — 최상급(금테) · 고급 · 보통 · 저급 · 숨김</h3>
     <p class="cnt-status" id="cnt-status" role="status" aria-live="polite"></p>
     <div class="cnt-prev" id="content-preview"></div>
@@ -1222,7 +1239,7 @@ window.PAGE_I18N = {
     'cnt-status-on': '지금 생성되는 .filter에 콘텐츠 색 분리 블록 {n}개가 들어갑니다.',
     'cnt-status-off': '콘텐츠별 색 분리가 꺼져 있어 .filter에 콘텐츠 블록이 들어가지 않습니다.',
     'cnt-note': '※ 등급(고급·보통·저급)은 시세 자동 연동이 아니라 1.0.1 드롭 레벨·계열 기준입니다. 혈통 젬은 등급을 나눌 확인된 레벨 데이터가 없어 한 가지 색(주황)으로 표시합니다.',
-    'content.abyss.name': '심연', 'content.abyss.desc': '뼈 화폐 12종 · 응시(Gaze) 4종 · Kulemak\'s Invitation · Abyss Tablet',
+    'content.abyss.name': '심연', 'content.abyss.desc': '뼈 화폐 11종 · 응시(Gaze) 4종 · 심연 오멘 8종 · Kulemak\'s Invitation · Abyss Tablet',
     'content.delirium.name': '환영', 'content.delirium.desc': '액체 화폐 26종 · Simulacrum · Raven\'s Reflection · Delirium Tablet',
     'content.ritual.name': '의식', 'content.ritual.desc': 'Omen 44종 · An Audience with the King · Head of the King · Petition Splinter',
     'content.breach.name': '균열', 'content.breach.desc': '촉매 26종 · Breachstone · Breach Splinter · Breachlord Sac',
@@ -1317,13 +1334,17 @@ window.PAGE_I18N = {
     'cnt-tier.v2high': '고급 · 금색 테두리',
     'cnt-tier.v2single': '단일 색 · 금색 테두리',
     'cnt-prev-h': '콘텐츠별 배지 미리보기 — 최상급(금테) · 고급 · 보통 · 저급 · 숨김',
+    'cnt-size-h': '콘텐츠별 글자 크기 — 콘텐츠마다 따로',
+    'cnt-size-note': '슬라이더 값은 그 콘텐츠의 최상급(금테) 글자 크기예요(42 = 기본). 고급·보통·저급은 같은 비율로 함께 바뀌고, .filter의 SetFontSize와 아래 배지 미리보기에 바로 반영됩니다.',
+    'cnt-size-aria': '글자 크기 18~45',
+    'cnt-size-reset': '기본값 42로 되돌리기',
     'cnt-note': '※ 등급은 시세 컷 기준(최상급 금테·고급·보통·저급)으로 바뀌었어요. 시세표가 없거나 오래되면 예전 드롭 레벨 기준(고급=금색 테두리)으로 자동 전환합니다. 가격이 확인되지 않은 템은 예전 등급을 유지하고 숨기지 않아요.',
     'cnt-toggle-d': '심연(초록)·환영(흰색)·의식(빨강)·균열(보라)·탐험(파랑)·혈통 젬(주황). 1.0.1 게임 데이터로 확인한 클래스·베이스 이름만 쓰고, 등급은 시세 컷(최상급 금테·고급·보통·저급) 기준으로 나눕니다. 혈통 젬은 숨기지 않아요.',
     'dl-h': '3. .filter 파일 내려받기',
     'cat-h': '4. 카테고리별 한국어 커스텀',
     'junk-h': '5. 잡템 숨기기 · 고급 설정',
     'guide-h': '6. 적용 방법 — 30초면 끝',
-    'content.ritual.desc': 'Omen 32종 · An Audience with the King · Head of the King · Ritual Tablet',
+    'content.ritual.desc': 'Omen 24종 · An Audience with the King · Head of the King · Ritual Tablet',
     'content.lineage.desc': 'Lineage Support Gem 89종 (Skill Gems · Support Gems)',
     'q10': '콘텐츠별 색 분리와 색약(Color-safe) 모드는 어떻게 쓰나요?',
     'a10': '콘텐츠별 색 분리를 켜면 심연(초록)·환영(흰색)·의식(빨강)·균열(보라)·탐험(파랑)·혈통 젬(주황) 드롭을 색으로 나눠 <code>.filter</code> 블록과 미리보기에 함께 반영합니다. 등급은 시세 컷(최상급 금테·고급·보통·저급)으로 계산하고, 시세표가 없거나 오래되면 예전처럼 드롭 레벨 기준으로 돌아갑니다. 색약 모드를 켜면 빨강·초록·주황 대신 노랑·파랑·흰색·검정(고대비) 팔레트로 <code>.filter</code>와 미리보기 색이 한 번에 바뀝니다.',
@@ -1528,7 +1549,7 @@ window.PAGE_I18N = {
     'cnt-status-on': 'The .filter being generated now includes {n} per-content colour blocks.',
     'cnt-status-off': 'Per-content colours are off, so no content blocks are written to the .filter.',
     'cnt-note': 'Note: tiers (High/Mid/Low) follow 1.0.1 drop level and item family, not live prices. Lineage gems have no verified level tiers, so they use one colour (orange).',
-    'content.abyss.name': 'Abyss', 'content.abyss.desc': 'Bone currency (12) · Gaze (4) · Kulemak\'s Invitation · Abyss Tablet',
+    'content.abyss.name': 'Abyss', 'content.abyss.desc': 'Bones (11) · Gaze (4) · Abyss omens (8) · Kulemak\'s Invitation · Abyss Tablet',
     'content.delirium.name': 'Delirium', 'content.delirium.desc': 'Liquid currency (26) · Simulacrum · Raven\'s Reflection · Delirium Tablet',
     'content.ritual.name': 'Ritual', 'content.ritual.desc': 'Omens (44) · An Audience with the King · Head of the King · Petition Splinter',
     'content.breach.name': 'Breach', 'content.breach.desc': 'Catalysts (26) · Breachstone · Breach Splinter · Breachlord Sac',
@@ -1623,13 +1644,17 @@ window.PAGE_I18N = {
     'cnt-tier.v2high': 'High · gold border',
     'cnt-tier.v2single': 'Single colour · gold border',
     'cnt-prev-h': 'Content badge preview — Top (gold) · High · Mid · Low · Hidden',
+    'cnt-size-h': 'Font size per content — adjust each one',
+    'cnt-size-note': 'The slider value is the font size of that content\'s Top (gold) blocks (42 = default). High, Mid and Low scale by the same ratio, and the change lands straight in SetFontSize in the .filter and in the badge preview below.',
+    'cnt-size-aria': 'font size 18-45',
+    'cnt-size-reset': 'Reset to default 42',
     'cnt-note': 'Note: tiers now follow the price cuts (Top gold / High / Mid / Low). Without a price snapshot, or when it is stale, tiers fall back to the old drop-level rules (High = gold border). Items without a price keep their old tier and are never hidden.',
     'cnt-toggle-d': 'Abyss (green), Delirium (white), Ritual (red), Breach (purple), Expedition (blue), Lineage gems (orange). Only classes and base names verified from 1.0.1 game data; tiers follow the price cuts (Top gold / High / Mid / Low). Lineage gems are never hidden.',
     'dl-h': '3. Download the .filter file',
     'cat-h': '4. Customise each category in plain language',
     'junk-h': '5. Junk filter · advanced',
     'guide-h': '6. How to apply — 30 seconds',
-    'content.ritual.desc': 'Omens (32) · An Audience with the King · Head of the King · Ritual Tablet',
+    'content.ritual.desc': 'Omens (24) · An Audience with the King · Head of the King · Ritual Tablet',
     'content.lineage.desc': '89 Lineage Support Gems (Skill Gems · Support Gems)',
     'q10': 'How do per-content colours and Color-safe mode work?',
     'a10': 'With per-content colours on, drops are coloured by content — Abyss (green), Delirium (white), Ritual (red), Breach (purple), Expedition (blue), Lineage gems (orange) — in both the <code>.filter</code> blocks and the preview. Tiers follow the price cuts (Top gold / High / Mid / Low) and fall back to drop level when no fresh price snapshot is available. Color-safe mode swaps red, green and orange for a yellow / blue / white / black high-contrast palette in the <code>.filter</code> and the preview at once.',
@@ -1954,16 +1979,26 @@ var CONTENT_META = {
   expedition: { icon:'⛏️', base:'#60a5fa', bg:'#0d1b2a', effect:'Blue',   shape:'Square' },
   lineage:    { icon:'🧬', base:'#fb923c', bg:'#2b1200', effect:'Orange', shape:'Triangle' }
 };
+/* v3.2: 콘텐츠별 글자 크기 — 슬라이더 값은 그 콘텐츠의 최상급(금테) 기준 px(18~45, 기본 42).
+   기본 42 = 기존 등급별 크기(gold 42·high 38·mid 34·low 24·single 40)와 100% 동일.
+   다른 값이면 같은 비율(값/42)로 등급별 크기를 함께 줄이거나 늘린다. */
+var CONTENT_SIZE_DEFAULT = 42;
+function baseContentSize(){ var o = {}; CONTENT_ORDER.forEach(function(cid){ o[cid] = CONTENT_SIZE_DEFAULT; }); return o; }
+function clampContentSize(n){ n = Math.round(Number(n)); if (isNaN(n)) n = CONTENT_SIZE_DEFAULT; return Math.max(18, Math.min(45, n)); }
+function contentSizeOf(st, cid){
+  var v = (st && st.contentSize && st.contentSize[cid] !== undefined) ? st.contentSize[cid] : CONTENT_SIZE_DEFAULT;
+  return clampContentSize(v);
+}
 /* 미리보기 배지 예시 이름 — 화면 표시 전용. .filter 출력의 BaseType/Class는 아래 CONTENT_DATA의
    영문 공식명을 그대로 쓴다(절대 이 이름으로 치환하지 않음).
    ko 값은 poe2db.tw/kr 아이템 페이지의 BaseType(한국어) 줄에서 2026-12-30 실확인:
    고대 턱뼈·보존된 두개골·갉힌 갈비뼈 / 농축된 액체 고립·위력적인 액체 경멸·희석된 액체 탐욕 /
-   우측 소멸의 징조·절사의 징조·빛의 징조 / 균열석·제련된 조프의 기폭제·균열 파편 /
+   우측 소멸의 징조·절사의 징조·고대인의 징조 / 균열석·제련된 조프의 기폭제·균열 파편 /
    탐험 일지·천공의 합금·베리시움 / 안의 성채 */
 var CONTENT_SAMPLE = {
   abyss:      { high:{en:'Ancient Jawbone', ko:'고대 턱뼈'}, mid:{en:'Preserved Cranium', ko:'보존된 두개골'}, low:{en:'Gnawed Rib', ko:'갉힌 갈비뼈'} },
   delirium:   { high:{en:'Concentrated Liquid Isolation', ko:'농축된 액체 고립'}, mid:{en:'Potent Liquid Contempt', ko:'위력적인 액체 경멸'}, low:{en:'Diluted Liquid Greed', ko:'희석된 액체 탐욕'} },
-  ritual:     { high:{en:'Omen of Dextral Annulment', ko:'우측 소멸의 징조'}, mid:{en:'Omen of Whittling', ko:'절사의 징조'}, low:{en:'Omen of Light', ko:'빛의 징조'} },
+  ritual:     { high:{en:'Omen of Dextral Annulment', ko:'우측 소멸의 징조'}, mid:{en:'Omen of Whittling', ko:'절사의 징조'}, low:{en:'Omen of the Ancients', ko:'고대인의 징조'} },
   breach:     { high:{en:'Breachstone', ko:'균열석'}, mid:{en:"Refined Xoph's Catalyst", ko:'제련된 조프의 기폭제'}, low:{en:'Breach Splinter', ko:'균열 파편'} },
   expedition: { high:{en:'Expedition Logbook', ko:'탐험 일지'}, mid:{en:'Celestial Alloy', ko:'천공의 합금'}, low:{en:'Verisium', ko:'베리시움'} },
   lineage:    { single:{en:"Ahn's Citadel", ko:'안의 성채'} }
@@ -1981,7 +2016,8 @@ var CONTENT_DATA = {
         { cls:["Tablet"], bases:["Abyss Tablet"] }
       ],
     low: [
-        { cls:["Stackable Currency"], bases:["Gnawed Collarbone","Gnawed Jawbone","Gnawed Rib"] }
+        { cls:["Stackable Currency"], bases:["Gnawed Collarbone","Gnawed Jawbone","Gnawed Rib"] },
+        { cls:["Omen"], bases:["Omen of Abyssal Echoes","Omen of Dextral Necromancy","Omen of Light","Omen of Putrefaction","Omen of Sinistral Necromancy","Omen of the Blackblooded","Omen of the Liege","Omen of the Sovereign"] }
       ]
     },
   delirium: {
@@ -2007,7 +2043,7 @@ var CONTENT_DATA = {
         { cls:["Tablet"], bases:["Ritual Tablet"] }
       ],
     low: [
-        { cls:["Omen"], bases:["Omen of Abyssal Echoes","Omen of Amelioration","Omen of Answered Prayers","Omen of Bartering","Omen of Dextral Exaltation","Omen of Dextral Necromancy","Omen of Gambling","Omen of Greater Exaltation","Omen of Light","Omen of Putrefaction","Omen of Refreshment","Omen of Reinforcements","Omen of Resurgence","Omen of Secret Compartments","Omen of Sinistral Exaltation","Omen of Sinistral Necromancy","Omen of the Ancients","Omen of the Blackblooded","Omen of the Hunt","Omen of the Liege","Omen of the Sovereign"] }
+        { cls:["Omen"], bases:["Omen of Amelioration","Omen of Answered Prayers","Omen of Bartering","Omen of Dextral Exaltation","Omen of Gambling","Omen of Greater Exaltation","Omen of Refreshment","Omen of Reinforcements","Omen of Resurgence","Omen of Secret Compartments","Omen of Sinistral Exaltation","Omen of the Ancients","Omen of the Hunt"] }
       ]
     },
   breach: {
@@ -2233,12 +2269,14 @@ function pickBadgeSample(cid, tier, info){
   ['high','mid','low','single'].forEach(function(vtier){
     (d[vtier] || []).forEach(function(g){ g.bases.forEach(function(base){
       var r = classifyBase(cid, vtier, base, info);
-      if (r.tier === tier && r.priced) cands.push({ base: base, price: r.price, conf: r.conf, pref: !!pref[base] || (lang() !== 'en' && !!KO_ITEM_NAMES[base]) });
+      if (r.tier === tier && r.priced) cands.push({ base: base, price: r.price, conf: r.conf, samp: !!pref[base], ko: (lang() !== 'en' && !!KO_ITEM_NAMES[base]) });
     }); });
   });
   if (!cands.length) return null;
-  var byPref = cands.filter(function(c){ return c.pref; });
-  var pool = byPref.length ? byPref : cands;
+  /* v3.2: 그 등급에 대표 예시(CONTENT_SAMPLE)가 있으면 그 예시를 먼저 보여 준다(없으면 한국어명 있는 것 → 전체). */
+  var bySamp = cands.filter(function(c){ return c.samp; });
+  var byKo = cands.filter(function(c){ return c.ko; });
+  var pool = bySamp.length ? bySamp : (byKo.length ? byKo : cands);
   if (tier === 'mid') return pool[Math.floor(pool.length / 2)];
   return pool.reduce(function(a, b){ return b.price > a.price ? b : a; });
 }
@@ -2367,7 +2405,7 @@ function baseJunk(){
   return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false, uberStrict:false };
 }
 function makeState(preset){
-  var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk(), contentColors: true, colorSafe: false, price: makePrice(preset || 'campaign') };
+  var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk(), contentColors: true, colorSafe: false, contentSize: baseContentSize(), price: makePrice(preset || 'campaign') };
   if (preset === 'mapping'){
     s.junk.hideGear = true;
     s.junk.qualityGear = true;
@@ -2423,36 +2461,38 @@ function effCat(st, cid, c){
    mid   = v2 mid look (size 34, small icon)
    low   = v2 low look (size 24, dark, no beam/icon)
    single= v2 lineage style */
-function contentStyle(cid, tier, colorSafe){
+function contentStyle(cid, tier, colorSafe, maxSize){
   var m = CONTENT_META[cid];
   var base = { sound:0, volume:0, soundMode:'default', customSound:'', iconColor:m.effect, iconShape:m.shape };
+  var cscale = clampContentSize(maxSize === undefined ? CONTENT_SIZE_DEFAULT : maxSize) / CONTENT_SIZE_DEFAULT;
+  function sz(v){ return clampSize(Math.round(v * cscale)); }
   if (colorSafe){
     var cs = CS_CONTENT[cid];
     if (tier === 'single'){
-      return mergeObj(base, { text:cs.single.text, border:cs.single.border, bg:cs.single.bg, size:40, effect:cs.effect, iconSize:'0', iconColor:cs.iconColor });
+      return mergeObj(base, { text:cs.single.text, border:cs.single.border, bg:cs.single.bg, size:sz(40), effect:cs.effect, iconSize:'0', iconColor:cs.iconColor });
     }
     if (tier === 'gold'){
       var gh = cs.high;
-      return mergeObj(base, { text: gh.text || cs.text, border: gh.border, bg: gh.bg, size:42, effect: cs.effect, iconSize:'0', iconColor: cs.iconColor });
+      return mergeObj(base, { text: gh.text || cs.text, border: gh.border, bg: gh.bg, size:sz(42), effect: cs.effect, iconSize:'0', iconColor: cs.iconColor });
     }
     if (tier === 'high'){
       var hm = cs.mid;
-      return mergeObj(base, { text: cs.text, border: hm.border || cs.text, bg: hm.bg, size:38, effect: cs.effect, iconSize:'0', iconColor: cs.iconColor });
+      return mergeObj(base, { text: cs.text, border: hm.border || cs.text, bg: hm.bg, size:sz(38), effect: cs.effect, iconSize:'0', iconColor: cs.iconColor });
     }
     var ct = cs[tier] || cs.mid;
     return mergeObj(base, {
       text: ct.text || cs.text, border: ct.border, bg: ct.bg,
-      size: (tier === 'low') ? 24 : 34,
+      size: (tier === 'low') ? sz(24) : sz(34),
       effect: tier === 'low' ? 'None' : cs.effect,
       iconSize: tier === 'low' ? 'None' : '1',
       iconColor: cs.iconColor
     });
   }
-  if (tier === 'gold')   return mergeObj(base, { text:m.base, border:'#FFD84D', bg:m.bg, size:42, effect:m.effect, iconSize:'0' });
-  if (tier === 'high')   return mergeObj(base, { text:m.base, border:m.base, bg:m.bg, size:38, effect:m.effect, iconSize:'0' });
-  if (tier === 'mid')    return mergeObj(base, { text:m.base, border:hexMul(m.base,0.72), bg:m.bg, size:34, effect:m.effect, iconSize:'1' });
-  if (tier === 'low')    return mergeObj(base, { text:hexMul(m.base,0.55), border:hexMul(m.base,0.34), bg:'#0a0c10', size:24, effect:'None', iconSize:'None' });
-  return mergeObj(base, { text:m.base, border:'#FFD84D', bg:m.bg, size:40, effect:m.effect, iconSize:'0' });
+  if (tier === 'gold')   return mergeObj(base, { text:m.base, border:'#FFD84D', bg:m.bg, size:sz(42), effect:m.effect, iconSize:'0' });
+  if (tier === 'high')   return mergeObj(base, { text:m.base, border:m.base, bg:m.bg, size:sz(38), effect:m.effect, iconSize:'0' });
+  if (tier === 'mid')    return mergeObj(base, { text:m.base, border:hexMul(m.base,0.72), bg:m.bg, size:sz(34), effect:m.effect, iconSize:'1' });
+  if (tier === 'low')    return mergeObj(base, { text:hexMul(m.base,0.55), border:hexMul(m.base,0.34), bg:'#0a0c10', size:sz(24), effect:'None', iconSize:'None' });
+  return mergeObj(base, { text:m.base, border:'#FFD84D', bg:m.bg, size:sz(40), effect:m.effect, iconSize:'0' });
 }
 
 function contentConds(cls, bases){
@@ -2714,7 +2754,7 @@ function buildFilter(st){
 
   // 6b. Per-content colours + price tiers
   cb.shows.forEach(function(s){
-    var stl = contentStyle(s.cid, s.tier, st.colorSafe);
+    var stl = contentStyle(s.cid, s.tier, st.colorSafe, contentSizeOf(st, s.cid));
     pushBlock(L, 'Show', 'Content ' + s.cid + ' - ' + s.tier + ' (' + s.cls.join(' + ') + ')', contentConds(s.cls, s.bases), styleActions(stl));
   });
 
@@ -2737,6 +2777,10 @@ try {
       for (var jk in base.junk) if (saved.junk[jk] !== undefined) base.junk[jk] = !!saved.junk[jk];
       base.contentColors = saved.contentColors !== undefined ? !!saved.contentColors : true;
       base.colorSafe = !!saved.colorSafe;
+      base.contentSize = baseContentSize();
+      if (saved.contentSize && typeof saved.contentSize === 'object'){
+        for (var csk in base.contentSize) if (saved.contentSize[csk] !== undefined) base.contentSize[csk] = clampContentSize(saved.contentSize[csk]);
+      }
       base.price = sanitizePrice(saved.price, saved.preset);
       for (var ci = 0; ci < CATS.length; ci++){
         var sc = base.cats[CATS[ci]];
@@ -2972,6 +3016,25 @@ function refreshOutput(){
   return text;
 }
 
+function renderContentSizes(){
+  var box = document.querySelector('[data-cs-wrap]');
+  if (!box) return;
+  var html = '';
+  CONTENT_ORDER.forEach(function(cid){
+    var m = CONTENT_META[cid];
+    var v = contentSizeOf(state, cid);
+    var nm = T('content.' + cid + '.name');
+    html += '<div class="cs-row" data-cs="' + cid + '" style="--cc:' + m.base + '">' +
+      '<span class="cs-ico" aria-hidden="true">' + m.icon + '</span>' +
+      '<span class="cs-name">' + esc(nm) + '</span>' +
+      '<input type="range" class="cs-range" data-csize="' + cid + '" min="18" max="45" step="1" value="' + v + '" aria-label="' + esc(nm + ' ' + T('cnt-size-aria')) + '">' +
+      '<output class="cs-out" data-cs-out="' + cid + '">' + v + '</output>' +
+      '<button type="button" class="cs-reset" data-act="cs-reset" data-cid="' + cid + '"' + (v === CONTENT_SIZE_DEFAULT ? ' disabled' : '') + ' title="' + esc(T('cnt-size-reset')) + '" aria-label="' + esc(nm + ' ' + T('cnt-size-reset')) + '">↺</button>' +
+      '</div>';
+  });
+  box.innerHTML = html;
+}
+
 function renderContentPreview(){
   var box = document.getElementById('content-preview');
   var stEl = document.getElementById('cnt-status');
@@ -2999,8 +3062,9 @@ function renderContentPreview(){
       tiers.forEach(function(tier){
         var smp = pickBadgeSample(cid, tier, info);
         if (!smp) return;
-        var stl = contentStyle(cid, tier, state.colorSafe);
-        var px = tier === 'gold' ? 13.5 : tier === 'high' ? 12.8 : tier === 'mid' ? 12.2 : 10.5;
+        var stl = contentStyle(cid, tier, state.colorSafe, contentSizeOf(state, cid));
+        var csz = contentSizeOf(state, cid) / CONTENT_SIZE_DEFAULT;
+        var px = Math.max(7, +((tier === 'gold' ? 13.5 : tier === 'high' ? 12.8 : tier === 'mid' ? 12.2 : 10.5) * csz).toFixed(2));
         var glow = tier === 'gold' ? 'text-shadow:0 0 10px ' + stl.text + ',0 1px 2px rgba(0,0,0,.9);' : '';
         html += '<div class="cnt-row" data-tier="' + tier + '" data-sample="' + esc(smp.base) + '">' +
           '<span class="cnt-tier">' + esc(T('cnt-tier.' + tier)) + '</span>' +
@@ -3010,8 +3074,9 @@ function renderContentPreview(){
     } else {
       var vtiers = cid === 'lineage' ? ['single'] : ['high','mid','low'];
       vtiers.forEach(function(tier){
-        var stl = contentStyle(cid, tier, state.colorSafe);
-        var px = tier === 'high' ? 13.5 : tier === 'mid' ? 12.2 : tier === 'single' ? 13.5 : 10.5;
+        var stl = contentStyle(cid, tier, state.colorSafe, contentSizeOf(state, cid));
+        var csz2 = contentSizeOf(state, cid) / CONTENT_SIZE_DEFAULT;
+        var px = Math.max(7, +((tier === 'high' ? 13.5 : tier === 'mid' ? 12.2 : tier === 'single' ? 13.5 : 10.5) * csz2).toFixed(2));
         var glow = (tier === 'high' || tier === 'single') ? 'text-shadow:0 0 10px ' + stl.text + ',0 1px 2px rgba(0,0,0,.9);' : '';
         html += '<div class="cnt-row" data-tier="' + tier + '">' +
           '<span class="cnt-tier">' + esc(v2TierLabel(tier)) + '</span>' +
@@ -3180,7 +3245,7 @@ function syncToggles(){
 }
 
 function refreshAll(){
-  syncToggles(); renderCats(); renderJunk(); renderPresets(); renderPreview(); renderPriceSection(); renderContentPreview(); refreshOutput();
+  syncToggles(); renderCats(); renderJunk(); renderPresets(); renderPreview(); renderContentSizes(); renderPriceSection(); renderContentPreview(); refreshOutput();
 }
 
 function applyPreset(id){
@@ -3463,6 +3528,39 @@ var $chkColorSafe = document.getElementById('chk-color-safe');
 if ($chkContent) $chkContent.addEventListener('change', function(){ state.contentColors = !!this.checked; saveState(); refreshAll(); });
 if ($chkColorSafe) $chkColorSafe.addEventListener('change', function(){ state.colorSafe = !!this.checked; saveState(); refreshAll(); });
 
+/* ------------------------------ per-content font size (v3.2) -------- */
+var $csWrap = document.querySelector('[data-cs-wrap]');
+if ($csWrap){
+  $csWrap.addEventListener('input', function(e){
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var cid = el.getAttribute('data-csize');
+    if (!cid || !CONTENT_META[cid]) return;
+    if (!state.contentSize) state.contentSize = baseContentSize();
+    var v = clampContentSize(el.value);
+    state.contentSize[cid] = v;
+    var out = $csWrap.querySelector('[data-cs-out="' + cid + '"]'); if (out) out.textContent = String(v);
+    var rb = $csWrap.querySelector('[data-act="cs-reset"][data-cid="' + cid + '"]'); if (rb) rb.disabled = (v === CONTENT_SIZE_DEFAULT);
+    saveState();
+    renderContentPreview();
+    refreshOutput();
+  });
+  $csWrap.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-act="cs-reset"]') : null;
+    if (!b) return;
+    var cid = b.getAttribute('data-cid');
+    if (!cid || !CONTENT_META[cid]) return;
+    if (!state.contentSize) state.contentSize = baseContentSize();
+    state.contentSize[cid] = CONTENT_SIZE_DEFAULT;
+    var inp = $csWrap.querySelector('input[data-csize="' + cid + '"]'); if (inp) inp.value = String(CONTENT_SIZE_DEFAULT);
+    var out = $csWrap.querySelector('[data-cs-out="' + cid + '"]'); if (out) out.textContent = String(CONTENT_SIZE_DEFAULT);
+    b.disabled = true;
+    saveState();
+    renderContentPreview();
+    refreshOutput();
+  });
+}
+
 /* ------------------------------ i18n hook ---------------------------- */
 if (window.Looda && window.Looda.onLang){
   window.Looda.onLang(function(){ refreshAll(); });
@@ -3536,6 +3634,7 @@ window.__poe2Filter = {
       if (patch.preset && PRESET_NAMES[patch.preset]){ var ps = makeState(patch.preset); ps.contentColors = s.contentColors; ps.colorSafe = s.colorSafe; s = ps; }
       if (patch.contentColors !== undefined) s.contentColors = !!patch.contentColors;
       if (patch.colorSafe !== undefined) s.colorSafe = !!patch.colorSafe;
+      if (patch.contentSize) for (var czk in patch.contentSize){ if (s.contentSize && s.contentSize[czk] !== undefined) s.contentSize[czk] = clampContentSize(patch.contentSize[czk]); }
       if (patch.junk) for (var k in patch.junk) s.junk[k] = !!patch.junk[k];
       if (patch.price){
         if (patch.price.enabled !== undefined) s.price.enabled = !!patch.price.enabled;
@@ -3577,6 +3676,7 @@ window.__poe2Filter = {
   },
   downloadBlock: function(){ return downloadBlockReason(); },
   contentStyle: contentStyle,
+  contentSizeOf: contentSizeOf,
   countContentBlocks: countContentBlocks,
   sanitize: sanitizeSoundFile,
   sanitizeList: parseSoundList,
