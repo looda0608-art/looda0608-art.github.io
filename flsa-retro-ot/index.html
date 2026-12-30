@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonus Overtime Calculator · Two-Method Spread, Audit CSV | loodatools</title>
+<meta name="description" content="Free bonus overtime calculator — spread a nondiscretionary bonus over the workweeks it was earned (29 CFR 778.209), see the extra half-time owed each week, and export a CSV audit trail. Federal FLSA only.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="LoodaTools">
+<link rel="canonical" href="https://loodatools.com/flsa-retro-ot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="Bonus Overtime Calculator — Two-Method Spread, Audit CSV">
+<meta property="og:description" content="Spread a nondiscretionary bonus over the weeks it was earned, see the extra half-time owed each week, and export a per-week CSV audit trail. 29 CFR 778.209.">
+<meta property="og:url" content="https://loodatools.com/flsa-retro-ot/">
+<meta property="og:image" content="https://loodatools.com/flsa-retro-ot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bonus Overtime Calculator — a per-week retroactive overtime table showing the bonus rate increase and extra half-time owed for each workweek">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bonus Overtime Calculator — Two-Method Spread, Audit CSV">
+<meta name="twitter:description" content="Spread a nondiscretionary bonus over the weeks it was earned, see the extra half-time owed each week, and export a CSV audit trail.">
+<meta name="twitter:image" content="https://loodatools.com/flsa-retro-ot/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3E$%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bonus Overtime Calculator",
+  "alternateName": "FLSA Retroactive Overtime Calculator",
+  "url": "https://loodatools.com/flsa-retro-ot/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Retroactive overtime calculator for a nondiscretionary bonus paid after the workweeks it was earned in: allocates the bonus over the period under 29 CFR 778.209 / 778.120, recomputes each week's regular rate and the half-time premium owed on overtime hours, and exports a per-week audit trail as CSV. Federal FLSA only."
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#f5f7fa;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#1d4ed8}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;color:#0f172a;text-decoration:none;font-size:16.5px;white-space:nowrap}
+.brand .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:2px 8px}
+.topbar nav{display:flex;gap:18px;font-size:13.5px;min-width:0}
+.topbar nav a{color:#334155;text-decoration:none;white-space:nowrap}
+.topbar nav a:hover{color:#0f172a}
+@media (max-width:760px){
+  .brand .tag{display:none}
+  .topbar nav{display:flex;gap:12px;font-size:12.5px;overflow-x:auto;justify-content:flex-start;flex:1;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+}
+
+/* hero */
+.hero{padding:36px 0 28px;border-bottom:1px solid #e2e8f0;background:linear-gradient(180deg,#fff 0%,#f8fafc 100%)}
+.eyebrow{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1d4ed8}
+.hero h1{margin:0;font-size:clamp(28px,4.2vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:800;color:#0f172a;max-width:920px}
+.hero .subtitle{margin:8px 0 0;font-size:clamp(16px,2vw,19px);color:#334155;font-weight:600}
+.lede{margin:12px 0 0;max-width:840px;font-size:15.5px;color:#334155}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.badges li{font-size:12.5px;font-weight:600;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px}
+
+/* cards */
+.calc{padding-top:22px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px;margin:0 0 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.step{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#475569}
+.card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+.card .sub{margin:0 0 16px;color:#475569;font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+label,.flabel{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:0 0 5px}
+.field{margin-bottom:14px}
+.field .hint,.hint{margin:5px 0 0;font-size:12px;color:#475569;line-height:1.5;font-weight:400}
+input[type=text],input[type=number],select{width:100%;background:#fff;color:#0f172a;border:1px solid #64748b;border-radius:9px;padding:10px 12px;font-size:16px;font-family:inherit;line-height:1.3;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1d4ed8;outline-offset:1px;border-color:#1d4ed8}
+input.invalid{border-color:#dc2626;background:#fff5f5}
+.inputgroup{display:flex;align-items:center;background:#fff;border:1px solid #64748b;border-radius:9px;min-height:44px}
+.inputgroup:focus-within{outline:2px solid #1d4ed8;outline-offset:1px}
+.inputgroup.invalid{border-color:#dc2626;background:#fff5f5}
+.inputgroup .pre{flex:0 0 auto;padding:0 0 0 12px;color:#475569;font-weight:700;font-size:15px}
+.inputgroup input{border:0;outline:none;min-height:42px;padding:8px 12px 8px 6px;box-shadow:none;background:transparent}
+.inputgroup input:focus{outline:none;border-color:transparent}
+.hidden-file{display:none}
+
+/* method radio cards */
+.rcards{display:grid;gap:8px;margin:4px 0 12px}
+.rcard{display:flex;gap:10px;align-items:flex-start;border:1px solid #64748b;border-radius:10px;padding:11px 13px;cursor:pointer;background:#fff;margin:0}
+.rcard:hover{border-color:#0f172a}
+.rcard input{margin:4px 0 0;accent-color:#0f172a;width:18px;height:18px;flex:0 0 auto}
+.rcard:has(input:checked){border-color:#0f172a;box-shadow:inset 0 0 0 1px #0f172a;background:#f8fafc}
+.rc-main{display:block;min-width:0}
+.rc-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;color:#0f172a}
+.rc-desc{display:block;font-size:12.5px;color:#475569;font-weight:400;line-height:1.5;margin-top:2px}
+.chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 7px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0;white-space:nowrap}
+.chip.sel{background:#0f172a;border-color:#0f172a;color:#fff}
+.chip.ex{background:#fef3c7;border-color:#d97706;color:#78350f}
+.basiswrap{border-left:3px solid #64748b;padding:2px 0 2px 12px;margin:0 0 12px}
+.precond-box{border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;background:#f8fafc;margin:12px 0 14px}
+.precond-box label{font-size:12.5px}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer;font-size:13px;font-weight:700;color:#0f172a}
+.checkline input{width:24px;height:24px;margin:0;accent-color:#0f172a;flex:0 0 auto}
+.checkline span{font-weight:500;line-height:1.5;font-size:12.5px;color:#0f172a}
+
+/* segmented control */
+.seg{display:inline-flex;border:1px solid #64748b;border-radius:9px;padding:3px;background:#f8fafc;gap:2px;flex-wrap:wrap}
+.seg label{margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:6px 12px;border-radius:7px;font-size:13px;font-weight:700;color:#334155;white-space:nowrap}
+.seg input:checked + span{background:#0f172a;color:#fff}
+.seg input:focus-visible + span{outline:2px solid #1d4ed8;outline-offset:1px}
+@media (max-width:560px){
+  .seg{display:flex;flex-direction:column;width:100%}
+  .seg label{width:100%}
+  .seg span{padding:10px 12px;white-space:normal}
+}
+
+/* week rows */
+.weeks-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.wk-list{display:flex;flex-direction:column;gap:8px}
+.wrow{position:relative;display:grid;gap:8px;align-items:end}
+.wk-list[data-mode="regot"] .wrow{grid-template-columns:76px 1fr 1fr 96px 44px}
+.wk-list[data-mode="total"] .wrow{grid-template-columns:76px 1fr 96px 44px}
+.wk-list[data-mode="regot"] .w-total{display:none}
+.wk-list[data-mode="total"] .w-reg,.wk-list[data-mode="total"] .w-ot{display:none}
+.wcell{display:block;margin:0;min-width:0}
+.wcell .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#475569;margin-bottom:4px}
+.wk-name{padding-top:21px;font-weight:800;font-size:14px;white-space:nowrap}
+.w-sum .wsum{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;min-height:44px;line-height:44px;color:#0f172a;white-space:nowrap}
+.wk-del{width:44px;height:44px;border:1px solid #64748b;background:#fff;border-radius:9px;font-size:20px;line-height:1;color:#334155;cursor:pointer;font-family:inherit}
+.wk-del:hover{border-color:#dc2626;color:#dc2626}
+.wk-del:disabled{opacity:.35;cursor:not-allowed}
+.wk-del:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.wk-msg{grid-column:1/-1;margin:-2px 0 0;font-size:12px;color:#b91c1c;font-weight:600;min-height:0}
+.wk-msg:empty{display:none}
+@media (max-width:700px){
+  .wk-list[data-mode="regot"] .wrow,.wk-list[data-mode="total"] .wrow{grid-template-columns:1fr 1fr;row-gap:8px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px 12px;background:#fbfdff}
+  .wk-name{grid-column:1/-1;padding-top:0}
+  .wk-del{position:absolute;top:8px;right:8px;height:44px;width:44px;font-size:20px}
+  .wk-list[data-mode="regot"] .w-sum,.wk-list[data-mode="total"] .w-sum{grid-column:1/-1}
+  .w-sum .wsum{min-height:0;line-height:1.3}
+}
+.rowbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+
+/* buttons */
+.btn{font-family:inherit;font-size:13.5px;font-weight:700;border-radius:9px;border:1px solid #64748b;background:#fff;color:#0f172a;padding:9px 14px;cursor:pointer;min-height:40px}
+.btn:hover{border-color:#0f172a}
+.btn.primary{background:#0f172a;border-color:#0f172a;color:#fff}
+.btn.primary:hover{background:#1e293b}
+.btn.small{padding:7px 11px;font-size:12.5px;min-height:34px}
+.btn.linklike{border-color:transparent;background:transparent;color:#334155;text-decoration:underline;padding:6px 4px;min-height:34px;display:inline-flex;align-items:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+
+/* result */
+.result .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:900px){.result .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.result .tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{border:1px solid #e2e8f0;border-radius:12px;padding:13px 14px;background:#fff;min-width:0}
+.tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#475569;font-weight:800}
+.tile .v{font-size:25px;font-weight:800;line-height:1.2;margin-top:3px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile .v .unit{font-size:13px;font-weight:700;color:#475569;margin-left:2px;letter-spacing:0}
+.tile .s{font-size:12px;color:#475569;margin-top:4px;line-height:1.4}
+.tile.tile-total{background:#0f172a;border-color:#0f172a;color:#fff}
+.tile.tile-total .k{color:#cbd5e1}
+.tile.tile-total .s{color:#cbd5e1}
+
+/* alerts */
+.alerts{margin:0 0 12px}
+.alerts:empty{display:none}
+.alert{border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5;margin:0 0 8px;border:1px solid #e2e8f0;background:#f8fafc}
+.alert strong{font-weight:800}
+.alert ul{margin:5px 0 0;padding-left:18px}
+.alert li{margin:2px 0}
+.alert.err{border-color:#fecaca;background:#fef2f2;color:#7f1d1d}
+.alert.warn{border-color:#fde68a;background:#fffbeb;color:#78350f}
+.alert.state{border-color:#fcd34d;background:#fffbeb;color:#78350f;border-left:4px solid #d97706}
+.alert.info{border-color:#bfdbfe;background:#eff6ff;color:#1e3a8a}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin-top:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 8px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+thead th{background:#f8fafc;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#475569;font-weight:800;line-height:1.3}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.num{white-space:nowrap}
+td.strong{font-weight:800}
+tbody tr:last-child td{border-bottom:none}
+tr.total td{font-weight:800;background:#f8fafc;border-top:2px solid #cbd5e1}
+td.wkcell{white-space:nowrap;font-weight:700}
+
+@media (max-width:840px){
+  .tablewrap.cards-mobile{border:0;background:transparent;overflow:visible}
+  table.wk-res,table.cmp{display:block;font-size:13px}
+  table.wk-res thead,table.cmp thead{display:none}
+  table.wk-res tbody,table.wk-res tfoot,table.cmp tbody{display:block}
+  table.wk-res tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 10px;padding:11px 12px 13px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin:0 0 8px}
+  table.wk-res th,table.wk-res td{display:flex;flex-direction:column;border:0;padding:0;text-align:left;white-space:normal;min-width:0;font-weight:inherit}
+  table.wk-res th::before,table.wk-res td::before{content:attr(data-label);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#475569;margin-bottom:1px;line-height:1.3}
+  table.wk-res th[data-col="week"],table.wk-res td[data-col="week"]{grid-column:1/-1;flex-direction:row;align-items:baseline;font-weight:800;font-size:14px;padding-bottom:2px}
+  table.wk-res th[data-col="week"]::before,table.wk-res td[data-col="week"]::before{content:none}
+  table.wk-res td[data-col="reg"],table.wk-res td[data-col="ot"],table.wk-res td[data-col="total"]{grid-column:span 2}
+  table.wk-res td[data-col="alloc"],table.wk-res td[data-col="inc"],table.wk-res td[data-col="half"],table.wk-res td[data-col="retro"]{grid-column:span 3}
+  table.wk-res td[data-col="alloc"],table.wk-res td[data-col="retro"]{font-weight:800}
+  table.wk-res td[data-col="corr"],table.wk-res td[data-col="otdue"]{grid-column:span 3}
+  table.wk-res td[data-col="otbase"]{grid-column:span 6}
+  table.wk-res tr.total{background:#f8fafc;border-color:#cbd5e1}
+  table.cmp tr{display:block;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:0 0 8px;background:#fff}
+  table.cmp td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding:3px 0;text-align:right}
+  table.cmp td::before{content:attr(data-label);font-size:11px;font-weight:800;color:#475569;text-align:left;white-space:nowrap}
+  table.cmp td[data-col="method"]{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-weight:800;font-size:14px;padding-bottom:5px;gap:2px}
+  table.cmp td[data-col="method"]::before{content:none}
+}
+
+/* notes & small blocks */
+.block{margin-top:18px}
+.block h3{margin:0 0 6px;font-size:15px;letter-spacing:-.005em}
+.note-box{border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;padding:11px 13px;font-size:12.5px;color:#334155;line-height:1.55;margin-top:12px}
+.note-box strong{color:#0f172a}
+.cmp-note{margin:8px 0 0;font-size:12px;color:#475569;line-height:1.5}
+.panel{border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-top:16px;background:#fff}
+.panel h3{margin:0 0 10px;font-size:15px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+@media (max-width:820px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bgrid .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#475569}
+.bgrid .v{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.bctotal{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}
+.bctotal .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#475569}
+.bctotal .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 2px}
+.copy-status{font-size:12.5px;color:#047857;font-weight:700}
+details.audit-details{margin-top:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+details.audit-details summary{cursor:pointer;font-size:13px;font-weight:700;padding:10px 13px;color:#334155}
+details.audit-details textarea{display:block;width:100%;border:0;border-top:1px solid #e2e8f0;border-radius:0 0 10px 10px;padding:12px 13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;color:#0f172a;background:#fff;resize:vertical;min-height:260px}
+.disclaimer{border:1px solid #e2e8f0;border-left:4px solid #64748b;border-radius:8px;background:#fff;padding:12px 14px;font-size:12.5px;color:#334155;line-height:1.55;margin-top:16px}
+.disclaimer strong{color:#0f172a}
+
+/* reference sections */
+.ref{padding:6px 20px 30px}
+.ref h2{font-size:22px;letter-spacing:-.015em;margin:26px 0 6px}
+.ref .lead{color:#475569;font-size:14px;margin:0 0 14px;max-width:820px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.stepcard{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
+.stepcard .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#0f172a;color:#fff;font-weight:800;font-size:13px;align-items:center;justify-content:center;margin-bottom:8px}
+.stepcard h3{margin:0 0 8px;font-size:15.5px}
+.stepcard p{margin:8px 0 0;font-size:13px;color:#334155}
+.formula{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:7px;padding:8px 10px;margin:6px 0 0;color:#0f172a;white-space:pre-wrap;overflow-wrap:anywhere}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.twocol{grid-template-columns:minmax(0,1fr)}}
+.refcard{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px}
+.refcard h3{margin:0 0 8px;font-size:15.5px}
+.refcard p,.refcard li{font-size:13.5px;color:#334155}
+.refcard ul{margin:6px 0 0;padding-left:18px}
+.refcard li{margin:4px 0}
+.callout{border:1px solid #fde68a;background:#fffbeb;border-left:4px solid #d97706;border-radius:8px;padding:10px 12px;font-size:13px;color:#78350f;line-height:1.55;margin:10px 0 0}
+.callout strong{font-weight:800}
+.callout.blue{border-color:#bfdbfe;background:#eff6ff;border-left-color:#2563eb;color:#1e3a8a}
+.callout.red{border-color:#fecaca;background:#fef2f2;border-left-color:#dc2626;color:#7f1d1d}
+details.faq{background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin:0 0 8px}
+details.faq summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 14px;color:#0f172a}
+details.faq .faq-body{padding:0 14px 12px;font-size:13.5px;color:#334155}
+details.faq .faq-body p{margin:0 0 8px}
+.sources{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.sources li{padding:7px 0;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}
+.sources li:last-child{border-bottom:none}
+.sources a{word-break:break-word}
+.foot{background:#0f172a;color:#cbd5e1;font-size:12.5px;padding:18px 0 26px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot strong{color:#f1f5f9}
+.foot a{color:#cbd5e1}
+</style>
+<!-- Google tag (gtag.js) — GA4 (same measurement ID as every loodatools.com page) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">LoodaTools <span class="tag">Payroll · FLSA</span></a>
+    <nav aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#limits">Limits &amp; state law</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<noscript><div class="wrap"><p class="callout red" style="margin:16px 0">This calculator runs entirely in your browser and needs JavaScript. Enable JavaScript to calculate the retroactive overtime.</p></div></noscript>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">U.S. Payroll · FLSA Regular Rate · Retroactive Overtime</p>
+      <h1>Bonus Overtime Calculator</h1>
+      <p class="subtitle">Nondiscretionary bonus true-up under 29 CFR § 778.209</p>
+      <p class="lede">A nondiscretionary bonus paid after the workweeks it was earned in has to be spread back over those weeks. Each week’s regular rate rises, and the FLSA requires an extra half-time on every overtime hour in the period. Enter the bonus and the weekly hours to get the per-week retroactive overtime owed — with an audit trail you can paste into payroll.</p>
+      <ul class="badges">
+        <li>29 CFR § 778.209 · § 778.120</li>
+        <li>Runs 100% in your browser — no upload</li>
+        <li>Federal FLSA only — state law (CA, etc.) not applied</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap calc" id="calculator" aria-label="Calculator">
+
+    <!-- 1 · Bonus & period -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <p class="step">Step 1</p>
+          <h2>Bonus &amp; period</h2>
+          <p class="sub">The nondiscretionary bonus and the workweeks it was earned in.</p>
+        </div>
+        <div class="card-actions">
+          <span class="chip ex" id="example-chip" hidden>Example data</span>
+          <button type="button" class="btn linklike" id="btn-clear">Clear all</button>
+          <button type="button" class="btn linklike" id="btn-reset">Reset to example</button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="bonus">Nondiscretionary bonus ($)</label>
+          <div class="inputgroup" id="bonus-group"><span class="pre">$</span><input type="text" id="bonus" inputmode="decimal" autocomplete="off" value="1,000.00" aria-describedby="bonus-hint"></div>
+          <p class="hint" id="bonus-hint">Nondiscretionary only — production, attendance, safety, quality, or announced incentive bonuses promised under a formula. Do not enter a discretionary bonus (29 U.S.C. § 207(e)(3)(a); 29 CFR §§ 778.200(a)(3), 778.211(b)–(d)).</p>
+        </div>
+        <div class="field">
+          <label for="weeks-count">Weeks in the bonus period</label>
+          <input type="number" id="weeks-count" min="1" max="53" step="1" value="4" inputmode="numeric" aria-describedby="weeks-hint">
+          <p class="hint" id="weeks-hint">One row per workweek the bonus was earned in — e.g. 4 for a 4-week period, 13 for a quarter, 4–5 for a month. Whole workweeks only.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="flabel" id="method-label">Allocation method</span>
+        <div class="rcards" role="radiogroup" aria-labelledby="method-label">
+          <label class="rcard">
+            <input type="radio" name="method" value="hourly" checked>
+            <span class="rc-main">
+              <span class="rc-title">Equal amount per hour worked <span class="chip">Default</span></span>
+              <span class="rc-desc">Spread the bonus over every hour worked in the period: <strong>Regular rate increase = Bonus ÷ total hours</strong>. The same per-hour increase applies to each week. 29 CFR § 778.209(b); § 778.120(b).</span>
+            </span>
+          </label>
+          <label class="rcard">
+            <input type="radio" name="method" value="weekly">
+            <span class="rc-main">
+              <span class="rc-title">Equal amount per week</span>
+              <span class="rc-desc">Each week with hours worked gets an equal share (Bonus ÷ weeks); increase for the week = weekly share ÷ total hours worked that week. 29 CFR § 778.209(b); § 778.120(a).</span>
+            </span>
+          </label>
+        </div>
+        <p class="hint" id="method-hint">Both methods are § 778.209(b) short-cuts: they may be used only where it is impossible to allocate the bonus among the workweeks in proportion to the bonus actually earned each week. Where the bonus earned in each week can be identified, allocation in proportion to the bonus actually earned each week is <strong>required</strong> (29 CFR § 778.209(a)) and is not computed here. With overtime defined as hours over 40, equal-per-hour never produces a smaller premium than equal-per-week, so it is the default; choose the method that fits the facts and apply it consistently.</p>
+        <div class="basiswrap" id="weekly-basis-wrap">
+          <label for="weekly-basis">Weekly share basis <span class="hint" style="font-weight:400">— used for Equal amount per week and its comparison row (29 CFR § 778.120(a)(1))</span></label>
+          <select id="weekly-basis">
+            <option value="weeks" selected>Specific number of weeks — Bonus ÷ weeks with hours (default)</option>
+            <option value="monthly">Monthly commission — amount × 12 ÷ 52 per week</option>
+            <option value="semimonthly">Semi-monthly commission — amount × 24 ÷ 52 per week</option>
+          </select>
+          <p class="hint">Enter the workweeks of the commission period in the table. For a monthly commission the regulation fixes the weekly share at × 12 ÷ 52 (semi-monthly × 24 ÷ 52) regardless of how many weeks the table holds — so the allocated total over the table’s weeks is not expected to equal the commission.</p>
+        </div>
+      </div>
+
+      <div class="precond-box" id="precond-box">
+        <label class="checkline" for="precond">
+          <input type="checkbox" id="precond">
+          <span><strong>§ 778.209(b) precondition:</strong> the bonus cannot be allocated to specific workweeks in proportion to the bonus actually earned each week (e.g. a company-wide pool or formula bonus with no weekly attribution). Confirmed from the plan documents and payroll records.</span>
+        </label>
+        <label for="basis-note">Basis note — why the short-cut is reasonable and equitable (recorded in the audit trail)</label>
+        <input type="text" id="basis-note" autocomplete="off" placeholder="e.g. Quarterly company profit bonus paid on a formula; payroll records carry no weekly attribution">
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="state-law">State law basis <span class="hint" style="font-weight:400">(required — warning only)</span></label>
+          <select id="state-law" aria-describedby="state-hint">
+            <option value="" selected disabled>Select the state where the employee worked…</option>
+            <option value="federal">Federal FLSA only — no state law applies</option>
+            <option value="ca">California</option>
+            <option value="other">Another state with daily overtime or its own regular-rate rules</option>
+          </select>
+          <p class="hint" id="state-hint">The calculation is always the federal FLSA method. Pick the state where the employee worked: Federal confirms no state law applies; California and other states show a warning that the federal figure is NOT state-compliant.</p>
+        </div>
+        <div class="field">
+          <label for="rounding-policy">Rounding policy</label>
+          <select id="rounding-policy">
+            <option value="weekly" selected>Sum of rounded weekly amounts (default) — round each workweek to the cent, then add</option>
+            <option value="once">Unrounded sum, rounded once — round only the period total</option>
+          </select>
+          <p class="hint">The default follows the workweek basis of the FLSA regular rate (29 CFR § 778.104) and ties the headline total to the weekly cents actually paid. The two policies can differ by a few cents over a long period; both are shown in the reconciliation box.</p>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="employee">Employee / reference <span class="hint" style="font-weight:400">(optional — audit trail)</span></label>
+          <input type="text" id="employee" autocomplete="off" placeholder="e.g. J. Doe / Emp. #1234">
+        </div>
+        <div class="field">
+          <label for="period-label">Period covered <span class="hint" style="font-weight:400">(optional — audit trail)</span></label>
+          <input type="text" id="period-label" autocomplete="off" placeholder="e.g. 2026-01-05 to 2026-02-01">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 · Hours -->
+    <div class="card">
+      <p class="step">Step 2</p>
+      <h2>Hours worked each week</h2>
+      <p class="sub">Hours actually worked in every workweek in the bonus period. The FLSA overtime threshold is 40 hours in a workweek.</p>
+      <p class="callout blue" id="hours-worked-note"><strong>“Hours worked” only:</strong> enter hours actually worked. Do not include paid time when no work was performed — holidays, PTO/vacation, sick leave or other paid leave — because those hours are not “hours worked”; including them inflates the divisor and understates the rate increase (29 U.S.C. § 207(e)(2); 29 CFR § 778.218).</p>
+
+      <div class="weeks-head">
+        <div class="seg" role="radiogroup" aria-label="How to enter hours">
+          <label><input type="radio" name="entrymode" value="regot" checked><span>Regular + OT hours</span></label>
+          <label><input type="radio" name="entrymode" value="total"><span>Total hours only (OT over 40)</span></label>
+        </div>
+        <p class="hint" id="mode-hint" style="margin:0">Enter regular hours (up to 40) and overtime hours. Under the FLSA, statutory overtime hours are only the hours over 40 in the workweek — so when OT is entered, regular hours must be 40. Total hours are calculated for you.</p>
+      </div>
+
+      <div class="wk-list" id="weeks" data-mode="regot"></div>
+
+      <div class="rowbtns">
+        <button type="button" class="btn small" id="add-week">+ Add week</button>
+        <span class="hint" id="wk-count-note" style="margin:0"></span>
+      </div>
+
+      <div class="block" style="margin-top:20px;border-top:1px solid #e2e8f0;padding-top:16px">
+        <div class="field" style="margin-bottom:0;max-width:420px">
+          <label for="base-rate">Base hourly rate — optional ($/hr)</label>
+          <div class="inputgroup" id="base-group"><span class="pre">$</span><input type="text" id="base-rate" inputmode="decimal" autocomplete="off" value="18.00" aria-describedby="base-hint"></div>
+          <p class="hint" id="base-hint">Used only for the rate check: corrected regular rate, overtime premium due at the corrected rate, and the premium provisionally paid at 1.5 × base (29 CFR § 778.209(a)). It does not change the retro amount owed on the bonus. Up to 4 decimals (e.g. 18.125). Leave blank to skip; an invalid base rate only hides this check.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 · Result -->
+    <div class="card result" id="result-card">
+      <p class="step">Step 3</p>
+      <h2>Retroactive overtime owed</h2>
+      <p class="sub" id="result-sub">Per-week regular-rate increase and the extra half-time due on overtime hours. Federal FLSA only — state law is not applied.</p>
+
+      <div class="alerts" id="alerts" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <div class="tiles">
+        <div class="tile tile-total">
+          <div class="k">Retro OT owed — total (federal FLSA only)</div>
+          <div class="v"><span id="t-total">—</span></div>
+          <div class="s" id="t-total-sub">—</div>
+        </div>
+        <div class="tile">
+          <div class="k">Regular rate increase</div>
+          <div class="v"><span id="t-inc">—</span><span class="unit">/hr</span></div>
+          <div class="s" id="t-inc-sub">Bonus ÷ total hours</div>
+        </div>
+        <div class="tile">
+          <div class="k">Half-time premium</div>
+          <div class="v"><span id="t-half">—</span><span class="unit">/hr</span></div>
+          <div class="s" id="t-half-sub">Increase × 0.5 — extra owed per OT hour</div>
+        </div>
+        <div class="tile">
+          <div class="k">Total hours in period</div>
+          <div class="v"><span id="t-hours">—</span><span class="unit">h</span></div>
+          <div class="s" id="t-hours-sub">—</div>
+        </div>
+      </div>
+
+      <div class="block" id="wk-block">
+        <h3>Weekly breakdown <span class="chip" id="wk-method-chip">Equal amount per hour worked</span></h3>
+        <div class="tablewrap cards-mobile" id="wk-wrap">
+          <table class="wk-res" id="wk-table" role="table">
+            <thead id="wk-thead" role="rowgroup"></thead>
+            <tbody id="wk-tbody" role="rowgroup"></tbody>
+            <tfoot id="wk-tfoot" role="rowgroup"></tfoot>
+          </table>
+        </div>
+        <div class="note-box" id="round-note">
+          <strong>Rounding policy.</strong> <span id="rn-sum">—</span> · <span id="rn-total">—</span> · <span id="rn-once">—</span> · <span id="rn-diff">—</span> · <span id="rn-alloc">—</span> · <span id="rn-bonus">—</span>
+        </div>
+      </div>
+
+      <div class="block" id="cmp-block">
+        <h3>Method comparison <span class="hint" style="font-weight:400">— 29 CFR § 778.209(b) / § 778.120</span></h3>
+        <div class="tablewrap cards-mobile" id="cmp-wrap">
+          <table class="cmp" id="cmp-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Method</th><th scope="col" role="columnheader">How the bonus is allocated</th><th scope="col" class="num" role="columnheader">Total retro OT</th><th scope="col" class="num" role="columnheader">vs selected</th></tr></thead>
+            <tbody id="cmp-tbody" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <p class="cmp-note">Both methods are short-cut allocations under § 778.209(b) / § 778.120, accepted only where the bonus cannot be allocated to specific workweeks in proportion to the bonus actually earned each week. Where the bonus earned in each week can be identified, allocation in proportion to the bonus actually earned each week is <strong>required</strong> under § 778.209(a) and is not computed here. § 778.120(a) lists equal-per-week first; § 778.120(b) turns to equal-per-hour where facts make equal-week allocation inappropriate (hours vary significantly). With overtime defined as hours over 40, equal-per-hour never produces a smaller premium than equal-per-week — hence the default.</p>
+      </div>
+
+      <div class="panel" id="base-check" hidden>
+        <h3>Base-rate check <span class="hint" style="font-weight:400">— optional</span></h3>
+        <p class="hint" style="margin:0 0 10px">Assumes this bonus is the only additional pay (single base hourly rate, no shift differentials or other premiums), that corrected regular rate = base + bonus increase, and that overtime was provisionally paid at 1.5 × base while the bonus amount was unknown — the method 29 CFR § 778.209(a) allows.</p>
+        <div class="bgrid">
+          <div><span class="k">Base hourly rate</span><span class="v" id="bc-base">—</span></div>
+          <div><span class="k">Corrected regular rate</span><span class="v" id="bc-corrected">—</span></div>
+          <div><span class="k">Half-time premium at corrected rate</span><span class="v" id="bc-half">—</span></div>
+          <div><span class="k">OT premium (half-time) due at corrected rate</span><span class="v" id="bc-otdue">—</span></div>
+          <div><span class="k">OT premium provisionally paid at 1.5 × base (0.5 × base × OT hrs)</span><span class="v" id="bc-otbase">—</span></div>
+          <div><span class="k">Retroactive shortfall (= retro OT owed)</span><span class="v" id="bc-short">—</span></div>
+        </div>
+        <div class="bctotal">
+          <span class="k">Total compensation due for the period (base wages + bonus + OT premium)</span>
+          <span class="v" id="bc-totalcomp">—</span>
+          <p class="hint" id="bc-totalcomp-sub">—</p>
+        </div>
+        <p class="hint" id="bc-recon">—</p>
+        <p class="hint">The base rate does not change the retroactive amount owed on the bonus. It is here to show the corrected regular rate (base + bonus increase) and to compare the overtime premium due at that rate with the premium payroll most likely already paid at 1.5 × base.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-copy">Copy audit summary</button>
+        <button type="button" class="btn" id="btn-csv">Download CSV</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <details class="audit-details" id="audit-details">
+        <summary>Audit summary text (paste into your workpaper)</summary>
+        <textarea id="summary-text" readonly rows="18" spellcheck="false" aria-label="Audit summary text"></textarea>
+      </details>
+
+      <div class="disclaimer" id="disclaimer">
+        <strong>General information only — not legal, tax, or payroll advice; no attorney-client relationship is created and the tool is provided “as is”.</strong> This calculator applies the federal Fair Labor Standards Act (29 U.S.C. § 207(a); 29 CFR Part 778) to one nondiscretionary bonus payment for a non-exempt employee. It does not apply state wage-and-hour law: California requires daily overtime under Labor Code § 510 and uses the <em>Alvarado v. Dart Container</em> method for flat-sum bonuses, and other states impose their own rules. It does not handle discretionary bonuses, percentage-of-total-earnings bonuses (29 CFR § 778.210), piece rates or shift differentials layered on top, allocations based on the bonus actually earned each week (29 CFR § 778.209(a)), overtime under other FLSA maximum-hours standards (§ 7(j), § 7(k)), multiple bonuses in one period, or tax withholding. <strong>Timing and late payment:</strong> the additional overtime must be paid as soon as practicable after the amount can be computed and no later than the next payday after computation (29 CFR § 778.106). This figure is only the unpaid half-time premium principal; late or withheld payment can add liquidated damages equal to the unpaid amount (29 U.S.C. § 216(b)), interest and attorney’s fees, with claims reaching back two years — three for willful violations (29 U.S.C. § 255). Confirm the calculation with qualified counsel or your payroll provider before paying, filing, or amending payroll.
+      </div>
+    </div>
+  </section>
+
+  <!-- Reference: how it works -->
+  <section class="wrap ref" id="how">
+    <h2>How the math works</h2>
+    <p class="lead">Three steps, exactly as 29 CFR § 778.209(a)–(b) describes them for a bonus that covers more than one workweek.</p>
+    <div class="steps">
+      <div class="stepcard">
+        <span class="n">1</span>
+        <h3>Allocate the bonus back to the workweeks</h3>
+        <code class="formula">Equal per hour worked (default):
+Increase = Bonus ÷ Total hours worked in the period</code>
+        <code class="formula">Equal per week:
+Weekly share = Bonus ÷ Weeks with hours worked
+Increase for the week = Weekly share ÷ Total hours worked that week</code>
+        <p>§ 778.209(a) requires the bonus to be apportioned back over the workweeks of the period during which it may be said to have been earned. Where the bonus actually earned in each week can be identified, allocation in proportion to the bonus actually earned each week is required (§ 778.209(a)). Only where it is <em>impossible</em> to allocate the bonus that way does § 778.209(b) accept a reasonable and equitable short-cut: an equal amount each week (if the facts support that assumption), or — where the facts make equal-week allocation inappropriate, such as significantly varying hours — an equal amount each hour worked (divide the total bonus by the number of hours worked during the period).</p>
+      </div>
+      <div class="stepcard">
+        <span class="n">2</span>
+        <h3>Recompute each week’s regular rate</h3>
+        <code class="formula">Corrected regular rate = Base hourly rate + Increase</code>
+        <p>The overtime rate is 1.5 × the <em>regular rate</em>, not 1.5 × the base wage (29 U.S.C. § 207(a)(1); DOL Fact Sheet #56C, Step 1). While the bonus amount is unknown an employer may pay overtime at 1.5 × the base rate without the bonus (§ 778.209(a)). Entering the base hourly rate is optional — it only shows the corrected regular rate and the premium comparison.</p>
+      </div>
+      <div class="stepcard">
+        <span class="n">3</span>
+        <h3>Pay the extra half-time on overtime hours</h3>
+        <code class="formula">Half-time premium = Increase × 0.5
+Retro OT owed = Half-time premium × OT hours worked in the week</code>
+        <p>Only the half-time portion is added, because the bonus has already been spread across every hour worked in the week — including the overtime hours — so the straight-time part of those hours is already inside the bonus allocation. § 778.209(a) calls it “one-half of the hourly rate of pay allocable to the bonus for that week multiplied by the number of statutory overtime hours worked during the week.” Statutory overtime hours are the hours over 40 in the workweek; this page supports only the standard 40-hour workweek (§ 7(a)) — not § 7(j) 8-and-80 or § 7(k) schedules.</p>
+      </div>
+    </div>
+    <p class="cmp-note" style="margin-top:12px">Worked example (the numbers loaded on this page): $1,000.00 bonus over 4 weeks, 178.00 total hours, 18.00 OT hours → Increase = $1,000.00 ÷ 178.00 = $5.6180/hr → Half-time premium = $2.8090/hr → Retro OT = $2.8090 × 18.00 = $50.56 (weekly lines $11.24 + $0.00 + $16.85 + $22.47, summed). With an $18.00/hr base rate the corrected regular rate is $23.62/hr and the overtime premium due at that rate is $212.56, against $162.00 provisionally paid at 1.5 × base — a shortfall of $50.56. The Equal amount per week comparison gives $48.49.</p>
+
+    <h2>What to enter — and what to leave out</h2>
+    <div class="callout">
+      <strong>29 U.S.C. § 207(e)(3)(a) — discretionary bonuses are excluded</strong> (reproduced at 29 CFR § 778.200(a)(3); see § 778.211(b)–(d)). A bonus is excluded only if both the fact that payment is to be made and the amount of the payment are determined at the employer’s sole discretion at or near the end of the period and not pursuant to any prior contract, agreement, or promise causing the employee to expect such payments regularly. Labels are not determinative — a “discretionary” bonus promised in advance is not discretionary (§ 778.211(c)–(d); DOL Fact Sheet #56C). Do not enter a discretionary bonus here.
+    </div>
+    <div class="twocol" style="margin-top:14px">
+      <div class="refcard">
+        <h3>Include (nondiscretionary)</h3>
+        <ul>
+          <li>Bonuses based on a predetermined formula — individual or group production bonuses</li>
+          <li>Bonuses for quality and accuracy of work</li>
+          <li>Bonuses announced to employees to induce them to work more efficiently</li>
+          <li>Attendance bonuses and safety bonuses (e.g. days without an incident)</li>
+          <li>The fact that the employer has the option not to pay a promised bonus does not make it discretionary (Fact Sheet #56C)</li>
+        </ul>
+      </div>
+      <div class="refcard">
+        <h3>Exclude (29 U.S.C. § 207(e)(1)–(8); 29 CFR § 778.200(a))</h3>
+        <ul>
+          <li><strong>Discretionary bonuses</strong> — § 7(e)(3)(a); § 778.200(a)(3); see § 778.211(b)–(d)</li>
+          <li>Gifts, and payments in the nature of gifts on special occasions, not measured by hours, production or efficiency — § 7(e)(1); § 778.200(a)(1); § 778.212</li>
+          <li>Payments for occasional periods when no work is performed (vacation, holiday, illness, insufficient work), travel expenses and similar payments not made as compensation for hours of employment — § 7(e)(2); § 778.200(a)(2); §§ 778.216–778.224 (see § 778.218)</li>
+          <li>Bona fide profit-sharing, thrift or savings plan payments — § 7(e)(3)(b); § 778.200(a)(3); and talent fees paid to performers — § 7(e)(3)(c)</li>
+          <li>Employer contributions to a bona fide benefit plan — § 7(e)(4); § 778.200(a)(4)</li>
+          <li>Premium pay for hours over 8 in a day or the workweek maximum, or over the employee’s normal workday/workweek — § 7(e)(5); § 778.200(a)(5) (this category has no 1.5× floor in the statute)</li>
+          <li>Premium pay for Saturday, Sunday, holiday or sixth/seventh-day work — § 7(e)(6); and for work outside the basic workday/workweek under a contract or collective-bargaining agreement — § 7(e)(7); both require a premium rate of at least 1.5 × the like-work rate (§ 778.200(a)(6)–(7))</li>
+          <li>Value of employer stock options, stock appreciation rights or a bona fide employee stock purchase program meeting § 7(e)(8) — § 778.200(a)(8)</li>
+          <li>A percentage-of-total-earnings bonus that already includes the overtime due on the bonus — § 778.210 (see DOL Opinion Letter FLSA2026-6, May 28, 2026)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Commissions — 29 CFR §§ 778.118–778.120</h2>
+    <div class="refcard">
+      <ul>
+        <li><strong>§ 778.118 — commission paid on a workweek basis:</strong> add the commission to that workweek’s other earnings (except statutory exclusions) and divide by the total hours worked in that workweek. No retroactive spread is needed.</li>
+        <li><strong>§ 778.119 — deferred commission payments:</strong> the commission may be left out of the regular rate until it can be ascertained, but then it must be apportioned back over the workweeks earned, and the employee must receive at least one-half of the increase in the hourly rate attributable to the commission for that week × the hours over the maximum hours standard in that week.</li>
+        <li><strong>§ 778.120(a) — equal amount each week:</strong> for a monthly commission period, multiply the commission by 12 and divide by 52 to get the weekly amount; semi-monthly × 24 ÷ 52; for a specific number of workweeks, divide by the number of weeks. Short-cut: additional overtime = weekly commission × <span class="mono">OT hours ÷ (total hours × 2)</span> (DOL coefficient table WH-134). Example (ii): $384 for a 4-week period → $96/week; weeks of 44, 40, 44 and 48 hours → $4.36, $0, $4.36 and $8.00.</li>
+        <li><strong>§ 778.120(b) — equal amount each hour worked:</strong> where facts make an equal-per-week assumption inappropriate (the number of hours worked each week varies significantly), divide the commission by the hours worked in the period. Example: $192 ÷ 96 hours = $2.00 increase → $1.00 × 16 OT hours = $16.00.</li>
+      </ul>
+      <p class="cmp-note">These equal-allocation methods are the § 778.209(b) short-cuts for when the bonus cannot be tied to particular workweeks in proportion to the bonus actually earned each week. Where the data exist, allocation in proportion to the bonus actually earned each week (§ 778.209(a)) is <strong>required</strong> and is not computed here. Whichever short-cut is adopted must be reasonable and equitable on the facts and applied consistently across the period.</p>
+      <div class="callout blue"><strong>29 CFR § 778.210 — percentage of total earnings bonus: this calculator is not needed.</strong> A bonus that is a fixed percentage of the employee’s total earnings (straight time plus overtime) already includes the overtime compensation due on the bonus, so no recomputation is required. DOL Opinion Letter FLSA2026-6 (May 28, 2026) applied § 778.210 to a quarterly bonus pool where each employee’s share was the same fixed percentage of that employee’s total straight-time and overtime earnings.</div>
+    </div>
+
+    <h2 id="limits">Limits and state law</h2>
+    <div class="twocol">
+      <div class="refcard">
+        <h3>What this calculator does not do</h3>
+        <ul>
+          <li>Apply state wage-and-hour law (daily overtime, double time, reporting-time pay, state regular-rate rules)</li>
+          <li>Allocate a bonus by the bonus actually earned each week under § 778.209(a)</li>
+          <li>Handle overtime under a different FLSA maximum-hours standard — § 7(j) (8-and-80 hospital/nursing care) or § 7(k) (law enforcement, fire protection); only the standard 40-hour workweek is supported</li>
+          <li>Handle multiple hourly rates, shift differentials, piece rates, or a fluctuating workweek (§ 778.114)</li>
+          <li>Handle more than one bonus in the same period, or a bonus period that does not line up with whole workweeks (a partial workweek at the boundary)</li>
+          <li>Handle a percentage-of-total-earnings bonus that already includes overtime (§ 778.210) or discretionary bonuses</li>
+          <li>Batch several employees, or compute tax withholding — the amounts here are gross wages and retroactive overtime is wages subject to income tax and FICA withholding as applicable</li>
+          <li>Provide legal advice — no attorney-client relationship is created and the tool is provided “as is” without warranty</li>
+        </ul>
+        <p class="cmp-note">26 U.S.C. § 225 (added by Pub. L. 119-21, July 4, 2025) allows an employee a federal deduction for qualified overtime premium pay — FLSA overtime compensation in excess of the regular rate — up to $12,500 ($25,000 joint), phased out above $150,000 ($300,000 joint) MAGI. The deduction applies to tax years 2025–2028 only (§ 225(g)). For tax years after 2025 the employer must report the amount separately on Form W-2 box 12, code TT, and an amount not so reported cannot be deducted by the employee (IRS FS-2026-13). State-law overtime pay is not qualified overtime compensation — only overtime required under FLSA § 7 counts. Whether a retroactive bonus allocation qualifies depends on the facts; the deduction is not computed here — ask a tax adviser.</p>
+      </div>
+      <div class="refcard">
+        <h3>California</h3>
+        <p>California Labor Code § 510 and the IWC Wage Orders require daily overtime: 1.5× after 8 hours in a day; 2× after 12 hours in a day; and on the seventh consecutive day of work in a workweek, 1.5× for the first 8 hours and 2× after 8 hours — in addition to 1.5× after 40 hours in a workweek.</p>
+        <p>For a <strong>flat-sum bonus</strong>, <em>Alvarado v. Dart Container Corp. of California</em> (2018) 4 Cal.5th 542 holds that the bonus is factored into the regular rate by dividing it by the number of nonovertime (maximum legal regular) hours actually worked during the relevant period and applying <strong>1.5×</strong> (not 0.5×) as the multiplier for time-and-a-half overtime hours (2× for double-time hours).</p>
+        <p><strong>Production and formula bonuses</strong> follow the DLSE guidance: divide the bonus by the total hours worked in the bonus-earning period and pay 0.5× (1× for double-time hours) of that rate for overtime hours — federal in structure, but California’s daily overtime and double-time hours usually make the total differ from the federal figure on this page. Under either method, do not use the federal result for California employees without a California review.</p>
+        <p class="cmp-note">Other states — including New York, Washington, Colorado, Oregon, Nevada and Alaska — have their own daily overtime, double-time, or bonus and commission rules. Check the law of the state where the employee worked.</p>
+      </div>
+    </div>
+
+    <div class="refcard" style="margin-top:14px">
+      <h3>When payment is due — and what late payment can add (29 CFR § 778.106)</h3>
+      <p>When the correct overtime amount cannot be determined until after the regular pay period, the employer must pay the additional overtime as soon after the period as is practicable — and in no event later than the next payday after the amount can be computed (29 CFR § 778.106). Deferring payment beyond that payday is not permitted.</p>
+      <p>This calculator computes only the unpaid half-time premium principal on one bonus. If payment is late or withheld, the FLSA can add liquidated damages equal to the unpaid amount (29 U.S.C. § 216(b)) plus interest and attorney’s fees, and claims reach back two years — three years for willful violations (29 U.S.C. § 255(a)). Many states add their own penalties and longer periods. Confirm with counsel.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap ref" id="faq" style="padding-top:0">
+    <h2>FAQ</h2>
+    <details class="faq">
+      <summary>When is retroactive overtime owed on a bonus?</summary>
+      <div class="faq-body"><p>When a nondiscretionary bonus that covers more than one workweek is paid after the regular payday for those weeks (29 CFR § 778.209(a); § 778.119 for commissions). While the bonus amount is unknown the employer may pay overtime at 1.5 × the base rate without the bonus (§ 778.209(a)); once the amount is known, the bonus must be apportioned back over the workweeks it was earned in, each week’s regular rate recomputed, and the additional half-time paid on the overtime hours worked in each week. Payment is due as soon as practicable after the amount can be computed and no later than the next payday after computation (29 CFR § 778.106).</p></div>
+    </details>
+    <details class="faq">
+      <summary>Is the extra owed 0.5× or 1.5× the rate increase?</summary>
+      <div class="faq-body"><p>0.5× (half-time). The bonus allocation has already been spread across every hour worked in the period — including the overtime hours — which supplies the straight-time component of the overtime rate. The FLSA adds the half-time portion so the overtime hours end up at 1.5 × the corrected regular rate (29 CFR § 778.209(a); DOL Fact Sheet #56C, Steps 2–3). California treats flat-sum bonuses differently — see the California note above.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Equal amount per hour or equal amount per week — which should I use?</summary>
+      <div class="faq-body"><p>First ask whether the bonus can be tied to particular workweeks. If the bonus actually earned in each week can be identified, allocation in proportion to the bonus actually earned each week is <strong>required</strong> under § 778.209(a) — not merely preferred — and these equal-allocation short-cuts must not be used. Only where that allocation is impossible does § 778.209(b) allow a reasonable and equitable assumption: § 778.120(a) lists an equal amount each week first, and § 778.120(b) turns to an equal amount each hour worked where facts make equal-week allocation inappropriate — for example, where the number of hours worked each week varies significantly or some weeks have no hours. With overtime defined as hours over 40, equal-per-hour never gives a smaller premium than equal-per-week, so it is the default here. Confirm the § 778.209(b) precondition, record why the method is reasonable, and apply it consistently across the period.</p></div>
+    </details>
+    <details class="faq">
+      <summary>What if the bonus is paid in the same workweek it was earned?</summary>
+      <div class="faq-body"><p>No spread is needed: add the bonus to that week’s other earnings and divide by total hours worked in the workweek (§ 778.209(a); § 778.118 for a weekly commission). Set the period to one week with that week’s hours and this calculator returns the extra half-time due on the bonus: increase = bonus ÷ hours; half-time premium = increase × 0.5; retro OT owed = half-time premium × OT hours. DOL Fact Sheet #56C Example A: $10.00/hr, $50.00 bonus, 43 hours → regular rate $10.00 + $1.16 = $11.16, half-time premium $5.58, overtime premium due at the corrected rate $16.74 (3 OT hours × $5.58), of which $15.00 was already paid at 1.5 × $10.00 — so the extra retroactive amount owed on the bonus is $1.74 ($0.58 × 3 OT hours). Total compensation due $496.74 (base wages $430.00 + bonus $50.00 + OT premium $16.74).</p></div>
+    </details>
+    <details class="faq">
+      <summary>Does a discretionary bonus count?</summary>
+      <div class="faq-body"><p>No. A discretionary bonus — where the employer keeps sole discretion as to both whether to pay and how much, until at or near the end of the period, with no prior contract, agreement, or promise — is excluded from the regular rate (29 U.S.C. § 207(e)(3)(a); 29 CFR § 778.200(a)(3); § 778.211; DOL Fact Sheet #56C). Labels do not control; a “discretionary” bonus promised in advance is not discretionary (§ 778.211(c)–(d)).</p></div>
+    </details>
+    <details class="faq">
+      <summary>Why can the total differ by a cent from the weekly lines?</summary>
+      <div class="faq-body"><p>By default it does not: the headline total is the sum of the weekly lines, each rounded half-up to the cent, because the FLSA regular rate is computed workweek by workweek (29 CFR § 778.104) and payroll pays each week in cents. If you switch the rounding policy to “Unrounded sum, rounded once”, weekly amounts are carried at full precision and only the period total is rounded — the two policies can differ by a cent or two over a long period. 29 CFR § 778.120 Example (ii) shows the point: $96/week over weeks of 44, 40, 44 and 48 hours gives $4.36, $0, $4.36 and $8.00 per week (weekly sum $16.72); carried unrounded, the same weeks total $16.727… and round to $16.73. (The regulation states the weekly amounts and does not state a period total.) The reconciliation box and the audit summary report both figures.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Are these amounts gross or net? Do I withhold taxes?</summary>
+      <div class="faq-body"><p>Gross wages. Retroactive overtime is wages subject to federal and state income tax withholding and FICA as applicable, and it may need to be reported in the quarter it was paid. This calculator does not compute withholding or payroll taxes.</p></div>
+    </details>
+    <details class="faq">
+      <summary>When must the retroactive overtime be paid — and what happens if it is late?</summary>
+      <div class="faq-body"><p>29 CFR § 778.106: when the correct overtime amount cannot be determined until after the regular pay period, the employer must pay the additional overtime as soon after the period as is practicable — in no event later than the next payday after the amount can be computed. This calculator computes only the unpaid half-time premium principal on one bonus. Late or withheld payment can expose the employer to liquidated damages equal to the unpaid amount (29 U.S.C. § 216(b)), interest, attorney’s fees, and claims reaching back two years — three years for willful violations (29 U.S.C. § 255(a)); many states add penalties and longer periods. Ask counsel.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Should holiday, PTO or sick hours be included in “hours worked”?</summary>
+      <div class="faq-body"><p>No. “Hours worked” excludes paid time off — holidays, vacation, sick leave and similar paid non-worked time (29 U.S.C. § 207(e)(2); 29 CFR § 778.200(a)(2); § 778.218). Include only hours actually worked. Adding paid leave inflates the divisor and understates the rate increase, which understates the retroactive overtime owed.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Why does the result say “federal FLSA only”?</summary>
+      <div class="faq-body"><p>Because state wage-and-hour law is not applied. California, for example, requires daily overtime and double time under Labor Code § 510 and, for flat-sum bonuses, the <em>Alvarado v. Dart Container</em> method (divide by nonovertime hours, 1.5× multiplier); other states have their own rules. Select the state in Step 1 — California and “another state” show a warning that the federal figure is NOT state-compliant, and the audit summary and CSV filename carry that flag.</p></div>
+    </details>
+  </section>
+
+  <!-- Sources -->
+  <section class="wrap ref" id="sources" style="padding-top:0">
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>29 CFR § 778.209 — <em>Method of inclusion of bonus in regular rate</em>. eCFR (title 29, up to date as of 12/23/2026): <a href="https://www.ecfr.gov/current/title-29/section-778.209" rel="noopener noreferrer">ecfr.gov</a> · <a href="https://www.law.cornell.edu/cfr/text/29/778.209" rel="noopener noreferrer">Cornell LII</a></li>
+      <li>29 CFR § 778.104 — <em>Each workweek stands alone</em> · § 778.106 — <em>Time of payment</em>: <a href="https://www.law.cornell.edu/cfr/text/29/778.104" rel="noopener noreferrer">778.104</a> · <a href="https://www.law.cornell.edu/cfr/text/29/778.106" rel="noopener noreferrer">778.106</a></li>
+      <li>29 CFR § 778.118 — <em>Commission paid on a workweek basis</em> (Subpart B): <a href="https://www.ecfr.gov/current/title-29/section-778.118" rel="noopener noreferrer">ecfr.gov</a></li>
+      <li>29 CFR § 778.119 — <em>Deferred commission payments—general rules</em> (Subpart B): <a href="https://www.ecfr.gov/current/title-29/section-778.119" rel="noopener noreferrer">ecfr.gov</a></li>
+      <li>29 CFR § 778.120 — <em>Deferred commission payments not identifiable as earned in particular workweeks</em> (examples (i), (ii) and paragraph (b)): <a href="https://www.ecfr.gov/current/title-29/section-778.120" rel="noopener noreferrer">ecfr.gov</a></li>
+      <li>29 CFR § 778.200 — <em>Provisions governing inclusion, exclusion, and crediting of particular payments</em> (section 7(e) text, § 778.200(a)(1)–(8)): <a href="https://www.ecfr.gov/current/title-29/section-778.200" rel="noopener noreferrer">ecfr.gov</a> · § 778.211 — <em>Discretionary bonuses</em>: <a href="https://www.ecfr.gov/current/title-29/section-778.211" rel="noopener noreferrer">ecfr.gov</a></li>
+      <li>29 CFR § 778.208 — <em>Inclusion and exclusion of bonuses in computing the “regular rate”</em> · § 778.210 — <em>Percentage of total earnings as bonus</em> · § 778.218 — <em>Pay for certain idle hours</em>: <a href="https://www.ecfr.gov/current/title-29/section-778.208" rel="noopener noreferrer">778.208</a> · <a href="https://www.ecfr.gov/current/title-29/section-778.210" rel="noopener noreferrer">778.210</a> · <a href="https://www.law.cornell.edu/cfr/text/29/778.218" rel="noopener noreferrer">778.218</a></li>
+      <li>U.S. Department of Labor, Wage and Hour Division, <em>Fact Sheet #56C: Bonuses under the Fair Labor Standards Act (FLSA)</em> (December 2019), including Example A: <a href="https://www.dol.gov/agencies/whd/fact-sheets/56c-bonuses" rel="noopener noreferrer">dol.gov</a></li>
+      <li>U.S. DOL Wage and Hour Division, <em>Opinion Letter FLSA2026-6</em> (May 28, 2026) — percentage-of-total-earnings bonus under 29 CFR § 778.210: <a href="https://www.dol.gov/sites/dolgov/files/WHD/opinion-letters/FLSA/FLSA2026-6.pdf" rel="noopener noreferrer">dol.gov (PDF)</a></li>
+      <li>Internal Revenue Service, <em>FS-2026-13: Questions and answers about the new deduction for qualified overtime compensation</em> (August 2026) — Form W-2 box 12, code TT reporting: <a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" rel="noopener noreferrer">irs.gov (PDF)</a> · 26 U.S.C. § 225: <a href="https://uscode.house.gov/us/usc/t26/s225/" rel="noopener noreferrer">uscode.house.gov</a></li>
+      <li><em>Alvarado v. Dart Container Corp. of California</em>, 4 Cal.5th 542 (2018) (S232607): <a href="https://law.justia.com/cases/california/supreme-court/2018/s232607.html" rel="noopener noreferrer">Justia</a></li>
+      <li>California Division of Labor Standards Enforcement, <em>Overtime</em> FAQ: <a href="https://www.dir.ca.gov/dlse/FAQ_Overtime.htm" rel="noopener noreferrer">dir.ca.gov</a> · California Labor Code § 510: <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&amp;sectionNum=510" rel="noopener noreferrer">leginfo.legislature.ca.gov</a></li>
+    </ul>
+    <p class="cmp-note" style="margin-top:14px">Statutory and regulatory text was checked against the eCFR and DOL pages listed above when this page was built (2026-12-30). Regulations and state law change — verify the current text before relying on a result.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><strong>LoodaTools</strong> · Bonus Overtime Calculator · Federal FLSA only · <a href="https://loodatools.com/en/">All tools</a> · <a href="https://loodatools.com/about/">About</a> · <a href="https://loodatools.com/privacy/">Privacy</a> · <a href="https://loodatools.com/terms/">Terms</a> · <a href="https://loodatools.com/contact/">Contact</a></span>
+    <span>General information only — not legal, tax, or payroll advice.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────────────────── constants ───────────────────────── */
+  var OT_LIMIT_100 = 4000n;     // 40.00 hours — FLSA workweek overtime threshold (29 U.S.C. § 207(a)(1))
+  var MAX_HOURS_100 = 16800n;   // 168 hours in a workweek
+  var MAX_WEEKS = 53;
+  var DEFAULT_BONUS = '1,000.00';
+  var DEFAULT_BASE = '18.00';
+  var DEFAULT_WEEKS = [['40', '4'], ['40', '0'], ['40', '6'], ['40', '8']];
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* ───────────────────────── exact rational math (BigInt) ───────────────────────── */
+  function gcd(a, b) { if (a < 0n) a = -a; if (b < 0n) b = -b; while (b) { var t = a % b; a = b; b = t; } return a; }
+  function R(n, d) {
+    if (typeof n === 'number') n = BigInt(n);
+    if (d === undefined) d = 1n;
+    if (typeof d === 'number') d = BigInt(d);
+    if (d === 0n) throw new Error('division by zero');
+    if (d < 0n) { n = -n; d = -d; }
+    if (n === 0n) return { n: 0n, d: 1n };
+    var g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function radd(a, b) { return R(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function rhalf(a) { return R(a.n, a.d * 2n); }
+  function cmpRat(a, b) { var l = a.n * b.d, r = b.n * a.d; return l < r ? -1 : (l > r ? 1 : 0); }
+  // round (r × scale) half-up to an integer; r must be non-negative
+  function rround(r, scale) { return (2n * r.n * scale + r.d) / (2n * r.d); }
+
+  /* ───────────────────────── formatting ───────────────────────── */
+  function group(s) { return String(s).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtCents(c) {
+    var neg = c < 0n; if (neg) c = -c;
+    var w = (c / 100n).toString(), f = Number(c % 100n);
+    return (neg ? '-' : '') + '$' + group(w) + '.' + (f < 10 ? '0' : '') + f;
+  }
+  function fmtSignedCents(c) {
+    if (c === 0n) return '$0.00';
+    return (c < 0n ? '-' : '+') + fmtCents(c < 0n ? -c : c).replace('-', '');
+  }
+  function fmtRate4(r) { // $/hr, 4 decimals
+    var v = rround(r, 10000n), w = (v / 10000n).toString(), f = Number(v % 10000n);
+    return '$' + group(w) + '.' + ('0000' + f).slice(-4);
+  }
+  function fmtRate2(r) { return fmtCents(rround(r, 100n)); } // $/hr, 2 decimals (cents)
+  function fmtE4Rate(e4) { // $/hr stored in ten-thousandths of a dollar; 2–4 decimals shown
+    var neg = e4 < 0n; if (neg) e4 = -e4;
+    var w = (e4 / 10000n).toString();
+    var f = ('0000' + (e4 % 10000n).toString()).slice(-4);
+    while (f.length > 2 && f.charAt(f.length - 1) === '0') f = f.slice(0, -1);
+    return (neg ? '-' : '') + '$' + group(w) + '.' + f;
+  }
+  function fmtHours(h100) {
+    var w = (h100 / 100n).toString(), f = Number(h100 % 100n);
+    return group(w) + '.' + (f < 10 ? '0' : '') + f;
+  }
+  function centsPlain(c) { // "1000.00" (no $, no commas) for CSV
+    var neg = c < 0n; if (neg) c = -c;
+    var w = (c / 100n).toString(), f = Number(c % 100n);
+    return (neg ? '-' : '') + w + '.' + (f < 10 ? '0' : '') + f;
+  }
+
+  /* ───────────────────────── parsing ───────────────────────── */
+  function hasDecimalComma(s) {
+    // "18,00" or "4,5" or "1,00.5" — a comma used where a decimal point was meant.
+    // "1,000" / "1,000.00" match the valid thousands pattern and are not flagged.
+    return /,\d{1,2}(\.|$)/.test(s) && !/^\d{1,3}(,\d{3})+(\.\d{1,4})?$/.test(s);
+  }
+  function parseAmount(raw, md) {
+    if (typeof raw !== 'string') return { ok: false, kind: 'format' };
+    var s = raw.trim().replace(/^\$/, '').replace(/\s+/g, '');
+    if (s === '') return { ok: false, kind: 'empty' };
+    if (hasDecimalComma(s)) return { ok: false, kind: 'comma' };
+    var reT = new RegExp('^\\d{1,3}(,\\d{3})+(\\.\\d{1,' + md + '})?$');
+    var reP = new RegExp('^\\d{1,9}(\\.\\d{1,' + md + '})?$');
+    if (!reT.test(s) && !reP.test(s)) return { ok: false, kind: 'format' };
+    var t = s.replace(/,/g, '');
+    var p = t.split('.');
+    var frac = ((p[1] || '') + '00000000').slice(0, md);
+    var scale = 1n;
+    for (var i = 0; i < md; i++) scale *= 10n;
+    return { ok: true, val: BigInt(p[0]) * scale + BigInt(frac || '0') };
+  }
+  function parseMoney(raw) { // up to 2 decimals → cents
+    var r = parseAmount(raw, 2);
+    return r.ok ? { ok: true, cents: r.val } : r;
+  }
+  function parseRate(raw) { // up to 4 decimals → ten-thousandths of a dollar
+    var r = parseAmount(raw, 4);
+    return r.ok ? { ok: true, e4: r.val } : r;
+  }
+  function parseHours(raw) { // up to 2 decimals; a comma is always rejected
+    if (typeof raw !== 'string') return { ok: false, kind: 'format' };
+    var s = raw.trim();
+    if (s === '') return { ok: false, kind: 'empty' };
+    if (s.indexOf(',') !== -1) return { ok: false, kind: 'comma' };
+    if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return { ok: false, kind: 'format' };
+    var p = s.split('.');
+    return { ok: true, h100: BigInt(p[0]) * 100n + BigInt(((p[1] || '') + '00').slice(0, 2)) };
+  }
+  function hourMsg(kind) {
+    if (kind === 'comma') return 'use a period (.) for decimals, not a comma — “4,5” would be read as 45. Enter 4.5 (up to 2 decimals).';
+    return 'enter a number with up to 2 decimals (e.g. 40 or 37.5).';
+  }
+  function moneyMsg(kind, what) {
+    if (kind === 'comma') return what + ' — use a period (.) for the decimal point, not a comma (“18,00” is not a valid dollar amount; enter 18.00).';
+    return what + ' — enter a dollar amount (e.g. 1,300 or 1300.00; thousands commas optional, up to 2 decimals).';
+  }
+  function rateMsg(kind) {
+    if (kind === 'comma') return 'Base hourly rate — use a period (.) for the decimal point, not a comma (“18,00” is not a valid rate; enter 18.00).';
+    return 'Base hourly rate — enter dollars per hour (e.g. 18.00 or 18.125, up to 4 decimals) or leave the field blank.';
+  }
+  function h100ToStr(h100) {
+    var w = (h100 / 100n).toString(), f = Number(h100 % 100n);
+    if (f === 0) return w;
+    return w + '.' + ('0' + f).slice(-2).replace(/0$/, '');
+  }
+  function todayISO() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /* ───────────────────────── DOM refs ───────────────────────── */
+  var weeksEl = $('#weeks');
+  var weeksCountEl = $('#weeks-count');
+  var bonusEl = $('#bonus');
+  var baseEl = $('#base-rate');
+  var stateEl = $('#state-law');
+  var basisEl = $('#weekly-basis');
+  var roundingEl = $('#rounding-policy');
+  var precondEl = $('#precond');
+  var noteEl = $('#basis-note');
+  var empEl = $('#employee');
+  var periodEl = $('#period-label');
+  var alertsEl = $('#alerts');
+  var summaryEl = $('#summary-text');
+  var copyBtn = $('#btn-copy'), csvBtn = $('#btn-csv'), statusEl = $('#copy-status');
+  var exampleChip = $('#example-chip');
+
+  var last = { ready: false, model: null };
+  var prevMode = 'regot';
+
+  function currentMode() { return document.querySelector('input[name="entrymode"]:checked').value; }
+  function currentMethod() { return document.querySelector('input[name="method"]:checked').value; }
+
+  /* ───────────────────────── week rows ───────────────────────── */
+  function makeRow(regVal, otVal, totVal) {
+    var row = document.createElement('div');
+    row.className = 'wrow';
+    row.innerHTML =
+      '<div class="wk-name">Week</div>' +
+      '<label class="wcell w-reg"><span class="lbl">Regular hrs</span><input type="text" inputmode="decimal" autocomplete="off" data-field="reg"></label>' +
+      '<label class="wcell w-ot"><span class="lbl">OT hrs</span><input type="text" inputmode="decimal" autocomplete="off" data-field="ot"></label>' +
+      '<label class="wcell w-total"><span class="lbl">Total hrs</span><input type="text" inputmode="decimal" autocomplete="off" data-field="total"></label>' +
+      '<div class="wcell w-sum"><span class="lbl" data-sumlabel>Total</span><output class="wsum" data-sumout>—</output></div>' +
+      '<button type="button" class="wk-del" title="Remove week" aria-label="Remove week">&times;</button>' +
+      '<p class="wk-msg"></p>';
+    row.querySelector('[data-field="reg"]').value = regVal;
+    row.querySelector('[data-field="ot"]').value = otVal;
+    row.querySelector('[data-field="total"]').value = totVal;
+    return row;
+  }
+
+  function renumber() {
+    var rowEls = $$('#weeks .wrow');
+    rowEls.forEach(function (rowEl, i) {
+      var w = i + 1;
+      rowEl.setAttribute('data-week', String(w));
+      rowEl.querySelector('.wk-name').textContent = 'Week ' + w;
+      rowEl.querySelector('[data-field="reg"]').setAttribute('aria-label', 'Week ' + w + ' regular hours');
+      rowEl.querySelector('[data-field="ot"]').setAttribute('aria-label', 'Week ' + w + ' overtime hours');
+      rowEl.querySelector('[data-field="total"]').setAttribute('aria-label', 'Week ' + w + ' total hours');
+      var del = rowEl.querySelector('.wk-del');
+      del.setAttribute('aria-label', 'Remove week ' + w);
+      del.disabled = rowEls.length <= 1;
+    });
+    $('#add-week').disabled = rowEls.length >= MAX_WEEKS;
+    $('#wk-count-note').textContent = rowEls.length + (rowEls.length === 1 ? ' week' : ' weeks') + ' in the period' + (rowEls.length >= MAX_WEEKS ? ' (maximum 53)' : '');
+  }
+
+  function syncCount() { weeksCountEl.value = $$('#weeks .wrow').length; }
+
+  function rowHasData(rowEl) {
+    if (!rowEl) return false;
+    return ['reg', 'ot', 'total'].some(function (f) {
+      var el = rowEl.querySelector('[data-field="' + f + '"]');
+      return el && el.value.trim() !== '' && el.value.trim() !== '0';
+    });
+  }
+
+  function addWeekRow() {
+    var rowEls = $$('#weeks .wrow');
+    if (rowEls.length >= MAX_WEEKS) return;
+    var row = makeRow('', '', '');
+    weeksEl.appendChild(row);
+    renumber(); syncCount();
+    var inp = row.querySelector('[data-field]');
+    if (inp && inp.focus) inp.focus();
+  }
+
+  function resizeWeeks(target) {
+    var rowEls = $$('#weeks .wrow');
+    if (target < rowEls.length) {
+      var removed = rowEls.slice(target);
+      var withData = removed.filter(rowHasData).length;
+      if (withData && !window.confirm('Removing ' + (rowEls.length - target) + ' week row(s) will delete hours you entered in ' + withData + ' of them. Continue?')) {
+        syncCount();
+        return false;
+      }
+      while (rowEls.length > target) { weeksEl.removeChild(rowEls.pop()); }
+    }
+    while (rowEls.length < target) {
+      var row = makeRow('', '', '');
+      weeksEl.appendChild(row); rowEls.push(row);
+    }
+    renumber(); syncCount();
+    return true;
+  }
+
+  function convertRows(fromMode, toMode) {
+    if (fromMode === toMode) return;
+    $$('#weeks .wrow').forEach(function (rowEl) {
+      var regIn = rowEl.querySelector('[data-field="reg"]');
+      var otIn = rowEl.querySelector('[data-field="ot"]');
+      var totIn = rowEl.querySelector('[data-field="total"]');
+      if (toMode === 'total') {
+        var r = parseHours(regIn.value), o = parseHours(otIn.value);
+        if (r.ok || o.ok) totIn.value = h100ToStr((r.ok ? r.h100 : 0n) + (o.ok ? o.h100 : 0n));
+      } else {
+        var t = parseHours(totIn.value);
+        if (t.ok) {
+          var reg = t.h100 > OT_LIMIT_100 ? OT_LIMIT_100 : t.h100;
+          var ot = t.h100 > OT_LIMIT_100 ? t.h100 - OT_LIMIT_100 : 0n;
+          regIn.value = h100ToStr(reg);
+          otIn.value = h100ToStr(ot);
+        }
+      }
+    });
+  }
+
+  function readRows(mode) {
+    var rows = [];
+    $$('#weeks .wrow').forEach(function (rowEl, i) {
+      var week = i + 1;
+      var errs = [];
+      var reg100 = 0n, ot100 = 0n, tot100 = 0n, ok = true;
+      var regIn = rowEl.querySelector('[data-field="reg"]');
+      var otIn = rowEl.querySelector('[data-field="ot"]');
+      var totIn = rowEl.querySelector('[data-field="total"]');
+      [regIn, otIn, totIn].forEach(function (el) { el.classList.remove('invalid'); });
+      var sumLabel, sumVal;
+
+      if (mode === 'regot') {
+        var r = parseHours(regIn.value), o = parseHours(otIn.value);
+        if (!r.ok) { errs.push('Regular hours — ' + hourMsg(r.kind)); regIn.classList.add('invalid'); ok = false; }
+        if (!o.ok) { errs.push('OT hours — ' + hourMsg(o.kind)); otIn.classList.add('invalid'); ok = false; }
+        if (r.ok && o.ok) {
+          reg100 = r.h100; ot100 = o.h100; tot100 = r.h100 + o.h100;
+          if (r.h100 > OT_LIMIT_100) { errs.push('Regular hours cannot exceed 40 — hours over 40 in a workweek are overtime under the FLSA.'); regIn.classList.add('invalid'); ok = false; }
+          if (tot100 > MAX_HOURS_100) { errs.push('A workweek cannot exceed 168 hours.'); regIn.classList.add('invalid'); otIn.classList.add('invalid'); ok = false; }
+          // P0: statutory overtime hours under FLSA § 778.209(a) are only the hours over 40.
+          // OT hours entered before 40 regular hours are blocked — same rule as Total hours mode.
+          if (ok && o.h100 > 0n && r.h100 < OT_LIMIT_100) {
+            var msg;
+            if (tot100 > OT_LIMIT_100) {
+              msg = 'OT hours only apply after 40 regular hours under FLSA § 778.209. Enter 40 regular / ' + h100ToStr(tot100 - OT_LIMIT_100) + ' OT, or switch to Total hours mode.';
+            } else {
+              msg = 'OT hours only apply after 40 regular hours under FLSA § 778.209. Regular + OT here is ' + fmtHours(tot100) + ' h — enter the regular hours (up to 40) with 0 OT, or switch to Total hours mode.';
+            }
+            errs.push(msg); regIn.classList.add('invalid'); otIn.classList.add('invalid'); ok = false;
+          }
+        }
+        sumLabel = 'Total'; sumVal = (r.ok && o.ok) ? fmtHours(tot100) + ' h' : '—';
+      } else {
+        var t = parseHours(totIn.value);
+        if (!t.ok) { errs.push('Total hours — ' + hourMsg(t.kind)); totIn.classList.add('invalid'); ok = false; }
+        else {
+          tot100 = t.h100;
+          if (tot100 > MAX_HOURS_100) { errs.push('A workweek cannot exceed 168 hours.'); totIn.classList.add('invalid'); ok = false; }
+          reg100 = tot100 > OT_LIMIT_100 ? OT_LIMIT_100 : tot100;
+          ot100 = tot100 > OT_LIMIT_100 ? tot100 - OT_LIMIT_100 : 0n;
+        }
+        sumLabel = 'OT after 40'; sumVal = t.ok ? fmtHours(ot100) + ' h' : '—';
+      }
+      rowEl.querySelector('.wk-msg').textContent = errs.join(' ');
+      rowEl.querySelector('[data-sumlabel]').textContent = sumLabel;
+      rowEl.querySelector('[data-sumout]').textContent = sumVal;
+      rows.push({ week: week, reg100: reg100, ot100: ot100, tot100: tot100, errs: errs, ok: ok });
+    });
+    return rows;
+  }
+
+  /* ───────────────────────── engine ───────────────────────── */
+  function computeMethod(method, basis, bonusCents, rows) {
+    var H = 0n, OT = 0n, Nactive = 0;
+    rows.forEach(function (r) { H += r.tot100; OT += r.ot100; if (r.tot100 > 0n) Nactive++; });
+
+    var out = {
+      method: method, basis: basis, H: H, OT: OT, Nactive: Nactive, rows: [],
+      incCommon: null, share: null, totalRetro: R(0), totalAlloc: R(0),
+      totalRetroCents: 0n, totalRetroOnceCents: 0n, sumRoundedWeeklyCents: 0n,
+      totalAllocCents: 0n, allocExactCents: 0n,
+      allocAdjustable: (method === 'hourly' || basis === 'weeks'),
+      allocResidualCents: 0n, allocAdjustWeek: null
+    };
+
+    if (H === 0n) {
+      rows.forEach(function (r) {
+        out.rows.push({ week: r.week, reg100: r.reg100, ot100: r.ot100, tot100: r.tot100, active: false,
+          alloc: R(0), allocCents: 0n, inc: null, half: null, retro: R(0), retroCents: 0n });
+      });
+      return out;
+    }
+
+    var share = null, incCommon = null;
+    if (method === 'hourly') {
+      incCommon = R(bonusCents, H);                          // $/hr  (cents / hundredths-of-hour)
+    } else if (basis === 'monthly') {
+      share = R(bonusCents * 12n, 52n);                       // cents per week — 29 CFR § 778.120(a)(1)
+    } else if (basis === 'semimonthly') {
+      share = R(bonusCents * 24n, 52n);                       // cents per week — 29 CFR § 778.120(a)(1)
+    } else {
+      share = R(bonusCents, BigInt(Nactive));                 // cents per week — weeks with hours worked
+    }
+
+    var totalRetro = R(0), totalAlloc = R(0), sumRounded = 0n, sumAllocRounded = 0n, lastActive = -1;
+
+    rows.forEach(function (r, idx) {
+      var rec = { week: r.week, reg100: r.reg100, ot100: r.ot100, tot100: r.tot100, active: r.tot100 > 0n };
+      if (r.tot100 === 0n) {
+        rec.alloc = R(0); rec.allocCents = 0n; rec.inc = null; rec.half = null; rec.retro = R(0); rec.retroCents = 0n;
+      } else {
+        var inc, alloc;
+        if (method === 'hourly') {
+          inc = incCommon;
+          alloc = R(inc.n * r.tot100, inc.d);                 // cents: increase ($/hr) × hours = cents
+        } else {
+          alloc = share;                                      // cents
+          inc = R(share.n, share.d * r.tot100);               // $/hr
+        }
+        rec.alloc = alloc;
+        rec.allocCents = rround(alloc, 1n);
+        rec.inc = inc;
+        rec.half = R(inc.n, inc.d * 2n);
+        rec.retro = R(inc.n * r.ot100, inc.d * 2n);           // cents (rational)
+        rec.retroCents = rround(rec.retro, 1n);
+        sumRounded += rec.retroCents;
+        sumAllocRounded += rec.allocCents;
+        lastActive = idx;
+      }
+      totalRetro = radd(totalRetro, rec.retro);
+      totalAlloc = radd(totalAlloc, rec.alloc);
+      out.rows.push(rec);
+    });
+
+    // Bonus allocated column: put any residual cents on the last week with hours so the
+    // column ties to the bonus (only for the methods that distribute the whole bonus).
+    if (out.allocAdjustable && lastActive >= 0) {
+      var residual = bonusCents - sumAllocRounded;
+      if (residual !== 0n) {
+        out.rows[lastActive].allocCents += residual;
+        out.allocResidualCents = residual;
+        out.allocAdjustWeek = out.rows[lastActive].week;
+        sumAllocRounded += residual;
+      }
+    }
+
+    out.share = share;
+    out.incCommon = incCommon;
+    out.totalRetro = totalRetro;
+    out.totalAlloc = totalAlloc;
+    out.totalRetroOnceCents = rround(totalRetro, 1n);
+    out.sumRoundedWeeklyCents = sumRounded;
+    out.totalAllocCents = sumAllocRounded;
+    out.allocExactCents = rround(totalAlloc, 1n);
+    return out;
+  }
+
+  function decorateBase(baseE4, bonusCents, res) {
+    var base$ = R(baseE4, 10000n);                           // $/hr
+    var sumDue = R(0), sumBase = R(0);
+    var dueWeekly = 0n, baseWeekly = 0n;
+    var corrMin = null, corrMax = null;
+    res.rows.forEach(function (rec) {
+      if (!rec.active) { rec.corr = null; rec.otdue = R(0); rec.otbase = R(0); rec.otdueCents = 0n; rec.otbaseCents = 0n; return; }
+      rec.corr = radd(base$, rec.inc);                        // $/hr
+      rec.otdue = R(rec.corr.n * rec.ot100, rec.corr.d * 2n); // cents
+      rec.otbase = R(base$.n * rec.ot100, base$.d * 2n);      // cents
+      rec.otdueCents = rround(rec.otdue, 1n);
+      rec.otbaseCents = rround(rec.otbase, 1n);
+      dueWeekly += rec.otdueCents;
+      baseWeekly += rec.otbaseCents;
+      sumDue = radd(sumDue, rec.otdue);
+      sumBase = radd(sumBase, rec.otbase);
+      if (corrMin === null || cmpRat(rec.corr, corrMin) < 0) corrMin = rec.corr;
+      if (corrMax === null || cmpRat(rec.corr, corrMax) > 0) corrMax = rec.corr;
+    });
+    var baseWagesExact = R(baseE4 * res.H, 10000n);           // cents: e4 × hundredths-h / 10000
+    return {
+      baseE4: baseE4,
+      corrMin: corrMin, corrMax: corrMax,
+      halfMin: corrMin ? rhalf(corrMin) : null, halfMax: corrMax ? rhalf(corrMax) : null,
+      otDueExactCents: rround(sumDue, 1n), otBaseExactCents: rround(sumBase, 1n),
+      otDueWeeklyCents: dueWeekly, otBaseWeeklyCents: baseWeekly,
+      otDueCents: 0n, otBaseCents: 0n,
+      baseWagesCents: rround(baseWagesExact, 1n),
+      totalCompCents: 0n
+    };
+  }
+
+  /* ───────────────────────── text snippets ───────────────────────── */
+  var CA_ALERT =
+    '<div class="alert state" id="state-notice"><strong>California — the federal result on this page is NOT a California overtime calculation.</strong>' +
+    '<ul><li>California Labor Code § 510 and the IWC Wage Orders require daily overtime: 1.5× after 8 hours in a day; 2× after 12 hours in a day; and on the seventh consecutive day of work in a workweek, 1.5× for the first 8 hours and 2× after 8 hours — in addition to 1.5× after 40 hours in a workweek.</li>' +
+    '<li><em>Alvarado v. Dart Container Corp. of California</em> (2018) 4 Cal.5th 542 applies to <strong>flat-sum bonuses</strong>: divide the bonus by the nonovertime (maximum legal regular) hours actually worked in the period and apply a <strong>1.5×</strong> (not 0.5×) multiplier to time-and-a-half overtime hours (2× for double-time hours).</li>' +
+    '<li><strong>Production and formula bonuses</strong> follow DLSE guidance in the same structure as the federal method — divide the bonus by the total hours worked in the period and pay 0.5× (1× for double-time hours) for overtime hours — but California’s daily overtime and double-time hours usually make the total differ from the federal figure here. Whichever type applies, confirm with California counsel before paying.</li></ul></div>';
+
+  var OTHER_STATE_ALERT =
+    '<div class="alert state" id="state-notice"><strong>NOT state-compliant — state law is not applied.</strong> This result uses federal FLSA rules only (overtime after 40 hours in a workweek; half-time premium on the bonus allocation). Several states — including California, New York, Washington, Colorado, Oregon, Nevada and Alaska — require daily overtime, double time, higher regular-rate standards, or specific bonus and commission rules. Check the law of the state where the employee worked before relying on this figure.</div>';
+
+  var FEDERAL_ONLY_ALERT =
+    '<div class="alert info" id="federal-notice"><strong>Federal FLSA only — state law is not applied.</strong> This calculation does not apply California daily overtime or the <em>Alvarado</em> flat-sum bonus method, or any other state’s overtime or regular-rate rules. Where state law applies, this federal figure is NOT state-compliant — select the state above or confirm with counsel.</div>';
+
+  function policyName(policy) {
+    return policy === 'weekly' ? 'Sum of rounded weekly amounts' : 'Unrounded sum, rounded once';
+  }
+  function policyLine(policy) {
+    return policy === 'weekly'
+      ? 'Sum of rounded weekly amounts - each workweek rounded half-up to the cent, then added (29 CFR 778.104 workweek basis)'
+      : 'Unrounded sum, rounded once - full precision carried across weeks, period total rounded half-up to the cent';
+  }
+  function stateSummaryLine(stateLaw) {
+    if (stateLaw === 'ca') return 'WARNING - NOT STATE-COMPLIANT: California Labor Code 510 daily overtime and the Alvarado flat-sum bonus method are NOT applied - federal FLSA result only.';
+    if (stateLaw === 'other') return 'WARNING - NOT STATE-COMPLIANT: state wage-and-hour law is NOT applied - federal FLSA result only.';
+    return 'State law basis: Federal FLSA only - state law NOT applied (not state-compliant where state law applies).';
+  }
+  function stateShortText(stateLaw) {
+    if (stateLaw === 'ca') return 'California - federal FLSA result only; CA daily overtime and Alvarado method NOT applied';
+    if (stateLaw === 'other') return 'Other state - state law NOT applied';
+    return 'Federal FLSA only - state law not applied';
+  }
+  function csvFilename(m) {
+    var st = m.stateLaw === 'ca' ? 'CA-NOT-state-compliant' : (m.stateLaw === 'other' ? 'other-state-NOT-state-compliant' : 'federal-FLSA-only');
+    return 'flsa-retro-ot-audit-' + st + '-' + m.date + '.csv';
+  }
+
+  function rateRangeText(minR, maxR, fmt) {
+    if (!minR || !maxR) return '—';
+    if (cmpRat(minR, maxR) === 0) return fmt(minR);
+    return fmt(minR) + ' – ' + fmt(maxR);
+  }
+
+  function shareDesc(m) {
+    var w = m.weekly, B = m.bonusCents;
+    if (!w.share) return '—';
+    var shareTxt = fmtCents(rround(w.share, 1n));
+    if (m.basis === 'monthly') return 'Monthly commission × 12 ÷ 52 = ' + shareTxt + '/week';
+    if (m.basis === 'semimonthly') return 'Semi-monthly commission × 24 ÷ 52 = ' + shareTxt + '/week';
+    return fmtCents(B) + ' ÷ ' + w.Nactive + (w.Nactive === 1 ? ' week' : ' weeks') + ' = ' + shareTxt + '/week';
+  }
+  function shareShort(m) {
+    var w = m.weekly;
+    if (!w.share) return '—';
+    var t = fmtCents(rround(w.share, 1n)) + '/week';
+    if (m.basis === 'monthly') return t + ' (×12÷52)';
+    if (m.basis === 'semimonthly') return t + ' (×24÷52)';
+    return t;
+  }
+  function methodBasisLine(m) {
+    if (m.method === 'hourly') return '29 CFR 778.209(b) - equal amount per hour worked';
+    if (m.basis === 'monthly') return '29 CFR 778.209(b) / 778.120(a)(1) - equal amount per week (monthly commission x 12 / 52)';
+    if (m.basis === 'semimonthly') return '29 CFR 778.209(b) / 778.120(a)(1) - equal amount per week (semi-monthly commission x 24 / 52)';
+    return '29 CFR 778.209(b) / 778.120(a) - equal amount per week';
+  }
+  function methodLabel(m) {
+    if (m.method === 'hourly') return 'Equal amount per hour worked';
+    if (m.basis === 'monthly') return 'Equal amount per week (monthly ×12÷52)';
+    if (m.basis === 'semimonthly') return 'Equal amount per week (semi-monthly ×24÷52)';
+    return 'Equal amount per week';
+  }
+
+  function allocReconText(m) {
+    var p = m.primary;
+    if (m.method === 'hourly' || m.basis === 'weeks') {
+      if (p.allocResidualCents === 0n) return 'ties exactly to the bonus ' + fmtCents(m.bonusCents) + '.';
+      return 'ties to the bonus ' + fmtCents(m.bonusCents) + ' — residual ' + fmtSignedCents(p.allocResidualCents) + ' placed in week ' + p.allocAdjustWeek + ' (weekly cents).';
+    }
+    return 'differs from the bonus ' + fmtCents(m.bonusCents) + ' by ' + fmtSignedCents(p.totalAllocCents - m.bonusCents) +
+      ' — 29 CFR 778.120(a)(1) convention (' + (m.basis === 'monthly' ? 'monthly × 12 ÷ 52' : 'semi-monthly × 24 ÷ 52') +
+      ' per week): over ' + m.rows.length + ' weeks the allocated total is not expected to equal the commission. This is expected, not an allocation error.';
+  }
+
+  function reconText(m) {
+    var bc = m.base; if (!bc) return '';
+    var short = m.primary.totalRetroCents;
+    var shownDiff = bc.otDueCents - bc.otBaseCents;
+    var diff = shownDiff - short;
+    var base = 'OT premium due ' + fmtCents(bc.otDueCents) + ' − provisionally paid ' + fmtCents(bc.otBaseCents) + ' = ' + fmtCents(shownDiff) + '; retroactive shortfall ' + fmtCents(short);
+    if (diff === 0n) return base + ' — reconciled.';
+    return base + ' (difference ' + fmtSignedCents(diff) + ': each column is rounded to the cent per week).';
+  }
+
+  function roundingNoteHtml(m) {
+    var p = m.primary;
+    var d = p.totalRetroOnceCents - p.sumRoundedWeeklyCents;
+    var html = '<strong>Rounding policy — ' + policyName(m.policy) + '.</strong> ';
+    if (m.policy === 'weekly') {
+      html += 'Each workweek’s retroactive amount is rounded half-up to the cent and the headline total is the sum of those weekly lines — the workweek is the unit of the FLSA regular rate (29 CFR § 778.104) and payroll pays each week in cents. ';
+    } else {
+      html += 'Weekly amounts are carried at full precision and the period total is rounded once, half-up, to the cent; the weekly lines are rounded for display only. ';
+    }
+    html += 'Headline total <b id="rn-total">' + fmtCents(p.totalRetroCents) + '</b> · Sum of rounded weekly lines <span id="rn-sum">' + fmtCents(p.sumRoundedWeeklyCents) + '</span> · Unrounded sum rounded once <span id="rn-once">' + fmtCents(p.totalRetroOnceCents) + '</span> (difference between the two policies: <span id="rn-diff">' + (d === 0n ? '$0.00' : fmtSignedCents(d)) + '</span>). ';
+    html += '<br><strong>Bonus allocated:</strong> weekly column total <span id="rn-alloc">' + fmtCents(p.totalAllocCents) + '</span> vs bonus <span id="rn-bonus">' + fmtCents(m.bonusCents) + '</span> — ' + esc(allocReconText(m));
+    return html;
+  }
+
+  function renderAlerts(errors, baseErr, stateLaw, warnings) {
+    var html = '';
+    if (errors && errors.length) {
+      html += '<div class="alert err" id="alert-err"><strong>Check the inputs to calculate:</strong><ul>' +
+        errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (baseErr) {
+      html += '<div class="alert err" id="alert-base"><strong>Base-rate check hidden:</strong> ' + esc(baseErr) + ' The retroactive amount does not depend on the base rate.</div>';
+    }
+    if (stateLaw === 'ca') html += CA_ALERT;
+    else if (stateLaw === 'other') html += OTHER_STATE_ALERT;
+    else if (stateLaw === 'federal') html += FEDERAL_ONLY_ALERT;
+    (warnings || []).forEach(function (w) { html += '<div class="alert warn">' + w.html + '</div>'; });
+    alertsEl.innerHTML = html;
+  }
+
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function setInvalid(inputEl, groupEl, bad) {
+    if (inputEl) inputEl.classList.toggle('invalid', !!bad);
+    if (groupEl) groupEl.classList.toggle('invalid', !!bad);
+  }
+
+  function clearResult() {
+    setText('t-total', '—'); setText('t-total-sub', 'Fix the highlighted inputs to calculate');
+    setText('t-inc', '—'); setText('t-inc-sub', 'Bonus ÷ total hours');
+    setText('t-half', '—'); setText('t-half-sub', 'Increase × 0.5 — extra owed per OT hour');
+    setText('t-hours', '—'); setText('t-hours-sub', '—');
+    setText('wk-method-chip', '—');
+    $('#wk-block').hidden = true; $('#cmp-block').hidden = true; $('#base-check').hidden = true;
+    summaryEl.value = '';
+    copyBtn.disabled = true; csvBtn.disabled = true;
+    copyBtn.title = ''; csvBtn.title = '';
+    statusEl.textContent = '';
+  }
+
+  /* ───────────────────────── tables ───────────────────────── */
+  function weekTableParts(m) {
+    var p = m.primary, base = m.base, hasBase = !!(base && base.corrMin);
+    var head = '<tr role="row"><th scope="col" role="columnheader">Week</th><th scope="col" class="num" role="columnheader">Regular hrs</th><th scope="col" class="num" role="columnheader">OT hrs</th><th scope="col" class="num" role="columnheader">Total hrs</th>' +
+      '<th scope="col" class="num" role="columnheader">Bonus allocated</th><th scope="col" class="num" role="columnheader">Rate increase /hr</th><th scope="col" class="num" role="columnheader">Half-time premium /hr</th><th scope="col" class="num" role="columnheader">Retro OT owed</th>';
+    if (hasBase) head += '<th scope="col" class="num" role="columnheader">Corrected regular rate</th><th scope="col" class="num" role="columnheader">OT premium due at corrected rate</th><th scope="col" class="num" role="columnheader">OT premium provisionally paid at 1.5× base (est.)</th>';
+    head += '</tr>';
+
+    var body = '';
+    p.rows.forEach(function (rec) {
+      body += '<tr data-week="' + rec.week + '" role="row">' +
+        '<th scope="row" data-col="week" class="wkcell" role="rowheader">Week ' + rec.week + '</th>' +
+        '<td data-col="reg" data-label="Regular hrs" class="num" role="cell">' + fmtHours(rec.reg100) + '</td>' +
+        '<td data-col="ot" data-label="OT hrs" class="num" role="cell">' + fmtHours(rec.ot100) + '</td>' +
+        '<td data-col="total" data-label="Total hrs" class="num" role="cell">' + fmtHours(rec.tot100) + '</td>' +
+        '<td data-col="alloc" data-label="Bonus allocated" class="num" role="cell">' + fmtCents(rec.allocCents) + '</td>' +
+        '<td data-col="inc" data-label="Rate increase /hr" class="num" role="cell">' + (rec.inc ? fmtRate4(rec.inc) : '—') + '</td>' +
+        '<td data-col="half" data-label="Half-time premium /hr" class="num" role="cell">' + (rec.half ? fmtRate4(rec.half) : '—') + '</td>' +
+        '<td data-col="retro" data-label="Retro OT owed" class="num strong" role="cell">' + fmtCents(rec.retroCents) + '</td>';
+      if (hasBase) {
+        body += '<td data-col="corr" data-label="Corrected regular rate" class="num" role="cell">' + (rec.corr ? fmtRate2(rec.corr) : '—') + '</td>' +
+          '<td data-col="otdue" data-label="OT premium due at corrected rate" class="num" role="cell">' + (rec.active ? fmtCents(rec.otdueCents) : '—') + '</td>' +
+          '<td data-col="otbase" data-label="OT premium provisionally paid at 1.5× base (est.)" class="num" role="cell">' + (rec.active ? fmtCents(rec.otbaseCents) : '—') + '</td>';
+      }
+      body += '</tr>';
+    });
+
+    var sReg = 0n, sOt = 0n, sTot = 0n;
+    p.rows.forEach(function (rec) { sReg += rec.reg100; sOt += rec.ot100; sTot += rec.tot100; });
+    var foot = '<tr class="total" data-total="1" role="row">' +
+      '<th scope="row" data-col="week" class="wkcell" role="rowheader">Total</th>' +
+      '<td data-col="reg" data-label="Regular hrs" class="num" role="cell">' + fmtHours(sReg) + '</td>' +
+      '<td data-col="ot" data-label="OT hrs" class="num" role="cell">' + fmtHours(sOt) + '</td>' +
+      '<td data-col="total" data-label="Total hrs" class="num" role="cell">' + fmtHours(sTot) + '</td>' +
+      '<td data-col="alloc" data-label="Bonus allocated" class="num" role="cell">' + fmtCents(p.totalAllocCents) + '</td>' +
+      '<td data-col="inc" data-label="Rate increase /hr" class="num" role="cell">—</td>' +
+      '<td data-col="half" data-label="Half-time premium /hr" class="num" role="cell">—</td>' +
+      '<td data-col="retro" data-label="Retro OT owed" class="num strong" role="cell">' + fmtCents(p.totalRetroCents) + '</td>';
+    if (hasBase) {
+      foot += '<td data-col="corr" data-label="Corrected regular rate" class="num" role="cell">' + rateRangeText(base.corrMin, base.corrMax, fmtRate2) + '</td>' +
+        '<td data-col="otdue" data-label="OT premium due at corrected rate" class="num" role="cell">' + fmtCents(base.otDueCents) + '</td>' +
+        '<td data-col="otbase" data-label="OT premium provisionally paid at 1.5× base (est.)" class="num" role="cell">' + fmtCents(base.otBaseCents) + '</td>';
+    }
+    foot += '</tr>';
+    return { head: head, body: body, foot: foot };
+  }
+
+  function cmpRows(m) {
+    var h = m.hourly, w = m.weekly, sel = m.method;
+    var hAlloc = (h.H > 0n && h.incCommon)
+      ? fmtCents(m.bonusCents) + ' ÷ ' + fmtHours(h.H) + ' total hours = ' + fmtRate4(h.incCommon) + '/hr'
+      : '—';
+    var wAlloc = shareDesc(m);
+    var hTotal = h.totalRetroCents, wTotal = w.totalRetroCents;
+    var rows = [
+      { method: 'hourly', name: 'Equal amount per hour worked', alloc: hAlloc, totalCents: hTotal, isSel: sel === 'hourly' },
+      { method: 'weekly', name: methodLabel({ method: 'weekly', basis: m.basis }), alloc: wAlloc, totalCents: wTotal, isSel: sel === 'weekly' }
+    ];
+    var selTotal = sel === 'hourly' ? hTotal : wTotal;
+    rows.forEach(function (r) { r.deltaCents = r.isSel ? 0n : (r.totalCents - selTotal); });
+    return rows;
+  }
+
+  function render(model) {
+    var p = model.primary, B = model.bonusCents, H = p.H, OT = p.OT;
+
+    renderAlerts(model.errors, model.baseError, model.stateLaw, model.warnings);
+
+    // tiles
+    setText('t-total', fmtCents(p.totalRetroCents));
+    setText('t-total-sub', model.method === 'hourly'
+      ? 'Equal amount per hour · ' + model.rows.length + (model.rows.length === 1 ? ' week' : ' weeks') + ' · ' + fmtHours(OT) + ' OT hrs'
+      : 'Equal amount per week (' + shareShort(model) + ') · ' + fmtHours(OT) + ' OT hrs');
+
+    if (model.method === 'hourly') {
+      if (p.incCommon) {
+        setText('t-inc', fmtRate4(p.incCommon));
+        setText('t-inc-sub', 'Bonus ÷ total hours (' + fmtCents(B) + ' ÷ ' + fmtHours(H) + ' h)');
+        setText('t-half', fmtRate4(rhalf(p.incCommon)));
+      } else {
+        setText('t-inc', '—'); setText('t-inc-sub', 'Total hours is 0 — nothing to divide');
+        setText('t-half', '—');
+      }
+    } else {
+      var incRows = p.rows.filter(function (r) { return r.inc; });
+      var minI = null, maxI = null;
+      incRows.forEach(function (r) {
+        if (minI === null || cmpRat(r.inc, minI) < 0) minI = r.inc;
+        if (maxI === null || cmpRat(r.inc, maxI) > 0) maxI = r.inc;
+      });
+      setText('t-inc', rateRangeText(minI, maxI, fmtRate4));
+      setText('t-inc-sub', incRows.length > 1 && cmpRat(minI, maxI) !== 0
+        ? 'Weekly share ÷ that week’s hours (' + shareShort(model) + ') — varies by week'
+        : 'Weekly share ÷ that week’s hours (' + shareShort(model) + ')');
+      setText('t-half', minI ? rateRangeText(rhalf(minI), rhalf(maxI), fmtRate4) : '—');
+    }
+    setText('t-hours', fmtHours(H));
+    setText('t-hours-sub', fmtHours(OT) + ' OT hrs over ' + model.rows.length + (model.rows.length === 1 ? ' week' : ' weeks'));
+
+    // weekly table
+    var parts = weekTableParts(model);
+    $('#wk-thead').innerHTML = parts.head;
+    $('#wk-tbody').innerHTML = parts.body;
+    $('#wk-tfoot').innerHTML = parts.foot;
+    setText('wk-method-chip', methodLabel(model));
+    $('#wk-block').hidden = false;
+    $('#cmp-block').hidden = false;
+    $('#wk-wrap').hidden = false;
+    $('#cmp-wrap').hidden = false;
+
+    // rounding & reconciliation box
+    $('#round-note').innerHTML = roundingNoteHtml(model);
+
+    // comparison table
+    var rows = cmpRows(model);
+    var cmpHtml = '';
+    rows.forEach(function (r) {
+      cmpHtml += '<tr data-method="' + r.method + '" role="row"' + (r.isSel ? ' class="selected"' : '') + '>' +
+        '<td data-col="method" data-label="Method" role="cell"><span>' + esc(r.name) + '</span> ' + (r.isSel ? '<span class="chip sel">Selected</span>' : '') + '</td>' +
+        '<td data-col="alloc" data-label="Allocation" role="cell">' + esc(r.alloc) + '</td>' +
+        '<td data-col="total" data-label="Total retro OT" class="num strong" role="cell">' + fmtCents(r.totalCents) + '</td>' +
+        '<td data-col="delta" data-label="vs selected" class="num" role="cell">' + (r.isSel ? '—' : fmtSignedCents(r.deltaCents)) + '</td></tr>';
+    });
+    $('#cmp-tbody').innerHTML = cmpHtml;
+
+    // base-rate check
+    var bc = model.base;
+    if (bc && bc.corrMin) {
+      $('#base-check').hidden = false;
+      setText('bc-base', fmtE4Rate(bc.baseE4) + '/hr');
+      setText('bc-corrected', rateRangeText(bc.corrMin, bc.corrMax, fmtRate2) + '/hr');
+      setText('bc-half', rateRangeText(bc.halfMin, bc.halfMax, fmtRate2) + '/hr');
+      setText('bc-otdue', fmtCents(bc.otDueCents));
+      setText('bc-otbase', fmtCents(bc.otBaseCents));
+      setText('bc-short', fmtCents(p.totalRetroCents));
+      setText('bc-totalcomp', fmtCents(bc.totalCompCents));
+      setText('bc-totalcomp-sub', 'Base wages ' + fmtCents(bc.baseWagesCents) + ' + bonus ' + fmtCents(B) + ' + OT premium ' + fmtCents(bc.otDueCents));
+      setText('bc-recon', reconText(model));
+    } else {
+      $('#base-check').hidden = true;
+    }
+
+    // audit summary + export availability
+    summaryEl.value = buildSummary(model);
+    var canExport = H > 0n;
+    copyBtn.disabled = !canExport; csvBtn.disabled = !canExport;
+    copyBtn.title = canExport ? '' : 'Enter hours worked to enable the audit summary';
+    csvBtn.title = canExport ? '' : 'Enter hours worked to enable the CSV export';
+    if (!canExport) statusEl.textContent = 'Total hours is 0 — Copy and CSV are disabled.';
+  }
+
+  /* ───────────────────────── text builders ───────────────────────── */
+  function padR(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+  function padL(s, n) { s = String(s); while (s.length < n) s = ' ' + s; return s; }
+
+  function buildSummary(m) {
+    var p = m.primary, base = m.base, L = [];
+    L.push('FLSA RETROACTIVE OVERTIME AUDIT - NONDISCRETIONARY BONUS TRUE-UP (FEDERAL FLSA ONLY)');
+    L.push(stateSummaryLine(m.stateLaw));
+    L.push('Generated: ' + m.date + ' | Basis: ' + methodBasisLine(m));
+    L.push('Employee / reference: ' + (m.employee || '-') + ' | Period covered: ' + (m.period || '-'));
+    L.push('Input mode: ' + (m.mode === 'regot' ? 'Regular + OT hours' : 'Total hours only (OT over 40)') + ' | Rounding policy: ' + policyLine(m.policy));
+    L.push('29 CFR 778.209(b) precondition (bonus cannot be allocated to specific workweeks in proportion to the bonus actually earned each week): ' + (m.precond ? 'CONFIRMED' : 'NOT CONFIRMED - shortcut allocation is illustrative only; confirm the facts or allocate under 778.209(a)'));
+    L.push('Basis note: ' + (m.note || '(none)'));
+    L.push('');
+    L.push('Bonus: ' + fmtCents(m.bonusCents) + ' | Period: ' + m.rows.length + (m.rows.length === 1 ? ' week' : ' weeks') + ' | Total hours: ' + fmtHours(p.H) + ' | OT hours: ' + fmtHours(p.OT));
+    if (m.method === 'hourly') {
+      if (p.incCommon) {
+        L.push('Regular rate increase: ' + fmtRate4(p.incCommon) + '/hr (bonus / total hours)');
+        L.push('Half-time premium: ' + fmtRate4(rhalf(p.incCommon)) + '/hr (increase x 0.5)');
+      }
+    } else {
+      L.push('Weekly share: ' + shareDesc(m));
+      var incRows = p.rows.filter(function (r) { return r.inc; });
+      if (incRows.length) {
+        var minI = incRows[0].inc, maxI = incRows[0].inc;
+        incRows.forEach(function (r) { if (cmpRat(r.inc, minI) < 0) minI = r.inc; if (cmpRat(r.inc, maxI) > 0) maxI = r.inc; });
+        L.push('Regular rate increase: ' + (cmpRat(minI, maxI) === 0 ? fmtRate4(minI) : fmtRate4(minI) + ' - ' + fmtRate4(maxI)) + '/hr (weekly share / total hours in the week)');
+        L.push('Half-time premium: ' + (cmpRat(minI, maxI) === 0 ? fmtRate4(rhalf(minI)) : fmtRate4(rhalf(minI)) + ' - ' + fmtRate4(rhalf(maxI))) + '/hr (increase x 0.5)');
+      }
+    }
+    L.push('RETRO OT OWED (federal FLSA only): ' + fmtCents(p.totalRetroCents));
+    L.push('');
+    L.push(padR('Week', 7) + padL('Reg hrs', 9) + padL('OT hrs', 9) + padL('Total hrs', 11) + padL('Bonus alloc', 14) + padL('Rate incr', 12) + padL('Half-time', 12) + padL('Retro OT', 12));
+    p.rows.forEach(function (r) {
+      L.push(padR(String(r.week), 7) + padL(fmtHours(r.reg100), 9) + padL(fmtHours(r.ot100), 9) + padL(fmtHours(r.tot100), 11) +
+        padL(fmtCents(r.allocCents), 14) + padL(r.inc ? fmtRate4(r.inc) : '-', 12) + padL(r.half ? fmtRate4(r.half) : '-', 12) + padL(fmtCents(r.retroCents), 12));
+    });
+    var sReg = 0n, sOt = 0n, sTot = 0n;
+    p.rows.forEach(function (r) { sReg += r.reg100; sOt += r.ot100; sTot += r.tot100; });
+    L.push(padR('TOTAL', 7) + padL(fmtHours(sReg), 9) + padL(fmtHours(sOt), 9) + padL(fmtHours(sTot), 11) +
+      padL(fmtCents(p.totalAllocCents), 14) + padL('-', 12) + padL('-', 12) + padL(fmtCents(p.totalRetroCents), 12));
+    L.push('');
+    L.push('Rounding & reconciliation:');
+    L.push('  Policy: ' + policyLine(m.policy));
+    L.push('  Sum of rounded weekly lines: ' + fmtCents(p.sumRoundedWeeklyCents) + ' | Unrounded sum rounded once: ' + fmtCents(p.totalRetroOnceCents) + ' | Headline total: ' + fmtCents(p.totalRetroCents));
+    L.push('  Bonus allocated (weekly column): ' + fmtCents(p.totalAllocCents) + ' vs bonus ' + fmtCents(m.bonusCents) + ' - ' + allocReconText(m));
+    L.push('');
+    L.push('Method comparison (29 CFR 778.209(b) / 778.120):');
+    var rows = cmpRows(m);
+    rows.forEach(function (r) {
+      var line = '  ' + r.name + (r.isSel ? ' (selected)' : '') + ': ' + fmtCents(r.totalCents);
+      if (!r.isSel) line += ' (difference ' + fmtSignedCents(r.deltaCents) + ')';
+      L.push(line);
+    });
+    L.push('  Allocation - per hour: ' + rows[0].alloc);
+    L.push('  Allocation - per week: ' + rows[1].alloc);
+    if (base && base.corrMin) {
+      L.push('');
+      L.push('Base-rate check (base ' + fmtE4Rate(base.baseE4) + '/hr; assumes this bonus is the only additional pay and that overtime was provisionally paid at 1.5 x base under 29 CFR 778.209(a)):');
+      L.push('  Corrected regular rate: ' + rateRangeText(base.corrMin, base.corrMax, fmtRate2) + '/hr');
+      L.push('  Half-time premium at corrected rate: ' + rateRangeText(base.halfMin, base.halfMax, fmtRate2) + '/hr');
+      L.push('  OT premium (half-time) due at corrected rate: ' + fmtCents(base.otDueCents));
+      L.push('  OT premium provisionally paid at 1.5 x base (0.5 x base x OT hours): ' + fmtCents(base.otBaseCents));
+      L.push('  Retroactive shortfall (= retro OT owed): ' + fmtCents(p.totalRetroCents));
+      L.push('  Shortfall reconciliation: ' + reconText(m).replace(/\u2212/g, '-'));
+      L.push('  Total compensation due: ' + fmtCents(base.totalCompCents) + ' (base wages ' + fmtCents(base.baseWagesCents) + ' + bonus ' + fmtCents(m.bonusCents) + ' + OT premium ' + fmtCents(base.otDueCents) + ')');
+    }
+    if (m.warnings.length) {
+      L.push('');
+      L.push('Warnings:');
+      m.warnings.forEach(function (w) { L.push('  - ' + w.text); });
+    }
+    L.push('');
+    L.push('Payment timing & liability: 29 CFR 778.106 - pay the additional overtime as soon as practicable after the amount can be computed, and no later than the next payday after computation. This is the unpaid half-time premium principal only; late payment can add liquidated damages (29 U.S.C. 216(b)), interest/penalties and 2- or 3-year limitations periods (29 U.S.C. 255).');
+    L.push('State law basis: ' + stateShortText(m.stateLaw));
+    L.push('General information only - not legal, tax, or payroll advice. Verify against 29 CFR 778.209 and the law of the state where the employee worked.');
+    return L.join('\n');
+  }
+
+  function csvQ(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+  function csvLine(arr) { return arr.map(csvQ).join(','); }
+  function plainRate(r) { return fmtRate2(r).replace(/[$,]/g, ''); }
+  function plainRange(minR, maxR) {
+    if (!minR || !maxR) return 'n/a';
+    return rateRangeText(minR, maxR, plainRate);
+  }
+
+  function buildCsv(m) {
+    var p = m.primary, base = m.base, hasBase = !!(base && base.corrMin), L = [];
+    L.push(csvQ('FLSA Retroactive Overtime Audit - Nondiscretionary Bonus True-Up (FEDERAL FLSA ONLY)'));
+    L.push(csvLine(['State law basis', stateShortText(m.stateLaw)]));
+    L.push(csvLine(['Generated', m.date]));
+    L.push(csvLine(['Employee / reference', m.employee || '']));
+    L.push(csvLine(['Period covered', m.period || '']));
+    L.push(csvLine(['Input mode', m.mode === 'regot' ? 'Regular + OT hours' : 'Total hours only (OT over 40)']));
+    L.push(csvLine(['Allocation basis', methodBasisLine(m)]));
+    L.push(csvLine(['Rounding policy', policyLine(m.policy)]));
+    L.push(csvLine(['778.209(b) precondition confirmed', m.precond ? 'YES' : 'NO']));
+    L.push(csvLine(['Basis note', m.note || '']));
+    L.push(csvLine(['Bonus ($)', centsPlain(m.bonusCents)]));
+    L.push(csvLine(['Period (weeks)', m.rows.length]));
+    L.push(csvLine(['Total hours', fmtHours(p.H).replace(/,/g, '')]));
+    L.push(csvLine(['OT hours', fmtHours(p.OT).replace(/,/g, '')]));
+    if (m.method === 'hourly' && p.incCommon) {
+      L.push(csvLine(['Regular rate increase ($/hr)', fmtRate4(p.incCommon).replace(/[$,]/g, '')]));
+      L.push(csvLine(['Half-time premium ($/hr)', fmtRate4(rhalf(p.incCommon)).replace(/[$,]/g, '')]));
+    } else if (p.share) {
+      L.push(csvLine(['Weekly share', shareDesc(m)]));
+      if (p.Nactive) {
+        var incRows = p.rows.filter(function (r) { return r.inc; });
+        var minI = incRows[0].inc, maxI = incRows[0].inc;
+        incRows.forEach(function (r) { if (cmpRat(r.inc, minI) < 0) minI = r.inc; if (cmpRat(r.inc, maxI) > 0) maxI = r.inc; });
+        L.push(csvLine(['Regular rate increase range ($/hr)', cmpRat(minI, maxI) === 0 ? fmtRate4(minI).replace(/[$,]/g, '') : fmtRate4(minI).replace(/[$,]/g, '') + ' - ' + fmtRate4(maxI).replace(/[$,]/g, '')]));
+        L.push(csvLine(['Half-time premium range ($/hr)', cmpRat(minI, maxI) === 0 ? fmtRate4(rhalf(minI)).replace(/[$,]/g, '') : fmtRate4(rhalf(minI)).replace(/[$,]/g, '') + ' - ' + fmtRate4(rhalf(maxI)).replace(/[$,]/g, '')]));
+      }
+    }
+    L.push(csvLine(['Retro OT owed total ($)', centsPlain(p.totalRetroCents)]));
+    L.push(csvLine(['Rounding - sum of rounded weekly lines ($)', centsPlain(p.sumRoundedWeeklyCents)]));
+    L.push(csvLine(['Rounding - unrounded sum rounded once ($)', centsPlain(p.totalRetroOnceCents)]));
+    L.push(csvLine(['Bonus allocated - weekly column total ($)', centsPlain(p.totalAllocCents)]));
+    L.push(csvLine(['Bonus allocated - reconciliation', allocReconText(m)]));
+    L.push(csvLine(['Disclaimer', 'General information only - not legal, tax, or payroll advice.']));
+    L.push('');
+    var head = ['Week', 'Regular hours', 'OT hours', 'Total hours', 'Bonus allocated ($)', 'Regular rate increase ($/hr)', 'Half-time premium ($/hr)', 'Retro OT owed ($)'];
+    if (hasBase) head = head.concat(['Corrected regular rate ($/hr)', 'OT premium due at corrected rate ($)', 'OT premium provisionally paid at 1.5x base ($)']);
+    L.push(csvLine(head));
+    p.rows.forEach(function (r) {
+      var cells = [String(r.week), fmtHours(r.reg100), fmtHours(r.ot100), fmtHours(r.tot100), centsPlain(r.allocCents),
+        r.inc ? fmtRate4(r.inc).replace(/[$,]/g, '') : '', r.half ? fmtRate4(r.half).replace(/[$,]/g, '') : '', centsPlain(r.retroCents)];
+      if (hasBase) cells = cells.concat([r.corr ? plainRate(r.corr) : '', r.active ? centsPlain(r.otdueCents) : '', r.active ? centsPlain(r.otbaseCents) : '']);
+      L.push(csvLine(cells));
+    });
+    var sReg = 0n, sOt = 0n, sTot = 0n;
+    p.rows.forEach(function (r) { sReg += r.reg100; sOt += r.ot100; sTot += r.tot100; });
+    var totCells = ['TOTAL', fmtHours(sReg), fmtHours(sOt), fmtHours(sTot), centsPlain(p.totalAllocCents), '', '', centsPlain(p.totalRetroCents)];
+    if (hasBase) totCells = totCells.concat([plainRange(base.corrMin, base.corrMax), centsPlain(base.otDueCents), centsPlain(base.otBaseCents)]);
+    L.push(csvLine(totCells));
+    L.push('');
+    L.push(csvQ('Method comparison - Total retro OT ($)'));
+    var rows = cmpRows(m);
+    rows.forEach(function (r) { L.push(csvLine([r.name + (r.isSel ? ' (selected)' : ''), centsPlain(r.totalCents)])); });
+    L.push(csvLine(['Difference (per week - per hour)', centsPlain(rows[1].totalCents - rows[0].totalCents)]));
+    if (hasBase) {
+      L.push('');
+      L.push(csvQ('Base-rate check'));
+      L.push(csvLine(['Base hourly rate ($/hr)', fmtE4Rate(base.baseE4).replace(/[$,]/g, '')]));
+      L.push(csvLine(['Corrected regular rate ($/hr)', plainRange(base.corrMin, base.corrMax)]));
+      L.push(csvLine(['Half-time premium at corrected rate ($/hr)', plainRange(base.halfMin, base.halfMax)]));
+      L.push(csvLine(['OT premium (half-time) due at corrected rate ($)', centsPlain(base.otDueCents)]));
+      L.push(csvLine(['OT premium provisionally paid at 1.5x base ($)', centsPlain(base.otBaseCents)]));
+      L.push(csvLine(['Retroactive shortfall (= retro OT owed) ($)', centsPlain(p.totalRetroCents)]));
+      L.push(csvLine(['Shortfall reconciliation', reconText(m).replace(/\u2212/g, '-')]));
+      L.push(csvLine(['Base wages ($)', centsPlain(base.baseWagesCents)]));
+      L.push(csvLine(['Total compensation due ($)', centsPlain(base.totalCompCents)]));
+    }
+    if (m.warnings.length) {
+      L.push('');
+      L.push(csvQ('Warnings'));
+      m.warnings.forEach(function (w, i) { L.push(csvLine(['Warning ' + (i + 1), w.text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')])); });
+    }
+    L.push('');
+    L.push(csvLine(['Payment timing', '29 CFR 778.106 - pay as soon as practicable after the amount can be computed, and no later than the next payday after computation. Unpaid half-time premium principal only; late payment may add liquidated damages (29 U.S.C. 216(b)), interest/penalties and 2- or 3-year limitations periods (29 U.S.C. 255).']));
+    return L.join('\r\n');
+  }
+
+  /* ───────────────────────── warnings ───────────────────────── */
+  function buildWarnings(m) {
+    var out = [];
+    var p = m.primary;
+    if (m.bonusCents === 0n) out.push({
+      html: '<strong>Bonus is $0.00</strong> — there is nothing to allocate; the retroactive overtime owed is $0.00.',
+      text: 'Bonus is $0.00 - there is nothing to allocate; the retroactive overtime owed is $0.00.'
+    });
+    if (m.H > 0n && p.OT === 0n) out.push({
+      html: '<strong>No overtime hours in the period</strong> — no retroactive overtime premium is due on this bonus ($0.00). The table still shows how the bonus raises the regular rate in each week.',
+      text: 'No overtime hours in the period - no retroactive overtime premium is due on this bonus ($0.00). The table still shows how the bonus raises the regular rate in each week.'
+    });
+    if (m.H === 0n) out.push({
+      html: '<strong>Total hours worked is 0</strong> — there is no hourly rate to spread the bonus over (division by zero is skipped). Enter the hours worked in each week; Copy and CSV export are disabled until then.',
+      text: 'Total hours worked is 0 - there is no hourly rate to spread the bonus over; Copy and CSV export are disabled.'
+    });
+    var zeroWeeks = m.rows.filter(function (r) { return r.tot100 === 0n; });
+    if (m.H > 0n && zeroWeeks.length) {
+      var wk = zeroWeeks.map(function (r) { return r.week; }).join(', ');
+      var wl = 'Week' + (zeroWeeks.length > 1 ? 's ' : ' ') + wk;
+      var weeklySel = m.method === 'weekly';
+      out.push({
+        html: '<strong>' + wl + ' — 0 hours worked:</strong> excluded from the equal-per-week share (the share is divided by the ' + p.Nactive + ' week' + (p.Nactive === 1 ? '' : 's') + ' with hours worked, of ' + m.rows.length + '). This is the calculator’s assumption — § 778.209(b) does not say how 0-hour weeks are treated.' + (weeklySel ? ' With 0-hour or widely varying weeks, the equal-per-hour method is recommended.' : ''),
+        text: wl + ' - 0 hours worked: excluded from the equal-per-week share (divided by ' + p.Nactive + ' week(s) with hours worked, of ' + m.rows.length + '). Calculator assumption - 29 CFR 778.209(b) does not specify how 0-hour weeks are treated.' + (weeklySel ? ' With 0-hour or widely varying weeks the equal-per-hour method is recommended.' : '')
+      });
+    }
+    if (!m.precond) out.push({
+      html: '<strong>§ 778.209(b) precondition not confirmed</strong> — the equal-per-hour and equal-per-week short-cuts may be used only where the bonus cannot be allocated among workweeks in proportion to the bonus actually earned each week. Tick the confirmation checkbox (with a basis note) once the facts support it; otherwise allocate under § 778.209(a).',
+      text: '29 CFR 778.209(b) precondition NOT confirmed - the short-cut allocations apply only where the bonus cannot be allocated among workweeks in proportion to the bonus actually earned each week. Confirm the checkbox and add a basis note, or allocate under 778.209(a).'
+    });
+    return out;
+  }
+
+  /* ───────────────────────── example state ───────────────────────── */
+  function isExampleState() {
+    if (bonusEl.value !== DEFAULT_BONUS || baseEl.value !== DEFAULT_BASE) return false;
+    if (currentMethod() !== 'hourly' || currentMode() !== 'regot') return false;
+    if (basisEl.value !== 'weeks' || roundingEl.value !== 'weekly') return false;
+    if (precondEl.checked || noteEl.value.trim() !== '' || empEl.value.trim() !== '' || periodEl.value.trim() !== '') return false;
+    var rowEls = $$('#weeks .wrow');
+    if (rowEls.length !== DEFAULT_WEEKS.length) return false;
+    for (var i = 0; i < rowEls.length; i++) {
+      var r = rowEls[i];
+      if (r.querySelector('[data-field="reg"]').value !== DEFAULT_WEEKS[i][0]) return false;
+      if (r.querySelector('[data-field="ot"]').value !== DEFAULT_WEEKS[i][1]) return false;
+    }
+    return true;
+  }
+  function updateExampleChip() {
+    if (exampleChip) exampleChip.hidden = !isExampleState();
+  }
+
+  /* ───────────────────────── main recalculation ───────────────────────── */
+  function recalc() {
+    var mode = currentMode();
+    var rows = readRows(mode);
+    var method = currentMethod();
+    var basis = basisEl.value;
+    var stateLaw = stateEl.value;
+    var policy = roundingEl.value;
+
+    var bres = parseMoney(bonusEl.value);
+    var bonusErr = bres.ok ? null : moneyMsg(bres.kind, 'Bonus amount');
+    setInvalid(bonusEl, $('#bonus-group'), !!bonusErr);
+
+    var baseRaw = baseEl.value.trim();
+    var baseE4 = null, baseErr = null;
+    if (baseRaw !== '') {
+      var br = parseRate(baseRaw);
+      if (!br.ok) baseErr = rateMsg(br.kind);
+      else baseE4 = br.e4;
+    }
+    setInvalid(baseEl, $('#base-group'), !!baseErr);
+
+    var errors = [];
+    if (bonusErr) errors.push(bonusErr);
+    if (stateLaw === '') errors.push('State law basis — select the state where the employee worked (choose “Federal FLSA only” if no state law applies).');
+    rows.forEach(function (r) { r.errs.forEach(function (e) { errors.push('Week ' + r.week + ' — ' + e); }); });
+
+    updateExampleChip();
+
+    if (errors.length) {
+      last = { ready: false, model: null };
+      renderAlerts(errors, baseErr, stateLaw, []);
+      clearResult();
+      return;
+    }
+
+    var B = bres.cents;
+    var H = 0n;
+    rows.forEach(function (r) { H += r.tot100; });
+
+    var hourly = computeMethod('hourly', basis, B, rows);
+    var weekly = computeMethod('weekly', basis, B, rows);
+    hourly.totalRetroCents = policy === 'weekly' ? hourly.sumRoundedWeeklyCents : hourly.totalRetroOnceCents;
+    weekly.totalRetroCents = policy === 'weekly' ? weekly.sumRoundedWeeklyCents : weekly.totalRetroOnceCents;
+    var primary = method === 'hourly' ? hourly : weekly;
+    var other = method === 'hourly' ? weekly : hourly;
+
+    var base = baseE4 !== null ? decorateBase(baseE4, B, primary) : null;
+    if (base) {
+      base.otDueCents = policy === 'weekly' ? base.otDueWeeklyCents : base.otDueExactCents;
+      base.otBaseCents = policy === 'weekly' ? base.otBaseWeeklyCents : base.otBaseExactCents;
+      base.totalCompCents = base.baseWagesCents + B + base.otDueCents;
+    }
+
+    var model = {
+      date: todayISO(), bonusCents: B, method: method, basis: basis, policy: policy, stateLaw: stateLaw,
+      mode: mode, precond: precondEl.checked, note: noteEl.value.trim(),
+      employee: empEl.value.trim(), period: periodEl.value.trim(),
+      rows: rows, hourly: hourly, weekly: weekly, primary: primary, other: other, base: base,
+      H: H, OT: primary.OT, Nactive: primary.Nactive, warnings: [], errors: [], baseError: baseErr
+    };
+    model.warnings = buildWarnings(model);
+    render(model);
+    last = { ready: true, model: model };
+  }
+
+  /* ───────────────────────── actions ───────────────────────── */
+  function flash(msg) {
+    statusEl.textContent = msg;
+    if (flash.t) clearTimeout(flash.t);
+    flash.t = setTimeout(function () { statusEl.textContent = ''; }, 6000);
+  }
+
+  function legacyCopy(text) {
+    var ta = summaryEl;
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (window.getSelection) { try { window.getSelection().removeAllRanges(); } catch (e2) {} }
+    return ok;
+  }
+
+  function copySummary() {
+    if (!last.ready) return;
+    var text = summaryEl.value;
+    function done(ok) { flash(ok ? 'Copied to clipboard — paste into your workpaper.' : 'Copy failed — select the text in “Audit summary text” and copy it manually.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  function downloadCsv() {
+    if (!last.ready) return;
+    var csv = '\uFEFF' + buildCsv(last.model);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var fname = csvFilename(last.model);
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+    flash('CSV downloaded — ' + fname);
+  }
+
+  /* ───────────────────────── init & listeners ───────────────────────── */
+  function applyModeUI() {
+    var mode = currentMode();
+    weeksEl.setAttribute('data-mode', mode);
+    setText('mode-hint', mode === 'regot'
+      ? 'Enter regular hours (up to 40) and overtime hours. Under the FLSA, statutory overtime hours are only the hours over 40 in the workweek — so when OT is entered, regular hours must be 40. Total hours are calculated for you; switching modes recalculates Regular/OT from total hours (OT = hours over 40).'
+      : 'Enter total hours worked; overtime is everything over 40 in the workweek (FLSA) and regular hours are the first 40. Switching modes recalculates Regular/OT from total hours (OT = hours over 40).');
+  }
+
+  function loadDefaultRows() {
+    weeksEl.innerHTML = '';
+    DEFAULT_WEEKS.forEach(function (w) {
+      var tot = parseHours(w[0]).h100 + parseHours(w[1]).h100;
+      weeksEl.appendChild(makeRow(w[0], w[1], h100ToStr(tot)));
+    });
+  }
+
+  function resetExample() {
+    bonusEl.value = DEFAULT_BONUS;
+    baseEl.value = DEFAULT_BASE;
+    stateEl.value = '';
+    basisEl.value = 'weeks';
+    roundingEl.value = 'weekly';
+    precondEl.checked = false;
+    noteEl.value = '';
+    empEl.value = ''; periodEl.value = '';
+    document.querySelector('input[name="method"][value="hourly"]').checked = true;
+    document.querySelector('input[name="entrymode"][value="regot"]').checked = true;
+    loadDefaultRows();
+    prevMode = 'regot';
+    applyModeUI();
+    renumber(); syncCount(); recalc();
+  }
+
+  function clearAll() {
+    bonusEl.value = '';
+    baseEl.value = '';
+    stateEl.value = '';
+    basisEl.value = 'weeks';
+    roundingEl.value = 'weekly';
+    precondEl.checked = false;
+    noteEl.value = '';
+    empEl.value = ''; periodEl.value = '';
+    document.querySelector('input[name="method"][value="hourly"]').checked = true;
+    document.querySelector('input[name="entrymode"][value="regot"]').checked = true;
+    weeksEl.innerHTML = '';
+    weeksEl.appendChild(makeRow('', '', ''));
+    prevMode = 'regot';
+    applyModeUI();
+    renumber(); syncCount(); recalc();
+    if (bonusEl.focus) bonusEl.focus();
+  }
+
+  function init() {
+    bonusEl.value = DEFAULT_BONUS;
+    baseEl.value = DEFAULT_BASE;
+    stateEl.value = '';
+    loadDefaultRows();
+    applyModeUI();
+    renumber(); syncCount();
+
+    bonusEl.addEventListener('input', recalc);
+    baseEl.addEventListener('input', recalc);
+    noteEl.addEventListener('input', recalc);
+    empEl.addEventListener('input', recalc);
+    periodEl.addEventListener('input', recalc);
+    stateEl.addEventListener('change', recalc);
+    basisEl.addEventListener('change', recalc);
+    roundingEl.addEventListener('change', recalc);
+    precondEl.addEventListener('change', recalc);
+
+    $$('input[name="method"]').forEach(function (r) { r.addEventListener('change', recalc); });
+    $$('input[name="entrymode"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var mode = currentMode();
+        convertRows(prevMode, mode);
+        prevMode = mode;
+        applyModeUI();
+        recalc();
+      });
+    });
+
+    weeksEl.addEventListener('input', function (e) {
+      if (e.target && e.target.matches && e.target.matches('input[data-field]')) recalc();
+    });
+    weeksEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.wk-del') : null;
+      if (!btn) return;
+      var rowEls = $$('#weeks .wrow');
+      if (rowEls.length <= 1) return;
+      var row = btn.closest('.wrow');
+      if (rowHasData(row) && !window.confirm('Remove this week and the hours entered in it?')) return;
+      weeksEl.removeChild(row);
+      renumber(); syncCount(); recalc();
+    });
+
+    $('#add-week').addEventListener('click', function () { addWeekRow(); recalc(); });
+
+    weeksCountEl.addEventListener('change', function () {
+      var v = parseInt(this.value, 10);
+      if (isNaN(v)) { syncCount(); return; }
+      v = Math.max(1, Math.min(MAX_WEEKS, v));
+      this.value = v;
+      if (v !== $$('#weeks .wrow').length) { if (resizeWeeks(v)) recalc(); }
+    });
+
+    $('#btn-reset').addEventListener('click', resetExample);
+    $('#btn-clear').addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copySummary);
+    csvBtn.addEventListener('click', downloadCsv);
+
+    recalc();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

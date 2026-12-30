@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WoW Forever Hit Cap Calculator · Whole Raid Roster Paste | loodatools</title>
+<meta name="description" content="Free WoW Forever hit cap calculator for US and EU — paste your raid roster and see who meets hit, spell hit, expertise, 440 Defense and 102.4% avoidance + block caps for all 27 specs.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080a0d">
+<link rel="canonical" href="https://loodatools.com/en/wow-forever-raid-check/">
+<link rel="alternate" hreflang="en" href="https://loodatools.com/en/wow-forever-raid-check/">
+<link rel="alternate" hreflang="ko" href="https://loodatools.com/wow-forever-raid-check/">
+<link rel="alternate" hreflang="x-default" href="https://loodatools.com/en/wow-forever-raid-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="WoW Forever Hit Cap Calculator — Whole Raid Roster, US &amp; EU">
+<meta property="og:description" content="Paste your whole raid roster and see who meets hit, spell hit, expertise, 440 Defense and avoidance + block caps across all 27 specs. Free, no install, US and EU.">
+<meta property="og:url" content="https://loodatools.com/en/wow-forever-raid-check/">
+<meta property="og:image" content="https://loodatools.com/en/wow-forever-raid-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WoW Forever Hit Cap Calculator — pass and under-cap result chips for a raid roster">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WoW Forever Hit Cap Calculator — Whole Raid Roster Paste">
+<meta name="twitter:description" content="Check your whole raid roster against 27-spec hit, expertise, Defense and avoidance caps — free, no install, US and EU.">
+<meta name="twitter:image" content="https://loodatools.com/en/wow-forever-raid-check/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23080a0d'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#080a0d;--panel:#10141a;--panel2:#0c1015;--line:#232c36;--line2:#34404d;
+  --text:#e8eef6;--muted:#93a1b1;--acc:#8fc7ff;--acc2:#c3e3ff;--ok:#7ee2a8;--warn:#f0b34d;--bad:#f28b82}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:1220px;padding:10px 12px 28px;
+  background:radial-gradient(900px 420px at 50% -160px,#16222f 0%,var(--bg) 60%) no-repeat,var(--bg);
+  color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+header{text-align:center;padding:0 0 4px}
+h1{font-size:clamp(19px,4.6vw,25px);margin:0 0 2px;letter-spacing:-.02em;line-height:1.25}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);font-size:11.8px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 11px;margin:8px 0}
+.lead{padding:8px 12px;background:linear-gradient(180deg,#121c26,#0e1319);border-color:var(--line2)}
+.lead p{margin:0;font-size:13.2px;line-height:1.55}
+.lead p.note{margin-top:4px;font-size:11.6px}
+.lead b{color:var(--acc2)}
+.cols{display:block}
+@media (min-width:1000px){
+  .cols{display:grid;grid-template-columns:minmax(0,372px) minmax(0,1fr);gap:12px;align-items:start}
+  .cols .card{margin-top:0;margin-bottom:8px}
+}
+.stephead{display:flex;align-items:center;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.stepno{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#08111a;font-size:11.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.stept{font-size:14px;font-weight:900}
+.hint{font-size:11.3px;color:var(--muted);font-weight:700}
+.selbadge{margin-left:auto;font-size:11px;font-weight:900;color:#08111a;background:var(--ok);border-radius:999px;padding:2px 8px;white-space:nowrap}
+textarea#namesIn{width:100%;min-height:196px;resize:vertical;border:2px solid #ffffff;background:#ffffff;color:#0b1116;
+  border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;font-weight:700;line-height:1.5;display:block}
+textarea#namesIn::placeholder{color:#7b8794;font-weight:600}
+textarea#namesIn:focus{outline:3px solid var(--acc);outline-offset:1px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.btn{appearance:none;font:inherit;font-size:13px;font-weight:900;padding:9px 12px;min-height:38px;border-radius:10px;border:1px solid var(--line2);
+  background:#18222d;color:var(--text);cursor:pointer;line-height:1.2}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#08111a}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn:focus-visible,.fchip:focus-visible,.seg button:focus-visible,.regseg button:focus-visible,.fbtn:focus-visible,.sw input:focus-visible,details summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:default}
+.note{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.note b{color:var(--acc2)}
+.totalline{margin:0 0 7px;font-size:11.6px;font-weight:700;color:#c9d4df;background:#0e1720;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:5px 8px;line-height:1.5}
+.totalline b{color:var(--acc2)}
+.sumtag{display:inline-block;font-size:9.5px;font-weight:900;color:#08111a;background:var(--acc);border-radius:999px;padding:0 5px;margin:0 2px 0 3px;line-height:1.5;vertical-align:1px;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:4px;margin:0 0 8px}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.2px;font-weight:900;padding:8px 4px;border-radius:8px;cursor:pointer;line-height:1.25;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#08111a}
+.regbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px;flex-wrap:wrap}
+.reglab{font-size:11.5px;color:var(--muted);font-weight:800}
+.regseg{display:inline-grid;grid-template-columns:repeat(2,minmax(82px,1fr));gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:4px}
+.regseg button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.6px;font-weight:900;padding:8px 10px;min-height:40px;border-radius:8px;cursor:pointer;line-height:1.25;white-space:nowrap}
+.regseg button[aria-pressed="true"]{background:var(--acc);color:#08111a}
+.regnote{font-size:10.8px;color:var(--muted);margin:5px 0 0;line-height:1.4}
+.demoflag{display:inline-block;font-size:10.8px;font-weight:900;color:#231a00;background:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:4px 10px;line-height:1.2;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.span2{grid-column:1/-1}
+.field{min-width:0}
+.flab{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 3px}
+.flab>label:first-child{display:block;font-size:11.5px;color:var(--acc2);font-weight:800;line-height:1.3;margin:0;min-width:0}
+.field label.cutsw{display:inline-flex;align-items:center;gap:4px;margin:0;font-size:10.8px;font-weight:900;color:var(--acc2);cursor:pointer;white-space:nowrap;flex:0 0 auto;line-height:1.2;padding:4px 0;min-height:32px}
+.field label.cutsw input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;padding:0;border:2px solid var(--line2);border-radius:4px;background:#0b1117;cursor:pointer;position:relative;flex:0 0 auto;min-width:0}
+.field label.cutsw input:checked{background:var(--ok);border-color:var(--ok)}
+.field label.cutsw input:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:9px;border:solid #08111a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.field label.cutsw input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.field label.cutsw span{display:inline-block;min-width:21px;text-align:left}
+.field input{width:100%;font:inherit;font-size:16px;font-weight:900;padding:9px 9px;border-radius:10px;border:2px solid #ffffff;background:#ffffff;color:#0b1116;appearance:none;min-width:0}
+.field input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.field input::placeholder{color:#8a96a3;font-weight:700}
+.field.off .flab>label:first-child{color:var(--muted)}
+.field.off label.cutsw{color:var(--muted)}
+.field input:disabled{opacity:.42;border-color:#8b96a3;background:#d8dee6;color:#4a5560;-webkit-text-fill-color:#4a5560;cursor:not-allowed}
+.cutnone{font-size:11.8px;font-weight:900;color:#ffd28a;background:rgba(240,179,77,.12);border:1px solid #5a4a21;border-radius:9px;padding:6px 8px;margin:6px 0 0;line-height:1.45}
+.sw{display:flex;align-items:flex-start;gap:8px;font-size:11.8px;font-weight:800;color:var(--acc2);margin-top:9px;line-height:1.4;min-height:44px;padding:4px 0}
+.sw input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:44px;height:26px;border-radius:999px;background:#2b3742;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--acc);border-color:var(--acc)}
+.sw input:checked::after{left:20px}
+.summary{font-size:12.8px;font-weight:900;color:var(--text);margin:0 0 4px;line-height:1.4}
+.summary .sok{color:var(--ok)}
+.summary .sbad{color:var(--bad)}
+.filters{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 5px}
+.fchip{appearance:none;font:inherit;font-size:11.8px;font-weight:900;padding:6px 10px;min-height:34px;border-radius:999px;border:1px solid var(--line2);background:#0d1319;color:var(--text);cursor:pointer;line-height:1.25;white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#08111a}
+#resultList{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.empty{font-size:12.5px;color:var(--muted);padding:14px 8px;text-align:center;border:1px dashed var(--line2);border-radius:11px}
+.empty b{color:var(--acc2)}
+.rrow{border:1px solid var(--line);border-radius:11px;padding:5px 9px 5px;background:var(--panel2);border-left:3px solid var(--line2);min-width:0}
+.rrow[data-group="pass"]{border-left-color:#2c5a41}
+.rrow[data-group="short"]{border-left-color:#8a3a3a}
+.rrow[data-group="healer"]{border-left-color:#3d4c5c}
+.rrow[data-group="hidden"]{border-left-color:#5c4a6e}
+.rrow[data-group="paused"]{border-left-color:#5c4a6e}
+.rhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.25;min-width:0}
+.rbadge{font-size:11.3px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.35}
+.rbadge.ok{background:rgba(126,226,168,.15);color:var(--ok);border:1px solid #2c5a41}
+.rbadge.over,.rbadge.warn{background:rgba(240,179,77,.15);color:var(--warn);border:1px solid #5a4a21}
+.rbadge.bad{background:rgba(242,139,130,.15);color:var(--bad);border:1px solid #5a2c2c}
+.rbadge.muted{background:#18202a;color:#a8b6c6;border:1px solid var(--line2)}
+.rname{font-size:13.4px;font-weight:900;color:#fff;white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.rmeta{font-size:11.6px;font-weight:800;color:var(--acc2);white-space:nowrap;background:#121b25;border:1px solid var(--line2);border-radius:999px;padding:0 8px;line-height:1.6;max-width:100%}
+.rright{margin-left:auto;font-size:10.8px;color:var(--muted);white-space:normal;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.rgap{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.gchip{font-size:11.3px;font-weight:900;border-radius:999px;padding:1px 8px;white-space:nowrap;line-height:1.55}
+.gchip.bad{color:#ffc4bd;background:rgba(242,139,130,.12);border:1px solid #6a3434}
+.gchip.warn{color:#ffd28a;background:rgba(240,179,77,.12);border:1px solid #5a4a21}
+.rchecks{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:2px 14px;font-size:11.5px;color:#c6d1dd;margin-top:4px;line-height:1.5}
+.chk b{color:#fff}
+.chk.ok{color:#a9dcc0}
+.chk.bad{color:#ffb4ac;font-weight:800}
+.chk.warn{color:#ffd28a}
+.chk.info,.chk.muted{color:var(--muted)}
+.chk i{font-style:normal;color:var(--muted);font-weight:700}
+.chk{display:flex;align-items:center;gap:6px;min-width:0}
+.chk .ct{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.mbar{flex:0 0 auto;width:46px;height:6px;border-radius:999px;background:#1b2430;overflow:hidden;display:inline-block}
+.mbar i{display:block;height:100%;border-radius:999px;background:#5b6b7c}
+.chk.ok .mbar i{background:var(--ok)}
+.chk.bad .mbar i{background:var(--bad)}
+.chk.warn .mbar i{background:var(--warn)}
+.feraltog{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+.ftlab{font-size:10.8px;color:var(--muted);font-weight:800}
+.fbtn{appearance:none;font:inherit;font-size:11.5px;font-weight:900;padding:6px 10px;min-height:34px;border-radius:8px;border:1px solid var(--line2);background:#0d1319;color:var(--text);cursor:pointer;line-height:1.25}
+.fbtn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#08111a}
+.fsel{font-size:10.5px;font-weight:900;color:#08111a;background:var(--ok);border-radius:999px;padding:2px 8px;white-space:nowrap}
+#copyRow{margin-top:6px}
+#copyBtn{width:100%}
+.copyfb{width:100%;min-height:120px;margin-top:6px;font:inherit;font-size:16px;background:#fff;color:#0b1116;border-radius:10px;border:1px solid #ffffff;padding:8px}
+.legal p{margin:0}
+.legal-line{font-size:11.6px;color:var(--muted);font-weight:700;line-height:1.5}
+details{margin-top:6px}
+details summary{cursor:pointer;font-size:12.5px;font-weight:900;color:var(--acc2);list-style:none;padding:12px 0;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"\25B8 ";color:var(--acc)}
+details[open] summary::before{content:"\25BE "}
+.fold-lbl{display:inline-block;font-size:10.5px;font-weight:900;border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-right:4px;color:var(--muted)}
+details .f-close{display:none}
+details[open] .f-open{display:none}
+details[open] .f-close{display:inline}
+.guide{margin-top:4px;border-top:1px solid var(--line);padding-top:6px}
+.guide h3{font-size:12.5px;margin:8px 0 3px;color:var(--acc2)}
+.guide ul{margin:0 0 4px;padding-left:17px;font-size:12px;line-height:1.6;color:#c9d4df}
+.guide li{margin-bottom:2px}
+.guide b{color:#fff}
+.guide code{font-size:11px;background:#0b1117;border:1px solid var(--line2);border-radius:5px;padding:0 4px}
+.src{font-size:11px;line-height:1.55;color:var(--muted);margin:6px 0 0;border-top:1px solid var(--line);padding-top:6px}
+footer{font-size:10.8px;color:var(--muted);text-align:center;line-height:1.6;margin-top:10px}
+.specsel{font:inherit;font-size:16px;font-weight:900;background:#ffffff;color:#0b1116;border-radius:8px;padding:6px 8px;border:1px solid #ffffff;max-width:100%;min-height:40px}
+.specsel:focus{outline:2px solid var(--acc);outline-offset:2px}
+.adslot{border-style:dashed;text-align:center;padding:14px 12px}
+.adslot .adlab{display:inline-block;font-size:10.5px;font-weight:900;color:#93a1b1;border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#e8eef6;color:#08111a;
+  font-size:12.5px;font-weight:900;padding:9px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.45);
+  transition:opacity .18s,transform .18s;max-width:calc(100vw - 24px);text-align:center;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.topnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.topnav .sp{flex:1 1 auto}
+.nl{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;text-decoration:none;color:var(--acc2);
+  border:1px solid var(--line2);background:var(--panel2);border-radius:999px;padding:8px 12px;white-space:nowrap;line-height:1.2;min-height:36px}
+.nl.back{color:var(--muted)}
+footer a{color:#a9d3f7;margin:0 4px;display:inline-flex;align-items:center;padding:10px 4px;min-height:44px}
+.faq h2{font-size:14px;margin:0 0 4px;color:var(--acc2);letter-spacing:-.01em}
+.faq h3{font-size:12.8px;margin:10px 0 2px;color:#fff;line-height:1.45}
+.faq h3:first-of-type{margin-top:6px}
+.faq p{margin:0;font-size:12.2px;line-height:1.65;color:#c9d4df}
+.faq b{color:#fff}
+@media (max-width:640px){
+  textarea#namesIn{height:132px;min-height:132px}
+  .btn{min-height:44px;padding:10px 14px}
+  .fchip{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;font-size:12.2px}
+  .fbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;font-size:12px}
+  .seg button{min-height:44px}
+  .regseg button{min-height:44px;padding:10px 12px;font-size:13px}
+  .field label.cutsw{padding:8px 0;min-height:44px}
+  .field label.cutsw input{width:22px;height:22px}
+  .field label.cutsw input:checked::after{left:6px;top:3px}
+  .nl{min-height:44px;padding:10px 14px}
+  .rchecks{grid-template-columns:1fr;font-size:11.9px}
+  .gchip{font-size:11.8px}
+}
+@media (max-width:420px){
+  body{padding:8px 10px 24px}
+  .field input{font-size:16px;padding:8px}
+  .rname{font-size:12.8px}
+  .rright{margin-left:0;text-align:left}
+  .rchecks{font-size:11.6px}
+}
+</style>
+<!-- DEPLOY BUILD (2026-12-30): GA4 + AdSense enabled (same IDs as the KR page); CONFIG.DEMO=false (live lookups); canonical /en/wow-forever-raid-check/. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Tool navigation">
+  <a class="nl back" href="https://loodatools.com/en/">&larr; All tools</a>
+  <span class="sp"></span>
+  <span class="demoflag" id="demoFlag" hidden title="Built-in sample roster. No live Battle.net lookup is made in demo mode.">Demo data · sample roster</span>
+</nav>
+
+<header>
+  <h1>WoW Forever <span>Hit Cap Calculator</span></h1>
+  <p class="sub">Raid stat cap checker — hit · expertise · Defense · avoidance + block · 27 specs · US &amp; EU · last-logout snapshot</p>
+  <div class="regbar">
+    <span class="reglab" id="regLab">Region</span>
+    <div class="regseg" id="regionSwitch" role="group" aria-labelledby="regLab">
+      <button id="regUS" type="button" data-region="us" aria-pressed="true">US</button>
+      <button id="regEU" type="button" data-region="eu" aria-pressed="false">EU</button>
+    </div>
+  </div>
+  <p class="regnote" id="regNote">Region US</p>
+</header>
+
+<section class="card lead">
+  <p><b>Quick start:</b> 1. Paste your raiders as <b>First Last</b> → 2. Pick <b>requirements</b> → 3. Click <b>Check roster</b> → 4. Green <b>Pass</b> · Red <b>Under cap</b> → 5. <b>Copy summary for Discord</b></p>
+  <p class="note">Enter adds a new line. <b>Ctrl+Enter</b> (Cmd+Enter on Mac) checks the roster.</p>
+</section>
+
+<div class="cols">
+  <div class="col-in">
+
+    <section class="card" id="step1" aria-label="Raid roster input">
+      <div class="stephead">
+        <span class="stepno">1</span><span class="stept">Raid roster</span>
+        <span class="hint" id="lineCount">0 raiders · max 30</span>
+      </div>
+      <label class="sr-only" for="namesIn">Raid roster names (one per line, First Last)</label>
+      <textarea id="namesIn" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="e.g. Alex Stormborn&#10;One character per line — First Last (max 30)"></textarea>
+      <div class="btnrow">
+        <button class="btn primary" id="checkBtn" type="button">Check roster</button>
+        <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+        <button class="btn ghost" id="sampleBtn" type="button" hidden>Load sample roster</button>
+      </div>
+      <p class="note">One character per line as <b>First Last</b> — notes after the first two words (<b>Alex Stormborn Warrior Tank</b>) are ignored · commas, tabs and <b>First-Last</b> are accepted · blank lines are skipped and duplicates removed · max 30 · <b>2–12 letters each; accented letters are fine</b></p>
+    </section>
+
+    <section class="card" id="step2" aria-label="Raid requirements">
+      <div class="stephead">
+        <span class="stepno">2</span><span class="stept">Raid requirements</span>
+        <span class="selbadge" id="cutBadge">✓ Selected: Default 27-spec caps</span>
+      </div>
+      <div class="seg" role="group" aria-label="Requirement mode">
+        <button id="cutBasic" type="button" aria-pressed="true">✓ Default — 27-spec caps</button>
+        <button id="cutCustom" type="button" aria-pressed="false">Custom requirements</button>
+      </div>
+      <div id="customArea" hidden>
+        <div class="grid2">
+          <div class="field"><div class="flab"><label for="cutMelee">Melee / Ranged Hit %</label><label class="cutsw" title="Turn this check ON or OFF"><input type="checkbox" id="enMelee" data-k="melee" checked aria-label="Check melee and ranged hit"><span>ON</span></label></div><input id="cutMelee" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="Default 8"></div>
+          <div class="field"><div class="flab"><label for="cutSpell">Spell Hit %</label><label class="cutsw" title="Turn this check ON or OFF"><input type="checkbox" id="enSpell" data-k="spell" checked aria-label="Check spell hit"><span>ON</span></label></div><input id="cutSpell" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="Default 17"></div>
+          <div class="field"><div class="flab"><label for="cutExp">Expertise %</label><label class="cutsw" title="Turn this check ON or OFF"><input type="checkbox" id="enExp" data-k="exp" checked aria-label="Check expertise"><span>ON</span></label></div><input id="cutExp" type="number" inputmode="decimal" step="0.1" min="0" max="99" placeholder="Default 6.5"></div>
+          <div class="field"><div class="flab"><label for="cutDef">Defense</label><label class="cutsw" title="Turn this check ON or OFF"><input type="checkbox" id="enDef" data-k="def" checked aria-label="Check defense"><span>ON</span></label></div><input id="cutDef" type="number" inputmode="numeric" step="1" min="0" max="999" placeholder="Default 440"></div>
+          <div class="field span2"><div class="flab"><label for="cutCrush">Avoidance + block %</label><label class="cutsw" title="Turn this check ON or OFF"><input type="checkbox" id="enCrush" data-k="crush" checked aria-label="Check avoidance plus block"><span>ON</span></label></div><input id="cutCrush" type="number" inputmode="decimal" step="0.1" min="0" max="200" placeholder="Default 102.4"></div>
+        </div>
+        <p class="note" id="cutNote">Blank fields use the <b>default cap</b>. Uncheck a stat to skip it — no pass/fail and no over-cap warning.</p>
+        <p class="cutnone" id="cutNoneMsg" hidden>No checks ON — all five custom requirements are turned OFF. Turn at least one back ON to check again.</p>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="saveBtn" type="button">Save requirements</button>
+        <button class="btn" id="loadBtn" type="button">Load</button>
+        <button class="btn ghost" id="resetBtn" type="button">Reset</button>
+        <button class="btn ghost" id="clearSavedBtn" type="button">Delete saved</button>
+      </div>
+      <label class="sw" for="sbIn"><input id="sbIn" type="checkbox" checked> <span id="sbLab">Assume block cooldowns are up: Shield Block +75% (Warrior), Holy Shield +30% (Paladin)</span></label>
+    </section>
+
+  </div>
+
+  <div class="col-out">
+    <section class="card" id="result" aria-label="Results">
+      <div class="stephead">
+        <span class="stepno">3</span><span class="stept">Results</span>
+        <span class="hint" id="resHint">Not checked yet — add names and press Check roster</span>
+      </div>
+      <p class="note totalline" id="resTotalLine">Hit and expertise are <b>character-sheet totals (gear + talents + racials)</b>, not gear alone. <span class="sumtag" title="Gear + Talents + Racial total">Total<span class="sr-only"> (gear + talents + racials)</span></span> marks those rows. The value is the one the Battle.net API reports — it has not been checked against in-game sheets for every spec yet.</p>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="filters" id="filters" role="group" aria-label="Result filter" hidden>
+        <button class="fchip" id="fAll" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="fchip" id="fPass" type="button" data-filter="pass" aria-pressed="false">Pass</button>
+        <button class="fchip" id="fShort" type="button" data-filter="short" aria-pressed="false">Under cap</button>
+        <button class="fchip" id="fHealer" type="button" data-filter="healer" aria-pressed="false">Healer</button>
+        <button class="fchip" id="fHidden" type="button" data-filter="hidden" aria-pressed="false">Not found / errors</button>
+      </div>
+      <div class="btnrow" id="retryAllRow" hidden><button class="btn" id="retryAllBtn" type="button">↻ Retry all</button><span class="hint" id="retryHint"></span></div>
+      <div id="resultList" role="list" aria-label="Results by character" data-done="1"></div>
+      <div class="btnrow" id="copyRow" hidden>
+        <button class="btn primary" id="copyBtn" type="button">Copy summary for Discord</button>
+      </div>
+      <textarea id="copyFallback" class="copyfb" hidden readonly aria-label="Copy text"></textarea>
+    </section>
+  </div>
+</div>
+
+<section class="card legal" id="legalCard" aria-label="Sources and limits">
+  <p class="legal-line" id="legalLine">Unofficial fan tool · Based on the Battle.net API last-logout snapshot · Not affiliated with or endorsed by Blizzard Entertainment</p>
+  <details id="apiDetails">
+    <summary><span class="fold-lbl"><span class="f-open">Show</span><span class="f-close">Hide</span></span>Where the numbers come from &amp; API limits</summary>
+    <div class="guide">
+      <h3>Where the numbers come from — caps used (level 60 character vs a level 63 boss, 1.60.1)</h3>
+      <ul>
+        <li><b>Hit</b>: melee and ranged <b>8%</b> · spells <b>17%</b> · dual-wield white hits <b>27%</b> (FYI, not required)</li>
+        <li><b>Expertise</b>: <b>6.5%</b> (65 rating · 1% = 10 rating) · for tanks, up to <b>14%</b> still helps (boss parry)</li>
+        <li><b>Defense 440</b> = boss crit immunity (boss crit 5.6% − 0.04% × (Defense − 300))</li>
+        <li><b>Avoidance + block 102.4%</b> (uncrushable) = miss 5% + 0.04% × (Defense − 300) + dodge + parry + block + block cooldown bonus</li>
+        <li>Block cooldowns: Warrior <b>Shield Block +75%</b> (5 sec) · Paladin <b>Holy Shield +30%</b> — toggle it above; the API does not include them.</li>
+        <li>Protection Paladin and Feral Bear Druid cannot reach 102.4% avoidance + block — <b>not reachable for this spec</b>; they rely on health and armor instead. If gear or a custom requirement gets them there, the row turns green.</li>
+        <li><b>Bear counts parry and block as 0</b> — bears don't have those stats, so API values are never added.</li>
+        <li>The 5 healer specs (Holy Paladin · Discipline and Holy Priest · Restoration Shaman · Restoration Druid) have no hit cap and are <b>not checked</b> (healers don't need hit).</li>
+        <li>Pass = every required check (the spec's hit rows, plus Defense and avoidance + block for tanks, plus expertise where the spec has it) is at or above the cap. Up to <b>+0.1%</b> over a cap counts as on target. Only values clearly above the cap are shown as <b>over cap (wasted)</b> — except tank expertise up to 14% and dual-wield hit up to 27%, which still help. Over-cap values never block a pass.</li>
+      </ul>
+      <h3>API limits (Battle.net connection)</h3>
+      <ul>
+        <li>Lookups go through a Cloudflare Worker proxy to the Battle.net API: <code>us.api.blizzard.com</code> with namespace <code>profile-forever-us</code> (locale en_US) for US, <code>eu.api.blizzard.com</code> with namespace <code>profile-forever-eu</code> (locale en_GB) for EU, picked by the region switch. Results are cached for 10 minutes (the card shows the lookup time). While the cache is live, the same character is not requested from Blizzard again.</li>
+        <li>Battle.net Forever API <code>statistics</code> values are a <b>snapshot from the character's last logout</b>. They update on logout — gear changes won't show until the character logs in and out again.</li>
+        <li>The <code>value</code> of <code>melee_hit · ranged_hit · spell_hit · off_hand_hit</code> is treated as the character-sheet hit value: <b>gear + talents + racial combined</b>. <code>expertise</code> is a percentage (10 = 1%, 65 = 6.5%). This is an API sheet value and has not been confirmed against in-game sheets for every spec yet — if a talent such as Shadow Focus is not included in the API value, a spec may show as under cap.</li>
+        <li>The API does not tell <b>Feral cat and bear</b> apart, so pick the role on the result card.</li>
+        <li><b>A 404 means the profile isn't available.</b> Common causes: under level 10 · hasn't logged out yet · name changed or deleted · Battle.net account setting &lsquo;Community Sites and Apps&rsquo; is off · typo · wrong region (US or EU).</li>
+        <li>Snapshots from before Nov 5, 2026 may have empty hit and Defense fields (shown as "No stats").</li>
+        <li>Enter names as <b>First Last</b> — 2–12 letters each, letters only; accented letters are fine. Korean characters are on the Korean version of this tool.</li>
+      </ul>
+      <p class="src">Character data source: Blizzard Entertainment — Battle.net API (World of Warcraft: Forever). This is an unofficial fan tool, not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc.</p>
+    </div>
+  </details>
+</section>
+
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">FAQ &amp; how to use</h2>
+  <div class="faqItem">
+    <h3>Q1. What is the WoW Forever Hit Cap Calculator?</h3>
+    <p>It is a raid stat cap checker: paste your WoW: Forever (1.60.1) raiders' names as <b>First Last</b>, one per line, and it checks each one against <b>hit, expertise, Defense and avoidance + block</b> caps for all 9 classes and 27 specs, using the Battle.net API last-logout snapshot. It's free and works in any desktop or mobile browser — no install, no login.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q2. How do I use it?</h3>
+    <p>1. Paste raider names into step 1 (<b>First Last</b>, one per line). 2. Pick <b>requirements</b> — default 27-spec caps or custom requirements. 3. Click <b>Check roster</b> (or press Ctrl+Enter). Enter adds a new line. 4. Read green <b>Pass</b> and red <b>Under cap</b> on the result cards. 5. Click <b>Copy summary for Discord</b> to share the results. You can check up to 30 raiders at once and switch between <b>US</b> and <b>EU</b> at the top.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q3. What format do character names need?</h3>
+    <p>Use <b>First Last</b>, one character per line. <b>First-Last</b> works too, and extra notes like <b>Alex Stormborn Warrior Tank</b> are fine — only the first two words are used. Commas, semicolons, tabs and numbering (1. or -) are accepted; blank lines are skipped and duplicates removed. Names are 2–12 letters each; accented letters are fine.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q4. How are Pass and Under cap decided?</h3>
+    <p>Against a level 63 boss: melee and ranged hit <b>8%</b>, spell hit <b>17%</b>, expertise <b>6.5%</b> (tanks: up to 14% still helps), and for tanks Defense <b>440</b> (crit immunity) and avoidance + block <b>102.4%</b> (uncrushable, with the block cooldown toggle applied). Hit and expertise are <b>character-sheet totals (gear + talents + racials)</b>, not gear alone. Up to <b>+0.1%</b> over a cap counts as on target; values clearly above the cap are shown as <b>over cap (wasted)</b> and don't block a pass. Healers have no hit cap and are not checked. Save your requirements with <b>Save requirements</b> to reuse them in this browser.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q5. Why does a lookup fail, or show stats that don't match the game?</h3>
+    <p>Values are a <b>snapshot from the character's last logout</b>, so they stay the same after a gear change until the character logs in and out again. <b>A 404 means the profile isn't available.</b> Common causes: under level 10, hasn't logged out yet, name changed or deleted, Battle.net account setting 'Community Sites and Apps' turned off, a typo, or the wrong region (US or EU). Responses are cached for 10 minutes.</p>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the WoW Forever Hit Cap Calculator?","acceptedAnswer":{"@type":"Answer","text":"It is a raid stat cap checker: paste your WoW: Forever (1.60.1) raiders' names as First Last, one per line, and it checks each one against hit, expertise, Defense and avoidance + block caps for all 9 classes and 27 specs, using the Battle.net API last-logout snapshot. It's free and works in any desktop or mobile browser — no install, no login."}},{"@type":"Question","name":"How do I use it?","acceptedAnswer":{"@type":"Answer","text":"1. Paste raider names into step 1 (First Last, one per line). 2. Pick requirements — default 27-spec caps or custom requirements. 3. Click Check roster (or press Ctrl+Enter). Enter adds a new line. 4. Read green Pass and red Under cap on the result cards. 5. Click Copy summary for Discord to share the results. You can check up to 30 raiders at once and switch between US and EU at the top."}},{"@type":"Question","name":"What format do character names need?","acceptedAnswer":{"@type":"Answer","text":"Use First Last, one character per line. First-Last works too, and extra notes like Alex Stormborn Warrior Tank are fine — only the first two words are used. Commas, semicolons, tabs and numbering (1. or -) are accepted; blank lines are skipped and duplicates removed. Names are 2–12 letters each; accented letters are fine."}},{"@type":"Question","name":"How are Pass and Under cap decided?","acceptedAnswer":{"@type":"Answer","text":"Against a level 63 boss: melee and ranged hit 8%, spell hit 17%, expertise 6.5% (tanks: up to 14% still helps), and for tanks Defense 440 (crit immunity) and avoidance + block 102.4% (uncrushable, with the block cooldown toggle applied). Hit and expertise are character-sheet totals (gear + talents + racials), not gear alone. Up to +0.1% over a cap counts as on target; values clearly above the cap are shown as over cap (wasted) and don't block a pass. Healers have no hit cap and are not checked. Save your requirements with Save requirements to reuse them in this browser."}},{"@type":"Question","name":"Why does a lookup fail, or show stats that don't match the game?","acceptedAnswer":{"@type":"Answer","text":"Values are a snapshot from the character's last logout, so they stay the same after a gear change until the character logs in and out again. A 404 means the profile isn't available. Common causes: under level 10, hasn't logged out yet, name changed or deleted, Battle.net account setting 'Community Sites and Apps' turned off, a typo, or the wrong region (US or EU). Responses are cached for 10 minutes."}}]}
+</script>
+
+<!-- Ad slot (hidden until AdSense is approved) -->
+<section class="card adslot" id="adSlot" aria-label="Ad slot" hidden>
+  <span class="adlab">AD</span>
+</section>
+
+<footer>
+  <span>© 2026 loodatools.com · Unofficial fan tool · Not affiliated with or endorsed by Blizzard Entertainment · World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc. · Saved requirements stay in this browser's localStorage only</span><br>
+  <a href="https://loodatools.com/en/">Home</a><a href="https://loodatools.com/about/">About</a><a href="https://loodatools.com/privacy/">Privacy</a><a href="https://loodatools.com/terms/">Terms</a><a href="https://loodatools.com/contact/">Contact</a><a href="https://loodatools.com/wow-forever-raid-check/" hreflang="ko" lang="ko">Korean version</a>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= CONFIG ================= */
+var CONFIG = {
+  /* Worker endpoint. Needs the US/EU extension (region=us|eu) — see worker-us-eu.js in this folder. */
+  API_BASE: 'https://looda-wow-raid-check-api.looda0608.workers.dev',
+  /* Deploy build: false = live Battle.net lookups through the Worker. ?demo=1 still forces the built-in sample roster. */
+  DEMO: false,
+  DEFAULT_REGION: 'us'
+};
+var DEMO_ACTIVE = (function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    if(q.get('demo') === '1') return true;
+    if(q.get('demo') === '0' || q.get('live') === '1') return false;
+  }catch(e){}
+  return !!CONFIG.DEMO;
+})();
+
+var $=function(id){return document.getElementById(id);};
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){return String(+r2(v).toFixed(2));}
+function pctOf(v,cap){var n=Number(v),c=Number(cap);if(!isFinite(n)||!isFinite(c)||c<=0)return 0;return Math.max(0,Math.min(100,Math.round(n/c*100)));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pad2(n){return (n<10?'0':'')+n;}
+function nowStamp(){var d=new Date();return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())+' '+pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC';}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtLogin(ms){
+  if(ms==null) return '—';
+  var t=Number(ms); if(!isFinite(t)) return '—';
+  if(t<1e12) t*=1000;
+  var d=new Date(t);
+  return MON[d.getUTCMonth()]+' '+d.getUTCDate()+', '+pad2(d.getUTCHours())+':'+pad2(d.getUTCMinutes())+' UTC';
+}
+
+/* ---------- 9 classes · 27 specs ---------- */
+var SPECS={
+  'warrior-arms':{cls:'warrior',name:'Arms',role:'Melee DPS',rows:[{id:'melee',kind:'melee',cap:8}],exp:6.5},
+  'warrior-fury':{cls:'warrior',name:'Fury',role:'Melee DPS',rows:[{id:'melee',kind:'melee',cap:8}],dw:{cap:27},exp:6.5},
+  'warrior-protection':{cls:'warrior',name:'Protection',role:'Tank',rows:[{id:'melee',kind:'melee',cap:8,threat:true}],
+    tank:{crush:102.4,skill:{name:'Shield Block',bonus:75},reachable:true},exp:6.5,tankExpMax:14},
+  'paladin-holy':{cls:'paladin',name:'Holy',role:'Healer',healer:true},
+  'paladin-protection':{cls:'paladin',name:'Protection',role:'Tank',
+    rows:[{id:'melee',kind:'melee',cap:8},{id:'spell',kind:'spell',cap:17,secondary:true}],
+    tank:{crush:102.4,skill:{name:'Holy Shield',bonus:30},reachable:false},exp:6.5,tankExpMax:14},
+  'paladin-retribution':{cls:'paladin',name:'Retribution',role:'Hybrid DPS',
+    rows:[{id:'melee',kind:'melee',cap:8},{id:'spell',kind:'spell',cap:17,secondary:true}],exp:6.5},
+  'hunter-beast-mastery':{cls:'hunter',name:'Beast Mastery',role:'Ranged DPS',rows:[{id:'ranged',kind:'ranged',cap:8}]},
+  'hunter-marksmanship':{cls:'hunter',name:'Marksmanship',role:'Ranged DPS',rows:[{id:'ranged',kind:'ranged',cap:8}]},
+  'hunter-survival':{cls:'hunter',name:'Survival',role:'Ranged DPS',rows:[{id:'ranged',kind:'ranged',cap:8}]},
+  'rogue-assassination':{cls:'rogue',name:'Assassination',role:'Melee DPS',rows:[{id:'melee',kind:'melee',cap:8}],dw:{cap:27},exp:6.5},
+  'rogue-combat':{cls:'rogue',name:'Combat',role:'Melee DPS',rows:[{id:'melee',kind:'melee',cap:8}],dw:{cap:27},exp:6.5},
+  'rogue-subtlety':{cls:'rogue',name:'Subtlety',role:'Melee DPS',rows:[{id:'melee',kind:'melee',cap:8}],dw:{cap:27},exp:6.5},
+  'priest-discipline':{cls:'priest',name:'Discipline',role:'Healer',healer:true},
+  'priest-holy':{cls:'priest',name:'Holy',role:'Healer',healer:true},
+  'priest-shadow':{cls:'priest',name:'Shadow',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'shaman-elemental':{cls:'shaman',name:'Elemental',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'shaman-enhancement':{cls:'shaman',name:'Enhancement',role:'Hybrid DPS',
+    rows:[{id:'melee',kind:'melee',cap:8},{id:'spell',kind:'spell',cap:17,secondary:true}],exp:6.5},
+  'shaman-restoration':{cls:'shaman',name:'Restoration',role:'Healer',healer:true},
+  'warlock-affliction':{cls:'warlock',name:'Affliction',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'warlock-demonology':{cls:'warlock',name:'Demonology',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'warlock-destruction':{cls:'warlock',name:'Destruction',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'mage-arcane':{cls:'mage',name:'Arcane',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'mage-fire':{cls:'mage',name:'Fire',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'mage-frost':{cls:'mage',name:'Frost',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'druid-balance':{cls:'druid',name:'Balance',role:'Caster DPS',rows:[{id:'spell',kind:'spell',cap:17}]},
+  'druid-feral':{cls:'druid',name:'Feral',role:'Melee DPS / Tank',feral:true,
+    cat:{rows:[{id:'melee',kind:'melee',cap:8}],exp:6.5},
+    bear:{rows:[{id:'melee',kind:'melee',cap:8,threat:true}],
+      tank:{crush:102.4,skill:null,reachable:false},exp:6.5,tankExpMax:14}},
+  'druid-restoration':{cls:'druid',name:'Restoration',role:'Healer',healer:true}
+};
+
+var CLASSES=[
+  {id:'warrior',name:'Warrior',em:'⚔️',specs:['warrior-arms','warrior-fury','warrior-protection']},
+  {id:'paladin',name:'Paladin',em:'🛡️',specs:['paladin-holy','paladin-protection','paladin-retribution']},
+  {id:'hunter',name:'Hunter',em:'🏹',specs:['hunter-beast-mastery','hunter-marksmanship','hunter-survival']},
+  {id:'rogue',name:'Rogue',em:'🗡️',specs:['rogue-assassination','rogue-combat','rogue-subtlety']},
+  {id:'priest',name:'Priest',em:'✨',specs:['priest-discipline','priest-holy','priest-shadow']},
+  {id:'shaman',name:'Shaman',em:'⚡',specs:['shaman-elemental','shaman-enhancement','shaman-restoration']},
+  {id:'warlock',name:'Warlock',em:'🔥',specs:['warlock-affliction','warlock-demonology','warlock-destruction']},
+  {id:'mage',name:'Mage',em:'❄️',specs:['mage-arcane','mage-fire','mage-frost']},
+  {id:'druid',name:'Druid',em:'🐾',specs:['druid-balance','druid-feral','druid-restoration']}
+];
+var CLSNAME={};CLASSES.forEach(function(c){CLSNAME[c.id]=c.name;});
+/* Expanded profile map (Feral has two profiles: cat / bear) */
+var PROF={};
+Object.keys(SPECS).forEach(function(k){
+  var s=SPECS[k];
+  if(s.feral){
+    PROF[k+':cat']=Object.assign({},s.cat,{cls:s.cls,name:s.name,role:'Melee DPS',base:k,mode:'cat'});
+    PROF[k+':bear']=Object.assign({},s.bear,{cls:s.cls,name:s.name,role:'Tank',base:k,mode:'bear'});
+  } else {
+    PROF[k]=Object.assign({},s,{base:k});
+  }
+});
+var KIND={melee:'Melee Hit',ranged:'Ranged Hit',spell:'Spell Hit'};
+
+/* Auto spec match: API classId → class key (classic class ids) + English class name fallback */
+var CLS_ID_TO_KEY={1:'warrior',2:'paladin',3:'hunter',4:'rogue',5:'priest',7:'shaman',8:'mage',9:'warlock',11:'druid'};
+var CLS_EN_TO_ID={'Warrior':'warrior','Paladin':'paladin','Hunter':'hunter','Rogue':'rogue','Priest':'priest','Shaman':'shaman','Warlock':'warlock','Mage':'mage','Druid':'druid'};
+
+/* ---------- Regions ---------- */
+var REGION=(CONFIG.DEFAULT_REGION==='eu') ? 'eu' : 'us';
+var REGION_KEY='wowRaidCheckRegion.en.v1';
+var REGION_INFO={us:{label:'US'},eu:{label:'EU'}};
+try{ var savedReg=localStorage.getItem(REGION_KEY); if(savedReg==='us'||savedReg==='eu') REGION=savedReg; }catch(e){}
+
+/* ---------- Live API (Cloudflare Worker proxy → Battle.net API) ---------- */
+var CONCURRENCY=3;
+var NAME_RE=/^\p{L}{2,12}$/u;
+var FETCH_TIMEOUT_MS=12000;
+function fetchOne(name,surname){
+  if(DEMO_ACTIVE) return demoFetch(name,surname);
+  var url=CONFIG.API_BASE+'/api/char?region='+encodeURIComponent(REGION)+'&name='+encodeURIComponent(name)+'&surname='+encodeURIComponent(surname);
+  var ac=null, timer=null, opt={headers:{'Accept':'application/json'}};
+  if(typeof AbortController!=='undefined'){ ac=new AbortController(); opt.signal=ac.signal; timer=setTimeout(function(){ try{ ac.abort(); }catch(e){} }, FETCH_TIMEOUT_MS); }
+  var runAbort=state.abort;
+  function onRunAbort(){ if(ac){ try{ ac.abort(); }catch(e){} } }
+  if(runAbort && runAbort.signal) runAbort.signal.addEventListener('abort', onRunAbort);
+  function done(){ if(timer){ clearTimeout(timer); timer=null; } if(runAbort && runAbort.signal) runAbort.signal.removeEventListener('abort', onRunAbort); }
+  return fetch(url,opt).then(function(res){
+    done();
+    return res.text().then(function(txt){
+      var j=null; try{ j=JSON.parse(txt); }catch(e){}
+      if(res.ok && j && j.ok===true) return {ok:true, rec:j};
+      var err=(j&&j.error)||{};
+      var code=err.code||('http_'+res.status);
+      var msg=err.message||'';
+      var retryAfter=err.retryAfter||null;
+      if(!retryAfter && res.headers){
+        var ra=parseInt(res.headers.get('Retry-After')||'',10);
+        if(isFinite(ra) && ra>0) retryAfter=ra;
+      }
+      if(code==='origin_not_allowed') msg='Lookups are blocked from this address — open the page on loodatools.com.';
+      if(!msg && (res.status===429)) msg='Too many requests. Please try again shortly.';
+      if(!msg) msg='Unexpected response from the lookup server.';
+      return {ok:false, code:code, status:res.status, message:msg, retryAfter:retryAfter};
+    });
+  }).catch(function(){
+    done();
+    if(runAbort && runAbort.signal && runAbort.signal.aborted) return {ok:false, code:'aborted', status:0, message:''};
+    var to=!!(ac && ac.signal && ac.signal.aborted);
+    return {ok:false, code: to?'timeout':'network_error', status:0, message: to?'The lookup timed out. Please try again shortly.':'Check your connection and try again.'};
+  });
+}
+
+/* ---------- Demo data (sample roster · no network) ----------
+   Fictional characters only. Same shape as the Worker /api/char response. */
+function RV(v){ return v==null ? null : {value:v, rating_bonus:0, rating_normalized:0}; }
+function RT(v){ return {base:300, effective:v}; }
+var MOCK={
+  'thorgrim-emberfall':{ok:true,
+    char:{id:900101,name:'Thorgrim',surname:'Emberfall',slug:'thorgrim-emberfall',level:60,classId:1,className:'Warrior',raceId:3,raceName:'Dwarf',ruleset:'Normal',guild:'Iron Vow',lastLogin:1798500000000},
+    spec:{id:73,name:'Protection',spentPoints:41,activeGroup:true,groups:2,talents:[]},
+    stats:{melee_hit:RV(8.0),ranged_hit:RV(0),spell_hit:RV(0),off_hand_hit:null,expertise:10.0,off_hand_expertise:null,defense:RT(440),dodge:RV(7.2),parry:RV(5.4),block:RV(4.9),health:6120,armor:11450}},
+  'aelira-dawnspire':{ok:true,
+    char:{id:900102,name:'Aelira',surname:'Dawnspire',slug:'aelira-dawnspire',level:60,classId:8,className:'Mage',raceId:1,raceName:'Human',ruleset:'Normal',guild:'Ember Court',lastLogin:1798495200000},
+    spec:{id:63,name:'Fire',spentPoints:40,activeGroup:true,groups:2,talents:[]},
+    stats:{melee_hit:RV(1.0),ranged_hit:RV(1.0),spell_hit:RV(15.2),off_hand_hit:null,expertise:null,off_hand_expertise:null,defense:RT(300),dodge:RV(2.0),parry:RV(0),block:RV(0),health:4300,armor:2900}},
+  'rurik-ironbark':{ok:true,
+    char:{id:900103,name:'Rurik',surname:'Ironbark',slug:'rurik-ironbark',level:60,classId:11,className:'Druid',raceId:6,raceName:'Tauren',ruleset:'Normal',guild:'Night Grove',lastLogin:1798489600000},
+    spec:{id:103,name:'Feral',spentPoints:42,activeGroup:true,groups:2,talents:[]},
+    stats:{melee_hit:RV(8.0),ranged_hit:RV(0),spell_hit:RV(0),off_hand_hit:null,expertise:6.5,off_hand_expertise:null,defense:RT(440),dodge:RV(21.7),parry:RV(9.5),block:RV(14.0),health:9840,armor:16200}},
+  'grimbald-stonefoot':{ok:true,
+    char:{id:900104,name:'Grimbald',surname:'Stonefoot',slug:'grimbald-stonefoot',level:60,classId:2,className:'Paladin',raceId:3,raceName:'Dwarf',ruleset:'Normal',guild:'Iron Vow',lastLogin:1798503600000},
+    spec:{id:70,name:'Retribution',spentPoints:41,activeGroup:true,groups:2,talents:[]},
+    stats:{melee_hit:RV(12.0),ranged_hit:RV(0),spell_hit:RV(13.0),off_hand_hit:null,expertise:6.5,off_hand_expertise:null,defense:RT(300),dodge:RV(5.0),parry:RV(0),block:RV(0),health:5000,armor:6600}},
+  'sylva-nightwhisper':{ok:true,
+    char:{id:900105,name:'Sylva',surname:'Nightwhisper',slug:'sylva-nightwhisper',level:60,classId:5,className:'Priest',raceId:4,raceName:'Night Elf',ruleset:'Normal',guild:'Iron Vow',lastLogin:1798501200000},
+    spec:{id:257,name:'Holy',spentPoints:41,activeGroup:true,groups:2,talents:[]},
+    stats:{melee_hit:RV(0),ranged_hit:RV(0),spell_hit:RV(0),off_hand_hit:null,expertise:null,off_hand_expertise:null,defense:RT(300),dodge:RV(2.2),parry:RV(0),block:RV(0),health:4200,armor:2800}},
+  'nora-shadowmend':{ok:false,error:{code:'character_not_found'}}
+};
+var SAMPLE_NAMES=['Thorgrim Emberfall','Aelira Dawnspire','Rurik Ironbark','Grimbald Stonefoot','Sylva Nightwhisper','Nora Shadowmend'];
+function demoFetch(name,surname){
+  var key=(name+'-'+surname).toLowerCase();
+  return new Promise(function(resolve){
+    setTimeout(function(){
+      var rec=MOCK[key];
+      if(rec && rec.ok){
+        var c=JSON.parse(JSON.stringify(rec));
+        c.meta={cached:false, fetchedAt:new Date().toISOString(), region:REGION, demo:true};
+        resolve({ok:true, rec:c});
+      }
+      else resolve({ok:false, code:'character_not_found', status:404, message:'Character not found'});
+    }, 60);
+  });
+}
+
+/* ---------- State ---------- */
+var state={mode:'basic',sb:true,filter:'all',feralRoles:{},manualSpec:{},results:[],gen:0,abort:null,paused:false,retryAfter:0};
+var custom={melee:null,spell:null,exp:null,def:null,crush:null};
+var CUSTOM_EL={melee:'cutMelee',spell:'cutSpell',exp:'cutExp',def:'cutDef',crush:'cutCrush'};
+var CUTKEYS=['melee','spell','exp','def','crush'];
+var cutEn={melee:true,spell:true,exp:true,def:true,crush:true};
+var CUTEN_EL={melee:'enMelee',spell:'enSpell',exp:'enExp',def:'enDef',crush:'enCrush'};
+var LS_KEY='wowRaidCheckCut.en.v1';
+var toastT=null;
+var EPS=0.005;      /* rounding tolerance: "at cap" */
+var OVER_TOL=0.1;   /* up to +0.1% over a cap still counts as on target (not "wasted") */
+
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('on');
+  if(toastT) clearTimeout(toastT);
+  toastT=setTimeout(function(){ t.classList.remove('on'); }, 2400);
+}
+function rkey(slug){ return REGION+'/'+slug; }
+function newRunAbort(){
+  if(state.abort){ try{ state.abort.abort(); }catch(e){} }
+  state.abort=(typeof AbortController!=='undefined') ? new AbortController() : null;
+  return state.abort;
+}
+
+/* ---------- Region switch [US | EU] ---------- */
+function regionNote(){
+  var ri=REGION_INFO[REGION];
+  $('regNote').textContent='Region: '+ri.label+(DEMO_ACTIVE?' · demo mode (sample roster only, no live lookup)':' · live lookup');
+}
+function setRegion(r, silent){
+  if(r!=='us' && r!=='eu') r='us';
+  var changed=(r!==REGION);
+  REGION=r;
+  try{ localStorage.setItem(REGION_KEY, REGION); }catch(e){}
+  $('regUS').setAttribute('aria-pressed', REGION==='us'?'true':'false');
+  $('regEU').setAttribute('aria-pressed', REGION==='eu'?'true':'false');
+  $('regUS').textContent=(REGION==='us'?'✓ ':'')+'US';
+  $('regEU').textContent=(REGION==='eu'?'✓ ':'')+'EU';
+  regionNote();
+  if(changed && !silent){
+    var has=parseNames($('namesIn').value).items.length>0;
+    toast('Region: '+REGION.toUpperCase()+(has?' — rechecking roster':''));
+    if(has) runCheck();
+  }
+}
+
+/* ---------- Name line parsing ---------- */
+/* One line = one character. Accepts lines copied from chat/Discord:
+   'Alex Stormborn Warrior Tank' → first two words (First Last) are used
+   '1. Alex Stormborn' · '- Alex Stormborn' → numbering / bullet removed
+   '[Tank] Alex Stormborn' · 'Tank: Alex Stormborn' · 'Warrior Alex Stormborn' · '@Alex Stormborn' → tags, role/class words and @ removed
+   'Alex, Stormborn' · 'Alex; Stormborn' · tabs · 'Alex-Stormborn' → same result
+   The first two remaining words must both be valid names; otherwise the line is an error row. */
+var ROLE_WORDS=/^(warrior|paladin|hunter|rogue|priest|shaman|warlock|mage|druid|tank|healer|heal|dps|melee|ranged|caster|prot|protection|ret|retribution|arms|fury|balance|feral|resto|restoration|elemental|enhancement|affliction|demonology|destruction|arcane|fire|frost|shadow|discipline|holy|combat|assassination|subtlety|marksmanship|survival|beastmastery)$/i;
+function startsUpper(s){ return /^\p{Lu}/u.test(String(s).charAt(0)); }
+function cleanToken(t){
+  return String(t).replace(/^[\(\[\{<「『"'@]+/,'').replace(/[\)\]\}>」』"':;,.!?~]+$/,'');
+}
+function parseNames(text){
+  var out=[],seen={},okCount=0,truncated=false;
+  var lines=String(text||'').split(/\r?\n/);
+  for(var i=0;i<lines.length;i++){
+    var raw=lines[i].trim();
+    var t=raw.normalize('NFC').replace(/\u00a0/g,' ');
+    if(!t) continue;
+    if(okCount>=30){ truncated=true; break; }
+    /* strip numbering / bullets: '1. ' · '1) ' · '- ' · '• ' */
+    t=t.replace(/^(?:[-•·*>]+|\d{1,2}[\.\)\]])\s*/,'').trim();
+    /* strip leading [Tank] / (DPS) tags and "Tank:" / "DPS:" prefixes */
+    var guard=0;
+    while(guard++<3 && /^([\(\[]([^\)\]]*)[\)\]]|[A-Za-z]{2,20}\s*:)\s*/.test(t)) t=t.replace(/^([\(\[]([^\)\]]*)[\)\]]|[A-Za-z]{2,20}\s*:)\s*/,'').trim();
+    if(!t) continue;
+    var toks=[];
+    t.split(/[\s,;\/\uFF0C]+/).forEach(function(p){
+      var c=cleanToken(p); if(!c) return;
+      if(c.indexOf('-')>0 && c.indexOf('-')<c.length-1){ c.split('-').forEach(function(x){ var y=cleanToken(x); if(y) toks.push(y); }); }
+      else toks.push(c);
+    });
+    /* drop leading class / role words ("Warrior Alex Stormborn", "Tank Alex Stormborn") */
+    guard=0;
+    while(toks.length>=3 && ROLE_WORDS.test(toks[0]) && guard++<2) toks.shift();
+    if(toks.length<2){ out.push({raw:raw,err:true,why:'two'}); continue; }
+    var a=toks[0], b=toks[1];
+    if(!NAME_RE.test(a) || !NAME_RE.test(b)){ out.push({raw:raw,err:true,why:'fmt'}); continue; }
+    /* a chat sentence ("hey can everyone join") is not a name pair: extra words need capitalized names */
+    if(toks.length>2 && !(startsUpper(a) && startsUpper(b))){ out.push({raw:raw,err:true,why:'fmt'}); continue; }
+    var key=(a+'-'+b).toLowerCase();
+    if(seen[key]) continue;
+    seen[key]=1; okCount++;
+    out.push({raw:raw,name:a,surname:b,key:key,extra:toks.length>2?1:0});
+  }
+  return {items:out,truncated:truncated};
+}
+function updateLineCount(){
+  var parsed=parseNames($('namesIn').value);
+  var okN=0,errN=0,extN=0;
+  parsed.items.forEach(function(p){ if(p.err) errN++; else { okN++; if(p.extra) extN++; } });
+  var txt=okN+' raider'+(okN===1?'':'s');
+  if(errN) txt+=' · '+errN+' invalid line'+(errN===1?'':'s');
+  if(extN) txt+=' · '+extN+' line'+(extN===1?'':'s')+' with extra words ignored';
+  if(parsed.truncated) txt+=' · only the first 30 checked';
+  txt+=' · max 30';
+  $('lineCount').textContent=txt;
+}
+
+/* ---------- Requirements (custom caps) ---------- */
+function allCutOn(){ return {melee:true,spell:true,exp:true,def:true,crush:true}; }
+function anyCutOn(){ return !!(cutEn.melee||cutEn.spell||cutEn.exp||cutEn.def||cutEn.crush); }
+function effectiveCut(){
+  if(state.mode!=='custom') return {melee:null,spell:null,exp:null,def:null,crush:null,en:allCutOn()};
+  var c={melee:custom.melee,spell:custom.spell,exp:custom.exp,def:custom.def,crush:custom.crush,en:{}};
+  CUTKEYS.forEach(function(k){ c.en[k]=!!cutEn[k]; });
+  return c;
+}
+function rowEnabled(row){
+  return row.kind==='spell' ? !!cutEn.spell : !!cutEn.melee;   /* Melee / Ranged Hit share one toggle */
+}
+function cutCap(row,cut){
+  if((row.kind==='melee'||row.kind==='ranged') && cut.melee!=null) return cut.melee;
+  if(row.kind==='spell' && cut.spell!=null) return cut.spell;
+  return row.cap;
+}
+function cutLabel(){
+  if(state.mode!=='custom') return '27-spec caps';
+  var bits=[],off=[];
+  var L={melee:'Melee/Ranged',spell:'Spell',exp:'Expertise',def:'Defense',crush:'Avoidance+block'};
+  CUTKEYS.forEach(function(k){
+    if(!cutEn[k]){ off.push(L[k]); return; }
+    if(custom[k]!=null) bits.push(L[k]+' '+fmt(custom[k]));
+  });
+  if(off.length===CUTKEYS.length) return 'Custom requirements (no checks ON)';
+  var s='Custom requirements ('+(bits.length?bits.join(' · '):'defaults');
+  if(off.length) s+=(bits.length?' · ':'')+'OFF: '+off.join('·');
+  return s+')';
+}
+function readCustom(){
+  Object.keys(CUSTOM_EL).forEach(function(k){
+    var el=$(CUSTOM_EL[k]);
+    var v=el.value.trim();
+    var f=parseFloat(v);
+    if(v==='' || !isFinite(f)){ custom[k]=null; return; }
+    var mn=parseFloat(el.min), mx=parseFloat(el.max);
+    if(isFinite(mn) && f<mn) f=mn;
+    if(isFinite(mx) && f>mx) f=mx;
+    custom[k]=f;
+  });
+}
+function fillCustomInputs(){
+  Object.keys(CUSTOM_EL).forEach(function(k){ $(CUSTOM_EL[k]).value = custom[k]==null ? '' : custom[k]; });
+}
+function syncCutEn(){
+  CUTKEYS.forEach(function(k){
+    var cb=$(CUTEN_EL[k]), inp=$(CUSTOM_EL[k]);
+    cb.checked=!!cutEn[k];
+    inp.disabled=!cutEn[k];
+    var fld=inp.closest ? inp.closest('.field') : null;
+    if(fld) fld.classList.toggle('off', !cutEn[k]);
+    var sw=cb.closest ? cb.closest('.cutsw') : null;
+    var sp=sw ? sw.querySelector('span') : null;
+    if(sp) sp.textContent=cutEn[k]?'ON':'OFF';
+  });
+  var nm=$('cutNoneMsg'); if(nm) nm.hidden=anyCutOn();
+}
+
+/* ---------- Spec judging ---------- */
+/* Auto spec match: API classId + English spec name (spec.id is not the classic id) */
+function findSpec(res){
+  var rec=res.rec;
+  var man=state.manualSpec[rkey(res.slug)];
+  if(man && SPECS[man]) return man;
+  var cls=CLS_ID_TO_KEY[rec.char && rec.char.classId] || CLS_EN_TO_ID[rec.char && rec.char.className];
+  var nm=String((rec.spec && rec.spec.name) || '').trim();
+  if(cls && nm){
+    var hit=null;
+    Object.keys(SPECS).forEach(function(k){ if(SPECS[k].cls===cls && SPECS[k].name===nm) hit=k; });
+    return hit;
+  }
+  return null;
+}
+function specOptionsHtml(sel){
+  var h='<option value="">— Select a spec —</option>';
+  CLASSES.forEach(function(c){
+    h+='<optgroup label="'+esc(c.name)+'">';
+    c.specs.forEach(function(k){
+      h+='<option value="'+k+'"'+(sel===k?' selected':'')+'>'+esc(c.name)+' · '+esc(SPECS[k].name)+'</option>';
+    });
+    h+='</optgroup>';
+  });
+  return h;
+}
+
+function judge(res){
+  res.isFeral=false; res.feralRole=null; res.roleText=''; res.rright=''; res.copyLine='';
+  res.badge=''; res.badgeCls='muted'; res.checks=[]; res.gaps=[];
+  if(res.state==='loading'){ res.group='loading'; res.badge='⏳ Checking…'; res.badgeCls='muted'; return res; }
+  if(res.state==='paused'){ res.group='paused';
+    res.badge='⏸ Paused — rate limited'; res.badgeCls='muted';
+    res.checks=[{k:'paused',cls:'muted',html:'Not looked up yet — too many requests. Press Retry all in a moment.'}];
+    res.copyLine='paused (rate limited)'; res.gaps=[]; return res; }
+  if(res.state==='error'){
+    res.group='hidden'; res.badge='⚠️ Lookup error'; res.badgeCls='warn';
+    var em=res.errMsg||'Please try again shortly.';
+    if(res.errCode==='rate_limited' || res.errCode==='upstream_rate_limited'){
+      em=em+(res.retryAfter?(' Try again in '+res.retryAfter+'s.'):'');
+    }
+    res.checks=[{k:'err',cls:'warn',html:'Lookup failed — '+esc(em)}];
+    res.copyLine='Lookup error'; res.gaps=[]; return res;
+  }
+  if(res.kind==='inputerr'){
+    res.state='inputerr'; res.group='hidden';
+    res.badge='⚠️ Check name'; res.badgeCls='warn';
+    var fmtMsg = res.why==='fmt' ? 'Names are 2–12 letters each, letters only (e.g. Alex Stormborn)'
+      : (res.why==='api' ? 'The server rejected this name — check the spelling' : 'Enter two words as First Last (e.g. Alex Stormborn)');
+    res.checks=[{k:'fmt',cls:'warn',html:fmtMsg}];
+    res.gaps=[]; return res;
+  }
+  var rec=res.rec;
+  if(!rec || rec.ok===false){
+    res.state='hidden'; res.group='hidden';
+    if(DEMO_ACTIVE){
+      res.badge='🔒 Not found (demo)'; res.badgeCls='muted';
+      res.checks=[{k:'404',cls:'muted',html:'Demo mode — only the sample roster works.'}];
+      res.copyLine='Not found (demo)';
+    } else {
+      res.badge='🔒 Not found or private'; res.badgeCls='muted';
+      res.checks=[{k:'404',cls:'muted',html:'Not found — check the spelling and region (US/EU) first. Also: under level 10 · hasn\'t logged out yet · name changed · Battle.net &lsquo;Community Sites and Apps&rsquo; turned off'}];
+      res.copyLine='Not found or private';
+    }
+    res.gaps=[]; return res;
+  }
+  var ch=rec.char||{}, st=rec.stats||{};
+  var lv=(typeof ch.level==='number' && isFinite(ch.level) && ch.level) ? ch.level : null;
+  res.rright=(lv?('Level '+lv+' · '):'')+'Last logout '+fmtLogin(ch.lastLogin);
+  if(rec.meta && rec.meta.fetchedAt){ var fts=Date.parse(rec.meta.fetchedAt); if(isFinite(fts)) res.rright+=' · Checked '+fmtLogin(fts); }
+  if(ch.name) res.display=(ch.name+(ch.surname?' '+ch.surname:'')) || res.display;
+  var specKey=findSpec(res);
+  if(!specKey){
+    res.state='unknown'; res.group='hidden';
+    res.badge='⚠️ Check spec'; res.badgeCls='warn';
+    res.roleText=(ch.className||'')+' · '+(rec.spec && rec.spec.name ? rec.spec.name : '?');
+    res.checks=[{k:'spec',cls:'warn',html:'Couldn\'t detect the spec. Pick it below to check this character.'}];
+    res.copyLine='Spec needed'; res.gaps=[]; return res;
+  }
+  var feral = (specKey==='druid-feral');
+  var explicitRole = feral ? state.feralRoles[rkey(res.slug)] : null;
+  var role = feral ? (explicitRole||'cat') : null;
+  var profKey = feral ? specKey+':'+role : specKey;
+  var p=PROF[profKey];
+  res.isFeral=feral; res.feralRole=role; res.prof=p; res.specKey=specKey;
+  res.roleText=feral ? ('Feral '+CLSNAME[p.cls]+(role==='bear'?' (Bear) 🐻':' (Cat)')) : (p.name+' '+CLSNAME[p.cls]);
+
+  if(p.healer){
+    res.state='healer'; res.group='healer';
+    res.badge='➖ Healer'; res.badgeCls='muted';
+    res.checks=[{k:'heal',cls:'muted',html:'Not checked — healers don\'t need hit <i>Healing &amp; mana come first</i>'}];
+    res.copyLine='Healer (not checked)'; res.gaps=[]; return res;
+  }
+  var hasAny=(st.melee_hit&&st.melee_hit.value!=null)||(st.ranged_hit&&st.ranged_hit.value!=null)||(st.spell_hit&&st.spell_hit.value!=null);
+  if(!hasAny){
+    res.state='nostat'; res.group='hidden';
+    res.badge='⚠️ No stats'; res.badgeCls='warn';
+    res.checks=[{k:'nostat',cls:'warn',html:'Snapshot from before Nov 5, 2026 has no hit or Defense values — log in once and out again to refresh'}];
+    res.copyLine='No stats'; res.gaps=[]; return res;
+  }
+
+  var cut=effectiveCut();
+  var en=cut.en;
+  var anyToggle=!!(en.melee||en.spell||en.exp||en.def||en.crush);
+  var activeChecks=0;
+  (p.rows||[]).forEach(function(row){ if(!row.secondary && rowEnabled(row)) activeChecks++; });
+  if(p.tank && (en.def || en.crush)) activeChecks++;
+  if(p.exp && en.exp) activeChecks++;
+  if(!anyToggle || !activeChecks){
+    res.state='nocut'; res.group='nocut';
+    if(!anyToggle){
+      res.badge='➖ No checks ON'; res.badgeCls='muted';
+      res.checks=[{k:'nocut',cls:'muted',html:'No checks ON — turn at least one custom requirement ON.'}];
+      res.copyLine='No checks ON';
+    } else {
+      res.badge='➖ Not checked'; res.badgeCls='muted';
+      res.checks=[{k:'nocut',cls:'muted',html:'None of the enabled checks apply to this spec.'}];
+      res.copyLine='Not checked — requirements do not apply';
+    }
+    res.gaps=[]; return res;
+  }
+  var rowChecks=[],tankChecks=[],expChecks=[],dwChecks=[];
+  var fails=[],overAny=false,gapBad=[],gapWarn=[],gapInfo=[],overDesc=[];
+  var defCap=440,def=0,dd=0,miss=0,total=0,crushCap=102.4,cd=0,expCap=0,ev=0,ed=0;
+  var noCrushImmunity=false;
+  var SUMTAG='<span class="sumtag" title="Gear + Talents + Racial total">Total<span class="sr-only"> (gear + talents + racials)</span></span>';
+
+  /* Hit rows */
+  p.rows.forEach(function(row){
+    if(!rowEnabled(row)) return;
+    var raw = row.kind==='melee' ? st.melee_hit : (row.kind==='ranged' ? st.ranged_hit : st.spell_hit);
+    var val = raw && raw.value!=null ? raw.value : 0;
+    var cap = cutCap(row,cut);
+    var d = r2(val-cap);
+    var label = row.threat ? 'Melee Hit (threat)' : KIND[row.kind];
+    var optional = !!row.secondary;
+    var tag = optional ? 'Spell Hit (optional)' : label;
+    var bp=pctOf(val,cap);
+    var dwSpec = p.dw;
+    if(d < -EPS){
+      if(optional){
+        rowChecks.push({k:row.id,cls:'info',pct:bp,html:tag+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% <i>'+fmt(-d)+'% short — optional, not required for this spec</i>'});
+      } else {
+        rowChecks.push({k:row.id,cls:'bad',pct:bp,html:label+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✗ '+fmt(-d)+'% short <i>'+Math.ceil(-d*10-1e-9)+' hit rating short</i>'});
+        fails.push({type:'row',id:row.id,label:label,val:val,cap:cap,d:d,pct:-d});
+        gapBad.push(label+' −'+fmt(-d)+'%');
+      }
+    } else if(d > OVER_TOL){
+      if(optional){
+        rowChecks.push({k:row.id,cls:'info',pct:bp,html:tag+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% <i>above the cap — optional, not required</i>'});
+      } else if(dwSpec && val <= dwSpec.cap + EPS){
+        rowChecks.push({k:row.id,cls:'ok',pct:bp,html:label+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✓ <i>above special cap — still helps dual-wield white hits (up to '+dwSpec.cap+'%)</i>'});
+      } else {
+        rowChecks.push({k:row.id,cls:'warn',pct:bp,html:label+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% · over cap (wasted) +'+fmt(d)+'% <i>+'+Math.round(d*10)+' rating</i>'});
+        overAny=true;
+        gapWarn.push(label+' +'+fmt(d)+'% over cap');
+        overDesc.push(label+' '+fmt(val)+'/'+fmt(cap)+'% (+'+fmt(d)+'%)');
+      }
+    } else if(d > EPS){
+      rowChecks.push({k:row.id,cls:'ok',pct:bp,html:label+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✓ <i>+'+fmt(d)+'% within tolerance</i>'});
+    } else {
+      rowChecks.push({k:row.id,cls:'ok',pct:bp,html:label+' '+SUMTAG+' <b>'+fmt(val)+'</b>/'+fmt(cap)+'% ✓'});
+    }
+  });
+
+  /* Tank: Defense 440 · avoidance + block 102.4% (each check ON/OFF) */
+  if(p.tank){
+    var t=p.tank;
+    defCap = cut.def!=null ? cut.def : 440;
+    var defRaw = (st.defense && st.defense.effective!=null && isFinite(Number(st.defense.effective))) ? Number(st.defense.effective) : null;
+    if(en.def){
+      if(defRaw==null){
+        tankChecks.push({k:'def',cls:'warn',html:'Defense <i>not in this snapshot — log in and out once to refresh</i>'});
+        gapWarn.push('Defense missing');
+      } else {
+        def = defRaw;
+        dd = r2(def-defCap);
+        var critChance = Math.max(0, 5.6 - 0.04*(def-300));
+        if(dd < -EPS){
+          var defNote = cut.def!=null ? ('Requirement '+fmt(defCap)) : ('Boss crit '+fmt(critChance)+'% still possible');
+          tankChecks.push({k:'def',cls:'bad',pct:pctOf(def,defCap),html:'Defense <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✗ '+fmt(-dd)+' short <i>'+defNote+'</i>'});
+          fails.push({type:'def',diff:dd});
+          gapBad.push('Defense −'+fmt(-dd));
+        } else {
+          tankChecks.push({k:'def',cls:'ok',pct:pctOf(def,defCap),html:'Defense <b>'+fmt(def)+'</b>/'+fmt(defCap)+' ✓ <i>Crit immune'+(dd>EPS?' · margin +'+fmt(dd):'')+'</i>'});
+        }
+      }
+    }
+    if(en.crush){
+      var dodge = st.dodge && st.dodge.value!=null ? Number(st.dodge.value) : 0;
+      /* Bear (no t.skill): parry and block count as 0 even if the API sends values */
+      var parry = t.skill && st.parry && st.parry.value!=null ? Number(st.parry.value) : 0;
+      var block = t.skill && st.block && st.block.value!=null ? Number(st.block.value) : 0;
+      var sbOn = !!(t.skill && state.sb);
+      var defForCalc = defRaw!=null ? defRaw : 300;
+      var defBonus = 0.04*(defForCalc-300);
+      miss = r2(5 + defBonus);
+      total = r2(miss + dodge + parry + block + (sbOn ? t.skill.bonus : 0));
+      crushCap = cut.crush!=null ? cut.crush : 102.4;
+      cd = r2(total-crushCap);
+      var cp0=pctOf(total,crushCap);
+      var tagSkill = t.skill ? (t.skill.name+(sbOn?(' +'+t.skill.bonus+'% included'):' OFF')) : 'Bear: parry & block count as 0';
+      if(t.reachable){
+        if(cd < -EPS){
+          tankChecks.push({k:'crush',cls:'bad',pct:cp0,html:'Avoidance + block <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✗ '+fmt(-cd)+'% short <i>'+tagSkill+'</i>'});
+          fails.push({type:'crush',diff:cd});
+          gapBad.push('Avoidance+block −'+fmt(-cd)+'%');
+        } else if(cd > EPS){
+          tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'Avoidance + block <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>Uncrushable · margin +'+fmt(cd)+'% · '+tagSkill+'</i>'});
+        } else {
+          tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'Avoidance + block <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>Uncrushable · '+tagSkill+'</i>'});
+        }
+      } else {
+        /* Paladin Protection / Bear: compare the value; only report a shortfall when below the cap */
+        if(cd >= -EPS){
+          tankChecks.push({k:'crush',cls:'ok',pct:cp0,html:'Avoidance + block <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✓ <i>Uncrushable · '+(cd>EPS?'margin +'+fmt(cd)+'% · ':'')+tagSkill+'</i>'});
+        } else {
+          noCrushImmunity=true;
+          tankChecks.push({k:'crush',cls:'warn',pct:cp0,html:'Avoidance + block <b>'+fmt(total)+'</b>/'+fmt(crushCap)+'% ✗ '+fmt(-cd)+'% short <i>'+tagSkill+' · not reachable for this spec</i>'});
+          gapInfo.push('Avoidance+block −'+fmt(-cd)+'% (not reachable for this spec)');
+        }
+      }
+    }
+  }
+
+  /* Expertise (tank specs: 6.5%–14% is not wasted — it keeps cutting boss parry) */
+  if(p.exp && en.exp){
+    expCap = cut.exp!=null ? cut.exp : p.exp;
+    ev = st.expertise!=null && isFinite(Number(st.expertise)) ? Number(st.expertise) : 0;
+    ed = r2(ev-expCap);
+    var ep=pctOf(ev,expCap);
+    var tankMax = p.tankExpMax || null;
+    if(ed < -EPS){
+      expChecks.push({k:'exp',cls:'bad',pct:ep,html:'Expertise '+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✗ '+fmt(-ed)+'% short <i>'+Math.ceil(-ed*10-1e-9)+' hit rating short'+(tankMax?' · tank target up to '+tankMax+'%':'')+'</i>'});
+      fails.push({type:'exp',d:ed,pct:-ed});
+      gapBad.push('Expertise −'+fmt(-ed)+'%');
+    } else if(tankMax && ev <= tankMax + EPS){
+      var tnote = ev > expCap + EPS ? ('above the dodge cap — still cuts boss parry (tank target up to '+tankMax+'%)') : ('tank target up to '+tankMax+'%');
+      expChecks.push({k:'exp',cls:'ok',pct:pctOf(ev,tankMax),html:'Expertise '+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(tankMax)+'% ✓ <i>'+tnote+'</i>'});
+    } else if(ed > OVER_TOL){
+      expChecks.push({k:'exp',cls:'warn',pct:ep,html:'Expertise '+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% · over cap (wasted) +'+fmt(ed)+'%'+(tankMax?' <i>above the tank max of '+tankMax+'%</i>':'')});
+      overAny=true;
+      gapWarn.push('Expertise +'+fmt(ed)+'% over cap');
+      overDesc.push('Expertise '+fmt(ev)+'/'+fmt(expCap)+'% (+'+fmt(ed)+'%)');
+    } else if(ed > EPS){
+      expChecks.push({k:'exp',cls:'ok',pct:ep,html:'Expertise '+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✓ <i>+'+fmt(ed)+'% within tolerance</i>'});
+    } else {
+      expChecks.push({k:'exp',cls:'ok',pct:ep,html:'Expertise '+SUMTAG+' <b>'+fmt(ev)+'</b>/'+fmt(expCap)+'% ✓'+(tankMax?' <i>Tank target up to '+tankMax+'%</i>':'')});
+    }
+  }
+
+  /* Dual-wield white hits 27% — FYI only (never blocks a pass, never "wasted"); hidden when Melee Hit is OFF */
+  if(p.dw && en.melee){
+    var dwRaw = st.off_hand_hit && st.off_hand_hit.value!=null ? st.off_hand_hit.value : (st.melee_hit && st.melee_hit.value!=null ? st.melee_hit.value : 0);
+    var dwd = r2(dwRaw - p.dw.cap);
+    var dp=pctOf(dwRaw,p.dw.cap);
+    var dnote;
+    if(dwd < -EPS) dnote=fmt(-dwd)+'% short · FYI, not required';
+    else if(dwd > OVER_TOL) dnote='above the '+p.dw.cap+'% dual-wield cap · FYI, not required';
+    else dnote='FYI, not required';
+    dwChecks.push({k:'dw',cls:'info',pct:dp,html:'Dual-wield white hits <b>'+fmt(dwRaw)+'</b>/'+p.dw.cap+'% <i>'+dnote+'</i>'});
+  }
+
+  var rowFail=null,expFail=null,defFail=null,crushFail=null;
+  fails.forEach(function(x){
+    if(x.type==='row' && !rowFail) rowFail=x;
+    else if(x.type==='exp' && !expFail) expFail=x;
+    else if(x.type==='def' && !defFail) defFail=x;
+    else if(x.type==='crush' && !crushFail) crushFail=x;
+  });
+
+  if(fails.length){
+    res.state='short'; res.group='short'; res.badgeCls='bad';
+    if(rowFail) res.badge='❌ Under cap (−'+fmt(rowFail.pct)+'%)';
+    else if(expFail) res.badge='❌ Under cap (−'+fmt(expFail.pct)+'%)';
+    else if(defFail) res.badge='❌ Under cap (Defense −'+fmt(-defFail.diff)+')';
+    else res.badge='❌ Under cap (Avoidance+block −'+fmt(-crushFail.diff)+'%)';
+    var parts=[res.roleText];
+    fails.forEach(function(x){
+      if(x.type==='row') parts.push(x.label+' '+fmt(x.val)+'/'+fmt(x.cap)+'% (−'+fmt(-x.d)+'%)');
+      else if(x.type==='exp') parts.push('Expertise '+fmt(ev)+'/'+fmt(expCap)+'% (−'+fmt(-x.d)+'%)');
+      else if(x.type==='def') parts.push('Defense '+fmt(def)+'/'+fmt(defCap)+' (−'+fmt(-x.diff)+')');
+      else if(x.type==='crush') parts.push('Avoidance+block '+fmt(total)+'/'+fmt(crushCap)+'% (−'+fmt(-x.diff)+'%)');
+    });
+    res.copyLine=parts.join(' · ');
+  } else if(overAny){
+    res.state='over'; res.group='pass'; res.badgeCls='over';
+    res.badge='Over cap (wasted)';
+    res.copyLine='Over cap (wasted) · '+res.roleText+(overDesc.length?' · '+overDesc.join(' · '):'');
+  } else if(noCrushImmunity){
+    res.state='warnpass'; res.group='pass'; res.badgeCls='warn';
+    res.badge='⚠️ Pass (no crush immunity)';
+    res.copyLine='Pass (no crush immunity) · '+res.roleText+' · Avoidance+block '+fmt(total)+'/'+fmt(crushCap)+'%';
+  } else {
+    res.state='ok'; res.group='pass'; res.badgeCls='ok';
+    res.badge='✅ Pass';
+    res.copyLine='Pass · '+res.roleText;
+  }
+  res.gaps = res.state==='ok' ? []
+    : gapBad.map(function(g){ return {cls:'bad',text:g}; })
+      .concat(gapWarn.map(function(g){ return {cls:'warn',text:g}; }))
+      .concat(gapInfo.map(function(g){ return {cls:'warn',text:g}; }));
+  res.checks=tankChecks.concat(rowChecks,expChecks,dwChecks);
+  if(feral && !explicitRole) res.checks.push({k:'role',cls:'info',html:'Role assumed: Cat DPS — switch to Bear Tank above if this character tanks.'});
+  if(lv && lv < 60) res.checks.push({k:'lvl',cls:'warn',html:'Level '+lv+' — these caps are for level 60 characters facing a level 63 boss.'});
+  return res;
+}
+
+/* ---------- Render ---------- */
+function rowHtml(r,idx){
+  if(!r._loaded){
+    return '<div class="rrow loading" role="listitem" data-slug="'+esc(r.slug||('line'+idx))+'" data-state="loading" data-group="loading">'
+      +'<div class="rhead"><span class="rbadge muted">⏳ Checking…</span><span class="rname">'+esc(r.display)+'</span></div></div>';
+  }
+  var h='<div class="rrow" role="listitem" data-slug="'+esc(r.slug||('line'+idx))+'" data-state="'+r.state+'" data-group="'+r.group+'">';
+  h+='<div class="rhead"><span class="rbadge '+r.badgeCls+'">'+r.badge+'</span><span class="rname">'+esc(r.display)+'</span>';
+  if(r.roleText) h+='<span class="rmeta">'+esc(r.roleText)+'</span>';
+  if(r.rright) h+='<span class="rright">'+esc(r.rright)+'</span>';
+  h+='</div>';
+  if(r.gaps && r.gaps.length){
+    h+='<div class="rgap" aria-label="Key gaps">'+r.gaps.map(function(g){ return '<span class="gchip '+g.cls+'">'+esc(g.text)+'</span>'; }).join('')+'</div>';
+  }
+  if(r.isFeral && r.feralRole){
+    h+='<div class="feraltog" role="group" aria-label="Feral role">'
+      +'<span class="ftlab">Feral role</span>'
+      +'<button type="button" class="fbtn" data-feral="cat" data-slug="'+esc(r.slug)+'" aria-pressed="'+(r.feralRole==='cat'?'true':'false')+'">'+(r.feralRole==='cat'?'✓ ':'')+'Cat DPS</button>'
+      +'<button type="button" class="fbtn" data-feral="bear" data-slug="'+esc(r.slug)+'" aria-pressed="'+(r.feralRole==='bear'?'true':'false')+'">'+(r.feralRole==='bear'?'✓ ':'')+'Bear Tank</button>'
+      +'<span class="fsel">✓ Selected: '+(r.feralRole==='bear'?'Bear':'Cat')+'</span></div>';
+  }
+  if(r.state==='unknown'){
+    h+='<div class="feraltog"><span class="ftlab">Select spec manually</span>'
+      +'<select class="specsel" data-specsel="'+esc(r.slug)+'" aria-label="Choose spec">'+specOptionsHtml(state.manualSpec[rkey(r.slug)]||'')+'</select></div>';
+  }
+  if(r.state==='error'){
+    h+='<div class="feraltog"><button type="button" class="fbtn" data-retry="'+esc(r.slug)+'">↻ Try again</button></div>';
+  }
+  h+='<div class="rchecks">'+r.checks.map(function(c){
+    var inner = '<span class="ct">'+c.html+'</span>'+(c.pct==null?'':'<span class="mbar" aria-hidden="true"><i style="width:'+c.pct+'%"></i></span>');
+    return '<span class="chk '+c.cls+'" data-k="'+c.k+'">'+inner+'</span>';
+  }).join('')+'</div>';
+  h+='</div>';
+  return h;
+}
+
+function renderAll(){
+  var ae=document.activeElement, focusSel=null;
+  if(ae && ae!==document.body && ae.getAttribute){
+    if(ae.getAttribute('data-feral') && ae.getAttribute('data-slug')) focusSel='[data-feral="'+ae.getAttribute('data-feral')+'"][data-slug="'+ae.getAttribute('data-slug')+'"]';
+    else if(ae.getAttribute('data-retry')) focusSel='[data-retry="'+ae.getAttribute('data-retry')+'"]';
+    else if(ae.getAttribute('data-specsel')) focusSel='[data-specsel="'+ae.getAttribute('data-specsel')+'"]';
+  }
+  var counts={pass:0,short:0,healer:0,hidden:0,nocut:0,paused:0};
+  var loading=0;
+  state.results.forEach(function(r){ if(r.state==='loading') loading++; else counts[r.group]=(counts[r.group]||0)+1; });
+  var hasAny=state.results.length>0;
+  var noToggle = state.mode==='custom' && !anyCutOn();
+  $('summary').innerHTML = hasAny
+    ? (noToggle
+        ? '<span class="sbad">No checks ON</span> — turn on at least one custom requirement'
+        : (loading>0
+            ? '<span class="sok">Checking… '+(state.results.length-loading)+'/'+state.results.length+'</span>'
+            : '<span class="sok">Pass '+counts.pass+'</span> · <span class="sbad">Under cap '+counts.short+'</span> · <span>Healer '+counts.healer+'</span> · <span>Not found / errors '+counts.hidden+'</span>'+(counts.nocut?' · <span>Not checked '+counts.nocut+'</span>':'')+(counts.paused?' · <span>Paused '+counts.paused+'</span>':'')))
+    : '';
+  $('filters').hidden=!hasAny;
+  var lab={all:'All',pass:'Pass',short:'Under cap',healer:'Healer',hidden:'Not found / errors'};
+  ['all','pass','short','healer','hidden'].forEach(function(k){
+    var el=$('f'+k.charAt(0).toUpperCase()+k.slice(1));
+    var n = k==='all' ? state.results.length : counts[k];
+    el.textContent=(state.filter===k?'✓ ':'')+lab[k]+' '+n;
+    el.setAttribute('aria-pressed', state.filter===k ? 'true' : 'false');
+  });
+  var html='';
+  if(!hasAny){
+    html='<div class="empty">Nothing checked yet — paste names on the left (above on phones) and press <b>Check roster</b>.</div>';
+  } else {
+    state.results.forEach(function(r,i){
+      if(state.filter!=='all' && r.group!==state.filter) return;
+      html+=rowHtml(r,i);
+    });
+    if(!html) html='<div class="empty">No characters match this filter.</div>';
+  }
+  $('resultList').innerHTML=html;
+  if(focusSel){ var fe=document.querySelector(focusSel); if(fe && fe.focus) fe.focus(); }
+  $('copyRow').hidden=!hasAny;
+  $('retryAllRow').hidden=!state.paused;
+  if(state.paused) $('retryHint').textContent='Too many requests — wait about '+state.retryAfter+'s, then retry the names that were not looked up.';
+  $('resHint').textContent = hasAny ? ('Requirements: '+cutLabel()+(loading>0?' · checking…':(state.paused?' · paused (rate limited)':(DEMO_ACTIVE?' · demo data':' · live lookup complete')))) : 'Not checked yet — add names and press Check roster';
+}
+
+function rejudgeAll(){
+  state.results.forEach(function(r){ judge(r); });
+  renderAll();
+}
+
+function applyFetch(r,out){
+  if(out.ok){ r.rec=out.rec; return; }
+  if(out.code==='character_not_found'){ r.rec={ok:false,error:{code:'character_not_found'}}; return; }
+  if(out.code==='bad_request'){ r.kind='inputerr'; r.why='api'; r.rec=null; return; }
+  if(out.code==='aborted'){ r.rec=null; return; }
+  r.state='error'; r.errCode=out.code; r.errMsg=out.message||'Unexpected response from the lookup server.'; r.retryAfter=out.retryAfter||null; r.rec=null;
+}
+function loadRows(list, gen){
+  var idx=0, active=0, closed=false;
+  function maybeDone(){
+    if(gen!==state.gen) return;
+    if(idx>=list.length && active===0 && !closed && !state.paused){ closed=true; $('resultList').dataset.done='1'; renderAll(); }
+  }
+  function pump(){
+    if(gen!==state.gen || state.paused) return;
+    if(idx>=list.length){ maybeDone(); return; }
+    var r=list[idx++]; active++;
+    fetchOne(r.name, r.surname).then(function(out){
+      if(gen!==state.gen) return;
+      active--;
+      if(out.status===429){
+        /* first 429: stop the queue, pause the rest, offer Retry all */
+        state.paused=true; state.retryAfter=out.retryAfter||60;
+        applyFetch(r,out); r._loaded=true; if(r.state==='loading') r.state=''; judge(r);
+        for(var j=idx;j<list.length;j++){ var q=list[j]; q._loaded=true; q.state='paused'; q.group='paused'; q.rec=null; judge(q); }
+        idx=list.length;
+        $('resultList').dataset.done='1';
+        renderAll();
+        return;
+      }
+      applyFetch(r,out); r._loaded=true; if(r.state==='loading') r.state=''; judge(r); renderAll();
+      pump(); maybeDone();
+    });
+  }
+  for(var k=0;k<CONCURRENCY && k<list.length;k++) pump();
+  maybeDone();
+}
+function retryRow(slug){
+  var r=null; state.results.forEach(function(x){ if(x.slug===slug) r=x; });
+  if(!r || r.kind!=='char') return;
+  r._loaded=false; r.rec=null; r.errCode=null; r.errMsg=null; r.retryAfter=null; r.state='loading'; r.group='loading';
+  $('resultList').dataset.done='0';
+  renderAll();
+  loadRows([r], state.gen);
+}
+function scrollResultIntoView(){
+  try{
+    if(window.matchMedia && window.matchMedia('(max-width:999px)').matches){
+      var el=$('result');
+      if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }catch(e){}
+}
+function runCheck(){
+  var gen=++state.gen;
+  newRunAbort();
+  state.paused=false; state.retryAfter=0;
+  var parsed=parseNames($('namesIn').value).items;
+  state.results=parsed.map(function(p){
+    var key=p.err ? null : p.key;
+    var res={
+      slug:key,
+      display: p.err ? p.raw : (p.name+' '+p.surname),
+      name: p.err ? null : p.name,
+      surname: p.err ? null : p.surname,
+      why: p.err ? p.why : null,
+      kind: p.err ? 'inputerr' : 'char',
+      rec: null,
+      _loaded: p.err ? true : false,
+      state: p.err ? 'inputerr' : 'loading',
+      group: p.err ? 'hidden' : 'loading'
+    };
+    judge(res);
+    return res;
+  });
+  $('resultList').dataset.done='0';
+  renderAll();
+  var todo=state.results.filter(function(r){ return r.kind==='char' && !r._loaded; });
+  if(!todo.length){ $('resultList').dataset.done='1'; scrollResultIntoView(); return; }
+  loadRows(todo, gen);
+  scrollResultIntoView();
+}
+
+/* ---------- Requirement mode ---------- */
+function setMode(m){
+  state.mode = (m==='custom') ? 'custom' : 'basic';
+  var isC=state.mode==='custom';
+  $('cutBasic').setAttribute('aria-pressed', isC?'false':'true');
+  $('cutCustom').setAttribute('aria-pressed', isC?'true':'false');
+  $('cutBasic').textContent=(isC?'':'✓ ')+'Default — 27-spec caps';
+  $('cutCustom').textContent=(isC?'✓ ':'')+'Custom requirements';
+  $('cutBadge').textContent = isC ? '✓ Selected: Custom requirements' : '✓ Selected: Default 27-spec caps';
+  $('customArea').hidden = !isC;
+  rejudgeAll();
+}
+
+/* ---------- Save / Load / Reset / Delete saved ---------- */
+function saveCut(){
+  var data={mode:state.mode,melee:custom.melee,spell:custom.spell,exp:custom.exp,def:custom.def,crush:custom.crush,cutEn:{melee:!!cutEn.melee,spell:!!cutEn.spell,exp:!!cutEn.exp,def:!!cutEn.def,crush:!!cutEn.crush}};
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+    toast('Requirements saved — use Load next time');
+  }catch(e){
+    toast('This browser cannot save data');
+  }
+}
+function loadCut(){
+  var raw=null;
+  try{ raw=localStorage.getItem(LS_KEY); }catch(e){}
+  if(!raw){ toast('No saved requirements found'); return; }
+  try{
+    var d=JSON.parse(raw)||{};
+    CUTKEYS.forEach(function(k){ custom[k]=(typeof d[k]==='number' && isFinite(d[k])) ? d[k] : null; });
+    var de=(d.cutEn && typeof d.cutEn==='object') ? d.cutEn : null;
+    CUTKEYS.forEach(function(k){ cutEn[k]=!(de && de[k]===false); });
+    fillCustomInputs();
+    syncCutEn();
+    setMode(d.mode==='custom' ? 'custom' : 'basic');
+    toast('Loaded your saved requirements');
+  }catch(e){
+    toast('Could not read the saved value');
+  }
+}
+/* Reset only clears the form; the saved requirements stay until Delete saved is pressed. */
+function resetCut(){
+  custom={melee:null,spell:null,exp:null,def:null,crush:null};
+  cutEn=allCutOn();
+  fillCustomInputs();
+  syncCutEn();
+  setMode('basic');
+  toast('Reset — back to default 27-spec caps (saved requirements kept)');
+}
+function deleteSaved(){
+  var had=false;
+  try{ had=localStorage.getItem(LS_KEY)!=null; localStorage.removeItem(LS_KEY); }catch(e){}
+  toast(had?'Saved requirements deleted':'No saved requirements to delete');
+}
+
+/* ---------- Copy summary for Discord ---------- */
+function neutralize(s){ return String(s).replace(/@/g, '@\u200b'); }   /* kills @everyone / @here mentions */
+function buildCopyText(){
+  var lines=[];
+  var counts={pass:0,short:0,healer:0,hidden:0,nocut:0,paused:0};
+  lines.push('📋 Raid stat-cap check · Requirements: '+cutLabel()+' · Region: '+REGION.toUpperCase()+(DEMO_ACTIVE?' · demo data':'')+' · '+nowStamp());
+  state.results.forEach(function(r){
+    counts[r.group]=(counts[r.group]||0)+1;
+    if(r.state==='short') lines.push('❌ '+r.display+' — '+r.copyLine);
+    else if(r.state==='over') lines.push('⚠️ '+r.display+' — '+r.copyLine);
+    else if(r.state==='warnpass') lines.push('⚠️ '+r.display+' — '+r.copyLine);
+    else if(r.state==='hidden') lines.push('🔒 '+r.display+' — not found or private');
+    else if(r.state==='nostat') lines.push('⚠️ '+r.display+' — no stats (old snapshot)');
+    else if(r.state==='unknown') lines.push('⚠️ '+r.display+' — spec needed');
+    else if(r.state==='inputerr') lines.push('⚠️ '+r.display+' — check name (First Last)');
+    else if(r.state==='error') lines.push('⚠️ '+r.display+' — lookup error');
+    else if(r.state==='nocut') lines.push('➖ '+r.display+' — not checked (requirements do not apply)');
+    else if(r.state==='paused') lines.push('⏸ '+r.display+' — paused (rate limited)');
+    else if(r.state==='loading') lines.push('⏳ '+r.display+' — checking');
+  });
+  lines.push('Pass '+counts.pass+' · Under cap '+counts.short+' · Healer '+counts.healer+' · Not found / errors '+counts.hidden+(counts.nocut?' · Not checked '+counts.nocut:'')+(counts.paused?' · Paused '+counts.paused:''));
+  return neutralize(lines.join('\n'));
+}
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function showCopyFallback(text){
+  var ta=$('copyFallback'); if(!ta) return;
+  ta.value=text; ta.hidden=false;
+  try{ ta.focus(); ta.select(); }catch(e){}
+}
+function doCopy(){
+  if(!state.results.length){ toast('Run Check roster first'); return; }
+  var text=buildCopyText();
+  function done(ok){ if(ok){ toast('Copied — paste it into Discord or raid chat'); } else { showCopyFallback(text); toast('Copy blocked — the text is selected below, copy it manually'); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+/* ---------- Block cooldown toggle label ---------- */
+function syncSbLabel(){
+  $('sbLab').textContent = $('sbIn').checked
+    ? 'Assume block cooldowns are up: Shield Block +75% (Warrior), Holy Shield +30% (Paladin)'
+    : 'Block cooldowns OFF — no Shield Block / Holy Shield bonus in avoidance + block totals';
+}
+
+/* ---------- Demo roster button ---------- */
+function loadSample(){
+  $('namesIn').value=SAMPLE_NAMES.join('\n');
+  updateLineCount();
+  runCheck();
+}
+
+/* ---------- Events ---------- */
+$('namesIn').addEventListener('input', updateLineCount);
+$('namesIn').addEventListener('keydown', function(e){
+  if(e.key!=='Enter') return;
+  if(e.isComposing || e.keyCode===229) return;   /* ignore IME composition Enter */
+  if(e.ctrlKey || e.metaKey){ e.preventDefault(); runCheck(); }   /* Ctrl/Cmd+Enter checks; plain Enter always adds a new line */
+});
+$('clearBtn').addEventListener('click', function(){
+  state.gen++;
+  newRunAbort();
+  state.paused=false; state.retryAfter=0;
+  $('namesIn').value='';
+  state.results=[]; state.filter='all';
+  updateLineCount();
+  $('resultList').dataset.done='1';
+  renderAll();
+});
+$('checkBtn').addEventListener('click', function(){
+  if(!$('namesIn').value.trim()){ toast('Add at least one name'); return; }
+  runCheck();
+});
+$('retryAllBtn').addEventListener('click', function(){ runCheck(); });
+$('sampleBtn').addEventListener('click', loadSample);
+$('regUS').addEventListener('click', function(){ setRegion('us'); });
+$('regEU').addEventListener('click', function(){ setRegion('eu'); });
+$('cutBasic').addEventListener('click', function(){ setMode('basic'); });
+$('cutCustom').addEventListener('click', function(){ setMode('custom'); });
+Object.keys(CUSTOM_EL).forEach(function(k){
+  var el=$(CUSTOM_EL[k]);
+  function h(){ if(state.mode!=='custom') return; readCustom(); rejudgeAll(); }
+  el.addEventListener('input', h);
+  el.addEventListener('change', function(){ if(state.mode!=='custom') return; readCustom(); fillCustomInputs(); rejudgeAll(); });
+});
+Object.keys(CUTEN_EL).forEach(function(k){
+  var cb=$(CUTEN_EL[k]);
+  cb.addEventListener('change', function(){
+    cutEn[k]=!!cb.checked;
+    syncCutEn();
+    rejudgeAll();
+  });
+});
+$('saveBtn').addEventListener('click', saveCut);
+$('loadBtn').addEventListener('click', loadCut);
+$('resetBtn').addEventListener('click', resetCut);
+$('clearSavedBtn').addEventListener('click', deleteSaved);
+$('sbIn').addEventListener('change', function(){ state.sb=$('sbIn').checked; syncSbLabel(); rejudgeAll(); });
+$('filters').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-filter]') : null;
+  if(!b) return;
+  state.filter=b.getAttribute('data-filter');
+  renderAll();
+});
+$('resultList').addEventListener('click', function(e){
+  var b=e.target.closest ? e.target.closest('[data-feral]') : null;
+  if(b){
+    var slug=b.getAttribute('data-slug');
+    state.feralRoles[rkey(slug)]=b.getAttribute('data-feral');
+    rejudgeAll();
+    return;
+  }
+  var rt=e.target.closest ? e.target.closest('[data-retry]') : null;
+  if(rt){ retryRow(rt.getAttribute('data-retry')); }
+});
+$('resultList').addEventListener('change', function(e){
+  var s=e.target.closest ? e.target.closest('[data-specsel]') : null;
+  if(!s) return;
+  var slug=s.getAttribute('data-specsel');
+  if(s.value){ state.manualSpec[rkey(slug)]=s.value; } else { delete state.manualSpec[rkey(slug)]; }
+  rejudgeAll();
+});
+$('copyBtn').addEventListener('click', doCopy);
+
+/* ---------- Start ---------- */
+if(DEMO_ACTIVE){ $('demoFlag').hidden=false; $('sampleBtn').hidden=false; }
+else { $('demoFlag').hidden=true; $('sampleBtn').hidden=true; }
+setRegion(REGION, true);
+updateLineCount();
+syncSbLabel();
+syncCutEn();
+setMode('basic');
+})();
+</script>
+</body>
+</html>
