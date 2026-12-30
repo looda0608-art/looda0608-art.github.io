@@ -6791,9 +6791,9 @@ syncClear();
     return '<img class="tok tok-ic" src="' + esc(u) + '" width="24" height="24" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="__icoFail(this)">' + fb;
   }
   function runeIconKey(runeId, base) {
-    var s = String(runeId || '');
-    if (s.indexOf('rune-') === 0) return 'rune.' + s.slice(5) + '@' + base;
-    if (s.indexOf('idol-') === 0) return 'idol.' + s.slice(5) + '@' + base;
+    var s = String(runeId || ''), b = slotOf(base);   /* 무기=베이스명 그대로 · 방어구 25변형=슬롯 키(body_armour 등) */
+    if (s.indexOf('rune-') === 0) return 'rune.' + s.slice(5) + '@' + b;
+    if (s.indexOf('idol-') === 0) return 'idol.' + s.slice(5) + '@' + b;
     return '';
   }
 
