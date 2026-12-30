@@ -763,8 +763,14 @@ function findSpec(res){
   var cls=CLS_ID_TO_KEY[rec.char && rec.char.classId] || CLS_EN_TO_ID[rec.char && rec.char.className];
   var nm=String((rec.spec && rec.spec.name) || '').trim();
   if(cls && nm){
+    /* API spec names follow the WotLK client: "Elemental Combat" / "Feral Combat" (SPECS uses "Elemental" / "Feral"). */
+    var nmL=nm.toLowerCase();
     var hit=null;
-    Object.keys(SPECS).forEach(function(k){ if(SPECS[k].cls===cls && SPECS[k].name===nm) hit=k; });
+    Object.keys(SPECS).forEach(function(k){
+      if(SPECS[k].cls!==cls) return;
+      var sn=SPECS[k].name.toLowerCase();
+      if(sn===nmL || (sn+' combat')===nmL) hit=k;
+    });
     return hit;
   }
   return null;
