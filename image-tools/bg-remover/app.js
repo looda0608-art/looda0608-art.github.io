@@ -40,6 +40,12 @@
     els.errBox.classList.remove('hidden');
   }
   function clearErr() { els.errBox.classList.add('hidden'); els.errBox.textContent = ''; }
+  /* 파일을 읽기 전에 거부된 오류도 화면에 보이도록: #work 밖의 오류 상자에 함께 표시 */
+  function reportLoadError(msg) {
+    setStatus(msg, 'err');
+    showErr(msg);
+    try { els.errBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
 
   function statsRender() {
     els.stPix.textContent = S.pixels || '—';
@@ -51,8 +57,8 @@
   /* ---------- loading ---------- */
   function loadBlob(blob, label) {
     clearErr();
-    if (!/^image\//.test(blob.type || '')) { setStatus(t('s-type'), 'err'); return; }
-    if (blob.size > MAX_BYTES) { setStatus(t('s-big'), 'err'); return; }
+    if (!/^image\//.test(blob.type || '')) { reportLoadError(t('s-type')); return; }
+    if (blob.size > MAX_BYTES) { reportLoadError(t('s-big')); return; }
     if (S.srcURL) URL.revokeObjectURL(S.srcURL);
     S.srcBlob = blob;
     S.srcURL = URL.createObjectURL(blob);
@@ -75,9 +81,9 @@
       els.stats.classList.add('hidden');
       setStatus(t('s-ready'));
       els.run.disabled = false;
-      if (label) els.run.textContent = t('run');
+      els.run.textContent = t('run');
     };
-    img.onerror = function () { setStatus(t('s-type'), 'err'); };
+    img.onerror = function () { reportLoadError(t('s-type')); };
     img.src = S.srcURL;
   }
 
@@ -175,6 +181,7 @@
       applyBg();
       setBar(100);
       setStatus(t('s-done'), 'ok');
+      els.run.textContent = t('run-again');
     } catch (err) {
       console.error(err);
       setBar(0);
@@ -274,7 +281,7 @@
 
   /* language switch re-renders dynamic copy */
   L.onLang(function () {
-    if (S.cutImg) setStatus(t('s-done'), 'ok');
-    else if (S.img) setStatus(t('s-ready'));
+    if (S.cutImg) { setStatus(t('s-done'), 'ok'); els.run.textContent = t('run-again'); }
+    else if (S.img) { setStatus(t('s-ready')); els.run.textContent = t('run'); }
   });
 })();
