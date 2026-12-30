@@ -319,6 +319,10 @@ details.cat-fold[open]>summary{border-color:#3b5279;margin-bottom:12px}
 .junk-item input{width:17px;height:17px;margin-top:2px;accent-color:#f5b942;flex:0 0 auto}
 .junk-item b{display:block;font-size:13px}
 .junk-item span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45}
+.junk-craft{display:flex;flex-direction:column;gap:8px;cursor:default}
+.junk-craft .jc-label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;min-width:0}
+.jc-scope{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:12px;line-height:1.35;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0d1422;color:inherit}
+.jc-scope:focus-visible{outline:2px solid var(--blue,#5b93f7);outline-offset:1px}
 
 /* guide */
 .guide-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;padding:11px 13px;background:#0b101b;border:1px solid var(--line);border-radius:12px}
@@ -836,13 +840,22 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
 
   <section class="sec panel" id="junk-sec" aria-labelledby="junk-h">
     <h2 id="junk-h" data-i18n="junk-h">5. 잡템 숨기기 · 고급 설정</h2>
-    <p class="sub" data-i18n="junk-sub">캠페인에서는 모두 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.</p>
+    <p class="sub" data-i18n="junk-sub">캠페인에서는 숨김을 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 4~5등급 미확인 장비 보호는 매핑·엔드게임·초고수에서 기본으로 켜지고, 제작용 베이스는 모든 프리셋에서 기본 꺼짐입니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.</p>
     <div class="junk-grid" id="junk">
       <label class="junk-item"><input type="checkbox" data-junk="hideGear"><span><b data-i18n="j-gear">잡템 숨기기 — 일반·매직 장비</b><span data-i18n="j-gear-d">Normal·Magic 등급 장비(무기·방어구·장신구)를 숨깁니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="hideRareGear"><span><b data-i18n="j-rare">레어 장비도 숨기기</b><span data-i18n="j-rare-d">Rare 등급 장비까지 숨깁니다(엔드게임 고속 파밍용). 고유는 유지됩니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="hideLowCurrency"><span><b data-i18n="j-lowcur">저가 커런시 숨기기</b><span data-i18n="j-lowcur-d">진화·확장의 오브, 상위 확장·상위 진화의 오브, 하급 쥬얼러의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="hideLowWaystone"><span><b data-i18n="j-lowway">14티어 미만 웨이스트 숨기기</b><span data-i18n="j-lowway-d">WaystoneTier 14 이상만 크게 표시하고 13 이하는 숨깁니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="qualityGear"><span><b data-i18n="j-qual">퀄리티·홈 장비 강조</b><span data-i18n="j-qual-d">일반·매직 장비 중 퀄리티 15% 이상 또는 홈 2개 이상을 눈에 띄게 표시합니다.</span></span></label>
+      <label class="junk-item"><input type="checkbox" data-junk="showTieredGear"><span><b data-i18n="j-tier">4~5등급 미확인 장비 보호·강조</b><span data-i18n="j-tier-d">미확인(Unidentified) 장비 중 4·5등급 희귀·매직을 잡템 숨김보다 먼저 표시합니다. UnidentifiedItemTier 조건은 미확인 상태로 떨어진 드롭에만 작동하며, 이미 확인(감정)된 아이템에는 적용되지 않습니다.</span></span></label>
+      <div class="junk-item junk-craft">
+        <label class="jc-label"><input type="checkbox" data-junk="showCraftBase"><span><b data-i18n="j-craft">제작용 베이스 표시 (ilvl 82+ 일반·매직)</b><span data-i18n="j-craft-d">아이템 레벨 82 이상 일반·매직 장비를 소리 없이 차분한 테두리로 표시합니다. 부위는 아래에서 고릅니다. 모든 프리셋 기본 꺼짐입니다.</span></span></label>
+        <select class="jc-scope" data-craft-scope aria-label="제작용 베이스 부위 선택" data-i18n-aria="j-craft-scope-aria">
+          <option value="jewelry" data-i18n="j-craft-scope-jewelry">장신구만 (목걸이·허리띠·반지)</option>
+          <option value="gear" data-i18n="j-craft-scope-gear">방어구·무기</option>
+          <option value="all" data-i18n="j-craft-scope-all">전체 (장신구 + 방어구·무기)</option>
+        </select>
+      </div>
       <label class="junk-item junk-uber"><input type="checkbox" data-junk="uberStrict"><span><b data-i18n="j-uber">초고수 컷 — 언컷 보조 젬·저가 일반 커런시 숨김</b><span data-i18n="j-uber-d">Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.</span></span></label>
     </div>
   </section>
@@ -1209,7 +1222,7 @@ window.PAGE_I18N = {
     'sound-note': '※ 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤입니다. 커스텀 사운드는 파일명과 볼륨을 CustomAlertSound로 기록하며, 미리듣기는 [파일 선택]으로 고른 로컬 파일만 브라우저 안에서 재생합니다(업로드 없음).',
 
     'junk-h': '4. 잡템 숨기기 · 고급 설정',
-    'junk-sub': '캠페인에서는 모두 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.',
+    'junk-sub': '캠페인에서는 숨김을 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 4~5등급 미확인 장비 보호는 매핑·엔드게임·초고수에서 기본으로 켜지고, 제작용 베이스는 모든 프리셋에서 기본 꺼짐입니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.',
     'j-gear': '잡템 숨기기 — 일반·매직 장비',
     'j-gear-d': 'Normal·Magic 등급 장비(무기·방어구·장신구)를 숨깁니다.',
     'j-rare': '레어 장비도 숨기기',
@@ -1420,6 +1433,15 @@ window.PAGE_I18N = {
     'pre-endgame-desc': '저가 커런시·잡레어·14티어 미만 웨이스트를 숨기고 디바인·엑잘티드·최상위 웨이스트·고유만 크게 강조. 시세 컷 기본값: 금테 4 div · 고급 1 div · 보통 0.22 div · 숨김 0.04 div(기본 꺼짐).',
     'pre-uber-desc': '골드·언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 시세 컷 기본값: 금테 10 div · 고급 3 div · 보통 0.75 div · 숨김 0.075 div(기본 꺼짐).',
     'pre-campaign-desc': '기본 골드·스킬젬·저티어 커런시까지 전부 표시. 아무것도 숨기지 않아 처음 시작할 때 안전합니다. 시세 컷 기본값: 금테 1 div · 고급 0.15 div · 보통 0.03 div · 숨김 불가.',
+    /* ---- v3.5: Tier 4/5 unidentified gear + crafting bases ---- */
+    'j-tier': '4~5등급 미확인 장비 보호·강조',
+    'j-tier-d': '미확인(Unidentified) 장비 중 4·5등급 희귀·매직을 잡템 숨김보다 먼저 표시합니다. UnidentifiedItemTier 조건은 미확인 상태로 떨어진 드롭에만 작동하며, 이미 확인(감정)된 아이템에는 적용되지 않습니다.',
+    'j-craft': '제작용 베이스 표시 (ilvl 82+ 일반·매직)',
+    'j-craft-d': '아이템 레벨 82 이상 일반·매직 장비를 소리 없이 차분한 테두리로 표시합니다. 부위는 아래에서 고릅니다. 모든 프리셋 기본 꺼짐입니다.',
+    'j-craft-scope-aria': '제작용 베이스 부위 선택',
+    'j-craft-scope-jewelry': '장신구만 (목걸이·허리띠·반지)',
+    'j-craft-scope-gear': '방어구·무기',
+    'j-craft-scope-all': '전체 (장신구 + 방어구·무기)',
     'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-craft': 'POE2 제작 가이드', 'f-d2r': '디아2R 계산기', 'f-about': '소개', 'f-privacy': '개인정보처리방침', 'f-terms': '이용약관', 'f-contact': '문의',
     'f-line': 'LoodaTools POE 2 루팅 필터 생성기 · 무료 · 브라우저에서만 생성, 업로드 없음',
     'cmp-r7-a': '공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수',
@@ -1539,7 +1561,7 @@ window.PAGE_I18N = {
     'sound-note': 'Note: built-in Preview plays a reference tone synthesised by your browser. Custom sounds record the file name and volume as CustomAlertSound; Preview plays only the local file you chose, inside your browser (no upload).',
 
     'junk-h': '4. Junk filter · advanced',
-    'junk-sub': 'Leave all of these off during the campaign and switch them on one by one from mapping onward. Every option uses verified PoE 2 1.0 classes and conditions only.',
+    'junk-sub': 'Leave the hides off during the campaign and switch them on one by one from mapping onward. Tier 4/5 unidentified gear protection is on by default in Mapping, Endgame and Ultra-strict; crafting bases are off by default in every preset. Every option uses verified PoE 2 1.0 classes and conditions only.',
     'j-gear': 'Hide junk — Normal & Magic gear',
     'j-gear-d': 'Hides Normal and Magic equipment (weapons, armour, jewellery).',
     'j-rare': 'Also hide Rare gear',
@@ -1750,6 +1772,15 @@ window.PAGE_I18N = {
     'pre-mapping-desc': 'Hides Normal and Magic gear clutter and highlights Waystones, higher currency and quality / socket gear. Price cuts: gold 2 div · high 0.5 div · mid 0.075 div · hide 0.015 div (off by default).',
     'pre-endgame-desc': 'Hides low-value currency, junk rares and Waystones below Tier 14; only Divine, Exalted, top Waystones and Uniques stay large. Price cuts: gold 4 div · high 1 div · mid 0.22 div · hide 0.04 div (off by default).',
     'pre-uber-desc': 'Hides gold, Uncut Support Gems, cheap regular currency (Exalted, Vaal, Regal…), junk Normal/Magic/Rare gear and Waystones below Tier 14. Price cuts: gold 10 div · high 3 div · mid 0.75 div · hide 0.075 div (off by default).',
+    /* ---- v3.5: Tier 4/5 unidentified gear + crafting bases ---- */
+    'j-tier': 'Protect & highlight Tier 4/5 unidentified gear',
+    'j-tier-d': 'Shows unidentified Rare and Magic gear of Tier 4-5 ahead of the junk-gear hide rules. UnidentifiedItemTier only matches unidentified drops — it does nothing for items that are already identified.',
+    'j-craft': 'Show crafting bases (ilvl 82+ Normal/Magic)',
+    'j-craft-d': 'Shows Normal and Magic gear with item level 82 or higher with a quiet border and no sound. Pick the slots below. Off by default in every preset.',
+    'j-craft-scope-aria': 'Crafting base slot scope',
+    'j-craft-scope-jewelry': 'Jewellery only (Amulets, Belts, Rings)',
+    'j-craft-scope-gear': 'Armour & weapons',
+    'j-craft-scope-all': 'All gear (jewellery + armour & weapons)',
     'f-hub': 'All tools', 'f-calc': 'PoE 2 currency calculator', 'f-craft': 'PoE 2 crafting guide', 'f-d2r': 'D2R calculator', 'f-about': 'About', 'f-privacy': 'Privacy', 'f-terms': 'Terms', 'f-contact': 'Contact',
     'f-line': 'LoodaTools PoE 2 Loot Filter Generator · free · generated in your browser, nothing uploaded',
     'cmp-r7-a': 'Official docs + NeverSink 1.0.3b lists; full automated parser check',
@@ -2062,6 +2093,12 @@ var ICON_GLYPH   = {Circle:'●',Diamond:'◆',Hexagon:'⬢',Square:'■',Star:'
 var COLOR_HEX    = {Red:'#ff4d4d',Green:'#4ade80',Blue:'#60a5fa',Brown:'#b07a4a',White:'#f8fafc',Yellow:'#fde047',Cyan:'#22d3ee',Grey:'#94a3b8',Orange:'#fb923c',Pink:'#f472b6',Purple:'#c084fc'};
 
 var GEAR_CLASSES = ['Amulets','Belts','Body Armours','Boots','Bows','Bucklers','Crest Shields','Crossbows','Daggers','Foci','Gloves','Helmets','One Hand Maces','One Hand Swords','Quarterstaves','Quivers','Rings','Sceptres','Spears','Staves','Talismans','Targes','Tower Shields','Traps','Two Hand Maces','Two Hand Swords','Wands'];
+/* v3.5: crafting-base scopes — jewellery (Amulets, Belts, Rings) / gear (every other GEAR_CLASSES entry) / all */
+var CRAFT_SCOPES = { jewelry: ['Amulets','Belts','Rings'] };
+CRAFT_SCOPES.gear = GEAR_CLASSES.filter(function(c){ return CRAFT_SCOPES.jewelry.indexOf(c) < 0; });
+CRAFT_SCOPES.all = GEAR_CLASSES.slice();
+function sanitizeCraftScope(v){ return (v === 'gear' || v === 'all' || v === 'jewelry') ? v : 'jewelry'; }
+function craftScopeList(scope){ return CRAFT_SCOPES[sanitizeCraftScope(scope)]; }
 
 var TOP_CURRENCY = ['Mirror of Kalandra','Divine Orb',"Hinekora's Lock",'Perfect Exalted Orb',"Perfect Jeweller's Orb",'Perfect Chaos Orb','Vaal Cultivation Orb','Fracturing Orb','Orb of Extraction','Orb of Annulment','Perfect Regal Orb','Greater Chaos Orb','Crystallised Corruption'];
 /* v3.3: 세 부류를 2026-12-30 poe.ninja 실측값(div)으로 재정리 —
@@ -2519,6 +2556,12 @@ var CS_CATS = {
 /* Regular-currency items hidden by the ultra-strict (Tier 7) cut */
 /* Regular-currency items hidden only by the ultra-strict (Tier 7) cut — v3.3: 실측 0.01 div 미만 core(Vaal·Greater Regal·Greater Jeweller's 포함). Orb of Chance(0.028 div)는 값이 있어 제외. */
 var CURRENCY_ENTRY = ['Exalted Orb','Orb of Alchemy','Regal Orb','Vaal Orb',"Artificer's Orb",'Greater Regal Orb',"Greater Jeweller's Orb"];
+/* v3.5: colour-safe Tier 4/5 palette — white/cyan and yellow on near-black, no red / green / orange
+   (same high-contrast rule as CS_CONTENT / CS_CATS). Values are ready-made R G B A strings. */
+var CS_TIER = {
+  5: { text:'255 255 255 255', border:'53 224 224 255', bg:'0 24 40 255', effect:'Blue',   iconSize:'0', iconColor:'Blue',   iconShape:'Diamond' },
+  4: { text:'255 225 77 255',  border:'255 216 77 255', bg:'26 22 0 255',  effect:'Yellow' }
+};
 
 var CATS = ['top','currency','waystone','uncut','unique','gold'];
 var CAT_META = {
@@ -2549,13 +2592,14 @@ function baseCats(){
   };
 }
 function baseJunk(){
-  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false, uberStrict:false };
+  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false, uberStrict:false, showTieredGear:false, showCraftBase:false };
 }
 function makeState(preset){
-  var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk(), contentColors: true, colorSafe: false, contentSize: baseContentSize(), price: makePrice(preset || 'campaign') };
+  var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk(), craftBaseScope: 'jewelry', contentColors: true, colorSafe: false, contentSize: baseContentSize(), price: makePrice(preset || 'campaign') };
   if (preset === 'mapping'){
     s.junk.hideGear = true;
     s.junk.qualityGear = true;
+    s.junk.showTieredGear = true; /* v3.5: Tier 4/5 unidentified gear protection ON by default from mapping */
     s.cats.currency.size = 38;
     s.cats.waystone.size = 36;
     s.cats.unique.size = 42;
@@ -2565,6 +2609,7 @@ function makeState(preset){
     s.junk.hideLowCurrency = true;
     s.junk.hideLowWaystone = true;
     s.junk.qualityGear = false;
+    s.junk.showTieredGear = true; /* v3.5 */
     s.cats.currency.size = 40;
     s.cats.waystone.size = 38;
     s.cats.uncut.size = 30;
@@ -2577,6 +2622,7 @@ function makeState(preset){
     s.junk.hideLowWaystone = true;
     s.junk.qualityGear = false;
     s.junk.uberStrict = true;
+    s.junk.showTieredGear = true; /* v3.5: Tier 5 boss drops stay protected even in the ultra-strict cut */
     s.cats.gold.show = false;
     s.cats.currency.size = 40;
     s.cats.waystone.size = 38;
@@ -2815,10 +2861,34 @@ function buildFilter(st){
   var cb = st.contentColors ? collectContentBlocks(st, info) : { hides: [], shows: [] };
   var c;
 
+  // ---- PRIORITY SHOW (v3.5): Unidentified Tier 5 -> Tier 4 -> quality gear -> crafting bases.
+  //      Every one of these sits above the HIDDEN marker, so first match wins protects them from
+  //      hideGear / hideRareGear / uberStrict. UnidentifiedItemTier is PoE 2 only and matches
+  //      unidentified drops ONLY; Rarity Rare Magic keeps Uniques and currency out of both blocks.
+  if (st.junk.showTieredGear){
+    var t5 = st.colorSafe ? CS_TIER[5] : null;
+    pushBlock(L, 'Show', 'Unidentified Tier 5 gear (Rare/Magic)', ['UnidentifiedItemTier >= 5','Rarity Rare Magic','Class == ' + q(GEAR_CLASSES)],
+      t5
+        ? ['SetFontSize 42','SetTextColor ' + t5.text,'SetBorderColor ' + t5.border,'SetBackgroundColor ' + t5.bg,'PlayAlertSound 3 300','PlayEffect ' + t5.effect,'MinimapIcon ' + t5.iconSize + ' ' + t5.iconColor + ' ' + t5.iconShape]
+        : ['SetFontSize 42','SetTextColor 0 240 190 255','SetBorderColor 0 240 190 255','SetBackgroundColor 0 55 30 255','PlayAlertSound 3 300','PlayEffect Blue','MinimapIcon 0 Blue Diamond']);
+    var t4vol = st.preset === 'uber' ? 150 : 200; /* v3.5: ultra-strict cut keeps Tier 4 audible but quieter */
+    var t4 = st.colorSafe ? CS_TIER[4] : null;
+    pushBlock(L, 'Show', 'Unidentified Tier 4 gear (Rare/Magic)', ['UnidentifiedItemTier >= 4','Rarity Rare Magic','Class == ' + q(GEAR_CLASSES)],
+      t4
+        ? ['SetFontSize 38','SetTextColor ' + t4.text,'SetBorderColor ' + t4.border,'SetBackgroundColor ' + t4.bg,'PlayAlertSound 2 ' + t4vol,'PlayEffect ' + t4.effect]
+        : ['SetFontSize 38','SetTextColor 255 235 120 255','SetBorderColor 220 200 40 255','SetBackgroundColor 45 40 0 230','PlayAlertSound 2 ' + t4vol,'PlayEffect Yellow']);
+  }
+
   // ---- PRIORITY SHOW: quality / socket gear highlight (must win over the junk-gear Hide) ----
   if (st.junk.qualityGear){
     pushBlock(L, 'Show', 'Normal / Magic gear with Quality 15%+', ['Rarity Normal Magic','Quality >= 15','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 170 170 170 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
     pushBlock(L, 'Show', 'Normal / Magic gear with 2+ sockets', ['Rarity Normal Magic','Sockets >= 2','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 120 190 255 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
+  }
+
+  // ---- PRIORITY SHOW (v3.5): crafting bases — quiet border, no sound / beam / icon ----
+  if (st.junk.showCraftBase){
+    pushBlock(L, 'Show', 'Crafting bases (ilvl 82+ Normal/Magic)', ['ItemLevel >= 82','Rarity Normal Magic','Class == ' + q(craftScopeList(st.craftBaseScope))],
+      ['SetFontSize 34','SetTextColor 235 235 245 255','SetBorderColor 200 200 220 255','SetBackgroundColor 20 24 34 210']);
   }
 
   // ---- ALL HIDE BLOCKS (first match wins -> every Hide above every Show) ----
@@ -2947,6 +3017,8 @@ try {
         if (saved.cats[id]) for (var k in base.cats[id]) if (saved.cats[id][k] !== undefined) base.cats[id][k] = saved.cats[id][k];
       }
       for (var jk in base.junk) if (saved.junk[jk] !== undefined) base.junk[jk] = !!saved.junk[jk];
+      /* v3.5: old v3.4 saves have no craftBaseScope key -> safe default 'jewelry'; invalid values too. */
+      base.craftBaseScope = sanitizeCraftScope(saved.craftBaseScope);
       base.contentColors = saved.contentColors !== undefined ? !!saved.contentColors : true;
       base.colorSafe = !!saved.colorSafe;
       base.contentSize = baseContentSize();
@@ -3168,6 +3240,8 @@ function renderPreview(){
 function renderJunk(){
   var boxes = $junk.querySelectorAll('input[data-junk]');
   for (var i=0;i<boxes.length;i++) boxes[i].checked = !!state.junk[boxes[i].getAttribute('data-junk')];
+  var sc = $junk.querySelector('select[data-craft-scope]');
+  if (sc) sc.value = sanitizeCraftScope(state.craftBaseScope);
 }
 
 function renderPresets(){
@@ -3598,6 +3672,14 @@ $cats.addEventListener('click', function(e){
 });
 
 $junk.addEventListener('change', function(e){
+  /* v3.5: crafting-base scope select (outside the checkbox label) */
+  if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-craft-scope')){
+    state.craftBaseScope = sanitizeCraftScope(e.target.value);
+    e.target.value = state.craftBaseScope;
+    saveState();
+    refreshOutput();
+    return;
+  }
   var k = e.target.getAttribute && e.target.getAttribute('data-junk');
   if (!k) return;
   state.junk[k] = !!e.target.checked;
@@ -3833,6 +3915,7 @@ window.__poe2Filter = {
       if (patch.colorSafe !== undefined) s.colorSafe = !!patch.colorSafe;
       if (patch.contentSize) for (var czk in patch.contentSize){ if (s.contentSize && s.contentSize[czk] !== undefined) s.contentSize[czk] = clampContentSize(patch.contentSize[czk]); }
       if (patch.junk) for (var k in patch.junk) s.junk[k] = !!patch.junk[k];
+      if (patch.craftBaseScope !== undefined) s.craftBaseScope = sanitizeCraftScope(patch.craftBaseScope);
       if (patch.price){
         if (patch.price.enabled !== undefined) s.price.enabled = !!patch.price.enabled;
         if (patch.price.hide !== undefined) s.price.hide = !!patch.price.hide;
