@@ -14,8 +14,10 @@
   // ------------------------------------------------------------------ i18n
   var I18N = {
     en: {
+      "meta-title": "Redact Bank Statement PDF — No Upload, Text Really Removed",
+      "meta-desc": "Redact bank statement PDF with no upload: auto-detect SSNs, EINs, credit cards, emails, phones, routing/account numbers, Korean 주민등록번호 and 계좌번호, and keep the last 4 digits with a manual box. Masked areas are flattened into the page pixels so the text cannot be copied or recovered. 100% client-side — no file upload, no sign-up.",
       "s3-1": "① Choose a PDF (0 bytes uploaded)",
-      "s3-2": "② Pick options",
+      "s3-2": "② Review the boxes",
       "s3-3": "③ Download instantly",
       "s3-badge": "🔒 No upload · runs in your browser",
       "eat-tag": "About this tool",
@@ -98,8 +100,10 @@
       'statusCleared': 'All boxes removed.'
     },
     ko: {
+      "meta-title": "PDF 개인정보 가리기 — 업로드 없이 브라우저에서, 글자까지 삭제",
+      "meta-desc": "계좌 거래내역서·청구서·계약서·신청서 PDF의 주민등록번호·계좌번호·사업자등록번호·카드번호·이메일·전화번호를 브라우저 안에서 자동으로 찾아 검게 가리고, 페이지 위에 상자를 그어 더 가린 뒤 글자층까지 지운 평탄화 PDF로 내려받습니다. 서버 업로드 0건, 가입 없음.",
       "s3-1": "① PDF 파일 선택(서버 전송 0건)",
-      "s3-2": "② 옵션 지정",
+      "s3-2": "② 상자 확인하기",
       "s3-3": "③ 즉시 다운로드",
       "s3-badge": "🔒 서버 업로드 0건 · 브라우저에서만 처리",
       "eat-tag": "운영 정보",
@@ -257,6 +261,9 @@
       btns[b].classList.toggle('active', on);
       btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    document.title = t('meta-title');
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t('meta-desc'));
     if (state.statusMode === 'summary' && state.pdfDoc) showSummaryStatus();
     else if (state.statusInfo && state.statusInfo.key) renderStatusInfo();
     updateDynamicTexts();
@@ -264,7 +271,19 @@
 
   function renderStatusInfo() {
     var s = state.statusInfo;
-    setStatusText(fmt(t(s.key), s.params || {}), s.kind || '');
+    var msg = fmt(t(s.key), s.params || {});
+    setStatusText(msg, s.kind || '');
+    /* 파일을 열기 전(작업 영역이 숨겨진 상태)의 오류는 드롭존 바로 아래에도 크게 보여 준다 */
+    setDropErr((s.kind === 'err' && $('workspace').hidden) ? msg : '');
+  }
+
+  function setDropErr(text) {
+    var el = $('dropErr');
+    if (!el) return;
+    if (text) {
+      el.textContent = text; el.hidden = false;
+      try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ }
+    } else { el.textContent = ''; el.hidden = true; }
   }
 
   function updateDynamicTexts() {
@@ -337,6 +356,7 @@
     if (!state.pdfDoc) return;
     var n = state.masks.length;
     state.statusMode = 'summary';
+    setDropErr('');
     if (n === 0) setStatusText(t('statusNoMatch'), 'warn');
     else setStatusText(fmt(t('statusReady'), { n: n, breakdown: buildBreakdown() }), 'ok');
   }
@@ -541,6 +561,7 @@
     $('workspace').hidden = true;
     $('dropCard').hidden = false;
     $('dropzone').classList.remove('dragover');
+    setDropErr('');
     var prog = $('progress');
     if (prog) prog.hidden = true;
     drag = null;
@@ -681,7 +702,13 @@
     state.busy = false;
     updateSummary();
     showSummaryStatus();
-    try { $('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { /* ignore */ }
+    try {
+      var ws = $('workspace');
+      var tb = document.querySelector('.topbar');
+      var off = (tb ? tb.getBoundingClientRect().height : 0) + 10;
+      var y = ws.getBoundingClientRect().top + window.pageYOffset - off;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    } catch (e2) { /* ignore */ }
   }
 
   // ------------------------------------------------------------------ export (flatten)
@@ -874,6 +901,7 @@
     state.statusMode = 'key';
     state.statusInfo = { key: '', kind: '', params: {} };
     setStatusText('', '');
+    setDropErr('');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
