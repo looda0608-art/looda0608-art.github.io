@@ -253,6 +253,8 @@ details.cat-fold[open]>summary{border-color:#3b5279;margin-bottom:12px}
 .snd-local:empty{display:none}
 .snd-local.is-on{color:#86efac}
 .snd-local.is-warn{color:#fcd34d}
+.snd-hint{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.45;overflow-wrap:anywhere}
+.snd-field[data-mode="default"] .snd-hint{display:none}
 .icon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sound-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.45}
 
@@ -1093,7 +1095,8 @@ window.PAGE_I18N = {
     'mode-custom': '커스텀 파일 (.mp3/.wav)',
     'f-sound-file': '사운드 파일명',
     'f-sound-pick': '파일 선택',
-    'f-sound-ph': '예: divine_drop.mp3',
+    'f-sound-ph': '예: a.mp3; b.mp3; c.mp3',
+    'f-sound-hint': '여러 개는 ; 또는 , 로 구분 — 예: a.mp3; b.mp3; c.mp3 → 랜덤 재생',
     'f-sound-local-on': '✓ 미리듣기 파일: {name}',
     'f-sound-tone-fallback': '로컬 파일이 없어 참고 톤으로 재생했습니다. [파일 선택]으로 파일을 고르면 실제 소리로 미리들을 수 있어요.',
     'f-sound-empty-fallback': '파일명을 입력하거나 [파일 선택]으로 파일을 골라 주세요.',
@@ -1398,7 +1401,8 @@ window.PAGE_I18N = {
     'mode-custom': 'Custom file (.mp3/.wav)',
     'f-sound-file': 'Sound file name',
     'f-sound-pick': 'Choose file',
-    'f-sound-ph': 'e.g. divine_drop.mp3',
+    'f-sound-ph': 'e.g. a.mp3; b.mp3; c.mp3',
+    'f-sound-hint': 'Separate multiple files with ; or , — e.g. a.mp3; b.mp3; c.mp3 → played at random',
     'f-sound-local-on': '✓ Preview file: {name}',
     'f-sound-tone-fallback': 'No local file selected, so a reference tone played. Press Choose file to preview the real audio.',
     'f-sound-empty-fallback': 'Type a file name or press Choose file first.',
@@ -2511,13 +2515,39 @@ function hexToRgb(hex){
 }
 function clampSize(n){ n = Math.round(Number(n)); if (isNaN(n)) n = 30; return Math.max(18, Math.min(45, n)); }
 function clampVol(n){ n = Math.round(Number(n)); if (isNaN(n)) n = 300; return Math.max(0, Math.min(300, n)); }
-function sanitizeSoundFile(name){
+var SOUND_EXT_RE = /\.(mp3|wav|ogg|flac|m4a|aac|opus|wem)$/i;
+function normalizeSoundName(name){
   var s = String(name == null ? '' : name);
-  s = s.replace(/^.*[\\\/]/, '');
-  s = s.replace(/[\u0000-\u001F\u007F"\\<>|:*?]/g, '');
+  s = s.replace(/\\/g, '/');
+  s = s.replace(/^.*\//, '');
+  s = s.replace(/[\u0000-\u001F\u007F"<>|:*?]/g, '');
   s = s.replace(/\s+/g, ' ').trim();
+  s = s.replace(SOUND_EXT_RE, function(m){ return m.toLowerCase(); });
   if (s.length > 64) s = s.slice(0, 64).trim();
   return s;
+}
+/* 사운드 파일명 여러 개를 ; , 줄바꿈으로 나눠 공백·빈 항목·중복을 정리한 배열로 돌려준다. */
+function parseSoundList(input){
+  var parts = String(input == null ? '' : input).split(/[;,\r\n]+/);
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++){
+    var n = normalizeSoundName(parts[i]);
+    if (!n) continue;
+    var key = n.toLowerCase();
+    if (seen[key]) continue;
+    seen[key] = true;
+    out.push(n);
+  }
+  return out;
+}
+function sanitizeSoundFile(name){
+  var arr = parseSoundList(name);
+  return arr.length ? arr[0] : '';
+}
+function soundAlertAction(list, vol){
+  var arr = (list && list.length && typeof list !== 'string') ? list : parseSoundList(list);
+  if (!arr.length) return '';
+  return 'CustomAlertSound "' + arr.join(';') + '" ' + vol;
 }
 function q(list){ return list.map(function(x){ return '"' + x + '"'; }).join(' '); }
 
@@ -2532,8 +2562,8 @@ function styleActions(c, soundOverride){
   if (ov){
     a.push('CustomAlertSound "' + ov + '" ' + vol);
   } else if (c.soundMode === 'custom'){
-    var fn = sanitizeSoundFile(c.customSound);
-    if (fn) a.push('CustomAlertSound "' + fn + '" ' + vol);
+    var fn = soundAlertAction(parseSoundList(c.customSound), vol);
+    if (fn) a.push(fn);
   } else if (c.sound && Number(c.sound) >= 1 && Number(c.sound) <= 16){
     a.push('PlayAlertSound ' + Math.round(Number(c.sound)) + ' ' + vol);
   }
@@ -2578,7 +2608,7 @@ function buildFilter(st){
     L.push('#  Price cut: OFF (price overlay not applied - drop-level tiers only)');
   }
   var hasCustom = false;
-  CATS.forEach(function(cid){ var cc = st.cats[cid]; if (cc && cc.show && cc.soundMode === 'custom' && sanitizeSoundFile(cc.customSound)) hasCustom = true; });
+  CATS.forEach(function(cid){ var cc = st.cats[cid]; if (cc && cc.show && cc.soundMode === 'custom' && parseSoundList(cc.customSound).length) hasCustom = true; });
   var wsCat = st.cats.waystone;
   if (wsCat && wsCat.show && wsCat.soundMode === 'custom' && (sanitizeSoundFile(wsCat.wsHighSound) || sanitizeSoundFile(wsCat.wsLowSound))) hasCustom = true;
   if (hasCustom) L.push('#  Custom sounds: put the CustomAlertSound files in this same folder');
@@ -2711,7 +2741,7 @@ try {
       for (var ci = 0; ci < CATS.length; ci++){
         var sc = base.cats[CATS[ci]];
         sc.soundMode = sc.soundMode === 'custom' ? 'custom' : 'default';
-        sc.customSound = sanitizeSoundFile(sc.customSound);
+        sc.customSound = parseSoundList(sc.customSound).join('; ');
         sc.volume = clampVol(sc.volume);
       }
       state = base;
@@ -2742,7 +2772,7 @@ var $junk = document.getElementById('junk');
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function canPreview(id, c){
-  if (c.soundMode === 'custom') return !!(localFiles[id] || sanitizeSoundFile(c.customSound));
+  if (c.soundMode === 'custom') return !!(localFiles[id] || parseSoundList(c.customSound).length);
   return !!c.sound;
 }
 function updatePreviewBtn(card, id){
@@ -2802,10 +2832,10 @@ function renderCats(){
       optionList(ICON_SHAPES, c.iconShape, function(v){ return T('shape.' + v) + ' (' + v + ')'; }) + '</select></label>';
 
     var mode = c.soundMode === 'custom' ? 'custom' : 'default';
-    var safeName = sanitizeSoundFile(c.customSound);
+    var soundNames = parseSoundList(c.customSound);
     var lf = localFiles[id];
     var volNow = clampVol(c.volume);
-    var canPv = mode === 'custom' ? !!(lf || safeName) : !!c.sound;
+    var canPv = mode === 'custom' ? !!(lf || soundNames.length) : !!c.sound;
     html += '<div class="fld wide snd-field" data-mode="' + mode + '"><span>' + esc(T('f-sound-mode')) + '</span><div class="sound-row snd-main">' +
       '<select data-k="soundMode" class="snd-mode" aria-label="' + esc(T('f-sound-mode')) + '">' +
       '<option value="default"' + (mode === 'default' ? ' selected' : '') + '>' + esc(T('mode-default')) + '</option>' +
@@ -2815,8 +2845,9 @@ function renderCats(){
       '<option value="0"' + (!c.sound ? ' selected' : '') + '>' + esc(T('opt-none')) + '</option>' +
       (function(){ var o=''; for (var n=1;n<=16;n++) o += '<option value="' + n + '"' + (Number(c.sound) === n ? ' selected' : '') + '>' + n + (window.Looda && Looda.lang() === 'en' ? ' (' : '번 (') + n + ')</option>'; return o; })() +
       '</select>' +
-      '<span class="snd-cus"><input type="text" class="snd-name" data-k="customSound" value="' + esc(c.customSound || '') + '" placeholder="' + esc(T('f-sound-ph')) + '" maxlength="80" autocomplete="off" spellcheck="false" aria-label="' + esc(T('f-sound-file')) + '"><label class="snd-pick' + (lf ? ' is-set' : '') + '">' + esc(T('f-sound-pick')) + '<input type="file" data-act="soundFile" accept=".mp3,.wav,.ogg,audio/*" aria-label="' + esc(T('f-sound-pick')) + '"></label></span>' +
+      '<span class="snd-cus"><input type="text" class="snd-name" data-k="customSound" value="' + esc(c.customSound || '') + '" placeholder="' + esc(T('f-sound-ph')) + '" maxlength="240" autocomplete="off" spellcheck="false" aria-label="' + esc(T('f-sound-file')) + '"><label class="snd-pick' + (lf ? ' is-set' : '') + '">' + esc(T('f-sound-pick')) + '<input type="file" data-act="soundFile" accept=".mp3,.wav,.ogg,audio/*" aria-label="' + esc(T('f-sound-pick')) + '"></label></span>' +
       '</div>' +
+      '<p class="snd-hint">' + esc(T('f-sound-hint')) + '</p>' +
       '<div class="sound-row snd-vol"><div class="size-row vol-row"><input type="range" min="0" max="300" step="10" data-k="volume" value="' + volNow + '" aria-label="' + esc(T('f-volume')) + '"><output data-out="vol">' + volNow + '</output></div>' +
       '<button type="button" class="snd-btn" data-act="preview"' + (canPv ? '' : ' disabled') + '>' + esc(T('f-preview')) + ' ▶</button></div>' +
       '<div class="snd-local" data-snd-info></div>' +
@@ -2859,7 +2890,8 @@ function renderPreview(){
     var snd = '';
     if (c.show){
       if (c.soundMode === 'custom'){
-        var fnp = sanitizeSoundFile(c.customSound);
+        var fns = parseSoundList(c.customSound);
+        var fnp = fns.join(' / ');
         if (id === 'waystone'){
           var wh = sanitizeSoundFile(c.wsHighSound), wl = sanitizeSoundFile(c.wsLowSound);
           if (wh || wl){
@@ -3154,7 +3186,7 @@ $cats.addEventListener('input', function(e){
     c.soundMode = el.value === 'custom' ? 'custom' : 'default';
     var fld = card.querySelector('.snd-field'); if (fld) fld.setAttribute('data-mode', c.soundMode);
     var lf = localFiles[id];
-    if (c.soundMode === 'custom' && lf && !sanitizeSoundFile(c.customSound)){
+    if (c.soundMode === 'custom' && lf && !parseSoundList(c.customSound).length){
       c.customSound = sanitizeSoundFile(lf.name);
       var ni = card.querySelector('[data-k="customSound"]'); if (ni) ni.value = c.customSound;
       setSndInfo(card, id, sndLocalOn(lf.name), 'is-on');
@@ -3176,6 +3208,18 @@ $cats.addEventListener('input', function(e){
   saveState();
   renderPreview();
   refreshOutput();
+});
+$cats.addEventListener('paste', function(e){
+  var el = e.target;
+  if (!el || !el.getAttribute || el.getAttribute('data-k') !== 'customSound') return;
+  var cd = e.clipboardData || window.clipboardData;
+  var txt = cd ? cd.getData('text') : '';
+  if (!txt || !/[\r\n]/.test(txt)) return;
+  e.preventDefault();
+  var start = el.selectionStart == null ? el.value.length : el.selectionStart;
+  var end = el.selectionEnd == null ? el.value.length : el.selectionEnd;
+  el.value = el.value.slice(0, start) + txt.replace(/[\r\n]+/g, '; ') + el.value.slice(end);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
 });
 $cats.addEventListener('change', function(e){
   var el = e.target;
@@ -3200,6 +3244,20 @@ $cats.addEventListener('change', function(e){
     setSndInfo(fcard, fid, sndLocalOn(f.name), 'is-on');
     updatePreviewBtn(fcard, fid);
     saveState(); renderPreview(); refreshOutput();
+    return;
+  }
+  if (el.getAttribute('data-k') === 'customSound'){
+    var ccard = el.closest ? el.closest('.cat') : null;
+    if (ccard){
+      var cid2 = ccard.getAttribute('data-cat'), cc2 = state.cats[cid2];
+      if (cc2){
+        var canon = parseSoundList(el.value).join('; ');
+        el.value = canon;
+        cc2.customSound = canon;
+        updatePreviewBtn(ccard, cid2);
+        saveState(); renderPreview(); refreshOutput();
+      }
+    }
     return;
   }
   if (el.getAttribute('data-k') === 'show'){
@@ -3231,7 +3289,7 @@ $cats.addEventListener('click', function(e){
     if (lf){
       playLocalFile(lf.url, vol);
       setSndInfo(card, id, sndLocalOn(lf.name), 'is-on');
-    } else if (sanitizeSoundFile(c.customSound)){
+    } else if (parseSoundList(c.customSound).length){
       playPreview(1, vol || 300);
       setSndInfo(card, id, T('f-sound-tone-fallback'), 'is-warn');
     } else {
@@ -3477,6 +3535,7 @@ window.__poe2Filter = {
   contentStyle: contentStyle,
   countContentBlocks: countContentBlocks,
   sanitize: sanitizeSoundFile,
+  sanitizeList: parseSoundList,
   applyPreset: applyPreset,
   refresh: refreshAll,
   refreshAll: refreshAll
