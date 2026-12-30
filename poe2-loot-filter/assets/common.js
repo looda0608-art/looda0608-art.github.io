@@ -28,7 +28,9 @@
     return 'en';
   }
 
-  var lang = fromUrl() || fromStore() || fromBrowser();
+  /* 기본 URL(/poe2-loot-filter/)은 항상 한국어 — <title>·본문 언어 일치(검색 색인 안전).
+     영어는 ?lang=en 이나 토글(저장값)일 때만. (2026-12-30 v3.58 <title> 점검에서 수정) */
+  var lang = fromUrl() || fromStore() || 'ko';
   var listeners = [];
 
   function t(key) {
