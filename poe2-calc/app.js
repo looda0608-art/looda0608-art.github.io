@@ -9,7 +9,6 @@
   var LANG = 'ko';
   var RATES = [], BY = {}, META = {}, BASE_EX = {};
   var OVER_KEY = 'poe2calc.rates.v1';
-  var LANG_KEY = 'poe2calc.lang.v1';
   var usingPreset = true;
   var simToken = 0;
 
@@ -769,6 +768,34 @@
     renderCraft();
   }
 
+  /* <title>·메타·canonical 도 본문 언어와 함께 맞춘다.
+     기본 URL(/poe2-calc/)은 한국어, ?lang=en 은 영어의 자기 canonical. */
+  var HEAD = {
+    ko: {
+      title: 'POE2 커런시 계산기 — 엑잘·디바인 환산·거래소 수수료·제작 기대비용 | Path of Exile 2',
+      desc: 'POE 2 커런시 계산기. 엑잘티드·신성한·카오스 오브를 포함한 보유 화폐 총액 환산, 화폐 거래소 매매 손익과 호가 괴리율 경고, 다단계 경유(A→B→C) 실수령액, 크래프팅 기대 시도·50/90/99% 비용과 완제품 직구 비교까지 한 화면에서 계산합니다. 1시간마다 시세 자동 갱신, 한국어·English.',
+      ogTitle: 'POE2 커런시·크래프팅 계산기 — 환산·거래소 손익·제작 기대비용',
+      ogDesc: '1시간마다 자동 갱신되는 거래소 실시간 시세 기준. 보유 화폐 총액, 거래소 호가 괴리율, 다단계 경유 실수령, 크래프팅 50/90/99% 비용과 직구 비교를 한 화면에서.',
+      canon: 'https://loodatools.com/poe2-calc/'
+    },
+    en: {
+      title: 'PoE 2 Currency & Crafting Calculator — Divine/Exalted, Exchange Fees & Crafting Cost | Path of Exile 2',
+      desc: 'Path of Exile 2 currency calculator: convert a stash of Exalted, Divine and Chaos Orbs, check Currency Exchange spreads and gold fees, compare multi-hop swaps, and weigh crafting expected cost (50/90/99%) against buying the finished item. Rates refresh hourly. English · 한국어.',
+      ogTitle: 'PoE 2 Currency & Crafting Calculator — Stash Value, Exchange Fees, Crafting Cost',
+      ogDesc: 'Live Currency Exchange rates refreshed hourly: stash value, exchange spread, multi-hop swaps, and crafting cost vs buying — all in one screen.',
+      canon: 'https://loodatools.com/poe2-calc/?lang=en'
+    }
+  };
+
+  function syncLangUrl() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (LANG === 'en') q.set('lang', 'en'); else q.delete('lang');
+      var s = q.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    } catch (e) { }
+  }
+
   function applyLang() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-ko]'), function (el) {
       var v = el.getAttribute('data-' + LANG);
@@ -777,7 +804,17 @@
     document.documentElement.lang = LANG;
     $('btnKo').classList.toggle('on', LANG === 'ko');
     $('btnEn').classList.toggle('on', LANG === 'en');
-    try { localStorage.setItem(LANG_KEY, LANG); } catch (e) { }
+    try {
+      var h = HEAD[LANG] || HEAD.ko;
+      document.title = h.title;
+      var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', h.desc);
+      var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', h.ogTitle);
+      var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', h.ogDesc);
+      var can = document.querySelector('link[rel="canonical"]'); if (can) can.setAttribute('href', h.canon);
+      var nx = document.getElementById('looda-next');
+      var pn = window.LOODA_PAGE && window.LOODA_PAGE.next;
+      if (nx && pn) nx.textContent = LANG === 'en' ? (pn.label_en || pn.label || 'Continue') : (pn.label || '다음 단계');
+    } catch (e) { }
     var meta = $('metaLine');
     if (meta) meta.textContent = tx(
       '시세 출처: poe2scout (게임 내 화폐 거래소 체결) · 골드 수수료: poe2db (2026-12-17 확인)',
@@ -902,21 +939,19 @@
       try { if (window.gtag) gtag('event', 'poe2_share', { tab: state.tab }); } catch (e) { }
     });
 
-    // language
-    $('btnKo').addEventListener('click', function () { if (LANG !== 'ko') { LANG = 'ko'; applyLang(); } });
-    $('btnEn').addEventListener('click', function () { if (LANG !== 'en') { LANG = 'en'; applyLang(); } });
+    // language — 토글하면 주소도 ?lang= 로 맞춘다(새로고침·공유해도 같은 언어)
+    $('btnKo').addEventListener('click', function () { if (LANG !== 'ko') { LANG = 'ko'; applyLang(); syncLangUrl(); } });
+    $('btnEn').addEventListener('click', function () { if (LANG !== 'en') { LANG = 'en'; applyLang(); syncLangUrl(); } });
   }
 
   /* ---------- boot ---------- */
   function init() {
-    // language: ?lang= > localStorage > browser
+    // language — URL 이 결정한다: /poe2-calc/ 는 항상 한국어, 영어는 ?lang=en 일 때만.
+    // (예전에는 navigator.language·localStorage 로 자동 전환돼, 한국어 <title>·canonical 페이지에
+    //  영어 H1·본문이 렌더되는 불일치가 있었다 → 기본 URL 콘텐츠를 한국어로 고정)
     var qs = new URLSearchParams(location.search);
     var qlang = (qs.get('lang') || '').toLowerCase();
-    var saved = null;
-    try { saved = localStorage.getItem(LANG_KEY); } catch (e) { }
-    if (qlang === 'ko' || qlang === 'en') LANG = qlang;
-    else if (saved === 'ko' || saved === 'en') LANG = saved;
-    else LANG = (navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en';
+    LANG = qlang === 'en' ? 'en' : 'ko';
 
     setRates(PRESET, false);
     wire();
