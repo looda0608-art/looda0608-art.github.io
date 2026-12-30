@@ -202,6 +202,19 @@ footer a{color:#a9d3f7;margin:0 4px}
 .faq h3:first-of-type{margin-top:6px}
 .faq p{margin:0;font-size:12.2px;line-height:1.65;color:#c9d4df}
 .faq b{color:#fff}
+
+.raidguide h2{font-size:14px;margin:0 0 5px;color:var(--acc2);letter-spacing:-.01em}
+.raidguide h3{font-size:12.8px;margin:10px 0 2px;color:#fff;line-height:1.45}
+.raidguide p,.raidguide li{font-size:12.2px;line-height:1.65;color:#c9d4df}
+.raidguide p{margin:0 0 6px}
+.raidguide ol{margin:0 0 6px;padding-left:18px}
+.raidguide ul{margin:0 0 6px;padding-left:17px}
+.raidguide li{margin-bottom:3px}
+.raidguide b{color:#fff}
+.raidguide table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 8px}
+.raidguide th,.raidguide td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;line-height:1.45}
+.raidguide th{background:#0b1117;color:var(--acc2);font-weight:800}
+.raidguide .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -301,6 +314,72 @@ footer a{color:#a9d3f7;margin:0 4px}
   </div>
 </div>
 
+<section class="card faq raidguide" id="how-it-works" aria-labelledby="howH">
+  <h2 id="howH">스펙컷 체커 원리 — 무엇을 검사하고 어떻게 판정하나</h2>
+  <p>와우 포에버(1.60.1) 공대원의 캐릭터 아이디(<b>이름 성</b>)를 한 줄에 한 명씩 넣으면, Battle.net API의 <b>마지막 로그아웃 스냅샷</b>에서 캐릭터 창 수치를 읽어 9직업 27특성 기준의 적중·숙련·방어숙련·강타 면역 합격/부족을 자동으로 판정합니다. 설치·로그인 없이 브라우저에서 바로 쓰고, 한 번에 최대 30명까지 검사합니다.</p>
+  <ol>
+    <li><b>이름 붙여넣기</b> — 1단계 칸에 공대원 <b>이름 성</b>을 한 줄에 한 명씩 넣습니다. 쉼표·세미콜론·탭·번호 매김·<b>이름-성</b> 형식을 허용하고, 뒤에 메모(예: 홍길동 성기사 탱)가 붙어도 첫 두 단어만 씁니다. 빈 줄과 중복은 자동으로 합칩니다.</li>
+    <li><b>기준컷 고르기</b> — 기본은 27특성 캡입니다. 공대 성향에 맞게 <b>커스텀 컷</b>으로 바꿀 수 있고, <b>[내 공대 컷 저장]</b>으로 이 브라우저에 저장해 다음에도 불러옵니다.</li>
+    <li><b>스펙컷 검사</b> — 캐릭터별로 Battle.net 스냅샷을 조회해(Battle.net API 프록시 경유, 응답 10분 캐시) 판정 카드를 만듭니다. 조회가 끝난 캐릭터는 필터 칩(전체·합격·부족·힐러·비공개·오류)으로 추려 봅니다.</li>
+    <li><b>결과 읽기</b> — 초록 <b>합격</b> · 빨강 <b>부족</b> · 주황 <b>초과(낭비)</b> 배지와 항목별 수치를 확인합니다. 탱커 방패 막기 기술 토글을 켜면 그 가정까지 반영됩니다.</li>
+    <li><b>공유</b> — <b>[디코·공대챗 복사]</b>로 부족·초과 요약을 클립보드에 복사해 디스코드나 공대 채팅에 붙입니다.</li>
+  </ol>
+  <p class="note">수치는 <b>장비 + 특성 + 종족 합산 총합</b>(캐릭터 창 적중률) 기준입니다. 예를 들어 마법사 화염의 장비 적중 11%에 정밀함 6%가 더해진 값이 캐릭터 창의 17%로 표시되고, 이 도구는 그 17%를 캡과 비교합니다.</p>
+</section>
+
+<section class="card faq raidguide" id="caps" aria-labelledby="capsH">
+  <h2 id="capsH">합격·부족 판정 기준 — 63레벨 보스 캡 정리</h2>
+  <div class="tblwrap"><table>
+    <thead><tr><th>항목</th><th>기본 캡</th><th>적용 대상과 비고</th></tr></thead>
+    <tbody>
+      <tr><td><b>근접·원거리 적중</b></td><td>8%</td><td>근접·원거리 특수 공격. 쌍수 특성은 근접 적중이 8%를 넘어도 쌍수 평타 최대 27%까지는 유효 구간으로 봅니다.</td></tr>
+      <tr><td><b>주문 적중</b></td><td>17%</td><td>주문 딜러와 하이브리드 특성의 보조 행(예: 성기사 보호·징벌의 신성 주문).</td></tr>
+      <tr><td><b>숙련</b></td><td>6.5%</td><td>수치 65(1% = 수치 10). 탱커는 6.5~14%를 유효 구간으로 보고, 14%를 넘는 초과분만 낭비로 표시합니다.</td></tr>
+      <tr><td><b>방어숙련</b></td><td>440</td><td>탱커. 440에서 63레벨 보스 치명타(5.6% − 0.04% × (방숙 − 300))가 0%가 됩니다.</td></tr>
+      <tr><td><b>강타 합산</b></td><td>102.4%</td><td>탱커. 빗맞힘(5% + 0.04% × (방숙 − 300)) + 회피 + 무기 막기 + 방패 막기 + 방패 막기 기술(+75% 또는 +30%).</td></tr>
+      <tr><td><b>쌍수 평타</b></td><td>27%</td><td>참고 표시만 하고 <b>합격을 막지 않습니다</b>(우선순위 낮음).</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>합격</b>은 그 특성의 필수 항목(모든 적중 행 + 탱커면 방어숙련·강타 + 숙련이 있는 특성이면 숙련)이 모두 캡 이상인 경우입니다. 캡을 넘긴 항목은 합격을 막지 않고 <b>초과(낭비)</b>로 표시하며, 부족 항목이 하나라도 있으면 부족 항목의 크기와 함께 <b>부족</b>으로 판정합니다.</p>
+  <ul>
+    <li><b>힐러 5특성</b>(성기사 신성 · 사제 수양/신성 · 주술사 복원 · 드루이드 회복)은 적중 컷이 없어 판정에서 제외하고 힐러로 분류합니다.</li>
+    <li><b>성기사 보호·드루이드 야성 곰</b>은 강타 102.4%에 원리상 도달하지 못하는 것으로 봅니다. 다른 항목을 다 채웠다면 <b>합격(강타 불가)</b>로 안내합니다.</li>
+    <li><b>곰은 무기 막기·방패 막기를 0으로 처리</b>합니다. API 값이 와도 합산하지 않습니다.</li>
+  </ul>
+</section>
+
+<section class="card faq raidguide" id="custom" aria-labelledby="customH">
+  <h2 id="customH">커스텀 컷·방패 막기 토글·저장 — 우리 공대 기준 만들기</h2>
+  <p><b>커스텀 컷</b>에서는 근접 적중·주문 적중·숙련·방어숙련·강타 합산의 다섯 항목 값을 직접 정합니다. 빈칸은 기본 캡을 쓰고, 항목 옆 체크를 끄면 그 항목은 판정과 낭비 계산에서 빠집니다.</p>
+  <ul>
+    <li><b>방패 막기 기술 토글</b> — 켜면 전사 방패 막기(+75%, 5초 지속 가정)와 성기사 신성한 방패(+30%)를 강타 합산에 포함합니다. 이 기술은 Battle.net API에 없어서 직접 켜고 끕니다.</li>
+    <li><b>저장·불러오기</b> — [내 공대 컷 저장]으로 저장하면 이 브라우저의 localStorage에만 남고, [불러오기]로 다시 적용합니다. [초기화]는 기본 27특성 캡으로 되돌립니다.</li>
+    <li><b>역할 선택</b> — 드루이드 야성은 API에서 표범·곰이 구분되지 않아 결과 카드에서 역할(표범 딜러 / 곰 탱커)을 고릅니다.</li>
+    <li><b>이름 규칙</b> — 한글·영문 1~12글자(첫 글자 + 뒤 0~11글자)까지 받고, 한 번에 최대 30명입니다. Enter는 줄바꿈, Ctrl+Enter는 조회입니다.</li>
+  </ul>
+</section>
+
+<section class="card faq raidguide" id="examples" aria-labelledby="examplesH">
+  <h2 id="examplesH">예시 — 판정이 어떻게 나오는지 (worked example)</h2>
+  <h3>예시 1. 분노 전사, 근접 적중 7.2% · 숙련 수치 65</h3>
+  <p>근접 적중 7.2% / 8% → <b>0.8% 부족</b>(적중도 8 부족)로 <b>부족</b> 판정입니다. 숙련은 수치 65 = 6.5%로 6.5% 캡에 정확히 맞아 통과입니다. 적중 8.4%라면 8%를 넘는 0.4%는 <b>초과 +0.4% (낭비)</b>로 표시되고 상태는 초과(낭비)가 됩니다(초과는 합격 그룹).</p>
+  <h3>예시 2. 방어 전사, 방어숙련 422 · 회피 14% · 무기 막기 13% · 방패 막기 22% · 방패 막기 기술 ON</h3>
+  <p>방어숙련 422 / 440 → <b>18 부족</b>, 보스 치명타는 5.6% − 0.04 × (422 − 300) = <b>0.72% 남음</b>. 강타 합산은 빗맞힘 5 + 4.88 = 9.88%에 14 + 13 + 22 + 75(방패 막기 기술)를 더해 <b>133.88% / 102.4%</b>로 넘지만, 방어숙련이 부족하므로 카드 상태는 <b>부족</b>입니다. 방어숙련을 440으로 올리면 빗맞힘 10.6%, 합산 134.6%, 치명타 0%로 모두 통과합니다.</p>
+  <h3>예시 3. 화염 마법사, 주문 적중 17%</h3>
+  <p>주문 적중 17% / 17% → 정확히 캡이라 <b>합격</b>입니다. API의 주문 적중이 특성(정밀함 +6%)을 포함한 캐릭터 창 값인지가 판정의 관건이며, 특성이 빠진 값으로 보이면 11% 전후가 찍혀 「부족」으로 나올 수 있습니다.</p>
+</section>
+
+<section class="card faq raidguide" id="disclaimer" aria-labelledby="discH">
+  <h2 id="discH">면책 및 주의사항 — 참고용 비공식 팬 도구</h2>
+  <ul>
+    <li><b>비공식 팬 도구</b>입니다. Blizzard Entertainment와 제휴하거나 보증받지 않았고, World of Warcraft 및 Warcraft는 Blizzard Entertainment, Inc.의 상표입니다. 공대 합격 여부를 대신 결정하는 공식 기준이 아니며, 판정 결과를 근거로 한 공대 편성·교체·제재 판단의 책임은 이용자(공대장)에게 있습니다.</li>
+    <li><b>API 스냅샷 한계</b> — 수치는 마지막 로그아웃 시점의 값이라 장비를 바꿔도 다시 접속·로그아웃하기 전에는 그대로입니다. 404(비공개)는 10레벨 미만, 아직 로그아웃 전, 이름 변경·삭제, 배틀넷 계정의 ‘커뮤니티 사이트 및 앱’ 꺼짐, 철자 오류 중 하나입니다. 2026-11-05 이전 로그아웃 스냅샷은 적중·방숙 필드가 비어 있을 수 있습니다.</li>
+    <li><b>판정표 비공개</b> — 블리자드가 포에버 보스 공격 판정표를 문서로 공개하지 않아, 캡 수치는 1.60.1 인게임 툴팁 표시값과 커뮤니티 정리를 바탕으로 합니다. 일부 사이트는 클래식 표(9/16/28%)를 가정하므로 수치가 다를 수 있고, 레이드 로그가 쌓이면 바뀔 수 있습니다.</li>
+    <li><b>조회 범위</b> — 지금은 한국 지역 캐릭터만 조회하며, 조회한 캐릭터 이름은 Battle.net API 호출을 위해 Cloudflare Worker 프록시로 전달되고 응답은 10분간 캐시됩니다. 공대 컷 저장값은 이 브라우저 localStorage에만 저장됩니다. 라이브 페이지에는 방문 통계 GA4와 광고 AdSense 스크립트가 있습니다.</li>
+    <li><b>특성·종족 보정</b> — 적중 값이 특성(예: 정밀함·암흑 마법 집중·해일의 집중)을 포함한 캐릭터 창 값이라는 전제입니다. 특성이 빠진 값이면 실제보다 부족하게 보일 수 있습니다.</li>
+  </ul>
+</section>
+
 <section class="card legal" id="legalCard" aria-label="출처와 한계">
   <p class="legal-line" id="legalLine">비공식 팬 도구 · Battle.net API 마지막 로그아웃 스냅샷 기준 · Blizzard Entertainment와 제휴·보증 관계 없음</p>
   <details id="apiDetails">
@@ -354,6 +433,18 @@ footer a{color:#a9d3f7;margin:0 4px}
   <div class="faqItem">
     <h3>Q5. 조회가 안 되거나 값이 실제와 다른 이유는 무엇인가요?</h3>
     <p>값은 Battle.net API의 <b>마지막 로그아웃 시점 스냅샷</b>이라, 장비를 바꿔도 다시 접속·로그아웃하기 전에는 그대로입니다. 404(비공개)로 나오면 10레벨 미만, 마지막 로그아웃 전, 이름 변경·삭제, 배틀넷 계정의 ‘커뮤니티 사이트 및 앱’ 꺼짐, 철자 오류 중 하나입니다. 지금은 한국 지역 캐릭터만 조회되며 응답은 10분간 캐시됩니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q6. 커스텀 컷은 어떻게 저장하고 다시 쓰나요?</h3>
+    <p>2단계에서 <b>커스텀 컷</b>을 눌러 다섯 항목(근접 적중·주문 적중·숙련·방어숙련·강타 합산)의 값을 넣고 <b>[내 공대 컷 저장]</b>을 누르면 이 브라우저의 localStorage에만 저장됩니다. 다음에 <b>[불러오기]</b>로 다시 적용하고, <b>[초기화]</b>는 기본 27특성 캡으로 되돌립니다. 빈칸은 기본 캡을 쓰고, 체크를 끈 항목은 판정에서 빠집니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q7. 탱커 방패 막기 기술 토글은 무엇인가요?</h3>
+    <p>전사 방패 막기(+75%, 5초 지속을 사용 가정)와 성기사 신성한 방패(+30%)는 Battle.net API 값에 없어서 토글로 직접 켜고 끕니다. 켜면 강타 합산에 더해지고, 끄면 그만큼 빠진 합산으로 판정합니다. 성기사 보호와 야성 곰은 토글과 무관하게 강타 102.4% 도달 불가로 안내합니다.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q8. 힐러나 비공개 캐릭터는 어떻게 표시되나요?</h3>
+    <p>힐러 5특성은 적중 컷이 없어 <b>힐러</b>로 분류하고 판정에서 제외합니다. 조회가 안 되는 캐릭터는 <b>비공개·오류</b> 필터에 모이며, 404 사유(10레벨 미만·로그아웃 전·이름 변경·커뮤니티 설정 꺼짐·철자 오류·지역 불일치)를 카드에 안내합니다.</p>
   </div>
 </section>
 <script type="application/ld+json">

@@ -215,6 +215,21 @@ footer a{color:#a9d3f7;margin:0 4px;display:inline-flex;align-items:center;paddi
   .rright{margin-left:0;text-align:left}
   .rchecks{font-size:11.6px}
 }
+
+.raidguide h2{font-size:15px;margin:0 0 5px;color:var(--acc2);letter-spacing:-.01em;line-height:1.35}
+.raidguide h3{font-size:13px;margin:12px 0 3px;color:#fff;line-height:1.45}
+.raidguide p,.raidguide li{font-size:12.8px;line-height:1.68;color:#c9d4df}
+.raidguide p{margin:0 0 7px}
+.raidguide ol{margin:0 0 7px;padding-left:19px}
+.raidguide ul{margin:0 0 7px;padding-left:18px}
+.raidguide li{margin-bottom:3px}
+.raidguide b{color:#fff}
+.raidguide code{font-size:11.5px;background:#0b1117;border:1px solid var(--line2);border-radius:5px;padding:0 4px}
+.raidguide table{width:100%;border-collapse:collapse;font-size:12.2px;margin:6px 0 9px}
+.raidguide th,.raidguide td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;line-height:1.45}
+.raidguide th{background:#0b1117;color:var(--acc2);font-weight:800}
+.raidguide .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.raidguide .formula{background:#0b1117;border:1px solid var(--line2);border-radius:11px;padding:9px 11px;font-size:12.6px;overflow-x:auto;line-height:1.7;margin:6px 0 8px;color:#dbe7f3}
 </style>
 <!-- DEPLOY BUILD (2026-12-30): GA4 + AdSense enabled (same IDs as the KR page); CONFIG.DEMO=false (live lookups); canonical /en/wow-forever-raid-check/. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
@@ -326,6 +341,149 @@ footer a{color:#a9d3f7;margin:0 4px;display:inline-flex;align-items:center;paddi
   </div>
 </div>
 
+<section class="card faq raidguide" id="how-it-works" aria-labelledby="howEnH">
+  <h2 id="howEnH">What the Hit Cap Calculator checks — and how it works</h2>
+  <p>The WoW Forever Hit Cap Calculator is a raid stat cap checker for World of Warcraft: Forever (1.60.1). Paste your raiders’ names as <b>First Last</b>, one per line, and it looks up each character’s <b>last-logout snapshot</b> from the Battle.net API, reads the character-sheet stats, and judges <b>hit, expertise, Defense and avoidance + block</b> against the caps for all 9 classes and 27 specs on a level 63 boss. It is free, needs no install or login, and checks up to 30 raiders at once.</p>
+  <ol>
+    <li><b>Paste names</b> — step 1 takes one <b>First Last</b> name per line. Commas, semicolons, tabs, numbering and <b>First-Last</b> are accepted, and notes after the first two words (for example <b>Alex Stormborn Warrior Tank</b>) are ignored. Blank lines are skipped and duplicates removed.</li>
+    <li><b>Pick requirements</b> — the default is the full 27-spec cap table; switch to <b>Custom requirements</b> to set your own numbers, or load requirements you saved earlier in this browser.</li>
+    <li><b>Check roster</b> — press <b>Check roster</b> (or Ctrl+Enter / Cmd+Enter on Mac). Each character is fetched through a Cloudflare Worker proxy to the Battle.net API (US or EU, chosen at the top) and cached for 10 minutes. Enter just adds a new line.</li>
+    <li><b>Read the cards</b> — green <b>Pass</b>, red <b>Under cap</b> and orange <b>Over cap (wasted)</b> badges show the verdict, with per-stat values and the gaps that matter. Use the filter chips (All · Pass · Under cap · Healer · Not found / errors).</li>
+    <li><b>Share the result</b> — <b>Copy summary for Discord</b> puts a short summary of the shortfalls and over-cap stats on your clipboard for raid chat or Discord.</li>
+  </ol>
+  <p class="note">Hit and expertise values are <b>character-sheet totals (gear + talents + racials)</b>, not gear alone. For example, a Fire Mage with 11% hit from gear and 6% from Precision shows 17% on the character sheet, and that 17% is what this tool compares with the 17% spell cap.</p>
+</section>
+
+<section class="card faq raidguide" id="formulas" aria-labelledby="formulaEnH">
+  <h2 id="formulaEnH">How the caps are computed (formulas)</h2>
+  <p>All calculations run in your browser from the numbers the Battle.net snapshot returns. Every cap below is for a level 60 character facing a <b>level 63 boss</b> in patch 1.60.1.</p>
+  <div class="formula">
+    Miss chance = 5% + 0.04% × (Defense − 300)<br>
+    Boss crit chance = 5.6% − 0.04% × (Defense − 300) → 0% at Defense 440<br>
+    Avoidance + block (uncrushable) = miss + dodge + parry + block + block-cooldown bonus ≥ 102.4%<br>
+    1% hit = 10 hit rating · 1% expertise = 10 expertise rating (6.5% = 65, 14% = 140) · talent hit is added in %
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Stat</th><th>Default cap</th><th>Who it applies to / notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Melee / ranged hit</b></td><td>8%</td><td>Melee and ranged special attacks. Dual-wield specs may go above 8%: everything up to the 27% white-hit cap still helps and is not flagged as wasted.</td></tr>
+      <tr><td><b>Spell hit</b></td><td>17%</td><td>Caster DPS, and the optional spell row on hybrid specs (Retribution and Protection Paladin, Enhancement Shaman).</td></tr>
+      <tr><td><b>Expertise</b></td><td>6.5%</td><td>65 rating. Tanks have a useful band from 6.5% up to <b>14%</b> (140 rating, removes boss parry); only expertise above 14% on a tank is flagged as wasted.</td></tr>
+      <tr><td><b>Defense</b></td><td>440</td><td>Tanks. At 440 the boss crit chance reaches 0%. Every point below 440 leaves 0.04% boss crit and removes 0.04% from the miss and avoidance numbers.</td></tr>
+      <tr><td><b>Avoidance + block</b></td><td>102.4%</td><td>Tanks. Miss + dodge + parry + block + Shield Block (+75%) or Holy Shield (+30%) when the toggle is on. The 102.4% figure already includes the 2.4% the boss takes away because it is 3 levels higher (0.6% each from miss, dodge, parry and block).</td></tr>
+      <tr><td><b>Dual-wield white hits</b></td><td>27%</td><td>Displayed for information only and never blocks a Pass.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Defense in the API snapshot is read as Defense skill (the same number you see on the character sheet). If the snapshot has no Defense value, the card says <b>Defense not in this snapshot</b> — log the character out and back in once to refresh it.</p>
+</section>
+
+<section class="card faq raidguide" id="spec-table" aria-labelledby="specEnH">
+  <h2 id="specEnH">The 27-spec caps at a glance — US and EU</h2>
+  <p>The same cap table is used for both regions; only the Battle.net namespace differs (US: <code>profile-forever-us</code>, EU: <code>profile-forever-eu</code>). Optional rows are shown for information and never cause an Under cap result.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Class</th><th>Spec</th><th>Role</th><th>Required checks</th><th>Expertise</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Warrior</td><td><b>Arms</b></td><td>Melee DPS</td><td>Melee hit 8%</td><td>6.5%</td><td>No hit talent — fill 8% from gear</td></tr>
+      <tr><td>Warrior</td><td><b>Fury</b></td><td>Melee DPS</td><td>Melee hit 8% · DW white-hit FYI 27%</td><td>6.5%</td><td>27% is off-hand white hits only, not required</td></tr>
+      <tr><td>Warrior</td><td><b>Protection</b></td><td>Tank</td><td>Melee 8% (threat) · Defense 440 · Avoidance+block 102.4%</td><td>6.5% (up to 14%)</td><td>Shield Block +75% toggle; 102.4% reachable</td></tr>
+      <tr><td>Paladin</td><td><b>Holy</b></td><td>Healer</td><td>Not checked</td><td>—</td><td>No hit cap</td></tr>
+      <tr><td>Paladin</td><td><b>Protection</b></td><td>Tank</td><td>Melee 8% · Spell 17% (optional) · Defense 440 · Avoidance+block 102.4%</td><td>6.5% (up to 14%)</td><td>Holy Shield +30%; 102.4% not reachable</td></tr>
+      <tr><td>Paladin</td><td><b>Retribution</b></td><td>Hybrid DPS</td><td>Melee 8% · Spell 17% (optional)</td><td>6.5%</td><td>Spell row is optional</td></tr>
+      <tr><td>Hunter</td><td><b>Beast Mastery</b></td><td>Ranged DPS</td><td>Ranged hit 8%</td><td>—</td><td>—</td></tr>
+      <tr><td>Hunter</td><td><b>Marksmanship</b></td><td>Ranged DPS</td><td>Ranged hit 8%</td><td>—</td><td>—</td></tr>
+      <tr><td>Hunter</td><td><b>Survival</b></td><td>Ranged DPS</td><td>Ranged hit 8%</td><td>—</td><td>—</td></tr>
+      <tr><td>Rogue</td><td><b>Assassination</b></td><td>Melee DPS</td><td>Melee hit 8% · DW white-hit FYI 27%</td><td>6.5%</td><td>27% is FYI only</td></tr>
+      <tr><td>Rogue</td><td><b>Combat</b></td><td>Melee DPS</td><td>Melee hit 8% · DW white-hit FYI 27%</td><td>6.5%</td><td>27% is FYI only</td></tr>
+      <tr><td>Rogue</td><td><b>Subtlety</b></td><td>Melee DPS</td><td>Melee hit 8% · DW white-hit FYI 27%</td><td>6.5%</td><td>27% is FYI only</td></tr>
+      <tr><td>Priest</td><td><b>Discipline</b></td><td>Healer</td><td>Not checked</td><td>—</td><td>No hit cap</td></tr>
+      <tr><td>Priest</td><td><b>Holy</b></td><td>Healer</td><td>Not checked</td><td>—</td><td>No hit cap</td></tr>
+      <tr><td>Priest</td><td><b>Shadow</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Shaman</td><td><b>Elemental</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Shaman</td><td><b>Enhancement</b></td><td>Hybrid DPS</td><td>Melee 8% · Spell 17% (optional)</td><td>6.5%</td><td>Spell row is optional</td></tr>
+      <tr><td>Shaman</td><td><b>Restoration</b></td><td>Healer</td><td>Not checked</td><td>—</td><td>No hit cap</td></tr>
+      <tr><td>Warlock</td><td><b>Affliction</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Warlock</td><td><b>Demonology</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Warlock</td><td><b>Destruction</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Mage</td><td><b>Arcane</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Mage</td><td><b>Fire</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Mage</td><td><b>Frost</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Druid</td><td><b>Balance</b></td><td>Caster DPS</td><td>Spell hit 17%</td><td>—</td><td>—</td></tr>
+      <tr><td>Druid</td><td><b>Feral</b></td><td>Melee DPS / Tank</td><td>Cat: Melee 8% · Bear: Melee 8% (threat) · Defense 440 · Avoidance+block 102.4%</td><td>6.5% (bear up to 14%)</td><td>Bear has no parry/block; 102.4% not reachable; role picked on the result card</td></tr>
+      <tr><td>Druid</td><td><b>Restoration</b></td><td>Healer</td><td>Not checked</td><td>—</td><td>No hit cap</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Healer specs (Holy Paladin, Discipline and Holy Priest, Restoration Shaman, Restoration Druid) have no hit cap and are listed as <b>Healer</b> instead of being judged. Protection Paladin and Feral Bear cannot reach 102.4% avoidance + block on the cap table; when their other checks pass the card reads <b>Pass (no crush immunity)</b>.</p>
+</section>
+
+<section class="card faq raidguide" id="verdicts" aria-labelledby="verdictEnH">
+  <h2 id="verdictEnH">How Pass, Under cap and Over cap are decided</h2>
+  <p><b>Pass</b> means every required check for that spec is at or above its cap: all hit rows for the spec, Defense 440 and avoidance + block 102.4% for tanks, and expertise where the spec has an expertise cap. The rules for the edges are simple:</p>
+  <ul>
+    <li><b>Small overshoot is fine.</b> Up to <b>+0.1%</b> over a cap is shown as “within tolerance” and counts as on target — this absorbs rounding in the API values.</li>
+    <li><b>Clearly over the cap is “Over cap (wasted)”.</b> The stat no longer helps, so the card shows how much is wasted (and the rating equivalent, % × 10). It is a warning, not a failure: the character stays in the Pass group.</li>
+    <li><b>Dual-wield exception.</b> For dual-wield specs, melee hit above 8% and up to 27% is treated as useful for off-hand white hits instead of wasted.</li>
+    <li><b>Tank expertise band.</b> Expertise from 6.5% to 14% counts as a valid range for tanks; only the part above 14% is flagged.</li>
+    <li><b>Under cap</b> is shown whenever any required check is short, with the size of the shortfall and the hit or expertise rating it represents (for example “−0.8% · 8 rating short”).</li>
+    <li><b>Optional rows and FYI rows</b> (the spell row on hybrid specs, the 27% dual-wield white hits) never create an Under cap verdict.</li>
+  </ul>
+  <p>The summary line at the top counts Pass, Under cap and not-found characters, and the filter chips let you isolate each group. A character below level 60 also gets a reminder that these caps assume level 60 against a level 63 boss.</p>
+</section>
+
+<section class="card faq raidguide" id="custom" aria-labelledby="customEnH">
+  <h2 id="customEnH">Custom requirements, the block-cooldown toggle and saved presets</h2>
+  <p><b>Custom requirements</b> lets a raid leader set five numbers: Melee / Ranged Hit % (default 8), Spell Hit % (17), Expertise % (6.5), Defense (440) and Avoidance + block % (102.4). Leave a field blank and the default cap is used; untick a stat and it is skipped completely — no pass/fail and no over-cap warning for it. If every box is unticked the card says so instead of guessing.</p>
+  <ul>
+    <li><b>Block-cooldown toggle</b> — “Assume block cooldowns are up” adds Warrior <b>Shield Block +75%</b> (5-second window, assumed active) or Paladin <b>Holy Shield +30%</b> to the avoidance + block total. The Battle.net API does not contain these cooldowns, so they are toggled by hand. Turn it off to see the number you have without the cooldown up.</li>
+    <li><b>Save, Load, Reset, Delete saved</b> — <b>Save requirements</b> stores the current custom set in this browser’s localStorage only; <b>Load</b> brings it back later, <b>Reset</b> returns to the default 27-spec caps, and <b>Delete saved</b> removes it.</li>
+    <li><b>Name format</b> — one character per line as <b>First Last</b>; 2–12 letters each, accents are fine. Commas, tabs and First-Last work; notes after the first two words are ignored; blank lines are removed and duplicates merged; the roster is capped at 30.</li>
+    <li><b>Region</b> — the US / EU switch at the top picks the Battle.net namespace. A character on the other region returns a 404 — switch the region and try again.</li>
+  </ul>
+</section>
+
+<section class="card faq raidguide" id="worked-example" aria-labelledby="workedEnH">
+  <h2 id="workedEnH">Worked example roster — how the numbers play out</h2>
+  <h3>1. Fury Warrior — melee hit 7.2%, expertise 65</h3>
+  <p>Melee hit 7.2 / 8% → <b>0.8% short</b> (8 hit rating short) and expertise 65 = 6.5% → on target. The card reads <b>Under cap (−0.8%)</b> and lists “Melee Hit 7.2/8% (−0.8%)”. With 8.4% melee hit the same warrior is in the useful dual-wield range (above 8%, below 27%), so the row is green and the card is a <b>Pass</b>.</p>
+  <h3>2. Protection Warrior — Defense 422, dodge 14%, parry 13%, block 22%, Shield Block ON</h3>
+  <p>Defense 422 / 440 → <b>18 short</b>; the boss still has 5.6% − 0.04 × (422 − 300) = <b>0.72% crit</b>. Avoidance + block = miss (5 + 4.88 = 9.88%) + 14 + 13 + 22 + 75 (Shield Block) = <b>133.88% / 102.4%</b>. Even though the avoidance total clears 102.4%, Defense is short, so the card reads <b>Under cap (Defense −18)</b>. At Defense 440 the miss chance becomes 10.6%, the total becomes 134.6% and boss crit drops to 0% — all checks pass. With the toggle OFF the same gear sits at 59.6% avoidance + block, 42.8% short.</p>
+  <h3>3. Fire Mage — spell hit 17% (or 11% if the talent is not in the API value)</h3>
+  <p>Spell hit 17 / 17% → exactly on cap, <b>Pass</b>. If the snapshot reports 11% because Precision (+6%) is not included in the API hit value, the card shows <b>Under cap (−6%)</b> and 60 spell hit rating short. The tool treats the API value as the character-sheet total; that assumption is described in the limitations below.</p>
+  <h3>4. Protection Paladin — Defense 440, avoidance + block 104%</h3>
+  <p>Defense passes and the avoidance total clears 102.4%, but Holy Shield (+30%) cannot make 102.4% reachable on the cap table for this spec. With every other check met the card reads <b>Pass (no crush immunity)</b> — a pass with a warning that the character relies on health and armor instead.</p>
+  <h3>5. Restoration Shaman</h3>
+  <p>Healer specs are not judged at all. The card is tagged <b>Healer</b> and moves under the Healer filter — there is no hit cap to meet, so gear should go to healing, mana and intellect instead.</p>
+</section>
+
+<section class="card faq raidguide" id="tips" aria-labelledby="tipsEnH">
+  <h2 id="tipsEnH">Reading the results — tips by class and spec</h2>
+  <ul>
+    <li><b>Mages (Arcane · Fire · Frost)</b> — Precision 3/3 adds +6% spell hit, so about 11% from gear reaches the 17% cap. A 12.5% character sheet already includes that talent, which means the gear part is about 6.5%.</li>
+    <li><b>Shadow Priest</b> — Shadow Focus 5/5 adds +5% (Shadow spells), so around 12% from gear is the target.</li>
+    <li><b>Warlocks (Affliction · Demonology · Destruction)</b> — Suppression 5/5 adds +5% to all hit, so 12% from gear is the usual line.</li>
+    <li><b>Elemental Shaman</b> — Tidal Focus +5% plus the spell-hit bonus from the Enhancement tree (+9%) adds up to +14%, leaving only 3% from gear for the 17% cap.</li>
+    <li><b>Enhancement Shaman</b> — one talent lifts both melee and spell hit; add the +9% spell-hit talent if you want to reach the spell cap as well.</li>
+    <li><b>Balance Druid</b> — Nature’s Edge 2/2 adds +4%, so 13% from gear reaches 17%.</li>
+    <li><b>Hunters (Beast Mastery · Marksmanship · Survival)</b> — Surefooted 3/3 adds +3%, so 5% from gear is enough for the 8% ranged cap.</li>
+    <li><b>Melee DPS with Precision (Rogues, Retribution, Enhancement)</b> — +3% from the talent leaves 5% from gear for the 8% melee cap; the 6.5% expertise cap is separate and still needs 65 rating.</li>
+    <li><b>Arms Warrior</b> — no hit talent, so fill the full 8% from gear. Dual-wield 27% is a low priority.</li>
+    <li><b>Tanks</b> — Defense 440 (crit immunity) comes first, then avoidance + block 102.4% with the block-cooldown toggle, then expertise up to 14% if the gear allows.</li>
+    <li><b>Healers</b> — no hit cap; the checker skips them so they can be filtered out of the roster review.</li>
+  </ul>
+</section>
+
+<section class="card faq raidguide" id="disclaimer" aria-labelledby="discEnH">
+  <h2 id="discEnH">Disclaimer &amp; limitations</h2>
+  <ul>
+    <li><b>Unofficial fan tool.</b> This site is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc. The checker is a reference aid for raid leaders; it does not decide who joins a raid, and any roster decision made from a result is the user’s responsibility.</li>
+    <li><b>Caps are not an official Blizzard table.</b> Blizzard has not published the Forever boss attack table. The 8% / 17% / 27% hit caps, Defense 440 and 102.4% avoidance + block come from the 1.60.1 in-game tooltip values and community work, and some sites still assume the Classic 9% / 16% / 28% table. Values may change as raid logs accumulate; talent numbers are from the 1.60.1 client (December 2026).</li>
+    <li><b>Last-logout snapshot.</b> Battle.net API <code>statistics</code> are a snapshot from the character’s last logout. Gear changes do not show until the character logs out again. Snapshots from before November 5, 2026 may have empty hit or Defense fields (shown as “No stats” / “not in this snapshot”).</li>
+    <li><b>API hit value assumption.</b> The API value for melee, ranged, spell and off-hand hit is treated as the character-sheet total (gear + talents + racials), and expertise as a percentage (10 = 1%). This has not been confirmed against in-game sheets for every spec yet — if a talent is missing from the API value, a spec can read as under cap.</li>
+    <li><b>Feral role.</b> The API does not distinguish Feral cat from bear, so the result card lets you pick the role. Bear is judged with parry and block at 0 and cannot reach 102.4%.</li>
+    <li><b>Lookup errors.</b> A 404 means the profile is not available: under level 10, not logged out yet, name changed or deleted, the Battle.net account setting “Community Sites and Apps” turned off, a typo, or the wrong region. Lookups go through a Cloudflare Worker proxy to the Battle.net API and are cached for 10 minutes. Only US and EU are covered here; the Korean version of this tool handles the Korean region.</li>
+    <li><b>Privacy.</b> Character names you enter are sent to that Cloudflare Worker and the Battle.net API to fetch the public profile snapshot. Saved requirements stay in this browser’s localStorage only. Live pages also load Google Analytics 4 (visit counts) and Google AdSense. See our <a href="/en/privacy/">Privacy Policy</a> and <a href="/en/terms/">Terms of Use</a> — nothing here is professional advice.</li>
+  </ul>
+</section>
+
 <section class="card legal" id="legalCard" aria-label="Sources and limits">
   <p class="legal-line" id="legalLine">Unofficial fan tool · Based on the Battle.net API last-logout snapshot · Not affiliated with or endorsed by Blizzard Entertainment</p>
   <details id="apiDetails">
@@ -380,6 +538,18 @@ footer a{color:#a9d3f7;margin:0 4px;display:inline-flex;align-items:center;paddi
     <h3>Q5. Why does a lookup fail, or show stats that don't match the game?</h3>
     <p>Values are a <b>snapshot from the character's last logout</b>, so they stay the same after a gear change until the character logs in and out again. <b>A 404 means the profile isn't available.</b> Common causes: under level 10, hasn't logged out yet, name changed or deleted, Battle.net account setting 'Community Sites and Apps' turned off, a typo, or the wrong region (US or EU). Responses are cached for 10 minutes.</p>
   </div>
+  <div class="faqItem">
+    <h3>Q6. What do “within tolerance” and “over cap (wasted)” mean?</h3>
+    <p>Up to <b>+0.1%</b> above a cap is treated as on target (“within tolerance”) to absorb rounding. Anything clearly above the cap is labelled <b>over cap (wasted)</b> with the excess and the rating it equals — it is a warning, not a fail, so the character stays in the Pass group. Dual-wield specs are exempt up to the 27% white-hit cap, and tanks keep expertise up to 14% as a useful band.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q7. What is the block-cooldown toggle and when should I turn it off?</h3>
+    <p>It adds Warrior Shield Block (+75%, assumed active for its 5-second window) or Paladin Holy Shield (+30%) to avoidance + block. The Battle.net API has no field for these cooldowns, so the toggle decides whether they are counted. Leave it on to see the best case with the cooldown up; turn it off to see whether the character is uncrushable without it.</p>
+  </div>
+  <div class="faqItem">
+    <h3>Q8. How do I switch between US and EU, and why is a lookup not found?</h3>
+    <p>The US / EU switch at the top of the page chooses which Battle.net namespace is queried (US <code>profile-forever-us</code>, EU <code>profile-forever-eu</code>). A 404 most often means the character is on the other region, or the profile is unavailable: under level 10, not yet logged out, name changed or deleted, the Battle.net account setting “Community Sites and Apps” turned off, or a typo. Results are cached for 10 minutes.</p>
+  </div>
 </section>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the WoW Forever Hit Cap Calculator?","acceptedAnswer":{"@type":"Answer","text":"It is a raid stat cap checker: paste your WoW: Forever (1.60.1) raiders' names as First Last, one per line, and it checks each one against hit, expertise, Defense and avoidance + block caps for all 9 classes and 27 specs, using the Battle.net API last-logout snapshot. It's free and works in any desktop or mobile browser — no install, no login."}},{"@type":"Question","name":"How do I use it?","acceptedAnswer":{"@type":"Answer","text":"1. Paste raider names into step 1 (First Last, one per line). 2. Pick requirements — default 27-spec caps or custom requirements. 3. Click Check roster (or press Ctrl+Enter). Enter adds a new line. 4. Read green Pass and red Under cap on the result cards. 5. Click Copy summary for Discord to share the results. You can check up to 30 raiders at once and switch between US and EU at the top."}},{"@type":"Question","name":"What format do character names need?","acceptedAnswer":{"@type":"Answer","text":"Use First Last, one character per line. First-Last works too, and extra notes like Alex Stormborn Warrior Tank are fine — only the first two words are used. Commas, semicolons, tabs and numbering (1. or -) are accepted; blank lines are skipped and duplicates removed. Names are 2–12 letters each; accented letters are fine."}},{"@type":"Question","name":"How are Pass and Under cap decided?","acceptedAnswer":{"@type":"Answer","text":"Against a level 63 boss: melee and ranged hit 8%, spell hit 17%, expertise 6.5% (tanks: up to 14% still helps), and for tanks Defense 440 (crit immunity) and avoidance + block 102.4% (uncrushable, with the block cooldown toggle applied). Hit and expertise are character-sheet totals (gear + talents + racials), not gear alone. Up to +0.1% over a cap counts as on target; values clearly above the cap are shown as over cap (wasted) and don't block a pass. Healers have no hit cap and are not checked. Save your requirements with Save requirements to reuse them in this browser."}},{"@type":"Question","name":"Why does a lookup fail, or show stats that don't match the game?","acceptedAnswer":{"@type":"Answer","text":"Values are a snapshot from the character's last logout, so they stay the same after a gear change until the character logs in and out again. A 404 means the profile isn't available. Common causes: under level 10, hasn't logged out yet, name changed or deleted, Battle.net account setting 'Community Sites and Apps' turned off, a typo, or the wrong region (US or EU). Responses are cached for 10 minutes."}}]}
@@ -392,7 +562,7 @@ footer a{color:#a9d3f7;margin:0 4px;display:inline-flex;align-items:center;paddi
 
 <footer>
   <span>© 2026 loodatools.com · Unofficial fan tool · Not affiliated with or endorsed by Blizzard Entertainment · World of Warcraft and Warcraft are trademarks of Blizzard Entertainment, Inc. · Saved requirements stay in this browser's localStorage only</span><br>
-  <a href="https://loodatools.com/en/">Home</a><a href="https://loodatools.com/about/">About</a><a href="https://loodatools.com/privacy/">Privacy</a><a href="https://loodatools.com/terms/">Terms</a><a href="https://loodatools.com/contact/">Contact</a><a href="https://loodatools.com/wow-forever-raid-check/" hreflang="ko" lang="ko">Korean version</a>
+  <a href="https://loodatools.com/en/">Home</a><a href="https://loodatools.com/en/about/">About</a><a href="https://loodatools.com/en/privacy/">Privacy</a><a href="https://loodatools.com/en/terms/">Terms</a><a href="https://loodatools.com/en/contact/">Contact</a><a href="https://loodatools.com/wow-forever-raid-check/" hreflang="ko" lang="ko">Korean version</a>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>

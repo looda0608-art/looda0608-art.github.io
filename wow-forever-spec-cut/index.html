@@ -143,6 +143,19 @@ footer a{margin:0 4px}
   .refrow{grid-template-columns:100px minmax(0,1fr)}
   .field input{font-size:16px;padding:10px 8px}
 }
+
+.guide h2{font-size:15.5px;font-weight:800;color:var(--acc2);margin:14px 0 8px;line-height:1.35}
+.guide h2:first-child{margin-top:0}
+.guide p,.guide li{font-size:13.4px;line-height:1.66;color:#cdd8e9}
+.guide ul,.guide ol{margin:0 0 8px;padding-left:18px}
+.guide ul{list-style:disc}
+.guide ol{list-style:decimal}
+.guide table{width:100%;border-collapse:collapse;font-size:12.4px;margin:8px 0}
+.guide th,.guide td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;line-height:1.45}
+.guide th{background:#0b1117;color:var(--acc2);font-weight:800}
+.guide td b{color:var(--acc2)}
+.guide .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.guide .faq q{color:var(--acc2);font-weight:800}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
@@ -269,11 +282,8 @@ footer a{margin:0 4px}
   </div>
 </details>
 
-<details class="card guide" aria-labelledby="howH" style="cursor:default">
-  <summary id="howH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
-    <span>공식과 읽는 법</span>
-    <span class="fold-lbl" style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500"><span class="f-open">펼치기 ▾</span><span class="f-close">접기 ▴</span></span>
-  </summary>
+<section class="card guide" id="how" aria-labelledby="howH">
+  <h2 id="howH">공식과 읽는 법 — 적중·숙련·방어숙련·강타 면역 계산 공식</h2>
   <div style="margin-top:10px">
     <div class="formula">
     빗맞힘 = 5% + 0.04% × (방어숙련 − 300)<br>
@@ -301,13 +311,10 @@ footer a{margin:0 4px}
     <li>숙련은 적중과 별개 — 빗나감을 줄이는 건 적중, 회피·무기 막기를 줄이는 건 숙련입니다.</li>
   </ul>
   </div>
-</details>
+</section>
 
-<details class="card guide" aria-labelledby="srcH" style="cursor:default">
-  <summary id="srcH" style="font-size:15.5px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:2px 0">
-    <span>값의 근거 (2026-12-28 확인)</span>
-    <span class="fold-lbl" style="font-size:12.5px;color:var(--muted,#94a3b8);font-weight:500"><span class="f-open">펼치기 ▾</span><span class="f-close">접기 ▴</span></span>
-  </summary>
+<section class="card guide" id="src" aria-labelledby="srcH">
+  <h2 id="srcH">값의 근거 (2026-12-28 확인)</h2>
   <div style="margin-top:10px">
     <ul class="src">
     <li>인게임 적중 툴팁 정리(2026-09-21): “8.00% melee, 17.00% spell against raid bosses”, 방어숙련 440 — <a href="https://wowforever.be/news/the-character-panel-now-explains-every-stat/" target="_blank" rel="noopener">wowforever.be</a></li>
@@ -321,7 +328,118 @@ footer a{margin:0 4px}
   </ul>
   <p class="note"><b>한계:</b> 블리자드가 포에버의 보스 공격 판정표를 문서로 공개하지 않아, 적중 캡과 판정표는 클라이언트 표시값과 커뮤니티 검증에 기댑니다. 레이드 로그가 쌓이면 수치가 바뀔 수 있습니다. 특성 수치는 2026-12-14 클라이언트 기준입니다.</p>
   </div>
-</details>
+</section>
+
+
+<section class="card guide" id="principle" aria-labelledby="principleH">
+  <h2 id="principleH">스펙 컷 판정 원리 — 무엇을 넣고 어떻게 판정하나</h2>
+  <p>와우 포에버(1.60.1)의 63레벨 레이드 보스를 기준으로, 고른 직업·특성이 <b>적중·숙련·방어숙련·강타 면역</b> 캡을 얼마나 채웠는지 판정하는 참고 도구입니다. 계산은 모두 브라우저 안에서 끝나며 입력값을 서버로 보내지 않습니다.</p>
+  <ol>
+    <li><b>직업·특성 선택</b> — 9직업 27특성 중 하나를 고릅니다. 드루이드 야성은 표범 딜러·곰 탱커 역할을 따로 고릅니다.</li>
+    <li><b>내 캐릭터 수치 입력</b> — 캐릭터 창에 보이는 숫자를 그대로 넣습니다. 적중률은 %, 숙련은 수치(10 = 1%), 탱커는 방어숙련·회피·무기 막기·방패 막기와 방패 막기 기술 토글을 씁니다.</li>
+    <li><b>교체 장비 적중률 입력</b> — 바꿀 장비를 꼈을 때의 적중률을 넣으면 교체 후 부족·초과를 함께 판정합니다.</li>
+    <li><b>결과 읽기</b> — 캡과 비교해 <b>부족 %</b>(빨강) 또는 <b>초과(낭비) %</b>(주황)를 보여 주고, 교체로 캡에 도달하는지 한 줄로 요약합니다.</li>
+  </ol>
+  <p><b>입력 기준 두 가지:</b> 「특성·종족 포함」은 캐릭터 창에 찍히는 최종 적중률(특성·종족 보정 포함)을 그대로 넣는 모드이고, 「장비만(특성 더하기)」는 장비 적중률만 넣고 아래에서 고른 특성·종족 보정을 도구가 더해 주는 모드입니다. 어느 쪽이든 판정은 장비 단독이 아니라 <b>캡과 같은 기준의 총합</b>으로 비교합니다.</p>
+  <p class="note">적중은 캡까지가 딜이고, 캡을 넘긴 %는 빗나감을 줄이지 못하므로 치명타·주문력 등 다른 능력치로 돌리는 편이 낫습니다.</p>
+</section>
+
+<section class="card guide" id="spec-table" aria-labelledby="specTableH">
+  <h2 id="specTableH">27특성 컷 상수 표 — 9직업 27특성 한눈에 보기</h2>
+  <p>각 특성에 적용되는 63레벨 보스 기준 캡, 적중을 올려 주는 특성 보정, 함께 챙길 숙련 목표입니다. 특성 적중은 최대 투자 기준이며 「장비만」 모드에서 선택해 더할 수 있습니다.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>직업</th><th>특성</th><th>역할</th><th>적중·탱커 컷</th><th>특성 보정</th><th>숙련 등</th></tr></thead>
+    <tbody>
+      <tr><td>전사</td><td><b>무기</b></td><td>근접 딜러</td><td>근접 8%</td><td>없음</td><td>숙련 6.5%</td></tr>
+      <tr><td>전사</td><td><b>분노</b></td><td>근접 딜러</td><td>근접 8% · 쌍수 평타 27%</td><td>쌍수 격노한 정밀함 +10%</td><td>숙련 6.5%</td></tr>
+      <tr><td>전사</td><td><b>방어</b></td><td>탱커</td><td>방숙 440 · 강타 102.4% (+위협 8%)</td><td>없음 (직감 = 방숙 +20)</td><td>숙련 6.5~14%</td></tr>
+      <tr><td>성기사</td><td><b>신성</b></td><td>힐러</td><td>없음 (힐러)</td><td>—</td><td>치유량·마나</td></tr>
+      <tr><td>성기사</td><td><b>보호</b></td><td>탱커</td><td>방숙 440 · 강타 도달 불가 · 근접 8% · 주문 17%</td><td>정밀함 +3% · 신의 정밀함 +8%</td><td>숙련 6.5%(최대 14%)</td></tr>
+      <tr><td>성기사</td><td><b>징벌</b></td><td>하이브리드 딜러</td><td>근접 8% · 주문 17%</td><td>정밀함 +3% · 신의 정밀함 +8%</td><td>숙련 6.5%</td></tr>
+      <tr><td>사냥꾼</td><td><b>야수</b></td><td>원거리 딜러</td><td>원거리 8%</td><td>침착함 +3%</td><td>—</td></tr>
+      <tr><td>사냥꾼</td><td><b>사격</b></td><td>원거리 딜러</td><td>원거리 8%</td><td>침착함 +3%</td><td>—</td></tr>
+      <tr><td>사냥꾼</td><td><b>생존</b></td><td>원거리 딜러</td><td>원거리 8%</td><td>침착함 +3%</td><td>—</td></tr>
+      <tr><td>도적</td><td><b>암살</b></td><td>근접 딜러</td><td>근접 8% · 쌍수 평타 27%</td><td>정밀함 +3%</td><td>숙련 6.5%</td></tr>
+      <tr><td>도적</td><td><b>전투</b></td><td>근접 딜러</td><td>근접 8% · 쌍수 평타 27%</td><td>정밀함 +3%</td><td>숙련 6.5%(무기 전문가 +2%)</td></tr>
+      <tr><td>도적</td><td><b>잠행</b></td><td>근접 딜러</td><td>근접 8% · 쌍수 평타 27%</td><td>정밀함 +3%</td><td>숙련 6.5%</td></tr>
+      <tr><td>사제</td><td><b>수양</b></td><td>힐러</td><td>없음 (힐러)</td><td>—</td><td>치유량·마나</td></tr>
+      <tr><td>사제</td><td><b>신성</b></td><td>힐러</td><td>없음 (힐러)</td><td>—</td><td>치유량·마나</td></tr>
+      <tr><td>사제</td><td><b>암흑</b></td><td>주문 딜러</td><td>주문 17%</td><td>암흑 마법 집중 +5%</td><td>—</td></tr>
+      <tr><td>주술사</td><td><b>정기</b></td><td>주문 딜러</td><td>주문 17%</td><td>해일의 집중 +5% · 소용돌이 +9%</td><td>—</td></tr>
+      <tr><td>주술사</td><td><b>고양</b></td><td>하이브리드 딜러</td><td>근접 8% · 주문 17%</td><td>해일의 집중 +5% · 소용돌이 +9%</td><td>숙련 6.5%</td></tr>
+      <tr><td>주술사</td><td><b>복원</b></td><td>힐러</td><td>없음 (힐러)</td><td>—</td><td>치유량·마나</td></tr>
+      <tr><td>흑마법사</td><td><b>고통</b></td><td>주문 딜러</td><td>주문 17%</td><td>억제 +5%</td><td>—</td></tr>
+      <tr><td>흑마법사</td><td><b>악마</b></td><td>주문 딜러</td><td>주문 17%</td><td>억제 +5%</td><td>—</td></tr>
+      <tr><td>흑마법사</td><td><b>파괴</b></td><td>주문 딜러</td><td>주문 17%</td><td>억제 +5%</td><td>—</td></tr>
+      <tr><td>마법사</td><td><b>비전</b></td><td>주문 딜러</td><td>주문 17%</td><td>정밀함 +6%</td><td>—</td></tr>
+      <tr><td>마법사</td><td><b>화염</b></td><td>주문 딜러</td><td>주문 17%</td><td>정밀함 +6%</td><td>—</td></tr>
+      <tr><td>마법사</td><td><b>냉기</b></td><td>주문 딜러</td><td>주문 17%</td><td>정밀함 +6%</td><td>—</td></tr>
+      <tr><td>드루이드</td><td><b>조화</b></td><td>주문 딜러</td><td>주문 17%</td><td>자연의 테두리 +4%</td><td>—</td></tr>
+      <tr><td>드루이드</td><td><b>야성</b></td><td>근접 딜러 / 탱커</td><td>표범 근접 8% · 곰 방숙 440/강타 도달 불가</td><td>자연의 테두리 +4%</td><td>숙련 6.5%(탱커 최대 14%)</td></tr>
+      <tr><td>드루이드</td><td><b>회복</b></td><td>힐러</td><td>없음 (힐러)</td><td>—</td><td>치유량·마나</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">힐러 5특성(성기사 신성 · 사제 수양/신성 · 주술사 복원 · 드루이드 회복)은 적중 컷이 없어 판정에서 제외합니다. 표의 수치는 1.60.1 클라이언트 표시값과 커뮤니티 정리를 바탕으로 한 참고값입니다.</p>
+</section>
+
+<section class="card guide" id="tips" aria-labelledby="tipsH">
+  <h2 id="tipsH">직업·특성 읽는 팁 — 장비로 몇 %를 채워야 하나</h2>
+  <ul>
+    <li><b>마법사(비전·화염·냉기)</b> — 정밀함 3/3(+6%)이 주문 적중에 붙으므로 장비로는 약 11%면 17% 캡에 닿습니다. 캐릭터 창 적중이 12.5%면 정밀함을 포함한 값이라 장비 몫은 6.5% 정도라는 뜻입니다.</li>
+    <li><b>사제 암흑</b> — 암흑 마법 집중 5/5가 +5%(암흑 주문 한정)라 장비 12% 전후가 만적중선입니다.</li>
+    <li><b>흑마법사(고통·악마·파괴)</b> — 억제 5/5(+5%, 모든 적중)로 장비 12%가 기준입니다.</li>
+    <li><b>주술사 정기</b> — 해일의 집중 +5%와 소용돌이치는 무기 +9%를 모두 찍으면 +14%라 장비 3%로 17% 캡에 닿습니다.</li>
+    <li><b>주술사 고양</b> — 해일의 집중 하나로 근접·주문 적중이 함께 오르고, 주문 캡까지 보려면 소용돌이치는 무기를 더합니다.</li>
+    <li><b>드루이드 조화</b> — 자연의 테두리 2/2(+4%)로 장비 13%면 만적중입니다.</li>
+    <li><b>사냥꾼(야수·사격·생존)</b> — 원거리 8% 캡에 침착함 3/3(+3%)이 붙어 장비 5%로 충분합니다.</li>
+    <li><b>근접 딜러(도적·징벌·고양 등)</b> — 정밀함 3/3(+3%)이 있으면 장비 5%로 근접 8% 캡. 숙련 6.5%(수치 65)는 적중과 별개로 따로 챙깁니다.</li>
+    <li><b>무기 전사</b> — 적중을 올려 주는 특성이 없어 장비로 8%를 직접 채웁니다. 쌍수 평타 27%는 낮은 우선순위입니다.</li>
+    <li><b>탱커</b> — 방어숙련 440(치명타 면역)이 먼저이고, 그다음이 강타 면역 102.4%, 숙련은 여유가 되면 최대 14%까지 올립니다.</li>
+  </ul>
+</section>
+
+<section class="card guide" id="example" aria-labelledby="exampleH">
+  <h2 id="exampleH">예시 — 탱커 강타 면역 102.4% 계산 (worked example)</h2>
+  <p>전사 방어 특성, 방어숙련 <b>440</b> · 회피 <b>14%</b> · 무기 막기 <b>13%</b> · 방패 막기 <b>22%</b>, 방패 막기 기술(+75%)을 켠 경우입니다.</p>
+  <div class="formula">
+    빗맞힘 = 5% + 0.04% × (440 − 300) = 5 + 5.6 = <b>10.6%</b><br>
+    보스 치명타 = 5.6% − 0.04% × (440 − 300) = <b>0%</b> (440에서 치명타 면역)<br>
+    강타 면역 합산 = 10.6 + 14 + 13 + 22 + 75(방패 막기 기술) = <b>134.6%</b> → 캡 102.4% 대비 <b>여유 +32.2%</b>
+  </div>
+  <p>같은 수치에서 방패 막기 기술을 끄면 합산은 10.6 + 14 + 13 + 22 = <b>59.6%</b>가 되어 <b>42.8% 부족</b>합니다. 방어숙련 440이면 방패 막기 기술이 켜진 5초 동안만 강타가 밀려나고, 기술이 꺼진 동안에는 보스 강타 15% 구간이 남는다는 뜻입니다.</p>
+  <p>다른 예로, 마법사 화염 특성에서 캐릭터 창 적중률이 12.5%라면 주문 캡 17%까지 <b>4.5% 부족</b>입니다. 정밀함 3/3(+6%)이 이미 포함된 값이므로 장비만으로 따지면 6.5%가 빠진 것과 같습니다.</p>
+</section>
+
+<section class="card guide" id="disclaimer" aria-labelledby="disclaimerH">
+  <h2 id="disclaimerH">면책 및 주의사항 — 참고 도구이며 블리자드 공식이 아닙니다</h2>
+  <ul>
+    <li><b>비공식 팬 제작 참고 도구</b>입니다. Blizzard Entertainment와 제휴하거나 보증받지 않았고, 월드 오브 워크래프트 및 Warcraft는 Blizzard Entertainment, Inc.의 상표입니다. 블리자드가 공식 발표한 판정표가 아닙니다.</li>
+    <li><b>판정표 비공개</b> — 블리자드는 포에버 63레벨 보스의 공격 판정표를 문서로 공개하지 않았습니다. 여기 적중 8/17/27%와 방어숙련 440·강타 102.4%는 1.60.1 인게임 툴팁 표시값과 커뮤니티 검증 정리를 바탕으로 한 값이고, 일부 사이트는 클래식 표(9/16/28%)를 가정합니다. 레이드 로그가 쌓이면 수치가 바뀔 수 있습니다.</li>
+    <li><b>특성 수치는 2026-12-14 클라이언트 기준</b>입니다. 패치로 특성 수치·캡이 바뀌면 이 도구도 달라질 수 있으니 최신 패치노트를 함께 확인하세요.</li>
+    <li><b>판단은 참고용</b> — 실제 레이드 생존·딜은 장비·문양·플레이·생존기 사용에 따라 달라집니다. 이 도구의 결과는 공대 합격 기준이나 개인 실력 평가가 아니며, 이를 근거로 한 장비 구매·교체의 최종 판단과 책임은 이용자에게 있습니다.</li>
+    <li><b>데이터 처리</b> — 입력한 수치는 브라우저 안에서만 계산되고 서버로 전송·저장하지 않습니다. 라이브 페이지에는 방문 통계 GA4(경로만 전송)와 광고 AdSense 스크립트가 있습니다.</li>
+  </ul>
+</section>
+
+<section class="card guide faq" id="faq" aria-labelledby="faqH">
+  <h2 id="faqH">자주 묻는 질문 (FAQ)</h2>
+  <h3>Q1. 적중 캡이 클래식의 9%·16%와 다른데 왜인가요?</h3>
+  <p>포에버(1.60.1)의 63레벨 보스 기준 인게임 툴팁은 근접·원거리 8%, 주문 17%로 표시됩니다. 클래식의 9%/16%와 다르기 때문에 이 도구는 1.60.1 표시값인 8/17/27%를 씁니다. 쌍수 평타 27%는 보조 무기 평타 한정이고 합격을 막지 않는 참고치입니다.</p>
+  <h3>Q2. 「특성·종족 포함」과 「장비만」 모드는 무엇이 다른가요?</h3>
+  <p>「특성·종족 포함」은 캐릭터 창에 보이는 최종 적중률을 그대로 넣는 모드입니다. 「장비만(특성 더하기)」는 장비 적중률만 넣으면 도구가 선택한 특성·종족 보정(예: 정밀함 +3%, 침착함 +3%)을 더해 판정합니다. 어느 쪽이든 캡과 같은 기준의 총합으로 비교합니다.</p>
+  <h3>Q3. 숙련 수치는 어떻게 넣나요?</h3>
+  <p>숙련 1% = 숙련 수치 10입니다. 근접 딜러 기준 6.5%는 수치 65(옛 표기 26점), 탱커 최대 목표 14%는 수치 140(56점)입니다. 숙련은 적중과 별개로, 빗나감은 적중이 줄이고 보스의 회피·무기 막기는 숙련이 줄입니다.</p>
+  <h3>Q4. 탱커 102.4%는 왜 방패 막기 기술을 켜야 하나요?</h3>
+  <p>보스가 3레벨 위라 네 방어 항목이 각각 0.6%씩(합계 2.4%) 깎이므로 캐릭터 창 기준 102.4%를 채워야 실제 100%가 됩니다. 전사 방패 막기(+75%, 5초)를 켜야 도달하는 경우가 많고, 기술이 꺼진 동안에는 강타 15% 구간이 남습니다. 토글로 켜고 끄며 두 경우를 모두 볼 수 있습니다.</p>
+  <h3>Q5. 성기사 보호와 곰은 강타를 못 막는다는데 무슨 뜻인가요?</h3>
+  <p>성기사 신성한 방패(+30%)나 곰(방패 막기·무기 막기 자체가 없음)은 102.4%에 원리상 닿지 못하는 것으로 판정표상 다룹니다. 실제로는 체력·방어도와 생존기로 버팁니다. 도구는 이 경우 「원리상 불가」 배지로 알려 주고, 합산이 102.4%를 넘으면 도달 불가 가정을 함께 표시합니다.</p>
+  <h3>Q6. 치유 특성은 왜 적중이 없나요?</h3>
+  <p>치유 전문화 5종은 적중 컷이 없습니다. 적중에 장비를 쓰지 말고 치유량·5초당 마나 회복·지능·정신력에 투자하라는 뜻으로 판정에서 제외합니다.</p>
+  <h3>Q7. 화면에 「초과(낭비)」가 뜨면 어떻게 해야 하나요?</h3>
+  <p>캡을 넘긴 %는 더 이상 딜·생존에 도움이 되지 않습니다. 적중·방어숙련·강타가 초과라면 그 장비를 치명타·주문력·체력 같은 다른 능력치로 바꾸는 것이 낫습니다. 다만 탱커 숙련의 14%까지와 쌍수 평타 27%까지는 초과해도 여전히 도움이 됩니다.</p>
+  <h3>Q8. 이 도구는 블리자드 공식인가요? 입력값이 전송되나요?</h3>
+  <p>아닙니다. 비공식 팬 도구이며 Blizzard Entertainment와 무관합니다. 입력한 수치는 브라우저 안에서만 계산되고 서버로 전송·저장하지 않습니다. 근거는 「값의 근거」 절과 각 출처 링크를 참고하세요.</p>
+</section>
 
 <!-- looda:recent -->
 <div class="lrec" id="looda-recent" data-looda-recent hidden></div>
