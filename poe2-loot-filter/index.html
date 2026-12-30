@@ -1151,7 +1151,7 @@ window.PAGE_I18N = {
     'j-rare': '레어 장비도 숨기기',
     'j-rare-d': 'Rare 등급 장비까지 숨깁니다(엔드게임 고속 파밍용). 고유는 유지됩니다.',
     'j-lowcur': '저가 커런시 숨기기',
-    'j-lowcur-d': '진화·확장의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.',
+    'j-lowcur-d': '진화·확장의 오브, 상위 확장·상위 진화의 오브, 하급 쥬얼러의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.',
     'j-lowway': '14티어 미만 웨이스트 숨기기',
     'j-lowway-d': 'WaystoneTier 14 이상만 크게 표시하고 13 이하는 숨깁니다.',
     'j-qual': '퀄리티·홈 장비 강조',
@@ -1250,7 +1250,7 @@ window.PAGE_I18N = {
     'ws-low-lbl': '1~13티어 경로석 → 파일명',
     'ws-snd-note': '예: 고티어 5highmaps.mp3 · 일반 4maps.mp3. 비워 두면 위 사운드 설정을 그대로 쓰고, 파일은 .filter와 같은 폴더에 넣어야 게임에서 재생됩니다.',
     'j-uber': '초고수 컷 — 언컷 보조 젬·저가 일반 커런시 숨김',
-    'j-uber-d': 'Uncut Support Gem과 엑잘티드·바알·제왕·연금술·챈스·장인의 오브를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.',
+    'j-uber-d': 'Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.',
     'q10': '콘텐츠별 색 분리와 색약(Color-safe) 모드는 어떻게 쓰나요?',
     'a10': '콘텐츠별 색 분리를 켜면 심연(초록)·환영(흰색)·의식(빨강)·균열(보라)·탐험(파랑)·혈통 젬(주황) 드롭을 색으로 나눠 <code>.filter</code> 블록과 미리보기에 함께 반영합니다. 1.0.1 게임 데이터에서 확인한 클래스·베이스 이름만 쓰며, 등급(고급·보통·저급)은 드롭 레벨·계열 기준입니다. 색약 모드를 켜면 빨강·초록·주황 대신 노랑·파랑·흰색·검정(고대비) 팔레트로 <code>.filter</code>와 미리보기 색이 한 번에 바뀝니다.',
     'eat-tag': '운영 정보',
@@ -1461,7 +1461,7 @@ window.PAGE_I18N = {
     'j-rare': 'Also hide Rare gear',
     'j-rare-d': 'Hides Rare-rarity equipment as well (for fast endgame farming). Uniques stay visible.',
     'j-lowcur': 'Hide low-value currency',
-    'j-lowcur-d': 'Hides low-value currency such as Transmutation/Augmentation Orbs, shards and Scrolls of Wisdom.',
+    'j-lowcur-d': 'Hides low-value currency such as Transmutation/Augmentation Orbs, Greater Orb of Augmentation/Transmutation, Lesser Jeweller\'s Orb, shards and Scrolls of Wisdom.',
     'j-lowway': 'Hide Waystones below Tier 14',
     'j-lowway-d': 'Shows WaystoneTier 14 and above large, hides Tier 1-13.',
     'j-qual': 'Highlight quality & socket gear',
@@ -1560,7 +1560,7 @@ window.PAGE_I18N = {
     'ws-low-lbl': 'Waystone Tier 1–13 → file name',
     'ws-snd-note': 'e.g. High 5highmaps.mp3 · Low 4maps.mp3. Leave blank to use the sound setting above; files must sit in the same folder as the .filter.',
     'j-uber': 'Ultra-strict cut — hide Uncut Support Gems & cheap regular currency',
-    'j-uber-d': 'Hides Uncut Support Gem and Exalted / Vaal / Regal / Orb of Alchemy / Orb of Chance / Artificer\'s Orb. Turning this on also ticks the four hide options above.',
+    'j-uber-d': 'Hides Uncut Support Gem and Exalted / Vaal / Regal / Orb of Alchemy / Artificer\'s Orb, Greater Regal Orb / Greater Jeweller\'s Orb and other cheap regular currency. Turning this on also ticks the four hide options above.',
     'q10': 'How do per-content colours and Color-safe mode work?',
     'a10': 'With per-content colours on, drops are coloured by content — Abyss (green), Delirium (white), Ritual (red), Breach (purple), Expedition (blue), Lineage gems (orange) — in both the <code>.filter</code> blocks and the preview. Only classes and base names verified from 1.0.1 game data are used, and tiers (High / Mid / Low) follow drop level and item family. Color-safe mode swaps red, green and orange for a yellow / blue / white / black high-contrast palette in the <code>.filter</code> and the preview at once.',
     'eat-tag': 'About this tool',
@@ -1960,8 +1960,12 @@ var COLOR_HEX    = {Red:'#ff4d4d',Green:'#4ade80',Blue:'#60a5fa',Brown:'#b07a4a'
 var GEAR_CLASSES = ['Amulets','Belts','Body Armours','Boots','Bows','Bucklers','Crest Shields','Crossbows','Daggers','Foci','Gloves','Helmets','One Hand Maces','One Hand Swords','Quarterstaves','Quivers','Rings','Sceptres','Spears','Staves','Talismans','Targes','Tower Shields','Traps','Two Hand Maces','Two Hand Swords','Wands'];
 
 var TOP_CURRENCY = ['Mirror of Kalandra','Divine Orb',"Hinekora's Lock",'Perfect Exalted Orb',"Perfect Jeweller's Orb",'Perfect Chaos Orb','Vaal Cultivation Orb','Fracturing Orb','Orb of Extraction','Orb of Annulment','Perfect Regal Orb','Greater Chaos Orb','Crystallised Corruption'];
-var CURRENCY_CORE = ['Exalted Orb','Greater Exalted Orb','Chaos Orb','Vaal Orb','Regal Orb','Greater Regal Orb','Orb of Alchemy','Orb of Chance',"Gemcutter's Prism","Artificer's Orb","Lesser Jeweller's Orb","Greater Jeweller's Orb",'Perfect Orb of Augmentation','Perfect Orb of Transmutation','Greater Orb of Augmentation','Greater Orb of Transmutation'];
-var CURRENCY_LOW = ['Scroll of Wisdom','Orb of Transmutation','Orb of Augmentation',"Armourer's Scrap","Blacksmith's Whetstone","Glassblower's Bauble",'Chance Shard','Alchemy Shard','Regal Shard',"Artificer's Shard",'Transmutation Shard',"Arcanist's Etcher"];
+/* v3.3: 세 부류를 2026-12-30 poe.ninja 실측값(div)으로 재정리 —
+   CORE  ≥ 0.012 div : Perfect Aug 0.168 · Chaos 0.075 · Perfect Transmutation 0.041 · Orb of Chance 0.028 · Greater Exalted 0.013 · Gemcutter's 0.012
+                      + (uber 에서 숨기는 ENTRY: Vaal 0.0099 · Greater Regal 0.0071 · Greater Jeweller's 0.0069 · Alchemy 0.0033 · Exalted 0.0028 · Regal 0.0022 · Artificer 0.0019)
+   LOW   < 0.0013 div : 스크롤·조각·진화/확장 오브 + **Greater Orb of Augmentation 0.00126 · Greater Orb of Transmutation 0.00052 · Lesser Jeweller's Orb 0.000096**(구 CORE 에서 옴) */
+var CURRENCY_CORE = ['Exalted Orb','Greater Exalted Orb','Chaos Orb','Vaal Orb','Regal Orb','Greater Regal Orb','Orb of Alchemy','Orb of Chance',"Gemcutter's Prism","Artificer's Orb","Greater Jeweller's Orb",'Perfect Orb of Augmentation','Perfect Orb of Transmutation'];
+var CURRENCY_LOW = ['Scroll of Wisdom','Orb of Transmutation','Orb of Augmentation',"Armourer's Scrap","Blacksmith's Whetstone","Glassblower's Bauble",'Chance Shard','Alchemy Shard','Regal Shard',"Artificer's Shard",'Transmutation Shard',"Arcanist's Etcher",'Greater Orb of Augmentation','Greater Orb of Transmutation',"Lesser Jeweller's Orb"];
 var UNCUT_GEMS = ['Uncut Skill Gem','Uncut Support Gem','Uncut Spirit Gem'];
 
 /* ------------------------------------------------------------------ *
@@ -2371,7 +2375,8 @@ var CS_CATS = {
   gold:     { text:'#A7B0C0', border:'#8A93A3', bg:'#12151C', effect:'None',   iconColor:'Grey' }
 };
 /* Regular-currency items hidden by the ultra-strict (Tier 7) cut */
-var CURRENCY_ENTRY = ['Exalted Orb','Orb of Alchemy','Orb of Chance','Regal Orb','Vaal Orb',"Artificer's Orb"];
+/* Regular-currency items hidden only by the ultra-strict (Tier 7) cut — v3.3: 실측 0.01 div 미만 core(Vaal·Greater Regal·Greater Jeweller's 포함). Orb of Chance(0.028 div)는 값이 있어 제외. */
+var CURRENCY_ENTRY = ['Exalted Orb','Orb of Alchemy','Regal Orb','Vaal Orb',"Artificer's Orb",'Greater Regal Orb',"Greater Jeweller's Orb"];
 
 var CATS = ['top','currency','waystone','uncut','unique','gold'];
 var CAT_META = {
@@ -2757,6 +2762,11 @@ function buildFilter(st){
     var stl = contentStyle(s.cid, s.tier, st.colorSafe, contentSizeOf(st, s.cid));
     pushBlock(L, 'Show', 'Content ' + s.cid + ' - ' + s.tier + ' (' + s.cls.join(' + ') + ')', contentConds(s.cls, s.bases), styleActions(stl));
   });
+
+  // 6c. v3.3 fallback — anything that matched nothing above used to fall through to the game's default (grey) label.
+  //     Class-only rules (no BaseType) are safe: runes/soul cores/idols/abyssal eyes are Class Augment, everything else stackable is Class Stackable Currency.
+  pushBlock(L, 'Show', 'Fallback - Augment class (runes, soul cores, idols, abyssal eyes)', ['Class == "Augment"'], ['SetFontSize 30','SetTextColor 96 165 250 255','SetBorderColor 59 130 246 255','SetBackgroundColor 13 27 42 255']);
+  pushBlock(L, 'Show', 'Fallback - other Stackable Currency (essences, artifacts, starlit ore, ...)', ['Class == "Stackable Currency"'], ['SetFontSize 26','SetTextColor 148 173 204 255','SetBorderColor 84 110 140 255','SetBackgroundColor 12 18 28 255']);
 
   L.push('# End of Looda PoE2 Loot Filter');
   return L.join('\n') + '\n';
