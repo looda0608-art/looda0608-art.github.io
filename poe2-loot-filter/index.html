@@ -848,6 +848,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <label class="junk-item"><input type="checkbox" data-junk="hideRareGear"><span><b data-i18n="j-rare">레어 장비도 숨기기</b><span data-i18n="j-rare-d">Rare 등급 장비까지 숨깁니다(엔드게임 고속 파밍용). 고유는 유지됩니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="hideLowCurrency"><span><b data-i18n="j-lowcur">저가 커런시 숨기기</b><span data-i18n="j-lowcur-d">진화·확장의 오브, 상위 확장·상위 진화의 오브, 하급 쥬얼러의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="hideLowWaystone"><span><b data-i18n="j-lowway">14티어 미만 웨이스트 숨기기</b><span data-i18n="j-lowway-d">WaystoneTier 14 이상만 크게 표시하고 13 이하는 숨깁니다.</span></span></label>
+      <label class="junk-item"><input type="checkbox" data-junk="hideFlask"><span><b data-i18n="j-flask">플라스크 숨기기 — 일반·매직 (퀄 10% 미만)</b><span data-i18n="j-flask-d">일반·매직 등급의 생명력·마나 플라스크 중 퀄리티 10% 미만만 숨깁니다. 고유 플라스크와 퀄리티 10% 이상 플라스크는 숨기지 않습니다. 모든 프리셋 기본 꺼짐입니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="qualityGear"><span><b data-i18n="j-qual">퀄리티·홈 장비 강조</b><span data-i18n="j-qual-d">일반·매직 장비 중 퀄리티 15% 이상 또는 홈 2개 이상을 눈에 띄게 표시합니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="showTieredGear"><span><b data-i18n="j-tier">4~5등급 미확인 장비 보호·강조</b><span data-i18n="j-tier-d">미확인(Unidentified) 장비 중 4·5등급 희귀·매직을 잡템 숨김보다 먼저 표시합니다. UnidentifiedItemTier 조건은 미확인 상태로 떨어진 드롭에만 작동하며, 이미 확인(감정)된 아이템에는 적용되지 않습니다.</span></span></label>
       <div class="junk-item junk-craft">
@@ -1221,7 +1222,7 @@ window.PAGE_I18N = {
     'cat.waystone.name': '웨이스트 (지도)',
     'cat.waystone.desc': '지도 입장에 쓰는 웨이스트. 14티어 이상 필터링 가능',
     'cat.uncut.name': '언컷 젬',
-    'cat.uncut.desc': '언컷 스킬·서포트·스피릿 젬',
+    'cat.uncut.desc': '언컷 스킬·서포트·스피릿 젬 · 19·20렙 언컷 스킬·정신력 젬은 자동 보호·강조',
     'cat.unique.name': '고유 (유니크)',
     'cat.unique.desc': '고유 등급 아이템 (Rarity Unique)',
     'cat.gold.name': '골드',
@@ -1239,7 +1240,7 @@ window.PAGE_I18N = {
     'sound-note': '※ 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤입니다. 커스텀 사운드는 파일명과 볼륨을 CustomAlertSound로 기록하며, 미리듣기는 [파일 선택]으로 고른 로컬 파일만 브라우저 안에서 재생합니다(업로드 없음).',
 
     'junk-h': '4. 잡템 숨기기 · 고급 설정',
-    'junk-sub': '캠페인에서는 숨김을 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 4~5등급 미확인 장비 보호는 매핑·엔드게임·초고수에서 기본으로 켜지고, 제작용 베이스는 모든 프리셋에서 기본 꺼짐입니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다.',
+    'junk-sub': '캠페인에서는 숨김을 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 4~5등급 미확인 장비 보호는 매핑·엔드게임·초고수에서 기본으로 켜지고, 제작용 베이스는 모든 프리셋에서 기본 꺼짐입니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다. 19·20렙 언컷 스킬·정신력 젬은 언컷 젬을 꺼도 항상 자동 보호·강조됩니다.',
     'j-gear': '잡템 숨기기 — 일반·매직 장비',
     'j-gear-d': 'Normal·Magic 등급 장비(무기·방어구·장신구)를 숨깁니다.',
     'j-rare': '레어 장비도 숨기기',
@@ -1248,6 +1249,8 @@ window.PAGE_I18N = {
     'j-lowcur-d': '진화·확장의 오브, 상위 확장·상위 진화의 오브, 하급 쥬얼러의 오브, 조각, 스크롤 등 저가 화폐를 숨깁니다.',
     'j-lowway': '14티어 미만 웨이스트 숨기기',
     'j-lowway-d': 'WaystoneTier 14 이상만 크게 표시하고 13 이하는 숨깁니다.',
+    'j-flask': '플라스크 숨기기 — 일반·매직 (퀄 10% 미만)',
+    'j-flask-d': '일반·매직 등급의 생명력·마나 플라스크 중 퀄리티 10% 미만만 숨깁니다. 고유 플라스크와 퀄리티 10% 이상 플라스크는 숨기지 않습니다. 모든 프리셋 기본 꺼짐입니다.',
     'j-qual': '퀄리티·홈 장비 강조',
     'j-qual-d': '일반·매직 장비 중 퀄리티 15% 이상 또는 홈 2개 이상을 눈에 띄게 표시합니다.',
 
@@ -1575,7 +1578,7 @@ window.PAGE_I18N = {
     'cat.waystone.name': 'Waystones (maps)',
     'cat.waystone.desc': 'Waystones used to open maps; can filter Tier 14+',
     'cat.uncut.name': 'Uncut gems',
-    'cat.uncut.desc': 'Uncut Skill, Support and Spirit Gems',
+    'cat.uncut.desc': 'Uncut Skill, Support and Spirit Gems · Lv.19-20 Uncut Skill & Spirit Gems are always protected & highlighted',
     'cat.unique.name': 'Unique items',
     'cat.unique.desc': 'Unique-rarity items (Rarity Unique)',
     'cat.gold.name': 'Gold',
@@ -1593,7 +1596,7 @@ window.PAGE_I18N = {
     'sound-note': 'Note: built-in Preview plays a reference tone synthesised by your browser. Custom sounds record the file name and volume as CustomAlertSound; Preview plays only the local file you chose, inside your browser (no upload).',
 
     'junk-h': '4. Junk filter · advanced',
-    'junk-sub': 'Leave the hides off during the campaign and switch them on one by one from mapping onward. Tier 4/5 unidentified gear protection is on by default in Mapping, Endgame and Ultra-strict; crafting bases are off by default in every preset. Every option uses verified PoE 2 1.0 classes and conditions only.',
+    'junk-sub': 'Leave the hides off during the campaign and switch them on one by one from mapping onward. Tier 4/5 unidentified gear protection is on by default in Mapping, Endgame and Ultra-strict; crafting bases are off by default in every preset. Every option uses verified PoE 2 1.0 classes and conditions only. Lv.19-20 Uncut Skill & Spirit Gems stay automatically protected and highlighted even when Uncut gems is off.',
     'j-gear': 'Hide junk — Normal & Magic gear',
     'j-gear-d': 'Hides Normal and Magic equipment (weapons, armour, jewellery).',
     'j-rare': 'Also hide Rare gear',
@@ -1602,6 +1605,8 @@ window.PAGE_I18N = {
     'j-lowcur-d': 'Hides low-value currency such as Transmutation/Augmentation Orbs, Greater Orb of Augmentation/Transmutation, Lesser Jeweller\'s Orb, shards and Scrolls of Wisdom.',
     'j-lowway': 'Hide Waystones below Tier 14',
     'j-lowway-d': 'Shows WaystoneTier 14 and above large, hides Tier 1-13.',
+    'j-flask': 'Hide flasks — Normal/Magic (Quality below 10%)',
+    'j-flask-d': 'Hides Normal and Magic Life and Mana Flasks below 10% Quality. Unique flasks and flasks with 10% or higher Quality are never hidden. Off by default in every preset.',
     'j-qual': 'Highlight quality & socket gear',
     'j-qual-d': 'Flags Normal and Magic gear with 15%+ quality or 2+ sockets so it stands out.',
 
@@ -2167,6 +2172,11 @@ var TOP_CURRENCY_NONDIVINE = TOP_CURRENCY.filter(function(x){ return x !== DIVIN
 var CURRENCY_CORE = ['Exalted Orb','Greater Exalted Orb','Chaos Orb','Vaal Orb','Regal Orb','Greater Regal Orb','Orb of Alchemy','Orb of Chance',"Gemcutter's Prism","Artificer's Orb","Greater Jeweller's Orb",'Perfect Orb of Augmentation','Perfect Orb of Transmutation'];
 var CURRENCY_LOW = ['Scroll of Wisdom','Orb of Transmutation','Orb of Augmentation',"Armourer's Scrap","Blacksmith's Whetstone","Glassblower's Bauble",'Chance Shard','Regal Shard',"Artificer's Shard",'Transmutation Shard',"Arcanist's Etcher",'Greater Orb of Augmentation','Greater Orb of Transmutation',"Lesser Jeweller's Orb"];
 var UNCUT_GEMS = ['Uncut Skill Gem','Uncut Support Gem','Uncut Spirit Gem'];
+/* v3.7: Lv.19 / Lv.20+ Uncut Skill & Spirit Gems — always-protected priority Show blocks above HIDDEN.
+   Grammar verified against NeverSink PoE2 1.0.3b: GemLevel >= 20 / GemLevel 19 + BaseType "Uncut Skill Gem" "Uncut Spirit Gem". */
+var UNCUT_LEVEL_BASES = ['Uncut Skill Gem','Uncut Spirit Gem'];
+/* v3.7: hideFlask option — Life/Mana Flasks (Normal/Magic, Quality < 10 only; uniques and Quality 10%+ stay visible) */
+var FLASK_CLASSES = ['Life Flasks','Mana Flasks'];
 
 /* ------------------------------------------------------------------ *
  *  Content-colour data and Color-safe palettes (added 2026-12-30)
@@ -2721,7 +2731,7 @@ function baseCats(){
   };
 }
 function baseJunk(){
-  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false, uberStrict:false, showTieredGear:false, showCraftBase:false, hideLowUnique:false };
+  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, hideFlask:false, qualityGear:false, uberStrict:false, showTieredGear:false, showCraftBase:false, hideLowUnique:false };
 }
 function makeState(preset){
   var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk(), craftBaseScope: 'jewelry', contentColors: true, colorSafe: false, contentSize: baseContentSize(), price: makePrice(preset || 'campaign') };
@@ -2995,6 +3005,19 @@ function buildFilter(st){
   var cb = st.contentColors ? collectContentBlocks(st, info) : { hides: [], shows: [] };
   var c;
 
+  // ---- PRIORITY SHOW (v3.7): Lv.19 / Lv.20+ Uncut Skill & Spirit Gems — always protected & highlighted.
+  //      They sit above the HIDDEN marker (first match wins), so they stay large even when the Uncut gems
+  //      category is off or uberStrict hides Uncut Support Gems. Grammar: NeverSink PoE2 1.0.3b
+  //      (GemLevel >= 20 / GemLevel 19 + BaseType "Uncut Skill Gem" "Uncut Spirit Gem").
+  var gem20 = st.colorSafe
+    ? ['SetFontSize 45','SetTextColor 255 230 0 255','SetBorderColor 255 255 255 255','SetBackgroundColor 0 0 0 255','PlayAlertSound 6 300','PlayEffect Yellow','MinimapIcon 0 Yellow Star']
+    : ['SetFontSize 45','SetTextColor 255 0 0 255','SetBorderColor 255 0 0 255','SetBackgroundColor 255 255 255 255','PlayAlertSound 6 300','PlayEffect Red','MinimapIcon 0 Red Star'];
+  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.20+ (always protected)', ['GemLevel >= 20','BaseType == ' + q(UNCUT_LEVEL_BASES)], gem20);
+  var gem19 = st.colorSafe
+    ? ['SetFontSize 42','SetTextColor 90 169 255 255','SetBorderColor 90 169 255 255','SetBackgroundColor 0 12 40 255','PlayAlertSound 2 300','PlayEffect Blue','MinimapIcon 1 Blue Triangle']
+    : ['SetFontSize 42','SetTextColor 20 240 240 255','SetBorderColor 20 240 240 255','SetBackgroundColor 6 0 60 255','PlayAlertSound 2 300','PlayEffect Cyan','MinimapIcon 1 Cyan Triangle'];
+  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.19 (always protected)', ['GemLevel 19','BaseType == ' + q(UNCUT_LEVEL_BASES)], gem19);
+
   // ---- PRIORITY SHOW (v3.5): Unidentified Tier 5 -> Tier 4 -> quality gear -> crafting bases.
   //      Every one of these sits above the HIDDEN marker, so first match wins protects them from
   //      hideGear / hideRareGear / uberStrict. UnidentifiedItemTier is PoE 2 only and matches
@@ -3029,7 +3052,7 @@ function buildFilter(st){
   var anyHide = cb.hides.length > 0 || uq.low.length > 0 ||
     !st.cats.top.show || !st.cats.divine.show || !st.cats.currency.show || !st.cats.waystone.show || st.junk.hideLowWaystone ||
     !st.cats.uncut.show || !st.cats.unique.show || !st.cats.gold.show ||
-    st.junk.hideLowCurrency || st.junk.uberStrict || st.junk.hideGear || st.junk.hideRareGear;
+    st.junk.hideLowCurrency || st.junk.uberStrict || st.junk.hideGear || st.junk.hideRareGear || st.junk.hideFlask;
   if (anyHide) L.push('# ===== HIDDEN (first match wins) =====');
   // H1: price-cut hides (opt-in)
   cb.hides.forEach(function(h){
@@ -3083,6 +3106,10 @@ function buildFilter(st){
   if (st.junk.hideGear || st.junk.hideRareGear){
     var rar = st.junk.hideRareGear ? 'Normal Magic Rare' : 'Normal Magic';
     pushBlock(L, 'Hide', 'Junk gear hidden (' + rar + ')', ['Rarity ' + rar,'Class == ' + q(GEAR_CLASSES)], hideActions());
+  }
+  /* v3.7: flasks — Normal/Magic only (Rarity Unique never matches), Quality < 10 only */
+  if (st.junk.hideFlask){
+    pushBlock(L, 'Hide', 'Flasks hidden (Normal Magic, Quality < 10)', ['Rarity Normal Magic','Class == ' + q(FLASK_CLASSES),'Quality < 10'], hideActions());
   }
 
   // ---- ALL SHOW BLOCKS ----
