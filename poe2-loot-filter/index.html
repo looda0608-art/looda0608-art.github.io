@@ -104,7 +104,7 @@
           "name": "FilterBlade(네버싱크)와 무엇이 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다."
+            "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 7분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다."
           }
         },
         {
@@ -323,6 +323,8 @@ details.cat-fold[open]>summary{border-color:#3b5279;margin-bottom:12px}
 .junk-craft .jc-label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;min-width:0}
 .jc-scope{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:12px;line-height:1.35;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0d1422;color:inherit}
 .jc-scope:focus-visible{outline:2px solid var(--blue,#5b93f7);outline-offset:1px}
+.ju-info{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted,#9fb0c9);border-left:2px solid #3b5279;padding:2px 0 2px 9px;overflow-wrap:anywhere}
+.ju-info.is-on{color:#dfeaff;border-left-color:#FFD84D}
 
 /* guide */
 .guide-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px;padding:11px 13px;background:#0b101b;border:1px solid var(--line);border-radius:12px}
@@ -856,6 +858,10 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
           <option value="all" data-i18n="j-craft-scope-all">전체 (장신구 + 방어구·무기)</option>
         </select>
       </div>
+      <div class="junk-item junk-unique">
+        <label class="jc-label"><input type="checkbox" data-junk="hideLowUnique"><span><b data-i18n="j-unique">저가 유니크 숨김 (베이스 단위 · 안전)</b><span data-i18n="j-unique-d">유니크 시세표에서 베이스별 최고가가 위 시세 컷의 「숨김 컷」보다 싼 베이스만 숨깁니다. 베이스 단위라 같은 베이스의 고가 유니크가 있으면 함께 표시됨 · 미확인 베이스는 항상 보호. 컷 이상인 고가 가능 베이스는 금테로 강조하고, 모든 프리셋에서 기본 꺼짐입니다(캠페인 사용 불가).</span></span></label>
+        <p class="ju-info" data-unique-info role="status" aria-live="polite"></p>
+      </div>
       <label class="junk-item junk-uber"><input type="checkbox" data-junk="uberStrict"><span><b data-i18n="j-uber">초고수 컷 — 언컷 보조 젬·저가 일반 커런시 숨김</b><span data-i18n="j-uber-d">Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.</span></span></label>
     </div>
   </section>
@@ -984,7 +990,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
           <tr><th scope="row" data-i18n="cmp-r1-k">UI 언어</th><td class="this" data-i18n="cmp-r1-a">완전 한국어(버튼·설명·프리셋) + 한·영 토글</td><td data-i18n="cmp-r1-b">영문 전용</td><td data-i18n="cmp-r1-c">한국어(편집기마다 번역 편차)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r2-k">첫 필터까지</th><td class="this" data-i18n="cmp-r2-a">프리셋 1번 클릭 → 다운로드, 약 10초</td><td data-i18n="cmp-r2-b">엄격도 선택 → Customize → Export 등 수 분</td><td data-i18n="cmp-r2-c">네버싱크 파일 가져오기 → 규칙 편집, 수 분</td></tr>
           <tr><th scope="row" data-i18n="cmp-r3-k">화면·로딩</th><td class="this" data-i18n="cmp-r3-a">바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩</td><td data-i18n="cmp-r3-b">편집 화면·로드 시뮬레이터 등 다단계 무거운 UI</td><td data-i18n="cmp-r3-c">대부분 정적 HTML 한 페이지</td></tr>
-          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 6분류 + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 7분류(디바인 오브 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
           <tr><th scope="row" data-i18n="cmp-r5-k">회원가입·계정</th><td class="this" data-i18n="cmp-r5-a">불필요(브라우저 localStorage에만 저장)</td><td data-i18n="cmp-r5-b">저장·동기화에 계정/로그인 필요</td><td data-i18n="cmp-r5-c">편집기마다 다름(로그인 저장 있는 곳도 있음)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r6-k">모바일</th><td class="this" data-i18n="cmp-r6-a">지원 — 같은 화면에서 탭으로 편집</td><td data-i18n="cmp-r6-b">데스크톱 권장</td><td data-i18n="cmp-r6-c">지원 편차</td></tr>
           <tr><th scope="row" data-i18n="cmp-r7-k">1.0 문법 검증</th><td class="this" data-i18n="cmp-r7-a">공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수</td><td data-i18n="cmp-r7-b">1.0 대응(방대한 룰셋, 작성자 업데이트)</td><td data-i18n="cmp-r7-c">작성자 관리에 따라 구버전 클래스 위험</td></tr>
@@ -999,7 +1005,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <h2 id="res-h" data-i18n="res-h">인기 필터, 어디가 불편했나 — 조사해서 바꾼 것</h2>
     <p class="sub" data-i18n="res-sub">2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.</p>
     <ul class="res">
-      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 6개 카테고리 카드 한 화면으로 정리했습니다.</li>
+      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 7개 카테고리 카드 한 화면으로 정리했습니다.</li>
       <li data-i18n-html="res2"><b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.</li>
       <li data-i18n-html="res3"><b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.</li>
       <li data-i18n-html="res4"><b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 공식 허용 범위(1~45)를 벗어나면 거부됩니다. → 이 툴은 공식 문서와 NeverSink 1.0.3b로 확인한 1.0 기준 목록만 출력하고, 프리셋 4종 전부를 자동 파서로 검수했습니다.</li>
@@ -1030,9 +1036,20 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     SetFontSize 18
     SetBackgroundColor 20 20 0 0
 
-Show # Top currency (Mirror, Divine, Perfect ...)
+Show # Top currency (Mirror, Hinekora)
     Class == "Stackable Currency"
-    BaseType == "Mirror of Kalandra" "Divine Orb" "Hinekora's Lock" ...
+    BaseType == "Mirror of Kalandra" "Hinekora's Lock"
+    SetFontSize 45
+    SetTextColor 255 224 102 255
+    SetBorderColor 255 138 0 255
+    SetBackgroundColor 58 26 0 255
+    PlayAlertSound 6 300
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+
+Show # Divine Orb
+    Class == "Stackable Currency"
+    BaseType == "Divine Orb"
     SetFontSize 45
     SetTextColor 255 224 102 255
     SetBorderColor 255 138 0 255
@@ -1085,7 +1102,7 @@ Show # Gold piles
     <p class="sub" data-i18n="faq-sub">한국어 클라이언트, 설치 경로, 오류 대처, FilterBlade 비교까지 한 번에 정리했습니다.</p>
     <div class="faq-item"><h3 data-i18n="q1">POE2 루팅 필터 생성기는 무료인가요?</h3><p data-i18n-html="a1">네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄집니다. 페이지에는 방문 통계용 GA4와 광고용 Google AdSense 스크립트가 있으며, 고른 설정과 파일 내용은 서버로 보내지 않습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q2">한국어(카카오게임즈) 클라이언트에서도 작동하나요?</h3><p data-i18n-html="a2">네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.</p></div>
-    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 7분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</h3><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</h3><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.3b 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></div>
     <div class="faq-item"><h3 data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</h3><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음은 기본 1~16번 또는 내 PC의 커스텀 파일(.mp3/.wav/.ogg → CustomAlertSound "파일명" 볼륨) 중에서 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤이고, 커스텀 파일 미리듣기는 파일 선택으로 고른 로컬 파일만 브라우저 안에서 재생하며 업로드하지 않습니다. 커스텀 사운드 파일은 Looda_POE2_Filter.filter와 같은 폴더에 두어야 게임에서 재생됩니다.</p></div>
@@ -1198,7 +1215,7 @@ window.PAGE_I18N = {
     'f-show': '표시',
     'opt-none': '없음',
     'cat.top.name': '최상위 커런시',
-    'cat.top.desc': '미러·디바인·히네코라의 자물쇠·퍼펙트 주얼러 등 최고가 화폐',
+    'cat.top.desc': '미러·히네코라의 자물쇠·퍼펙트 주얼러 등 최고가 화폐 (디바인 오브는 옆 카드에서 따로)',
     'cat.currency.name': '일반 커런시',
     'cat.currency.desc': '엑잘티드·카오스·바알·제왕·연금술 등 제작용 화폐',
     'cat.waystone.name': '웨이스트 (지도)',
@@ -1209,7 +1226,7 @@ window.PAGE_I18N = {
     'cat.unique.desc': '고유 등급 아이템 (Rarity Unique)',
     'cat.gold.name': '골드',
     'cat.gold.desc': '바닥에 떨어진 골드 더미 (BaseType Gold) — 기본은 무음·미니맵 아이콘 없음',
-    'pv.top': '디바인 오브',
+    'pv.top': '미러 오브 칼란드라',
     'pv.currency': '엑잘티드 오브',
     'pv.waystone': '웨이스톤 T15',
     'pv.uncut': '언컷 스킬 젬',
@@ -1254,7 +1271,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI 언어', 'cmp-r1-a': '완전 한국어(버튼·설명·프리셋) + 한·영 토글', 'cmp-r1-b': '영문 전용', 'cmp-r1-c': '한국어(편집기마다 번역 편차)',
     'cmp-r2-k': '첫 필터까지', 'cmp-r2-a': '프리셋 1번 클릭 → 다운로드, 약 10초', 'cmp-r2-b': '엄격도 선택 → Customize → Export 등 수 분', 'cmp-r2-c': '네버싱크 파일 가져오기 → 규칙 편집, 수 분',
     'cmp-r3-k': '화면·로딩', 'cmp-r3-a': '바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩', 'cmp-r3-b': '편집 화면·로드 시뮬레이터 등 다단계 무거운 UI', 'cmp-r3-c': '대부분 정적 HTML 한 페이지',
-    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 6분류 + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
+    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 7분류(디바인 오브 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
     'cmp-r5-k': '회원가입·계정', 'cmp-r5-a': '불필요(브라우저 localStorage에만 저장)', 'cmp-r5-b': '저장·동기화에 계정/로그인 필요', 'cmp-r5-c': '편집기마다 다름(로그인 저장 있는 곳도 있음)',
     'cmp-r6-k': '모바일', 'cmp-r6-a': '지원 — 같은 화면에서 탭으로 편집', 'cmp-r6-b': '데스크톱 권장', 'cmp-r6-c': '지원 편차',
     'cmp-r7-k': '1.0 문법 검증', 'cmp-r7-a': '공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수', 'cmp-r7-b': '1.0 대응(방대한 룰셋, 작성자 업데이트)', 'cmp-r7-c': '작성자 관리에 따라 구버전 클래스 위험',
@@ -1263,7 +1280,7 @@ window.PAGE_I18N = {
 
     'res-h': '인기 필터, 어디가 불편했나 — 조사해서 바꾼 것',
     'res-sub': '2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.',
-    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 6개 카테고리 카드 한 화면으로 정리했습니다.',
+    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 7개 카테고리 카드 한 화면으로 정리했습니다.',
     'res2': '<b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.',
     'res3': '<b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.',
     'res4': '<b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 공식 허용 범위(1~45)를 벗어나면 거부됩니다. → 이 툴은 공식 문서와 NeverSink 1.0.3b로 확인한 1.0 기준 목록만 출력하고, 프리셋 4종 전부를 자동 파서로 검수했습니다.',
@@ -1285,7 +1302,7 @@ window.PAGE_I18N = {
     'q2': '한국어(카카오게임즈) 클라이언트에서도 작동하나요?',
     'a2': '네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.',
     'q3': 'FilterBlade(네버싱크)와 무엇이 다른가요?',
-    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 6분류(최상위 커런시, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
+    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 7분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
     'q4': '필터 파일(.filter)은 어디에 넣나요?',
     'a4': 'PC 기준 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.',
     'q5': "게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?",
@@ -1442,6 +1459,21 @@ window.PAGE_I18N = {
     'j-craft-scope-jewelry': '장신구만 (목걸이·허리띠·반지)',
     'j-craft-scope-gear': '방어구·무기',
     'j-craft-scope-all': '전체 (장신구 + 방어구·무기)',
+    /* ---- v3.6: 저가 유니크 숨김 + 디바인 오브 분리 ---- */
+    'cat.divine.name': '디바인 오브 (Divine Orb)',
+    'cat.divine.desc': '디바인 오브만 따로 — 글자·테두리·배경색, 크기, 빛기둥, 미니맵 아이콘, 효과음을 최상위 화폐(미러·히네코라)와 독립적으로 바꿉니다.',
+    'pv.divine': '디바인 오브',
+    'j-unique': '저가 유니크 숨김 (베이스 단위 · 안전)',
+    'j-unique-d': '유니크 시세표에서 베이스별 최고가가 위 시세 컷의 「숨김 컷」보다 싼 베이스만 숨깁니다. 베이스 단위라 같은 베이스의 고가 유니크가 있으면 함께 표시됨 · 미확인 베이스는 항상 보호. 컷 이상인 고가 가능 베이스는 금테로 강조하고, 모든 프리셋에서 기본 꺼짐입니다(캠페인 사용 불가).',
+    'j-unique-campaign': '캠페인 프리셋에서는 저가 유니크 숨김을 쓸 수 없어요(안전).',
+    'j-unique-off': '꺼짐 — 켜면 숨김 컷({cut})보다 싼 유니크 베이스 {low}개를 숨기고, 고가 가능 베이스 {high}개를 금테로 강조해요. 미확인 베이스는 항상 보호됩니다.',
+    'j-unique-on': '적용 중 — 숨김 컷({cut}) 기준 저가 유니크 베이스 {low}개 숨김 · 고가 가능 베이스 {high}개 금테 강조 · 미확인 베이스는 항상 표시.',
+    'j-unique-disabled': '위 시세 컷이 꺼져 있어 유니크 숨김·강조를 적용하지 않아요. 「시세로 등급 자동 맞춤」을 켜면 적용돼요.',
+    'j-unique-nounique': '「고유 (유니크)」 카테고리가 꺼져 있어 유니크 숨김·강조를 적용하지 않아요 — 모든 유니크가 숨겨진 상태예요.',
+    'j-unique-stale': '유니크 시세표가 없거나 너무 오래돼서(기준 {h} 전) 지금은 숨기지 않아요 — 미확인 베이스처럼 항상 보호됩니다. 페이지를 새로고침하면 최신 시세를 받아요.',
+    'j-unique-old': '유니크 시세표가 24시간을 넘어 지금은 숨김이 자동으로 꺼졌어요 — 미확인 베이스처럼 항상 보호됩니다. 페이지를 새로고침하면 다시 켤 수 있어요.',
+    'j-unique-young': '새 리그 첫 7일 동안은 유니크 숨김이 자동으로 꺼져요 — 지금은 항상 보호됩니다.',
+    'j-unique-nocut': '숨김 컷이 비어 있어 유니크 숨김을 적용할 수 없어요. 위 시세 컷의 「숨김 컷」에 0보다 큰 값을 넣어 주세요.',
     'f-hub': '전체 도구', 'f-calc': 'POE2 커런시 계산기', 'f-craft': 'POE2 제작 가이드', 'f-d2r': '디아2R 계산기', 'f-about': '소개', 'f-privacy': '개인정보처리방침', 'f-terms': '이용약관', 'f-contact': '문의',
     'f-line': 'LoodaTools POE 2 루팅 필터 생성기 · 무료 · 브라우저에서만 생성, 업로드 없음',
     'cmp-r7-a': '공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수',
@@ -1537,7 +1569,7 @@ window.PAGE_I18N = {
     'f-show': 'Show',
     'opt-none': 'None',
     'cat.top.name': 'Top currency',
-    'cat.top.desc': 'Mirror of Kalandra, Divine Orb, Hinekora\'s Lock, Perfect Jeweller\'s Orb and other top-value currency',
+    'cat.top.desc': 'Mirror of Kalandra, Hinekora\'s Lock, Perfect Jeweller\'s Orb and other top-value currency (Divine Orb has its own card beside it)',
     'cat.currency.name': 'Regular currency',
     'cat.currency.desc': 'Exalted, Chaos, Vaal, Regal, Alchemy and other crafting currency',
     'cat.waystone.name': 'Waystones (maps)',
@@ -1548,7 +1580,7 @@ window.PAGE_I18N = {
     'cat.unique.desc': 'Unique-rarity items (Rarity Unique)',
     'cat.gold.name': 'Gold',
     'cat.gold.desc': 'Gold piles on the ground (BaseType Gold) — silent with no minimap icon by default',
-    'pv.top': 'Divine Orb',
+    'pv.top': 'Mirror of Kalandra',
     'pv.currency': 'Exalted Orb',
     'pv.waystone': 'Waystone T15',
     'pv.uncut': 'Uncut Skill Gem',
@@ -1593,7 +1625,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI language', 'cmp-r1-a': 'Korean-first UI (buttons, docs, presets) plus EN toggle', 'cmp-r1-b': 'English only', 'cmp-r1-c': 'Korean (translation quality varies)',
     'cmp-r2-k': 'Time to first filter', 'cmp-r2-a': 'One preset click → download, about 10 seconds', 'cmp-r2-b': 'Strictness → Customize → Export, several minutes', 'cmp-r2-c': 'Import NeverSink → edit rules, several minutes',
     'cmp-r3-k': 'Weight & loading', 'cmp-r3-a': 'Vanilla HTML/CSS/JS, zero external libraries, instant load', 'cmp-r3-b': 'Multi-screen heavy UI (customizer, loot simulator)', 'cmp-r3-c': 'Mostly static single-page HTML',
-    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '6 core categories + junk hiding + per-content colours & Color-safe: 3 colours, size, beam, icon, built-in or custom sound, two-tier Waystone sounds', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
+    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '7 core categories (Divine Orb has its own card) + junk hiding + per-content colours & Color-safe: 3 colours, size, beam, icon, built-in or custom sound, two-tier Waystone sounds', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
     'cmp-r5-k': 'Account needed', 'cmp-r5-a': 'No — settings stay in browser localStorage', 'cmp-r5-b': 'Account / login required to save and sync', 'cmp-r5-c': 'Varies (some require login to save)',
     'cmp-r6-k': 'Mobile', 'cmp-r6-a': 'Yes — edit by tap in the same screen', 'cmp-r6-b': 'Desktop recommended', 'cmp-r6-c': 'Varies',
     'cmp-r7-k': '1.0 grammar validation', 'cmp-r7-a': 'Matches official docs + NeverSink 1.0.3b lists; full automated parser check', 'cmp-r7-b': '1.0 ready (huge rule set maintained by the author)', 'cmp-r7-c': 'Risk of outdated class names depending on the maintainer',
@@ -1602,7 +1634,7 @@ window.PAGE_I18N = {
 
     'res-h': 'What is painful in popular filters — and what we changed',
     'res-sub': 'Research as of 2026-12-17: NeverSink\'s own public poll, Inven PoE 2 board, DCinside PoE 2 gallery, Korean Tistory install guides, PoE2Loot, poe2lootfilters and POE2GG guides.',
-    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with six category cards.',
+    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with seven category cards.',
     'res2': '<b>Editing filter code by hand in Notepad for three hours:</b> a Korean guide describes breaking colours just trying to change one sound. → Here you use colour pickers, sliders and a live drop preview.',
     'res3': '<b>High friction for sound changes:</b> changing one sound in FilterBlade means an account and Export steps. → Here you pick a built-in sound 1-16 or a custom sound file (CustomAlertSound), set volume, preview it and download instantly.',
     'res4': '<b>Old filters failing after the 1.0 syntax change:</b> in 1.0, Shields split into Tower Shields, Crest Shields and Targes, Currency became Stackable Currency, and SetFontSize outside the official range (1-45) is rejected. → This tool emits only 1.0 names verified against the official docs and NeverSink 1.0.3b, and all four presets are checked by an automated parser.',
@@ -1624,7 +1656,7 @@ window.PAGE_I18N = {
     'q2': 'Does it work on the Korean (Kakao Games) client?',
     'a2': 'Yes. The PoE 2 filter engine matches items by English internal names (Class, BaseType, Rarity) regardless of client language. The UI is Korean while the file syntax stays official English, so Korean item names are still shown on screen in the Kakao Games client.',
     'q3': 'How is this different from FilterBlade (NeverSink)?',
-    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only six core categories (top currency, regular currency, Waystones, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
+    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only seven core categories (top currency, Divine Orb, regular currency, Waystones, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
     'q4': 'Where do I put the .filter file?',
     'a4': 'On PC, put Looda_POE2_Filter.filter into <code>Documents\\My Games\\Path of Exile 2\\</code>. If OneDrive moved your Documents, it may be <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>; the surest way is to click the folder icon next to Item Filter in ESC → Options → Game and drop the file into the folder that opens.',
     'q5': 'What if the game says "Failed to load item filter"?',
@@ -1781,6 +1813,21 @@ window.PAGE_I18N = {
     'j-craft-scope-jewelry': 'Jewellery only (Amulets, Belts, Rings)',
     'j-craft-scope-gear': 'Armour & weapons',
     'j-craft-scope-all': 'All gear (jewellery + armour & weapons)',
+    /* ---- v3.6: low-value unique hide + separate Divine Orb ---- */
+    'cat.divine.name': 'Divine Orb',
+    'cat.divine.desc': 'Divine Orb on its own — text, border and background colour, size, beam, minimap icon and sound, edited independently from the other top currency (Mirror, Hinekora…).',
+    'pv.divine': 'Divine Orb',
+    'j-unique': 'Hide low-value uniques (per base · safe)',
+    'j-unique-d': 'Hides only unique base types whose most expensive unique is below the Hide cut in the price section above. Filtering is per base type, so a base that also has a valuable unique stays visible with it · unknown base types are always protected. Bases at or above the cut are highlighted with a gold border. Off by default in every preset (not available in Campaign).',
+    'j-unique-campaign': 'Low-value unique hiding cannot be used in the Campaign preset (kept safe).',
+    'j-unique-off': 'Off — turning it on hides {low} unique base types below the Hide cut ({cut}) and highlights {high} high-value-capable base types with a gold border. Unknown base types are always protected.',
+    'j-unique-on': 'Active — at the Hide cut ({cut}): hiding {low} low-value unique base types · highlighting {high} high-value-capable base types with a gold border · unknown base types are always shown.',
+    'j-unique-disabled': 'The price cut above is off, so unique hiding/highlighting is not applied. Turn on the price tiering toggle to enable it.',
+    'j-unique-nounique': 'The Unique items category is off, so unique hiding/highlighting is not applied — all uniques are hidden already.',
+    'j-unique-stale': 'The unique price table is missing or too old ({h} ago), so nothing is hidden for now — these bases are protected like unknown ones. Refresh the page to fetch the latest prices.',
+    'j-unique-old': 'The unique price table is older than 24 hours, so hiding is switched off automatically — these bases are protected like unknown ones. Refresh the page to enable it again.',
+    'j-unique-young': 'Hiding is switched off during the first 7 days of a new league — all bases stay protected for now.',
+    'j-unique-nocut': 'The Hide cut is empty, so unique hiding cannot be applied. Enter a value above 0 in the Hide cut above.',
     'f-hub': 'All tools', 'f-calc': 'PoE 2 currency calculator', 'f-craft': 'PoE 2 crafting guide', 'f-d2r': 'D2R calculator', 'f-about': 'About', 'f-privacy': 'Privacy', 'f-terms': 'Terms', 'f-contact': 'Contact',
     'f-line': 'LoodaTools PoE 2 Loot Filter Generator · free · generated in your browser, nothing uploaded',
     'cmp-r7-a': 'Official docs + NeverSink 1.0.3b lists; full automated parser check',
@@ -2079,6 +2126,12 @@ window.__FILTER_PRICES_LEAGUE__ = window.__FILTER_PRICES__.league;
 window.__FILTER_ITEM_KO__ = {"Adaptive Alloy":"적응형 합금","Adaptive Catalyst":"적응형 기폭제","Ahn's Citadel":"안의 성채","Aldur's Saga":"알두르의 영웅담","Altered Collarbone":"뒤바뀐 빗장뼈","Ancient Collarbone":"고대 빗장뼈","Ancient Jawbone":"고대 턱뼈","Ancient Rib":"고대 갈비뼈","Breach Splinter":"균열 파편","Breachstone":"균열석","Carapace Catalyst":"갑각 기폭제","Celestial Alloy":"천공의 합금","Chayula's Catalyst":"차율라의 기폭제","Concentrated Liquid Isolation":"농축된 액체 고립","Cyclonic Alloy":"회오리바람 합금","Diluted Liquid Greed":"희석된 액체 탐욕","Esh's Catalyst":"에쉬의 기폭제","Expansive Alloy":"팽창하는 합금","Expedition Logbook":"탐험 일지","Flesh Catalyst":"육체 기폭제","Gnawed Collarbone":"갉힌 빗장뼈","Gnawed Jawbone":"갉힌 턱뼈","Gnawed Rib":"갉힌 갈비뼈","Medved's Saga":"메드베드의 영웅담","Mystic Alloy":"신비한 합금","Necrotic Catalyst":"괴사의 기폭제","Neural Catalyst":"신경 기폭제","Olroth's Saga":"올로스의 영웅담","Omen of Abyssal Echoes":"심연의 메아리의 징조","Omen of Amelioration":"개량의 징조","Omen of Answered Prayers":"응답받은 기도의 징조","Omen of Bartering":"물물교환의 징조","Omen of Catalysing Exaltation":"촉진하는 찬미의 징조","Omen of Chance":"기회의 징조","Omen of Dextral Annulment":"우측 소멸의 징조","Omen of Dextral Crystallisation":"우측 결정화의 징조","Omen of Dextral Erasure":"우측 말소의 징조","Omen of Dextral Exaltation":"우측 찬미의 징조","Omen of Dextral Necromancy":"우측 강령술의 징조","Omen of Gambling":"도박의 징조","Omen of Greater Exaltation":"상위 찬미의 징조","Omen of Light":"빛의 징조","Omen of Putrefaction":"부패의 징조","Omen of Refreshment":"원기 회복의 징조","Omen of Reinforcements":"보강의 징조","Omen of Resurgence":"재기의 징조","Omen of Sanctification":"축성의 징조","Omen of Secret Compartments":"비밀 공간의 징조","Omen of Sinistral Annulment":"좌측 소멸의 징조","Omen of Sinistral Crystallisation":"좌측 결정화의 징조","Omen of Sinistral Erasure":"좌측 말소의 징조","Omen of Sinistral Exaltation":"좌측 찬미의 징조","Omen of Sinistral Necromancy":"좌측 강령술의 징조","Omen of Whittling":"절사의 징조","Omen of the Ancients":"고대인의 징조","Omen of the Blackblooded":"검은 피의 징조","Omen of the Blessed":"축복받은 자의 징조","Omen of the Hunt":"사냥의 징조","Omen of the Liege":"군왕의 징조","Omen of the Sovereign":"군주의 징조","Potent Liquid Contempt":"위력적인 액체 경멸","Preserved Collarbone":"보존된 빗장뼈","Preserved Cranium":"보존된 두개골","Preserved Jawbone":"보존된 턱뼈","Preserved Rib":"보존된 갈비뼈","Prismatic Alloy":"분광 합금","Protective Alloy":"보호의 합금","Reaver Catalyst":"강탈자 기폭제","Refined Adaptive Catalyst":"제련된 적응형 기폭제","Refined Carapace Catalyst":"제련된 갑각 기폭제","Refined Chayula's Catalyst":"제련된 차율라의 기폭제","Refined Esh's Catalyst":"제련된 에쉬의 기폭제","Refined Flesh Catalyst":"제련된 육체 기폭제","Refined Necrotic Catalyst":"제련된 괴사의 기폭제","Refined Neural Catalyst":"제련된 신경 기폭제","Refined Reaver Catalyst":"제련된 강탈자 기폭제","Refined Sibilant Catalyst":"제련된 쇳소리 기폭제","Refined Skittering Catalyst":"제련된 달리는 기폭제","Refined Tul's Catalyst":"제련된 툴의 기폭제","Refined Uul-Netol's Catalyst":"제련된 울네톨의 기폭제","Refined Xoph's Catalyst":"제련된 조프의 기폭제","Runic Alloy":"룬 합금","Sibilant Catalyst":"쇳소리 기폭제","Skittering Catalyst":"달리는 기폭제","Sovereign Alloy":"군왕의 합금","Swift Alloy":"재빠른 합금","The Runebinder's Alloy":"룬 결속사의 합금","The Runefather's Alloy":"룬 아버지의 합금","Transcendent Alloy":"초월의 합금","Tul's Catalyst":"툴의 기폭제","Uhtred's Saga":"우트레드의 영웅담","Uul-Netol's Catalyst":"울네톨의 기폭제","Verisium":"베리시움","Vorana's Saga":"보라나의 영웅담","Xoph's Catalyst":"조프의 기폭제"};
 </script>
 <script>
+/* v3.6 유니크 시세 스냅샷(단독 file:// 오픈용 인라인 fallback). 서버에서는 ./unique-prices.json을 우선 읽는다.
+   update_unique_prices.py --html index.html 이 마커 사이를 갱신한다. */
+window.__UNIQUE_PRICES__ = /*UNIQUE_PRICES_START*/{"schema":1,"league":"Conquerors of Wraeclast","leagueFirstSeen":"2026-12-11","checkedAt":"2026-12-31T11:05:05Z","changedAt":"2026-12-31T11:05:05Z","unit":"div","sources":{"ninja":true},"types":["UniqueWeapons","UniqueArmours","UniqueAccessories","UniqueFlasks","UniqueCharms","UniqueJewels","UniqueSanctumRelics","UniqueTablets"],"stats":{"lines":821,"bases":709,"multi":70,"types":8},"bases":{"Silk Robe":{"max":6448,"name":"Temporalis","n":2,"cat":"armours"},"Runemastered Silk Robe":{"max":4800,"name":"Temporalis","n":2,"cat":"armours"},"Incense Relic":{"max":4000,"name":"The Last Flame","n":1,"cat":"relics"},"Sapphire":{"max":737,"name":"Voices","n":2,"cat":"jewels"},"Utility Belt":{"max":600,"name":"Mageblood","n":3,"cat":"accessories"},"Runic Fork":{"max":345,"name":"Runeseeker's Call","n":1,"cat":"weapons"},"Runemastered Runic Fork":{"max":339.7,"name":"Runeseeker's Call","n":1,"cat":"weapons"},"Heavy Belt":{"max":298,"name":"Headhunter","n":3,"cat":"accessories"},"Golden Charm":{"max":199.9,"name":"Rite of Passage","n":1,"cat":"charms"},"Wide Belt":{"max":177.8,"name":"The Gnashing Sash","n":3,"cat":"accessories"},"Ring":{"max":67.34,"name":"Kalandra's Touch","n":4,"cat":"accessories"},"Runemastered Lamellar Mail":{"max":42.9,"name":"The Fallen Formation","n":1,"cat":"armours"},"Ruby":{"max":41.9,"name":"Grand Spectrum","n":1,"cat":"jewels"},"Tethering Bands":{"max":40,"name":"The Master's Reach","n":1,"cat":"armours"},"Diamond":{"max":39,"name":"Pale Sovereign's Demand","n":8,"cat":"jewels"},"Lamellar Mail":{"max":33.24,"name":"The Fallen Formation","n":1,"cat":"armours"},"Runemastered Explorer Armour":{"max":17,"name":"Pragmatism","n":2,"cat":"armours"},"Runemastered Tribal Mask":{"max":10,"name":"The Vertex","n":2,"cat":"armours"},"Runeforged Garment":{"max":9.1,"name":"Tabula Rasa","n":2,"cat":"armours"},"Unset Ring":{"max":9,"name":"Bursting Decay","n":1,"cat":"accessories"},"Runemastered Leather Vest":{"max":8,"name":"The Wanderer","n":2,"cat":"armours"},"Irradiated Tablet":{"max":7.25,"name":"The Grand Project","n":4,"cat":"tablets"},"Runemastered Grand Regalia":{"max":7.02,"name":"Morior Invictus","n":1,"cat":"armours"},"Emerald":{"max":6.98,"name":"Grand Spectrum","n":1,"cat":"jewels"},"Tribal Mask":{"max":6.83,"name":"The Vertex","n":2,"cat":"armours"},"Aberrant Sledge":{"max":6,"name":"Twisted Empyrean","n":1,"cat":"weapons"},"Runemastered Aberrant Sledge":{"max":6,"name":"Twisted Empyrean","n":1,"cat":"weapons"},"Runemastered Moulded Mitts":{"max":6,"name":"Hateforge","n":2,"cat":"armours"},"Timeless Jewel":{"max":6,"name":"Heroic Tragedy","n":2,"cat":"jewels"},"Leather Vest":{"max":5.92,"name":"The Wanderer","n":2,"cat":"armours"},"Cursed Blade":{"max":5,"name":"Makoto","n":1,"cat":"weapons"},"Grand Regalia":{"max":5,"name":"Morior Invictus","n":1,"cat":"armours"},"Runemastered Chain Tiara":{"max":5,"name":"Sandstorm Visage","n":1,"cat":"armours"},"Runemastered Crucible Tower Shield":{"max":5,"name":"Svalinn","n":1,"cat":"armours"},"Chain Tiara":{"max":4,"name":"Sandstorm Visage","n":1,"cat":"armours"},"Runemastered Grand Manchettes":{"max":4,"name":"Sine Aequo","n":1,"cat":"armours"},"Runemastered Lavish Crown":{"max":4,"name":"The Hallowed Monarch","n":1,"cat":"armours"},"Time-Lost Diamond":{"max":3.98,"name":"Against the Darkness","n":1,"cat":"jewels"},"Runemastered Maji Platemail":{"max":3.32,"name":"Pragmatism","n":1,"cat":"armours"},"Moulded Mitts":{"max":3,"name":"Hateforge","n":2,"cat":"armours"},"Vase Relic":{"max":3,"name":"The Desperate Alliance","n":1,"cat":"relics"},"Runemastered Vampiric Longsword":{"max":2.96,"name":"Agnar","n":1,"cat":"weapons"},"Vampiric Longsword":{"max":2.67,"name":"Agnar","n":1,"cat":"weapons"},"Prismatic Ring":{"max":2.62,"name":"The Taming","n":2,"cat":"accessories"},"Runemastered Adorned Coat":{"max":2.5,"name":"Hyrri's Ire","n":1,"cat":"armours"},"Runemastered Featherweight Boots":{"max":2.27,"name":"Seven-League Step","n":1,"cat":"armours"},"Runemastered Shaded Mask":{"max":2.27,"name":"Fidelio","n":1,"cat":"armours"},"Crucible Tower Shield":{"max":2.2,"name":"Svalinn","n":1,"cat":"armours"},"Runemastered Intricate Crest Shield":{"max":2.09,"name":"Prism Guardian","n":1,"cat":"armours"},"Runeforged Composite Bow":{"max":2.07,"name":"Doomfletch","n":1,"cat":"weapons"},"Ornate Gauntlets":{"max":2,"name":"Death Articulated","n":1,"cat":"armours"},"Runeforged Glass Shank":{"max":2,"name":"Winter's Bite","n":1,"cat":"weapons"},"Runemastered Array Buckler":{"max":2,"name":"Sunsplinter","n":1,"cat":"armours"},"Runemastered Embroidered Gloves":{"max":2,"name":"Leopold's Applause","n":1,"cat":"armours"},"Runemastered Grand Cuisses":{"max":2,"name":"Ab Aeterno","n":1,"cat":"armours"},"Runemastered Primal Markings":{"max":2,"name":"Forgotten Warden","n":1,"cat":"armours"},"Runemastered Trimmed Greaves":{"max":2,"name":"Trampletoe","n":1,"cat":"armours"},"Winged Dagger":{"max":2,"name":"Belmund's Bane","n":1,"cat":"weapons"},"Runemastered Arcane Raiment":{"max":1.88,"name":"Silks of Veneration","n":1,"cat":"armours"},"Runemastered Fine Bracers":{"max":1.83,"name":"Maligaro's Virtuosity","n":1,"cat":"armours"},"Runemastered Knight Armour":{"max":1.83,"name":"Irongrasp","n":4,"cat":"armours"},"Runemastered Decorated Helm":{"max":1.82,"name":"The Bringer of Rain","n":1,"cat":"armours"},"Runemastered Blacksteel Tower Shield":{"max":1.76,"name":"Chernobog's Pillar","n":1,"cat":"armours"},"Runeforged Conqueror Plate":{"max":1.75,"name":"Kaom's Heart","n":1,"cat":"armours"},"Commander Sword":{"max":1.63,"name":"Benevolence","n":1,"cat":"weapons"},"Abyss Tablet":{"max":1.54,"name":"Unforeseen Consequences","n":1,"cat":"tablets"},"Runemastered Utility Wraps":{"max":1.54,"name":"Thunderfist","n":1,"cat":"armours"},"Lavish Crown":{"max":1.52,"name":"The Hallowed Monarch","n":1,"cat":"armours"},"Anemic Flask":{"max":1.49,"name":"Cradle of Blood","n":1,"cat":"flasks"},"Runeforged Hardwood Spear":{"max":1.48,"name":"Splinter of Lorrata","n":1,"cat":"weapons"},"Runeforged Pointed Maul":{"max":1.48,"name":"Tidebreaker","n":1,"cat":"weapons"},"Runemastered Plumed Cap":{"max":1.47,"name":"Alpha's Howl","n":1,"cat":"armours"},"Gargantuan Mana Flask":{"max":1.34,"name":"Lavianga's Spirits","n":1,"cat":"flasks"},"Runemastered Viper Cap":{"max":1.2,"name":"Constricting Command","n":1,"cat":"armours"},"Stellar Amulet":{"max":1.2,"name":"Astramentis","n":6,"cat":"accessories"},"Runemastered Glacial Fortress":{"max":1.1,"name":"Nightfall","n":1,"cat":"armours"},"Runemastered Serpentscale Coat":{"max":1.09,"name":"Quatl's Molt","n":1,"cat":"armours"},"Maji Platemail":{"max":1.04,"name":"Pragmatism","n":1,"cat":"armours"},"Runemastered Hunter Hood":{"max":1.01,"name":"Elevore","n":1,"cat":"armours"},"Runeforged Barbed Spear":{"max":1,"name":"Saitha's Spear","n":1,"cat":"weapons"},"Runeforged Morning Star":{"max":1,"name":"Brutus' Lead Sprinkler","n":1,"cat":"weapons"},"Runeforged Vicious Talisman":{"max":1,"name":"The Flesh Poppet","n":1,"cat":"weapons"},"Runemastered Closed Helm":{"max":1,"name":"The Honoured Dead","n":1,"cat":"armours"},"Runemastered Corvus Mantle":{"max":1,"name":"Sacrosanctum","n":1,"cat":"armours"},"Runemastered Death Mask":{"max":1,"name":"Mind of the Council","n":1,"cat":"armours"},"Runemastered Deified Crest Shield":{"max":1,"name":"Aegis Aurora","n":1,"cat":"armours"},"Runemastered Destroyer Mitts":{"max":1,"name":"The Celestial Brace","n":1,"cat":"armours"},"Runemastered Gilded Vestments":{"max":1,"name":"Couture of Crimson","n":1,"cat":"armours"},"Runemastered Goliath Greathelm":{"max":1,"name":"Abyssus","n":1,"cat":"armours"},"Runemastered Grand Visage":{"max":1,"name":"Solus Ipse","n":1,"cat":"armours"},"Runemastered Havoc Raiment":{"max":1,"name":"Cloak of Defiance","n":1,"cat":"armours"},"Runemastered Heavy Belt":{"max":1,"name":"Waistgate","n":1,"cat":"accessories"},"Runemastered Heraldric Tower Shield":{"max":1,"name":"Redblade Banner","n":1,"cat":"armours"},"Runemastered Lattice Sandals":{"max":1,"name":"Bones of Ullr","n":1,"cat":"armours"},"Runemastered Long Quarterstaff":{"max":1,"name":"Pillar of the Caged God","n":1,"cat":"weapons"},"Runemastered Ornate Ringmail":{"max":1,"name":"Loreweave","n":1,"cat":"armours"},"Runemastered Plumed Focus":{"max":1,"name":"Rathpith Globe","n":1,"cat":"armours"},"Runemastered Reckoner Jacket":{"max":1,"name":"Zerphi's Serape","n":1,"cat":"armours"},"Runemastered Sacrificial Regalia":{"max":1,"name":"Atziri's Splendour","n":1,"cat":"armours"},"Runemastered Shrouded Vest":{"max":1,"name":"Sands of Silk","n":1,"cat":"armours"},"Runemastered Smuggler Coat":{"max":1,"name":"Queen of the Forest","n":1,"cat":"armours"},"Runemastered Spined Bracers":{"max":1,"name":"Snakebite","n":1,"cat":"armours"},"Runemastered Spiral Wraps":{"max":1,"name":"Hand of Wisdom and Action","n":2,"cat":"armours"},"Runemastered Tense Crossbow":{"max":1,"name":"Rampart Raptor","n":1,"cat":"weapons"},"Runemastered Torment Club":{"max":1,"name":"Mjölner","n":2,"cat":"weapons"},"Runemastered Vaal Tower Shield":{"max":1,"name":"The Surrender","n":1,"cat":"armours"},"Runemastered Vermeil Circlet":{"max":1,"name":"Crown of Eyes","n":1,"cat":"armours"},"Silver Charm":{"max":1,"name":"The Fall of the Axe","n":1,"cat":"charms"},"Stone Charm":{"max":1,"name":"For Utopia","n":1,"cat":"charms"},"Runemastered Familial Talisman":{"max":0.9963,"name":"Hysseg's Claw","n":1,"cat":"weapons"},"Runemastered Ancient Leggings":{"max":0.9916,"name":"Decree of Flight","n":1,"cat":"armours"},"Runemastered Heroic Armour":{"max":0.9916,"name":"The Coming Calamity","n":1,"cat":"armours"},"Runemastered Velvet Cap":{"max":0.9814,"name":"Heatshiver","n":1,"cat":"armours"},"Sacred Focus":{"max":0.9768,"name":"Rathpith Globe","n":1,"cat":"armours"},"Runemastered Altar Robe":{"max":0.9747,"name":"The Covenant","n":1,"cat":"armours"},"Runemastered Furtive Wraps":{"max":0.9663,"name":"Essentia Sanguis","n":1,"cat":"armours"},"Runeforged Bloodletting Dagger":{"max":0.9633,"name":"Viper's Pledge","n":1,"cat":"weapons"},"Runeforged Crescent Quarterstaff":{"max":0.9633,"name":"Matsya","n":1,"cat":"weapons"},"Grand Manchettes":{"max":0.9158,"name":"Sine Aequo","n":1,"cat":"armours"},"Runemastered Leatherbound Hood":{"max":0.9158,"name":"Starkonja's Head","n":1,"cat":"armours"},"Runemastered Monument Greaves":{"max":0.9158,"name":"Kaom's Roots","n":1,"cat":"armours"},"Runemastered Scholar's Raiment":{"max":0.9158,"name":"Vis Mortis","n":1,"cat":"armours"},"Runeforged Piercing Crossbow":{"max":0.9114,"name":"Ancestral Arbalest","n":1,"cat":"weapons"},"Featherweight Boots":{"max":0.9096,"name":"Seven-League Step","n":1,"cat":"armours"},"Runeforged Champion Cuirass":{"max":0.8974,"name":"The Brass Dome","n":1,"cat":"armours"},"Runeforged Winged Spear":{"max":0.8964,"name":"Skysliver","n":1,"cat":"weapons"},"Runemastered Jingling Crest Shield":{"max":0.8547,"name":"Crest of Ardura","n":1,"cat":"armours"},"Runemastered Secured Leggings":{"max":0.8486,"name":"Wake of Destruction","n":1,"cat":"armours"},"Runemastered Braced Sabatons":{"max":0.8425,"name":"Darkray Vectors","n":1,"cat":"armours"},"Runemastered Cinched Boots":{"max":0.8425,"name":"Atziri's Step","n":1,"cat":"armours"},"Runemastered Hunting Shoes":{"max":0.8181,"name":"Powertread","n":1,"cat":"armours"},"Conqueror Plate":{"max":0.7875,"name":"Kaom's Heart","n":1,"cat":"armours"},"Runemastered Studded Greatclub":{"max":0.7658,"name":"Brain Rattler","n":1,"cat":"weapons"},"Amethyst Ring":{"max":0.7489,"name":"Original Sin","n":4,"cat":"accessories"},"Runeforged Sanctuary Sword":{"max":0.741,"name":"Greentusk","n":1,"cat":"weapons"},"Runeforged Warden Bow":{"max":0.741,"name":"Ironbound","n":1,"cat":"weapons"},"Runemastered Gothic Quarterstaff":{"max":0.741,"name":"The Sentry","n":1,"cat":"weapons"},"Runemastered Riveted Mitts":{"max":0.7265,"name":"Treefingers","n":1,"cat":"armours"},"Runemastered Voodoo Focus":{"max":0.7265,"name":"Apep's Supremacy","n":1,"cat":"armours"},"Runeforged Oak Greathammer":{"max":0.6669,"name":"Hrimnor's Hymn","n":1,"cat":"weapons"},"Runemastered Oak Greathammer":{"max":0.6669,"name":"Hrimnor's Hymn","n":1,"cat":"weapons"},"Shrine Sceptre":{"max":0.6669,"name":"Guiding Palm of the Eye","n":4,"cat":"weapons"},"Runeforged Warpick":{"max":0.6638,"name":"Sculpted Suffering","n":1,"cat":"weapons"},"Runemastered Nettle Talisman":{"max":0.6373,"name":"Spiteful Floret","n":1,"cat":"weapons"},"Runemastered Heavy Crown":{"max":0.6227,"name":"Cornathaum","n":1,"cat":"armours"},"Runemastered Brimmed Helm":{"max":0.6166,"name":"Greymake","n":1,"cat":"armours"},"Runemastered Bold Sabatons":{"max":0.6105,"name":"Duskblight","n":1,"cat":"armours"},"Runemastered Exquisite Vest":{"max":0.6105,"name":"The Auspex","n":1,"cat":"armours"},"Runemastered Shaman Mantle":{"max":0.6105,"name":"Reverie","n":1,"cat":"armours"},"Runemastered Strider Vest":{"max":0.6105,"name":"Yriel's Fostering","n":1,"cat":"armours"},"Runemastered Studded Boots":{"max":0.6105,"name":"Thunderstep","n":1,"cat":"armours"},"Runemastered Tenebrous Crown":{"max":0.6105,"name":"Vestige of Darkness","n":1,"cat":"armours"},"Runemastered Assassin Garb":{"max":0.6044,"name":"Cospri's Will","n":1,"cat":"armours"},"Runemastered Doubled Gauntlets":{"max":0.5983,"name":"Deathblow","n":1,"cat":"armours"},"Runeforged Arced Blade":{"max":0.5928,"name":"Hiltless","n":2,"cat":"weapons"},"Runeforged Spiked Club":{"max":0.5888,"name":"Trenchtimbre","n":1,"cat":"weapons"},"Runeforged Shortbow":{"max":0.586,"name":"Quill Rain","n":1,"cat":"weapons"},"Runemastered Threaded Shoes":{"max":0.5739,"name":"Ghostmarch","n":2,"cat":"armours"},"Runemastered Chieftain Cuirass":{"max":0.5556,"name":"The Leviathan","n":1,"cat":"armours"},"Runemastered Fierce Greathelm":{"max":0.5494,"name":"Blood Price","n":1,"cat":"armours"},"Runemastered Hardwood Targe":{"max":0.5494,"name":"Arvil's Wheel","n":1,"cat":"armours"},"Runeforged Dualstring Bow":{"max":0.5261,"name":"Death's Harp","n":1,"cat":"weapons"},"Transcendent Mana Flask":{"max":0.5205,"name":"Uhtred's Chalice","n":1,"cat":"flasks"},"Runeforged Studded Greatclub":{"max":0.5187,"name":"Brain Rattler","n":1,"cat":"weapons"},"Runeforged Tense Crossbow":{"max":0.5187,"name":"Rampart Raptor","n":1,"cat":"weapons"},"Runemastered Burnished Gauntlets":{"max":0.5128,"name":"Pledge of Absolution","n":1,"cat":"armours"},"Runemastered Covert Hood":{"max":0.4884,"name":"Myris Uxor","n":1,"cat":"armours"},"Runemastered Felt Cap":{"max":0.4884,"name":"Goldrim","n":1,"cat":"armours"},"Runemastered Frayed Shoes":{"max":0.4884,"name":"Nightwalker","n":1,"cat":"armours"},"Runemastered Hewn Mask":{"max":0.4884,"name":"The Hollow Mask","n":1,"cat":"armours"},"Runemastered Marabout Garb":{"max":0.4884,"name":"Sierran Inheritance","n":1,"cat":"armours"},"Ornate Ringmail":{"max":0.4823,"name":"Loreweave","n":1,"cat":"armours"},"Runemastered Feathered Sandals":{"max":0.4823,"name":"Windscream","n":1,"cat":"armours"},"Runemastered Hermit Garb":{"max":0.4823,"name":"Apron of Emiran","n":1,"cat":"armours"},"Runemastered Sombre Gloves":{"max":0.4823,"name":"Candlemaker","n":1,"cat":"armours"},"Runemastered Tattered Robe":{"max":0.4823,"name":"Ghostwrithe","n":1,"cat":"armours"},"Runeforged Temple Maul":{"max":0.4672,"name":"Shyaba","n":1,"cat":"weapons"},"Runemastered Martyr Crown":{"max":0.4447,"name":"Veil of the Night","n":1,"cat":"armours"},"Giant Maul":{"max":0.4446,"name":"The Hammer of Faith","n":1,"cat":"weapons"},"Morning Star":{"max":0.4446,"name":"Brutus' Lead Sprinkler","n":1,"cat":"weapons"},"Runeforged Forked Spear":{"max":0.4372,"name":"Tangletongue","n":1,"cat":"weapons"},"Runemastered Gold Circlet":{"max":0.4274,"name":"Atziri's Disdain","n":1,"cat":"armours"},"Runemastered Ironclad Vestments":{"max":0.4274,"name":"Voll's Protector","n":1,"cat":"armours"},"Runemastered Jade Tiara":{"max":0.4251,"name":"Scold's Bridle","n":1,"cat":"armours"},"Runemastered Ascetic Garb":{"max":0.4212,"name":"Sorrowshroud","n":1,"cat":"armours"},"Runemastered Gauze Wraps":{"max":0.4212,"name":"Plaguefinger","n":1,"cat":"armours"},"Runemastered Layered Gauntlets":{"max":0.4151,"name":"Aurseize","n":1,"cat":"armours"},"Runemastered Magus Tiara":{"max":0.4029,"name":"Indigon","n":1,"cat":"armours"},"Runemastered Rope Cuffs":{"max":0.4029,"name":"Gravebind","n":1,"cat":"armours"},"Runemastered Iron Buckler":{"max":0.3785,"name":"Bloodbarrier","n":1,"cat":"armours"},"Runemastered Spired Greathelm":{"max":0.3785,"name":"Thrillsteel","n":1,"cat":"armours"},"Runeforged Crumbling Maul":{"max":0.3779,"name":"Quecholli","n":1,"cat":"weapons"},"Two-Stone Ring":{"max":0.3746,"name":"Berek's Grip","n":3,"cat":"accessories"},"Covetous Blade":{"max":0.3705,"name":"Sable Edge","n":1,"cat":"weapons"},"Runeforged Dyad Crossbow":{"max":0.3705,"name":"Double Vision","n":1,"cat":"weapons"},"Runeforged Long Quarterstaff":{"max":0.3705,"name":"Pillar of the Caged God","n":1,"cat":"weapons"},"Garment":{"max":0.3663,"name":"Tabula Rasa","n":2,"cat":"armours"},"Runemastered Rough Greaves":{"max":0.3663,"name":"Legionstride","n":1,"cat":"armours"},"Knight Armour":{"max":0.3509,"name":"Irongrasp","n":4,"cat":"armours"},"Runemastered Scale Mail":{"max":0.3419,"name":"Doryani's Prototype","n":1,"cat":"armours"},"Runeforged Crude Bow":{"max":0.3409,"name":"Widowhail","n":1,"cat":"weapons"},"Brimmed Helm":{"max":0.3052,"name":"Greymake","n":1,"cat":"armours"},"Decorated Helm":{"max":0.3052,"name":"The Bringer of Rain","n":1,"cat":"armours"},"Intricate Crest Shield":{"max":0.3052,"name":"Prism Guardian","n":1,"cat":"armours"},"Plumed Cap":{"max":0.3052,"name":"Alpha's Howl","n":1,"cat":"armours"},"Primed Quiver":{"max":0.3052,"name":"Cadiro's Gambit","n":1,"cat":"armours"},"Runeforged Fur Plate":{"max":0.3052,"name":"Blackbraid","n":1,"cat":"armours"},"Runemastered Ancestral Mail":{"max":0.3052,"name":"Lightning Coil","n":1,"cat":"armours"},"Runemastered Pilgrim Vestments":{"max":0.3052,"name":"Enfolding Dawn","n":1,"cat":"armours"},"Runemastered Stacked Sabatons":{"max":0.3052,"name":"Obern's Bastion","n":1,"cat":"armours"},"Runemastered Stocky Mitts":{"max":0.3052,"name":"Facebreaker","n":1,"cat":"armours"},"Runemastered Woven Focus":{"max":0.3052,"name":"Threaded Light","n":1,"cat":"armours"},"Jade Amulet":{"max":0.2996,"name":"Defiance of Destiny","n":3,"cat":"accessories"},"Sapphire Ring":{"max":0.2996,"name":"Dream Fragments","n":3,"cat":"accessories"},"Runeforged Familial Talisman":{"max":0.2964,"name":"Hysseg's Claw","n":1,"cat":"weapons"},"Runeforged Hunting Spear":{"max":0.2964,"name":"Chainsting","n":1,"cat":"weapons"},"Runeforged Nettle Talisman":{"max":0.2964,"name":"Spiteful Floret","n":1,"cat":"weapons"},"Runeforged Recurve Bow":{"max":0.2964,"name":"Splinterheart","n":1,"cat":"weapons"},"Runeforged Slim Mace":{"max":0.2964,"name":"Frostbreath","n":1,"cat":"weapons"},"Runeforged War Spear":{"max":0.2964,"name":"Daevata's Wind","n":1,"cat":"weapons"},"Runeforged Zealot Bow":{"max":0.2964,"name":"Slivertongue","n":1,"cat":"weapons"},"Runemastered Dyad Crossbow":{"max":0.2964,"name":"Double Vision","n":1,"cat":"weapons"},"Runemastered Ironhead Spear":{"max":0.2964,"name":"Tyranny's Grip","n":1,"cat":"weapons"},"Runeforged Steelpoint Quarterstaff":{"max":0.2916,"name":"Nazir's Judgement","n":1,"cat":"weapons"},"Runemastered Bolstered Mitts":{"max":0.2916,"name":"Dreadfist","n":1,"cat":"armours"},"Runeforged Crone Knife":{"max":0.289,"name":"Seske's Spoon","n":1,"cat":"weapons"},"Runemastered Antler Focus":{"max":0.2876,"name":"Effigy of Cruelty","n":1,"cat":"armours"},"Vermeil Circlet":{"max":0.2876,"name":"Crown of Eyes","n":1,"cat":"armours"},"Runemastered Cultist Crown":{"max":0.2686,"name":"Crown of the Pale King","n":1,"cat":"armours"},"Runemastered Ancient Visor":{"max":0.2578,"name":"Decree of Acuity","n":1,"cat":"armours"},"Runemastered Pathfinder Coat":{"max":0.2519,"name":"Ashrend","n":1,"cat":"armours"},"Array Buckler":{"max":0.2442,"name":"Sunsplinter","n":1,"cat":"armours"},"Runemastered Mail Vestments":{"max":0.2442,"name":"Icetomb","n":1,"cat":"armours"},"Runemastered Silk Slippers":{"max":0.2442,"name":"Wondertrap","n":1,"cat":"armours"},"Runemastered Stone Greaves":{"max":0.2442,"name":"Birth of Fury","n":1,"cat":"armours"},"Runemastered Torn Gloves":{"max":0.2442,"name":"Painter's Servant","n":1,"cat":"armours"},"Runemastered Warrior Greathelm":{"max":0.2442,"name":"Corona of the Red Sun","n":1,"cat":"armours"},"Runeforged Shortsword":{"max":0.2418,"name":"Redbeak","n":2,"cat":"weapons"},"Runemastered Lizardscale Boots":{"max":0.2381,"name":"Bushwhack","n":1,"cat":"armours"},"Runemastered Ancient Mail":{"max":0.2348,"name":"Decree of Loyalty","n":1,"cat":"armours"},"Runemastered Cleric Vestments":{"max":0.2248,"name":"The Mutable Star","n":1,"cat":"armours"},"Composite Bow":{"max":0.2223,"name":"Doomfletch","n":1,"cat":"weapons"},"Runeforged Bastard Sword":{"max":0.2223,"name":"Shiversting","n":1,"cat":"weapons"},"Runeforged Changeling Talisman":{"max":0.2223,"name":"Amor Mandragora","n":1,"cat":"weapons"},"Runemastered Warding Quarterstaff":{"max":0.2208,"name":"Duality","n":1,"cat":"weapons"},"Viper Cap":{"max":0.2157,"name":"Constricting Command","n":1,"cat":"armours"},"Ritual Tablet":{"max":0.2095,"name":"Freedom of Faith","n":1,"cat":"tablets"},"Runemastered Engraved Focus":{"max":0.2062,"name":"Carrion Call","n":1,"cat":"armours"},"Runemastered Leather Buckler":{"max":0.2015,"name":"Dunkelhalt","n":1,"cat":"armours"},"Runeforged Cultist Greathammer":{"max":0.2001,"name":"The Empty Roar","n":1,"cat":"weapons"},"Gold Ring":{"max":0.194,"name":"Andvarius","n":3,"cat":"accessories"},"Runeforged Forge Maul":{"max":0.1852,"name":"Trephina","n":1,"cat":"weapons"},"Runemastered Anchorite Garb":{"max":0.1832,"name":"Redflare Conduit","n":1,"cat":"armours"},"Runemastered Bronze Greaves":{"max":0.1832,"name":"The Infinite Pursuit","n":1,"cat":"armours"},"Runemastered Corsair Cap":{"max":0.1832,"name":"The Black Insignia","n":1,"cat":"armours"},"Runemastered Gladiator Armour":{"max":0.1832,"name":"Daresso's Defiance","n":1,"cat":"armours"},"Runemastered Iron Greaves":{"max":0.1832,"name":"Corpsewade","n":1,"cat":"armours"},"Runemastered Lace Hood":{"max":0.1832,"name":"Radiant Grief","n":1,"cat":"armours"},"Runemastered Rampart Tower Shield":{"max":0.1832,"name":"Lycosidae","n":1,"cat":"armours"},"Runemastered Rusted Greathelm":{"max":0.1832,"name":"Horns of Brynden","n":2,"cat":"armours"},"Runemastered Sacrificial Mantle":{"max":0.1832,"name":"Soul Mantle","n":1,"cat":"armours"},"Runemastered Spiritbone Crown":{"max":0.1832,"name":"Keeper of the Arc","n":1,"cat":"armours"},"Runemastered Tideseer Mantle":{"max":0.1832,"name":"Waveshaper","n":1,"cat":"armours"},"Runemastered Tonal Focus":{"max":0.1832,"name":"Serpent's Lesson","n":1,"cat":"armours"},"Runemastered Veiled Mask":{"max":0.1832,"name":"Atsak's Sight","n":1,"cat":"armours"},"Runemastered Votive Raiment":{"max":0.1832,"name":"Tetzlapokal's Desire","n":1,"cat":"armours"},"Runemastered Plate Gauntlets":{"max":0.1783,"name":"Valako's Vice","n":1,"cat":"armours"},"Runemastered Titan Mitts":{"max":0.1778,"name":"Caged Mammoth","n":2,"cat":"armours"},"Runemastered Vaal Cuirass":{"max":0.1772,"name":"Greed's Embrace","n":1,"cat":"armours"},"Solar Amulet":{"max":0.1718,"name":"Fireflower","n":3,"cat":"accessories"},"Runemastered Wayfarer Jacket":{"max":0.1648,"name":"Vow of Naoma","n":1,"cat":"armours"},"Runeforged Wrapped Quarterstaff":{"max":0.1552,"name":"The Blood Thorn","n":1,"cat":"weapons"},"Runemastered Laminate Buckler":{"max":0.15,"name":"Stalwart Ode","n":1,"cat":"armours"},"Amber Amulet":{"max":0.1498,"name":"Xoph's Blood","n":3,"cat":"accessories"},"Bloodstone Amulet":{"max":0.1498,"name":"Yoke of Suffering","n":3,"cat":"accessories"},"Mail Belt":{"max":0.1498,"name":"Coward's Legacy","n":1,"cat":"accessories"},"Runemastered Veridical Chain":{"max":0.1498,"name":"Eventide Petals","n":1,"cat":"accessories"},"Ultimate Mana Flask":{"max":0.1487,"name":"Melting Maelstrom","n":1,"cat":"flasks"},"Thawing Charm":{"max":0.1483,"name":"Nascent Hope","n":1,"cat":"charms"},"Heartwood Shortbow":{"max":0.1482,"name":"Periphery","n":1,"cat":"weapons"},"Runeforged Sturdy Crossbow":{"max":0.1482,"name":"Gatecrasher","n":1,"cat":"weapons"},"Runemastered Felled Greatclub":{"max":0.1482,"name":"Hoghunt","n":1,"cat":"weapons"},"Runemastered Wooden Club":{"max":0.1482,"name":"Brynhand's Mark","n":1,"cat":"weapons"},"Sanctuary Sword":{"max":0.1482,"name":"Greentusk","n":1,"cat":"weapons"},"Totemic Greatclub":{"max":0.1482,"name":"Marohi Erqi","n":1,"cat":"weapons"},"Tribal Bow":{"max":0.1482,"name":"The Flame of Hope","n":1,"cat":"weapons"},"Runemastered Feathered Tiara":{"max":0.1376,"name":"Mask of the Stitched Demon","n":1,"cat":"armours"},"Runeforged Ironhead Spear":{"max":0.1368,"name":"Tyranny's Grip","n":1,"cat":"weapons"},"Embroidered Gloves":{"max":0.135,"name":"Leopold's Applause","n":1,"cat":"armours"},"Runemastered Intricate Gloves":{"max":0.1324,"name":"Demon Stitcher","n":1,"cat":"armours"},"Blacksteel Tower Shield":{"max":0.1221,"name":"Chernobog's Pillar","n":1,"cat":"armours"},"Engraved Bracers":{"max":0.1221,"name":"Horror's Flight","n":1,"cat":"armours"},"Fine Bracers":{"max":0.1221,"name":"Maligaro's Virtuosity","n":1,"cat":"armours"},"Riveted Mitts":{"max":0.1221,"name":"Treefingers","n":1,"cat":"armours"},"Runemastered Cowled Helm":{"max":0.1221,"name":"The Smiling Knight","n":1,"cat":"armours"},"Runemastered Elementalist Robe":{"max":0.1221,"name":"Gloamgown","n":1,"cat":"armours"},"Runemastered Iron Cuirass":{"max":0.1221,"name":"Edyrn's Tusks","n":1,"cat":"armours"},"Runemastered Laced Boots":{"max":0.1221,"name":"Briarpatch","n":1,"cat":"armours"},"Runemastered Maraketh Cuirass":{"max":0.1221,"name":"Titanrot Cataphract","n":1,"cat":"armours"},"Runemastered Omen Crest Shield":{"max":0.1221,"name":"Rise of the Phoenix","n":1,"cat":"armours"},"Runemastered Pauascale Gloves":{"max":0.1221,"name":"Nightscale","n":1,"cat":"armours"},"Runemastered Quilted Vest":{"max":0.1221,"name":"Foxshade","n":1,"cat":"armours"},"Runemastered Ringmail Gauntlets":{"max":0.1221,"name":"Jarngreipr","n":1,"cat":"armours"},"Runemastered Sectioned Bracers":{"max":0.1221,"name":"Idle Hands","n":1,"cat":"armours"},"Runemastered Solid Mask":{"max":0.1221,"name":"The Three Dragons","n":1,"cat":"armours"},"Runemastered Straw Sandals":{"max":0.1221,"name":"Luminous Pace","n":1,"cat":"armours"},"Runemastered Tempered Mitts":{"max":0.1221,"name":"Lochtonial Caress","n":1,"cat":"armours"},"Runemastered Twig Focus":{"max":0.1221,"name":"Deathrattle","n":1,"cat":"armours"},"Runemastered Visored Helm":{"max":0.1221,"name":"Ironride","n":1,"cat":"armours"},"Runemastered Waxed Jacket":{"max":0.1221,"name":"Gloomform","n":1,"cat":"armours"},"Spiral Wraps":{"max":0.1221,"name":"Hand of Wisdom and Action","n":2,"cat":"armours"},"Spired Greathelm":{"max":0.1221,"name":"Thrillsteel","n":1,"cat":"armours"},"Runemastered Stitched Gloves":{"max":0.1202,"name":"Doedre's Tenure","n":1,"cat":"armours"},"Runemastered Spiked Buckler":{"max":0.116,"name":"Silverthorne","n":1,"cat":"armours"},"Runemastered Hooded Mask":{"max":0.109,"name":"Leer Cast","n":1,"cat":"armours"},"Runemastered Suede Bracers":{"max":0.1033,"name":"Northpaw","n":1,"cat":"armours"},"Runemastered Soldier Greathelm":{"max":0.1026,"name":"Ezomyte Peak","n":1,"cat":"armours"},"Runemastered Emblem Crest Shield":{"max":0.09742,"name":"Saffell's Frame","n":1,"cat":"armours"},"Trimmed Greaves":{"max":0.09686,"name":"Trampletoe","n":1,"cat":"armours"},"Torment Club":{"max":0.0967,"name":"Mjölner","n":2,"cat":"weapons"},"Ashbark Talisman":{"max":0.09569,"name":"Fury of the King","n":1,"cat":"weapons"},"Runemastered Wrapped Sandals":{"max":0.09177,"name":"Wanderlust","n":1,"cat":"armours"},"Runemastered Cloaked Mail":{"max":0.09112,"name":"Pariah's Embrace","n":1,"cat":"armours"},"Ornate Belt":{"max":0.08517,"name":"Ryslatha's Coil","n":2,"cat":"accessories"},"Runemastered Steel Plate":{"max":0.08097,"name":"Wandering Reliquary","n":1,"cat":"armours"},"Glass Shank":{"max":0.08013,"name":"Winter's Bite","n":1,"cat":"weapons"},"Runemastered Iron Crown":{"max":0.07719,"name":"Crown of the Victor","n":1,"cat":"armours"},"Runemastered Sigil Crest Shield":{"max":0.07719,"name":"Oaksworn","n":1,"cat":"armours"},"Plate Belt":{"max":0.07491,"name":"Solerai's Radiance","n":3,"cat":"accessories"},"Ultimate Life Flask":{"max":0.07436,"name":"Olroth's Resolve","n":2,"cat":"flasks"},"Barbed Spear":{"max":0.0741,"name":"Saitha's Spear","n":1,"cat":"weapons"},"Pyrophyte Staff":{"max":0.0741,"name":"The Searing Touch","n":1,"cat":"weapons"},"Runeforged Gothic Quarterstaff":{"max":0.0741,"name":"The Sentry","n":1,"cat":"weapons"},"Runeforged Kalguuran Forgehammer":{"max":0.0741,"name":"Serle's Grit","n":1,"cat":"weapons"},"Runeforged Leaden Greathammer":{"max":0.0741,"name":"Chober Chaber","n":1,"cat":"weapons"},"Runeforged Wooden Club":{"max":0.0741,"name":"Brynhand's Mark","n":1,"cat":"weapons"},"Stoic Sceptre":{"max":0.0741,"name":"Sylvan's Effigy","n":1,"cat":"weapons"},"Runemastered Buckled Wraps":{"max":0.07326,"name":"Killjoy","n":1,"cat":"armours"},"Runemastered Embossed Boots":{"max":0.07326,"name":"Gamblesprint","n":1,"cat":"armours"},"Runemastered Face Mask":{"max":0.07326,"name":"Mask of the Sanguimancer","n":1,"cat":"armours"},"Runemastered Braced Tower Shield":{"max":0.07138,"name":"Doomgate","n":1,"cat":"armours"},"Pearl Ring":{"max":0.07106,"name":"Snakepit","n":3,"cat":"accessories"},"Runemastered Jewelled Gloves":{"max":0.06882,"name":"Kitoko's Current","n":1,"cat":"armours"},"Runeforged Felled Greatclub":{"max":0.06845,"name":"Hoghunt","n":1,"cat":"weapons"},"Runemastered Crystal Focus":{"max":0.06748,"name":"The Eternal Spark","n":1,"cat":"armours"},"Runemastered Studded Vest":{"max":0.06748,"name":"Dustbloom","n":1,"cat":"armours"},"Runemastered Rhoahide Coat":{"max":0.06716,"name":"Briskwrap","n":1,"cat":"armours"},"Aeonic Quarterstaff":{"max":0.06698,"name":"Collapsing Horizon","n":1,"cat":"weapons"},"Runemastered Reefsteel Greaves":{"max":0.06619,"name":"Torchoak Step","n":1,"cat":"armours"},"Runemastered Verisium Cuffs":{"max":0.0652,"name":"The Prisoner's Manacles","n":1,"cat":"armours"},"Runeforged Marching Mace":{"max":0.0628,"name":"Seeing Stars","n":1,"cat":"weapons"},"Adorned Coat":{"max":0.06105,"name":"Hyrri's Ire","n":1,"cat":"armours"},"Burnished Gauntlets":{"max":0.06105,"name":"Pledge of Absolution","n":1,"cat":"armours"},"Death Mask":{"max":0.06105,"name":"Mind of the Council","n":1,"cat":"armours"},"Deified Crest Shield":{"max":0.06105,"name":"Aegis Aurora","n":1,"cat":"armours"},"Emblem Crest Shield":{"max":0.06105,"name":"Saffell's Frame","n":1,"cat":"armours"},"Felt Cap":{"max":0.06105,"name":"Goldrim","n":1,"cat":"armours"},"Gauze Wraps":{"max":0.06105,"name":"Plaguefinger","n":1,"cat":"armours"},"Glacial Fortress":{"max":0.06105,"name":"Nightfall","n":1,"cat":"armours"},"Goliath Greathelm":{"max":0.06105,"name":"Abyssus","n":1,"cat":"armours"},"Heavy Crown":{"max":0.06105,"name":"Cornathaum","n":1,"cat":"armours"},"Lattice Sandals":{"max":0.06105,"name":"Bones of Ullr","n":1,"cat":"armours"},"Runemastered Beaded Circlet":{"max":0.06105,"name":"Visage of Ayah","n":1,"cat":"armours"},"Runemastered Blazon Crest Shield":{"max":0.06105,"name":"Alkem Eira","n":1,"cat":"armours"},"Runemastered Elite Greathelm":{"max":0.06105,"name":"Deidbell","n":1,"cat":"armours"},"Runemastered Full Plate":{"max":0.06105,"name":"The Biting Gale","n":1,"cat":"armours"},"Runemastered Goldcast Cuffs":{"max":0.06105,"name":"Blueflame Bracers","n":1,"cat":"armours"},"Runemastered Guarded Helm":{"max":0.06105,"name":"Erian's Cobble","n":1,"cat":"armours"},"Runemastered Hexer's Robe":{"max":0.06105,"name":"The Black Doubt","n":1,"cat":"armours"},"Runemastered Painted Tower Shield":{"max":0.06105,"name":"Wulfsbane","n":1,"cat":"armours"},"Runemastered Revered Vestments":{"max":0.06105,"name":"The Unleashed","n":1,"cat":"armours"},"Runemastered Rogue Armour":{"max":0.06105,"name":"The Barrow Dweller","n":1,"cat":"armours"},"Runemastered Wooden Buckler":{"max":0.06105,"name":"Nocturne","n":1,"cat":"armours"},"Runemastered Shielded Helm":{"max":0.05938,"name":"The Vile Knight","n":1,"cat":"armours"},"Runemastered Ornate Buckler":{"max":0.05893,"name":"Calgyra's Arc","n":1,"cat":"armours"},"Overseer Tablet":{"max":0.0572,"name":"Season of the Hunt","n":2,"cat":"tablets"},"Grand Spear":{"max":0.05526,"name":"The Ordained","n":1,"cat":"weapons"},"Hardwood Spear":{"max":0.05526,"name":"Splinter of Lorrata","n":1,"cat":"weapons"},"Trarthan Cannon":{"max":0.05526,"name":"Redemption","n":1,"cat":"weapons"},"Twilight Longsword":{"max":0.05526,"name":"Oro's Sacrifice","n":1,"cat":"weapons"},"Perching Staff":{"max":0.05443,"name":"The Raven's Flock","n":1,"cat":"weapons"},"Reckoner Jacket":{"max":0.05398,"name":"Zerphi's Serape","n":1,"cat":"armours"},"Runemastered Barricade Tower Shield":{"max":0.05398,"name":"Window to Paradise","n":1,"cat":"armours"},"Runemastered Crescent Targe":{"max":0.05398,"name":"Feathered Fortress","n":1,"cat":"armours"},"Runemastered Mail Sabatons":{"max":0.05398,"name":"The Knight-errant","n":1,"cat":"armours"},"Runemastered Feathered Robe":{"max":0.05282,"name":"Bitterbloom","n":1,"cat":"armours"},"Runemastered Chain Mail":{"max":0.05083,"name":"Coat of Red","n":1,"cat":"armours"},"Condemned Talisman":{"max":0.04946,"name":"Zalatl's Ire","n":1,"cat":"weapons"},"Greatbow":{"max":0.04393,"name":"Windripper","n":1,"cat":"weapons"},"Runeforged Makeshift Crossbow":{"max":0.04144,"name":"Mist Whisper","n":1,"cat":"weapons"},"Warding Quarterstaff":{"max":0.04117,"name":"Duality","n":1,"cat":"weapons"},"Runemastered Covered Sabatons":{"max":0.04048,"name":"Shankgonne","n":1,"cat":"armours"},"Runemastered Firm Bracers":{"max":0.04048,"name":"Grip of Winter","n":1,"cat":"armours"},"Runemastered Ridged Buckler":{"max":0.04048,"name":"Kaltenhalt","n":1,"cat":"armours"},"Pronged Spear":{"max":0.03868,"name":"Atziri's Contempt","n":1,"cat":"weapons"},"Permafrost Staff":{"max":0.03785,"name":"The Whispering Ice","n":1,"cat":"weapons"},"Runemastered Keth Raiment":{"max":0.03779,"name":"Prayers for Rain","n":1,"cat":"armours"},"Twisted Wand":{"max":0.03288,"name":"Liminal Coil","n":1,"cat":"weapons"},"Runemastered Aged Cuffs":{"max":0.03266,"name":"Shackles of the Wretched","n":1,"cat":"armours"},"Fierce Greathelm":{"max":0.03185,"name":"Blood Price","n":1,"cat":"armours"},"Amethyst Charm":{"max":0.03183,"name":"Forsaken Bangle","n":1,"cat":"charms"},"Runemastered Rusted Cuirass":{"max":0.03104,"name":"Bramblejack","n":1,"cat":"armours"},"Conscripted Instrument":{"max":0.02763,"name":"Penance","n":1,"cat":"weapons"},"Searing Wand":{"max":0.02763,"name":"Ashcaller","n":1,"cat":"weapons"},"Siphoning Wand":{"max":0.02763,"name":"Adonia's Ego","n":1,"cat":"weapons"},"Ancient Visor":{"max":0.02699,"name":"Decree of Acuity","n":1,"cat":"armours"},"Broadhead Quiver":{"max":0.02699,"name":"Asphyxia's Wrath","n":1,"cat":"armours"},"Covert Hood":{"max":0.02699,"name":"Myris Uxor","n":1,"cat":"armours"},"Iron Crown":{"max":0.02699,"name":"Crown of the Victor","n":1,"cat":"armours"},"Runemastered Shabby Hood":{"max":0.02699,"name":"Innsmouth","n":1,"cat":"armours"},"Runemastered Wicker Tiara":{"max":0.02699,"name":"The Devouring Diadem","n":1,"cat":"armours"},"Stocky Mitts":{"max":0.02699,"name":"Facebreaker","n":1,"cat":"armours"},"Runemastered Wrapped Greathelm":{"max":0.02672,"name":"Black Sun Crest","n":1,"cat":"armours"},"Runemastered Horned Crown":{"max":0.02645,"name":"Bronzebeard","n":1,"cat":"armours"},"Chronal Sceptre":{"max":0.02459,"name":"The Sands of Time","n":1,"cat":"weapons"},"Sombre Gloves":{"max":0.02429,"name":"Candlemaker","n":1,"cat":"armours"},"Furtive Wraps":{"max":0.02402,"name":"Essentia Sanguis","n":1,"cat":"armours"},"Runemastered Scout's Vest":{"max":0.02213,"name":"The Rat Cage","n":1,"cat":"armours"},"Runemastered Plated Buckler":{"max":0.02159,"name":"Rondel de Ezo","n":1,"cat":"armours"},"Fur Plate":{"max":0.02132,"name":"Blackbraid","n":1,"cat":"armours"},"Grand Cuisses":{"max":0.02105,"name":"Ab Aeterno","n":1,"cat":"armours"},"Runemastered Twig Circlet":{"max":0.02105,"name":"Crown of Thorns","n":1,"cat":"armours"},"Grounding Charm":{"max":0.02026,"name":"The Black Cat","n":1,"cat":"charms"},"Runemastered Bone Raiment":{"max":0.01781,"name":"Necromantle","n":1,"cat":"armours"},"Lapis Amulet":{"max":0.01664,"name":"The Pandemonius","n":4,"cat":"accessories"},"Spiked Club":{"max":0.01658,"name":"Trenchtimbre","n":1,"cat":"weapons"},"Heraldric Tower Shield":{"max":0.01619,"name":"Redblade Banner","n":1,"cat":"armours"},"Dousing Charm":{"max":0.01447,"name":"Beira's Anguish","n":1,"cat":"charms"},"Veridical Chain":{"max":0.01438,"name":"Eventide Petals","n":1,"cat":"accessories"},"Delirium Tablet":{"max":0.0143,"name":"Clear Skies","n":1,"cat":"tablets"},"Fine Belt":{"max":0.0141,"name":"Shavronne's Satchel","n":2,"cat":"accessories"},"Desolate Crossbow":{"max":0.01382,"name":"The Last Lament","n":1,"cat":"weapons"},"Fanatic Bow":{"max":0.01382,"name":"Voltaxic Rift","n":1,"cat":"weapons"},"Frigid Wand":{"max":0.01382,"name":"Shattered Moon","n":1,"cat":"weapons"},"Rotwood Oar":{"max":0.01382,"name":"The Watcher in the Dark","n":1,"cat":"weapons"},"Warden Bow":{"max":0.01382,"name":"Ironbound","n":1,"cat":"weapons"},"Bloodletting Dagger":{"max":0.01354,"name":"Viper's Pledge","n":1,"cat":"weapons"},"Shortbow":{"max":0.01354,"name":"Quill Rain","n":1,"cat":"weapons"},"Feathered Sandals":{"max":0.0135,"name":"Windscream","n":1,"cat":"armours"},"Hunter Hood":{"max":0.0135,"name":"Elevore","n":1,"cat":"armours"},"Sacral Quiver":{"max":0.0135,"name":"The Lethal Draw","n":1,"cat":"armours"},"Shaman Mantle":{"max":0.0135,"name":"Reverie","n":1,"cat":"armours"},"Shrouded Vest":{"max":0.0135,"name":"Sands of Silk","n":1,"cat":"armours"},"Spined Bracers":{"max":0.0135,"name":"Snakebite","n":1,"cat":"armours"},"Volant Quiver":{"max":0.01349,"name":"The Thaumic Draw","n":1,"cat":"armours"},"Havoc Raiment":{"max":0.01323,"name":"Cloak of Defiance","n":1,"cat":"armours"},"Monument Greaves":{"max":0.01323,"name":"Kaom's Roots","n":1,"cat":"armours"},"Sacrificial Regalia":{"max":0.01323,"name":"Atziri's Splendour","n":1,"cat":"armours"},"Gold Amulet":{"max":0.01128,"name":"Serpent's Egg","n":3,"cat":"accessories"},"Iron Ring":{"max":0.01128,"name":"Prized Pain","n":4,"cat":"accessories"},"Loaded Belt":{"max":0.01114,"name":"Belmund's Bandolier","n":1,"cat":"accessories"},"Flanged Mace":{"max":0.01105,"name":"Sadist's Mercy","n":1,"cat":"weapons"},"Heavy Bow":{"max":0.01105,"name":"Lioneye's Glare","n":1,"cat":"weapons"},"Helix Spear":{"max":0.01105,"name":"Spire of Ire","n":1,"cat":"weapons"},"Long Quarterstaff":{"max":0.01105,"name":"Pillar of the Caged God","n":1,"cat":"weapons"},"Piercing Crossbow":{"max":0.01105,"name":"Ancestral Arbalest","n":1,"cat":"weapons"},"Champion Cuirass":{"max":0.0108,"name":"The Brass Dome","n":1,"cat":"armours"},"Explorer Armour":{"max":0.0108,"name":"Belly of the Beast","n":1,"cat":"armours"},"Runemastered Venerable Defender":{"max":0.0108,"name":"Eyes of the Runefather","n":1,"cat":"armours"},"Staunching Charm":{"max":0.00868,"name":"Sanguis Heroum","n":1,"cat":"charms"},"Seal Relic":{"max":0.00858,"name":"The Changing Seasons","n":1,"cat":"relics"},"Construct Hammer":{"max":0.00829,"name":"Goldshaper","n":1,"cat":"weapons"},"Oak Greathammer":{"max":0.00829,"name":"Hrimnor's Hymn","n":1,"cat":"weapons"},"Pointed Maul":{"max":0.00829,"name":"Tidebreaker","n":1,"cat":"weapons"},"Arcane Raiment":{"max":0.0081,"name":"Silks of Veneration","n":1,"cat":"armours"},"Closed Helm":{"max":0.0081,"name":"Assailum","n":2,"cat":"armours"},"Doubled Gauntlets":{"max":0.0081,"name":"Deathblow","n":1,"cat":"armours"},"Grand Visage":{"max":0.0081,"name":"Solus Ipse","n":1,"cat":"armours"},"Jingling Crest Shield":{"max":0.0081,"name":"Crest of Ardura","n":1,"cat":"armours"},"Magus Tiara":{"max":0.0081,"name":"Indigon","n":1,"cat":"armours"},"Runemastered Splintered Tower Shield":{"max":0.0081,"name":"Dionadair","n":1,"cat":"armours"},"Shaded Mask":{"max":0.0081,"name":"Fidelio","n":1,"cat":"armours"},"Smuggler Coat":{"max":0.0081,"name":"Queen of the Forest","n":1,"cat":"armours"},"Spiritbone Crown":{"max":0.0081,"name":"Keeper of the Arc","n":1,"cat":"armours"},"Studded Boots":{"max":0.0081,"name":"Thunderstep","n":1,"cat":"armours"},"Tattered Robe":{"max":0.0081,"name":"Ghostwrithe","n":1,"cat":"armours"},"Utility Wraps":{"max":0.00809,"name":"Thunderfist","n":1,"cat":"armours"},"Gelid Staff":{"max":0.00801,"name":"Taryn's Shiver","n":1,"cat":"weapons"},"Cinched Boots":{"max":0.00783,"name":"Atziri's Step","n":1,"cat":"armours"},"Topaz Ring":{"max":0.00575,"name":"Levinstone","n":3,"cat":"accessories"},"Breach Tablet":{"max":0.00572,"name":"Wraeclast Besieged","n":1,"cat":"tablets"},"Emerald Ring":{"max":0.00564,"name":"Thief's Torment","n":3,"cat":"accessories"},"Lazuli Ring":{"max":0.00564,"name":"Doedre's Damning","n":3,"cat":"accessories"},"Rattling Sceptre":{"max":0.00553,"name":"Hand of Weeping Black","n":2,"cat":"weapons"},"Seaglass Spear":{"max":0.00553,"name":"Riptide","n":1,"cat":"weapons"},"Arced Blade":{"max":0.00547,"name":"Hiltless","n":2,"cat":"weapons"},"Altar Robe":{"max":0.0054,"name":"The Covenant","n":1,"cat":"armours"},"Ancient Leggings":{"max":0.0054,"name":"Decree of Flight","n":1,"cat":"armours"},"Ascetic Garb":{"max":0.0054,"name":"Sorrowshroud","n":1,"cat":"armours"},"Assassin Garb":{"max":0.0054,"name":"Cospri's Will","n":1,"cat":"armours"},"Corvus Mantle":{"max":0.0054,"name":"Sacrosanctum","n":1,"cat":"armours"},"Destroyer Mitts":{"max":0.0054,"name":"The Celestial Brace","n":1,"cat":"armours"},"Exquisite Vest":{"max":0.0054,"name":"The Auspex","n":1,"cat":"armours"},"Jade Tiara":{"max":0.0054,"name":"Scold's Bridle","n":1,"cat":"armours"},"Mail Vestments":{"max":0.0054,"name":"Icetomb","n":1,"cat":"armours"},"Primal Markings":{"max":0.0054,"name":"Forgotten Warden","n":1,"cat":"armours"},"Rope Cuffs":{"max":0.0054,"name":"Gravebind","n":1,"cat":"armours"},"Scale Mail":{"max":0.0054,"name":"Doryani's Prototype","n":1,"cat":"armours"},"Suede Bracers":{"max":0.0054,"name":"Northpaw","n":1,"cat":"armours"},"Toxic Quiver":{"max":0.0054,"name":"Murkshaft","n":1,"cat":"armours"},"Vaal Tower Shield":{"max":0.0054,"name":"The Surrender","n":1,"cat":"armours"},"Velvet Cap":{"max":0.0054,"name":"Heatshiver","n":1,"cat":"armours"},"Double Belt":{"max":0.00536,"name":"Bijouborne","n":1,"cat":"accessories"},"Heroic Armour":{"max":0.00513,"name":"The Coming Calamity","n":1,"cat":"armours"},"Antidote Charm":{"max":0.00289,"name":"Arakaali's Gift","n":1,"cat":"charms"},"Gargantuan Life Flask":{"max":0.00289,"name":"Blood of the Warrior","n":1,"cat":"flasks"},"Ruby Charm":{"max":0.00289,"name":"Ngamahu's Chosen","n":1,"cat":"charms"},"Topaz Charm":{"max":0.00289,"name":"Valako's Roar","n":1,"cat":"charms"},"Rawhide Belt":{"max":0.00288,"name":"Meginord's Girdle","n":2,"cat":"accessories"},"Ruby Ring":{"max":0.00288,"name":"Blistering Bond","n":2,"cat":"accessories"},"Scarlet Pendant":{"max":0.00288,"name":"Reins of the Lord","n":1,"cat":"accessories"},"Amphora Relic":{"max":0.00286,"name":"The Peacemaker's Draught","n":1,"cat":"relics"},"Tapestry Relic":{"max":0.00286,"name":"The Burden of Leadership","n":1,"cat":"relics"},"Abyssal Signet":{"max":0.00282,"name":"Grip of Kulemak","n":1,"cat":"accessories"},"Crimson Amulet":{"max":0.00282,"name":"Idol of Uldurn","n":2,"cat":"accessories"},"Linen Belt":{"max":0.00282,"name":"Midnight Braid","n":2,"cat":"accessories"},"Lunar Amulet":{"max":0.00282,"name":"Rondel of Fragility","n":2,"cat":"accessories"},"Barrier Quarterstaff":{"max":0.00276,"name":"Ako's Answer","n":1,"cat":"weapons"},"Bastard Sword":{"max":0.00276,"name":"Shiversting","n":1,"cat":"weapons"},"Changeling Talisman":{"max":0.00276,"name":"Amor Mandragora","n":1,"cat":"weapons"},"Crescent Quarterstaff":{"max":0.00276,"name":"Matsya","n":1,"cat":"weapons"},"Crone Knife":{"max":0.00276,"name":"Seske's Spoon","n":1,"cat":"weapons"},"Crumbling Maul":{"max":0.00276,"name":"Quecholli","n":1,"cat":"weapons"},"Druidic Staff":{"max":0.00276,"name":"Ervig's Cane","n":1,"cat":"weapons"},"Dualstring Bow":{"max":0.00276,"name":"Death's Harp","n":1,"cat":"weapons"},"Execratus Hammer":{"max":0.00276,"name":"Nebuloch","n":1,"cat":"weapons"},"Hunting Spear":{"max":0.00276,"name":"Chainsting","n":1,"cat":"weapons"},"Kalguuran Forgehammer":{"max":0.00276,"name":"Serle's Grit","n":1,"cat":"weapons"},"Ravenous Staff":{"max":0.00276,"name":"The Unborn Lich","n":1,"cat":"weapons"},"Reflecting Staff":{"max":0.00276,"name":"Atziri's Rule","n":1,"cat":"weapons"},"Roaring Staff":{"max":0.00276,"name":"Screamcatcher","n":1,"cat":"weapons"},"Shortsword":{"max":0.00276,"name":"Redbeak","n":2,"cat":"weapons"},"Sickle Sword":{"max":0.00276,"name":"Elysium","n":1,"cat":"weapons"},"Studded Greatclub":{"max":0.00276,"name":"Brain Rattler","n":1,"cat":"weapons"},"Tense Crossbow":{"max":0.00276,"name":"Rampart Raptor","n":1,"cat":"weapons"},"Vicious Talisman":{"max":0.00276,"name":"The Flesh Poppet","n":1,"cat":"weapons"},"War Spear":{"max":0.00276,"name":"Daevata's Wind","n":1,"cat":"weapons"},"Winged Spear":{"max":0.00276,"name":"Skysliver","n":1,"cat":"weapons"},"Ancestral Mail":{"max":0.0027,"name":"Lightning Coil","n":1,"cat":"armours"},"Ancient Mail":{"max":0.0027,"name":"Decree of Loyalty","n":1,"cat":"armours"},"Antler Focus":{"max":0.0027,"name":"Effigy of Cruelty","n":1,"cat":"armours"},"Bold Sabatons":{"max":0.0027,"name":"Duskblight","n":1,"cat":"armours"},"Bolstered Mitts":{"max":0.0027,"name":"Dreadfist","n":1,"cat":"armours"},"Braced Sabatons":{"max":0.0027,"name":"Darkray Vectors","n":1,"cat":"armours"},"Chieftain Cuirass":{"max":0.0027,"name":"The Leviathan","n":1,"cat":"armours"},"Cleric Vestments":{"max":0.0027,"name":"The Mutable Star","n":1,"cat":"armours"},"Corsair Cap":{"max":0.0027,"name":"The Black Insignia","n":1,"cat":"armours"},"Feathered Tiara":{"max":0.0027,"name":"Mask of the Stitched Demon","n":1,"cat":"armours"},"Gilded Vestments":{"max":0.0027,"name":"Couture of Crimson","n":1,"cat":"armours"},"Goldcast Cuffs":{"max":0.0027,"name":"Blueflame Bracers","n":1,"cat":"armours"},"Hardwood Targe":{"max":0.0027,"name":"Arvil's Wheel","n":1,"cat":"armours"},"Hermit Garb":{"max":0.0027,"name":"Apron of Emiran","n":1,"cat":"armours"},"Hooded Mask":{"max":0.0027,"name":"Leer Cast","n":1,"cat":"armours"},"Hunting Shoes":{"max":0.0027,"name":"Powertread","n":1,"cat":"armours"},"Iron Buckler":{"max":0.0027,"name":"Bloodbarrier","n":1,"cat":"armours"},"Iron Cuirass":{"max":0.0027,"name":"Edyrn's Tusks","n":1,"cat":"armours"},"Lace Hood":{"max":0.0027,"name":"Radiant Grief","n":1,"cat":"armours"},"Layered Gauntlets":{"max":0.0027,"name":"Aurseize","n":1,"cat":"armours"},"Leatherbound Hood":{"max":0.0027,"name":"Starkonja's Head","n":1,"cat":"armours"},"Marabout Garb":{"max":0.0027,"name":"Sierran Inheritance","n":1,"cat":"armours"},"Martyr Crown":{"max":0.0027,"name":"Veil of the Night","n":1,"cat":"armours"},"Omen Crest Shield":{"max":0.0027,"name":"Mahuxotl's Machination","n":2,"cat":"armours"},"Pathfinder Coat":{"max":0.0027,"name":"Ashrend","n":1,"cat":"armours"},"Penetrating Quiver":{"max":0.0027,"name":"Drillneck","n":2,"cat":"armours"},"Pilgrim Vestments":{"max":0.0027,"name":"Enfolding Dawn","n":1,"cat":"armours"},"Plated Vestments":{"max":0.0027,"name":"Voll's Protector","n":1,"cat":"armours"},"Quilted Vest":{"max":0.0027,"name":"Foxshade","n":1,"cat":"armours"},"Revered Vestments":{"max":0.0027,"name":"The Unleashed","n":2,"cat":"armours"},"Ringmail Gauntlets":{"max":0.0027,"name":"Jarngreipr","n":1,"cat":"armours"},"Rusted Greathelm":{"max":0.0027,"name":"Wings of Caelyn","n":2,"cat":"armours"},"Sacrificial Mantle":{"max":0.0027,"name":"Soul Mantle","n":1,"cat":"armours"},"Scholar's Raiment":{"max":0.0027,"name":"Vis Mortis","n":1,"cat":"armours"},"Secured Leggings":{"max":0.0027,"name":"Wake of Destruction","n":1,"cat":"armours"},"Serpentscale Coat":{"max":0.0027,"name":"Quatl's Molt","n":1,"cat":"armours"},"Strider Vest":{"max":0.0027,"name":"Yriel's Fostering","n":1,"cat":"armours"},"Tenebrous Crown":{"max":0.0027,"name":"Vestige of Darkness","n":1,"cat":"armours"},"Threaded Shoes":{"max":0.0027,"name":"Ghostmarch","n":2,"cat":"armours"},"Torn Gloves":{"max":0.0027,"name":"Painter's Servant","n":1,"cat":"armours"},"Vaal Cuirass":{"max":0.0027,"name":"Greed's Embrace","n":1,"cat":"armours"},"Venerable Defender":{"max":0.0027,"name":"Eyes of the Runefather","n":1,"cat":"armours"},"Visceral Quiver":{"max":0.0027,"name":"Beyond Reach","n":1,"cat":"armours"},"Visored Helm":{"max":0.0027,"name":"Ironride","n":1,"cat":"armours"},"Voodoo Focus":{"max":0.0027,"name":"Apep's Supremacy","n":1,"cat":"armours"},"Votive Raiment":{"max":0.0027,"name":"Tetzlapokal's Desire","n":1,"cat":"armours"},"Woven Focus":{"max":0.0027,"name":"Threaded Light","n":1,"cat":"armours"},"Wrapped Sandals":{"max":0.0027,"name":"Wanderlust","n":1,"cat":"armours"},"Anchorite Garb":{"max":0.00246,"name":"Redflare Conduit","n":1,"cat":"armours"},"Beaded Circlet":{"max":0.00246,"name":"Visage of Ayah","n":1,"cat":"armours"},"Buckled Wraps":{"max":0.00246,"name":"Killjoy","n":1,"cat":"armours"},"Chain Mail":{"max":0.00246,"name":"Coat of Red","n":1,"cat":"armours"},"Engraved Focus":{"max":0.00246,"name":"Carrion Call","n":1,"cat":"armours"},"Face Mask":{"max":0.00246,"name":"Mask of the Sanguimancer","n":1,"cat":"armours"},"Frayed Shoes":{"max":0.00246,"name":"Nightwalker","n":1,"cat":"armours"},"Guarded Helm":{"max":0.00246,"name":"Erian's Cobble","n":1,"cat":"armours"},"Iron Greaves":{"max":0.00246,"name":"Corpsewade","n":1,"cat":"armours"},"Laced Boots":{"max":0.00246,"name":"Briarpatch","n":1,"cat":"armours"},"Leather Buckler":{"max":0.00246,"name":"Dunkelhalt","n":1,"cat":"armours"},"Pauascale Gloves":{"max":0.00246,"name":"Nightscale","n":1,"cat":"armours"},"Plate Gauntlets":{"max":0.00246,"name":"Valako's Vice","n":1,"cat":"armours"},"Rough Greaves":{"max":0.00246,"name":"Legionstride","n":1,"cat":"armours"},"Sectioned Bracers":{"max":0.00246,"name":"Idle Hands","n":1,"cat":"armours"},"Silk Slippers":{"max":0.00246,"name":"Wondertrap","n":1,"cat":"armours"},"Stitched Gloves":{"max":0.00246,"name":"Doedre's Tenure","n":1,"cat":"armours"},"Stone Greaves":{"max":0.00246,"name":"Birth of Fury","n":1,"cat":"armours"},"Straw Sandals":{"max":0.00246,"name":"Luminous Pace","n":1,"cat":"armours"},"Tempered Mitts":{"max":0.00246,"name":"Lochtonial Caress","n":1,"cat":"armours"},"Tideseer Mantle":{"max":0.00246,"name":"Waveshaper","n":1,"cat":"armours"},"Titan Mitts":{"max":0.00246,"name":"Caged Mammoth","n":2,"cat":"armours"},"Sapphire Charm":{"max":0.00232,"name":"Breath of the Mountains","n":1,"cat":"charms"},"Lizardscale Boots":{"max":0.0023,"name":"Bushwhack","n":1,"cat":"armours"},"Azure Amulet":{"max":0.00221,"name":"The Everlasting Gaze","n":2,"cat":"accessories"},"Long Belt":{"max":0.00221,"name":"Soul Tether","n":1,"cat":"accessories"},"Chiming Staff":{"max":0.00216,"name":"Sire of Shards","n":2,"cat":"weapons"},"Familial Talisman":{"max":0.00216,"name":"Hysseg's Claw","n":1,"cat":"weapons"},"Leaden Greathammer":{"max":0.00216,"name":"Chober Chaber","n":1,"cat":"weapons"},"Lumbering Talisman":{"max":0.00216,"name":"Surge of the Tide","n":1,"cat":"weapons"},"Marching Mace":{"max":0.00216,"name":"Seeing Stars","n":1,"cat":"weapons"},"Nettle Talisman":{"max":0.00216,"name":"Spiteful Floret","n":1,"cat":"weapons"},"Recurve Bow":{"max":0.00216,"name":"Splinterheart","n":1,"cat":"weapons"},"Temple Maul":{"max":0.00216,"name":"Shyaba","n":1,"cat":"weapons"},"Voltaic Staff":{"max":0.00216,"name":"Earthbound","n":1,"cat":"weapons"},"Warpick":{"max":0.00216,"name":"Sculpted Suffering","n":1,"cat":"weapons"},"Zealot Bow":{"max":0.00216,"name":"Slivertongue","n":1,"cat":"weapons"},"Acrid Wand":{"max":0.00212,"name":"Cursecarver","n":1,"cat":"weapons"},"Ashen Staff":{"max":0.00212,"name":"Dusk Vigil","n":1,"cat":"weapons"},"Tonal Focus":{"max":0.00212,"name":"Serpent's Lesson","n":1,"cat":"armours"},"Twig Focus":{"max":0.00212,"name":"Deathrattle","n":1,"cat":"armours"},"Veiled Mask":{"max":0.00212,"name":"Atsak's Sight","n":1,"cat":"armours"},"Warrior Greathelm":{"max":0.00212,"name":"Corona of the Red Sun","n":1,"cat":"armours"},"Waxed Jacket":{"max":0.00212,"name":"Gloomform","n":1,"cat":"armours"},"Reefsteel Greaves":{"max":0.00179,"name":"Torchoak Step","n":1,"cat":"armours"},"Forked Spear":{"max":0.00147,"name":"Tangletongue","n":1,"cat":"weapons"},"Clasped Sceptre":{"max":0.00108,"name":"Death's Hand","n":1,"cat":"weapons"},"Barricade Tower Shield":{"max":0.0009,"name":"Window to Paradise","n":1,"cat":"armours"},"Cultist Crown":{"max":0.0009,"name":"Crown of the Pale King","n":1,"cat":"armours"},"Wayfarer Jacket":{"max":0.00084,"name":"Vow of Naoma","n":1,"cat":"armours"},"Artillery Bow":{"max":0.00076,"name":"Fairgraves' Curse","n":1,"cat":"weapons"},"Attuned Wand":{"max":0.00076,"name":"Lifesprig","n":1,"cat":"weapons"},"Bone Wand":{"max":0.00076,"name":"Sanguine Diviner","n":1,"cat":"weapons"},"Crude Bow":{"max":0.00076,"name":"Widowhail","n":1,"cat":"weapons"},"Cultist Greathammer":{"max":0.00076,"name":"The Empty Roar","n":1,"cat":"weapons"},"Dyad Crossbow":{"max":0.00076,"name":"Double Vision","n":1,"cat":"weapons"},"Felled Greatclub":{"max":0.00076,"name":"Hoghunt","n":1,"cat":"weapons"},"Forge Maul":{"max":0.00076,"name":"Trephina","n":1,"cat":"weapons"},"Galvanic Wand":{"max":0.00076,"name":"Grasp of Undeath","n":1,"cat":"weapons"},"Gothic Quarterstaff":{"max":0.00076,"name":"The Sentry","n":1,"cat":"weapons"},"Ironhead Spear":{"max":0.00076,"name":"Tyranny's Grip","n":1,"cat":"weapons"},"Makeshift Crossbow":{"max":0.00076,"name":"Mist Whisper","n":1,"cat":"weapons"},"Omen Sceptre":{"max":0.00076,"name":"Font of Power","n":1,"cat":"weapons"},"Slim Mace":{"max":0.00076,"name":"Frostbreath","n":1,"cat":"weapons"},"Steelpoint Quarterstaff":{"max":0.00076,"name":"Nazir's Judgement","n":1,"cat":"weapons"},"Sturdy Crossbow":{"max":0.00076,"name":"Gatecrasher","n":1,"cat":"weapons"},"Volatile Wand":{"max":0.00076,"name":"Enezun's Charge","n":1,"cat":"weapons"},"Withered Wand":{"max":0.00076,"name":"The Wicked Quill","n":1,"cat":"weapons"},"Wooden Club":{"max":0.00076,"name":"Brynhand's Mark","n":1,"cat":"weapons"},"Wrapped Quarterstaff":{"max":0.00076,"name":"The Blood Thorn","n":1,"cat":"weapons"},"Aged Cuffs":{"max":0.00074,"name":"Shackles of the Wretched","n":1,"cat":"armours"},"Blazon Crest Shield":{"max":0.00074,"name":"Alkem Eira","n":1,"cat":"armours"},"Blunt Quiver":{"max":0.00074,"name":"Rearguard","n":1,"cat":"armours"},"Bone Raiment":{"max":0.00074,"name":"Necromantle","n":1,"cat":"armours"},"Braced Tower Shield":{"max":0.00074,"name":"Doomgate","n":1,"cat":"armours"},"Bronze Greaves":{"max":0.00074,"name":"The Infinite Pursuit","n":1,"cat":"armours"},"Cloaked Mail":{"max":0.00074,"name":"Pariah's Embrace","n":1,"cat":"armours"},"Covered Sabatons":{"max":0.00074,"name":"Shankgonne","n":1,"cat":"armours"},"Cowled Helm":{"max":0.00074,"name":"The Smiling Knight","n":1,"cat":"armours"},"Crescent Targe":{"max":0.00074,"name":"Feathered Fortress","n":1,"cat":"armours"},"Crystal Focus":{"max":0.00074,"name":"The Eternal Spark","n":1,"cat":"armours"},"Elementalist Robe":{"max":0.00074,"name":"Gloamgown","n":1,"cat":"armours"},"Elite Greathelm":{"max":0.00074,"name":"Deidbell","n":1,"cat":"armours"},"Embossed Boots":{"max":0.00074,"name":"Gamblesprint","n":1,"cat":"armours"},"Feathered Robe":{"max":0.00074,"name":"Bitterbloom","n":1,"cat":"armours"},"Fire Quiver":{"max":0.00074,"name":"Blackgleam","n":1,"cat":"armours"},"Firm Bracers":{"max":0.00074,"name":"Grip of Winter","n":1,"cat":"armours"},"Full Plate":{"max":0.00074,"name":"The Biting Gale","n":1,"cat":"armours"},"Gladiator Armour":{"max":0.00074,"name":"Daresso's Defiance","n":1,"cat":"armours"},"Gold Circlet":{"max":0.00074,"name":"Atziri's Disdain","n":1,"cat":"armours"},"Hewn Mask":{"max":0.00074,"name":"The Hollow Mask","n":1,"cat":"armours"},"Hexer's Robe":{"max":0.00074,"name":"The Black Doubt","n":1,"cat":"armours"},"Horned Crown":{"max":0.00074,"name":"Bronzebeard","n":1,"cat":"armours"},"Intricate Gloves":{"max":0.00074,"name":"Demon Stitcher","n":1,"cat":"armours"},"Jewelled Gloves":{"max":0.00074,"name":"Kitoko's Current","n":1,"cat":"armours"},"Kalguuran Cuffs":{"max":0.00074,"name":"The Prisoner's Manacles","n":1,"cat":"armours"},"Keth Raiment":{"max":0.00074,"name":"Prayers for Rain","n":1,"cat":"armours"},"Laminate Buckler":{"max":0.00074,"name":"Stalwart Ode","n":1,"cat":"armours"},"Mail Sabatons":{"max":0.00074,"name":"The Knight-errant","n":1,"cat":"armours"},"Maraketh Cuirass":{"max":0.00074,"name":"Titanrot Cataphract","n":1,"cat":"armours"},"Ornate Buckler":{"max":0.00074,"name":"Calgyra's Arc","n":1,"cat":"armours"},"Painted Tower Shield":{"max":0.00074,"name":"Wulfsbane","n":1,"cat":"armours"},"Plated Buckler":{"max":0.00074,"name":"Rondel de Ezo","n":1,"cat":"armours"},"Rampart Tower Shield":{"max":0.00074,"name":"Lycosidae","n":1,"cat":"armours"},"Rhoahide Coat":{"max":0.00074,"name":"Briskwrap","n":1,"cat":"armours"},"Ridged Buckler":{"max":0.00074,"name":"Kaltenhalt","n":1,"cat":"armours"},"Rogue Armour":{"max":0.00074,"name":"The Barrow Dweller","n":1,"cat":"armours"},"Rusted Cuirass":{"max":0.00074,"name":"Bramblejack","n":1,"cat":"armours"},"Scout's Vest":{"max":0.00074,"name":"The Rat Cage","n":1,"cat":"armours"},"Shabby Hood":{"max":0.00074,"name":"Innsmouth","n":1,"cat":"armours"},"Shielded Helm":{"max":0.00074,"name":"The Vile Knight","n":1,"cat":"armours"},"Sigil Crest Shield":{"max":0.00074,"name":"Oaksworn","n":1,"cat":"armours"},"Soldier Greathelm":{"max":0.00074,"name":"Ezomyte Peak","n":1,"cat":"armours"},"Solid Mask":{"max":0.00074,"name":"The Three Dragons","n":1,"cat":"armours"},"Spiked Buckler":{"max":0.00074,"name":"Silverthorne","n":1,"cat":"armours"},"Splintered Tower Shield":{"max":0.00074,"name":"Dionadair","n":1,"cat":"armours"},"Stacked Sabatons":{"max":0.00074,"name":"Obern's Bastion","n":1,"cat":"armours"},"Steel Plate":{"max":0.00074,"name":"Wandering Reliquary","n":1,"cat":"armours"},"Studded Vest":{"max":0.00074,"name":"Dustbloom","n":1,"cat":"armours"},"Twig Circlet":{"max":0.00074,"name":"Crown of Thorns","n":1,"cat":"armours"},"Wicker Tiara":{"max":0.00074,"name":"The Devouring Diadem","n":1,"cat":"armours"},"Wooden Buckler":{"max":0.00074,"name":"Nocturne","n":1,"cat":"armours"},"Wrapped Greathelm":{"max":0.00074,"name":"Black Sun Crest","n":1,"cat":"armours"}}}/*UNIQUE_PRICES_END*/;
+window.__UNIQUE_PRICES_LEAGUE__ = window.__UNIQUE_PRICES__.league;
+</script>
+<script>
 (function(){
 'use strict';
 
@@ -2101,6 +2154,12 @@ function sanitizeCraftScope(v){ return (v === 'gear' || v === 'all' || v === 'je
 function craftScopeList(scope){ return CRAFT_SCOPES[sanitizeCraftScope(scope)]; }
 
 var TOP_CURRENCY = ['Mirror of Kalandra','Divine Orb',"Hinekora's Lock",'Perfect Exalted Orb',"Perfect Jeweller's Orb",'Perfect Chaos Orb','Vaal Cultivation Orb','Fracturing Orb','Orb of Extraction','Orb of Annulment','Perfect Regal Orb','Greater Chaos Orb','Crystallised Corruption'];
+/* v3.6: Divine Orb 은 최상위 커런시에서 분리한 전용 편집 슬롯(cat.divine).
+   Show 순서(first match wins): Mirror/Hinekora(TOP_CURRENCY_HEAD) → Divine Orb → 나머지 TOP_CURRENCY(TOP_CURRENCY_REST). */
+var DIVINE_ITEM = 'Divine Orb';
+var TOP_CURRENCY_HEAD = ['Mirror of Kalandra',"Hinekora's Lock"];
+var TOP_CURRENCY_REST = TOP_CURRENCY.filter(function(x){ return x !== DIVINE_ITEM && TOP_CURRENCY_HEAD.indexOf(x) < 0; });
+var TOP_CURRENCY_NONDIVINE = TOP_CURRENCY.filter(function(x){ return x !== DIVINE_ITEM; });
 /* v3.3: 세 부류를 2026-12-30 poe.ninja 실측값(div)으로 재정리 —
    CORE  ≥ 0.012 div : Perfect Aug 0.168 · Chaos 0.075 · Perfect Transmutation 0.041 · Orb of Chance 0.028 · Greater Exalted 0.013 · Gemcutter's 0.012
                       + (uber 에서 숨기는 ENTRY: Vaal 0.0099 · Greater Regal 0.0071 · Greater Jeweller's 0.0069 · Alchemy 0.0033 · Exalted 0.0028 · Regal 0.0022 · Artificer 0.0019)
@@ -2290,6 +2349,72 @@ function validSnapshot(){
   if (ageH > 72) return { ok:false, reason:'stale', ageH: ageH };
   return { ok:true, ageH: ageH, old: ageH > 24 };
 }
+/* ================================================================== *
+ *  v3.6: unique price snapshot (unique-prices.json — BaseType 별 maxDiv)
+ *  fail-safe: 데이터에 없는 미확인 BaseType 은 절대 숨기지 않는다(숨김 목록은 스냅샷 키에서만 만든다).
+ * ================================================================== */
+var UNIQ = { snap: null, src: 'inline', fetchedAt: 0 };
+var INLINE_UNIQ_LEAGUE = null;
+(function initUniqueInline(){
+  var u = window.__UNIQUE_PRICES__;
+  if (u && typeof u === 'object' && u.schema === 1 && u.bases && typeof u.bases === 'object'){ UNIQ.snap = u; INLINE_UNIQ_LEAGUE = u.league || null; }
+})();
+function uniqueSnapshotValid(){
+  var s = UNIQ.snap;
+  if (!s || s.schema !== 1 || !s.bases || typeof s.bases !== 'object' || !s.checkedAt) return { ok:false, reason:'invalid' };
+  if (INLINE_UNIQ_LEAGUE && s.league !== INLINE_UNIQ_LEAGUE) return { ok:false, reason:'league' };
+  var t = Date.parse(s.checkedAt);
+  if (!isFinite(t)) return { ok:false, reason:'invalid' };
+  var ageH = (Date.now() - t) / 3600000;
+  if (ageH < 0) ageH = 0;
+  if (ageH > 72) return { ok:false, reason:'stale', ageH: ageH };
+  return { ok:true, ageH: ageH, old: ageH > 24 };
+}
+function setUniqueSnapshot(s, src, keepLeague){
+  if (!s || typeof s !== 'object' || s.schema !== 1 || !s.bases || typeof s.bases !== 'object' || !s.checkedAt) return false;
+  UNIQ.snap = s; UNIQ.src = src || 'manual'; UNIQ.fetchedAt = Date.now();
+  if (!keepLeague) INLINE_UNIQ_LEAGUE = s.league || null;
+  return true;
+}
+function uniqueBaseMax(rec){ var m = rec ? Number(rec.max) : NaN; return (isFinite(m) && m > 0) ? m : NaN; }
+function uniqueInfo(st){
+  st = st || state;
+  var pz = (st && st.price) ? st.price : makePrice(st ? st.preset : 'campaign');
+  var cut = (pz && pz.cuts && pz.cuts.hide) ? pz.cuts.hide : null;
+  var cutDiv = (cut && isFinite(Number(cut.v)) && Number(cut.v) > 0) ? cutToDiv(cut) : NaN;
+  var v = uniqueSnapshotValid();
+  var presetLocked = !!(st && st.preset === 'campaign');
+  var wanted = !!(st.junk && st.junk.hideLowUnique);
+  var priceOn = !!(pz && pz.enabled);
+  var uniqueOn = !!(st.cats && st.cats.unique && st.cats.unique.show);
+  var cutOk = isFinite(cutDiv) && cutDiv > 0;
+  var active = wanted && !presetLocked && priceOn && v.ok === true && cutOk && uniqueOn;
+  var youngLeague = active && leagueAgeDays(UNIQ.snap) < 7;
+  var hideAllowed = active && v.ageH <= 24 && !youngLeague;
+  return { valid: v.ok === true, reason: v.reason || 'ok', ageH: v.ageH || 0, old: !!v.old,
+           cutDiv: cutDiv, cutRaw: cut, presetLocked: presetLocked, wanted: wanted, priceOn: priceOn,
+           uniqueOn: uniqueOn, cutOk: cutOk, active: active, youngLeague: youngLeague, hideAllowed: hideAllowed };
+}
+/* 숨김(저가 확정) = maxDiv < 컷 · 보호/강조 = maxDiv >= 컷 · 미확인 = 스냅샷에 없는 베이스(항상 표시) */
+function uniqueLists(st, ui){
+  ui = ui || uniqueInfo(st);
+  var low = [], high = [];
+  var s = UNIQ.snap;
+  if (s && s.bases && isFinite(ui.cutDiv) && ui.cutDiv > 0){
+    var names = Object.keys(s.bases);
+    for (var i = 0; i < names.length; i++){
+      var b = names[i], m = uniqueBaseMax(s.bases[b]);
+      if (!isFinite(m)) continue;
+      if (m < ui.cutDiv) low.push({ base: b, max: m, rec: s.bases[b] });
+      else high.push({ base: b, max: m, rec: s.bases[b] });
+    }
+  }
+  low.sort(function(a, b){ return (a.max - b.max) || (a.base < b.base ? -1 : a.base > b.base ? 1 : 0); });
+  high.sort(function(a, b){ return (b.max - a.max) || (a.base < b.base ? -1 : a.base > b.base ? 1 : 0); });
+  return { low: low, high: high };
+}
+function chunksOf(arr, n){ var out = []; for (var i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; }
+var UNIQUE_CHUNK = 24;
 function ratesOf(){
   var s = PRICE.snap;
   if (s && s.rates && s.rates.chaos > 0 && s.rates.ex > 0) return s.rates;
@@ -2547,6 +2672,7 @@ var CS_CONTENT = {
 };
 var CS_CATS = {
   top:      { text:'#FFE600', border:'#FFFFFF', bg:'#000000', effect:'Yellow', iconColor:'Yellow' },
+  divine:   { text:'#FFE600', border:'#FFD84D', bg:'#000000', effect:'Yellow', iconColor:'Yellow' },
   currency: { text:'#5AA9FF', border:'#5AA9FF', bg:'#06162B', effect:'Blue',   iconColor:'Blue' },
   waystone: { text:'#FFFFFF', border:'#FFFFFF', bg:'#0E0E0E', effect:'White',  iconColor:'White' },
   uncut:    { text:'#35E0E0', border:'#35E0E0', bg:'#00181A', effect:'Cyan',   iconColor:'Cyan' },
@@ -2563,9 +2689,10 @@ var CS_TIER = {
   4: { text:'255 225 77 255',  border:'255 216 77 255', bg:'26 22 0 255',  effect:'Yellow' }
 };
 
-var CATS = ['top','currency','waystone','uncut','unique','gold'];
+var CATS = ['top','divine','currency','waystone','uncut','unique','gold'];
 var CAT_META = {
   top:      { icon:'💎', accent:'#FF8A00' },
+  divine:   { icon:'💠', accent:'#FFD84D' },
   currency: { icon:'🪙', accent:'#B8862B' },
   waystone: { icon:'🗺️', accent:'#2B6CB0' },
   uncut:    { icon:'🧪', accent:'#1F9D55' },
@@ -2584,6 +2711,8 @@ var STORE_KEY = 'looda.poe2filter.v1';
 function baseCats(){
   return {
     top:      { show:true, text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300, soundMode:'default', customSound:'' },
+    /* v3.6: 디바인 오브 전용 슬롯 — 기본값은 v3.5 최상위 커런시 스타일과 동일(디바인 오브가 원래 받던 모습) */
+    divine:   { show:true, text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300, soundMode:'default', customSound:'' },
     currency: { show:true, text:'#FFD27F', border:'#B8862B', bg:'#2A1E0A', size:36, effect:'Yellow', iconSize:'1', iconColor:'Yellow', iconShape:'Circle',   sound:2, volume:300, soundMode:'default', customSound:'' },
     waystone: { show:true, text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300, soundMode:'default', customSound:'', wsHighSound:'', wsLowSound:'' },
     uncut:    { show:true, text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300, soundMode:'default', customSound:'' },
@@ -2592,7 +2721,7 @@ function baseCats(){
   };
 }
 function baseJunk(){
-  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false, uberStrict:false, showTieredGear:false, showCraftBase:false };
+  return { hideGear:false, hideRareGear:false, hideLowCurrency:false, hideLowWaystone:false, qualityGear:false, uberStrict:false, showTieredGear:false, showCraftBase:false, hideLowUnique:false };
 }
 function makeState(preset){
   var s = { preset: preset || 'campaign', cats: baseCats(), junk: baseJunk(), craftBaseScope: 'jewelry', contentColors: true, colorSafe: false, contentSize: baseContentSize(), price: makePrice(preset || 'campaign') };
@@ -2856,6 +2985,11 @@ function buildFilter(st){
   if (hasCustom) L.push('#  Custom sounds: put the CustomAlertSound files in this same folder');
   if (st.contentColors) L.push('#  Content  : per-content colours ON (Abyss, Delirium, Ritual, Breach, Expedition, Lineage gems)');
   if (st.colorSafe) L.push('#  Colour   : Color-safe palette ON (no red / green / orange)');
+  var ui = uniqueInfo(st);
+  var uq = (ui.hideAllowed && ui.uniqueOn) ? uniqueLists(st, ui) : { low: [], high: [] };
+  if (ui.hideAllowed && ui.uniqueOn && (uq.low.length || uq.high.length)){
+    L.push('#  Uniques  : low-value base hide ON — hide bases with max < ' + fmtCut(ui.cutRaw) + ' (' + uq.low.length + ' bases) | high-value bases highlighted (' + uq.high.length + ') | unknown bases always shown');
+  }
   L.push('');
 
   var cb = st.contentColors ? collectContentBlocks(st, info) : { hides: [], shows: [] };
@@ -2892,8 +3026,8 @@ function buildFilter(st){
   }
 
   // ---- ALL HIDE BLOCKS (first match wins -> every Hide above every Show) ----
-  var anyHide = cb.hides.length > 0 ||
-    !st.cats.top.show || !st.cats.currency.show || !st.cats.waystone.show || st.junk.hideLowWaystone ||
+  var anyHide = cb.hides.length > 0 || uq.low.length > 0 ||
+    !st.cats.top.show || !st.cats.divine.show || !st.cats.currency.show || !st.cats.waystone.show || st.junk.hideLowWaystone ||
     !st.cats.uncut.show || !st.cats.unique.show || !st.cats.gold.show ||
     st.junk.hideLowCurrency || st.junk.uberStrict || st.junk.hideGear || st.junk.hideRareGear;
   if (anyHide) L.push('# ===== HIDDEN (first match wins) =====');
@@ -2902,9 +3036,21 @@ function buildFilter(st){
     pushBlock(L, 'Hide', 'Price cut hide - ' + h.cid + ' (' + h.cls.join(' + ') + ')', contentConds(h.cls, h.bases), hideActions());
   });
 
+  // H1b (v3.6): low-value unique base hides — opt-in & fail-safe.
+  //   Only confirmed BaseTypes from unique-prices.json whose max unique price < hide cut are listed.
+  //   Unknown / new BaseTypes are never emitted here (they stay on the normal Unique Show below).
+  if (ui.hideAllowed && ui.uniqueOn && uq.low.length){
+    chunksOf(uq.low.map(function(x){ return x.base; }), UNIQUE_CHUNK).forEach(function(ch){
+      pushBlock(L, 'Hide', 'Low-value unique base - price cut (Rarity Unique)', ['Rarity Unique', 'BaseType == ' + q(ch)], hideActions());
+    });
+  }
+
   // v2 hides
   c = st.cats.top;
-  if (!c.show) pushBlock(L, 'Hide', 'Top currency (hidden by user)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY)], hideActions());
+  if (!c.show) pushBlock(L, 'Hide', 'Top currency (hidden by user)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY_NONDIVINE)], hideActions());
+
+  c = st.cats.divine;
+  if (!c.show) pushBlock(L, 'Hide', 'Divine Orb (hidden by user)', ['Class == "Stackable Currency"','BaseType == ' + q([DIVINE_ITEM])], hideActions());
 
   c = st.cats.currency;
   if (!c.show) pushBlock(L, 'Hide', 'Regular currency (hidden by user)', ['Class == "Stackable Currency"','BaseType == ' + q(CURRENCY_CORE.concat(CURRENCY_LOW))], hideActions());
@@ -2942,9 +3088,17 @@ function buildFilter(st){
   // ---- ALL SHOW BLOCKS ----
   L.push('# ===== SHOWN =====');
 
-  // 1. Top currency
+  // 1. Top currency — v3.6 order (first match wins): Mirror/Hinekora → Divine Orb → rest of TOP_CURRENCY
   c = st.cats.top;
-  if (c.show) pushBlock(L, 'Show', 'Top currency (Mirror, Divine, Perfect ...)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY)], styleActions(effCat(st, 'top', c)));
+  if (c.show) pushBlock(L, 'Show', 'Top currency (Mirror, Hinekora)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY_HEAD)], styleActions(effCat(st, 'top', c)));
+
+  // 1b. Divine Orb — own editable slot (cat.divine), independent from the other top currency
+  c = st.cats.divine;
+  if (c.show) pushBlock(L, 'Show', 'Divine Orb', ['Class == "Stackable Currency"','BaseType == ' + q([DIVINE_ITEM])], styleActions(effCat(st, 'divine', c)));
+
+  // 1c. Top currency — rest (Perfect Exalted Orb, Perfect Jeweller's Orb, ...)
+  c = st.cats.top;
+  if (c.show && TOP_CURRENCY_REST.length) pushBlock(L, 'Show', 'Top currency (rest: Perfect Exalted Orb, ...)', ['Class == "Stackable Currency"','BaseType == ' + q(TOP_CURRENCY_REST)], styleActions(effCat(st, 'top', c)));
 
   // 2. Regular currency
   c = st.cats.currency;
@@ -2977,9 +3131,18 @@ function buildFilter(st){
   var gemList = st.junk.uberStrict ? UNCUT_GEMS.filter(function(x){ return x !== 'Uncut Support Gem'; }) : UNCUT_GEMS;
   if (c.show) pushBlock(L, 'Show', 'Uncut gems (Skill, Support, Spirit)', ['BaseType == ' + q(gemList)], styleActions(effCat(st, 'uncut', c)));
 
-  // 5. Uniques
+  // 5. Uniques — v3.6: bases with a unique at/above the hide cut (maxDiv >= cut) are protected & highlighted
+  //    above the generic Unique Show (first match wins). Unknown bases fall through to 'Unique items' (never hidden).
   c = st.cats.unique;
-  if (c.show) pushBlock(L, 'Show', 'Unique items', ['Rarity Unique'], styleActions(effCat(st, 'unique', c)));
+  if (c.show){
+    if (ui.hideAllowed && uq.high.length){
+      var uqHiStyle = mergeObj(effCat(st, 'unique', c), { border:'#FFD84D', effect:'Yellow' });
+      chunksOf(uq.high.map(function(x){ return x.base; }), UNIQUE_CHUNK).forEach(function(ch){
+        pushBlock(L, 'Show', 'Unique high-value base - protected (Rarity Unique)', ['Rarity Unique', 'BaseType == ' + q(ch)], styleActions(uqHiStyle));
+      });
+    }
+    pushBlock(L, 'Show', 'Unique items', ['Rarity Unique'], styleActions(effCat(st, 'unique', c)));
+  }
 
   // 6. Gold
   c = st.cats.gold;
@@ -3015,6 +3178,11 @@ try {
       for (var i=0;i<CATS.length;i++){
         var id = CATS[i];
         if (saved.cats[id]) for (var k in base.cats[id]) if (saved.cats[id][k] !== undefined) base.cats[id][k] = saved.cats[id][k];
+      }
+      /* v3.6: v3.5 저장에는 cat.divine 이 없다 → 사용자가 꾸민 cat.top 설정을 cat.divine 기본값으로 안전 복사
+         (v3.5 에서는 디바인 오브가 top 스타일을 받았으므로 모습 그대로 유지 = 설정 유실 0). */
+      if (!saved.cats.divine && saved.cats.top && base.cats.divine){
+        for (var dk in base.cats.divine) if (saved.cats.top[dk] !== undefined) base.cats.divine[dk] = saved.cats.top[dk];
       }
       for (var jk in base.junk) if (saved.junk[jk] !== undefined) base.junk[jk] = !!saved.junk[jk];
       /* v3.5: old v3.4 saves have no craftBaseScope key -> safe default 'jewelry'; invalid values too. */
@@ -3239,9 +3407,39 @@ function renderPreview(){
 
 function renderJunk(){
   var boxes = $junk.querySelectorAll('input[data-junk]');
-  for (var i=0;i<boxes.length;i++) boxes[i].checked = !!state.junk[boxes[i].getAttribute('data-junk')];
+  for (var i=0;i<boxes.length;i++){
+    var bk = boxes[i].getAttribute('data-junk');
+    var locked = (bk === 'hideLowUnique' && state.preset === 'campaign'); /* v3.6: campaign 은 유니크 숨김 불가(안전) */
+    boxes[i].disabled = locked;
+    boxes[i].checked = locked ? false : !!state.junk[bk];
+  }
   var sc = $junk.querySelector('select[data-craft-scope]');
   if (sc) sc.value = sanitizeCraftScope(state.craftBaseScope);
+  renderUniqueInfo();
+}
+/* v3.6: 「저가 유니크 숨김」 상태 안내 한 줄 — 실제 숨김/보호 개수와 시세 신선도·안전 게이트를 정직하게 표시 */
+function renderUniqueInfo(){
+  var el = $junk ? $junk.querySelector('[data-unique-info]') : null;
+  if (!el) return;
+  var ui = uniqueInfo(state);
+  var box = $junk.querySelector('input[data-junk="hideLowUnique"]');
+  if (box) box.disabled = !!ui.presetLocked;
+  var txt;
+  if (ui.presetLocked) txt = T('j-unique-campaign');
+  else if (!ui.priceOn) txt = T('j-unique-disabled');
+  else if (!ui.valid) txt = T('j-unique-stale').replace('{h}', fmtAgo(ui.ageH));
+  else if (!ui.cutOk) txt = T('j-unique-nocut');
+  else if (!ui.uniqueOn) txt = T('j-unique-nounique');
+  else {
+    var lists = uniqueLists(state, ui);
+    var cutTxt = fmtCut(ui.cutRaw);
+    if (!ui.wanted) txt = T('j-unique-off').replace('{cut}', cutTxt).replace('{low}', String(lists.low.length)).replace('{high}', String(lists.high.length));
+    else if (ui.youngLeague) txt = T('j-unique-young');
+    else if (ui.old) txt = T('j-unique-old');
+    else txt = T('j-unique-on').replace('{cut}', cutTxt).replace('{low}', String(lists.low.length)).replace('{high}', String(lists.high.length));
+  }
+  el.textContent = txt;
+  el.className = 'ju-info' + (ui.hideAllowed ? ' is-on' : '');
 }
 
 function renderPresets(){
@@ -3342,6 +3540,7 @@ function renderPriceSection(){
   var sec = document.getElementById('price-sec');
   if (!sec) return;
   var info = priceInfo(state);
+  renderUniqueInfo(); /* v3.6: 숨김 컷이 바뀌면 유니크 숨김/보호 개수 안내도 즉시 갱신 */
   var pz = state.price;
   var snap = PRICE.snap;
 
@@ -3699,6 +3898,7 @@ $junk.addEventListener('change', function(e){
     state.junk.uberStrict = false;
     renderJunk();
   }
+  renderUniqueInfo();
   saveState();
   renderPreview();
   refreshOutput();
@@ -3890,10 +4090,19 @@ function loadServerSnapshot(){
     }).catch(function(){});
   } catch(e){}
 }
+function loadServerUniqueSnapshot(){
+  try {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+    fetch('./unique-prices.json', { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if (j && setUniqueSnapshot(j, 'server', true)) refreshAll();
+    }).catch(function(){});
+  } catch(e){}
+}
 
 try { var pq = new URLSearchParams(location.search).get('preset'); if (pq && PRESET_NAMES[pq]) { state = makeState(pq); saveState(); } } catch(e){}
 refreshAll();
 loadServerSnapshot();
+loadServerUniqueSnapshot();
 
 /* debug / test API */
 function findBaseMeta(base){
@@ -3966,6 +4175,17 @@ window.__poe2Filter = {
   localFiles: function(id){ return localFileEntries(id, false).map(function(e){ return { name: e.name, url: e.url, size: e.file ? e.file.size : 0 }; }); },
   lastPreview: function(){ return lastPreviewInfo; },
   applyPreset: applyPreset,
+  uniqueInfo: function(){ return uniqueInfo(state); },
+  uniqueLists: function(){ var ui = uniqueInfo(state); var ls = uniqueLists(state, ui); return { low: ls.low.map(function(x){ return x.base; }), high: ls.high.map(function(x){ return x.base; }) }; },
+  uniqueSummary: function(){
+    var ui = uniqueInfo(state); var ls = uniqueLists(state, ui);
+    return { info: ui, lowCount: ls.low.length, highCount: ls.high.length,
+             lowTop: ls.low.slice(0, 5).map(function(x){ return x.base; }), highTop: ls.high.slice(0, 5).map(function(x){ return x.base; }) };
+  },
+  setUniqueSnapshot: function(s, opts){ var ok = setUniqueSnapshot(s, (opts && opts.src) || 'debug', !(opts && opts.rel)); refreshAll(); return ok; },
+  resetUniqueSnapshot: function(){ UNIQ.snap = window.__UNIQUE_PRICES__; UNIQ.src = 'inline'; INLINE_UNIQ_LEAGUE = (UNIQ.snap && UNIQ.snap.league) || null; refreshAll(); },
+  getUniqueSnapshot: function(){ return UNIQ.snap; },
+  uniqueSrc: function(){ return UNIQ.src; },
   refresh: refreshAll,
   refreshAll: refreshAll
 };

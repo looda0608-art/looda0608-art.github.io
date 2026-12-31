@@ -1,0 +1,4283 @@
+{
+ "schema": 1,
+ "league": "Conquerors of Wraeclast",
+ "leagueFirstSeen": "2026-12-11",
+ "checkedAt": "2026-12-31T11:05:05Z",
+ "changedAt": "2026-12-31T11:05:05Z",
+ "unit": "div",
+ "sources": {
+  "ninja": true
+ },
+ "types": [
+  "UniqueWeapons",
+  "UniqueArmours",
+  "UniqueAccessories",
+  "UniqueFlasks",
+  "UniqueCharms",
+  "UniqueJewels",
+  "UniqueSanctumRelics",
+  "UniqueTablets"
+ ],
+ "stats": {
+  "lines": 821,
+  "bases": 709,
+  "multi": 70,
+  "types": 8
+ },
+ "bases": {
+  "Silk Robe": {
+   "max": 6448,
+   "name": "Temporalis",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Silk Robe": {
+   "max": 4800,
+   "name": "Temporalis",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Incense Relic": {
+   "max": 4000,
+   "name": "The Last Flame",
+   "n": 1,
+   "cat": "relics"
+  },
+  "Sapphire": {
+   "max": 737,
+   "name": "Voices",
+   "n": 2,
+   "cat": "jewels"
+  },
+  "Utility Belt": {
+   "max": 600,
+   "name": "Mageblood",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Runic Fork": {
+   "max": 345,
+   "name": "Runeseeker's Call",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Runic Fork": {
+   "max": 339.7,
+   "name": "Runeseeker's Call",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Heavy Belt": {
+   "max": 298,
+   "name": "Headhunter",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Golden Charm": {
+   "max": 199.9,
+   "name": "Rite of Passage",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Wide Belt": {
+   "max": 177.8,
+   "name": "The Gnashing Sash",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Ring": {
+   "max": 67.34,
+   "name": "Kalandra's Touch",
+   "n": 4,
+   "cat": "accessories"
+  },
+  "Runemastered Lamellar Mail": {
+   "max": 42.9,
+   "name": "The Fallen Formation",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ruby": {
+   "max": 41.9,
+   "name": "Grand Spectrum",
+   "n": 1,
+   "cat": "jewels"
+  },
+  "Tethering Bands": {
+   "max": 40,
+   "name": "The Master's Reach",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Diamond": {
+   "max": 39,
+   "name": "Pale Sovereign's Demand",
+   "n": 8,
+   "cat": "jewels"
+  },
+  "Lamellar Mail": {
+   "max": 33.24,
+   "name": "The Fallen Formation",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Explorer Armour": {
+   "max": 17,
+   "name": "Pragmatism",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Tribal Mask": {
+   "max": 10,
+   "name": "The Vertex",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runeforged Garment": {
+   "max": 9.1,
+   "name": "Tabula Rasa",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Unset Ring": {
+   "max": 9,
+   "name": "Bursting Decay",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Runemastered Leather Vest": {
+   "max": 8,
+   "name": "The Wanderer",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Irradiated Tablet": {
+   "max": 7.25,
+   "name": "The Grand Project",
+   "n": 4,
+   "cat": "tablets"
+  },
+  "Runemastered Grand Regalia": {
+   "max": 7.02,
+   "name": "Morior Invictus",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Emerald": {
+   "max": 6.98,
+   "name": "Grand Spectrum",
+   "n": 1,
+   "cat": "jewels"
+  },
+  "Tribal Mask": {
+   "max": 6.83,
+   "name": "The Vertex",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Aberrant Sledge": {
+   "max": 6,
+   "name": "Twisted Empyrean",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Aberrant Sledge": {
+   "max": 6,
+   "name": "Twisted Empyrean",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Moulded Mitts": {
+   "max": 6,
+   "name": "Hateforge",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Timeless Jewel": {
+   "max": 6,
+   "name": "Heroic Tragedy",
+   "n": 2,
+   "cat": "jewels"
+  },
+  "Leather Vest": {
+   "max": 5.92,
+   "name": "The Wanderer",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Cursed Blade": {
+   "max": 5,
+   "name": "Makoto",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Grand Regalia": {
+   "max": 5,
+   "name": "Morior Invictus",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Chain Tiara": {
+   "max": 5,
+   "name": "Sandstorm Visage",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Crucible Tower Shield": {
+   "max": 5,
+   "name": "Svalinn",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Chain Tiara": {
+   "max": 4,
+   "name": "Sandstorm Visage",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Grand Manchettes": {
+   "max": 4,
+   "name": "Sine Aequo",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Lavish Crown": {
+   "max": 4,
+   "name": "The Hallowed Monarch",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Time-Lost Diamond": {
+   "max": 3.98,
+   "name": "Against the Darkness",
+   "n": 1,
+   "cat": "jewels"
+  },
+  "Runemastered Maji Platemail": {
+   "max": 3.32,
+   "name": "Pragmatism",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Moulded Mitts": {
+   "max": 3,
+   "name": "Hateforge",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Vase Relic": {
+   "max": 3,
+   "name": "The Desperate Alliance",
+   "n": 1,
+   "cat": "relics"
+  },
+  "Runemastered Vampiric Longsword": {
+   "max": 2.96,
+   "name": "Agnar",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Vampiric Longsword": {
+   "max": 2.67,
+   "name": "Agnar",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Prismatic Ring": {
+   "max": 2.62,
+   "name": "The Taming",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Runemastered Adorned Coat": {
+   "max": 2.5,
+   "name": "Hyrri's Ire",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Featherweight Boots": {
+   "max": 2.27,
+   "name": "Seven-League Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Shaded Mask": {
+   "max": 2.27,
+   "name": "Fidelio",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Crucible Tower Shield": {
+   "max": 2.2,
+   "name": "Svalinn",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Intricate Crest Shield": {
+   "max": 2.09,
+   "name": "Prism Guardian",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Composite Bow": {
+   "max": 2.07,
+   "name": "Doomfletch",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Ornate Gauntlets": {
+   "max": 2,
+   "name": "Death Articulated",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Glass Shank": {
+   "max": 2,
+   "name": "Winter's Bite",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Array Buckler": {
+   "max": 2,
+   "name": "Sunsplinter",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Embroidered Gloves": {
+   "max": 2,
+   "name": "Leopold's Applause",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Grand Cuisses": {
+   "max": 2,
+   "name": "Ab Aeterno",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Primal Markings": {
+   "max": 2,
+   "name": "Forgotten Warden",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Trimmed Greaves": {
+   "max": 2,
+   "name": "Trampletoe",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Winged Dagger": {
+   "max": 2,
+   "name": "Belmund's Bane",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Arcane Raiment": {
+   "max": 1.88,
+   "name": "Silks of Veneration",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Fine Bracers": {
+   "max": 1.83,
+   "name": "Maligaro's Virtuosity",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Knight Armour": {
+   "max": 1.83,
+   "name": "Irongrasp",
+   "n": 4,
+   "cat": "armours"
+  },
+  "Runemastered Decorated Helm": {
+   "max": 1.82,
+   "name": "The Bringer of Rain",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Blacksteel Tower Shield": {
+   "max": 1.76,
+   "name": "Chernobog's Pillar",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Conqueror Plate": {
+   "max": 1.75,
+   "name": "Kaom's Heart",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Commander Sword": {
+   "max": 1.63,
+   "name": "Benevolence",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Abyss Tablet": {
+   "max": 1.54,
+   "name": "Unforeseen Consequences",
+   "n": 1,
+   "cat": "tablets"
+  },
+  "Runemastered Utility Wraps": {
+   "max": 1.54,
+   "name": "Thunderfist",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Lavish Crown": {
+   "max": 1.52,
+   "name": "The Hallowed Monarch",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Anemic Flask": {
+   "max": 1.49,
+   "name": "Cradle of Blood",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Runeforged Hardwood Spear": {
+   "max": 1.48,
+   "name": "Splinter of Lorrata",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Pointed Maul": {
+   "max": 1.48,
+   "name": "Tidebreaker",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Plumed Cap": {
+   "max": 1.47,
+   "name": "Alpha's Howl",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gargantuan Mana Flask": {
+   "max": 1.34,
+   "name": "Lavianga's Spirits",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Runemastered Viper Cap": {
+   "max": 1.2,
+   "name": "Constricting Command",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Stellar Amulet": {
+   "max": 1.2,
+   "name": "Astramentis",
+   "n": 6,
+   "cat": "accessories"
+  },
+  "Runemastered Glacial Fortress": {
+   "max": 1.1,
+   "name": "Nightfall",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Serpentscale Coat": {
+   "max": 1.09,
+   "name": "Quatl's Molt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Maji Platemail": {
+   "max": 1.04,
+   "name": "Pragmatism",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hunter Hood": {
+   "max": 1.01,
+   "name": "Elevore",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Barbed Spear": {
+   "max": 1,
+   "name": "Saitha's Spear",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Morning Star": {
+   "max": 1,
+   "name": "Brutus' Lead Sprinkler",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Vicious Talisman": {
+   "max": 1,
+   "name": "The Flesh Poppet",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Closed Helm": {
+   "max": 1,
+   "name": "The Honoured Dead",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Corvus Mantle": {
+   "max": 1,
+   "name": "Sacrosanctum",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Death Mask": {
+   "max": 1,
+   "name": "Mind of the Council",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Deified Crest Shield": {
+   "max": 1,
+   "name": "Aegis Aurora",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Destroyer Mitts": {
+   "max": 1,
+   "name": "The Celestial Brace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Gilded Vestments": {
+   "max": 1,
+   "name": "Couture of Crimson",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Goliath Greathelm": {
+   "max": 1,
+   "name": "Abyssus",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Grand Visage": {
+   "max": 1,
+   "name": "Solus Ipse",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Havoc Raiment": {
+   "max": 1,
+   "name": "Cloak of Defiance",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Heavy Belt": {
+   "max": 1,
+   "name": "Waistgate",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Runemastered Heraldric Tower Shield": {
+   "max": 1,
+   "name": "Redblade Banner",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Lattice Sandals": {
+   "max": 1,
+   "name": "Bones of Ullr",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Long Quarterstaff": {
+   "max": 1,
+   "name": "Pillar of the Caged God",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Ornate Ringmail": {
+   "max": 1,
+   "name": "Loreweave",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Plumed Focus": {
+   "max": 1,
+   "name": "Rathpith Globe",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Reckoner Jacket": {
+   "max": 1,
+   "name": "Zerphi's Serape",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Sacrificial Regalia": {
+   "max": 1,
+   "name": "Atziri's Splendour",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Shrouded Vest": {
+   "max": 1,
+   "name": "Sands of Silk",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Smuggler Coat": {
+   "max": 1,
+   "name": "Queen of the Forest",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Spined Bracers": {
+   "max": 1,
+   "name": "Snakebite",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Spiral Wraps": {
+   "max": 1,
+   "name": "Hand of Wisdom and Action",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Tense Crossbow": {
+   "max": 1,
+   "name": "Rampart Raptor",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Torment Club": {
+   "max": 1,
+   "name": "Mjölner",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Runemastered Vaal Tower Shield": {
+   "max": 1,
+   "name": "The Surrender",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Vermeil Circlet": {
+   "max": 1,
+   "name": "Crown of Eyes",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Silver Charm": {
+   "max": 1,
+   "name": "The Fall of the Axe",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Stone Charm": {
+   "max": 1,
+   "name": "For Utopia",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Runemastered Familial Talisman": {
+   "max": 0.9963,
+   "name": "Hysseg's Claw",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Ancient Leggings": {
+   "max": 0.9916,
+   "name": "Decree of Flight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Heroic Armour": {
+   "max": 0.9916,
+   "name": "The Coming Calamity",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Velvet Cap": {
+   "max": 0.9814,
+   "name": "Heatshiver",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Sacred Focus": {
+   "max": 0.9768,
+   "name": "Rathpith Globe",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Altar Robe": {
+   "max": 0.9747,
+   "name": "The Covenant",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Furtive Wraps": {
+   "max": 0.9663,
+   "name": "Essentia Sanguis",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Bloodletting Dagger": {
+   "max": 0.9633,
+   "name": "Viper's Pledge",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Crescent Quarterstaff": {
+   "max": 0.9633,
+   "name": "Matsya",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Grand Manchettes": {
+   "max": 0.9158,
+   "name": "Sine Aequo",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Leatherbound Hood": {
+   "max": 0.9158,
+   "name": "Starkonja's Head",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Monument Greaves": {
+   "max": 0.9158,
+   "name": "Kaom's Roots",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Scholar's Raiment": {
+   "max": 0.9158,
+   "name": "Vis Mortis",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Piercing Crossbow": {
+   "max": 0.9114,
+   "name": "Ancestral Arbalest",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Featherweight Boots": {
+   "max": 0.9096,
+   "name": "Seven-League Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Champion Cuirass": {
+   "max": 0.8974,
+   "name": "The Brass Dome",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Winged Spear": {
+   "max": 0.8964,
+   "name": "Skysliver",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Jingling Crest Shield": {
+   "max": 0.8547,
+   "name": "Crest of Ardura",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Secured Leggings": {
+   "max": 0.8486,
+   "name": "Wake of Destruction",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Braced Sabatons": {
+   "max": 0.8425,
+   "name": "Darkray Vectors",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Cinched Boots": {
+   "max": 0.8425,
+   "name": "Atziri's Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hunting Shoes": {
+   "max": 0.8181,
+   "name": "Powertread",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Conqueror Plate": {
+   "max": 0.7875,
+   "name": "Kaom's Heart",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Studded Greatclub": {
+   "max": 0.7658,
+   "name": "Brain Rattler",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Amethyst Ring": {
+   "max": 0.7489,
+   "name": "Original Sin",
+   "n": 4,
+   "cat": "accessories"
+  },
+  "Runeforged Sanctuary Sword": {
+   "max": 0.741,
+   "name": "Greentusk",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Warden Bow": {
+   "max": 0.741,
+   "name": "Ironbound",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Gothic Quarterstaff": {
+   "max": 0.741,
+   "name": "The Sentry",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Riveted Mitts": {
+   "max": 0.7265,
+   "name": "Treefingers",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Voodoo Focus": {
+   "max": 0.7265,
+   "name": "Apep's Supremacy",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Oak Greathammer": {
+   "max": 0.6669,
+   "name": "Hrimnor's Hymn",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Oak Greathammer": {
+   "max": 0.6669,
+   "name": "Hrimnor's Hymn",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Shrine Sceptre": {
+   "max": 0.6669,
+   "name": "Guiding Palm of the Eye",
+   "n": 4,
+   "cat": "weapons"
+  },
+  "Runeforged Warpick": {
+   "max": 0.6638,
+   "name": "Sculpted Suffering",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Nettle Talisman": {
+   "max": 0.6373,
+   "name": "Spiteful Floret",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Heavy Crown": {
+   "max": 0.6227,
+   "name": "Cornathaum",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Brimmed Helm": {
+   "max": 0.6166,
+   "name": "Greymake",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Bold Sabatons": {
+   "max": 0.6105,
+   "name": "Duskblight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Exquisite Vest": {
+   "max": 0.6105,
+   "name": "The Auspex",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Shaman Mantle": {
+   "max": 0.6105,
+   "name": "Reverie",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Strider Vest": {
+   "max": 0.6105,
+   "name": "Yriel's Fostering",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Studded Boots": {
+   "max": 0.6105,
+   "name": "Thunderstep",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Tenebrous Crown": {
+   "max": 0.6105,
+   "name": "Vestige of Darkness",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Assassin Garb": {
+   "max": 0.6044,
+   "name": "Cospri's Will",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Doubled Gauntlets": {
+   "max": 0.5983,
+   "name": "Deathblow",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Arced Blade": {
+   "max": 0.5928,
+   "name": "Hiltless",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Runeforged Spiked Club": {
+   "max": 0.5888,
+   "name": "Trenchtimbre",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Shortbow": {
+   "max": 0.586,
+   "name": "Quill Rain",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Threaded Shoes": {
+   "max": 0.5739,
+   "name": "Ghostmarch",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Chieftain Cuirass": {
+   "max": 0.5556,
+   "name": "The Leviathan",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Fierce Greathelm": {
+   "max": 0.5494,
+   "name": "Blood Price",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hardwood Targe": {
+   "max": 0.5494,
+   "name": "Arvil's Wheel",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Dualstring Bow": {
+   "max": 0.5261,
+   "name": "Death's Harp",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Transcendent Mana Flask": {
+   "max": 0.5205,
+   "name": "Uhtred's Chalice",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Runeforged Studded Greatclub": {
+   "max": 0.5187,
+   "name": "Brain Rattler",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Tense Crossbow": {
+   "max": 0.5187,
+   "name": "Rampart Raptor",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Burnished Gauntlets": {
+   "max": 0.5128,
+   "name": "Pledge of Absolution",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Covert Hood": {
+   "max": 0.4884,
+   "name": "Myris Uxor",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Felt Cap": {
+   "max": 0.4884,
+   "name": "Goldrim",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Frayed Shoes": {
+   "max": 0.4884,
+   "name": "Nightwalker",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hewn Mask": {
+   "max": 0.4884,
+   "name": "The Hollow Mask",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Marabout Garb": {
+   "max": 0.4884,
+   "name": "Sierran Inheritance",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ornate Ringmail": {
+   "max": 0.4823,
+   "name": "Loreweave",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Feathered Sandals": {
+   "max": 0.4823,
+   "name": "Windscream",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hermit Garb": {
+   "max": 0.4823,
+   "name": "Apron of Emiran",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Sombre Gloves": {
+   "max": 0.4823,
+   "name": "Candlemaker",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Tattered Robe": {
+   "max": 0.4823,
+   "name": "Ghostwrithe",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Temple Maul": {
+   "max": 0.4672,
+   "name": "Shyaba",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Martyr Crown": {
+   "max": 0.4447,
+   "name": "Veil of the Night",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Giant Maul": {
+   "max": 0.4446,
+   "name": "The Hammer of Faith",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Morning Star": {
+   "max": 0.4446,
+   "name": "Brutus' Lead Sprinkler",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Forked Spear": {
+   "max": 0.4372,
+   "name": "Tangletongue",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Gold Circlet": {
+   "max": 0.4274,
+   "name": "Atziri's Disdain",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ironclad Vestments": {
+   "max": 0.4274,
+   "name": "Voll's Protector",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Jade Tiara": {
+   "max": 0.4251,
+   "name": "Scold's Bridle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ascetic Garb": {
+   "max": 0.4212,
+   "name": "Sorrowshroud",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Gauze Wraps": {
+   "max": 0.4212,
+   "name": "Plaguefinger",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Layered Gauntlets": {
+   "max": 0.4151,
+   "name": "Aurseize",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Magus Tiara": {
+   "max": 0.4029,
+   "name": "Indigon",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Rope Cuffs": {
+   "max": 0.4029,
+   "name": "Gravebind",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Iron Buckler": {
+   "max": 0.3785,
+   "name": "Bloodbarrier",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Spired Greathelm": {
+   "max": 0.3785,
+   "name": "Thrillsteel",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Crumbling Maul": {
+   "max": 0.3779,
+   "name": "Quecholli",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Two-Stone Ring": {
+   "max": 0.3746,
+   "name": "Berek's Grip",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Covetous Blade": {
+   "max": 0.3705,
+   "name": "Sable Edge",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Dyad Crossbow": {
+   "max": 0.3705,
+   "name": "Double Vision",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Long Quarterstaff": {
+   "max": 0.3705,
+   "name": "Pillar of the Caged God",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Garment": {
+   "max": 0.3663,
+   "name": "Tabula Rasa",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Rough Greaves": {
+   "max": 0.3663,
+   "name": "Legionstride",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Knight Armour": {
+   "max": 0.3509,
+   "name": "Irongrasp",
+   "n": 4,
+   "cat": "armours"
+  },
+  "Runemastered Scale Mail": {
+   "max": 0.3419,
+   "name": "Doryani's Prototype",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Crude Bow": {
+   "max": 0.3409,
+   "name": "Widowhail",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Brimmed Helm": {
+   "max": 0.3052,
+   "name": "Greymake",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Decorated Helm": {
+   "max": 0.3052,
+   "name": "The Bringer of Rain",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Intricate Crest Shield": {
+   "max": 0.3052,
+   "name": "Prism Guardian",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Plumed Cap": {
+   "max": 0.3052,
+   "name": "Alpha's Howl",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Primed Quiver": {
+   "max": 0.3052,
+   "name": "Cadiro's Gambit",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Fur Plate": {
+   "max": 0.3052,
+   "name": "Blackbraid",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ancestral Mail": {
+   "max": 0.3052,
+   "name": "Lightning Coil",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Pilgrim Vestments": {
+   "max": 0.3052,
+   "name": "Enfolding Dawn",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Stacked Sabatons": {
+   "max": 0.3052,
+   "name": "Obern's Bastion",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Stocky Mitts": {
+   "max": 0.3052,
+   "name": "Facebreaker",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Woven Focus": {
+   "max": 0.3052,
+   "name": "Threaded Light",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Jade Amulet": {
+   "max": 0.2996,
+   "name": "Defiance of Destiny",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Sapphire Ring": {
+   "max": 0.2996,
+   "name": "Dream Fragments",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Runeforged Familial Talisman": {
+   "max": 0.2964,
+   "name": "Hysseg's Claw",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Hunting Spear": {
+   "max": 0.2964,
+   "name": "Chainsting",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Nettle Talisman": {
+   "max": 0.2964,
+   "name": "Spiteful Floret",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Recurve Bow": {
+   "max": 0.2964,
+   "name": "Splinterheart",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Slim Mace": {
+   "max": 0.2964,
+   "name": "Frostbreath",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged War Spear": {
+   "max": 0.2964,
+   "name": "Daevata's Wind",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Zealot Bow": {
+   "max": 0.2964,
+   "name": "Slivertongue",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Dyad Crossbow": {
+   "max": 0.2964,
+   "name": "Double Vision",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Ironhead Spear": {
+   "max": 0.2964,
+   "name": "Tyranny's Grip",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Steelpoint Quarterstaff": {
+   "max": 0.2916,
+   "name": "Nazir's Judgement",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Bolstered Mitts": {
+   "max": 0.2916,
+   "name": "Dreadfist",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Crone Knife": {
+   "max": 0.289,
+   "name": "Seske's Spoon",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Antler Focus": {
+   "max": 0.2876,
+   "name": "Effigy of Cruelty",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Vermeil Circlet": {
+   "max": 0.2876,
+   "name": "Crown of Eyes",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Cultist Crown": {
+   "max": 0.2686,
+   "name": "Crown of the Pale King",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ancient Visor": {
+   "max": 0.2578,
+   "name": "Decree of Acuity",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Pathfinder Coat": {
+   "max": 0.2519,
+   "name": "Ashrend",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Array Buckler": {
+   "max": 0.2442,
+   "name": "Sunsplinter",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Mail Vestments": {
+   "max": 0.2442,
+   "name": "Icetomb",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Silk Slippers": {
+   "max": 0.2442,
+   "name": "Wondertrap",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Stone Greaves": {
+   "max": 0.2442,
+   "name": "Birth of Fury",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Torn Gloves": {
+   "max": 0.2442,
+   "name": "Painter's Servant",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Warrior Greathelm": {
+   "max": 0.2442,
+   "name": "Corona of the Red Sun",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Shortsword": {
+   "max": 0.2418,
+   "name": "Redbeak",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Runemastered Lizardscale Boots": {
+   "max": 0.2381,
+   "name": "Bushwhack",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ancient Mail": {
+   "max": 0.2348,
+   "name": "Decree of Loyalty",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Cleric Vestments": {
+   "max": 0.2248,
+   "name": "The Mutable Star",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Composite Bow": {
+   "max": 0.2223,
+   "name": "Doomfletch",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Bastard Sword": {
+   "max": 0.2223,
+   "name": "Shiversting",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Changeling Talisman": {
+   "max": 0.2223,
+   "name": "Amor Mandragora",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Warding Quarterstaff": {
+   "max": 0.2208,
+   "name": "Duality",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Viper Cap": {
+   "max": 0.2157,
+   "name": "Constricting Command",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ritual Tablet": {
+   "max": 0.2095,
+   "name": "Freedom of Faith",
+   "n": 1,
+   "cat": "tablets"
+  },
+  "Runemastered Engraved Focus": {
+   "max": 0.2062,
+   "name": "Carrion Call",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Leather Buckler": {
+   "max": 0.2015,
+   "name": "Dunkelhalt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Cultist Greathammer": {
+   "max": 0.2001,
+   "name": "The Empty Roar",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Gold Ring": {
+   "max": 0.194,
+   "name": "Andvarius",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Runeforged Forge Maul": {
+   "max": 0.1852,
+   "name": "Trephina",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Anchorite Garb": {
+   "max": 0.1832,
+   "name": "Redflare Conduit",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Bronze Greaves": {
+   "max": 0.1832,
+   "name": "The Infinite Pursuit",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Corsair Cap": {
+   "max": 0.1832,
+   "name": "The Black Insignia",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Gladiator Armour": {
+   "max": 0.1832,
+   "name": "Daresso's Defiance",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Iron Greaves": {
+   "max": 0.1832,
+   "name": "Corpsewade",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Lace Hood": {
+   "max": 0.1832,
+   "name": "Radiant Grief",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Rampart Tower Shield": {
+   "max": 0.1832,
+   "name": "Lycosidae",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Rusted Greathelm": {
+   "max": 0.1832,
+   "name": "Horns of Brynden",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Sacrificial Mantle": {
+   "max": 0.1832,
+   "name": "Soul Mantle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Spiritbone Crown": {
+   "max": 0.1832,
+   "name": "Keeper of the Arc",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Tideseer Mantle": {
+   "max": 0.1832,
+   "name": "Waveshaper",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Tonal Focus": {
+   "max": 0.1832,
+   "name": "Serpent's Lesson",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Veiled Mask": {
+   "max": 0.1832,
+   "name": "Atsak's Sight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Votive Raiment": {
+   "max": 0.1832,
+   "name": "Tetzlapokal's Desire",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Plate Gauntlets": {
+   "max": 0.1783,
+   "name": "Valako's Vice",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Titan Mitts": {
+   "max": 0.1778,
+   "name": "Caged Mammoth",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Runemastered Vaal Cuirass": {
+   "max": 0.1772,
+   "name": "Greed's Embrace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Solar Amulet": {
+   "max": 0.1718,
+   "name": "Fireflower",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Runemastered Wayfarer Jacket": {
+   "max": 0.1648,
+   "name": "Vow of Naoma",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Wrapped Quarterstaff": {
+   "max": 0.1552,
+   "name": "The Blood Thorn",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Laminate Buckler": {
+   "max": 0.15,
+   "name": "Stalwart Ode",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Amber Amulet": {
+   "max": 0.1498,
+   "name": "Xoph's Blood",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Bloodstone Amulet": {
+   "max": 0.1498,
+   "name": "Yoke of Suffering",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Mail Belt": {
+   "max": 0.1498,
+   "name": "Coward's Legacy",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Runemastered Veridical Chain": {
+   "max": 0.1498,
+   "name": "Eventide Petals",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Ultimate Mana Flask": {
+   "max": 0.1487,
+   "name": "Melting Maelstrom",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Thawing Charm": {
+   "max": 0.1483,
+   "name": "Nascent Hope",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Heartwood Shortbow": {
+   "max": 0.1482,
+   "name": "Periphery",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Sturdy Crossbow": {
+   "max": 0.1482,
+   "name": "Gatecrasher",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Felled Greatclub": {
+   "max": 0.1482,
+   "name": "Hoghunt",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Wooden Club": {
+   "max": 0.1482,
+   "name": "Brynhand's Mark",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Sanctuary Sword": {
+   "max": 0.1482,
+   "name": "Greentusk",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Totemic Greatclub": {
+   "max": 0.1482,
+   "name": "Marohi Erqi",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Tribal Bow": {
+   "max": 0.1482,
+   "name": "The Flame of Hope",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Feathered Tiara": {
+   "max": 0.1376,
+   "name": "Mask of the Stitched Demon",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Ironhead Spear": {
+   "max": 0.1368,
+   "name": "Tyranny's Grip",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Embroidered Gloves": {
+   "max": 0.135,
+   "name": "Leopold's Applause",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Intricate Gloves": {
+   "max": 0.1324,
+   "name": "Demon Stitcher",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Blacksteel Tower Shield": {
+   "max": 0.1221,
+   "name": "Chernobog's Pillar",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Engraved Bracers": {
+   "max": 0.1221,
+   "name": "Horror's Flight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Fine Bracers": {
+   "max": 0.1221,
+   "name": "Maligaro's Virtuosity",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Riveted Mitts": {
+   "max": 0.1221,
+   "name": "Treefingers",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Cowled Helm": {
+   "max": 0.1221,
+   "name": "The Smiling Knight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Elementalist Robe": {
+   "max": 0.1221,
+   "name": "Gloamgown",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Iron Cuirass": {
+   "max": 0.1221,
+   "name": "Edyrn's Tusks",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Laced Boots": {
+   "max": 0.1221,
+   "name": "Briarpatch",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Maraketh Cuirass": {
+   "max": 0.1221,
+   "name": "Titanrot Cataphract",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Omen Crest Shield": {
+   "max": 0.1221,
+   "name": "Rise of the Phoenix",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Pauascale Gloves": {
+   "max": 0.1221,
+   "name": "Nightscale",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Quilted Vest": {
+   "max": 0.1221,
+   "name": "Foxshade",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ringmail Gauntlets": {
+   "max": 0.1221,
+   "name": "Jarngreipr",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Sectioned Bracers": {
+   "max": 0.1221,
+   "name": "Idle Hands",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Solid Mask": {
+   "max": 0.1221,
+   "name": "The Three Dragons",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Straw Sandals": {
+   "max": 0.1221,
+   "name": "Luminous Pace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Tempered Mitts": {
+   "max": 0.1221,
+   "name": "Lochtonial Caress",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Twig Focus": {
+   "max": 0.1221,
+   "name": "Deathrattle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Visored Helm": {
+   "max": 0.1221,
+   "name": "Ironride",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Waxed Jacket": {
+   "max": 0.1221,
+   "name": "Gloomform",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Spiral Wraps": {
+   "max": 0.1221,
+   "name": "Hand of Wisdom and Action",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Spired Greathelm": {
+   "max": 0.1221,
+   "name": "Thrillsteel",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Stitched Gloves": {
+   "max": 0.1202,
+   "name": "Doedre's Tenure",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Spiked Buckler": {
+   "max": 0.116,
+   "name": "Silverthorne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hooded Mask": {
+   "max": 0.109,
+   "name": "Leer Cast",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Suede Bracers": {
+   "max": 0.1033,
+   "name": "Northpaw",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Soldier Greathelm": {
+   "max": 0.1026,
+   "name": "Ezomyte Peak",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Emblem Crest Shield": {
+   "max": 0.09742,
+   "name": "Saffell's Frame",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Trimmed Greaves": {
+   "max": 0.09686,
+   "name": "Trampletoe",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Torment Club": {
+   "max": 0.0967,
+   "name": "Mjölner",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Ashbark Talisman": {
+   "max": 0.09569,
+   "name": "Fury of the King",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Wrapped Sandals": {
+   "max": 0.09177,
+   "name": "Wanderlust",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Cloaked Mail": {
+   "max": 0.09112,
+   "name": "Pariah's Embrace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ornate Belt": {
+   "max": 0.08517,
+   "name": "Ryslatha's Coil",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Runemastered Steel Plate": {
+   "max": 0.08097,
+   "name": "Wandering Reliquary",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Glass Shank": {
+   "max": 0.08013,
+   "name": "Winter's Bite",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Iron Crown": {
+   "max": 0.07719,
+   "name": "Crown of the Victor",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Sigil Crest Shield": {
+   "max": 0.07719,
+   "name": "Oaksworn",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Plate Belt": {
+   "max": 0.07491,
+   "name": "Solerai's Radiance",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Ultimate Life Flask": {
+   "max": 0.07436,
+   "name": "Olroth's Resolve",
+   "n": 2,
+   "cat": "flasks"
+  },
+  "Barbed Spear": {
+   "max": 0.0741,
+   "name": "Saitha's Spear",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Pyrophyte Staff": {
+   "max": 0.0741,
+   "name": "The Searing Touch",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Gothic Quarterstaff": {
+   "max": 0.0741,
+   "name": "The Sentry",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Kalguuran Forgehammer": {
+   "max": 0.0741,
+   "name": "Serle's Grit",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Leaden Greathammer": {
+   "max": 0.0741,
+   "name": "Chober Chaber",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Wooden Club": {
+   "max": 0.0741,
+   "name": "Brynhand's Mark",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Stoic Sceptre": {
+   "max": 0.0741,
+   "name": "Sylvan's Effigy",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Buckled Wraps": {
+   "max": 0.07326,
+   "name": "Killjoy",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Embossed Boots": {
+   "max": 0.07326,
+   "name": "Gamblesprint",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Face Mask": {
+   "max": 0.07326,
+   "name": "Mask of the Sanguimancer",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Braced Tower Shield": {
+   "max": 0.07138,
+   "name": "Doomgate",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Pearl Ring": {
+   "max": 0.07106,
+   "name": "Snakepit",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Runemastered Jewelled Gloves": {
+   "max": 0.06882,
+   "name": "Kitoko's Current",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Felled Greatclub": {
+   "max": 0.06845,
+   "name": "Hoghunt",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Crystal Focus": {
+   "max": 0.06748,
+   "name": "The Eternal Spark",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Studded Vest": {
+   "max": 0.06748,
+   "name": "Dustbloom",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Rhoahide Coat": {
+   "max": 0.06716,
+   "name": "Briskwrap",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Aeonic Quarterstaff": {
+   "max": 0.06698,
+   "name": "Collapsing Horizon",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Reefsteel Greaves": {
+   "max": 0.06619,
+   "name": "Torchoak Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Verisium Cuffs": {
+   "max": 0.0652,
+   "name": "The Prisoner's Manacles",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runeforged Marching Mace": {
+   "max": 0.0628,
+   "name": "Seeing Stars",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Adorned Coat": {
+   "max": 0.06105,
+   "name": "Hyrri's Ire",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Burnished Gauntlets": {
+   "max": 0.06105,
+   "name": "Pledge of Absolution",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Death Mask": {
+   "max": 0.06105,
+   "name": "Mind of the Council",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Deified Crest Shield": {
+   "max": 0.06105,
+   "name": "Aegis Aurora",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Emblem Crest Shield": {
+   "max": 0.06105,
+   "name": "Saffell's Frame",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Felt Cap": {
+   "max": 0.06105,
+   "name": "Goldrim",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gauze Wraps": {
+   "max": 0.06105,
+   "name": "Plaguefinger",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Glacial Fortress": {
+   "max": 0.06105,
+   "name": "Nightfall",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Goliath Greathelm": {
+   "max": 0.06105,
+   "name": "Abyssus",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Heavy Crown": {
+   "max": 0.06105,
+   "name": "Cornathaum",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Lattice Sandals": {
+   "max": 0.06105,
+   "name": "Bones of Ullr",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Beaded Circlet": {
+   "max": 0.06105,
+   "name": "Visage of Ayah",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Blazon Crest Shield": {
+   "max": 0.06105,
+   "name": "Alkem Eira",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Elite Greathelm": {
+   "max": 0.06105,
+   "name": "Deidbell",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Full Plate": {
+   "max": 0.06105,
+   "name": "The Biting Gale",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Goldcast Cuffs": {
+   "max": 0.06105,
+   "name": "Blueflame Bracers",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Guarded Helm": {
+   "max": 0.06105,
+   "name": "Erian's Cobble",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Hexer's Robe": {
+   "max": 0.06105,
+   "name": "The Black Doubt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Painted Tower Shield": {
+   "max": 0.06105,
+   "name": "Wulfsbane",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Revered Vestments": {
+   "max": 0.06105,
+   "name": "The Unleashed",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Rogue Armour": {
+   "max": 0.06105,
+   "name": "The Barrow Dweller",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Wooden Buckler": {
+   "max": 0.06105,
+   "name": "Nocturne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Shielded Helm": {
+   "max": 0.05938,
+   "name": "The Vile Knight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ornate Buckler": {
+   "max": 0.05893,
+   "name": "Calgyra's Arc",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Overseer Tablet": {
+   "max": 0.0572,
+   "name": "Season of the Hunt",
+   "n": 2,
+   "cat": "tablets"
+  },
+  "Grand Spear": {
+   "max": 0.05526,
+   "name": "The Ordained",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Hardwood Spear": {
+   "max": 0.05526,
+   "name": "Splinter of Lorrata",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Trarthan Cannon": {
+   "max": 0.05526,
+   "name": "Redemption",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Twilight Longsword": {
+   "max": 0.05526,
+   "name": "Oro's Sacrifice",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Perching Staff": {
+   "max": 0.05443,
+   "name": "The Raven's Flock",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Reckoner Jacket": {
+   "max": 0.05398,
+   "name": "Zerphi's Serape",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Barricade Tower Shield": {
+   "max": 0.05398,
+   "name": "Window to Paradise",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Crescent Targe": {
+   "max": 0.05398,
+   "name": "Feathered Fortress",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Mail Sabatons": {
+   "max": 0.05398,
+   "name": "The Knight-errant",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Feathered Robe": {
+   "max": 0.05282,
+   "name": "Bitterbloom",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Chain Mail": {
+   "max": 0.05083,
+   "name": "Coat of Red",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Condemned Talisman": {
+   "max": 0.04946,
+   "name": "Zalatl's Ire",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Greatbow": {
+   "max": 0.04393,
+   "name": "Windripper",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runeforged Makeshift Crossbow": {
+   "max": 0.04144,
+   "name": "Mist Whisper",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Warding Quarterstaff": {
+   "max": 0.04117,
+   "name": "Duality",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Covered Sabatons": {
+   "max": 0.04048,
+   "name": "Shankgonne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Firm Bracers": {
+   "max": 0.04048,
+   "name": "Grip of Winter",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Ridged Buckler": {
+   "max": 0.04048,
+   "name": "Kaltenhalt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Pronged Spear": {
+   "max": 0.03868,
+   "name": "Atziri's Contempt",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Permafrost Staff": {
+   "max": 0.03785,
+   "name": "The Whispering Ice",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Keth Raiment": {
+   "max": 0.03779,
+   "name": "Prayers for Rain",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Twisted Wand": {
+   "max": 0.03288,
+   "name": "Liminal Coil",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Runemastered Aged Cuffs": {
+   "max": 0.03266,
+   "name": "Shackles of the Wretched",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Fierce Greathelm": {
+   "max": 0.03185,
+   "name": "Blood Price",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Amethyst Charm": {
+   "max": 0.03183,
+   "name": "Forsaken Bangle",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Runemastered Rusted Cuirass": {
+   "max": 0.03104,
+   "name": "Bramblejack",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Conscripted Instrument": {
+   "max": 0.02763,
+   "name": "Penance",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Searing Wand": {
+   "max": 0.02763,
+   "name": "Ashcaller",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Siphoning Wand": {
+   "max": 0.02763,
+   "name": "Adonia's Ego",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Ancient Visor": {
+   "max": 0.02699,
+   "name": "Decree of Acuity",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Broadhead Quiver": {
+   "max": 0.02699,
+   "name": "Asphyxia's Wrath",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Covert Hood": {
+   "max": 0.02699,
+   "name": "Myris Uxor",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Iron Crown": {
+   "max": 0.02699,
+   "name": "Crown of the Victor",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Shabby Hood": {
+   "max": 0.02699,
+   "name": "Innsmouth",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Wicker Tiara": {
+   "max": 0.02699,
+   "name": "The Devouring Diadem",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Stocky Mitts": {
+   "max": 0.02699,
+   "name": "Facebreaker",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Wrapped Greathelm": {
+   "max": 0.02672,
+   "name": "Black Sun Crest",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Horned Crown": {
+   "max": 0.02645,
+   "name": "Bronzebeard",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Chronal Sceptre": {
+   "max": 0.02459,
+   "name": "The Sands of Time",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Sombre Gloves": {
+   "max": 0.02429,
+   "name": "Candlemaker",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Furtive Wraps": {
+   "max": 0.02402,
+   "name": "Essentia Sanguis",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Scout's Vest": {
+   "max": 0.02213,
+   "name": "The Rat Cage",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Plated Buckler": {
+   "max": 0.02159,
+   "name": "Rondel de Ezo",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Fur Plate": {
+   "max": 0.02132,
+   "name": "Blackbraid",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Grand Cuisses": {
+   "max": 0.02105,
+   "name": "Ab Aeterno",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Twig Circlet": {
+   "max": 0.02105,
+   "name": "Crown of Thorns",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Grounding Charm": {
+   "max": 0.02026,
+   "name": "The Black Cat",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Runemastered Bone Raiment": {
+   "max": 0.01781,
+   "name": "Necromantle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Lapis Amulet": {
+   "max": 0.01664,
+   "name": "The Pandemonius",
+   "n": 4,
+   "cat": "accessories"
+  },
+  "Spiked Club": {
+   "max": 0.01658,
+   "name": "Trenchtimbre",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Heraldric Tower Shield": {
+   "max": 0.01619,
+   "name": "Redblade Banner",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Dousing Charm": {
+   "max": 0.01447,
+   "name": "Beira's Anguish",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Veridical Chain": {
+   "max": 0.01438,
+   "name": "Eventide Petals",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Delirium Tablet": {
+   "max": 0.0143,
+   "name": "Clear Skies",
+   "n": 1,
+   "cat": "tablets"
+  },
+  "Fine Belt": {
+   "max": 0.0141,
+   "name": "Shavronne's Satchel",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Desolate Crossbow": {
+   "max": 0.01382,
+   "name": "The Last Lament",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Fanatic Bow": {
+   "max": 0.01382,
+   "name": "Voltaxic Rift",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Frigid Wand": {
+   "max": 0.01382,
+   "name": "Shattered Moon",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Rotwood Oar": {
+   "max": 0.01382,
+   "name": "The Watcher in the Dark",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Warden Bow": {
+   "max": 0.01382,
+   "name": "Ironbound",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Bloodletting Dagger": {
+   "max": 0.01354,
+   "name": "Viper's Pledge",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Shortbow": {
+   "max": 0.01354,
+   "name": "Quill Rain",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Feathered Sandals": {
+   "max": 0.0135,
+   "name": "Windscream",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hunter Hood": {
+   "max": 0.0135,
+   "name": "Elevore",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Sacral Quiver": {
+   "max": 0.0135,
+   "name": "The Lethal Draw",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Shaman Mantle": {
+   "max": 0.0135,
+   "name": "Reverie",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Shrouded Vest": {
+   "max": 0.0135,
+   "name": "Sands of Silk",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Spined Bracers": {
+   "max": 0.0135,
+   "name": "Snakebite",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Volant Quiver": {
+   "max": 0.01349,
+   "name": "The Thaumic Draw",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Havoc Raiment": {
+   "max": 0.01323,
+   "name": "Cloak of Defiance",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Monument Greaves": {
+   "max": 0.01323,
+   "name": "Kaom's Roots",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Sacrificial Regalia": {
+   "max": 0.01323,
+   "name": "Atziri's Splendour",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gold Amulet": {
+   "max": 0.01128,
+   "name": "Serpent's Egg",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Iron Ring": {
+   "max": 0.01128,
+   "name": "Prized Pain",
+   "n": 4,
+   "cat": "accessories"
+  },
+  "Loaded Belt": {
+   "max": 0.01114,
+   "name": "Belmund's Bandolier",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Flanged Mace": {
+   "max": 0.01105,
+   "name": "Sadist's Mercy",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Heavy Bow": {
+   "max": 0.01105,
+   "name": "Lioneye's Glare",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Helix Spear": {
+   "max": 0.01105,
+   "name": "Spire of Ire",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Long Quarterstaff": {
+   "max": 0.01105,
+   "name": "Pillar of the Caged God",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Piercing Crossbow": {
+   "max": 0.01105,
+   "name": "Ancestral Arbalest",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Champion Cuirass": {
+   "max": 0.0108,
+   "name": "The Brass Dome",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Explorer Armour": {
+   "max": 0.0108,
+   "name": "Belly of the Beast",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Venerable Defender": {
+   "max": 0.0108,
+   "name": "Eyes of the Runefather",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Staunching Charm": {
+   "max": 0.00868,
+   "name": "Sanguis Heroum",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Seal Relic": {
+   "max": 0.00858,
+   "name": "The Changing Seasons",
+   "n": 1,
+   "cat": "relics"
+  },
+  "Construct Hammer": {
+   "max": 0.00829,
+   "name": "Goldshaper",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Oak Greathammer": {
+   "max": 0.00829,
+   "name": "Hrimnor's Hymn",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Pointed Maul": {
+   "max": 0.00829,
+   "name": "Tidebreaker",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Arcane Raiment": {
+   "max": 0.0081,
+   "name": "Silks of Veneration",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Closed Helm": {
+   "max": 0.0081,
+   "name": "Assailum",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Doubled Gauntlets": {
+   "max": 0.0081,
+   "name": "Deathblow",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Grand Visage": {
+   "max": 0.0081,
+   "name": "Solus Ipse",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Jingling Crest Shield": {
+   "max": 0.0081,
+   "name": "Crest of Ardura",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Magus Tiara": {
+   "max": 0.0081,
+   "name": "Indigon",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Runemastered Splintered Tower Shield": {
+   "max": 0.0081,
+   "name": "Dionadair",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Shaded Mask": {
+   "max": 0.0081,
+   "name": "Fidelio",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Smuggler Coat": {
+   "max": 0.0081,
+   "name": "Queen of the Forest",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Spiritbone Crown": {
+   "max": 0.0081,
+   "name": "Keeper of the Arc",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Studded Boots": {
+   "max": 0.0081,
+   "name": "Thunderstep",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Tattered Robe": {
+   "max": 0.0081,
+   "name": "Ghostwrithe",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Utility Wraps": {
+   "max": 0.00809,
+   "name": "Thunderfist",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gelid Staff": {
+   "max": 0.00801,
+   "name": "Taryn's Shiver",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Cinched Boots": {
+   "max": 0.00783,
+   "name": "Atziri's Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Topaz Ring": {
+   "max": 0.00575,
+   "name": "Levinstone",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Breach Tablet": {
+   "max": 0.00572,
+   "name": "Wraeclast Besieged",
+   "n": 1,
+   "cat": "tablets"
+  },
+  "Emerald Ring": {
+   "max": 0.00564,
+   "name": "Thief's Torment",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Lazuli Ring": {
+   "max": 0.00564,
+   "name": "Doedre's Damning",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Rattling Sceptre": {
+   "max": 0.00553,
+   "name": "Hand of Weeping Black",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Seaglass Spear": {
+   "max": 0.00553,
+   "name": "Riptide",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Arced Blade": {
+   "max": 0.00547,
+   "name": "Hiltless",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Altar Robe": {
+   "max": 0.0054,
+   "name": "The Covenant",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ancient Leggings": {
+   "max": 0.0054,
+   "name": "Decree of Flight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ascetic Garb": {
+   "max": 0.0054,
+   "name": "Sorrowshroud",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Assassin Garb": {
+   "max": 0.0054,
+   "name": "Cospri's Will",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Corvus Mantle": {
+   "max": 0.0054,
+   "name": "Sacrosanctum",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Destroyer Mitts": {
+   "max": 0.0054,
+   "name": "The Celestial Brace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Exquisite Vest": {
+   "max": 0.0054,
+   "name": "The Auspex",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Jade Tiara": {
+   "max": 0.0054,
+   "name": "Scold's Bridle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Mail Vestments": {
+   "max": 0.0054,
+   "name": "Icetomb",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Primal Markings": {
+   "max": 0.0054,
+   "name": "Forgotten Warden",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rope Cuffs": {
+   "max": 0.0054,
+   "name": "Gravebind",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Scale Mail": {
+   "max": 0.0054,
+   "name": "Doryani's Prototype",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Suede Bracers": {
+   "max": 0.0054,
+   "name": "Northpaw",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Toxic Quiver": {
+   "max": 0.0054,
+   "name": "Murkshaft",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Vaal Tower Shield": {
+   "max": 0.0054,
+   "name": "The Surrender",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Velvet Cap": {
+   "max": 0.0054,
+   "name": "Heatshiver",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Double Belt": {
+   "max": 0.00536,
+   "name": "Bijouborne",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Heroic Armour": {
+   "max": 0.00513,
+   "name": "The Coming Calamity",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Antidote Charm": {
+   "max": 0.00289,
+   "name": "Arakaali's Gift",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Gargantuan Life Flask": {
+   "max": 0.00289,
+   "name": "Blood of the Warrior",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Ruby Charm": {
+   "max": 0.00289,
+   "name": "Ngamahu's Chosen",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Topaz Charm": {
+   "max": 0.00289,
+   "name": "Valako's Roar",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Rawhide Belt": {
+   "max": 0.00288,
+   "name": "Meginord's Girdle",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Ruby Ring": {
+   "max": 0.00288,
+   "name": "Blistering Bond",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Scarlet Pendant": {
+   "max": 0.00288,
+   "name": "Reins of the Lord",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Amphora Relic": {
+   "max": 0.00286,
+   "name": "The Peacemaker's Draught",
+   "n": 1,
+   "cat": "relics"
+  },
+  "Tapestry Relic": {
+   "max": 0.00286,
+   "name": "The Burden of Leadership",
+   "n": 1,
+   "cat": "relics"
+  },
+  "Abyssal Signet": {
+   "max": 0.00282,
+   "name": "Grip of Kulemak",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Crimson Amulet": {
+   "max": 0.00282,
+   "name": "Idol of Uldurn",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Linen Belt": {
+   "max": 0.00282,
+   "name": "Midnight Braid",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Lunar Amulet": {
+   "max": 0.00282,
+   "name": "Rondel of Fragility",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Barrier Quarterstaff": {
+   "max": 0.00276,
+   "name": "Ako's Answer",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Bastard Sword": {
+   "max": 0.00276,
+   "name": "Shiversting",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Changeling Talisman": {
+   "max": 0.00276,
+   "name": "Amor Mandragora",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Crescent Quarterstaff": {
+   "max": 0.00276,
+   "name": "Matsya",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Crone Knife": {
+   "max": 0.00276,
+   "name": "Seske's Spoon",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Crumbling Maul": {
+   "max": 0.00276,
+   "name": "Quecholli",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Druidic Staff": {
+   "max": 0.00276,
+   "name": "Ervig's Cane",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Dualstring Bow": {
+   "max": 0.00276,
+   "name": "Death's Harp",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Execratus Hammer": {
+   "max": 0.00276,
+   "name": "Nebuloch",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Hunting Spear": {
+   "max": 0.00276,
+   "name": "Chainsting",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Kalguuran Forgehammer": {
+   "max": 0.00276,
+   "name": "Serle's Grit",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Ravenous Staff": {
+   "max": 0.00276,
+   "name": "The Unborn Lich",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Reflecting Staff": {
+   "max": 0.00276,
+   "name": "Atziri's Rule",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Roaring Staff": {
+   "max": 0.00276,
+   "name": "Screamcatcher",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Shortsword": {
+   "max": 0.00276,
+   "name": "Redbeak",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Sickle Sword": {
+   "max": 0.00276,
+   "name": "Elysium",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Studded Greatclub": {
+   "max": 0.00276,
+   "name": "Brain Rattler",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Tense Crossbow": {
+   "max": 0.00276,
+   "name": "Rampart Raptor",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Vicious Talisman": {
+   "max": 0.00276,
+   "name": "The Flesh Poppet",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "War Spear": {
+   "max": 0.00276,
+   "name": "Daevata's Wind",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Winged Spear": {
+   "max": 0.00276,
+   "name": "Skysliver",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Ancestral Mail": {
+   "max": 0.0027,
+   "name": "Lightning Coil",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ancient Mail": {
+   "max": 0.0027,
+   "name": "Decree of Loyalty",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Antler Focus": {
+   "max": 0.0027,
+   "name": "Effigy of Cruelty",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bold Sabatons": {
+   "max": 0.0027,
+   "name": "Duskblight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bolstered Mitts": {
+   "max": 0.0027,
+   "name": "Dreadfist",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Braced Sabatons": {
+   "max": 0.0027,
+   "name": "Darkray Vectors",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Chieftain Cuirass": {
+   "max": 0.0027,
+   "name": "The Leviathan",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cleric Vestments": {
+   "max": 0.0027,
+   "name": "The Mutable Star",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Corsair Cap": {
+   "max": 0.0027,
+   "name": "The Black Insignia",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Feathered Tiara": {
+   "max": 0.0027,
+   "name": "Mask of the Stitched Demon",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gilded Vestments": {
+   "max": 0.0027,
+   "name": "Couture of Crimson",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Goldcast Cuffs": {
+   "max": 0.0027,
+   "name": "Blueflame Bracers",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hardwood Targe": {
+   "max": 0.0027,
+   "name": "Arvil's Wheel",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hermit Garb": {
+   "max": 0.0027,
+   "name": "Apron of Emiran",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hooded Mask": {
+   "max": 0.0027,
+   "name": "Leer Cast",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hunting Shoes": {
+   "max": 0.0027,
+   "name": "Powertread",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Iron Buckler": {
+   "max": 0.0027,
+   "name": "Bloodbarrier",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Iron Cuirass": {
+   "max": 0.0027,
+   "name": "Edyrn's Tusks",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Lace Hood": {
+   "max": 0.0027,
+   "name": "Radiant Grief",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Layered Gauntlets": {
+   "max": 0.0027,
+   "name": "Aurseize",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Leatherbound Hood": {
+   "max": 0.0027,
+   "name": "Starkonja's Head",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Marabout Garb": {
+   "max": 0.0027,
+   "name": "Sierran Inheritance",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Martyr Crown": {
+   "max": 0.0027,
+   "name": "Veil of the Night",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Omen Crest Shield": {
+   "max": 0.0027,
+   "name": "Mahuxotl's Machination",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Pathfinder Coat": {
+   "max": 0.0027,
+   "name": "Ashrend",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Penetrating Quiver": {
+   "max": 0.0027,
+   "name": "Drillneck",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Pilgrim Vestments": {
+   "max": 0.0027,
+   "name": "Enfolding Dawn",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Plated Vestments": {
+   "max": 0.0027,
+   "name": "Voll's Protector",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Quilted Vest": {
+   "max": 0.0027,
+   "name": "Foxshade",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Revered Vestments": {
+   "max": 0.0027,
+   "name": "The Unleashed",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Ringmail Gauntlets": {
+   "max": 0.0027,
+   "name": "Jarngreipr",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rusted Greathelm": {
+   "max": 0.0027,
+   "name": "Wings of Caelyn",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Sacrificial Mantle": {
+   "max": 0.0027,
+   "name": "Soul Mantle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Scholar's Raiment": {
+   "max": 0.0027,
+   "name": "Vis Mortis",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Secured Leggings": {
+   "max": 0.0027,
+   "name": "Wake of Destruction",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Serpentscale Coat": {
+   "max": 0.0027,
+   "name": "Quatl's Molt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Strider Vest": {
+   "max": 0.0027,
+   "name": "Yriel's Fostering",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Tenebrous Crown": {
+   "max": 0.0027,
+   "name": "Vestige of Darkness",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Threaded Shoes": {
+   "max": 0.0027,
+   "name": "Ghostmarch",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Torn Gloves": {
+   "max": 0.0027,
+   "name": "Painter's Servant",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Vaal Cuirass": {
+   "max": 0.0027,
+   "name": "Greed's Embrace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Venerable Defender": {
+   "max": 0.0027,
+   "name": "Eyes of the Runefather",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Visceral Quiver": {
+   "max": 0.0027,
+   "name": "Beyond Reach",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Visored Helm": {
+   "max": 0.0027,
+   "name": "Ironride",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Voodoo Focus": {
+   "max": 0.0027,
+   "name": "Apep's Supremacy",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Votive Raiment": {
+   "max": 0.0027,
+   "name": "Tetzlapokal's Desire",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Woven Focus": {
+   "max": 0.0027,
+   "name": "Threaded Light",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Wrapped Sandals": {
+   "max": 0.0027,
+   "name": "Wanderlust",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Anchorite Garb": {
+   "max": 0.00246,
+   "name": "Redflare Conduit",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Beaded Circlet": {
+   "max": 0.00246,
+   "name": "Visage of Ayah",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Buckled Wraps": {
+   "max": 0.00246,
+   "name": "Killjoy",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Chain Mail": {
+   "max": 0.00246,
+   "name": "Coat of Red",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Engraved Focus": {
+   "max": 0.00246,
+   "name": "Carrion Call",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Face Mask": {
+   "max": 0.00246,
+   "name": "Mask of the Sanguimancer",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Frayed Shoes": {
+   "max": 0.00246,
+   "name": "Nightwalker",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Guarded Helm": {
+   "max": 0.00246,
+   "name": "Erian's Cobble",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Iron Greaves": {
+   "max": 0.00246,
+   "name": "Corpsewade",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Laced Boots": {
+   "max": 0.00246,
+   "name": "Briarpatch",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Leather Buckler": {
+   "max": 0.00246,
+   "name": "Dunkelhalt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Pauascale Gloves": {
+   "max": 0.00246,
+   "name": "Nightscale",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Plate Gauntlets": {
+   "max": 0.00246,
+   "name": "Valako's Vice",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rough Greaves": {
+   "max": 0.00246,
+   "name": "Legionstride",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Sectioned Bracers": {
+   "max": 0.00246,
+   "name": "Idle Hands",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Silk Slippers": {
+   "max": 0.00246,
+   "name": "Wondertrap",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Stitched Gloves": {
+   "max": 0.00246,
+   "name": "Doedre's Tenure",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Stone Greaves": {
+   "max": 0.00246,
+   "name": "Birth of Fury",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Straw Sandals": {
+   "max": 0.00246,
+   "name": "Luminous Pace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Tempered Mitts": {
+   "max": 0.00246,
+   "name": "Lochtonial Caress",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Tideseer Mantle": {
+   "max": 0.00246,
+   "name": "Waveshaper",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Titan Mitts": {
+   "max": 0.00246,
+   "name": "Caged Mammoth",
+   "n": 2,
+   "cat": "armours"
+  },
+  "Sapphire Charm": {
+   "max": 0.00232,
+   "name": "Breath of the Mountains",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Lizardscale Boots": {
+   "max": 0.0023,
+   "name": "Bushwhack",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Azure Amulet": {
+   "max": 0.00221,
+   "name": "The Everlasting Gaze",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Long Belt": {
+   "max": 0.00221,
+   "name": "Soul Tether",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Chiming Staff": {
+   "max": 0.00216,
+   "name": "Sire of Shards",
+   "n": 2,
+   "cat": "weapons"
+  },
+  "Familial Talisman": {
+   "max": 0.00216,
+   "name": "Hysseg's Claw",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Leaden Greathammer": {
+   "max": 0.00216,
+   "name": "Chober Chaber",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Lumbering Talisman": {
+   "max": 0.00216,
+   "name": "Surge of the Tide",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Marching Mace": {
+   "max": 0.00216,
+   "name": "Seeing Stars",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Nettle Talisman": {
+   "max": 0.00216,
+   "name": "Spiteful Floret",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Recurve Bow": {
+   "max": 0.00216,
+   "name": "Splinterheart",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Temple Maul": {
+   "max": 0.00216,
+   "name": "Shyaba",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Voltaic Staff": {
+   "max": 0.00216,
+   "name": "Earthbound",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Warpick": {
+   "max": 0.00216,
+   "name": "Sculpted Suffering",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Zealot Bow": {
+   "max": 0.00216,
+   "name": "Slivertongue",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Acrid Wand": {
+   "max": 0.00212,
+   "name": "Cursecarver",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Ashen Staff": {
+   "max": 0.00212,
+   "name": "Dusk Vigil",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Tonal Focus": {
+   "max": 0.00212,
+   "name": "Serpent's Lesson",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Twig Focus": {
+   "max": 0.00212,
+   "name": "Deathrattle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Veiled Mask": {
+   "max": 0.00212,
+   "name": "Atsak's Sight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Warrior Greathelm": {
+   "max": 0.00212,
+   "name": "Corona of the Red Sun",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Waxed Jacket": {
+   "max": 0.00212,
+   "name": "Gloomform",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Reefsteel Greaves": {
+   "max": 0.00179,
+   "name": "Torchoak Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Forked Spear": {
+   "max": 0.00147,
+   "name": "Tangletongue",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Clasped Sceptre": {
+   "max": 0.00108,
+   "name": "Death's Hand",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Barricade Tower Shield": {
+   "max": 0.0009,
+   "name": "Window to Paradise",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cultist Crown": {
+   "max": 0.0009,
+   "name": "Crown of the Pale King",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Wayfarer Jacket": {
+   "max": 0.00084,
+   "name": "Vow of Naoma",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Artillery Bow": {
+   "max": 0.00076,
+   "name": "Fairgraves' Curse",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Attuned Wand": {
+   "max": 0.00076,
+   "name": "Lifesprig",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Bone Wand": {
+   "max": 0.00076,
+   "name": "Sanguine Diviner",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Crude Bow": {
+   "max": 0.00076,
+   "name": "Widowhail",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Cultist Greathammer": {
+   "max": 0.00076,
+   "name": "The Empty Roar",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Dyad Crossbow": {
+   "max": 0.00076,
+   "name": "Double Vision",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Felled Greatclub": {
+   "max": 0.00076,
+   "name": "Hoghunt",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Forge Maul": {
+   "max": 0.00076,
+   "name": "Trephina",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Galvanic Wand": {
+   "max": 0.00076,
+   "name": "Grasp of Undeath",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Gothic Quarterstaff": {
+   "max": 0.00076,
+   "name": "The Sentry",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Ironhead Spear": {
+   "max": 0.00076,
+   "name": "Tyranny's Grip",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Makeshift Crossbow": {
+   "max": 0.00076,
+   "name": "Mist Whisper",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Omen Sceptre": {
+   "max": 0.00076,
+   "name": "Font of Power",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Slim Mace": {
+   "max": 0.00076,
+   "name": "Frostbreath",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Steelpoint Quarterstaff": {
+   "max": 0.00076,
+   "name": "Nazir's Judgement",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Sturdy Crossbow": {
+   "max": 0.00076,
+   "name": "Gatecrasher",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Volatile Wand": {
+   "max": 0.00076,
+   "name": "Enezun's Charge",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Withered Wand": {
+   "max": 0.00076,
+   "name": "The Wicked Quill",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Wooden Club": {
+   "max": 0.00076,
+   "name": "Brynhand's Mark",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Wrapped Quarterstaff": {
+   "max": 0.00076,
+   "name": "The Blood Thorn",
+   "n": 1,
+   "cat": "weapons"
+  },
+  "Aged Cuffs": {
+   "max": 0.00074,
+   "name": "Shackles of the Wretched",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Blazon Crest Shield": {
+   "max": 0.00074,
+   "name": "Alkem Eira",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Blunt Quiver": {
+   "max": 0.00074,
+   "name": "Rearguard",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bone Raiment": {
+   "max": 0.00074,
+   "name": "Necromantle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Braced Tower Shield": {
+   "max": 0.00074,
+   "name": "Doomgate",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bronze Greaves": {
+   "max": 0.00074,
+   "name": "The Infinite Pursuit",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cloaked Mail": {
+   "max": 0.00074,
+   "name": "Pariah's Embrace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Covered Sabatons": {
+   "max": 0.00074,
+   "name": "Shankgonne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cowled Helm": {
+   "max": 0.00074,
+   "name": "The Smiling Knight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Crescent Targe": {
+   "max": 0.00074,
+   "name": "Feathered Fortress",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Crystal Focus": {
+   "max": 0.00074,
+   "name": "The Eternal Spark",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Elementalist Robe": {
+   "max": 0.00074,
+   "name": "Gloamgown",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Elite Greathelm": {
+   "max": 0.00074,
+   "name": "Deidbell",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Embossed Boots": {
+   "max": 0.00074,
+   "name": "Gamblesprint",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Feathered Robe": {
+   "max": 0.00074,
+   "name": "Bitterbloom",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Fire Quiver": {
+   "max": 0.00074,
+   "name": "Blackgleam",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Firm Bracers": {
+   "max": 0.00074,
+   "name": "Grip of Winter",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Full Plate": {
+   "max": 0.00074,
+   "name": "The Biting Gale",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gladiator Armour": {
+   "max": 0.00074,
+   "name": "Daresso's Defiance",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Gold Circlet": {
+   "max": 0.00074,
+   "name": "Atziri's Disdain",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hewn Mask": {
+   "max": 0.00074,
+   "name": "The Hollow Mask",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Hexer's Robe": {
+   "max": 0.00074,
+   "name": "The Black Doubt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Horned Crown": {
+   "max": 0.00074,
+   "name": "Bronzebeard",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Intricate Gloves": {
+   "max": 0.00074,
+   "name": "Demon Stitcher",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Jewelled Gloves": {
+   "max": 0.00074,
+   "name": "Kitoko's Current",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Kalguuran Cuffs": {
+   "max": 0.00074,
+   "name": "The Prisoner's Manacles",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Keth Raiment": {
+   "max": 0.00074,
+   "name": "Prayers for Rain",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Laminate Buckler": {
+   "max": 0.00074,
+   "name": "Stalwart Ode",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Mail Sabatons": {
+   "max": 0.00074,
+   "name": "The Knight-errant",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Maraketh Cuirass": {
+   "max": 0.00074,
+   "name": "Titanrot Cataphract",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ornate Buckler": {
+   "max": 0.00074,
+   "name": "Calgyra's Arc",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Painted Tower Shield": {
+   "max": 0.00074,
+   "name": "Wulfsbane",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Plated Buckler": {
+   "max": 0.00074,
+   "name": "Rondel de Ezo",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rampart Tower Shield": {
+   "max": 0.00074,
+   "name": "Lycosidae",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rhoahide Coat": {
+   "max": 0.00074,
+   "name": "Briskwrap",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ridged Buckler": {
+   "max": 0.00074,
+   "name": "Kaltenhalt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rogue Armour": {
+   "max": 0.00074,
+   "name": "The Barrow Dweller",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Rusted Cuirass": {
+   "max": 0.00074,
+   "name": "Bramblejack",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Scout's Vest": {
+   "max": 0.00074,
+   "name": "The Rat Cage",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Shabby Hood": {
+   "max": 0.00074,
+   "name": "Innsmouth",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Shielded Helm": {
+   "max": 0.00074,
+   "name": "The Vile Knight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Sigil Crest Shield": {
+   "max": 0.00074,
+   "name": "Oaksworn",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Soldier Greathelm": {
+   "max": 0.00074,
+   "name": "Ezomyte Peak",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Solid Mask": {
+   "max": 0.00074,
+   "name": "The Three Dragons",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Spiked Buckler": {
+   "max": 0.00074,
+   "name": "Silverthorne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Splintered Tower Shield": {
+   "max": 0.00074,
+   "name": "Dionadair",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Stacked Sabatons": {
+   "max": 0.00074,
+   "name": "Obern's Bastion",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Steel Plate": {
+   "max": 0.00074,
+   "name": "Wandering Reliquary",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Studded Vest": {
+   "max": 0.00074,
+   "name": "Dustbloom",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Twig Circlet": {
+   "max": 0.00074,
+   "name": "Crown of Thorns",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Wicker Tiara": {
+   "max": 0.00074,
+   "name": "The Devouring Diadem",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Wooden Buckler": {
+   "max": 0.00074,
+   "name": "Nocturne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Wrapped Greathelm": {
+   "max": 0.00074,
+   "name": "Black Sun Crest",
+   "n": 1,
+   "cat": "armours"
+  }
+ }
+}
