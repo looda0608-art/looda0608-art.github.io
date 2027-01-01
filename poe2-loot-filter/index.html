@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>POE2 루팅 필터 생성기 · 3시간마다 시세 컷 자동 반영 한국어 .filter | loodatools</title>
-<meta name="description" content="패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 4단계 프리셋(캠페인·매핑·엔드게임·초고수)과 콘텐츠별 색 분리·색약(Color-safe) 모드를 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음(기본 1~16 또는 내 PC의 커스텀 사운드 파일, CustomAlertSound)을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 커스텀 파일은 브라우저 안에서만 미리듣기하며 업로드하지 않습니다. 콘텐츠별 색 분리·색약(Color-safe) 모드·경로석 2단 사운드 지원. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.">
+<meta name="description" content="패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 4단계 프리셋(캠페인·매핑·엔드게임·초고수)과 콘텐츠별 색 분리·색약(Color-safe) 모드를 고르고 디바인·엑잘티드·웨이스트·서판·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음(기본 1~16 또는 내 PC의 커스텀 사운드 파일, CustomAlertSound)을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 커스텀 파일은 브라우저 안에서만 미리듣기하며 업로드하지 않습니다. 콘텐츠별 색 분리·색약(Color-safe) 모드·경로석 2단 사운드 지원. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.">
 <meta name="keywords" content="POE2 루팅 필터, 패스오브엑자일2 아이템 필터, POE2 필터 생성기, 네버싱크 필터, 필터블레이드 대체, POE2 1.0 필터, 루팅 필터 한국어, POE2 커스텀 사운드 필터, CustomAlertSound, Path of Exile 2 loot filter, poe2 loot filter generator, filterblade alternative, poe2 colorblind loot filter, poe2 color-safe filter, POE2 콘텐츠별 색 분리">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#0a0d14">
+<!-- Looda POE2 Loot Filter builder: v3.8 (dedicated Tablet category, Class == "Tablet") -->
 <link rel="canonical" href="https://loodatools.com/poe2-loot-filter/">
 <link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-loot-filter/">
 <link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-loot-filter/?lang=en">
@@ -44,7 +45,7 @@
         "en"
       ],
       "browserRequirements": "Runs in any modern browser. No sign-up, no upload, no external library.",
-      "description": "A lightweight Korean-first loot filter generator for Path of Exile 2 (1.0). Pick one of four one-click presets (Campaign/Beginner, Mapping/Intermediate, Endgame/Fast farming, Ultra-strict/Tier 7), switch per-content colours (Abyss, Delirium, Ritual, Breach, Expedition, Lineage gems) or the Color-safe palette (yellow/blue/white/black instead of red/green/orange), set separate Waystone sounds for Tier 14+ and Tier 1-13 (e.g. 5highmaps.mp3 / 4maps.mp3), customise text, border and background colours, font size (slider 18-45, official range 1-45), light beam (PlayEffect), minimap icon and alert sound (built-in 1-16 or your own custom sound file via CustomAlertSound, previewed locally and never uploaded) for top currency, regular currency, Waystones, Uncut Gems, Uniques, Gold and junk hiding, watch a live ground-drop preview, then download Looda_POE2_Filter.filter. Only verified PoE 2 1.0 filter grammar is emitted.",
+      "description": "A lightweight Korean-first loot filter generator for Path of Exile 2 (1.0). Pick one of four one-click presets (Campaign/Beginner, Mapping/Intermediate, Endgame/Fast farming, Ultra-strict/Tier 7), switch per-content colours (Abyss, Delirium, Ritual, Breach, Expedition, Lineage gems) or the Color-safe palette (yellow/blue/white/black instead of red/green/orange), set separate Waystone sounds for Tier 14+ and Tier 1-13 (e.g. 5highmaps.mp3 / 4maps.mp3), customise text, border and background colours, font size (slider 18-45, official range 1-45), light beam (PlayEffect), minimap icon and alert sound (built-in 1-16 or your own custom sound file via CustomAlertSound, previewed locally and never uploaded) for top currency, regular currency, Waystones, Tablets, Uncut Gems, Uniques, Gold and junk hiding, watch a live ground-drop preview, then download Looda_POE2_Filter.filter. Only verified PoE 2 1.0 filter grammar is emitted.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -55,6 +56,7 @@
         "콘텐츠별 색 분리 — 심연(초록)·환영(흰색)·의식(빨강)·균열(보라)·탐험(파랑)·혈통 젬(주황), 시세 컷(최상급 금테·고급·보통·저급) 기준 등급 + 시세표가 없으면 고정 등급 폴백",
         "색약(Color-safe) 모드 — 빨강·초록·주황 대신 노랑·파랑·흰색·검정(고대비) 팔레트로 .filter와 미리보기 일괄 전환",
         "경로석 2단 사운드 — 14티어 이상 5highmaps.mp3 · 1~13티어 4maps.mp3처럼 커스텀 사운드 파일을 경로석 등급별로 지정",
+        "서판(Tablet) 전용 카드 — 경로석과 완전히 독립된 색·크기·빛기둥·아이콘·효과음, 고유 서판은 「고유」 카드가 우선 보호",
         "카테고리별 한국어 커스텀 — 글자·테두리·배경색, 글자 크기 18~45(공식 범위 1~45), 빛기둥(PlayEffect 11색), 미니맵 아이콘(크기 0~2·색·모양), 효과음 기본 1~16 또는 내 PC의 커스텀 사운드 파일(CustomAlertSound 파일명·볼륨, .mp3/.wav/.ogg) + 로컬 미리듣기",
         "실시간 드롭 미리보기 — 바닥 라벨(색·테두리·크기)과 빛기둥을 즉시 반영",
         "Looda_POE2_Filter.filter 원클릭 다운로드 (UTF-8, BOM 없음) + 한국어 적용 경로 안내",
@@ -104,7 +106,7 @@
           "name": "FilterBlade(네버싱크)와 무엇이 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 7분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다."
+            "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 8분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다."
           }
         },
         {
@@ -991,7 +993,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
           <tr><th scope="row" data-i18n="cmp-r1-k">UI 언어</th><td class="this" data-i18n="cmp-r1-a">완전 한국어(버튼·설명·프리셋) + 한·영 토글</td><td data-i18n="cmp-r1-b">영문 전용</td><td data-i18n="cmp-r1-c">한국어(편집기마다 번역 편차)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r2-k">첫 필터까지</th><td class="this" data-i18n="cmp-r2-a">프리셋 1번 클릭 → 다운로드, 약 10초</td><td data-i18n="cmp-r2-b">엄격도 선택 → Customize → Export 등 수 분</td><td data-i18n="cmp-r2-c">네버싱크 파일 가져오기 → 규칙 편집, 수 분</td></tr>
           <tr><th scope="row" data-i18n="cmp-r3-k">화면·로딩</th><td class="this" data-i18n="cmp-r3-a">바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩</td><td data-i18n="cmp-r3-b">편집 화면·로드 시뮬레이터 등 다단계 무거운 UI</td><td data-i18n="cmp-r3-c">대부분 정적 HTML 한 페이지</td></tr>
-          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 7분류(디바인 오브 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 8분류(디바인 오브·서판 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
           <tr><th scope="row" data-i18n="cmp-r5-k">회원가입·계정</th><td class="this" data-i18n="cmp-r5-a">불필요(브라우저 localStorage에만 저장)</td><td data-i18n="cmp-r5-b">저장·동기화에 계정/로그인 필요</td><td data-i18n="cmp-r5-c">편집기마다 다름(로그인 저장 있는 곳도 있음)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r6-k">모바일</th><td class="this" data-i18n="cmp-r6-a">지원 — 같은 화면에서 탭으로 편집</td><td data-i18n="cmp-r6-b">데스크톱 권장</td><td data-i18n="cmp-r6-c">지원 편차</td></tr>
           <tr><th scope="row" data-i18n="cmp-r7-k">1.0 문법 검증</th><td class="this" data-i18n="cmp-r7-a">공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수</td><td data-i18n="cmp-r7-b">1.0 대응(방대한 룰셋, 작성자 업데이트)</td><td data-i18n="cmp-r7-c">작성자 관리에 따라 구버전 클래스 위험</td></tr>
@@ -1006,7 +1008,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <h2 id="res-h" data-i18n="res-h">인기 필터, 어디가 불편했나 — 조사해서 바꾼 것</h2>
     <p class="sub" data-i18n="res-sub">2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.</p>
     <ul class="res">
-      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 7개 카테고리 카드 한 화면으로 정리했습니다.</li>
+      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 8개 카테고리 카드 한 화면으로 정리했습니다.</li>
       <li data-i18n-html="res2"><b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.</li>
       <li data-i18n-html="res3"><b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.</li>
       <li data-i18n-html="res4"><b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 공식 허용 범위(1~45)를 벗어나면 거부됩니다. → 이 툴은 공식 문서와 NeverSink 1.0.3b로 확인한 1.0 기준 목록만 출력하고, 프리셋 4종 전부를 자동 파서로 검수했습니다.</li>
@@ -1103,7 +1105,7 @@ Show # Gold piles
     <p class="sub" data-i18n="faq-sub">한국어 클라이언트, 설치 경로, 오류 대처, FilterBlade 비교까지 한 번에 정리했습니다.</p>
     <div class="faq-item"><h3 data-i18n="q1">POE2 루팅 필터 생성기는 무료인가요?</h3><p data-i18n-html="a1">네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄집니다. 페이지에는 방문 통계용 GA4와 광고용 Google AdSense 스크립트가 있으며, 고른 설정과 파일 내용은 서버로 보내지 않습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q2">한국어(카카오게임즈) 클라이언트에서도 작동하나요?</h3><p data-i18n-html="a2">네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.</p></div>
-    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 7분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 8분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</h3><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</h3><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.3b 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></div>
     <div class="faq-item"><h3 data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</h3><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음은 기본 1~16번 또는 내 PC의 커스텀 파일(.mp3/.wav/.ogg → CustomAlertSound "파일명" 볼륨) 중에서 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤이고, 커스텀 파일 미리듣기는 파일 선택으로 고른 로컬 파일만 브라우저 안에서 재생하며 업로드하지 않습니다. 커스텀 사운드 파일은 Looda_POE2_Filter.filter와 같은 폴더에 두어야 게임에서 재생됩니다.</p></div>
@@ -1147,7 +1149,7 @@ Show # Gold piles
 window.PAGE_I18N = {
   ko: {
     'meta-title': 'POE2 루팅 필터 생성기 · 3시간마다 시세 컷 자동 반영 한국어 .filter | loodatools',
-    'meta-desc': '패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 4단계 프리셋(캠페인·매핑·엔드게임·초고수)과 콘텐츠별 색 분리·색약(Color-safe) 모드를 고르고 디바인·엑잘티드·웨이스트·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음(기본 1~16 또는 내 PC의 커스텀 사운드 파일, CustomAlertSound)을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 커스텀 파일은 브라우저 안에서만 미리듣기하며 업로드하지 않습니다. 콘텐츠별 색 분리·색약(Color-safe) 모드·경로석 2단 사운드 지원. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.',
+    'meta-desc': '패스 오브 엑자일 2(1.0) 한국어 루팅 필터 생성기. 필터블레이드 없이 4단계 프리셋(캠페인·매핑·엔드게임·초고수)과 콘텐츠별 색 분리·색약(Color-safe) 모드를 고르고 디바인·엑잘티드·웨이스트·서판·언컷 젬·고유·골드의 색·글자 크기·빛기둥·효과음(기본 1~16 또는 내 PC의 커스텀 사운드 파일, CustomAlertSound)을 바꿔 Looda_POE2_Filter.filter를 10초 만에 내려받으세요. 커스텀 파일은 브라우저 안에서만 미리듣기하며 업로드하지 않습니다. 콘텐츠별 색 분리·색약(Color-safe) 모드·경로석 2단 사운드 지원. 검증된 PoE 2 공식 영문 문법만 사용, 회원가입·업로드 없음.',
     'brand': 'POE2 필터 생성기',
     'nav-all': '전체 도구',
     'nav-calc': 'POE2 계산기',
@@ -1221,6 +1223,9 @@ window.PAGE_I18N = {
     'cat.currency.desc': '엑잘티드·카오스·바알·제왕·연금술 등 제작용 화폐',
     'cat.waystone.name': '웨이스트 (지도)',
     'cat.waystone.desc': '지도 입장에 쓰는 웨이스트. 14티어 이상 필터링 가능',
+    /* ---- v3.8: 서판(Tablet) 전용 카드 ---- */
+    'cat.tablet.name': '서판 (태블릿)',
+    'cat.tablet.desc': '서판(Class Tablet) 전용 카드 — 경로석과 독립. 심연·환영·의식·균열·탐험 서판도 여기서 일괄 적용하며, 고유 서판은 「고유」 카드가 먼저 보호합니다.',
     'cat.uncut.name': '언컷 젬',
     'cat.uncut.desc': '언컷 스킬·서포트·스피릿 젬 · 19·20렙 언컷 스킬·정신력 젬은 자동 보호·강조',
     'cat.unique.name': '고유 (유니크)',
@@ -1230,6 +1235,7 @@ window.PAGE_I18N = {
     'pv.top': '미러 오브 칼란드라',
     'pv.currency': '엑잘티드 오브',
     'pv.waystone': '웨이스톤 T15',
+    'pv.tablet': '선구자 서판',
     'pv.uncut': '언컷 스킬 젬',
     'pv.unique': '고유 아이템',
     'pv.gold': '골드',
@@ -1274,7 +1280,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI 언어', 'cmp-r1-a': '완전 한국어(버튼·설명·프리셋) + 한·영 토글', 'cmp-r1-b': '영문 전용', 'cmp-r1-c': '한국어(편집기마다 번역 편차)',
     'cmp-r2-k': '첫 필터까지', 'cmp-r2-a': '프리셋 1번 클릭 → 다운로드, 약 10초', 'cmp-r2-b': '엄격도 선택 → Customize → Export 등 수 분', 'cmp-r2-c': '네버싱크 파일 가져오기 → 규칙 편집, 수 분',
     'cmp-r3-k': '화면·로딩', 'cmp-r3-a': '바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩', 'cmp-r3-b': '편집 화면·로드 시뮬레이터 등 다단계 무거운 UI', 'cmp-r3-c': '대부분 정적 HTML 한 페이지',
-    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 7분류(디바인 오브 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
+    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 8분류(디바인 오브·서판 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
     'cmp-r5-k': '회원가입·계정', 'cmp-r5-a': '불필요(브라우저 localStorage에만 저장)', 'cmp-r5-b': '저장·동기화에 계정/로그인 필요', 'cmp-r5-c': '편집기마다 다름(로그인 저장 있는 곳도 있음)',
     'cmp-r6-k': '모바일', 'cmp-r6-a': '지원 — 같은 화면에서 탭으로 편집', 'cmp-r6-b': '데스크톱 권장', 'cmp-r6-c': '지원 편차',
     'cmp-r7-k': '1.0 문법 검증', 'cmp-r7-a': '공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수', 'cmp-r7-b': '1.0 대응(방대한 룰셋, 작성자 업데이트)', 'cmp-r7-c': '작성자 관리에 따라 구버전 클래스 위험',
@@ -1283,7 +1289,7 @@ window.PAGE_I18N = {
 
     'res-h': '인기 필터, 어디가 불편했나 — 조사해서 바꾼 것',
     'res-sub': '2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.',
-    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 7개 카테고리 카드 한 화면으로 정리했습니다.',
+    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 8개 카테고리 카드 한 화면으로 정리했습니다.',
     'res2': '<b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.',
     'res3': '<b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.',
     'res4': '<b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 공식 허용 범위(1~45)를 벗어나면 거부됩니다. → 이 툴은 공식 문서와 NeverSink 1.0.3b로 확인한 1.0 기준 목록만 출력하고, 프리셋 4종 전부를 자동 파서로 검수했습니다.',
@@ -1305,7 +1311,7 @@ window.PAGE_I18N = {
     'q2': '한국어(카카오게임즈) 클라이언트에서도 작동하나요?',
     'a2': '네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.',
     'q3': 'FilterBlade(네버싱크)와 무엇이 다른가요?',
-    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 7분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
+    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 8분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
     'q4': '필터 파일(.filter)은 어디에 넣나요?',
     'a4': 'PC 기준 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.',
     'q5': "게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?",
@@ -1503,7 +1509,7 @@ window.PAGE_I18N = {
 
   en: {
     'meta-title': 'PoE 2 Loot Filter Generator with 3-Hour Price Cuts — Free, Instant .filter | LoodaTools',
-    'meta-desc': 'Free Path of Exile 2 (1.0) loot filter generator. Pick one of four presets (Campaign, Mapping, Endgame, Ultra-strict), recolour top currency, regular currency, Waystones, Uncut Gems, Uniques and Gold, set font size 18-45, light beams, minimap icons and alert sounds — built-in 1-16 or your own custom sound file (CustomAlertSound, previewed locally, never uploaded) — then download Looda_POE2_Filter.filter in 10 seconds. Per-content colours (Abyss, Delirium, Ritual, Breach, Expedition, Lineage gems), a Color-safe palette and two-tier Waystone sounds are included. Verified PoE 2 filter grammar, no sign-up.',
+    'meta-desc': 'Free Path of Exile 2 (1.0) loot filter generator. Pick one of four presets (Campaign, Mapping, Endgame, Ultra-strict), recolour top currency, regular currency, Waystones, Tablets, Uncut Gems, Uniques and Gold, set font size 18-45, light beams, minimap icons and alert sounds — built-in 1-16 or your own custom sound file (CustomAlertSound, previewed locally, never uploaded) — then download Looda_POE2_Filter.filter in 10 seconds. Per-content colours (Abyss, Delirium, Ritual, Breach, Expedition, Lineage gems), a Color-safe palette and two-tier Waystone sounds are included. Verified PoE 2 filter grammar, no sign-up.',
     'brand': 'PoE 2 Filter Builder',
     'nav-all': 'All tools',
     'nav-calc': 'PoE 2 calculator',
@@ -1577,6 +1583,9 @@ window.PAGE_I18N = {
     'cat.currency.desc': 'Exalted, Chaos, Vaal, Regal, Alchemy and other crafting currency',
     'cat.waystone.name': 'Waystones (maps)',
     'cat.waystone.desc': 'Waystones used to open maps; can filter Tier 14+',
+    /* ---- v3.8: dedicated Tablet card ---- */
+    'cat.tablet.name': 'Tablets',
+    'cat.tablet.desc': 'Dedicated Tablet card (Class Tablet) — fully independent from Waystones. Abyss, Delirium, Ritual, Breach and Expedition Tablets are all styled here; unique Tablets are protected by the Unique card first.',
     'cat.uncut.name': 'Uncut gems',
     'cat.uncut.desc': 'Uncut Skill, Support and Spirit Gems · Lv.19-20 Uncut Skill & Spirit Gems are always protected & highlighted',
     'cat.unique.name': 'Unique items',
@@ -1586,6 +1595,7 @@ window.PAGE_I18N = {
     'pv.top': 'Mirror of Kalandra',
     'pv.currency': 'Exalted Orb',
     'pv.waystone': 'Waystone T15',
+    'pv.tablet': 'Precursor Tablet',
     'pv.uncut': 'Uncut Skill Gem',
     'pv.unique': 'Unique Item',
     'pv.gold': 'Gold',
@@ -1630,7 +1640,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI language', 'cmp-r1-a': 'Korean-first UI (buttons, docs, presets) plus EN toggle', 'cmp-r1-b': 'English only', 'cmp-r1-c': 'Korean (translation quality varies)',
     'cmp-r2-k': 'Time to first filter', 'cmp-r2-a': 'One preset click → download, about 10 seconds', 'cmp-r2-b': 'Strictness → Customize → Export, several minutes', 'cmp-r2-c': 'Import NeverSink → edit rules, several minutes',
     'cmp-r3-k': 'Weight & loading', 'cmp-r3-a': 'Vanilla HTML/CSS/JS, zero external libraries, instant load', 'cmp-r3-b': 'Multi-screen heavy UI (customizer, loot simulator)', 'cmp-r3-c': 'Mostly static single-page HTML',
-    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '7 core categories (Divine Orb has its own card) + junk hiding + per-content colours & Color-safe: 3 colours, size, beam, icon, built-in or custom sound, two-tier Waystone sounds', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
+    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '8 core categories (Divine Orb and Tablets have their own cards) + junk hiding + per-content colours & Color-safe: 3 colours, size, beam, icon, built-in or custom sound, two-tier Waystone sounds', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
     'cmp-r5-k': 'Account needed', 'cmp-r5-a': 'No — settings stay in browser localStorage', 'cmp-r5-b': 'Account / login required to save and sync', 'cmp-r5-c': 'Varies (some require login to save)',
     'cmp-r6-k': 'Mobile', 'cmp-r6-a': 'Yes — edit by tap in the same screen', 'cmp-r6-b': 'Desktop recommended', 'cmp-r6-c': 'Varies',
     'cmp-r7-k': '1.0 grammar validation', 'cmp-r7-a': 'Matches official docs + NeverSink 1.0.3b lists; full automated parser check', 'cmp-r7-b': '1.0 ready (huge rule set maintained by the author)', 'cmp-r7-c': 'Risk of outdated class names depending on the maintainer',
@@ -1639,7 +1649,7 @@ window.PAGE_I18N = {
 
     'res-h': 'What is painful in popular filters — and what we changed',
     'res-sub': 'Research as of 2026-12-17: NeverSink\'s own public poll, Inven PoE 2 board, DCinside PoE 2 gallery, Korean Tistory install guides, PoE2Loot, poe2lootfilters and POE2GG guides.',
-    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with seven category cards.',
+    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with eight category cards.',
     'res2': '<b>Editing filter code by hand in Notepad for three hours:</b> a Korean guide describes breaking colours just trying to change one sound. → Here you use colour pickers, sliders and a live drop preview.',
     'res3': '<b>High friction for sound changes:</b> changing one sound in FilterBlade means an account and Export steps. → Here you pick a built-in sound 1-16 or a custom sound file (CustomAlertSound), set volume, preview it and download instantly.',
     'res4': '<b>Old filters failing after the 1.0 syntax change:</b> in 1.0, Shields split into Tower Shields, Crest Shields and Targes, Currency became Stackable Currency, and SetFontSize outside the official range (1-45) is rejected. → This tool emits only 1.0 names verified against the official docs and NeverSink 1.0.3b, and all four presets are checked by an automated parser.',
@@ -1661,7 +1671,7 @@ window.PAGE_I18N = {
     'q2': 'Does it work on the Korean (Kakao Games) client?',
     'a2': 'Yes. The PoE 2 filter engine matches items by English internal names (Class, BaseType, Rarity) regardless of client language. The UI is Korean while the file syntax stays official English, so Korean item names are still shown on screen in the Kakao Games client.',
     'q3': 'How is this different from FilterBlade (NeverSink)?',
-    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only seven core categories (top currency, Divine Orb, regular currency, Waystones, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
+    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only eight core categories (top currency, Divine Orb, regular currency, Waystones, Tablets, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
     'q4': 'Where do I put the .filter file?',
     'a4': 'On PC, put Looda_POE2_Filter.filter into <code>Documents\\My Games\\Path of Exile 2\\</code>. If OneDrive moved your Documents, it may be <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>; the surest way is to click the folder icon next to Item Filter in ESC → Options → Game and drop the file into the folder that opens.',
     'q5': 'What if the game says "Failed to load item filter"?',
@@ -2685,6 +2695,8 @@ var CS_CATS = {
   divine:   { text:'#FFE600', border:'#FFD84D', bg:'#000000', effect:'Yellow', iconColor:'Yellow' },
   currency: { text:'#5AA9FF', border:'#5AA9FF', bg:'#06162B', effect:'Blue',   iconColor:'Blue' },
   waystone: { text:'#FFFFFF', border:'#FFFFFF', bg:'#0E0E0E', effect:'White',  iconColor:'White' },
+  /* v3.8: 서판(Tablet) — 색약 팔레트도 노랑·파랑·흰색·청록·검정 고대비만(빨강·초록·주황 없음) */
+  tablet:   { text:'#5AA9FF', border:'#B0D8FF', bg:'#06162B', effect:'Blue',   iconColor:'Blue' },
   uncut:    { text:'#35E0E0', border:'#35E0E0', bg:'#00181A', effect:'Cyan',   iconColor:'Cyan' },
   unique:   { text:'#0B0B0B', border:'#0B0B0B', bg:'#EDEDED', effect:'White',  iconColor:'White' },
   gold:     { text:'#A7B0C0', border:'#8A93A3', bg:'#12151C', effect:'None',   iconColor:'Grey' }
@@ -2699,12 +2711,14 @@ var CS_TIER = {
   4: { text:'255 225 77 255',  border:'255 216 77 255', bg:'26 22 0 255',  effect:'Yellow' }
 };
 
-var CATS = ['top','divine','currency','waystone','uncut','unique','gold'];
+/* v3.8: 서판(Tablet) 전용 카테고리 추가 — 경로석(waystone)과 완전 독립 */
+var CATS = ['top','divine','currency','waystone','tablet','uncut','unique','gold'];
 var CAT_META = {
   top:      { icon:'💎', accent:'#FF8A00' },
   divine:   { icon:'💠', accent:'#FFD84D' },
   currency: { icon:'🪙', accent:'#B8862B' },
   waystone: { icon:'🗺️', accent:'#2B6CB0' },
+  tablet:   { icon:'📜', accent:'#9B6BFF' },
   uncut:    { icon:'🧪', accent:'#1F9D55' },
   unique:   { icon:'🧡', accent:'#F97316' },
   gold:     { icon:'💰', accent:'#D4AF37' }
@@ -2725,6 +2739,8 @@ function baseCats(){
     divine:   { show:true, text:'#FFE066', border:'#FF8A00', bg:'#3A1A00', size:45, effect:'Red',    iconSize:'0', iconColor:'Red',    iconShape:'Star',     sound:6, volume:300, soundMode:'default', customSound:'' },
     currency: { show:true, text:'#FFD27F', border:'#B8862B', bg:'#2A1E0A', size:36, effect:'Yellow', iconSize:'1', iconColor:'Yellow', iconShape:'Circle',   sound:2, volume:300, soundMode:'default', customSound:'' },
     waystone: { show:true, text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300, soundMode:'default', customSound:'', wsHighSound:'', wsLowSound:'' },
+    /* v3.8: 서판(Tablet) 전용 카테고리 — 경로석과 구분되는 보라 계열·육각형 아이콘, 모든 프리셋 기본 표시 ON */
+    tablet:   { show:true, text:'#E3C8FF', border:'#9B6BFF', bg:'#231436', size:34, effect:'Purple', iconSize:'1', iconColor:'Purple', iconShape:'Hexagon',  sound:4, volume:300, soundMode:'default', customSound:'' },
     uncut:    { show:true, text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300, soundMode:'default', customSound:'' },
     unique:   { show:true, text:'#FFA657', border:'#F97316', bg:'#2B1200', size:40, effect:'Orange', iconSize:'0', iconColor:'Orange', iconShape:'Star',     sound:7, volume:300, soundMode:'default', customSound:'' },
     gold:     { show:true, text:'#FFE9A8', border:'#D4AF37', bg:'#2A2200', size:28, effect:'None',   iconSize:'None', iconColor:'Yellow', iconShape:'Circle',   sound:0, volume:0, soundMode:'default', customSound:'' }
@@ -2741,6 +2757,7 @@ function makeState(preset){
     s.junk.showTieredGear = true; /* v3.5: Tier 4/5 unidentified gear protection ON by default from mapping */
     s.cats.currency.size = 38;
     s.cats.waystone.size = 36;
+    s.cats.tablet.size = 36; /* v3.8: 서판은 모든 프리셋에서 기본 표시 ON */
     s.cats.unique.size = 42;
   } else if (preset === 'endgame'){
     s.junk.hideGear = true;
@@ -2751,6 +2768,7 @@ function makeState(preset){
     s.junk.showTieredGear = true; /* v3.5 */
     s.cats.currency.size = 40;
     s.cats.waystone.size = 38;
+    s.cats.tablet.size = 38; /* v3.8: 서판은 모든 프리셋에서 기본 표시 ON */
     s.cats.uncut.size = 30;
     s.cats.unique.size = 45;
     s.cats.gold.size = 22;
@@ -2765,6 +2783,7 @@ function makeState(preset){
     s.cats.gold.show = false;
     s.cats.currency.size = 40;
     s.cats.waystone.size = 38;
+    s.cats.tablet.size = 38; /* v3.8: 서판은 모든 프리셋에서 기본 표시 ON */
     s.cats.uncut.size = 30;
     s.cats.unique.size = 45;
     s.cats.gold.size = 22;
@@ -3050,7 +3069,7 @@ function buildFilter(st){
 
   // ---- ALL HIDE BLOCKS (first match wins -> every Hide above every Show) ----
   var anyHide = cb.hides.length > 0 || uq.low.length > 0 ||
-    !st.cats.top.show || !st.cats.divine.show || !st.cats.currency.show || !st.cats.waystone.show || st.junk.hideLowWaystone ||
+    !st.cats.top.show || !st.cats.divine.show || !st.cats.currency.show || !st.cats.waystone.show || !st.cats.tablet.show || st.junk.hideLowWaystone ||
     !st.cats.uncut.show || !st.cats.unique.show || !st.cats.gold.show ||
     st.junk.hideLowCurrency || st.junk.uberStrict || st.junk.hideGear || st.junk.hideRareGear || st.junk.hideFlask;
   if (anyHide) L.push('# ===== HIDDEN (first match wins) =====');
@@ -3086,6 +3105,11 @@ function buildFilter(st){
   } else if (st.junk.hideLowWaystone){
     pushBlock(L, 'Hide', 'Waystones - Tier 1-13 hidden', ['WaystoneTier <= 13','Class == "Waystones"'], hideActions());
   }
+
+  /* v3.8: Tablets — Rarity Normal Magic Rare only, so a Unique tablet (e.g. Abyss Tablet unique)
+     never matches this Hide and falls through to the Rarity Unique Show blocks above. Independent from Waystones. */
+  c = st.cats.tablet;
+  if (!c.show) pushBlock(L, 'Hide', 'Tablets (hidden by user)', ['Rarity Normal Magic Rare','Class == "Tablet"'], hideActions());
 
   c = st.cats.uncut;
   if (!c.show) pushBlock(L, 'Hide', 'Uncut gems (hidden by user)', ['BaseType == ' + q(UNCUT_GEMS)], hideActions());
@@ -3171,6 +3195,13 @@ function buildFilter(st){
     pushBlock(L, 'Show', 'Unique items', ['Rarity Unique'], styleActions(effCat(st, 'unique', c)));
   }
 
+  // 5b. Tablets (v3.8) — dedicated Tablet card (Class == "Tablet"), fully independent from Waystones.
+  //     Sits BELOW every Rarity Unique block above (first match wins), so unique tablets always keep the
+  //     Unique styling. Also sits ABOVE the per-content "Content ... (Tablet)" blocks, so this card always
+  //     takes priority for the five content tablets (Abyss / Delirium / Ritual / Breach / Expedition).
+  c = st.cats.tablet;
+  if (c.show) pushBlock(L, 'Show', 'Tablets', ['Class == "Tablet"'], styleActions(effCat(st, 'tablet', c)));
+
   // 6. Gold
   c = st.cats.gold;
   if (c.show) pushBlock(L, 'Show', 'Gold piles', ['BaseType == "Gold"'], styleActions(effCat(st, 'gold', c)));
@@ -3206,6 +3237,8 @@ try {
         var id = CATS[i];
         if (saved.cats[id]) for (var k in base.cats[id]) if (saved.cats[id][k] !== undefined) base.cats[id][k] = saved.cats[id][k];
       }
+      /* v3.8: v3.7 저장에는 cat.tablet 이 없다 → 위 공통 병합 루프가 건너뛰므로 makeState(preset)의
+         tablet 기본값(모든 프리셋 표시 ON · 보라 팔레트)이 그대로 채워진다(설정 유실·오류 0). */
       /* v3.6: v3.5 저장에는 cat.divine 이 없다 → 사용자가 꾸민 cat.top 설정을 cat.divine 기본값으로 안전 복사
          (v3.5 에서는 디바인 오브가 top 스타일을 받았으므로 모습 그대로 유지 = 설정 유실 0). */
       if (!saved.cats.divine && saved.cats.top && base.cats.divine){
@@ -4151,6 +4184,11 @@ window.__poe2Filter = {
       if (patch.colorSafe !== undefined) s.colorSafe = !!patch.colorSafe;
       if (patch.contentSize) for (var czk in patch.contentSize){ if (s.contentSize && s.contentSize[czk] !== undefined) s.contentSize[czk] = clampContentSize(patch.contentSize[czk]); }
       if (patch.junk) for (var k in patch.junk) s.junk[k] = !!patch.junk[k];
+      /* v3.8: per-category patch for tests/debug — e.g. {cats:{tablet:{show:false, sound:9}}} */
+      if (patch.cats) for (var pcid in patch.cats){
+        if (!s.cats[pcid] || !patch.cats[pcid]) continue;
+        for (var pck in patch.cats[pcid]) if (patch.cats[pcid][pck] !== undefined) s.cats[pcid][pck] = patch.cats[pcid][pck];
+      }
       if (patch.craftBaseScope !== undefined) s.craftBaseScope = sanitizeCraftScope(patch.craftBaseScope);
       if (patch.price){
         if (patch.price.enabled !== undefined) s.price.enabled = !!patch.price.enabled;
