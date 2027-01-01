@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#0a0d14">
-<!-- Looda POE2 Loot Filter builder: v3.8 (dedicated Tablet category, Class == "Tablet") -->
+<!-- Looda POE2 Loot Filter builder: v3.9 (NeverSink partial BaseType for Uncut gems + Lv.18 / Lv.5 support protection, dedicated Trial token card) -->
 <link rel="canonical" href="https://loodatools.com/poe2-loot-filter/">
 <link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-loot-filter/">
 <link rel="alternate" hreflang="en" href="https://loodatools.com/poe2-loot-filter/?lang=en">
@@ -106,7 +106,7 @@
           "name": "FilterBlade(네버싱크)와 무엇이 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 8분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다."
+            "text": "FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 9분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 전식 토큰, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다."
           }
         },
         {
@@ -735,7 +735,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <button type="button" class="preset preset-uber" data-preset="uber" aria-pressed="false">
         <span class="p-ico" aria-hidden="true">🔥</span>
         <span class="p-name" data-i18n="pre-uber-name">🔥 초고수/7단계 엄격 컷</span>
-        <span class="p-desc" data-i18n="pre-uber-desc">골드·언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 시세 컷 기본값: 금테 10 div · 고급 3 div · 보통 0.75 div · 숨김 0.075 div(기본 꺼짐).</span>
+        <span class="p-desc" data-i18n="pre-uber-desc">골드·1~4렙 언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 시세 컷 기본값: 금테 10 div · 고급 3 div · 보통 0.75 div · 숨김 0.075 div(기본 꺼짐).</span>
       </button>
     </div>
     <p class="dl-note" style="margin-top:10px" data-i18n-html="dl-campaign">액트 1~2·3~4·5~6 캠페인 구간별 추천 필터(플라스크 표시·퀄리티/소켓 강조·흰색 장비 숨김)를 미리 보고 바로 내려받으려면 <a href="/poe2-loot-filter/campaign/">POE2 캠페인 루팅 필터</a>.</p>
@@ -865,7 +865,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
         <label class="jc-label"><input type="checkbox" data-junk="hideLowUnique"><span><b data-i18n="j-unique">저가 유니크 숨김 (베이스 단위 · 안전)</b><span data-i18n="j-unique-d">유니크 시세표에서 베이스별 최고가가 위 시세 컷의 「숨김 컷」보다 싼 베이스만 숨깁니다. 베이스 단위라 같은 베이스의 고가 유니크가 있으면 함께 표시됨 · 미확인 베이스는 항상 보호. 컷 이상인 고가 가능 베이스는 금테로 강조하고, 모든 프리셋에서 기본 꺼짐입니다(캠페인 사용 불가).</span></span></label>
         <p class="ju-info" data-unique-info role="status" aria-live="polite"></p>
       </div>
-      <label class="junk-item junk-uber"><input type="checkbox" data-junk="uberStrict"><span><b data-i18n="j-uber">초고수 컷 — 언컷 보조 젬·저가 일반 커런시 숨김</b><span data-i18n="j-uber-d">Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.</span></span></label>
+      <label class="junk-item junk-uber"><input type="checkbox" data-junk="uberStrict"><span><b data-i18n="j-uber">초고수 컷 — 1~4렙 언컷 보조 젬·저가 일반 커런시 숨김</b><span data-i18n="j-uber-d">1~4렙 Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.</span></span></label>
     </div>
   </section>
 
@@ -993,7 +993,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
           <tr><th scope="row" data-i18n="cmp-r1-k">UI 언어</th><td class="this" data-i18n="cmp-r1-a">완전 한국어(버튼·설명·프리셋) + 한·영 토글</td><td data-i18n="cmp-r1-b">영문 전용</td><td data-i18n="cmp-r1-c">한국어(편집기마다 번역 편차)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r2-k">첫 필터까지</th><td class="this" data-i18n="cmp-r2-a">프리셋 1번 클릭 → 다운로드, 약 10초</td><td data-i18n="cmp-r2-b">엄격도 선택 → Customize → Export 등 수 분</td><td data-i18n="cmp-r2-c">네버싱크 파일 가져오기 → 규칙 편집, 수 분</td></tr>
           <tr><th scope="row" data-i18n="cmp-r3-k">화면·로딩</th><td class="this" data-i18n="cmp-r3-a">바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩</td><td data-i18n="cmp-r3-b">편집 화면·로드 시뮬레이터 등 다단계 무거운 UI</td><td data-i18n="cmp-r3-c">대부분 정적 HTML 한 페이지</td></tr>
-          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 8분류(디바인 오브·서판 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
+          <tr><th scope="row" data-i18n="cmp-r4-k">커스텀 범위</th><td class="this" data-i18n="cmp-r4-a">핵심 9분류(디바인 오브·서판·전식 토큰 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드</td><td data-i18n="cmp-r4-b">전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡</td><td data-i18n="cmp-r4-c">가져온 필터의 규칙 단위 편집</td></tr>
           <tr><th scope="row" data-i18n="cmp-r5-k">회원가입·계정</th><td class="this" data-i18n="cmp-r5-a">불필요(브라우저 localStorage에만 저장)</td><td data-i18n="cmp-r5-b">저장·동기화에 계정/로그인 필요</td><td data-i18n="cmp-r5-c">편집기마다 다름(로그인 저장 있는 곳도 있음)</td></tr>
           <tr><th scope="row" data-i18n="cmp-r6-k">모바일</th><td class="this" data-i18n="cmp-r6-a">지원 — 같은 화면에서 탭으로 편집</td><td data-i18n="cmp-r6-b">데스크톱 권장</td><td data-i18n="cmp-r6-c">지원 편차</td></tr>
           <tr><th scope="row" data-i18n="cmp-r7-k">1.0 문법 검증</th><td class="this" data-i18n="cmp-r7-a">공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수</td><td data-i18n="cmp-r7-b">1.0 대응(방대한 룰셋, 작성자 업데이트)</td><td data-i18n="cmp-r7-c">작성자 관리에 따라 구버전 클래스 위험</td></tr>
@@ -1008,7 +1008,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
     <h2 id="res-h" data-i18n="res-h">인기 필터, 어디가 불편했나 — 조사해서 바꾼 것</h2>
     <p class="sub" data-i18n="res-sub">2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.</p>
     <ul class="res">
-      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 8개 카테고리 카드 한 화면으로 정리했습니다.</li>
+      <li data-i18n-html="res1"><b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 9개 카테고리 카드 한 화면으로 정리했습니다.</li>
       <li data-i18n-html="res2"><b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.</li>
       <li data-i18n-html="res3"><b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.</li>
       <li data-i18n-html="res4"><b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 공식 허용 범위(1~45)를 벗어나면 거부됩니다. → 이 툴은 공식 문서와 NeverSink 1.0.3b로 확인한 1.0 기준 목록만 출력하고, 프리셋 4종 전부를 자동 파서로 검수했습니다.</li>
@@ -1105,7 +1105,7 @@ Show # Gold piles
     <p class="sub" data-i18n="faq-sub">한국어 클라이언트, 설치 경로, 오류 대처, FilterBlade 비교까지 한 번에 정리했습니다.</p>
     <div class="faq-item"><h3 data-i18n="q1">POE2 루팅 필터 생성기는 무료인가요?</h3><p data-i18n-html="a1">네. 무료이고 회원가입도 없습니다. 설정과 <code>.filter</code> 파일 생성은 브라우저 안에서만 이뤄집니다. 페이지에는 방문 통계용 GA4와 광고용 Google AdSense 스크립트가 있으며, 고른 설정과 파일 내용은 서버로 보내지 않습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q2">한국어(카카오게임즈) 클라이언트에서도 작동하나요?</h3><p data-i18n-html="a2">네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.</p></div>
-    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 8분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
+    <div class="faq-item"><h3 data-i18n="q3">FilterBlade(네버싱크)와 무엇이 다른가요?</h3><p data-i18n="a3">FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 9분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 전식 토큰, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q4">필터 파일(.filter)은 어디에 넣나요?</h3><p data-i18n-html="a4">PC 기준 <code>내 문서\My Games\Path of Exile 2\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\Documents\My Games\Path of Exile 2\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.</p></div>
     <div class="faq-item"><h3 data-i18n="q5">게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?</h3><p data-i18n="a5">이 생성기의 파일은 PoE 2 1.0 공식 문법과 네버싱크 1.0.3b 클래스·베이스 목록만 출력하므로 오류가 나지 않도록 설계했습니다. 다른 필터에서 오류가 난다면 구버전 클래스(예: Currency, Shields)나 1.0에서 사라진 BaseType이 원인입니다. 오류 메시지의 줄 번호를 확인하고 최신 필터로 교체하세요.</p></div>
     <div class="faq-item"><h3 data-i18n="q6">빛기둥·미니맵 아이콘·효과음은 어떻게 바뀌나요?</h3><p data-i18n="a6">카테고리마다 빛기둥(PlayEffect) 색 11종 중 선택, 미니맵 아이콘(크기 0~2, 색 11종, 모양 12종), 효과음은 기본 1~16번 또는 내 PC의 커스텀 파일(.mp3/.wav/.ogg → CustomAlertSound "파일명" 볼륨) 중에서 고르면 생성되는 .filter 파일에 그대로 기록됩니다. 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤이고, 커스텀 파일 미리듣기는 파일 선택으로 고른 로컬 파일만 브라우저 안에서 재생하며 업로드하지 않습니다. 커스텀 사운드 파일은 Looda_POE2_Filter.filter와 같은 폴더에 두어야 게임에서 재생됩니다.</p></div>
@@ -1226,8 +1226,11 @@ window.PAGE_I18N = {
     /* ---- v3.8: 서판(Tablet) 전용 카드 ---- */
     'cat.tablet.name': '서판 (태블릿)',
     'cat.tablet.desc': '서판(Class Tablet) 전용 카드 — 경로석과 독립. 심연·환영·의식·균열·탐험 서판도 여기서 일괄 적용하며, 고유 서판은 「고유」 카드가 먼저 보호합니다.',
+    /* ---- v3.9: 전식(시련 입장) 토큰 전용 카드 ---- */
+    'cat.trial.name': '전식 토큰 (시련 입장권)',
+    'cat.trial.desc': '세케마의 시련 「진 바리야(Djinn Barya)」·특수 바리야 4종과 혼돈의 사원 「새겨진 결전(Inscribed Ultimatum)」 전용 카드 — 모든 Hide보다 위의 우선 보호 블록이라 다른 숨김 설정에 절대 걸리지 않습니다.',
     'cat.uncut.name': '언컷 젬',
-    'cat.uncut.desc': '언컷 스킬·서포트·스피릿 젬 · 19·20렙 언컷 스킬·정신력 젬은 자동 보호·강조',
+    'cat.uncut.desc': '언컷 스킬·서포트·스피릿 젬 · 18·19·20렙 언컷 스킬·정신력 젬과 5렙 언컷 보조 젬은 자동 보호·강조',
     'cat.unique.name': '고유 (유니크)',
     'cat.unique.desc': '고유 등급 아이템 (Rarity Unique)',
     'cat.gold.name': '골드',
@@ -1236,6 +1239,7 @@ window.PAGE_I18N = {
     'pv.currency': '엑잘티드 오브',
     'pv.waystone': '웨이스톤 T15',
     'pv.tablet': '선구자 서판',
+    'pv.trial': '진 바리야',
     'pv.uncut': '언컷 스킬 젬',
     'pv.unique': '고유 아이템',
     'pv.gold': '골드',
@@ -1246,7 +1250,7 @@ window.PAGE_I18N = {
     'sound-note': '※ 기본 효과음 미리듣기는 브라우저가 합성한 참고용 톤입니다. 커스텀 사운드는 파일명과 볼륨을 CustomAlertSound로 기록하며, 미리듣기는 [파일 선택]으로 고른 로컬 파일만 브라우저 안에서 재생합니다(업로드 없음).',
 
     'junk-h': '4. 잡템 숨기기 · 고급 설정',
-    'junk-sub': '캠페인에서는 숨김을 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 4~5등급 미확인 장비 보호는 매핑·엔드게임·초고수에서 기본으로 켜지고, 제작용 베이스는 모든 프리셋에서 기본 꺼짐입니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다. 19·20렙 언컷 스킬·정신력 젬은 언컷 젬을 꺼도 항상 자동 보호·강조됩니다.',
+    'junk-sub': '캠페인에서는 숨김을 꺼 두고, 매핑부터 하나씩 켜는 것을 권합니다. 4~5등급 미확인 장비 보호는 매핑·엔드게임·초고수에서 기본으로 켜지고, 제작용 베이스는 모든 프리셋에서 기본 꺼짐입니다. 켠 항목은 모두 검증된 PoE 2 1.0 클래스·조건만 사용합니다. 18·19·20렙 언컷 스킬·정신력 젬과 5렙 언컷 보조 젬은 언컷 젬을 꺼도 항상 자동 보호·강조됩니다.',
     'j-gear': '잡템 숨기기 — 일반·매직 장비',
     'j-gear-d': 'Normal·Magic 등급 장비(무기·방어구·장신구)를 숨깁니다.',
     'j-rare': '레어 장비도 숨기기',
@@ -1280,7 +1284,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI 언어', 'cmp-r1-a': '완전 한국어(버튼·설명·프리셋) + 한·영 토글', 'cmp-r1-b': '영문 전용', 'cmp-r1-c': '한국어(편집기마다 번역 편차)',
     'cmp-r2-k': '첫 필터까지', 'cmp-r2-a': '프리셋 1번 클릭 → 다운로드, 약 10초', 'cmp-r2-b': '엄격도 선택 → Customize → Export 등 수 분', 'cmp-r2-c': '네버싱크 파일 가져오기 → 규칙 편집, 수 분',
     'cmp-r3-k': '화면·로딩', 'cmp-r3-a': '바닐라 HTML/CSS/JS, 외부 라이브러리 0, 즉시 로딩', 'cmp-r3-b': '편집 화면·로드 시뮬레이터 등 다단계 무거운 UI', 'cmp-r3-c': '대부분 정적 HTML 한 페이지',
-    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 8분류(디바인 오브·서판 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
+    'cmp-r4-k': '커스텀 범위', 'cmp-r4-a': '핵심 9분류(디바인 오브·서판·전식 토큰 별도 카드 포함) + 잡템 숨김 + 콘텐츠별 색 분리·색약 모드: 색 3종·크기·빛기둥·아이콘·기본/커스텀 사운드·경로석 2단 사운드', 'cmp-r4-b': '전체 규칙·등급·커스텀 사운드 — 강력하지만 복잡', 'cmp-r4-c': '가져온 필터의 규칙 단위 편집',
     'cmp-r5-k': '회원가입·계정', 'cmp-r5-a': '불필요(브라우저 localStorage에만 저장)', 'cmp-r5-b': '저장·동기화에 계정/로그인 필요', 'cmp-r5-c': '편집기마다 다름(로그인 저장 있는 곳도 있음)',
     'cmp-r6-k': '모바일', 'cmp-r6-a': '지원 — 같은 화면에서 탭으로 편집', 'cmp-r6-b': '데스크톱 권장', 'cmp-r6-c': '지원 편차',
     'cmp-r7-k': '1.0 문법 검증', 'cmp-r7-a': '공식 문서 + NeverSink 1.0.3b 목록 대조, 전수 자동 파서 검수', 'cmp-r7-b': '1.0 대응(방대한 룰셋, 작성자 업데이트)', 'cmp-r7-c': '작성자 관리에 따라 구버전 클래스 위험',
@@ -1289,7 +1293,7 @@ window.PAGE_I18N = {
 
     'res-h': '인기 필터, 어디가 불편했나 — 조사해서 바꾼 것',
     'res-sub': '2026-12-17 조사 기준: NeverSink 공식 설문, 인벤 POE2 게시판·디시 POE2 갤러리, 티스토리 적용 가이드, PoE2Loot·poe2lootfilters·POE2GG 안내.',
-    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 8개 카테고리 카드 한 화면으로 정리했습니다.',
+    'res1': '<b>FilterBlade의 영문 UI·과다한 메뉴:</b> 네버싱크 본인이 2024년 공개 설문에서 "customizer 탭이 찾기 어렵다"가 가장 많은 선택을 받았습니다. → 이 툴은 9개 카테고리 카드 한 화면으로 정리했습니다.',
     'res2': '<b>메모장으로 필터 코드를 직접 고치다 3시간을 쓴 사례:</b> 사운드 하나 바꾸려다 색까지 깨졌다는 국내 가이드가 있을 정도입니다. → 이 툴은 색 상자·슬라이더·실시간 드롭 미리보기로 끝냅니다.',
     'res3': '<b>사운드 변경의 높은 진입장벽:</b> FilterBlade에서 사운드 하나 바꾸려면 계정·Export 단계를 거쳐야 합니다. → 이 툴은 기본 효과음(1~16)·커스텀 사운드 파일명(CustomAlertSound)·볼륨 선택과 미리듣기 버튼, 즉시 다운로드로 끝냅니다.',
     'res4': '<b>PoE 2 1.0 문법 변경으로 구버전 필터 로드 실패:</b> 1.0에서 <code>Shields</code>가 Tower Shields·Crest Shields·Targes로 쪼개지고 <code>Currency</code>가 <code>Stackable Currency</code>로 바뀌었으며 <code>SetFontSize</code>는 공식 허용 범위(1~45)를 벗어나면 거부됩니다. → 이 툴은 공식 문서와 NeverSink 1.0.3b로 확인한 1.0 기준 목록만 출력하고, 프리셋 4종 전부를 자동 파서로 검수했습니다.',
@@ -1311,7 +1315,7 @@ window.PAGE_I18N = {
     'q2': '한국어(카카오게임즈) 클라이언트에서도 작동하나요?',
     'a2': '네. PoE 2 필터 엔진은 클라이언트 언어와 무관하게 영문 내부 이름(Class, BaseType, Rarity)으로 아이템을 판별합니다. 이 생성기는 UI는 한국어로, 파일 안 구문은 공식 영문으로 출력하므로 카카오게임즈 한국어 클라이언트에서도 화면에 한국어 아이템 이름이 그대로 표시됩니다.',
     'q3': 'FilterBlade(네버싱크)와 무엇이 다른가요?',
-    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 8분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
+    'a3': 'FilterBlade는 방대한 규칙과 시세 기반 등급을 직접 다룰 수 있는 강력한 도구이지만 영문 UI에 메뉴가 많아 처음 쓰는 사람이 어려워합니다. 이 생성기는 핵심 9분류(최상위 커런시, 디바인 오브, 일반 커런시, 웨이스트, 서판, 전식 토큰, 언컷 젬, 고유, 골드)와 잡템 숨김만 남겨, 프리셋 1번 클릭과 몇 가지 색·소리 조정으로 10초 안에 .filter 파일을 받도록 했습니다.',
     'q4': '필터 파일(.filter)은 어디에 넣나요?',
     'a4': 'PC 기준 <code>내 문서\\My Games\\Path of Exile 2\\</code> 폴더에 <code>Looda_POE2_Filter.filter</code>를 넣습니다. 윈도우 원드라이브로 문서가 옮겨졌다면 <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>일 수 있으니, 게임에서 ESC → 설정 → 게임 → 아이템 필터 오른쪽의 폴더 아이콘을 눌러 열린 폴더에 넣는 것이 가장 정확합니다.',
     'q5': "게임에서 'Failed to load item filter' 오류가 나면 어떻게 하나요?",
@@ -1327,7 +1331,7 @@ window.PAGE_I18N = {
 
     'chip5': '콘텐츠별 색 분리 · 색약 모드',
     'pre-uber-name': '🔥 초고수/7단계 엄격 컷',
-    'pre-uber-desc': '골드·언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 고유·최상위 화폐·상위 경로석만 크게 강조.',
+    'pre-uber-desc': '골드·1~4렙 언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 고유·최상위 화폐·상위 경로석만 크게 강조.',
     'cnt-h': '콘텐츠별 색 분리 · 색약 모드 (Color-safe)',
     'cnt-sub': '콘텐츠마다 드롭 라벨 색을 나누고, 색약 모드로는 빨강·초록·주황을 노랑·파랑·흰색·검정(고대비) 팔레트로 한 번에 바꿉니다. 두 토글 모두 .filter 블록과 위 미리보기에 함께 반영됩니다.',
     'cnt-toggle': '콘텐츠별 색 분리',
@@ -1352,8 +1356,8 @@ window.PAGE_I18N = {
     'ws-high-lbl': '14티어 이상 경로석 → 파일명',
     'ws-low-lbl': '1~13티어 경로석 → 파일명',
     'ws-snd-note': '예: 고티어 5highmaps.mp3 · 일반 4maps.mp3. 비워 두면 위 사운드 설정을 그대로 쓰고, 파일은 .filter와 같은 폴더에 넣어야 게임에서 재생됩니다.',
-    'j-uber': '초고수 컷 — 언컷 보조 젬·저가 일반 커런시 숨김',
-    'j-uber-d': 'Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.',
+    'j-uber': '초고수 컷 — 1~4렙 언컷 보조 젬·저가 일반 커런시 숨김',
+    'j-uber-d': '1~4렙 Uncut Support Gem과 엑잘티드·바알·제왕·연금술·장인의 오브, 상위 제왕·상위 쥬얼러의 오브 등 저가 일반 커런시를 숨깁니다. 켜면 위 4개 숨김 항목이 함께 켜집니다.',
     'q10': '콘텐츠별 색 분리와 색약(Color-safe) 모드는 어떻게 쓰나요?',
     'a10': '콘텐츠별 색 분리를 켜면 심연(초록)·환영(흰색)·의식(빨강)·균열(보라)·탐험(파랑)·혈통 젬(주황) 드롭을 색으로 나눠 <code>.filter</code> 블록과 미리보기에 함께 반영합니다. 1.0.1 게임 데이터에서 확인한 클래스·베이스 이름만 쓰며, 등급(고급·보통·저급)은 드롭 레벨·계열 기준입니다. 색약 모드를 켜면 빨강·초록·주황 대신 노랑·파랑·흰색·검정(고대비) 팔레트로 <code>.filter</code>와 미리보기 색이 한 번에 바뀝니다.',
     'eat-tag': '운영 정보',
@@ -1457,7 +1461,7 @@ window.PAGE_I18N = {
     'cmp-note': '정직하게: FilterBlade는 방대한 룰셋을 직접 다루는 데 강합니다. 이 생성기는 "처음 필터를 쓰는 사람"이 10초 안에 자기만의 필터를 얻도록 핵심만 담았고, 3시간마다 갱신되는 시세 컷(최상급 금테·고급·보통·숨김)으로 싼템은 내려가고 비싼템은 크게 보입니다. 세밀한 룰 편집이 필요하면 네버싱크 필터를 공식 홈페이지에서 팔로우해 병행하세요.',
     'pre-mapping-desc': '일반·매직 잡템을 숨기고 웨이스트·고급 커런시·퀄리티/홈 장비를 강조. 시세 컷 기본값: 금테 2 div · 고급 0.5 div · 보통 0.075 div · 숨김 0.015 div(기본 꺼짐).',
     'pre-endgame-desc': '저가 커런시·잡레어·14티어 미만 웨이스트를 숨기고 디바인·엑잘티드·최상위 웨이스트·고유만 크게 강조. 시세 컷 기본값: 금테 4 div · 고급 1 div · 보통 0.22 div · 숨김 0.04 div(기본 꺼짐).',
-    'pre-uber-desc': '골드·언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 시세 컷 기본값: 금테 10 div · 고급 3 div · 보통 0.75 div · 숨김 0.075 div(기본 꺼짐).',
+    'pre-uber-desc': '골드·1~4렙 언컷 보조 젬·엑잘/바알/제왕 등 저가 커런시·일반/레어 잡템·14티어 미만 경로석까지 숨겨 화면을 최소화합니다. 시세 컷 기본값: 금테 10 div · 고급 3 div · 보통 0.75 div · 숨김 0.075 div(기본 꺼짐).',
     'pre-campaign-desc': '기본 골드·스킬젬·저티어 커런시까지 전부 표시. 아무것도 숨기지 않아 처음 시작할 때 안전합니다. 시세 컷 기본값: 금테 1 div · 고급 0.15 div · 보통 0.03 div · 숨김 불가.',
     /* ---- v3.5: Tier 4/5 unidentified gear + crafting bases ---- */
     'j-tier': '4~5등급 미확인 장비 보호·강조',
@@ -1586,8 +1590,11 @@ window.PAGE_I18N = {
     /* ---- v3.8: dedicated Tablet card ---- */
     'cat.tablet.name': 'Tablets',
     'cat.tablet.desc': 'Dedicated Tablet card (Class Tablet) — fully independent from Waystones. Abyss, Delirium, Ritual, Breach and Expedition Tablets are all styled here; unique Tablets are protected by the Unique card first.',
+    /* ---- v3.9: dedicated Trial key card ---- */
+    'cat.trial.name': 'Trial tokens',
+    'cat.trial.desc': 'Dedicated card for Trial of the Sekhemas keys (Djinn Barya and the four Test of ... Barya) and Trial of Chaos keys (Inscribed Ultimatum). A priority Show block above every Hide rule, so no hide option can ever hide them.',
     'cat.uncut.name': 'Uncut gems',
-    'cat.uncut.desc': 'Uncut Skill, Support and Spirit Gems · Lv.19-20 Uncut Skill & Spirit Gems are always protected & highlighted',
+    'cat.uncut.desc': 'Uncut Skill, Support and Spirit Gems · Lv.18-20 Uncut Skill & Spirit Gems and Lv.5 Uncut Support Gems are always protected & highlighted',
     'cat.unique.name': 'Unique items',
     'cat.unique.desc': 'Unique-rarity items (Rarity Unique)',
     'cat.gold.name': 'Gold',
@@ -1596,6 +1603,7 @@ window.PAGE_I18N = {
     'pv.currency': 'Exalted Orb',
     'pv.waystone': 'Waystone T15',
     'pv.tablet': 'Precursor Tablet',
+    'pv.trial': 'Djinn Barya',
     'pv.uncut': 'Uncut Skill Gem',
     'pv.unique': 'Unique Item',
     'pv.gold': 'Gold',
@@ -1606,7 +1614,7 @@ window.PAGE_I18N = {
     'sound-note': 'Note: built-in Preview plays a reference tone synthesised by your browser. Custom sounds record the file name and volume as CustomAlertSound; Preview plays only the local file you chose, inside your browser (no upload).',
 
     'junk-h': '4. Junk filter · advanced',
-    'junk-sub': 'Leave the hides off during the campaign and switch them on one by one from mapping onward. Tier 4/5 unidentified gear protection is on by default in Mapping, Endgame and Ultra-strict; crafting bases are off by default in every preset. Every option uses verified PoE 2 1.0 classes and conditions only. Lv.19-20 Uncut Skill & Spirit Gems stay automatically protected and highlighted even when Uncut gems is off.',
+    'junk-sub': 'Leave the hides off during the campaign and switch them on one by one from mapping onward. Tier 4/5 unidentified gear protection is on by default in Mapping, Endgame and Ultra-strict; crafting bases are off by default in every preset. Every option uses verified PoE 2 1.0 classes and conditions only. Lv.18-20 Uncut Skill & Spirit Gems and Lv.5 Uncut Support Gems stay automatically protected and highlighted even when Uncut gems is off.',
     'j-gear': 'Hide junk — Normal & Magic gear',
     'j-gear-d': 'Hides Normal and Magic equipment (weapons, armour, jewellery).',
     'j-rare': 'Also hide Rare gear',
@@ -1640,7 +1648,7 @@ window.PAGE_I18N = {
     'cmp-r1-k': 'UI language', 'cmp-r1-a': 'Korean-first UI (buttons, docs, presets) plus EN toggle', 'cmp-r1-b': 'English only', 'cmp-r1-c': 'Korean (translation quality varies)',
     'cmp-r2-k': 'Time to first filter', 'cmp-r2-a': 'One preset click → download, about 10 seconds', 'cmp-r2-b': 'Strictness → Customize → Export, several minutes', 'cmp-r2-c': 'Import NeverSink → edit rules, several minutes',
     'cmp-r3-k': 'Weight & loading', 'cmp-r3-a': 'Vanilla HTML/CSS/JS, zero external libraries, instant load', 'cmp-r3-b': 'Multi-screen heavy UI (customizer, loot simulator)', 'cmp-r3-c': 'Mostly static single-page HTML',
-    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '8 core categories (Divine Orb and Tablets have their own cards) + junk hiding + per-content colours & Color-safe: 3 colours, size, beam, icon, built-in or custom sound, two-tier Waystone sounds', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
+    'cmp-r4-k': 'Customisation scope', 'cmp-r4-a': '9 core categories (Divine Orb, Tablets and Trial tokens have their own cards) + junk hiding + per-content colours & Color-safe: 3 colours, size, beam, icon, built-in or custom sound, two-tier Waystone sounds', 'cmp-r4-b': 'Every rule, tier and custom sound — powerful but complex', 'cmp-r4-c': 'Rule-level editing of an imported filter',
     'cmp-r5-k': 'Account needed', 'cmp-r5-a': 'No — settings stay in browser localStorage', 'cmp-r5-b': 'Account / login required to save and sync', 'cmp-r5-c': 'Varies (some require login to save)',
     'cmp-r6-k': 'Mobile', 'cmp-r6-a': 'Yes — edit by tap in the same screen', 'cmp-r6-b': 'Desktop recommended', 'cmp-r6-c': 'Varies',
     'cmp-r7-k': '1.0 grammar validation', 'cmp-r7-a': 'Matches official docs + NeverSink 1.0.3b lists; full automated parser check', 'cmp-r7-b': '1.0 ready (huge rule set maintained by the author)', 'cmp-r7-c': 'Risk of outdated class names depending on the maintainer',
@@ -1649,7 +1657,7 @@ window.PAGE_I18N = {
 
     'res-h': 'What is painful in popular filters — and what we changed',
     'res-sub': 'Research as of 2026-12-17: NeverSink\'s own public poll, Inven PoE 2 board, DCinside PoE 2 gallery, Korean Tistory install guides, PoE2Loot, poe2lootfilters and POE2GG guides.',
-    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with eight category cards.',
+    'res1': '<b>FilterBlade\'s English UI and menu overload:</b> in NeverSink\'s own 2024 poll, "the customizer tab is hard to navigate" received the most votes. → This tool puts everything on one screen with nine category cards.',
     'res2': '<b>Editing filter code by hand in Notepad for three hours:</b> a Korean guide describes breaking colours just trying to change one sound. → Here you use colour pickers, sliders and a live drop preview.',
     'res3': '<b>High friction for sound changes:</b> changing one sound in FilterBlade means an account and Export steps. → Here you pick a built-in sound 1-16 or a custom sound file (CustomAlertSound), set volume, preview it and download instantly.',
     'res4': '<b>Old filters failing after the 1.0 syntax change:</b> in 1.0, Shields split into Tower Shields, Crest Shields and Targes, Currency became Stackable Currency, and SetFontSize outside the official range (1-45) is rejected. → This tool emits only 1.0 names verified against the official docs and NeverSink 1.0.3b, and all four presets are checked by an automated parser.',
@@ -1671,7 +1679,7 @@ window.PAGE_I18N = {
     'q2': 'Does it work on the Korean (Kakao Games) client?',
     'a2': 'Yes. The PoE 2 filter engine matches items by English internal names (Class, BaseType, Rarity) regardless of client language. The UI is Korean while the file syntax stays official English, so Korean item names are still shown on screen in the Kakao Games client.',
     'q3': 'How is this different from FilterBlade (NeverSink)?',
-    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only eight core categories (top currency, Divine Orb, regular currency, Waystones, Tablets, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
+    'a3': 'FilterBlade is a powerful tool for editing a huge rule set with economy-driven tiers, but its English UI and many menus overwhelm first-time users. This generator keeps only nine core categories (top currency, Divine Orb, regular currency, Waystones, Tablets, Trial tokens, uncut gems, uniques, gold) plus junk hiding, so one preset click and a few colour or sound tweaks give you a .filter file in 10 seconds.',
     'q4': 'Where do I put the .filter file?',
     'a4': 'On PC, put Looda_POE2_Filter.filter into <code>Documents\\My Games\\Path of Exile 2\\</code>. If OneDrive moved your Documents, it may be <code>OneDrive\\Documents\\My Games\\Path of Exile 2\\</code>; the surest way is to click the folder icon next to Item Filter in ESC → Options → Game and drop the file into the folder that opens.',
     'q5': 'What if the game says "Failed to load item filter"?',
@@ -1687,7 +1695,7 @@ window.PAGE_I18N = {
 
     'chip5': 'Per-content colours · Color-safe',
     'pre-uber-name': '🔥 Ultra-strict / Tier 7',
-    'pre-uber-desc': 'Hides gold, Uncut Support Gems, cheap regular currency (Exalted, Vaal, Regal…), junk Normal/Magic/Rare gear and Waystones below Tier 14. Only Uniques, top currency and high Waystones stay large.',
+    'pre-uber-desc': 'Hides gold, Lv.1-4 Uncut Support Gems (Lv.5 stays protected), cheap regular currency (Exalted, Vaal, Regal…), junk Normal/Magic/Rare gear and Waystones below Tier 14. Only Uniques, top currency and high Waystones stay large.',
     'cnt-h': 'Per-content colours · Color-safe mode',
     'cnt-sub': 'Gives each content type its own drop label colour and lets Color-safe swap red, green and orange for a yellow / blue / white / black high-contrast palette in one click. Both toggles change the .filter blocks and the live preview together.',
     'cnt-toggle': 'Per-content colours',
@@ -1712,8 +1720,8 @@ window.PAGE_I18N = {
     'ws-high-lbl': 'Waystone Tier 14+ → file name',
     'ws-low-lbl': 'Waystone Tier 1–13 → file name',
     'ws-snd-note': 'e.g. High 5highmaps.mp3 · Low 4maps.mp3. Leave blank to use the sound setting above; files must sit in the same folder as the .filter.',
-    'j-uber': 'Ultra-strict cut — hide Uncut Support Gems & cheap regular currency',
-    'j-uber-d': 'Hides Uncut Support Gem and Exalted / Vaal / Regal / Orb of Alchemy / Artificer\'s Orb, Greater Regal Orb / Greater Jeweller\'s Orb and other cheap regular currency. Turning this on also ticks the four hide options above.',
+    'j-uber': 'Ultra-strict cut — hide Lv.1-4 Uncut Support Gems & cheap regular currency',
+    'j-uber-d': 'Hides Lv.1-4 Uncut Support Gems (Lv.5 is always protected) and Exalted / Vaal / Regal / Orb of Alchemy / Artificer\'s Orb, Greater Regal Orb / Greater Jeweller\'s Orb and other cheap regular currency. Turning this on also ticks the four hide options above.',
     'q10': 'How do per-content colours and Color-safe mode work?',
     'a10': 'With per-content colours on, drops are coloured by content — Abyss (green), Delirium (white), Ritual (red), Breach (purple), Expedition (blue), Lineage gems (orange) — in both the <code>.filter</code> blocks and the preview. Only classes and base names verified from 1.0.1 game data are used, and tiers (High / Mid / Low) follow drop level and item family. Color-safe mode swaps red, green and orange for a yellow / blue / white / black high-contrast palette in the <code>.filter</code> and the preview at once.',
     'eat-tag': 'About this tool',
@@ -1818,7 +1826,7 @@ window.PAGE_I18N = {
     'pre-campaign-desc': 'Shows everything, including gold, uncut gems and low-tier currency. Nothing is hidden, so it is safe for a first character. Price cuts: gold 1 div · high 0.15 div · mid 0.03 div · hiding unavailable.',
     'pre-mapping-desc': 'Hides Normal and Magic gear clutter and highlights Waystones, higher currency and quality / socket gear. Price cuts: gold 2 div · high 0.5 div · mid 0.075 div · hide 0.015 div (off by default).',
     'pre-endgame-desc': 'Hides low-value currency, junk rares and Waystones below Tier 14; only Divine, Exalted, top Waystones and Uniques stay large. Price cuts: gold 4 div · high 1 div · mid 0.22 div · hide 0.04 div (off by default).',
-    'pre-uber-desc': 'Hides gold, Uncut Support Gems, cheap regular currency (Exalted, Vaal, Regal…), junk Normal/Magic/Rare gear and Waystones below Tier 14. Price cuts: gold 10 div · high 3 div · mid 0.75 div · hide 0.075 div (off by default).',
+    'pre-uber-desc': 'Hides gold, Lv.1-4 Uncut Support Gems (Lv.5 stays protected), cheap regular currency (Exalted, Vaal, Regal…), junk Normal/Magic/Rare gear and Waystones below Tier 14. Price cuts: gold 10 div · high 3 div · mid 0.75 div · hide 0.075 div (off by default).',
     /* ---- v3.5: Tier 4/5 unidentified gear + crafting bases ---- */
     'j-tier': 'Protect & highlight Tier 4/5 unidentified gear',
     'j-tier-d': 'Shows unidentified Rare and Magic gear of Tier 4-5 ahead of the junk-gear hide rules. UnidentifiedItemTier only matches unidentified drops — it does nothing for items that are already identified.',
@@ -2187,6 +2195,16 @@ var UNCUT_GEMS = ['Uncut Skill Gem','Uncut Support Gem','Uncut Spirit Gem'];
 var UNCUT_LEVEL_BASES = ['Uncut Skill Gem','Uncut Spirit Gem'];
 /* v3.7: hideFlask option — Life/Mana Flasks (Normal/Magic, Quality < 10 only; uniques and Quality 10%+ stay visible) */
 var FLASK_CLASSES = ['Life Flasks','Mana Flasks'];
+/* v3.9: 전식(시련 입장) 토큰 — PoE2DB 1.0 / NeverSink PoE2 1.0.3b 확인값.
+   세케마의 시련: Djinn Barya · Test of Cunning/Strength/Time/Will Barya (Class Trial Coins)
+   혼돈의 사원: Inscribed Ultimatum (Class Inscribed Ultimatum)
+   NeverSink 1.0.3b 도 Class 없이 `BaseType == "Djinn Barya"` / `BaseType == "Inscribed Ultimatum"` 로만 판별한다. */
+var TRIAL_TOKEN_BASES = ['Djinn Barya','Inscribed Ultimatum','Test of Cunning Barya','Test of Strength Barya','Test of Time Barya','Test of Will Barya'];
+/* v3.9: NeverSink PoE2 1.0.3b 언컷 젬 규칙은 부분 일치 `BaseType "Uncut Skill Gem"` (== 없음)이다.
+   PoE 2 1.0 에서 실제 BaseType 은 레벨이 붙은 "Uncut Skill Gem (Level 19)" 라서
+   `BaseType == "Uncut Skill Gem"` 정확 일치는 게임에서 하나도 매칭되지 않는다.
+   → 언컷 젬 규칙 전체를 NeverSink 와 같은 부분 일치로 통일한다. */
+var UNCUT_SUPPORT_MIN_LEVEL = 5; /* 1.0 Uncut Support Gem 최고 레벨 (1~5) */
 
 /* ------------------------------------------------------------------ *
  *  Content-colour data and Color-safe palettes (added 2026-12-30)
@@ -2697,6 +2715,8 @@ var CS_CATS = {
   waystone: { text:'#FFFFFF', border:'#FFFFFF', bg:'#0E0E0E', effect:'White',  iconColor:'White' },
   /* v3.8: 서판(Tablet) — 색약 팔레트도 노랑·파랑·흰색·청록·검정 고대비만(빨강·초록·주황 없음) */
   tablet:   { text:'#5AA9FF', border:'#B0D8FF', bg:'#06162B', effect:'Blue',   iconColor:'Blue' },
+  /* v3.9: 전식(시련) 토큰 — 색약 팔레트는 노랑·파랑·흰색·청록·검정 고대비만(빨강·초록·주황 없음) */
+  trial:    { text:'#FFE14D', border:'#FFD84D', bg:'#1A1600', effect:'Yellow', iconColor:'Yellow' },
   uncut:    { text:'#35E0E0', border:'#35E0E0', bg:'#00181A', effect:'Cyan',   iconColor:'Cyan' },
   unique:   { text:'#0B0B0B', border:'#0B0B0B', bg:'#EDEDED', effect:'White',  iconColor:'White' },
   gold:     { text:'#A7B0C0', border:'#8A93A3', bg:'#12151C', effect:'None',   iconColor:'Grey' }
@@ -2711,14 +2731,16 @@ var CS_TIER = {
   4: { text:'255 225 77 255',  border:'255 216 77 255', bg:'26 22 0 255',  effect:'Yellow' }
 };
 
-/* v3.8: 서판(Tablet) 전용 카테고리 추가 — 경로석(waystone)과 완전 독립 */
-var CATS = ['top','divine','currency','waystone','tablet','uncut','unique','gold'];
+/* v3.8: 서판(Tablet) 전용 카테고리 추가 — 경로석(waystone)과 완전 독립
+   v3.9: 전식(시련) 토큰(trial) 전용 카테고리 추가 — Djinn Barya / Inscribed Ultimatum */
+var CATS = ['top','divine','currency','waystone','tablet','trial','uncut','unique','gold'];
 var CAT_META = {
   top:      { icon:'💎', accent:'#FF8A00' },
   divine:   { icon:'💠', accent:'#FFD84D' },
   currency: { icon:'🪙', accent:'#B8862B' },
   waystone: { icon:'🗺️', accent:'#2B6CB0' },
   tablet:   { icon:'📜', accent:'#9B6BFF' },
+  trial:    { icon:'🎟️', accent:'#E879F9' },
   uncut:    { icon:'🧪', accent:'#1F9D55' },
   unique:   { icon:'🧡', accent:'#F97316' },
   gold:     { icon:'💰', accent:'#D4AF37' }
@@ -2741,6 +2763,8 @@ function baseCats(){
     waystone: { show:true, text:'#A8D8FF', border:'#2B6CB0', bg:'#0D1B2A', size:34, effect:'Blue',   iconSize:'1', iconColor:'Blue',   iconShape:'Square',   sound:4, volume:300, soundMode:'default', customSound:'', wsHighSound:'', wsLowSound:'' },
     /* v3.8: 서판(Tablet) 전용 카테고리 — 경로석과 구분되는 보라 계열·육각형 아이콘, 모든 프리셋 기본 표시 ON */
     tablet:   { show:true, text:'#E3C8FF', border:'#9B6BFF', bg:'#231436', size:34, effect:'Purple', iconSize:'1', iconColor:'Purple', iconShape:'Hexagon',  sound:4, volume:300, soundMode:'default', customSound:'' },
+    /* v3.9: 전식(시련 입장) 토큰 전용 카테고리 — 세케마의 시련(Djinn Barya)·혼돈의 사원(Inscribed Ultimatum), 모든 프리셋 기본 표시 ON */
+    trial:    { show:true, text:'#FFC2F0', border:'#E879F9', bg:'#2A0B2E', size:34, effect:'Pink', iconSize:'1', iconColor:'Pink', iconShape:'Hexagon', sound:3, volume:300, soundMode:'default', customSound:'' },
     uncut:    { show:true, text:'#7CFFB2', border:'#1F9D55', bg:'#0B2416', size:34, effect:'Green',  iconSize:'1', iconColor:'Green',  iconShape:'Triangle', sound:5, volume:300, soundMode:'default', customSound:'' },
     unique:   { show:true, text:'#FFA657', border:'#F97316', bg:'#2B1200', size:40, effect:'Orange', iconSize:'0', iconColor:'Orange', iconShape:'Star',     sound:7, volume:300, soundMode:'default', customSound:'' },
     gold:     { show:true, text:'#FFE9A8', border:'#D4AF37', bg:'#2A2200', size:28, effect:'None',   iconSize:'None', iconColor:'Yellow', iconShape:'Circle',   sound:0, volume:0, soundMode:'default', customSound:'' }
@@ -2758,6 +2782,7 @@ function makeState(preset){
     s.cats.currency.size = 38;
     s.cats.waystone.size = 36;
     s.cats.tablet.size = 36; /* v3.8: 서판은 모든 프리셋에서 기본 표시 ON */
+    s.cats.trial.size = 36; /* v3.9: 전식 토큰은 모든 프리셋에서 기본 표시 ON */
     s.cats.unique.size = 42;
   } else if (preset === 'endgame'){
     s.junk.hideGear = true;
@@ -2769,6 +2794,7 @@ function makeState(preset){
     s.cats.currency.size = 40;
     s.cats.waystone.size = 38;
     s.cats.tablet.size = 38; /* v3.8: 서판은 모든 프리셋에서 기본 표시 ON */
+    s.cats.trial.size = 38; /* v3.9: 전식 토큰은 모든 프리셋에서 기본 표시 ON */
     s.cats.uncut.size = 30;
     s.cats.unique.size = 45;
     s.cats.gold.size = 22;
@@ -2784,6 +2810,7 @@ function makeState(preset){
     s.cats.currency.size = 40;
     s.cats.waystone.size = 38;
     s.cats.tablet.size = 38; /* v3.8: 서판은 모든 프리셋에서 기본 표시 ON */
+    s.cats.trial.size = 38; /* v3.9: 전식 토큰은 모든 프리셋에서 기본 표시 ON */
     s.cats.uncut.size = 30;
     s.cats.unique.size = 45;
     s.cats.gold.size = 22;
@@ -3024,18 +3051,32 @@ function buildFilter(st){
   var cb = st.contentColors ? collectContentBlocks(st, info) : { hides: [], shows: [] };
   var c;
 
-  // ---- PRIORITY SHOW (v3.7): Lv.19 / Lv.20+ Uncut Skill & Spirit Gems — always protected & highlighted.
+  // ---- PRIORITY SHOW (v3.7 → v3.9): Lv.18 / Lv.19 / Lv.20+ Uncut Skill & Spirit Gems — always protected & highlighted.
   //      They sit above the HIDDEN marker (first match wins), so they stay large even when the Uncut gems
   //      category is off or uberStrict hides Uncut Support Gems. Grammar: NeverSink PoE2 1.0.3b
-  //      (GemLevel >= 20 / GemLevel 19 + BaseType "Uncut Skill Gem" "Uncut Spirit Gem").
+  //      (GemLevel >= 20 / GemLevel 19 / GemLevel 18 + partial BaseType "Uncut Skill Gem" "Uncut Spirit Gem").
+  //      v3.9: the partial BaseType form (no ==) is what actually matches "Uncut Skill Gem (Level N)" in game.
   var gem20 = st.colorSafe
     ? ['SetFontSize 45','SetTextColor 255 230 0 255','SetBorderColor 255 255 255 255','SetBackgroundColor 0 0 0 255','PlayAlertSound 6 300','PlayEffect Yellow','MinimapIcon 0 Yellow Star']
     : ['SetFontSize 45','SetTextColor 255 0 0 255','SetBorderColor 255 0 0 255','SetBackgroundColor 255 255 255 255','PlayAlertSound 6 300','PlayEffect Red','MinimapIcon 0 Red Star'];
-  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.20+ (always protected)', ['GemLevel >= 20','BaseType == ' + q(UNCUT_LEVEL_BASES)], gem20);
+  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.20+ (always protected)', ['GemLevel >= 20','BaseType ' + q(UNCUT_LEVEL_BASES)], gem20);
   var gem19 = st.colorSafe
     ? ['SetFontSize 42','SetTextColor 90 169 255 255','SetBorderColor 90 169 255 255','SetBackgroundColor 0 12 40 255','PlayAlertSound 2 300','PlayEffect Blue','MinimapIcon 1 Blue Triangle']
     : ['SetFontSize 42','SetTextColor 20 240 240 255','SetBorderColor 20 240 240 255','SetBackgroundColor 6 0 60 255','PlayAlertSound 2 300','PlayEffect Cyan','MinimapIcon 1 Cyan Triangle'];
-  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.19 (always protected)', ['GemLevel 19','BaseType == ' + q(UNCUT_LEVEL_BASES)], gem19);
+  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.19 (always protected)', ['GemLevel 19','BaseType ' + q(UNCUT_LEVEL_BASES)], gem19);
+  /* v3.9: Lv.18 Uncut Skill/Spirit protection (NeverSink 1.0.3b `GemLevel 18`) and Lv.5 Uncut Support Gem
+     protection (highest support gem level in 1.0 — `GemLevel >= 5`, so uberStrict's Uncut Support hide can
+     only ever hit Lv.1-4). Both sit above HIDDEN: never hidden even with Uncut gems OFF or uberStrict ON. */
+  var gemProtect = st.colorSafe
+    ? ['SetFontSize 40','SetTextColor 90 169 255 255','SetBorderColor 90 169 255 255','SetBackgroundColor 0 12 40 255','PlayAlertSound 2 250','PlayEffect Blue Temp','MinimapIcon 2 Blue Triangle']
+    : ['SetFontSize 40','SetTextColor 20 240 240 255','SetBorderColor 20 240 240 255','SetBackgroundColor 6 0 60 255','PlayAlertSound 2 250','PlayEffect Cyan Temp','MinimapIcon 2 Cyan Triangle'];
+  pushBlock(L, 'Show', 'Uncut Skill & Spirit Gem Lv.18 (always protected)', ['GemLevel 18','BaseType ' + q(UNCUT_LEVEL_BASES)], gemProtect);
+  pushBlock(L, 'Show', 'Uncut Support Gem Lv.5 (always protected)', ['GemLevel >= 5','BaseType "Uncut Support Gem"'], gemProtect);
+  /* v3.9: Trial tokens — dedicated card style (cat.trial) in the priority zone above HIDDEN, so no hide
+     option (uberStrict, Unique OFF, ...) can ever hide them. NeverSink 1.0.3b: BaseType == "Djinn Barya" /
+     "Inscribed Ultimatum" / "Test of ... Barya". */
+  c = st.cats.trial;
+  if (c.show) pushBlock(L, 'Show', 'Trial tokens (Sekhemas / Chaos) - always protected', ['BaseType == ' + q(TRIAL_TOKEN_BASES)], styleActions(effCat(st, 'trial', c)));
 
   // ---- PRIORITY SHOW (v3.5): Unidentified Tier 5 -> Tier 4 -> quality gear -> crafting bases.
   //      Every one of these sits above the HIDDEN marker, so first match wins protects them from
@@ -3069,7 +3110,7 @@ function buildFilter(st){
 
   // ---- ALL HIDE BLOCKS (first match wins -> every Hide above every Show) ----
   var anyHide = cb.hides.length > 0 || uq.low.length > 0 ||
-    !st.cats.top.show || !st.cats.divine.show || !st.cats.currency.show || !st.cats.waystone.show || !st.cats.tablet.show || st.junk.hideLowWaystone ||
+    !st.cats.top.show || !st.cats.divine.show || !st.cats.currency.show || !st.cats.waystone.show || !st.cats.tablet.show || !st.cats.trial.show || st.junk.hideLowWaystone ||
     !st.cats.uncut.show || !st.cats.unique.show || !st.cats.gold.show ||
     st.junk.hideLowCurrency || st.junk.uberStrict || st.junk.hideGear || st.junk.hideRareGear || st.junk.hideFlask;
   if (anyHide) L.push('# ===== HIDDEN (first match wins) =====');
@@ -3111,8 +3152,12 @@ function buildFilter(st){
   c = st.cats.tablet;
   if (!c.show) pushBlock(L, 'Hide', 'Tablets (hidden by user)', ['Rarity Normal Magic Rare','Class == "Tablet"'], hideActions());
 
+  /* v3.9: trial tokens — only hidden when the user unchecks the trial card (default ON everywhere). */
+  c = st.cats.trial;
+  if (!c.show) pushBlock(L, 'Hide', 'Trial tokens (hidden by user)', ['BaseType == ' + q(TRIAL_TOKEN_BASES)], hideActions());
+
   c = st.cats.uncut;
-  if (!c.show) pushBlock(L, 'Hide', 'Uncut gems (hidden by user)', ['BaseType == ' + q(UNCUT_GEMS)], hideActions());
+  if (!c.show) pushBlock(L, 'Hide', 'Uncut gems (hidden by user)', ['BaseType ' + q(UNCUT_GEMS)], hideActions());
 
   c = st.cats.unique;
   if (!c.show) pushBlock(L, 'Hide', 'Unique items (hidden by user)', ['Rarity Unique'], hideActions());
@@ -3125,7 +3170,9 @@ function buildFilter(st){
   }
   if (st.junk.uberStrict){
     pushBlock(L, 'Hide', 'Ultra-strict cut - cheap regular currency hidden', ['Class == "Stackable Currency"','BaseType == ' + q(CURRENCY_ENTRY)], hideActions());
-    pushBlock(L, 'Hide', 'Ultra-strict cut - Uncut Support Gem hidden', ['BaseType == "Uncut Support Gem"'], hideActions());
+    /* v3.9: partial BaseType — matches every "Uncut Support Gem (Level N)"; Lv.5 is rescued above HIDDEN by the
+       priority Show 'Uncut Support Gem Lv.5 (always protected)', so this Hide only ever reaches Lv.1-4. */
+    pushBlock(L, 'Hide', 'Ultra-strict cut - Uncut Support Gem hidden', ['BaseType "Uncut Support Gem"'], hideActions());
   }
   if (st.junk.hideGear || st.junk.hideRareGear){
     var rar = st.junk.hideRareGear ? 'Normal Magic Rare' : 'Normal Magic';
@@ -3180,7 +3227,7 @@ function buildFilter(st){
   // 4. Uncut gems
   c = st.cats.uncut;
   var gemList = st.junk.uberStrict ? UNCUT_GEMS.filter(function(x){ return x !== 'Uncut Support Gem'; }) : UNCUT_GEMS;
-  if (c.show) pushBlock(L, 'Show', 'Uncut gems (Skill, Support, Spirit)', ['BaseType == ' + q(gemList)], styleActions(effCat(st, 'uncut', c)));
+  if (c.show) pushBlock(L, 'Show', 'Uncut gems (Skill, Support, Spirit)', ['BaseType ' + q(gemList)], styleActions(effCat(st, 'uncut', c)));
 
   // 5. Uniques — v3.6: bases with a unique at/above the hide cut (maxDiv >= cut) are protected & highlighted
   //    above the generic Unique Show (first match wins). Unknown bases fall through to 'Unique items' (never hidden).
