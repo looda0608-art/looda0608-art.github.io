@@ -13,9 +13,27 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  /* v5.3(R2 P1-7): GA4 page_location 고정 — #data= 공유 해시가 주소·분석에 실리지 않게 경로만 보낸다 */
-  gtag('config', 'G-T49T0RE5WC', { page_location: location.origin + location.pathname });
+  /* GA4 privacy (2027-01-01): page_location/page_referrer carry origin + pathname only.
+     User-input query params (?d=, ?q26= ...) and #hash are stripped; only utm_* and UI lang=en|ko are kept. */
+  (function(){
+    var KEEP = {utm_source:1, utm_medium:1, utm_campaign:1, utm_content:1, utm_term:1};
+    function gaClean(u){
+      try {
+        var x = new URL(u), out = [];
+        x.searchParams.forEach(function(v, k){
+          if (KEEP[k]) out.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+          else if (k === 'lang' && (v === 'en' || v === 'ko')) out.push('lang=' + v);
+        });
+        return x.origin + x.pathname + (out.length ? '?' + out.join('&') : '');
+      } catch (e) { return ''; }
+    }
+    var gaRef = '';
+    try { if (document.referrer) gaRef = gaClean(document.referrer); } catch (e) {}
+    /* gtag('set') must run before gtag('js') so the automatic page_view uses the clean URL */
+    gtag('set', { page_location: gaClean(location.href), page_referrer: gaRef });
+    gtag('js', new Date());
+    gtag('config', 'G-T49T0RE5WC', { page_location: gaClean(location.href), page_referrer: gaRef });
+  })();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"POE2 크래프팅 시뮬레이터 · 아이템 제작 연습장 (1.0.1)","url":"https://loodatools.com/poe2-craft/","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"패스 오브 엑자일 2(POE2) 1.0·1.0.1 아이템 크래프팅 시뮬레이터 · 제작 연습장. 목표 매물을 붙여넣으면 시작 베이스·Item Level·화폐와 징조·에센스 순서를 한 단계씩 안내하고, 연습장에서 이중 타락(건축가의 오브)·기폭제 40~50%·심연 3택(뼈 훼손·영혼의 우물)까지 무료로 눌러 볼 수 있습니다. 징조 ON 시 연동 화폐를 강조해 콤보를 익힐 수 있어요. 연습장은 실제 게임 확률 미반영.","featureList":["연습장(기본 진입) · 제작 가이드 · 1.0.1 강화 수단 3탭","거래소 웹 드래그 복사 · 인게임 Ctrl+C · 고급 복사 Ctrl+Alt+C 입력","셉터 +5 축성과 무기 4종(육척봉·양손 검·활·한손 철퇴) 대표 목표 경로","연습장: 무기 8종·방어구 4부위 25변형·장신구 3종 · 화폐 24종 · 징조 19종","v7.0 이중 타락(건축가의 오브) · v7.1 기폭제 40~50%(균열의 에센스·주입기) · v7.2 심연(뼈 훼손·영혼의 우물 3택)","브라우저에서만 처리, 회원가입 없음"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이 가이드는 무료인가요? 가입이나 설치가 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"무료이고 회원가입·로그인·설치가 없어요. 브라우저에서만 동작하고, 붙여넣은 아이템 글자와 입력값은 서버로 전송되지 않아요. 휴대폰 브라우저에서도 열려요."}},{"@type":"Question","name":"아이템은 어떻게 복사해서 붙여넣나요?","acceptedAnswer":{"@type":"Answer","text":"거래소 웹 카드는 글자 전체를 마우스로 드래그해 Ctrl+C, 인게임은 아이템에 마우스를 올리고 Ctrl+C(접두·접미 표시까지 보려면 Ctrl+Alt+C)를 눌러 이 페이지 칸에 Ctrl+V 하면 돼요. 한국어(카카오게임즈) 형식을 읽고, 영문 클라이언트 문구는 기존 무기 5종(셉터·육척봉·양손 검·활·한손 철퇴)까지 읽어요."}},{"@type":"Question","name":"목표 아이템과 내 장비는 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"「이런 아이템 만들기」에 붙여넣은 매물은 목표로만 쓰고 내 제작 진도로 보지 않아요. 「내 장비에서 이어 만들기」에 넣은 지금 장비는 목표와 대조해 지금 할 일 한 가지를 알려 줘요. 목표 예시의 진행과 내 장비의 진행은 따로 기록돼 서로 섞이지 않아요."}},{"@type":"Question","name":"접두와 접미는 어떻게 구분하나요?","acceptedAnswer":{"@type":"Answer","text":"아이템의 P/S 표시나 한글 고급 복사(Ctrl+Alt+C)의 접두어/접미어 묶음이 있을 때만 구분해요. 거래소 웹 카드를 드래그한 복사본은 표시가 없어서 줄 순서만으로 추측하지 않고 미표시로 둬요. 칸 그림에서 좌측이 접두 칸(1~3), 우측이 접미 칸(1~3)이에요."}},{"@type":"Question","name":"징조(Omen)는 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"소지품에서 우클릭으로 켜 두면 다음 화폐 사용 1회에만 적용되고 발동하면 소모돼요. 양립하는 징조는 함께 켤 수 있고, 양립 불가 조합만 먼저 켠 쪽이 꺼져요. 좌측 찬미의 징조는 다음 엑잘티드 오브 1회가 접두어 속성만, 우측 찬미의 징조는 접미어 속성만 추가하게 해요. 붙을 빈 칸이 없으면 쓰지 마세요."}},{"@type":"Question","name":"완벽한 에센스와 완벽한 엑잘티드 오브는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"완벽한 에센스는 희귀 아이템 전용으로 무작위 속성 1줄을 제거하고 확정 속성 1개를 붙여요. 그래서 아끼는 줄이 지워질 수 있어요. 완벽한 엑잘티드 오브는 아무 줄도 제거하지 않고 빈 칸에 무작위 속성 1줄을 추가하며, 최소 속성 레벨 50이라 그보다 낮은 티어는 잘려요. 단, 컷 이상 티어가 없는 계열은 아이템 레벨이 허용하는 최고 티어 1개가 남아요(1.0.1 인게임 실측 미확인)."}},{"@type":"Question","name":"축성은 무엇이고 왜 맨 마지막에 하나요?","acceptedAnswer":{"@type":"Answer","text":"축성의 징조를 켜고 신성한 오브를 쓰면 아이템이 축성돼요. 지금 수치에 속성마다 따로 ×0.78~1.22(0.01 단위)를 곱해 올림(재굴림 없음) 그 뒤에는 대부분의 제작·변경이 잠겨요. 되돌릴 수 없으니 품질·홈 정리까지 끝낸 뒤 마지막에 하고, 타락한 아이템엔 쓸 수 없어요."}},{"@type":"Question","name":"이 가이드의 수치는 어디서 왔나요? 실제로 게임에서 만들어 본 건가요?","acceptedAnswer":{"@type":"Answer","text":"poe2db.tw/kr의 1.0 데이터(속성 표·화폐·징조·에센스 툴팁)와 1.0.1 패치 노트, 거래소 매물 관찰 기록을 근거로 해요. 인게임에서 1~6단계를 직접 제작해 확인한 실측은 아니므로 결과는 무작위이고 패치로 바뀔 수 있어요."}},{"@type":"Question","name":"이중 타락(건축가의 오브)은 무엇이고 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"이미 타락한 아이템에 건축가의 오브를 쓰면 이중 타락을 시도해요. 성공하면 두 번째 타락 인챈트 슬롯이 붙고, 실패하면 아이템이 파괴돼요. 확률과 갈래(커뮤니티 50:50)는 1.0.1 인게임 미확인이라 연습장에서는 가정으로 계산하고, 파괴돼도 되돌리기로 원복할 수 있어요."}},{"@type":"Question","name":"기폭제 퀄리티 40~50%는 어떻게 올리나요?","acceptedAnswer":{"@type":"Answer","text":"반지·목걸이·허리띠에 기폭제를 바르면 기본 최대 퀄리티가 20%이고, 균열의 에센스로 +20%를 더해 40%, 주입기 같은 1.0.1 수단으로 50%까지 올려요. 균열의 에센스가 붙인 최대 퀄리티 속성은 1.0.0+에서 분열된 제작 속성이라 제거할 수 없어요. 허리띠 기폭제와 주입기 상승폭은 1.0.1 인게임 미확인이에요."}},{"@type":"Question","name":"심연(뼈 훼손·영혼의 우물 3택)은 어떻게 동작하나요?","acceptedAnswer":{"@type":"Answer","text":"뼈(갉힌·보존된·고대)를 바르면 접두·접미 중 한 줄이 드러나지 않은 훼손 속성으로 바뀌어요(칸이 꽉 찼으면 한 줄 제거). 카드의 ? 줄을 누르거나 영혼의 우물을 열면 3개 중 1개를 골라 확정할 수 있어요. 3택 가중치·전용 보장 규칙·훼손 쪽 배정·드러내기 비용은 커뮤니티 기준이며 1.0.1 인게임 미확인인 연습용 가정이에요."}}]}</script>
