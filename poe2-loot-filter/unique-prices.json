@@ -2,8 +2,8 @@
  "schema": 1,
  "league": "Conquerors of Wraeclast",
  "leagueFirstSeen": "2026-12-11",
- "checkedAt": "2027-01-01T03:07:58Z",
- "changedAt": "2027-01-01T03:07:58Z",
+ "checkedAt": "2027-01-01T06:09:07Z",
+ "changedAt": "2027-01-01T06:09:07Z",
  "unit": "div",
  "sources": {
   "ninja": true
@@ -38,13 +38,13 @@
    "cat": "armours"
   },
   "Incense Relic": {
-   "max": 4000,
+   "max": 3740,
    "name": "The Last Flame",
    "n": 1,
    "cat": "relics"
   },
   "Sapphire": {
-   "max": 737,
+   "max": 822.7,
    "name": "Voices",
    "n": 2,
    "cat": "jewels"
@@ -97,10 +97,10 @@
    "n": 1,
    "cat": "armours"
   },
-  "Ruby": {
-   "max": 41.9,
-   "name": "Grand Spectrum",
-   "n": 1,
+  "Diamond": {
+   "max": 45,
+   "name": "Pale Sovereign's Demand",
+   "n": 8,
    "cat": "jewels"
   },
   "Runemastered Lamellar Mail": {
@@ -109,17 +109,17 @@
    "n": 1,
    "cat": "armours"
   },
-  "Diamond": {
-   "max": 39,
-   "name": "Pale Sovereign's Demand",
-   "n": 8,
-   "cat": "jewels"
-  },
   "Lamellar Mail": {
    "max": 29,
    "name": "The Fallen Formation",
    "n": 1,
    "cat": "armours"
+  },
+  "Ruby": {
+   "max": 26,
+   "name": "Grand Spectrum",
+   "n": 1,
+   "cat": "jewels"
   },
   "Runemastered Explorer Armour": {
    "max": 25.4,
@@ -175,23 +175,23 @@
    "n": 2,
    "cat": "armours"
   },
+  "Emerald": {
+   "max": 9.49,
+   "name": "Grand Spectrum",
+   "n": 1,
+   "cat": "jewels"
+  },
+  "Timeless Jewel": {
+   "max": 9,
+   "name": "Heroic Tragedy",
+   "n": 2,
+   "cat": "jewels"
+  },
   "Runeforged Garment": {
    "max": 8.5,
    "name": "Tabula Rasa",
    "n": 2,
    "cat": "armours"
-  },
-  "Irradiated Tablet": {
-   "max": 7.25,
-   "name": "The Grand Project",
-   "n": 4,
-   "cat": "tablets"
-  },
-  "Emerald": {
-   "max": 6.98,
-   "name": "Grand Spectrum",
-   "n": 1,
-   "cat": "jewels"
   },
   "Runemastered Studded Greatclub": {
    "max": 6.5,
@@ -199,17 +199,17 @@
    "n": 1,
    "cat": "weapons"
   },
+  "Irradiated Tablet": {
+   "max": 6.25,
+   "name": "The Grand Project",
+   "n": 4,
+   "cat": "tablets"
+  },
   "Grand Regalia": {
    "max": 6,
    "name": "Morior Invictus",
    "n": 1,
    "cat": "armours"
-  },
-  "Timeless Jewel": {
-   "max": 6,
-   "name": "Heroic Tragedy",
-   "n": 2,
-   "cat": "jewels"
   },
   "Cursed Blade": {
    "max": 5,
@@ -222,6 +222,12 @@
    "name": "Svalinn",
    "n": 1,
    "cat": "armours"
+  },
+  "Time-Lost Diamond": {
+   "max": 5,
+   "name": "Against the Darkness",
+   "n": 1,
+   "cat": "jewels"
   },
   "Runemastered Chain Tiara": {
    "max": 4.4,
@@ -246,12 +252,6 @@
    "name": "Sine Aequo",
    "n": 1,
    "cat": "armours"
-  },
-  "Time-Lost Diamond": {
-   "max": 3.98,
-   "name": "Against the Darkness",
-   "n": 1,
-   "cat": "jewels"
   },
   "Runemastered Maji Platemail": {
    "max": 3.58,
@@ -289,17 +289,17 @@
    "n": 1,
    "cat": "weapons"
   },
-  "Vase Relic": {
-   "max": 3,
-   "name": "The Desperate Alliance",
-   "n": 1,
-   "cat": "relics"
-  },
   "Runemastered Blacksteel Tower Shield": {
    "max": 2.69,
    "name": "Chernobog's Pillar",
    "n": 1,
    "cat": "armours"
+  },
+  "Vase Relic": {
+   "max": 2.53,
+   "name": "The Desperate Alliance",
+   "n": 1,
+   "cat": "relics"
   },
   "Shrine Sceptre": {
    "max": 2.22,
@@ -391,12 +391,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Abyss Tablet": {
-   "max": 1.54,
-   "name": "Unforeseen Consequences",
-   "n": 1,
-   "cat": "tablets"
-  },
   "Winged Dagger": {
    "max": 1.52,
    "name": "Belmund's Bane",
@@ -408,6 +402,12 @@
    "name": "Essentia Sanguis",
    "n": 1,
    "cat": "armours"
+  },
+  "Abyss Tablet": {
+   "max": 1.4,
+   "name": "Unforeseen Consequences",
+   "n": 1,
+   "cat": "tablets"
   },
   "Runemastered Knight Armour": {
    "max": 1.39,
@@ -1183,6 +1183,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Ritual Tablet": {
+   "max": 0.2798,
+   "name": "Freedom of Faith",
+   "n": 1,
+   "cat": "tablets"
+  },
   "Runemastered Shaman Mantle": {
    "max": 0.2728,
    "name": "Reverie",
@@ -1387,12 +1393,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Ritual Tablet": {
-   "max": 0.2095,
-   "name": "Freedom of Faith",
-   "n": 1,
-   "cat": "tablets"
-  },
   "Solar Amulet": {
    "max": 0.2059,
    "name": "Fireflower",
@@ -1458,6 +1458,12 @@
    "name": "Mask of the Stitched Demon",
    "n": 1,
    "cat": "armours"
+  },
+  "Overseer Tablet": {
+   "max": 0.1679,
+   "name": "Season of the Hunt",
+   "n": 2,
+   "cat": "tablets"
   },
   "Bloodstone Amulet": {
    "max": 0.1642,
@@ -2113,12 +2119,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Overseer Tablet": {
-   "max": 0.0572,
-   "name": "Season of the Hunt",
-   "n": 2,
-   "cat": "tablets"
-  },
   "Ultimate Life Flask": {
    "max": 0.05544,
    "name": "Olroth's Resolve",
@@ -2635,12 +2635,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Delirium Tablet": {
-   "max": 0.0143,
-   "name": "Clear Skies",
-   "n": 1,
-   "cat": "tablets"
-  },
   "Runemastered Crescent Targe": {
    "max": 0.0135,
    "name": "Feathered Fortress",
@@ -2700,6 +2694,12 @@
    "name": "Radiant Grief",
    "n": 1,
    "cat": "armours"
+  },
+  "Delirium Tablet": {
+   "max": 0.01206,
+   "name": "Clear Skies",
+   "n": 1,
+   "cat": "tablets"
   },
   "Dousing Charm": {
    "max": 0.01203,
@@ -2809,6 +2809,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Seal Relic": {
+   "max": 0.00904,
+   "name": "The Changing Seasons",
+   "n": 1,
+   "cat": "relics"
+  },
   "Grounding Charm": {
    "max": 0.00902,
    "name": "The Black Cat",
@@ -2905,12 +2911,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Seal Relic": {
-   "max": 0.00858,
-   "name": "The Changing Seasons",
-   "n": 1,
-   "cat": "relics"
-  },
   "Ascetic Garb": {
    "max": 0.00628,
    "name": "Sorrowshroud",
@@ -2982,6 +2982,18 @@
    "name": "Forgotten Warden",
    "n": 1,
    "cat": "armours"
+  },
+  "Breach Tablet": {
+   "max": 0.00603,
+   "name": "Wraeclast Besieged",
+   "n": 1,
+   "cat": "tablets"
+  },
+  "Tapestry Relic": {
+   "max": 0.00603,
+   "name": "The Burden of Leadership",
+   "n": 1,
+   "cat": "relics"
   },
   "Double Belt": {
    "max": 0.006,
@@ -3078,12 +3090,6 @@
    "name": "The Thaumic Draw",
    "n": 1,
    "cat": "armours"
-  },
-  "Breach Tablet": {
-   "max": 0.00572,
-   "name": "Wraeclast Besieged",
-   "n": 1,
-   "cat": "tablets"
   },
   "Anchorite Garb": {
    "max": 0.00412,
@@ -3475,6 +3481,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Amphora Relic": {
+   "max": 0.00301,
+   "name": "The Peacemaker's Draught",
+   "n": 1,
+   "cat": "relics"
+  },
   "Antidote Charm": {
    "max": 0.00301,
    "name": "Arakaali's Gift",
@@ -3708,18 +3720,6 @@
    "name": "Wanderlust",
    "n": 1,
    "cat": "armours"
-  },
-  "Amphora Relic": {
-   "max": 0.00286,
-   "name": "The Peacemaker's Draught",
-   "n": 1,
-   "cat": "relics"
-  },
-  "Tapestry Relic": {
-   "max": 0.00286,
-   "name": "The Burden of Leadership",
-   "n": 1,
-   "cat": "relics"
   },
   "Sapphire Charm": {
    "max": 0.00273,
