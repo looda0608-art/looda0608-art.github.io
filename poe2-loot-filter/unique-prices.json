@@ -2,8 +2,8 @@
  "schema": 1,
  "league": "Conquerors of Wraeclast",
  "leagueFirstSeen": "2026-12-11",
- "checkedAt": "2027-01-01T00:08:30Z",
- "changedAt": "2027-01-01T00:08:30Z",
+ "checkedAt": "2027-01-01T03:07:58Z",
+ "changedAt": "2027-01-01T03:07:58Z",
  "unit": "div",
  "sources": {
   "ninja": true
@@ -50,8 +50,14 @@
    "cat": "jewels"
   },
   "Utility Belt": {
-   "max": 600,
+   "max": 620,
    "name": "Mageblood",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Wide Belt": {
+   "max": 494.7,
+   "name": "The Gnashing Sash",
    "n": 3,
    "cat": "accessories"
   },
@@ -68,25 +74,19 @@
    "cat": "weapons"
   },
   "Heavy Belt": {
-   "max": 298,
+   "max": 285.9,
    "name": "Headhunter",
    "n": 3,
    "cat": "accessories"
   },
   "Golden Charm": {
-   "max": 199.9,
+   "max": 210,
    "name": "Rite of Passage",
    "n": 1,
    "cat": "charms"
   },
-  "Wide Belt": {
-   "max": 177.8,
-   "name": "The Gnashing Sash",
-   "n": 3,
-   "cat": "accessories"
-  },
   "Ring": {
-   "max": 67.34,
+   "max": 72,
    "name": "Kalandra's Touch",
    "n": 4,
    "cat": "accessories"
@@ -133,6 +133,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Unset Ring": {
+   "max": 19.7,
+   "name": "Bursting Decay",
+   "n": 1,
+   "cat": "accessories"
+  },
   "Runemastered Moulded Mitts": {
    "max": 19.2,
    "name": "Hateforge",
@@ -168,12 +174,6 @@
    "name": "The Vertex",
    "n": 2,
    "cat": "armours"
-  },
-  "Unset Ring": {
-   "max": 9,
-   "name": "Bursting Decay",
-   "n": 1,
-   "cat": "accessories"
   },
   "Runeforged Garment": {
    "max": 8.5,
@@ -301,17 +301,17 @@
    "n": 1,
    "cat": "armours"
   },
-  "Prismatic Ring": {
-   "max": 2.62,
-   "name": "The Taming",
-   "n": 2,
-   "cat": "accessories"
-  },
   "Shrine Sceptre": {
    "max": 2.22,
    "name": "Guiding Palm of the Eye",
    "n": 4,
    "cat": "weapons"
+  },
+  "Prismatic Ring": {
+   "max": 2.19,
+   "name": "The Taming",
+   "n": 2,
+   "cat": "accessories"
   },
   "Runemastered Arcane Raiment": {
    "max": 2.16,
@@ -403,12 +403,6 @@
    "n": 1,
    "cat": "weapons"
   },
-  "Anemic Flask": {
-   "max": 1.49,
-   "name": "Cradle of Blood",
-   "n": 1,
-   "cat": "flasks"
-  },
   "Runemastered Furtive Wraps": {
    "max": 1.45,
    "name": "Essentia Sanguis",
@@ -420,12 +414,6 @@
    "name": "Perfidy",
    "n": 4,
    "cat": "armours"
-  },
-  "Gargantuan Mana Flask": {
-   "max": 1.34,
-   "name": "Lavianga's Spirits",
-   "n": 1,
-   "cat": "flasks"
   },
   "Sacred Focus": {
    "max": 1.3,
@@ -451,17 +439,17 @@
    "n": 1,
    "cat": "armours"
   },
-  "Stellar Amulet": {
-   "max": 1.2,
-   "name": "Astramentis",
-   "n": 6,
-   "cat": "accessories"
-  },
   "Runemastered Ancient Leggings": {
    "max": 1.19,
    "name": "Decree of Flight",
    "n": 1,
    "cat": "armours"
+  },
+  "Gargantuan Mana Flask": {
+   "max": 1.16,
+   "name": "Lavianga's Spirits",
+   "n": 1,
+   "cat": "flasks"
   },
   "Runemastered Heraldric Tower Shield": {
    "max": 1.1,
@@ -492,6 +480,12 @@
    "name": "Ab Aeterno",
    "n": 1,
    "cat": "armours"
+  },
+  "Anemic Flask": {
+   "max": 1,
+   "name": "Cradle of Blood",
+   "n": 1,
+   "cat": "flasks"
   },
   "Covetous Blade": {
    "max": 1,
@@ -577,12 +571,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Runemastered Heavy Belt": {
-   "max": 1,
-   "name": "Waistgate",
-   "n": 1,
-   "cat": "accessories"
-  },
   "Runemastered Riveted Mitts": {
    "max": 1,
    "name": "Treefingers",
@@ -604,12 +592,6 @@
   "Silver Charm": {
    "max": 1,
    "name": "The Fall of the Axe",
-   "n": 1,
-   "cat": "charms"
-  },
-  "Stone Charm": {
-   "max": 1,
-   "name": "For Utopia",
    "n": 1,
    "cat": "charms"
   },
@@ -643,11 +625,23 @@
    "n": 1,
    "cat": "weapons"
   },
+  "Stellar Amulet": {
+   "max": 0.9855,
+   "name": "Astramentis",
+   "n": 6,
+   "cat": "accessories"
+  },
   "Runemastered Destroyer Mitts": {
    "max": 0.9849,
    "name": "The Celestial Brace",
    "n": 1,
    "cat": "armours"
+  },
+  "Runemastered Heavy Belt": {
+   "max": 0.9821,
+   "name": "Waistgate",
+   "n": 1,
+   "cat": "accessories"
   },
   "Runemastered Viper Cap": {
    "max": 0.9657,
@@ -697,6 +691,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Stone Charm": {
+   "max": 0.8316,
+   "name": "For Utopia",
+   "n": 1,
+   "cat": "charms"
+  },
   "Runemastered Smuggler Coat": {
    "max": 0.8184,
    "name": "Queen of the Forest",
@@ -726,12 +726,6 @@
    "name": "Bones of Ullr",
    "n": 1,
    "cat": "armours"
-  },
-  "Amethyst Ring": {
-   "max": 0.7489,
-   "name": "Original Sin",
-   "n": 4,
-   "cat": "accessories"
   },
   "Runemastered Chieftain Cuirass": {
    "max": 0.7278,
@@ -907,11 +901,11 @@
    "n": 1,
    "cat": "weapons"
   },
-  "Transcendent Mana Flask": {
-   "max": 0.5205,
-   "name": "Uhtred's Chalice",
-   "n": 1,
-   "cat": "flasks"
+  "Amethyst Ring": {
+   "max": 0.4928,
+   "name": "Original Sin",
+   "n": 4,
+   "cat": "accessories"
   },
   "Runemastered Threaded Shoes": {
    "max": 0.491,
@@ -1033,17 +1027,17 @@
    "n": 1,
    "cat": "armours"
   },
+  "Transcendent Mana Flask": {
+   "max": 0.3881,
+   "name": "Uhtred's Chalice",
+   "n": 1,
+   "cat": "flasks"
+  },
   "Runeforged Tense Crossbow": {
    "max": 0.3798,
    "name": "Rampart Raptor",
    "n": 1,
    "cat": "weapons"
-  },
-  "Two-Stone Ring": {
-   "max": 0.3746,
-   "name": "Berek's Grip",
-   "n": 3,
-   "cat": "accessories"
   },
   "Runemastered Marabout Garb": {
    "max": 0.3639,
@@ -1189,18 +1183,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Jade Amulet": {
-   "max": 0.2996,
-   "name": "Defiance of Destiny",
-   "n": 3,
-   "cat": "accessories"
-  },
-  "Sapphire Ring": {
-   "max": 0.2996,
-   "name": "Dream Fragments",
-   "n": 3,
-   "cat": "accessories"
-  },
   "Runemastered Shaman Mantle": {
    "max": 0.2728,
    "name": "Reverie",
@@ -1321,6 +1303,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Two-Stone Ring": {
+   "max": 0.219,
+   "name": "Berek's Grip",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Runemastered Tideseer Mantle": {
    "max": 0.2182,
    "name": "Waveshaper",
@@ -1332,6 +1320,12 @@
    "name": "Greed's Embrace",
    "n": 1,
    "cat": "armours"
+  },
+  "Jade Amulet": {
+   "max": 0.2181,
+   "name": "Defiance of Destiny",
+   "n": 3,
+   "cat": "accessories"
   },
   "Vermeil Circlet": {
    "max": 0.2173,
@@ -1369,6 +1363,12 @@
    "n": 1,
    "cat": "weapons"
   },
+  "Sapphire Ring": {
+   "max": 0.2135,
+   "name": "Dream Fragments",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Runemastered Rusted Greathelm": {
    "max": 0.2123,
    "name": "Horns of Brynden",
@@ -1393,6 +1393,12 @@
    "n": 1,
    "cat": "tablets"
   },
+  "Solar Amulet": {
+   "max": 0.2059,
+   "name": "Fireflower",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Decorated Helm": {
    "max": 0.204,
    "name": "The Bringer of Rain",
@@ -1404,12 +1410,6 @@
    "name": "Decree of Loyalty",
    "n": 1,
    "cat": "armours"
-  },
-  "Gold Ring": {
-   "max": 0.194,
-   "name": "Andvarius",
-   "n": 3,
-   "cat": "accessories"
   },
   "Fierce Greathelm": {
    "max": 0.182,
@@ -1453,17 +1453,17 @@
    "n": 1,
    "cat": "armours"
   },
-  "Solar Amulet": {
-   "max": 0.1718,
-   "name": "Fireflower",
-   "n": 3,
-   "cat": "accessories"
-  },
   "Runemastered Feathered Tiara": {
    "max": 0.1694,
    "name": "Mask of the Stitched Demon",
    "n": 1,
    "cat": "armours"
+  },
+  "Bloodstone Amulet": {
+   "max": 0.1642,
+   "name": "Yoke of Suffering",
+   "n": 3,
+   "cat": "accessories"
   },
   "Runemastered Stone Greaves": {
    "max": 0.1637,
@@ -1566,42 +1566,6 @@
    "name": "Stalwart Ode",
    "n": 1,
    "cat": "armours"
-  },
-  "Amber Amulet": {
-   "max": 0.1498,
-   "name": "Xoph's Blood",
-   "n": 3,
-   "cat": "accessories"
-  },
-  "Bloodstone Amulet": {
-   "max": 0.1498,
-   "name": "Yoke of Suffering",
-   "n": 3,
-   "cat": "accessories"
-  },
-  "Mail Belt": {
-   "max": 0.1498,
-   "name": "Coward's Legacy",
-   "n": 1,
-   "cat": "accessories"
-  },
-  "Runemastered Veridical Chain": {
-   "max": 0.1498,
-   "name": "Eventide Petals",
-   "n": 1,
-   "cat": "accessories"
-  },
-  "Ultimate Mana Flask": {
-   "max": 0.1487,
-   "name": "Melting Maelstrom",
-   "n": 1,
-   "cat": "flasks"
-  },
-  "Thawing Charm": {
-   "max": 0.1483,
-   "name": "Nascent Hope",
-   "n": 1,
-   "cat": "charms"
   },
   "Runemastered Layered Gauntlets": {
    "max": 0.1395,
@@ -1759,6 +1723,36 @@
    "n": 1,
    "cat": "armours"
   },
+  "Thawing Charm": {
+   "max": 0.1109,
+   "name": "Nascent Hope",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Ultimate Mana Flask": {
+   "max": 0.1109,
+   "name": "Melting Maelstrom",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Amber Amulet": {
+   "max": 0.1095,
+   "name": "Xoph's Blood",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Gold Ring": {
+   "max": 0.1095,
+   "name": "Andvarius",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Mail Belt": {
+   "max": 0.1095,
+   "name": "Coward's Legacy",
+   "n": 1,
+   "cat": "accessories"
+  },
   "Runemastered Silk Slippers": {
    "max": 0.1091,
    "name": "Wondertrap",
@@ -1849,11 +1843,29 @@
    "n": 1,
    "cat": "weapons"
   },
+  "Plate Belt": {
+   "max": 0.1061,
+   "name": "Solerai's Radiance",
+   "n": 3,
+   "cat": "accessories"
+  },
+  "Runemastered Veridical Chain": {
+   "max": 0.104,
+   "name": "Eventide Petals",
+   "n": 1,
+   "cat": "accessories"
+  },
   "Runemastered Wrapped Sandals": {
    "max": 0.09933,
    "name": "Wanderlust",
    "n": 1,
    "cat": "armours"
+  },
+  "Ornate Belt": {
+   "max": 0.09006,
+   "name": "Ryslatha's Coil",
+   "n": 2,
+   "cat": "accessories"
   },
   "Runeforged Changeling Talisman": {
    "max": 0.08958,
@@ -1879,12 +1891,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Ornate Belt": {
-   "max": 0.08517,
-   "name": "Ryslatha's Coil",
-   "n": 2,
-   "cat": "accessories"
-  },
   "Runemastered Woven Focus": {
    "max": 0.08404,
    "name": "Threaded Light",
@@ -1903,23 +1909,11 @@
    "n": 1,
    "cat": "armours"
   },
-  "Plate Belt": {
-   "max": 0.07491,
-   "name": "Solerai's Radiance",
-   "n": 3,
-   "cat": "accessories"
-  },
   "Runemastered Shielded Helm": {
    "max": 0.0745,
    "name": "The Vile Knight",
    "n": 1,
    "cat": "armours"
-  },
-  "Ultimate Life Flask": {
-   "max": 0.07436,
-   "name": "Olroth's Resolve",
-   "n": 2,
-   "cat": "flasks"
   },
   "Glass Shank": {
    "max": 0.07166,
@@ -1932,12 +1926,6 @@
    "name": "Trampletoe",
    "n": 1,
    "cat": "armours"
-  },
-  "Pearl Ring": {
-   "max": 0.07106,
-   "name": "Snakepit",
-   "n": 3,
-   "cat": "accessories"
   },
   "Runemastered Ornate Buckler": {
    "max": 0.06149,
@@ -2130,6 +2118,12 @@
    "name": "Season of the Hunt",
    "n": 2,
    "cat": "tablets"
+  },
+  "Ultimate Life Flask": {
+   "max": 0.05544,
+   "name": "Olroth's Resolve",
+   "n": 2,
+   "cat": "flasks"
   },
   "Runemastered Sigil Crest Shield": {
    "max": 0.05456,
@@ -2335,6 +2329,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Amethyst Charm": {
+   "max": 0.0358,
+   "name": "Forsaken Bangle",
+   "n": 1,
+   "cat": "charms"
+  },
   "Runemastered Blazon Crest Shield": {
    "max": 0.03503,
    "name": "Alkem Eira",
@@ -2358,12 +2358,6 @@
    "name": "Crown of Thorns",
    "n": 1,
    "cat": "armours"
-  },
-  "Amethyst Charm": {
-   "max": 0.03183,
-   "name": "Forsaken Bangle",
-   "n": 1,
-   "cat": "charms"
   },
   "Adorned Coat": {
    "max": 0.03139,
@@ -2473,6 +2467,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Gold Amulet": {
+   "max": 0.02972,
+   "name": "Serpent's Egg",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Runemastered Chain Mail": {
    "max": 0.02951,
    "name": "Coat of Red",
@@ -2551,17 +2551,17 @@
    "n": 1,
    "cat": "armours"
   },
+  "Pearl Ring": {
+   "max": 0.02101,
+   "name": "Snakepit",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Hardwood Spear": {
    "max": 0.0209,
    "name": "Splinter of Lorrata",
    "n": 1,
    "cat": "weapons"
-  },
-  "Grounding Charm": {
-   "max": 0.02026,
-   "name": "The Black Cat",
-   "n": 1,
-   "cat": "charms"
   },
   "Arcane Raiment": {
    "max": 0.01883,
@@ -2576,7 +2576,7 @@
    "cat": "armours"
   },
   "Lapis Amulet": {
-   "max": 0.01664,
+   "max": 0.01771,
    "name": "The Pandemonius",
    "n": 4,
    "cat": "accessories"
@@ -2598,6 +2598,12 @@
    "name": "Redblade Banner",
    "n": 1,
    "cat": "armours"
+  },
+  "Emerald Ring": {
+   "max": 0.01501,
+   "name": "Thief's Torment",
+   "n": 3,
+   "cat": "accessories"
   },
   "Desolate Crossbow": {
    "max": 0.01493,
@@ -2629,29 +2635,11 @@
    "n": 1,
    "cat": "armours"
   },
-  "Dousing Charm": {
-   "max": 0.01447,
-   "name": "Beira's Anguish",
-   "n": 1,
-   "cat": "charms"
-  },
-  "Veridical Chain": {
-   "max": 0.01438,
-   "name": "Eventide Petals",
-   "n": 1,
-   "cat": "accessories"
-  },
   "Delirium Tablet": {
    "max": 0.0143,
    "name": "Clear Skies",
    "n": 1,
    "cat": "tablets"
-  },
-  "Fine Belt": {
-   "max": 0.0141,
-   "name": "Shavronne's Satchel",
-   "n": 2,
-   "cat": "accessories"
   },
   "Runemastered Crescent Targe": {
    "max": 0.0135,
@@ -2713,6 +2701,24 @@
    "n": 1,
    "cat": "armours"
   },
+  "Dousing Charm": {
+   "max": 0.01203,
+   "name": "Beira's Anguish",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Staunching Charm": {
+   "max": 0.01203,
+   "name": "Sanguis Heroum",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Lazuli Ring": {
+   "max": 0.01201,
+   "name": "Doedre's Damning",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Frigid Wand": {
    "max": 0.01194,
    "name": "Shattered Moon",
@@ -2755,22 +2761,10 @@
    "n": 1,
    "cat": "armours"
   },
-  "Gold Amulet": {
-   "max": 0.01128,
-   "name": "Serpent's Egg",
-   "n": 3,
-   "cat": "accessories"
-  },
   "Iron Ring": {
-   "max": 0.01128,
+   "max": 0.01171,
    "name": "Prized Pain",
    "n": 4,
-   "cat": "accessories"
-  },
-  "Loaded Belt": {
-   "max": 0.01114,
-   "name": "Belmund's Bandolier",
-   "n": 1,
    "cat": "accessories"
   },
   "Cinched Boots": {
@@ -2814,6 +2808,30 @@
    "name": "Solus Ipse",
    "n": 1,
    "cat": "armours"
+  },
+  "Grounding Charm": {
+   "max": 0.00902,
+   "name": "The Black Cat",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Fine Belt": {
+   "max": 0.00901,
+   "name": "Shavronne's Satchel",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Loaded Belt": {
+   "max": 0.00901,
+   "name": "Belmund's Bandolier",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Veridical Chain": {
+   "max": 0.00901,
+   "name": "Eventide Petals",
+   "n": 1,
+   "cat": "accessories"
   },
   "Construct Hammer": {
    "max": 0.00896,
@@ -2886,12 +2904,6 @@
    "name": "Thunderfist",
    "n": 1,
    "cat": "armours"
-  },
-  "Staunching Charm": {
-   "max": 0.00868,
-   "name": "Sanguis Heroum",
-   "n": 1,
-   "cat": "charms"
   },
   "Seal Relic": {
    "max": 0.00858,
@@ -2971,6 +2983,24 @@
    "n": 1,
    "cat": "armours"
   },
+  "Double Belt": {
+   "max": 0.006,
+   "name": "Bijouborne",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Scarlet Pendant": {
+   "max": 0.006,
+   "name": "Reins of the Lord",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Topaz Ring": {
+   "max": 0.006,
+   "name": "Levinstone",
+   "n": 3,
+   "cat": "accessories"
+  },
   "Arced Blade": {
    "max": 0.00597,
    "name": "Hiltless",
@@ -3049,35 +3079,11 @@
    "n": 1,
    "cat": "armours"
   },
-  "Topaz Ring": {
-   "max": 0.00575,
-   "name": "Levinstone",
-   "n": 3,
-   "cat": "accessories"
-  },
   "Breach Tablet": {
    "max": 0.00572,
    "name": "Wraeclast Besieged",
    "n": 1,
    "cat": "tablets"
-  },
-  "Emerald Ring": {
-   "max": 0.00564,
-   "name": "Thief's Torment",
-   "n": 3,
-   "cat": "accessories"
-  },
-  "Lazuli Ring": {
-   "max": 0.00564,
-   "name": "Doedre's Damning",
-   "n": 3,
-   "cat": "accessories"
-  },
-  "Double Belt": {
-   "max": 0.00536,
-   "name": "Bijouborne",
-   "n": 1,
-   "cat": "accessories"
   },
   "Anchorite Garb": {
    "max": 0.00412,
@@ -3277,6 +3283,30 @@
    "n": 1,
    "cat": "armours"
   },
+  "Crimson Amulet": {
+   "max": 0.00327,
+   "name": "Igniferis",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Rawhide Belt": {
+   "max": 0.00327,
+   "name": "Meginord's Girdle",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Ruby Ring": {
+   "max": 0.00327,
+   "name": "Blistering Bond",
+   "n": 2,
+   "cat": "accessories"
+  },
+  "Linen Belt": {
+   "max": 0.00318,
+   "name": "Keelhaul",
+   "n": 2,
+   "cat": "accessories"
+  },
   "Ancestral Mail": {
    "max": 0.00314,
    "name": "Lightning Coil",
@@ -3444,6 +3474,36 @@
    "name": "Legionstride",
    "n": 1,
    "cat": "armours"
+  },
+  "Antidote Charm": {
+   "max": 0.00301,
+   "name": "Arakaali's Gift",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Gargantuan Life Flask": {
+   "max": 0.00301,
+   "name": "Blood of the Warrior",
+   "n": 1,
+   "cat": "flasks"
+  },
+  "Ruby Charm": {
+   "max": 0.00301,
+   "name": "Ngamahu's Chosen",
+   "n": 1,
+   "cat": "charms"
+  },
+  "Abyssal Signet": {
+   "max": 0.003,
+   "name": "Grip of Kulemak",
+   "n": 1,
+   "cat": "accessories"
+  },
+  "Lunar Amulet": {
+   "max": 0.003,
+   "name": "Nighthowl",
+   "n": 2,
+   "cat": "accessories"
   },
   "Barrier Quarterstaff": {
    "max": 0.00299,
@@ -3649,48 +3709,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Antidote Charm": {
-   "max": 0.00289,
-   "name": "Arakaali's Gift",
-   "n": 1,
-   "cat": "charms"
-  },
-  "Gargantuan Life Flask": {
-   "max": 0.00289,
-   "name": "Blood of the Warrior",
-   "n": 1,
-   "cat": "flasks"
-  },
-  "Ruby Charm": {
-   "max": 0.00289,
-   "name": "Ngamahu's Chosen",
-   "n": 1,
-   "cat": "charms"
-  },
-  "Topaz Charm": {
-   "max": 0.00289,
-   "name": "Valako's Roar",
-   "n": 1,
-   "cat": "charms"
-  },
-  "Rawhide Belt": {
-   "max": 0.00288,
-   "name": "Meginord's Girdle",
-   "n": 2,
-   "cat": "accessories"
-  },
-  "Ruby Ring": {
-   "max": 0.00288,
-   "name": "Blistering Bond",
-   "n": 2,
-   "cat": "accessories"
-  },
-  "Scarlet Pendant": {
-   "max": 0.00288,
-   "name": "Reins of the Lord",
-   "n": 1,
-   "cat": "accessories"
-  },
   "Amphora Relic": {
    "max": 0.00286,
    "name": "The Peacemaker's Draught",
@@ -3703,40 +3721,28 @@
    "n": 1,
    "cat": "relics"
   },
-  "Abyssal Signet": {
-   "max": 0.00282,
-   "name": "Grip of Kulemak",
-   "n": 1,
-   "cat": "accessories"
-  },
-  "Crimson Amulet": {
-   "max": 0.00282,
-   "name": "Idol of Uldurn",
-   "n": 2,
-   "cat": "accessories"
-  },
-  "Linen Belt": {
-   "max": 0.00282,
-   "name": "Midnight Braid",
-   "n": 2,
-   "cat": "accessories"
-  },
-  "Lunar Amulet": {
-   "max": 0.00282,
-   "name": "Rondel of Fragility",
-   "n": 2,
-   "cat": "accessories"
-  },
   "Sapphire Charm": {
-   "max": 0.00232,
+   "max": 0.00273,
    "name": "Breath of the Mountains",
    "n": 1,
    "cat": "charms"
   },
+  "Topaz Charm": {
+   "max": 0.00273,
+   "name": "Valako's Roar",
+   "n": 1,
+   "cat": "charms"
+  },
   "Azure Amulet": {
-   "max": 0.00221,
+   "max": 0.00235,
    "name": "The Everlasting Gaze",
    "n": 2,
+   "cat": "accessories"
+  },
+  "Long Belt": {
+   "max": 0.00235,
+   "name": "Soul Tether",
+   "n": 1,
    "cat": "accessories"
   },
   "Beaded Circlet": {
@@ -3810,12 +3816,6 @@
    "name": "Bushwhack",
    "n": 1,
    "cat": "armours"
-  },
-  "Long Belt": {
-   "max": 0.00221,
-   "name": "Soul Tether",
-   "n": 1,
-   "cat": "accessories"
   },
   "Mail Sabatons": {
    "max": 0.00221,
