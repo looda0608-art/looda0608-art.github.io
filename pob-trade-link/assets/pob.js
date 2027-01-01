@@ -4,8 +4,13 @@
 (function () {
   'use strict';
 
-  var HOST = { en: 'https://www.pathofexile.com', ko: 'https://poe.kakaogames.com' };
-  var PATH = { poe1: '/trade/search/', poe2: '/trade2/search/poe2/' };
+  /* PoE2 trade moved to pathofexile2.com / poe2.kakaogames.com (2026-12-15).
+     Its search is now a base64url(gzip(JSON)) blob in the path, not ?q=. */
+  var HOST = {
+    poe1: { en: 'https://www.pathofexile.com', ko: 'https://poe.kakaogames.com' },
+    poe2: { en: 'https://pathofexile2.com', ko: 'https://poe2.kakaogames.com' }
+  };
+  var PATH = { poe1: '/trade/search/', poe2: '/trade/search/poe2/' };
   var PLACEHOLDER_NAMES = { 'New Item': 1, 'Basic': 1, 'Rare Item': 1, 'Crafted Item': 1 };
 
   var SLOT_KO = {
@@ -250,65 +255,102 @@
   /* ---------- query ---------- */
   function round1(n) { return Math.round(n * 10) / 10; }
 
-  function buildQuery(row, cfg, mode) {
-    var it = row.item, q = { query: { status: { option: 'online' } }, sort: { price: 'asc' } };
+  function queryPayload(row, cfg, mode) {
+    var it = row.item, payload = { status: { option: 'online' } };
     var warn = [];
     var rarity = (it.rarity || '').toLowerCase();
     if (rarity === 'unique' && it.name && !PLACEHOLDER_NAMES[it.name]) {
       if (cfg.realm === 'ko') {
-        var nm = cfg.ko.unique[it.name];
-        if (nm) q.query.name = nm; else warn.push('name');
-      } else q.query.name = it.name;
+        var nm = cfg.ko && cfg.ko.unique ? cfg.ko.unique[it.name] : null;
+        if (nm) payload.name = nm; else warn.push('name');
+      } else payload.name = it.name;
     }
     var base = it.base;
     if (cfg.realm === 'ko') {
-      base = cfg.ko.base[it.base] || null;
+      base = (cfg.ko && cfg.ko.base) ? cfg.ko.base[it.base] : null;
       if (!base) warn.push('base');
     }
-    if (base) q.query.type = base;
+    if (base) payload.type = base;
     var tf = {};
     if (rarity) tf.rarity = { option: rarity };
     if (cfg.useIlvl && it.ilvl) {
-      q.query.filters = q.query.filters || {};
-      q.query.filters.misc_filters = { filters: { ilvl: { min: it.ilvl } } };
+      if (cfg.game === 'poe2') {
+        tf.ilvl = { min: it.ilvl };
+      } else {
+        payload.filters = payload.filters || {};
+        payload.filters.misc_filters = { filters: { ilvl: { min: it.ilvl } } };
+      }
     }
     if (Object.keys(tf).length) {
-      q.query.filters = q.query.filters || {};
-      q.query.filters.type_filters = { filters: tf };
+      payload.filters = payload.filters || {};
+      payload.filters.type_filters = { filters: tf };
     }
     var stats = [], ors = [];
-    if (mode === 'base') {
-      var bq = { query: q.query, sort: { price: 'asc' } };
-      var league0 = cfg.league || 'Standard';
-      return { url: HOST[cfg.realm] + PATH[cfg.game] + encodeURIComponent(league0) + '?q=' + encodeURIComponent(JSON.stringify(bq)), warn: warn, filters: 0 };
+    if (mode !== 'base') {
+      (it.mods || []).forEach(function (mod) {
+        if (!mod.ids || !mod.checked) return;
+        var val = null;
+        if (mod.value != null && mod.value !== 0) {
+          val = round1(mod.value * cfg.pct / 100);
+          if (cfg.pct === 100) val = mod.value;
+        }
+        if (mod.ids.length === 1) {
+          var f = { id: mod.ids[0], disabled: false };
+          if (val != null) f.value = { min: val };
+          stats.push(f);
+        } else {
+          ors.push(mod.ids.slice(0, 6).map(function (id) {
+            var g = { id: id, disabled: false };
+            if (val != null) g.value = { min: val };
+            return g;
+          }));
+        }
+      });
     }
-    (it.mods || []).forEach(function (mod) {
-      if (!mod.ids || !mod.checked) return;
-      var val = null;
-      if (mod.value != null && mod.value !== 0) {
-        val = round1(mod.value * cfg.pct / 100);
-        if (cfg.pct === 100) val = mod.value;
-      }
-      if (mod.ids.length === 1) {
-        var f = { id: mod.ids[0], disabled: false };
-        if (val != null) f.value = { min: val };
-        stats.push(f);
-      } else {
-        ors.push(mod.ids.slice(0, 6).map(function (id) {
-          var g = { id: id, disabled: false };
-          if (val != null) g.value = { min: val };
-          return g;
-        }));
-      }
-    });
     var groups = [];
     if (stats.length) groups.push({ type: 'and', filters: stats });
     ors.forEach(function (g) { groups.push({ type: 'or', filters: g }); });
-    if (groups.length) q.query.stats = groups;
+    if (cfg.game === 'poe2') {
+      if (!groups.length) groups.push({ type: 'and', filters: [] });
+      payload.stats = groups;
+    } else if (groups.length) {
+      payload.stats = groups;
+    }
+    return { payload: payload, warn: warn, filters: stats.length + ors.length };
+  }
 
+  function gzipBase64Url(text) {
+    if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined') {
+      return Promise.reject(new Error('NO_COMPRESSION'));
+    }
+    var stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+    return new Response(stream).arrayBuffer().then(function (buf) {
+      var bytes = new Uint8Array(buf), bin = '';
+      for (var i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    });
+  }
+
+  /* PoE2 trade URL: <host>/trade/search/poe2/<league>/<base64url(gzip(query JSON))>
+     PoE1 trade URL: <host>/trade/search/<league>?q=<URL-encoded JSON body> */
+  function buildQuery(row, cfg, mode) {
+    var built = queryPayload(row, cfg, mode);
     var league = cfg.league || 'Standard';
-    var url = HOST[cfg.realm] + PATH[cfg.game] + encodeURIComponent(league) + '?q=' + encodeURIComponent(JSON.stringify(q));
-    return { url: url, warn: warn, filters: stats.length + ors.length };
+    if (cfg.game === 'poe2') {
+      return gzipBase64Url(JSON.stringify(built.payload)).then(function (blob) {
+        return {
+          url: HOST.poe2[cfg.realm] + PATH.poe2 + encodeURIComponent(league) + '/' + blob,
+          warn: built.warn, filters: built.filters
+        };
+      });
+    }
+    var body = { query: built.payload, sort: { price: 'asc' } };
+    return Promise.resolve({
+      url: HOST.poe1[cfg.realm] + PATH.poe1 + encodeURIComponent(league) + '?q=' + encodeURIComponent(JSON.stringify(body)),
+      warn: built.warn, filters: built.filters
+    });
   }
 
   /* ---------- UI ---------- */
@@ -484,27 +526,11 @@
     host.hidden = false;
   }
 
+  var linkSeq = 0;
   function refreshLinks() {
     if (!state.built) return;
     var cfg = state.cfg;
-    state.built.items.forEach(function (row, idx) {
-      var res = buildQuery(row, cfg);
-      var a = document.querySelector('[data-open="' + idx + '"]');
-      if (a) {
-        a.href = res.url;
-        a.removeAttribute('aria-disabled');
-      }
-      var ch = document.querySelector('[data-cheap="' + idx + '"]');
-      if (ch) ch.href = buildQuery(row, cfg, 'base').url;
-      var w = el('warn-' + idx);
-      if (w) {
-        var msgs = [];
-        if (res.warn.indexOf('base') >= 0) msgs.push(t('warn-base'));
-        if (res.warn.indexOf('name') >= 0) msgs.push(t('warn-name'));
-        w.textContent = msgs.join(' ');
-        w.hidden = !msgs.length;
-      }
-    });
+    var seq = ++linkSeq;
     var sum = el('pt-summary');
     if (sum) {
       var on = 0;
@@ -516,6 +542,30 @@
         .replace('{on}', on)
         .replace('{total}', state.built.total);
     }
+    state.built.items.forEach(function (row, idx) {
+      Promise.all([buildQuery(row, cfg), buildQuery(row, cfg, 'base')]).then(function (out) {
+        if (seq !== linkSeq) return;
+        var res = out[0], cheap = out[1];
+        var a = document.querySelector('[data-open="' + idx + '"]');
+        if (a) {
+          a.href = res.url;
+          a.removeAttribute('aria-disabled');
+        }
+        var ch = document.querySelector('[data-cheap="' + idx + '"]');
+        if (ch) ch.href = cheap.url;
+        var w = el('warn-' + idx);
+        if (w) {
+          var msgs = [];
+          if (res.warn.indexOf('base') >= 0) msgs.push(t('warn-base'));
+          if (res.warn.indexOf('name') >= 0) msgs.push(t('warn-name'));
+          w.textContent = msgs.join(' ');
+          w.hidden = !msgs.length;
+        }
+      }).catch(function (e) {
+        console.warn(e);
+        if (seq === linkSeq) setStatus(t(e && e.message === 'NO_COMPRESSION' ? 'err-browser' : 'err-code'), 'err');
+      });
+    });
   }
 
   function copyText(text, btn) {
@@ -613,16 +663,35 @@
     var copyAll = el('pt-copy-all');
     if (copyAll) copyAll.addEventListener('click', function () {
       if (!state.built) return;
-      var lines = state.built.items.map(function (row) {
-        return row.slot + ' · ' + (row.item.name || row.item.base) + '\n' + buildQuery(row, state.cfg).url;
-      });
-      copyText(lines.join('\n\n'), copyAll);
+      var cfg = state.cfg;
+      Promise.all(state.built.items.map(function (row) {
+        return buildQuery(row, cfg).then(function (res) {
+          return row.slot + ' · ' + (row.item.name || row.item.base) + '\n' + res.url;
+        });
+      })).then(function (lines) {
+        copyText(lines.join('\n\n'), copyAll);
+      }).catch(function (e) { console.warn(e); });
     });
     var openAll = el('pt-open-all');
     if (openAll) openAll.addEventListener('click', function () {
       if (!state.built) return;
-      state.built.items.forEach(function (row) {
-        window.open(buildQuery(row, state.cfg).url, '_blank');
+      var cfg = state.cfg;
+      var wins = state.built.items.map(function () {
+        try { return window.open('about:blank', '_blank'); } catch (e) { return null; }
+      });
+      Promise.all(state.built.items.map(function (row) {
+        return buildQuery(row, cfg).then(function (res) { return res.url; }, function () { return ''; });
+      })).then(function (urls) {
+        urls.forEach(function (url, i) {
+          if (!url) return;
+          var w = wins[i];
+          if (w && !w.closed) {
+            try { w.opener = null; } catch (e) {}
+            try { w.location.href = url; } catch (e) {}
+          } else {
+            try { window.open(url, '_blank'); } catch (e) {}
+          }
+        });
       });
     });
     var sample = el('pt-sample');
@@ -651,5 +720,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.PoBTrade = { parseItemText: parseItemText, normText: normText, rollValue: rollValue, parseBuild: parseBuild, buildQuery: buildQuery, inflate: inflate, b64ToBytes: b64ToBytes, state: state, loadGame: loadGame, attachStats: attachStats };
+  window.PoBTrade = { parseItemText: parseItemText, normText: normText, rollValue: rollValue, parseBuild: parseBuild, buildQuery: buildQuery, queryPayload: queryPayload, gzipBase64Url: gzipBase64Url, inflate: inflate, b64ToBytes: b64ToBytes, state: state, loadGame: loadGame, attachStats: attachStats };
 })();
