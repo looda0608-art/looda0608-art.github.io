@@ -2,12 +2,12 @@
  "schema": 1,
  "league": "Conquerors of Wraeclast",
  "leagueFirstSeen": "2026-12-11",
- "checkedAt": "2027-01-02T03:08:33Z",
- "changedAt": "2027-01-02T03:08:33Z",
+ "checkedAt": "2027-01-02T06:08:30Z",
+ "changedAt": "2027-01-02T06:08:30Z",
  "unit": "div",
  "rates": {
-  "chaos": 18.4,
-  "ex": 341.7
+  "chaos": 18.14,
+  "ex": 341.0
  },
  "sources": {
   "ninja": true,
@@ -20,12 +20,12 @@
    "cat": "lineage"
   },
   "Silas' Hunger": {
-   "p": 212.0,
+   "p": 223.0,
    "c": 1,
    "cat": "lineage"
   },
   "Uul-Netol's Embrace": {
-   "p": 196.0,
+   "p": 204.0,
    "c": 2,
    "cat": "lineage"
   },
@@ -45,59 +45,59 @@
    "cat": "lineage"
   },
   "Uhtred's Exodus": {
-   "p": 119.0,
+   "p": 116.0,
    "c": 2,
    "cat": "lineage"
   },
   "Tul's Stillness": {
-   "p": 48.3,
+   "p": 56.8,
    "c": 2,
    "cat": "lineage"
   },
   "Khatal's Rejuvenation": {
-   "p": 48.1,
+   "p": 47.6,
+   "c": 2,
+   "cat": "lineage"
+  },
+  "Rakiata's Flow": {
+   "p": 41.9,
+   "c": 2,
+   "cat": "lineage"
+  },
+  "Atalui's Bloodletting": {
+   "p": 41.2,
    "c": 2,
    "cat": "lineage"
   },
   "Omen of the Hunt": {
-   "p": 45.1,
+   "p": 39.1,
    "c": 2,
    "cat": "ritual"
   },
-  "Atalui's Bloodletting": {
-   "p": 39.2,
-   "c": 2,
-   "cat": "lineage"
-  },
   "Tecrod's Gaze": {
-   "p": 35.7,
+   "p": 36.8,
    "c": 2,
    "cat": "abyss"
   },
-  "Rakiata's Flow": {
-   "p": 32.6,
-   "c": 2,
-   "cat": "lineage"
-  },
   "Uhtred's Augury": {
-   "p": 32.4,
+   "p": 32.3,
    "c": 2,
    "cat": "lineage"
-  },
-  "Omen of Secret Compartments": {
-   "p": 27.8,
-   "c": 2,
-   "cat": "ritual"
   },
   "Seraph's Heart": {
-   "p": 26.1,
+   "p": 29.0,
    "c": 2,
    "cat": "lineage"
   },
   "Xoph's Pyre": {
-   "p": 24.5,
+   "p": 24.6,
    "c": 2,
    "cat": "lineage"
+  },
+  "Omen of Secret Compartments": {
+   "p": 24.1,
+   "c": 2,
+   "cat": "ritual"
   },
   "Omen of Light": {
    "p": 20.8,
@@ -105,13 +105,18 @@
    "cat": "abyss"
   },
   "Vorana's Siege": {
-   "p": 20.5,
+   "p": 18.8,
    "c": 2,
    "cat": "lineage"
   },
   "Hyrri's Draw": {
-   "p": 14.1,
+   "p": 13.8,
    "c": 1,
+   "cat": "lineage"
+  },
+  "Uhtred's Omen": {
+   "p": 12.9,
+   "c": 2,
    "cat": "lineage"
   },
   "Esh's Radiance": {
@@ -119,75 +124,75 @@
    "c": 2,
    "cat": "lineage"
   },
-  "Uhtred's Omen": {
-   "p": 12.5,
-   "c": 2,
-   "cat": "lineage"
-  },
   "Simulacrum": {
-   "p": 11.5,
+   "p": 11.4,
    "c": 2,
    "cat": "delirium"
   },
   "Omen of Chance": {
-   "p": 10.4,
+   "p": 10.5,
    "c": 2,
    "cat": "ritual"
   },
   "Ancient Jawbone": {
-   "p": 9.71,
+   "p": 9.65,
    "c": 2,
    "cat": "abyss"
   },
   "Omen of Sinistral Annulment": {
-   "p": 8.69,
+   "p": 8.64,
    "c": 2,
    "cat": "ritual"
   },
   "Omen of Dextral Annulment": {
-   "p": 7.59,
+   "p": 8.07,
    "c": 2,
    "cat": "ritual"
   },
   "Omen of Sinistral Erasure": {
-   "p": 7.28,
+   "p": 7.57,
    "c": 2,
    "cat": "ritual"
   },
   "Breachlord Sac": {
-   "p": 6.92,
+   "p": 6.91,
    "c": 2,
    "cat": "breach"
   },
-  "Omen of Dextral Erasure": {
-   "p": 6.67,
-   "c": 2,
-   "cat": "ritual"
-  },
-  "Amanamu's Gaze": {
-   "p": 6.59,
-   "c": 2,
-   "cat": "abyss"
-  },
   "Ulaman's Gaze": {
-   "p": 6.56,
+   "p": 6.84,
    "c": 2,
    "cat": "abyss"
   },
   "Lundara's Gale": {
-   "p": 6.35,
+   "p": 6.76,
    "c": 1,
    "cat": "lineage"
   },
+  "Omen of Dextral Erasure": {
+   "p": 6.76,
+   "c": 2,
+   "cat": "ritual"
+  },
+  "Amanamu's Gaze": {
+   "p": 6.54,
+   "c": 2,
+   "cat": "abyss"
+  },
   "Omen of Whittling": {
-   "p": 5.81,
+   "p": 5.74,
    "c": 2,
    "cat": "ritual"
   },
   "Kulemak's Invitation": {
-   "p": 4.43,
+   "p": 4.39,
    "c": 2,
    "cat": "abyss"
+  },
+  "Mórrigan's Insight": {
+   "p": 4.1,
+   "c": 2,
+   "cat": "lineage"
   },
   "Breachlord's Rift": {
    "p": 4.04,
@@ -195,47 +200,42 @@
    "cat": "lineage"
   },
   "Potent Liquid Ferocity": {
-   "p": 3.73,
+   "p": 3.79,
    "c": 2,
    "cat": "delirium"
   },
   "Raven's Reflection": {
-   "p": 3.56,
+   "p": 3.72,
    "c": 1,
    "cat": "delirium"
   },
-  "Mórrigan's Insight": {
-   "p": 3.55,
-   "c": 2,
-   "cat": "lineage"
-  },
   "Concentrated Liquid Isolation": {
-   "p": 3.45,
+   "p": 3.56,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Ancient Potent Liquid Contempt": {
+   "p": 3.46,
    "c": 2,
    "cat": "delirium"
   },
   "Head of the King": {
-   "p": 3.44,
+   "p": 3.43,
    "c": 2,
    "cat": "ritual"
-  },
-  "Zerphi's Infamy": {
-   "p": 3.1,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Ancient Potent Liquid Contempt": {
-   "p": 3.04,
-   "c": 2,
-   "cat": "delirium"
   },
   "Omen of Abyssal Echoes": {
    "p": 2.87,
    "c": 2,
    "cat": "abyss"
   },
+  "Zerphi's Infamy": {
+   "p": 2.73,
+   "c": 2,
+   "cat": "lineage"
+  },
   "Ancient Collarbone": {
-   "p": 2.82,
+   "p": 2.72,
    "c": 2,
    "cat": "abyss"
   },
@@ -245,47 +245,42 @@
    "cat": "lineage"
   },
   "Refined Necrotic Catalyst": {
-   "p": 2.35,
+   "p": 2.4,
    "c": 2,
    "cat": "breach"
   },
   "Ancient Rib": {
-   "p": 2.32,
+   "p": 2.27,
    "c": 2,
    "cat": "abyss"
   },
   "Amanamu's Tithe": {
-   "p": 1.58,
+   "p": 1.43,
    "c": 2,
    "cat": "lineage"
   },
   "Esh's Prowess": {
-   "p": 1.21,
+   "p": 1.15,
    "c": 2,
    "cat": "lineage"
   },
   "Concentrated Liquid Suffering": {
-   "p": 1.09,
+   "p": 1.13,
    "c": 2,
    "cat": "delirium"
   },
-  "Garukhan's Resolve": {
-   "p": 1.03,
-   "c": 2,
-   "cat": "lineage"
-  },
   "Breachstone": {
-   "p": 0.957,
+   "p": 0.93,
    "c": 2,
    "cat": "breach"
   },
-  "Omen of Sanctification": {
-   "p": 0.808,
+  "Garukhan's Resolve": {
+   "p": 0.824,
    "c": 2,
-   "cat": "ritual"
+   "cat": "lineage"
   },
   "Celestial Alloy": {
-   "p": 0.806,
+   "p": 0.82,
    "c": 2,
    "cat": "expedition"
   },
@@ -294,858 +289,863 @@
    "c": 2,
    "cat": "abyss"
   },
+  "Omen of Sanctification": {
+   "p": 0.753,
+   "c": 2,
+   "cat": "ritual"
+  },
+  "Kurgal's Gaze": {
+   "p": 0.722,
+   "c": 2,
+   "cat": "abyss"
+  },
   "Uhtred's Saga": {
-   "p": 0.706,
+   "p": 0.667,
    "c": 2,
    "cat": "expedition"
   },
   "Medved's Saga": {
-   "p": 0.701,
+   "p": 0.66,
    "c": 2,
    "cat": "expedition"
   },
-  "Kurgal's Gaze": {
-   "p": 0.671,
-   "c": 2,
-   "cat": "abyss"
-  },
   "Arbiter's Ignition": {
-   "p": 0.613,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Breachlord's Amalgam": {
-   "p": 0.599,
+   "p": 0.601,
    "c": 2,
    "cat": "lineage"
   },
   "Olroth's Saga": {
-   "p": 0.56,
+   "p": 0.568,
    "c": 2,
    "cat": "expedition"
   },
   "Sevira's Devotion": {
-   "p": 0.56,
+   "p": 0.535,
    "c": 1,
+   "cat": "lineage"
+  },
+  "Breachlord's Amalgam": {
+   "p": 0.494,
+   "c": 2,
    "cat": "lineage"
   },
   "An Audience with the King": {
-   "p": 0.49,
+   "p": 0.492,
    "c": 2,
    "cat": "ritual"
   },
-  "Zarokh's Revolt": {
-   "p": 0.453,
-   "c": 1,
+  "Uhtred's Rite": {
+   "p": 0.431,
+   "c": 2,
    "cat": "lineage"
   },
-  "Preserved Cranium": {
-   "p": 0.407,
-   "c": 2,
-   "cat": "abyss"
-  },
   "Refined Reaver Catalyst": {
-   "p": 0.373,
+   "p": 0.396,
    "c": 2,
    "cat": "breach"
   },
+  "Preserved Cranium": {
+   "p": 0.389,
+   "c": 2,
+   "cat": "abyss"
+  },
   "Concentrated Liquid Fear": {
-   "p": 0.368,
+   "p": 0.382,
    "c": 2,
    "cat": "delirium"
   },
+  "Prototype Seventeen": {
+   "p": 0.361,
+   "c": 2,
+   "cat": "lineage"
+  },
   "Reaver Catalyst": {
-   "p": 0.331,
+   "p": 0.326,
    "c": 2,
    "cat": "breach"
   },
-  "Transcendent Alloy": {
-   "p": 0.313,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Sione's Temper": {
-   "p": 0.296,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Uhtred's Rite": {
-   "p": 0.288,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Omen of Sinistral Necromancy": {
-   "p": 0.283,
-   "c": 2,
-   "cat": "abyss"
-  },
   "Greatwolf's Bane": {
-   "p": 0.282,
+   "p": 0.304,
    "c": 1,
    "cat": "lineage"
   },
-  "Omen of Dextral Necromancy": {
-   "p": 0.273,
+  "Sione's Temper": {
+   "p": 0.301,
+   "c": 2,
+   "cat": "lineage"
+  },
+  "Transcendent Alloy": {
+   "p": 0.3,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Omen of Sinistral Necromancy": {
+   "p": 0.277,
    "c": 2,
    "cat": "abyss"
   },
-  "Prototype Seventeen": {
-   "p": 0.265,
+  "Uhtred's Constellation": {
+   "p": 0.27,
    "c": 2,
    "cat": "lineage"
+  },
+  "Omen of Dextral Necromancy": {
+   "p": 0.264,
+   "c": 2,
+   "cat": "abyss"
   },
   "Omen of Dextral Crystallisation": {
-   "p": 0.251,
-   "c": 2,
-   "cat": "ritual"
-  },
-  "Uhtred's Constellation": {
-   "p": 0.243,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Atziri's Allure": {
-   "p": 0.24,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Omen of Reinforcements": {
-   "p": 0.237,
+   "p": 0.262,
    "c": 2,
    "cat": "ritual"
   },
   "Styrn's Ferocity": {
-   "p": 0.231,
+   "p": 0.262,
    "c": 2,
    "cat": "lineage"
   },
-  "Refined Chayula's Catalyst": {
-   "p": 0.224,
+  "Atziri's Allure": {
+   "p": 0.242,
    "c": 2,
-   "cat": "breach"
+   "cat": "lineage"
   },
-  "Omen of Answered Prayers": {
-   "p": 0.214,
+  "Zarokh's Revolt": {
+   "p": 0.229,
    "c": 1,
-   "cat": "ritual"
+   "cat": "lineage"
   },
   "Omen of the Blessed": {
-   "p": 0.208,
+   "p": 0.212,
    "c": 2,
    "cat": "ritual"
+  },
+  "Refined Chayula's Catalyst": {
+   "p": 0.204,
+   "c": 2,
+   "cat": "breach"
   },
   "Sovereign Alloy": {
    "p": 0.203,
    "c": 2,
    "cat": "expedition"
   },
-  "Styrn's Mountain": {
-   "p": 0.195,
-   "c": 0,
-   "cat": "lineage"
-  },
-  "Sibilant Catalyst": {
-   "p": 0.188,
+  "Omen of Answered Prayers": {
+   "p": 0.191,
    "c": 2,
-   "cat": "breach"
+   "cat": "ritual"
   },
-  "Doedre's Undoing": {
-   "p": 0.186,
+  "Xibaqua's Rending": {
+   "p": 0.191,
    "c": 2,
    "cat": "lineage"
   },
   "Kaom's Madness": {
-   "p": 0.186,
+   "p": 0.19,
    "c": 2,
    "cat": "lineage"
   },
-  "Xibaqua's Rending": {
-   "p": 0.179,
+  "Sibilant Catalyst": {
+   "p": 0.186,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Ancient Concentrated Liquid Isolation": {
+   "p": 0.177,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Doedre's Undoing": {
+   "p": 0.176,
    "c": 2,
    "cat": "lineage"
   },
   "Refined Sibilant Catalyst": {
-   "p": 0.178,
+   "p": 0.176,
    "c": 2,
    "cat": "breach"
   },
-  "Flesh Catalyst": {
-   "p": 0.171,
+  "Arbiter's Reach": {
+   "p": 0.174,
    "c": 2,
-   "cat": "breach"
+   "cat": "lineage"
   },
-  "Trickster's Shard": {
-   "p": 0.17,
+  "Ixchel's Torment": {
+   "p": 0.174,
    "c": 2,
    "cat": "lineage"
   },
   "Void Flux": {
-   "p": 0.166,
+   "p": 0.173,
    "c": 2,
    "cat": "expedition"
   },
-  "Refined Xoph's Catalyst": {
-   "p": 0.165,
+  "Potent Liquid Contempt": {
+   "p": 0.169,
    "c": 2,
-   "cat": "breach"
+   "cat": "delirium"
   },
-  "Ixchel's Torment": {
-   "p": 0.163,
-   "c": 2,
+  "Olroth's Hubris": {
+   "p": 0.168,
+   "c": 1,
    "cat": "lineage"
   },
-  "Ancient Concentrated Liquid Isolation": {
-   "p": 0.159,
-   "c": 2,
-   "cat": "delirium"
-  },
-  "Potent Liquid Contempt": {
-   "p": 0.159,
-   "c": 2,
-   "cat": "delirium"
-  },
   "Omen of Amelioration": {
-   "p": 0.153,
+   "p": 0.168,
    "c": 2,
    "cat": "ritual"
   },
-  "Olroth's Hubris": {
-   "p": 0.152,
+  "Omen of Reinforcements": {
+   "p": 0.168,
+   "c": 1,
+   "cat": "ritual"
+  },
+  "Flesh Catalyst": {
+   "p": 0.164,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Hayoxi's Fulmination": {
+   "p": 0.159,
    "c": 2,
    "cat": "lineage"
+  },
+  "Refined Xoph's Catalyst": {
+   "p": 0.159,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Trickster's Shard": {
+   "p": 0.158,
+   "c": 2,
+   "cat": "lineage"
+  },
+  "Meginord's Pride": {
+   "p": 0.148,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Refined Esh's Catalyst": {
+   "p": 0.148,
+   "c": 2,
+   "cat": "breach"
   },
   "Omen of Sinistral Crystallisation": {
    "p": 0.144,
    "c": 2,
    "cat": "ritual"
   },
-  "Refined Esh's Catalyst": {
+  "Refined Tul's Catalyst": {
    "p": 0.144,
    "c": 2,
    "cat": "breach"
   },
-  "The Triskelion Reforged": {
-   "p": 0.141,
-   "c": 1,
-   "cat": "expedition"
-  },
-  "Refined Tul's Catalyst": {
-   "p": 0.138,
-   "c": 2,
-   "cat": "breach"
-  },
   "The Runebinder's Alloy": {
-   "p": 0.138,
+   "p": 0.134,
    "c": 2,
    "cat": "expedition"
   },
-  "Arbiter's Reach": {
-   "p": 0.131,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Meginord's Pride": {
+  "The Triskelion Reforged": {
    "p": 0.13,
    "c": 1,
-   "cat": "lineage"
+   "cat": "expedition"
   },
-  "Hayoxi's Fulmination": {
-   "p": 0.119,
+  "The Runefather's Alloy": {
+   "p": 0.111,
    "c": 2,
-   "cat": "lineage"
+   "cat": "expedition"
   },
-  "Liquid Despair": {
-   "p": 0.113,
-   "c": 2,
-   "cat": "delirium"
-  },
-  "Tasalio's Rhythm": {
-   "p": 0.113,
+  "Tul's Avalanche": {
+   "p": 0.111,
    "c": 0,
    "cat": "lineage"
   },
-  "The Runefather's Alloy": {
-   "p": 0.112,
-   "c": 2,
-   "cat": "expedition"
-  },
   "Omen of Catalysing Exaltation": {
-   "p": 0.11,
+   "p": 0.108,
    "c": 2,
    "cat": "ritual"
+  },
+  "Styrn's Mountain": {
+   "p": 0.108,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Zarokh's Refrain": {
+   "p": 0.105,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Liquid Despair": {
+   "p": 0.104,
+   "c": 2,
+   "cat": "delirium"
   },
   "Refined Skittering Catalyst": {
    "p": 0.104,
    "c": 2,
    "cat": "breach"
   },
-  "Ancient Potent Liquid Ferocity": {
-   "p": 0.103,
+  "Xoph's Catalyst": {
+   "p": 0.102,
    "c": 2,
-   "cat": "delirium"
+   "cat": "breach"
   },
-  "Zarokh's Refrain": {
-   "p": 0.103,
+  "Varashta's Blessing": {
+   "p": 0.1,
    "c": 1,
    "cat": "lineage"
   },
   "Ancient Concentrated Liquid Suffering": {
-   "p": 0.101,
+   "p": 0.0998,
    "c": 2,
    "cat": "delirium"
   },
-  "Xoph's Catalyst": {
-   "p": 0.101,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Tecrod's Revenge": {
-   "p": 0.0975,
-   "c": 2,
-   "cat": "lineage"
-  },
   "Shattered Triskelion": {
-   "p": 0.0965,
+   "p": 0.098,
    "c": 1,
    "cat": "expedition"
   },
-  "Preserved Collarbone": {
-   "p": 0.0951,
-   "c": 2,
-   "cat": "abyss"
-  },
-  "Chilling Flux": {
-   "p": 0.083,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Dominus' Grasp": {
-   "p": 0.0814,
+  "Tecrod's Revenge": {
+   "p": 0.0979,
    "c": 2,
    "cat": "lineage"
   },
+  "Preserved Collarbone": {
+   "p": 0.0904,
+   "c": 2,
+   "cat": "abyss"
+  },
+  "Ancient Potent Liquid Ferocity": {
+   "p": 0.0891,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Tasalio's Rhythm": {
+   "p": 0.0882,
+   "c": 0,
+   "cat": "lineage"
+  },
+  "Ancient Concentrated Liquid Fear": {
+   "p": 0.0841,
+   "c": 1,
+   "cat": "delirium"
+  },
+  "Dominus' Grasp": {
+   "p": 0.0831,
+   "c": 2,
+   "cat": "lineage"
+  },
+  "Kurgal's Leash": {
+   "p": 0.081,
+   "c": 0,
+   "cat": "lineage"
+  },
+  "Ancient Liquid Disgust": {
+   "p": 0.0795,
+   "c": 0,
+   "cat": "delirium"
+  },
+  "Chilling Flux": {
+   "p": 0.0771,
+   "c": 2,
+   "cat": "expedition"
+  },
   "Olroth's Crest of the Sun": {
-   "p": 0.0782,
+   "p": 0.0748,
    "c": 2,
    "cat": "expedition"
   },
   "Esh's Catalyst": {
-   "p": 0.0682,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Refined Carapace Catalyst": {
-   "p": 0.0666,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Blazing Flux": {
    "p": 0.0657,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Tul's Catalyst": {
-   "p": 0.0646,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Vorana's Saga": {
-   "p": 0.0639,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Expedition Logbook": {
-   "p": 0.0636,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Crackling Flux": {
-   "p": 0.061,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Liquid Verisium": {
-   "p": 0.0609,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Protective Alloy": {
-   "p": 0.0607,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Omen of Sinistral Exaltation": {
-   "p": 0.0591,
-   "c": 2,
-   "cat": "ritual"
-  },
-  "Omen of Bartering": {
-   "p": 0.0587,
-   "c": 2,
-   "cat": "ritual"
-  },
-  "Gnawed Rib": {
-   "p": 0.0563,
-   "c": 1,
-   "cat": "abyss"
-  },
-  "Ancient Concentrated Liquid Fear": {
-   "p": 0.0557,
-   "c": 2,
-   "cat": "delirium"
-  },
-  "Atziri's Impatience": {
-   "p": 0.0544,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Ngamahu's Fire": {
-   "p": 0.0544,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Adaptive Alloy": {
-   "p": 0.0519,
-   "c": 1,
-   "cat": "expedition"
-  },
-  "Refined Uul-Netol's Catalyst": {
-   "p": 0.0513,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Olroth's Conviction": {
-   "p": 0.0506,
-   "c": 0,
-   "cat": "lineage"
-  },
-  "Kalisa's Crescendo": {
-   "p": 0.0501,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Prismatic Alloy": {
-   "p": 0.05,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Bhatair's Vengeance": {
-   "p": 0.0488,
-   "c": 0,
-   "cat": "lineage"
-  },
-  "Refined Neural Catalyst": {
-   "p": 0.0462,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Refined Flesh Catalyst": {
-   "p": 0.0459,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Neural Catalyst": {
-   "p": 0.0454,
    "c": 2,
    "cat": "breach"
   },
   "Ancient Potent Liquid Melancholy": {
-   "p": 0.0444,
+   "p": 0.0646,
    "c": 2,
    "cat": "delirium"
   },
-  "Runic Alloy": {
-   "p": 0.0436,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Skittering Catalyst": {
-   "p": 0.0433,
+  "Refined Carapace Catalyst": {
+   "p": 0.0645,
    "c": 2,
    "cat": "breach"
   },
-  "Tangmazu's Thurible": {
-   "p": 0.0431,
+  "Vorana's Saga": {
+   "p": 0.0641,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Ahn's Citadel": {
+   "p": 0.0639,
    "c": 1,
    "cat": "lineage"
   },
-  "Uruk's Smelting": {
-   "p": 0.0429,
+  "Tul's Catalyst": {
+   "p": 0.0637,
    "c": 2,
+   "cat": "breach"
+  },
+  "Blazing Flux": {
+   "p": 0.0635,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Protective Alloy": {
+   "p": 0.0629,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Crackling Flux": {
+   "p": 0.0622,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Liquid Verisium": {
+   "p": 0.062,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Uruk's Smelting": {
+   "p": 0.062,
+   "c": 1,
    "cat": "lineage"
   },
+  "Refined Uul-Netol's Catalyst": {
+   "p": 0.0594,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Morgana's Tempest": {
+   "p": 0.0581,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Omen of Sinistral Exaltation": {
+   "p": 0.0574,
+   "c": 2,
+   "cat": "ritual"
+  },
+  "Expedition Logbook": {
+   "p": 0.0557,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Guatelitzi's Ablation": {
+   "p": 0.0557,
+   "c": 0,
+   "cat": "lineage"
+  },
+  "Ngamahu's Fire": {
+   "p": 0.0551,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Omen of Bartering": {
+   "p": 0.0548,
+   "c": 1,
+   "cat": "ritual"
+  },
+  "Runic Alloy": {
+   "p": 0.0503,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Refined Neural Catalyst": {
+   "p": 0.0489,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Kulemak's Dominion": {
+   "p": 0.0476,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Prismatic Alloy": {
+   "p": 0.0476,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Expansive Alloy": {
+   "p": 0.0461,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Refined Flesh Catalyst": {
+   "p": 0.0452,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Neural Catalyst": {
+   "p": 0.0443,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Refined Adaptive Catalyst": {
+   "p": 0.0432,
+   "c": 2,
+   "cat": "breach"
+  },
   "Necrotic Catalyst": {
-   "p": 0.0422,
+   "p": 0.0427,
    "c": 2,
    "cat": "breach"
   },
   "Ancient Liquid Despair": {
-   "p": 0.042,
+   "p": 0.0422,
    "c": 2,
    "cat": "delirium"
   },
-  "Mystic Alloy": {
-   "p": 0.04,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Liquid Disgust": {
-   "p": 0.0393,
-   "c": 2,
-   "cat": "delirium"
-  },
-  "Morgana's Tempest": {
-   "p": 0.039,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Ailith's Chimes": {
-   "p": 0.0387,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Omen of Dextral Exaltation": {
-   "p": 0.0387,
-   "c": 2,
-   "cat": "ritual"
-  },
-  "Refined Adaptive Catalyst": {
-   "p": 0.0386,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Ahn's Citadel": {
-   "p": 0.0361,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Simulacrum Splinter": {
-   "p": 0.0355,
-   "c": 2,
-   "cat": "delirium"
-  },
-  "Cyclonic Alloy": {
-   "p": 0.0349,
-   "c": 1,
-   "cat": "expedition"
-  },
-  "Einhar's Beastrite": {
-   "p": 0.0347,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Omen of the Blackblooded": {
-   "p": 0.033,
-   "c": 2,
-   "cat": "abyss"
-  },
-  "Chayula's Catalyst": {
-   "p": 0.0321,
-   "c": 2,
-   "cat": "breach"
-  },
-  "Eonyr's Thunder": {
-   "p": 0.0314,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Ratha's Assault": {
-   "p": 0.0306,
+  "Cirel's Cultivation": {
+   "p": 0.0418,
    "c": 0,
    "cat": "lineage"
   },
-  "Gnawed Collarbone": {
-   "p": 0.0299,
+  "Kalisa's Crescendo": {
+   "p": 0.0409,
+   "c": 2,
+   "cat": "lineage"
+  },
+  "Olroth's Conviction": {
+   "p": 0.0407,
+   "c": 0,
+   "cat": "lineage"
+  },
+  "Mystic Alloy": {
+   "p": 0.0391,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Atziri's Impatience": {
+   "p": 0.0388,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Gnawed Rib": {
+   "p": 0.0384,
    "c": 2,
    "cat": "abyss"
   },
-  "Paquate's Pact": {
-   "p": 0.0299,
+  "Skittering Catalyst": {
+   "p": 0.0381,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Omen of Dextral Exaltation": {
+   "p": 0.0378,
+   "c": 2,
+   "cat": "ritual"
+  },
+  "Chayula's Catalyst": {
+   "p": 0.0375,
+   "c": 2,
+   "cat": "breach"
+  },
+  "Liquid Disgust": {
+   "p": 0.0374,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Tangmazu's Thurible": {
+   "p": 0.0374,
    "c": 2,
    "cat": "lineage"
+  },
+  "Einhar's Beastrite": {
+   "p": 0.0365,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Simulacrum Splinter": {
+   "p": 0.036,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Omen of the Blackblooded": {
+   "p": 0.0351,
+   "c": 2,
+   "cat": "abyss"
+  },
+  "Gnawed Collarbone": {
+   "p": 0.033,
+   "c": 2,
+   "cat": "abyss"
   },
   "Adaptive Catalyst": {
    "p": 0.0296,
    "c": 2,
    "cat": "breach"
   },
-  "Kulemak's Dominion": {
-   "p": 0.0288,
-   "c": 0,
+  "Gnawed Jawbone": {
+   "p": 0.0296,
+   "c": 2,
+   "cat": "abyss"
+  },
+  "Ailith's Chimes": {
+   "p": 0.0295,
+   "c": 2,
    "cat": "lineage"
   },
-  "Tul's Avalanche": {
-   "p": 0.0288,
+  "Eonyr's Thunder": {
+   "p": 0.0295,
    "c": 1,
    "cat": "lineage"
   },
-  "Omen of Putrefaction": {
-   "p": 0.028,
+  "Paquate's Pact": {
+   "p": 0.0284,
    "c": 2,
-   "cat": "abyss"
-  },
-  "Swift Alloy": {
-   "p": 0.0271,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Expansive Alloy": {
-   "p": 0.0262,
-   "c": 2,
-   "cat": "expedition"
-  },
-  "Omen of the Ancients": {
-   "p": 0.0256,
-   "c": 2,
-   "cat": "ritual"
-  },
-  "Arakaali's Lust": {
-   "p": 0.0252,
-   "c": 0,
    "cat": "lineage"
   },
-  "Gnawed Jawbone": {
+  "Swift Alloy": {
+   "p": 0.0268,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Cyclonic Alloy": {
    "p": 0.0251,
    "c": 2,
-   "cat": "abyss"
+   "cat": "expedition"
   },
-  "Omen of Greater Exaltation": {
-   "p": 0.0248,
-   "c": 2,
-   "cat": "ritual"
+  "Vilenta's Propulsion": {
+   "p": 0.0246,
+   "c": 1,
+   "cat": "lineage"
   },
-  "Potent Liquid Melancholy": {
-   "p": 0.0241,
-   "c": 2,
+  "Ancient Diluted Liquid Greed": {
+   "p": 0.0245,
+   "c": 0,
    "cat": "delirium"
   },
-  "Liquid Paranoia": {
-   "p": 0.0236,
+  "Adaptive Alloy": {
+   "p": 0.024,
    "c": 2,
-   "cat": "delirium"
+   "cat": "expedition"
+  },
+  "Darktongue's Reproach": {
+   "p": 0.0238,
+   "c": 1,
+   "cat": "lineage"
   },
   "Uul-Netol's Catalyst": {
-   "p": 0.0235,
+   "p": 0.0238,
    "c": 2,
    "cat": "breach"
   },
+  "Omen of the Ancients": {
+   "p": 0.0235,
+   "c": 2,
+   "cat": "ritual"
+  },
   "Daresso's Passion": {
-   "p": 0.0221,
+   "p": 0.0234,
    "c": 1,
    "cat": "lineage"
   },
-  "Kurgal's Leash": {
-   "p": 0.0221,
-   "c": 0,
-   "cat": "lineage"
+  "Potent Liquid Melancholy": {
+   "p": 0.0233,
+   "c": 2,
+   "cat": "delirium"
   },
   "Oisín's Oath": {
-   "p": 0.022,
+   "p": 0.023,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Omen of Greater Exaltation": {
+   "p": 0.0228,
+   "c": 2,
+   "cat": "ritual"
+  },
+  "Liquid Paranoia": {
+   "p": 0.0219,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Sevira's Malice": {
+   "p": 0.0215,
    "c": 1,
    "cat": "lineage"
   },
   "Omen of Resurgence": {
-   "p": 0.0217,
+   "p": 0.0214,
    "c": 2,
    "cat": "ritual"
   },
-  "Arjun's Medal": {
-   "p": 0.0201,
-   "c": 0,
+  "Sin's Lament": {
+   "p": 0.02,
+   "c": 1,
    "cat": "lineage"
-  },
-  "Cirel's Cultivation": {
-   "p": 0.0176,
-   "c": 0,
-   "cat": "lineage"
-  },
-  "Ancient Liquid Paranoia": {
-   "p": 0.0167,
-   "c": 2,
-   "cat": "delirium"
   },
   "Carapace Catalyst": {
-   "p": 0.0165,
+   "p": 0.0192,
    "c": 2,
    "cat": "breach"
   },
-  "Sevira's Malice": {
-   "p": 0.0163,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Liquid Envy": {
-   "p": 0.0158,
-   "c": 1,
-   "cat": "delirium"
-  },
-  "Darktongue's Reproach": {
-   "p": 0.0144,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Ancient Liquid Envy": {
-   "p": 0.0139,
-   "c": 1,
-   "cat": "delirium"
-  },
   "Solerai's Spite": {
-   "p": 0.0138,
+   "p": 0.0184,
    "c": 1,
    "cat": "lineage"
   },
-  "Tacati's Ire": {
-   "p": 0.0134,
+  "Omen of Putrefaction": {
+   "p": 0.0176,
+   "c": 2,
+   "cat": "abyss"
+  },
+  "Vruun's Inevitability": {
+   "p": 0.0163,
    "c": 0,
    "cat": "lineage"
   },
-  "Vilenta's Propulsion": {
+  "Arakaali's Lust": {
+   "p": 0.0137,
+   "c": 0,
+   "cat": "lineage"
+  },
+  "Ancient Diluted Liquid Guilt": {
+   "p": 0.0131,
+   "c": 0,
+   "cat": "delirium"
+  },
+  "Ratha's Assault": {
    "p": 0.0125,
-   "c": 2,
-   "cat": "lineage"
-  },
-  "Uhtred's Crest of the Chalice": {
-   "p": 0.0116,
-   "c": 1,
-   "cat": "expedition"
-  },
-  "Sin's Lament": {
-   "p": 0.0111,
    "c": 1,
    "cat": "lineage"
   },
-  "Preserved Jawbone": {
-   "p": 0.0102,
-   "c": 2,
-   "cat": "abyss"
-  },
-  "Preserved Rib": {
-   "p": 0.00957,
-   "c": 2,
-   "cat": "abyss"
-  },
-  "Tawhoa's Tending": {
-   "p": 0.0093,
+  "Bhatair's Vengeance": {
+   "p": 0.0122,
    "c": 1,
    "cat": "lineage"
   },
   "Romira's Requital": {
-   "p": 0.00923,
-   "c": 2,
+   "p": 0.012,
+   "c": 1,
    "cat": "lineage"
   },
-  "Ancient Diluted Liquid Guilt": {
-   "p": 0.00851,
-   "c": 0,
+  "Liquid Envy": {
+   "p": 0.011,
+   "c": 2,
    "cat": "delirium"
   },
-  "Ancient Diluted Liquid Greed": {
-   "p": 0.00805,
+  "Preserved Jawbone": {
+   "p": 0.0103,
+   "c": 2,
+   "cat": "abyss"
+  },
+  "Preserved Rib": {
+   "p": 0.00987,
+   "c": 2,
+   "cat": "abyss"
+  },
+  "Ancient Liquid Envy": {
+   "p": 0.00983,
    "c": 1,
    "cat": "delirium"
   },
-  "Diluted Liquid Greed": {
-   "p": 0.00672,
-   "c": 2,
-   "cat": "delirium"
-  },
-  "Exceptional Verisium": {
-   "p": 0.00631,
-   "c": 2,
+  "Uhtred's Crest of the Chalice": {
+   "p": 0.00936,
+   "c": 1,
    "cat": "expedition"
   },
   "Viridi's Lead": {
-   "p": 0.00618,
+   "p": 0.00717,
    "c": 0,
    "cat": "lineage"
-  },
-  "Ancient Liquid Disgust": {
-   "p": 0.00594,
-   "c": 1,
-   "cat": "delirium"
   },
   "Omen of the Liege": {
-   "p": 0.00559,
+   "p": 0.00627,
    "c": 1,
    "cat": "abyss"
   },
-  "Omen of the Sovereign": {
-   "p": 0.00469,
-   "c": 1,
-   "cat": "abyss"
-  },
-  "Omen of Refreshment": {
-   "p": 0.0042,
-   "c": 0,
-   "cat": "ritual"
-  },
-  "Vruun's Inevitability": {
-   "p": 0.00411,
+  "Tacati's Ire": {
+   "p": 0.00591,
    "c": 1,
    "cat": "lineage"
   },
-  "Diluted Liquid Guilt": {
-   "p": 0.00408,
+  "Ancient Liquid Paranoia": {
+   "p": 0.00559,
    "c": 1,
    "cat": "delirium"
   },
-  "Varashta's Blessing": {
+  "Exceptional Verisium": {
+   "p": 0.00517,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Diluted Liquid Greed": {
+   "p": 0.00515,
+   "c": 2,
+   "cat": "delirium"
+  },
+  "Diluted Liquid Guilt": {
+   "p": 0.00454,
+   "c": 1,
+   "cat": "delirium"
+  },
+  "Vorana's Crest of the Scythe": {
+   "p": 0.00343,
+   "c": 2,
+   "cat": "expedition"
+  },
+  "Omen of the Sovereign": {
+   "p": 0.00305,
+   "c": 1,
+   "cat": "abyss"
+  },
+  "Tawhoa's Tending": {
    "p": 0.00293,
    "c": 1,
    "cat": "lineage"
   },
-  "Vorana's Crest of the Scythe": {
-   "p": 0.00288,
-   "c": 2,
-   "cat": "expedition"
-  },
   "Innocence's Ambition": {
-   "p": 0.00281,
-   "c": 0,
-   "cat": "lineage"
-  },
-  "Helbrym's Hide": {
-   "p": 0.00272,
+   "p": 0.00268,
    "c": 0,
    "cat": "lineage"
   },
   "Breach Splinter": {
-   "p": 0.00263,
+   "p": 0.0026,
    "c": 2,
    "cat": "breach"
   },
-  "Vruun's Aftermath": {
-   "p": 0.00262,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Guatelitzi's Ablation": {
-   "p": 0.00242,
-   "c": 1,
-   "cat": "lineage"
-  },
-  "Ancient Diluted Liquid Ire": {
-   "p": 0.00228,
-   "c": 1,
-   "cat": "delirium"
-  },
-  "Omen of Gambling": {
-   "p": 0.00187,
+  "Omen of Refreshment": {
+   "p": 0.00258,
    "c": 1,
    "cat": "ritual"
   },
-  "Medved's Crest of the Circle": {
-   "p": 0.00179,
-   "c": 1,
-   "cat": "expedition"
+  "Helbrym's Hide": {
+   "p": 0.00255,
+   "c": 0,
+   "cat": "lineage"
   },
-  "Diluted Liquid Ire": {
-   "p": 0.0014,
+  "Arjun's Medal": {
+   "p": 0.00243,
+   "c": 1,
+   "cat": "lineage"
+  },
+  "Omen of Gambling": {
+   "p": 0.00242,
+   "c": 0,
+   "cat": "ritual"
+  },
+  "Ancient Diluted Liquid Ire": {
+   "p": 0.00217,
    "c": 1,
    "cat": "delirium"
   },
+  "Diluted Liquid Ire": {
+   "p": 0.00175,
+   "c": 1,
+   "cat": "delirium"
+  },
+  "Medved's Crest of the Circle": {
+   "p": 0.00162,
+   "c": 1,
+   "cat": "expedition"
+  },
+  "Vruun's Aftermath": {
+   "p": 0.00134,
+   "c": 1,
+   "cat": "lineage"
+  },
   "Verisium": {
-   "p": 8.7e-05,
+   "p": 8.57e-05,
    "c": 2,
    "cat": "expedition"
   }
