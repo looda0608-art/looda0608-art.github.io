@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="생활자동화노트">
 <meta name="theme-color" content="#0a0d14">
-<!-- Looda POE2 Loot Filter builder: v3.9 (NeverSink partial BaseType for Uncut gems + Lv.18 / Lv.5 support protection, dedicated Trial token card) -->
+<!-- Looda POE2 Loot Filter builder: v3.10 (chance-base protection: Normal Heavy Belt / Utility Belt shown with the crafting-base option when Belts are in scope) -->
 <link rel="canonical" href="https://loodatools.com/poe2-loot-filter/">
 <link rel="alternate" hreflang="ko" href="https://loodatools.com/poe2-loot-filter/">
 <link rel="alternate" hreflang="en" href="https://loodatools.com/en/poe2-loot-filter/">
@@ -854,7 +854,7 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
       <label class="junk-item"><input type="checkbox" data-junk="qualityGear"><span><b data-i18n="j-qual">퀄리티·홈 장비 강조</b><span data-i18n="j-qual-d">일반·매직 장비 중 퀄리티 15% 이상 또는 홈 2개 이상을 눈에 띄게 표시합니다.</span></span></label>
       <label class="junk-item"><input type="checkbox" data-junk="showTieredGear"><span><b data-i18n="j-tier">4~5등급 미확인 장비 보호·강조</b><span data-i18n="j-tier-d">미확인(Unidentified) 장비 중 4·5등급 희귀·매직을 잡템 숨김보다 먼저 표시합니다. UnidentifiedItemTier 조건은 미확인 상태로 떨어진 드롭에만 작동하며, 이미 확인(감정)된 아이템에는 적용되지 않습니다.</span></span></label>
       <div class="junk-item junk-craft">
-        <label class="jc-label"><input type="checkbox" data-junk="showCraftBase"><span><b data-i18n="j-craft">제작용 베이스 표시 (ilvl 82+ 일반·매직)</b><span data-i18n="j-craft-d">아이템 레벨 82 이상 일반·매직 장비를 소리 없이 차분한 테두리로 표시합니다. 부위는 아래에서 고릅니다. 모든 프리셋 기본 꺼짐입니다.</span></span></label>
+        <label class="jc-label"><input type="checkbox" data-junk="showCraftBase"><span><b data-i18n="j-craft">제작용 베이스 표시 (ilvl 82+ 일반·매직)</b><span data-i18n="j-craft-d">아이템 레벨 82 이상 일반·매직 장비를 소리 없이 차분한 테두리로 표시합니다. 부위는 아래에서 고릅니다. 모든 프리셋 기본 꺼짐입니다. 허리띠가 포함되면 기회의 오브(찬스)용 노멀 무거운 허리띠·특수 허리띠도 아이템 레벨과 관계없이 함께 표시합니다.</span></span></label>
         <select class="jc-scope" data-craft-scope aria-label="제작용 베이스 부위 선택" data-i18n-aria="j-craft-scope-aria">
           <option value="jewelry" data-i18n="j-craft-scope-jewelry">장신구만 (목걸이·허리띠·반지)</option>
           <option value="gear" data-i18n="j-craft-scope-gear">방어구·무기</option>
@@ -1467,7 +1467,7 @@ window.PAGE_I18N = {
     'j-tier': '4~5등급 미확인 장비 보호·강조',
     'j-tier-d': '미확인(Unidentified) 장비 중 4·5등급 희귀·매직을 잡템 숨김보다 먼저 표시합니다. UnidentifiedItemTier 조건은 미확인 상태로 떨어진 드롭에만 작동하며, 이미 확인(감정)된 아이템에는 적용되지 않습니다.',
     'j-craft': '제작용 베이스 표시 (ilvl 82+ 일반·매직)',
-    'j-craft-d': '아이템 레벨 82 이상 일반·매직 장비를 소리 없이 차분한 테두리로 표시합니다. 부위는 아래에서 고릅니다. 모든 프리셋 기본 꺼짐입니다.',
+    'j-craft-d': '아이템 레벨 82 이상 일반·매직 장비를 소리 없이 차분한 테두리로 표시합니다. 부위는 아래에서 고릅니다. 모든 프리셋 기본 꺼짐입니다. 허리띠가 포함되면 기회의 오브(찬스)용 노멀 무거운 허리띠·특수 허리띠도 아이템 레벨과 관계없이 함께 표시합니다.',
     'j-craft-scope-aria': '제작용 베이스 부위 선택',
     'j-craft-scope-jewelry': '장신구만 (목걸이·허리띠·반지)',
     'j-craft-scope-gear': '방어구·무기',
@@ -1831,7 +1831,7 @@ window.PAGE_I18N = {
     'j-tier': 'Protect & highlight Tier 4/5 unidentified gear',
     'j-tier-d': 'Shows unidentified Rare and Magic gear of Tier 4-5 ahead of the junk-gear hide rules. UnidentifiedItemTier only matches unidentified drops — it does nothing for items that are already identified.',
     'j-craft': 'Show crafting bases (ilvl 82+ Normal/Magic)',
-    'j-craft-d': 'Shows Normal and Magic gear with item level 82 or higher with a quiet border and no sound. Pick the slots below. Off by default in every preset.',
+    'j-craft-d': 'Shows Normal and Magic gear with item level 82 or higher with a quiet border and no sound. Pick the slots below. Off by default in every preset. When Belts are included, Normal Heavy Belt and Utility Belt (Orb of Chance bases for Headhunter / Mageblood) are also shown regardless of item level.',
     'j-craft-scope-aria': 'Crafting base slot scope',
     'j-craft-scope-jewelry': 'Jewellery only (Amulets, Belts, Rings)',
     'j-craft-scope-gear': 'Armour & weapons',
@@ -3121,10 +3121,19 @@ function buildFilter(st){
     pushBlock(L, 'Show', 'Normal / Magic gear with 2+ sockets', ['Rarity Normal Magic','Sockets >= 2','Class == ' + q(GEAR_CLASSES)], ['SetFontSize 30','SetBorderColor 120 190 255 255','SetBackgroundColor 20 20 0 170','MinimapIcon 2 White Square']);
   }
 
-  // ---- PRIORITY SHOW (v3.5): crafting bases — quiet border, no sound / beam / icon ----
+  // ---- PRIORITY SHOW (v3.5 → v3.10): crafting bases — quiet border, no sound / beam / icon ----
   if (st.junk.showCraftBase){
     pushBlock(L, 'Show', 'Crafting bases (ilvl 82+ Normal/Magic)', ['ItemLevel >= 82','Rarity Normal Magic','Class == ' + q(craftScopeList(st.craftBaseScope))],
       ['SetFontSize 34','SetTextColor 235 235 245 255','SetBorderColor 200 200 220 255','SetBackgroundColor 20 24 34 210']);
+    /* v3.10: chance bases (Orb of Chance) — Normal Heavy Belt (Headhunter / Waistgate) and Normal Utility Belt
+       (Mageblood / Cat O' Nine Tails) are protected regardless of item level whenever Belts are in the
+       crafting-base scope (jewelry / all). Quiet 34pt green border, no sound / beam / icon.
+       Corrupted items cannot be chanced, so `Corrupted False` keeps them out.
+       Wide Belt is not listed: The Gnashing Sash is drop-restricted (The Eater of Flesh) and cannot be chanced. */
+    if (craftScopeList(st.craftBaseScope).indexOf('Belts') >= 0){
+      pushBlock(L, 'Show', 'Chancing bases - Normal Heavy Belt / Utility Belt', ['Rarity Normal','Corrupted False','BaseType == ' + q(['Heavy Belt','Utility Belt'])],
+        ['SetFontSize 34','SetTextColor 160 255 150 255','SetBorderColor 125 255 89 255','SetBackgroundColor 0 40 0 200']);
+    }
   }
 
   // ---- ALL HIDE BLOCKS (first match wins -> every Hide above every Show) ----
