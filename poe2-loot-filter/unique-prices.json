@@ -2,8 +2,8 @@
  "schema": 1,
  "league": "Conquerors of Wraeclast",
  "leagueFirstSeen": "2026-12-11",
- "checkedAt": "2027-01-02T06:08:38Z",
- "changedAt": "2027-01-01T06:09:07Z",
+ "checkedAt": "2027-01-02T09:08:26Z",
+ "changedAt": "2027-01-02T09:08:26Z",
  "unit": "div",
  "sources": {
   "ninja": true
@@ -265,12 +265,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Chain Tiara": {
-   "max": 3,
-   "name": "Sandstorm Visage",
-   "n": 1,
-   "cat": "armours"
-  },
   "Moulded Mitts": {
    "max": 3,
    "name": "Hateforge",
@@ -301,6 +295,18 @@
    "n": 1,
    "cat": "relics"
   },
+  "Chain Tiara": {
+   "max": 2.48,
+   "name": "Sandstorm Visage",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Crucible Tower Shield": {
+   "max": 2.39,
+   "name": "Svalinn",
+   "n": 1,
+   "cat": "armours"
+  },
   "Shrine Sceptre": {
    "max": 2.22,
    "name": "Guiding Palm of the Eye",
@@ -328,12 +334,6 @@
   "Runemastered Embroidered Gloves": {
    "max": 2.06,
    "name": "Leopold's Applause",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Crucible Tower Shield": {
-   "max": 2,
-   "name": "Svalinn",
    "n": 1,
    "cat": "armours"
   },
@@ -787,12 +787,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Conqueror Plate": {
-   "max": 0.6065,
-   "name": "Kaom's Heart",
-   "n": 1,
-   "cat": "armours"
-  },
   "Garment": {
    "max": 0.6065,
    "name": "Tabula Rasa",
@@ -946,6 +940,24 @@
   "Runemastered Gauze Wraps": {
    "max": 0.4852,
    "name": "Plaguefinger",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Brimmed Helm": {
+   "max": 0.4784,
+   "name": "Greymake",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Conqueror Plate": {
+   "max": 0.4784,
+   "name": "Kaom's Heart",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Decorated Helm": {
+   "max": 0.4784,
+   "name": "The Bringer of Rain",
    "n": 1,
    "cat": "armours"
   },
@@ -1189,6 +1201,12 @@
    "n": 1,
    "cat": "tablets"
   },
+  "Array Buckler": {
+   "max": 0.2756,
+   "name": "Sunsplinter",
+   "n": 1,
+   "cat": "armours"
+  },
   "Runemastered Shaman Mantle": {
    "max": 0.2728,
    "name": "Reverie",
@@ -1246,12 +1264,6 @@
   "Runemastered Studded Boots": {
    "max": 0.2673,
    "name": "Thunderstep",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Array Buckler": {
-   "max": 0.2426,
-   "name": "Sunsplinter",
    "n": 1,
    "cat": "armours"
   },
@@ -1381,12 +1393,6 @@
    "n": 2,
    "cat": "armours"
   },
-  "Brimmed Helm": {
-   "max": 0.21,
-   "name": "Greymake",
-   "n": 1,
-   "cat": "armours"
-  },
   "Viper Cap": {
    "max": 0.2099,
    "name": "Constricting Command",
@@ -1398,12 +1404,6 @@
    "name": "Fireflower",
    "n": 3,
    "cat": "accessories"
-  },
-  "Decorated Helm": {
-   "max": 0.204,
-   "name": "The Bringer of Rain",
-   "n": 1,
-   "cat": "armours"
   },
   "Runemastered Ancient Mail": {
    "max": 0.2001,
@@ -1687,12 +1687,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Blacksteel Tower Shield": {
-   "max": 0.1211,
-   "name": "Chernobog's Pillar",
-   "n": 1,
-   "cat": "armours"
-  },
   "Runemastered Cowled Helm": {
    "max": 0.1205,
    "name": "The Smiling Knight",
@@ -1740,6 +1734,12 @@
    "name": "Melting Maelstrom",
    "n": 1,
    "cat": "flasks"
+  },
+  "Blacksteel Tower Shield": {
+   "max": 0.1103,
+   "name": "Chernobog's Pillar",
+   "n": 1,
+   "cat": "armours"
   },
   "Amber Amulet": {
    "max": 0.1095,
@@ -1951,24 +1951,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Ancient Leggings": {
-   "max": 0.06065,
-   "name": "Decree of Flight",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Death Mask": {
-   "max": 0.06065,
-   "name": "Mind of the Council",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Deified Crest Shield": {
-   "max": 0.06065,
-   "name": "Aegis Aurora",
-   "n": 1,
-   "cat": "armours"
-  },
   "Engraved Bracers": {
    "max": 0.06065,
    "name": "Horror's Flight",
@@ -2124,6 +2106,30 @@
    "name": "Olroth's Resolve",
    "n": 2,
    "cat": "flasks"
+  },
+  "Ancient Leggings": {
+   "max": 0.05513,
+   "name": "Decree of Flight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Broadhead Quiver": {
+   "max": 0.05513,
+   "name": "Asphyxia's Wrath",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Death Mask": {
+   "max": 0.05513,
+   "name": "Mind of the Council",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Deified Crest Shield": {
+   "max": 0.05513,
+   "name": "Aegis Aurora",
+   "n": 1,
+   "cat": "armours"
   },
   "Runemastered Sigil Crest Shield": {
    "max": 0.05456,
@@ -2359,18 +2365,6 @@
    "n": 1,
    "cat": "armours"
   },
-  "Adorned Coat": {
-   "max": 0.03139,
-   "name": "Hyrri's Ire",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Burnished Gauntlets": {
-   "max": 0.03139,
-   "name": "Pledge of Absolution",
-   "n": 1,
-   "cat": "armours"
-  },
   "Feathered Sandals": {
    "max": 0.03139,
    "name": "Windscream",
@@ -2485,15 +2479,9 @@
    "n": 1,
    "cat": "armours"
   },
-  "Broadhead Quiver": {
-   "max": 0.02825,
-   "name": "Asphyxia's Wrath",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Ancient Visor": {
-   "max": 0.02794,
-   "name": "Decree of Acuity",
+  "Burnished Gauntlets": {
+   "max": 0.02933,
+   "name": "Pledge of Absolution",
    "n": 1,
    "cat": "armours"
   },
@@ -2518,6 +2506,12 @@
   "Runemastered Steel Plate": {
    "max": 0.02682,
    "name": "Wandering Reliquary",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Adorned Coat": {
+   "max": 0.0264,
+   "name": "Hyrri's Ire",
    "n": 1,
    "cat": "armours"
   },
@@ -2564,7 +2558,7 @@
    "cat": "weapons"
   },
   "Arcane Raiment": {
-   "max": 0.01883,
+   "max": 0.02024,
    "name": "Silks of Veneration",
    "n": 1,
    "cat": "armours"
@@ -2635,6 +2629,12 @@
    "n": 1,
    "cat": "armours"
   },
+  "Ancient Visor": {
+   "max": 0.01466,
+   "name": "Decree of Acuity",
+   "n": 1,
+   "cat": "armours"
+  },
   "Runemastered Crescent Targe": {
    "max": 0.0135,
    "name": "Feathered Fortress",
@@ -2651,24 +2651,6 @@
    "max": 0.01311,
    "name": "Nocturne",
    "n": 1,
-   "cat": "armours"
-  },
-  "Altar Robe": {
-   "max": 0.01256,
-   "name": "The Covenant",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Champion Cuirass": {
-   "max": 0.01256,
-   "name": "The Brass Dome",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Closed Helm": {
-   "max": 0.01256,
-   "name": "Assailum",
-   "n": 2,
    "cat": "armours"
   },
   "Gauze Wraps": {
@@ -2761,29 +2743,23 @@
    "n": 1,
    "cat": "armours"
   },
+  "Cinched Boots": {
+   "max": 0.01173,
+   "name": "Atziri's Step",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Closed Helm": {
+   "max": 0.01173,
+   "name": "Assailum",
+   "n": 2,
+   "cat": "armours"
+  },
   "Iron Ring": {
    "max": 0.01171,
    "name": "Prized Pain",
    "n": 4,
    "cat": "accessories"
-  },
-  "Cinched Boots": {
-   "max": 0.00942,
-   "name": "Atziri's Step",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Covert Hood": {
-   "max": 0.00942,
-   "name": "Myris Uxor",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Doubled Gauntlets": {
-   "max": 0.00942,
-   "name": "Deathblow",
-   "n": 1,
-   "cat": "armours"
   },
   "Explorer Armour": {
    "max": 0.00942,
@@ -2911,27 +2887,27 @@
    "n": 1,
    "cat": "armours"
   },
-  "Ascetic Garb": {
-   "max": 0.00628,
-   "name": "Sorrowshroud",
+  "Altar Robe": {
+   "max": 0.0088,
+   "name": "The Covenant",
    "n": 1,
    "cat": "armours"
   },
-  "Assassin Garb": {
-   "max": 0.00628,
-   "name": "Cospri's Will",
+  "Champion Cuirass": {
+   "max": 0.0088,
+   "name": "The Brass Dome",
    "n": 1,
    "cat": "armours"
   },
-  "Corvus Mantle": {
-   "max": 0.00628,
-   "name": "Sacrosanctum",
+  "Covert Hood": {
+   "max": 0.0088,
+   "name": "Myris Uxor",
    "n": 1,
    "cat": "armours"
   },
-  "Destroyer Mitts": {
-   "max": 0.00628,
-   "name": "The Celestial Brace",
+  "Doubled Gauntlets": {
+   "max": 0.0088,
+   "name": "Deathblow",
    "n": 1,
    "cat": "armours"
   },
@@ -3091,15 +3067,9 @@
    "n": 1,
    "cat": "armours"
   },
-  "Anchorite Garb": {
-   "max": 0.00412,
-   "name": "Redflare Conduit",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Ancient Mail": {
-   "max": 0.00412,
-   "name": "Decree of Loyalty",
+  "Assassin Garb": {
+   "max": 0.00587,
+   "name": "Cospri's Will",
    "n": 1,
    "cat": "armours"
   },
@@ -3142,6 +3112,18 @@
   "Visored Helm": {
    "max": 0.00391,
    "name": "Ironride",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ancient Mail": {
+   "max": 0.00384,
+   "name": "Decree of Loyalty",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Corsair Cap": {
+   "max": 0.00384,
+   "name": "The Black Insignia",
    "n": 1,
    "cat": "armours"
   },
@@ -3312,48 +3294,6 @@
    "name": "Keelhaul",
    "n": 2,
    "cat": "accessories"
-  },
-  "Ancestral Mail": {
-   "max": 0.00314,
-   "name": "Lightning Coil",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Antler Focus": {
-   "max": 0.00314,
-   "name": "Effigy of Cruelty",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Bold Sabatons": {
-   "max": 0.00314,
-   "name": "Duskblight",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Braced Sabatons": {
-   "max": 0.00314,
-   "name": "Darkray Vectors",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Chieftain Cuirass": {
-   "max": 0.00314,
-   "name": "The Leviathan",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Cleric Vestments": {
-   "max": 0.00314,
-   "name": "The Mutable Star",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Corsair Cap": {
-   "max": 0.00314,
-   "name": "The Black Insignia",
-   "n": 1,
-   "cat": "armours"
   },
   "Face Mask": {
    "max": 0.00314,
@@ -3721,6 +3661,48 @@
    "n": 1,
    "cat": "armours"
   },
+  "Ancestral Mail": {
+   "max": 0.00293,
+   "name": "Lightning Coil",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Antler Focus": {
+   "max": 0.00293,
+   "name": "Effigy of Cruelty",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Ascetic Garb": {
+   "max": 0.00293,
+   "name": "Sorrowshroud",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Braced Sabatons": {
+   "max": 0.00293,
+   "name": "Darkray Vectors",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Chieftain Cuirass": {
+   "max": 0.00293,
+   "name": "The Leviathan",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Corvus Mantle": {
+   "max": 0.00293,
+   "name": "Sacrosanctum",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Destroyer Mitts": {
+   "max": 0.00293,
+   "name": "The Celestial Brace",
+   "n": 1,
+   "cat": "armours"
+  },
   "Sapphire Charm": {
    "max": 0.00273,
    "name": "Breath of the Mountains",
@@ -3733,6 +3715,54 @@
    "n": 1,
    "cat": "charms"
   },
+  "Beaded Circlet": {
+   "max": 0.00254,
+   "name": "Visage of Ayah",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Blazon Crest Shield": {
+   "max": 0.00254,
+   "name": "Alkem Eira",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bold Sabatons": {
+   "max": 0.00254,
+   "name": "Duskblight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bolstered Mitts": {
+   "max": 0.00254,
+   "name": "Dreadfist",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Buckled Wraps": {
+   "max": 0.00254,
+   "name": "Killjoy",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cleric Vestments": {
+   "max": 0.00254,
+   "name": "The Mutable Star",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cultist Crown": {
+   "max": 0.00254,
+   "name": "Crown of the Pale King",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bronze Greaves": {
+   "max": 0.00244,
+   "name": "The Infinite Pursuit",
+   "n": 1,
+   "cat": "armours"
+  },
   "Azure Amulet": {
    "max": 0.00235,
    "name": "The Everlasting Gaze",
@@ -3744,36 +3774,6 @@
    "name": "Soul Tether",
    "n": 1,
    "cat": "accessories"
-  },
-  "Beaded Circlet": {
-   "max": 0.00221,
-   "name": "Visage of Ayah",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Bolstered Mitts": {
-   "max": 0.00221,
-   "name": "Dreadfist",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Bronze Greaves": {
-   "max": 0.00221,
-   "name": "The Infinite Pursuit",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Buckled Wraps": {
-   "max": 0.00221,
-   "name": "Killjoy",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Cloaked Mail": {
-   "max": 0.00221,
-   "name": "Pariah's Embrace",
-   "n": 1,
-   "cat": "armours"
   },
   "Engraved Focus": {
    "max": 0.00221,
@@ -3844,6 +3844,78 @@
   "Leather Buckler": {
    "max": 0.00133,
    "name": "Dunkelhalt",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Aged Cuffs": {
+   "max": 0.00075,
+   "name": "Shackles of the Wretched",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Anchorite Garb": {
+   "max": 0.00075,
+   "name": "Redflare Conduit",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Barricade Tower Shield": {
+   "max": 0.00075,
+   "name": "Window to Paradise",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Blunt Quiver": {
+   "max": 0.00075,
+   "name": "Rearguard",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Bone Raiment": {
+   "max": 0.00075,
+   "name": "Necromantle",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Braced Tower Shield": {
+   "max": 0.00075,
+   "name": "Doomgate",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Chain Mail": {
+   "max": 0.00075,
+   "name": "Coat of Red",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cloaked Mail": {
+   "max": 0.00075,
+   "name": "Pariah's Embrace",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Covered Sabatons": {
+   "max": 0.00075,
+   "name": "Shankgonne",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Cowled Helm": {
+   "max": 0.00075,
+   "name": "The Smiling Knight",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Crescent Targe": {
+   "max": 0.00075,
+   "name": "Feathered Fortress",
+   "n": 1,
+   "cat": "armours"
+  },
+  "Crystal Focus": {
+   "max": 0.00075,
+   "name": "The Eternal Spark",
    "n": 1,
    "cat": "armours"
   },
@@ -3966,66 +4038,6 @@
    "name": "The Blood Thorn",
    "n": 1,
    "cat": "weapons"
-  },
-  "Aged Cuffs": {
-   "max": 0.00067,
-   "name": "Shackles of the Wretched",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Blazon Crest Shield": {
-   "max": 0.00067,
-   "name": "Alkem Eira",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Blunt Quiver": {
-   "max": 0.00067,
-   "name": "Rearguard",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Bone Raiment": {
-   "max": 0.00067,
-   "name": "Necromantle",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Braced Tower Shield": {
-   "max": 0.00067,
-   "name": "Doomgate",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Covered Sabatons": {
-   "max": 0.00067,
-   "name": "Shankgonne",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Cowled Helm": {
-   "max": 0.00067,
-   "name": "The Smiling Knight",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Crescent Targe": {
-   "max": 0.00067,
-   "name": "Feathered Fortress",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Crystal Focus": {
-   "max": 0.00067,
-   "name": "The Eternal Spark",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Cultist Crown": {
-   "max": 0.00067,
-   "name": "Crown of the Pale King",
-   "n": 1,
-   "cat": "armours"
   },
   "Elementalist Robe": {
    "max": 0.00067,
@@ -4258,18 +4270,6 @@
   "Stacked Sabatons": {
    "max": 0.00062,
    "name": "Obern's Bastion",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Barricade Tower Shield": {
-   "max": 0.00046,
-   "name": "Window to Paradise",
-   "n": 1,
-   "cat": "armours"
-  },
-  "Chain Mail": {
-   "max": 0.00046,
-   "name": "Coat of Red",
    "n": 1,
    "cat": "armours"
   },
